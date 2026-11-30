@@ -1,0 +1,200 @@
+{
+ "background": {
+  "choice": "median",
+  "median": {
+   "cutoff_db": 16.604166666666664,
+   "erased_by_family": {
+    "Acrididae": [
+     1,
+     12
+    ],
+    "Gryllidae": [
+     0,
+     10
+    ],
+    "Gryllotalpidae": [
+     0,
+     10
+    ],
+    "Tettigoniidae": [
+     1,
+     15
+    ],
+    "Trigonidiidae": [
+     4,
+     11
+    ]
+   },
+   "erased_weighted": 0.07066518736668771,
+   "n_noise": 18,
+   "n_song": 58
+  },
+  "p10": {
+   "cutoff_db": 24.4540625,
+   "erased_by_family": {
+    "Acrididae": [
+     2,
+     12
+    ],
+    "Gryllidae": [
+     0,
+     10
+    ],
+    "Gryllotalpidae": [
+     0,
+     10
+    ],
+    "Tettigoniidae": [
+     2,
+     15
+    ],
+    "Trigonidiidae": [
+     1,
+     11
+    ]
+   },
+   "erased_weighted": 0.1217601860208414,
+   "n_noise": 18,
+   "n_song": 58
+  }
+ },
+ "excluded_from_test": 313,
+ "pulse_check": {
+  "a_pass": "16/20",
+  "b_pass": "15/20",
+  "decision": "256/64: p95 500 Hz (artifact from clicks) is over 114.8 Hz, and the fastest verified pulses (143 Hz) dip only 3.8 dB at 512/128 (bar 6 dB)",
+  "depth_at_143hz_db_512": [
+   3.8,
+   3.9
+  ],
+  "fastest_real_hz": 143
+ },
+ "recordings_with_no_song_window": {
+  "Acrididae": [
+   0,
+   26
+  ],
+  "Gryllidae": [
+   0,
+   20
+  ],
+  "Gryllotalpidae": [
+   0,
+   20
+  ],
+  "Tettigoniidae": [
+   0,
+   114
+  ],
+  "Trigonidiidae": [
+   0,
+   20
+  ]
+ },
+ "song_rule": {
+  "accept": true,
+  "by_family": {
+   "Acrididae": {
+    "loo_agreement": 0.9444444444444444,
+    "loo_bg_precision": 1.0,
+    "n": 18,
+    "n_rule_bg": 5,
+    "song": 12
+   },
+   "Gryllidae": {
+    "loo_agreement": 1.0,
+    "loo_bg_precision": null,
+    "n": 10,
+    "n_rule_bg": 0,
+    "song": 10
+   },
+   "Gryllotalpidae": {
+    "loo_agreement": 1.0,
+    "loo_bg_precision": null,
+    "n": 10,
+    "n_rule_bg": 0,
+    "song": 10
+   },
+   "Tettigoniidae": {
+    "loo_agreement": 0.9,
+    "loo_bg_precision": 0.8,
+    "n": 20,
+    "n_rule_bg": 5,
+    "song": 15
+   },
+   "Trigonidiidae": {
+    "loo_agreement": 0.8888888888888888,
+    "loo_bg_precision": 0.8571428571428571,
+    "n": 18,
+    "n_rule_bg": 7,
+    "song": 11
+   }
+  },
+  "loo_agreement_weighted": 0.9163842651339851,
+  "n_labels": 76,
+  "rule": "R3",
+  "song_fraction_by_family": {
+   "Acrididae": 0.8465346534653465,
+   "Gryllidae": 1.0,
+   "Gryllotalpidae": 1.0,
+   "Tettigoniidae": 0.9247787610619469,
+   "Trigonidiidae": 0.9183673469387755
+  },
+  "theta_db": 13.0
+ },
+ "storage_gb_full_run": 87.3,
+ "training": {
+  "days_20": 3.849999954271978,
+  "days_30": 5.774999931407967,
+  "ms_per_sample": 20.451156367198564,
+  "samples_per_epoch": 813254.7374744476,
+  "shards": "pilot_256",
+  "wh": 256,
+  "windows_available": 1525
+ },
+ "ultrasound": {
+  "by_family": {
+   "Acrididae": {
+    "mean_share_power_above": 0.32403526885289263,
+    "n": 26,
+    "n_high": 18,
+    "n_lose": 5,
+    "share_lose": 0.19230769230769232
+   },
+   "Gryllidae": {
+    "mean_share_power_above": 0.052336016809115336,
+    "n": 20,
+    "n_high": 12,
+    "n_lose": 0,
+    "share_lose": 0.0
+   },
+   "Gryllotalpidae": {
+    "mean_share_power_above": 0.001642432320243641,
+    "n": 20,
+    "n_high": 9,
+    "n_lose": 0,
+    "share_lose": 0.0
+   },
+   "Tettigoniidae": {
+    "mean_share_power_above": 0.3834741746760603,
+    "n": 114,
+    "n_high": 71,
+    "n_lose": 22,
+    "share_lose": 0.19298245614035087
+   },
+   "Trigonidiidae": {
+    "mean_share_power_above": 0.026145611602188902,
+    "n": 20,
+    "n_high": 13,
+    "n_lose": 0,
+    "share_lose": 0.0
+   }
+  },
+  "errors": [],
+  "weighted_share_lose": 0.16582795894542832
+ },
+ "wh": {
+  "wh": 256,
+  "why": "256/64: p95 500 Hz (artifact from clicks) is over 114.8 Hz, and the fastest verified pulses (143 Hz) dip only 3.8 dB at 512/128 (bar 6 dB)"
+ }
+}

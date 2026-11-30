@@ -1,0 +1,53 @@
+{
+ "accept": true,
+ "by_family": {
+  "Acrididae": {
+   "loo_agreement": 0.8888888888888888,
+   "loo_bg_precision": 1.0,
+   "n": 18,
+   "n_rule_bg": 4,
+   "song": 12
+  },
+  "Gryllidae": {
+   "loo_agreement": 1.0,
+   "loo_bg_precision": null,
+   "n": 10,
+   "n_rule_bg": 0,
+   "song": 10
+  },
+  "Gryllotalpidae": {
+   "loo_agreement": 1.0,
+   "loo_bg_precision": null,
+   "n": 10,
+   "n_rule_bg": 0,
+   "song": 10
+  },
+  "Tettigoniidae": {
+   "loo_agreement": 0.85,
+   "loo_bg_precision": 0.6666666666666666,
+   "n": 20,
+   "n_rule_bg": 6,
+   "song": 15
+  },
+  "Trigonidiidae": {
+   "loo_agreement": 0.8888888888888888,
+   "loo_bg_precision": 0.8571428571428571,
+   "n": 18,
+   "n_rule_bg": 7,
+   "song": 11
+  }
+ },
+ "fit_balanced_accuracy": 0.956166314,
+ "loo_agreement_weighted": 0.8726750599222047,
+ "n_labels": 76,
+ "rule": "R3",
+ "song_fraction_by_family": {
+  "Acrididae": 0.8465346534653465,
+  "Gryllidae": 1.0,
+  "Gryllotalpidae": 1.0,
+  "Tettigoniidae": 0.9070796460176991,
+  "Trigonidiidae": 0.9132653061224489
+ },
+ "theta_db": 14.0,
+ "wh": 512
+}

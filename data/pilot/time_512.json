@@ -1,0 +1,9 @@
+{
+ "days_20": 3.820531516448531,
+ "days_30": 5.7307972746727955,
+ "ms_per_sample": 20.47217148439813,
+ "samples_per_epoch": 806201.538690505,
+ "shards": "pilot_512",
+ "wh": 512,
+ "windows_available": 1508
+}

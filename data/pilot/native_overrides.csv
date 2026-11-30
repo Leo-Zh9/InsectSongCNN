@@ -1,0 +1,4 @@
+recording_id,loses_main,song_below_22k,note
+XC1176263,False,,no ultrasonic song; strongest band is steady broadband noise
+XC853621,False,,no ultrasonic song; strongest band is a steady 28 kHz tone
+XC969156,False,faint,strongest band is a steady line at 17 to 23 kHz; the faint pulses at 25 kHz are weaker

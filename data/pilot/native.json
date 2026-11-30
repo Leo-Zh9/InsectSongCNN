@@ -1,0 +1,890 @@
+{
+ "XC1001116": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.01823149832338449
+ },
+ "XC1019064": {
+  "loses_main": true,
+  "main_band_hz": 26000.0,
+  "native_sr": 384000,
+  "secs": 23.16,
+  "share_above": 0.8419102840322155,
+  "song_below_22k": "yes"
+ },
+ "XC1019065": {
+  "loses_main": false,
+  "main_band_hz": 7000.0,
+  "native_sr": 250000,
+  "secs": 19.49,
+  "share_above": 0.3256233813200756
+ },
+ "XC1026378": {
+  "loses_main": false,
+  "main_band_hz": 12000.0,
+  "native_sr": 96000,
+  "secs": 7.0,
+  "share_above": 2.2758799368995433e-05
+ },
+ "XC1026506": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 96000,
+  "secs": 10.0,
+  "share_above": 2.4843914441562178e-05
+ },
+ "XC1052219": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.00043000166687605953
+ },
+ "XC1095681": {
+  "loses_main": false,
+  "main_band_hz": 3000.0,
+  "native_sr": 96000,
+  "secs": 44.27,
+  "share_above": 0.00013693032113074367
+ },
+ "XC1095686": {
+  "loses_main": false,
+  "main_band_hz": 19000.0,
+  "native_sr": 96000,
+  "secs": 30.97,
+  "share_above": 0.5429117427335537
+ },
+ "XC1095696": {
+  "loses_main": false,
+  "main_band_hz": 22000.0,
+  "native_sr": 384000,
+  "secs": 10.72,
+  "share_above": 0.39430019202396605
+ },
+ "XC1101017": {
+  "loses_main": false,
+  "main_band_hz": 5000.0,
+  "native_sr": 96000,
+  "secs": 43.5,
+  "share_above": 0.0018757084239051983
+ },
+ "XC1101020": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 3.227283171332324e-07
+ },
+ "XC1103811": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.004671727818923143
+ },
+ "XC1105410": {
+  "loses_main": false,
+  "main_band_hz": 6000.0,
+  "native_sr": 250000,
+  "secs": 60.0,
+  "share_above": 0.012800212588279222
+ },
+ "XC1173673": {
+  "loses_main": false,
+  "main_band_hz": 20000.0,
+  "native_sr": 250000,
+  "secs": 20.4,
+  "share_above": 0.23277013914699363
+ },
+ "XC1173674": {
+  "loses_main": false,
+  "main_band_hz": 21000.0,
+  "native_sr": 250000,
+  "secs": 60.0,
+  "share_above": 0.3316449343095367
+ },
+ "XC1174132": {
+  "loses_main": true,
+  "main_band_hz": 26000.0,
+  "native_sr": 384000,
+  "secs": 10.88,
+  "share_above": 0.8903676701333721,
+  "song_below_22k": "yes"
+ },
+ "XC1174155": {
+  "loses_main": true,
+  "main_band_hz": 25000.0,
+  "native_sr": 384000,
+  "secs": 10.92,
+  "share_above": 0.7890890490317571,
+  "song_below_22k": "yes"
+ },
+ "XC1176262": {
+  "loses_main": false,
+  "main_band_hz": 19000.0,
+  "native_sr": 384000,
+  "secs": 29.8,
+  "share_above": 0.4805500335088421
+ },
+ "XC1176263": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 384000,
+  "secs": 24.25,
+  "share_above": 0.49676162150088027
+ },
+ "XC1186732": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 25.33,
+  "share_above": 0.003112508301966012
+ },
+ "XC753956": {
+  "loses_main": false,
+  "main_band_hz": 22000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.21703029304859858
+ },
+ "XC819057": {
+  "loses_main": false,
+  "main_band_hz": 6000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.003700823119895142
+ },
+ "XC845157": {
+  "loses_main": false,
+  "main_band_hz": 14000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.00013460220858923337
+ },
+ "XC848397": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.14377848265893806
+ },
+ "XC848635": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 96000,
+  "secs": 30.21,
+  "share_above": 9.698150532108359e-06
+ },
+ "XC849219": {
+  "loses_main": true,
+  "main_band_hz": 23000.0,
+  "native_sr": 256000,
+  "secs": 40.88,
+  "share_above": 0.5777974742247908,
+  "song_below_22k": "yes"
+ },
+ "XC853551": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 19.97,
+  "share_above": 0.0035227087293346116
+ },
+ "XC853552": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.005552233131687416
+ },
+ "XC853602": {
+  "loses_main": false,
+  "main_band_hz": 7000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.0033198674169636062
+ },
+ "XC853621": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.723896044866855
+ },
+ "XC853935": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 200000,
+  "secs": 29.84,
+  "share_above": 0.6872824420588426,
+  "song_below_22k": "yes"
+ },
+ "XC854102": {
+  "loses_main": false,
+  "main_band_hz": 3000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.01559585728781831
+ },
+ "XC860873": {
+  "loses_main": false,
+  "main_band_hz": 21000.0,
+  "native_sr": 256000,
+  "secs": 23.97,
+  "share_above": 0.1684153707363862
+ },
+ "XC860874": {
+  "loses_main": true,
+  "main_band_hz": 36000.0,
+  "native_sr": 256000,
+  "secs": 60.0,
+  "share_above": 0.9834926150817679,
+  "song_below_22k": "yes"
+ },
+ "XC865100": {
+  "loses_main": false,
+  "main_band_hz": 14000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.01077496426089936
+ },
+ "XC865135": {
+  "loses_main": false,
+  "main_band_hz": 5000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.08154424771109968
+ },
+ "XC865783": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 39.61,
+  "share_above": 0.0004291675085024179
+ },
+ "XC865784": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 12.26,
+  "share_above": 0.0009001842968111021
+ },
+ "XC866126": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 125000,
+  "secs": 54.92,
+  "share_above": 0.7999796761027471,
+  "song_below_22k": "yes"
+ },
+ "XC866128": {
+  "loses_main": false,
+  "main_band_hz": 14000.0,
+  "native_sr": 250000,
+  "secs": 6.87,
+  "share_above": 0.3414043006603163
+ },
+ "XC866911": {
+  "loses_main": false,
+  "main_band_hz": 21000.0,
+  "native_sr": 125000,
+  "secs": 14.9,
+  "share_above": 0.3258575834289263
+ },
+ "XC866913": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 125000,
+  "secs": 24.0,
+  "share_above": 0.1998720279426759
+ },
+ "XC867434": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 250000,
+  "secs": 19.98,
+  "share_above": 0.7331881189571703,
+  "song_below_22k": "faint"
+ },
+ "XC867435": {
+  "loses_main": true,
+  "main_band_hz": 27000.0,
+  "native_sr": 250000,
+  "secs": 8.53,
+  "share_above": 0.887245832831616,
+  "song_below_22k": "yes"
+ },
+ "XC868178": {
+  "loses_main": false,
+  "main_band_hz": 14000.0,
+  "native_sr": 250000,
+  "secs": 8.0,
+  "share_above": 0.1267104956074753
+ },
+ "XC868180": {
+  "loses_main": false,
+  "main_band_hz": 14000.0,
+  "native_sr": 250000,
+  "secs": 6.89,
+  "share_above": 0.08193156660394815
+ },
+ "XC868350": {
+  "loses_main": false,
+  "main_band_hz": 20000.0,
+  "native_sr": 250000,
+  "secs": 11.43,
+  "share_above": 0.27891703256018424
+ },
+ "XC868351": {
+  "loses_main": false,
+  "main_band_hz": 19000.0,
+  "native_sr": 250000,
+  "secs": 14.0,
+  "share_above": 0.25195042699416953
+ },
+ "XC869928": {
+  "loses_main": true,
+  "main_band_hz": 30000.0,
+  "native_sr": 125000,
+  "secs": 15.24,
+  "share_above": 0.9276136693165673,
+  "song_below_22k": "yes"
+ },
+ "XC885930": {
+  "loses_main": true,
+  "main_band_hz": 44000.0,
+  "native_sr": 96000,
+  "secs": 31.92,
+  "share_above": 0.9449122783456213,
+  "song_below_22k": "faint"
+ },
+ "XC885932": {
+  "loses_main": true,
+  "main_band_hz": 45000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.9802001263222047,
+  "song_below_22k": "faint"
+ },
+ "XC894243": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 2.67238682155247e-05
+ },
+ "XC894244": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 2.408444967526605e-05
+ },
+ "XC907269": {
+  "loses_main": true,
+  "main_band_hz": 23000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.6547076360423433,
+  "song_below_22k": "yes"
+ },
+ "XC907281": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.03728115251447608
+ },
+ "XC907282": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.04473707761990053
+ },
+ "XC907385": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.15685787050781663
+ },
+ "XC907387": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.09245351035109838
+ },
+ "XC907397": {
+  "loses_main": true,
+  "main_band_hz": 29000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.9880964140032723,
+  "song_below_22k": "no"
+ },
+ "XC907542": {
+  "loses_main": false,
+  "main_band_hz": 10000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.0034077788911028896
+ },
+ "XC907545": {
+  "loses_main": false,
+  "main_band_hz": 10000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.005435016443706831
+ },
+ "XC907691": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.024129500568037487
+ },
+ "XC907693": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.24816993369128842
+ },
+ "XC907827": {
+  "loses_main": true,
+  "main_band_hz": 31000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.9773410101461518,
+  "song_below_22k": "yes"
+ },
+ "XC907828": {
+  "loses_main": true,
+  "main_band_hz": 32000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.9661984407232103,
+  "song_below_22k": "yes"
+ },
+ "XC908046": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.02831309884197507
+ },
+ "XC908047": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.03870360628125732
+ },
+ "XC908124": {
+  "loses_main": true,
+  "main_band_hz": 31000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.9916453477440738,
+  "song_below_22k": "no"
+ },
+ "XC908126": {
+  "loses_main": true,
+  "main_band_hz": 29000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.9930737974411004,
+  "song_below_22k": "no"
+ },
+ "XC908139": {
+  "loses_main": false,
+  "main_band_hz": 17000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.07331452189397988
+ },
+ "XC908194": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.19798437933437574
+ },
+ "XC910827": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 192000,
+  "secs": 36.5,
+  "share_above": 0.006429792835860417
+ },
+ "XC910828": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 192000,
+  "secs": 53.5,
+  "share_above": 0.01122131530848363
+ },
+ "XC912646": {
+  "loses_main": true,
+  "main_band_hz": 23000.0,
+  "native_sr": 96000,
+  "secs": 20.27,
+  "share_above": 0.6641499682494819,
+  "song_below_22k": "yes"
+ },
+ "XC919059": {
+  "loses_main": false,
+  "main_band_hz": 16000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.08886894438643356
+ },
+ "XC919064": {
+  "loses_main": false,
+  "main_band_hz": 16000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.4063905107267434
+ },
+ "XC920628": {
+  "loses_main": true,
+  "main_band_hz": 26000.0,
+  "native_sr": 192000,
+  "secs": 60.0,
+  "share_above": 0.6586994868913382,
+  "song_below_22k": "yes"
+ },
+ "XC932855": {
+  "loses_main": false,
+  "main_band_hz": 22000.0,
+  "native_sr": 250000,
+  "secs": 57.58,
+  "share_above": 0.5510586988995749
+ },
+ "XC934890": {
+  "loses_main": false,
+  "main_band_hz": 15000.0,
+  "native_sr": 192000,
+  "secs": 19.46,
+  "share_above": 0.130061724707197
+ },
+ "XC966819": {
+  "loses_main": false,
+  "main_band_hz": 18000.0,
+  "native_sr": 384000,
+  "secs": 60.0,
+  "share_above": 0.07160885821889575
+ },
+ "XC966845": {
+  "loses_main": false,
+  "main_band_hz": 20000.0,
+  "native_sr": 384000,
+  "secs": 60.0,
+  "share_above": 0.21417084727498895
+ },
+ "XC966989": {
+  "loses_main": true,
+  "main_band_hz": 32000.0,
+  "native_sr": 384000,
+  "secs": 11.94,
+  "share_above": 0.92622841150614,
+  "song_below_22k": "yes"
+ },
+ "XC967101": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 384000,
+  "secs": 32.85,
+  "share_above": 0.009752462967867082
+ },
+ "XC967102": {
+  "loses_main": false,
+  "main_band_hz": 8000.0,
+  "native_sr": 384000,
+  "secs": 52.39,
+  "share_above": 0.004971969327287078
+ },
+ "XC967115": {
+  "loses_main": true,
+  "main_band_hz": 33000.0,
+  "native_sr": 384000,
+  "secs": 42.6,
+  "share_above": 0.6137648431483509,
+  "song_below_22k": "yes"
+ },
+ "XC967180": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 384000,
+  "secs": 51.24,
+  "share_above": 0.0016345843143844288
+ },
+ "XC967259": {
+  "loses_main": false,
+  "main_band_hz": 18000.0,
+  "native_sr": 384000,
+  "secs": 10.97,
+  "share_above": 0.13782621096776687
+ },
+ "XC967260": {
+  "loses_main": false,
+  "main_band_hz": 15000.0,
+  "native_sr": 384000,
+  "secs": 18.13,
+  "share_above": 0.1978649912623553
+ },
+ "XC967262": {
+  "loses_main": false,
+  "main_band_hz": 14000.0,
+  "native_sr": 384000,
+  "secs": 16.7,
+  "share_above": 0.07647359280771875
+ },
+ "XC967467": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 29.48,
+  "share_above": 0.0002345338283851705
+ },
+ "XC967469": {
+  "loses_main": false,
+  "main_band_hz": 5000.0,
+  "native_sr": 96000,
+  "secs": 22.75,
+  "share_above": 0.0028034178088237674
+ },
+ "XC967481": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.0005291587044469855
+ },
+ "XC967520": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 4.72083652586948e-05
+ },
+ "XC967521": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 96000,
+  "secs": 59.6,
+  "share_above": 0.006093489867968613
+ },
+ "XC967547": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 384000,
+  "secs": 25.46,
+  "share_above": 0.00020768612052965904
+ },
+ "XC967569": {
+  "loses_main": false,
+  "main_band_hz": 2000.0,
+  "native_sr": 96000,
+  "secs": 31.66,
+  "share_above": 0.0002775336702141146
+ },
+ "XC967575": {
+  "loses_main": false,
+  "main_band_hz": 3000.0,
+  "native_sr": 96000,
+  "secs": 33.99,
+  "share_above": 0.00329650640027701
+ },
+ "XC967614": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 384000,
+  "secs": 30.15,
+  "share_above": 0.14498734488343268
+ },
+ "XC967615": {
+  "loses_main": false,
+  "main_band_hz": 21000.0,
+  "native_sr": 384000,
+  "secs": 13.05,
+  "share_above": 0.31691271080864986
+ },
+ "XC967981": {
+  "loses_main": true,
+  "main_band_hz": 38000.0,
+  "native_sr": 384000,
+  "secs": 34.27,
+  "share_above": 0.9442778064424697,
+  "song_below_22k": "faint"
+ },
+ "XC967982": {
+  "loses_main": true,
+  "main_band_hz": 38000.0,
+  "native_sr": 384000,
+  "secs": 26.04,
+  "share_above": 0.9890579117545165,
+  "song_below_22k": "faint"
+ },
+ "XC968020": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 31.18,
+  "share_above": 0.11957051800922892
+ },
+ "XC968228": {
+  "loses_main": false,
+  "main_band_hz": 19000.0,
+  "native_sr": 384000,
+  "secs": 37.43,
+  "share_above": 0.3278443279401881
+ },
+ "XC968233": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 384000,
+  "secs": 57.99,
+  "share_above": 0.5094687896163701,
+  "song_below_22k": "yes"
+ },
+ "XC968369": {
+  "loses_main": false,
+  "main_band_hz": 22000.0,
+  "native_sr": 384000,
+  "secs": 37.75,
+  "share_above": 0.5971157072887913
+ },
+ "XC968726": {
+  "loses_main": false,
+  "main_band_hz": 5000.0,
+  "native_sr": 96000,
+  "secs": 30.39,
+  "share_above": 0.02499662107990585
+ },
+ "XC968860": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 60.0,
+  "share_above": 0.006595388521118527
+ },
+ "XC968882": {
+  "loses_main": false,
+  "main_band_hz": 4000.0,
+  "native_sr": 96000,
+  "secs": 40.22,
+  "share_above": 0.007072601718624975
+ },
+ "XC968940": {
+  "loses_main": false,
+  "main_band_hz": 16000.0,
+  "native_sr": 384000,
+  "secs": 20.65,
+  "share_above": 0.017681919062377528
+ },
+ "XC968966": {
+  "loses_main": false,
+  "main_band_hz": 16000.0,
+  "native_sr": 384000,
+  "secs": 44.14,
+  "share_above": 0.03542417816039889
+ },
+ "XC968967": {
+  "loses_main": false,
+  "main_band_hz": 17000.0,
+  "native_sr": 384000,
+  "secs": 53.07,
+  "share_above": 0.05252236119871264
+ },
+ "XC969156": {
+  "loses_main": true,
+  "main_band_hz": 24000.0,
+  "native_sr": 384000,
+  "secs": 37.03,
+  "share_above": 0.49328428644804545
+ },
+ "XC969344": {
+  "loses_main": false,
+  "main_band_hz": 17000.0,
+  "native_sr": 384000,
+  "secs": 34.42,
+  "share_above": 0.0004141268380593558
+ },
+ "XC969462": {
+  "loses_main": false,
+  "main_band_hz": 21000.0,
+  "native_sr": 384000,
+  "secs": 60.0,
+  "share_above": 0.11364530138710531
+ },
+ "XC969463": {
+  "loses_main": false,
+  "main_band_hz": 15000.0,
+  "native_sr": 384000,
+  "secs": 60.0,
+  "share_above": 0.052734075316391425
+ },
+ "XC969517": {
+  "loses_main": false,
+  "main_band_hz": 5000.0,
+  "native_sr": 384000,
+  "secs": 32.69,
+  "share_above": 0.04068610742293335
+ },
+ "XC969518": {
+  "loses_main": false,
+  "main_band_hz": 6000.0,
+  "native_sr": 384000,
+  "secs": 54.78,
+  "share_above": 0.002526584206814487
+ },
+ "XC969559": {
+  "loses_main": false,
+  "main_band_hz": 16000.0,
+  "native_sr": 384000,
+  "secs": 12.82,
+  "share_above": 0.16630547778602775
+ },
+ "XC969598": {
+  "loses_main": false,
+  "main_band_hz": 9000.0,
+  "native_sr": 384000,
+  "secs": 35.84,
+  "share_above": 0.17873909602670207
+ },
+ "XC969732": {
+  "loses_main": false,
+  "main_band_hz": 6000.0,
+  "native_sr": 96000,
+  "secs": 28.28,
+  "share_above": 0.004722487100749475
+ },
+ "XC969734": {
+  "loses_main": false,
+  "main_band_hz": 7000.0,
+  "native_sr": 96000,
+  "secs": 33.86,
+  "share_above": 0.014511697149251941
+ },
+ "XC969743": {
+  "loses_main": true,
+  "main_band_hz": 23000.0,
+  "native_sr": 384000,
+  "secs": 27.0,
+  "share_above": 0.7989424455553116,
+  "song_below_22k": "yes"
+ },
+ "XC969751": {
+  "loses_main": true,
+  "main_band_hz": 30000.0,
+  "native_sr": 384000,
+  "secs": 28.8,
+  "share_above": 0.9012049903266536,
+  "song_below_22k": "yes"
+ }
+}
