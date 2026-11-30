@@ -1,0 +1,4 @@
+{
+ "wh": 256,
+ "why": "256/64: p95 500 Hz (artifact from clicks) is over 114.8 Hz, and the fastest verified pulses (143 Hz) dip only 3.8 dB at 512/128 (bar 6 dB)"
+}
