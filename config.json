@@ -1,0 +1,83 @@
+{
+  "SR": 44100,
+  "W": 256,
+  "H": 64,
+  "F": 129,
+  "T": 3442,
+  "window_s": 5,
+  "max_s": 60,
+  "floor_db": -100.0,
+  "band_hz": 2000,
+  "env_sr": 2000,
+  "batch_size": 10,
+  "spec_dtype": "float16",
+  "skip_formats": [
+    "audio/mpeg"
+  ],
+  "bg": "median",
+  "song_rule": {
+    "rule": "R3",
+    "stat": "excess_p99_db",
+    "theta_db": 13.0,
+    "silence_max": 0.5
+  },
+  "octave": {
+    "bands_hz": [
+      [
+        1000,
+        2000
+      ],
+      [
+        2000,
+        4000
+      ],
+      [
+        4000,
+        8000
+      ],
+      [
+        8000,
+        16000
+      ],
+      [
+        16000,
+        32000
+      ],
+      [
+        32000,
+        64000
+      ],
+      [
+        64000,
+        128000
+      ],
+      [
+        128000,
+        192000
+      ]
+    ],
+    "sr": 2000,
+    "floor_db": -100.0,
+    "eps": 1e-20,
+    "dtype": "float16",
+    "math": "from native-rate mono: decimate by max(1, sr // (4 x band top)), 4th-order Butterworth band-pass run forward and back, square, resample to 2 kHz, clamp at eps, 10 log10 (power relative to full scale), floor",
+    "top_hz": "min(band top, 0.98 x Nyquist of the rate the band is filtered at)",
+    "missing": "NaN when band bottom >= native Nyquist or top <= 1.05 x bottom"
+  },
+  "nb": {
+    "bin_hz": 1000,
+    "max_hz": 192000,
+    "frame_s": 0.001,
+    "lag_s": [
+      0.002,
+      0.5
+    ],
+    "layout": "recordings x 3 x 191 float32: bin centre Hz, mean dB, modulation score; NaN past the recording's Nyquist"
+  },
+  "budget": {
+    "ms_per_sample": 20.45,
+    "days_30": 5.77,
+    "days_20": 3.85,
+    "epoch_cap": 20
+  }
+}

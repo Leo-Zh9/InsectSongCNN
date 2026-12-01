@@ -1,22 +1,30 @@
 """Turn every eligible recording into spectrogram shards on disk.
 
-For each recording: stream the first 60 s from its URL, decode to mono 44.1 kHz,
-cut 5 s windows, and store per window a dB spectrogram, loudness statistics and
-a pulse envelope, plus one background spectrum per recording. Audio is never
+For each recording: stream the first 60 s from its URL, decode it once into mono at
+44.1 kHz and mono at its native rate, cut 5 s windows, and store per window a dB
+spectrogram, loudness statistics, a pulse envelope and eight octave-band power traces,
+plus a background spectrum and a 1 kHz band profile per recording. Audio is never
 written to disk. Ten recordings make one shard:
 
-    spec_NNN.npy  float16, windows x F x T   dB spectrograms
-    env_NNN.npy   float16, windows x 10000   envelope at 2 kHz
-    bg_NNN.npy    float16, recordings x F    per-recording background (dB)
+    spec_NNNNN.npy  float16, windows x F x T        dB spectrograms (44.1 kHz)
+    env_NNNNN.npy   float16, windows x 10000        envelope above 2 kHz at 2 kHz
+    oenv_NNNNN.npy  float16, windows x 8 x 10000    octave-band power (dB) at 2 kHz, native
+                                                    rate; NaN where the band is missing
+    bg_NNNNN.npy    float16, recordings x F         per-recording background (dB)
+    nb_NNNNN.npy    float32, recordings x 3 x 191   1 kHz bands: centre Hz, mean dB,
+                                                    modulation score; NaN past Nyquist
 
-data/clips.csv indexes every window; data/prepare_failures.csv lists recordings
-that could not be read. A rerun resumes where the last one stopped. Run from the
-repo root:
+data/clips.csv indexes every window; data/decoded.csv has one row per recording with
+its sample counts and the SHA-256 of both decoded signals (the first 60 s as decoded,
+not the source file); data/prepare_failures.csv lists recordings that could not be
+read. MP3s are skipped. A rerun resumes where the last one stopped, and only with the
+same code and settings. The settings must match config.json. Run from the repo root:
 
-    uv run python data/prepare_data.py --w 512 --h 128
+    uv run python data/prepare_data.py --w 256 --h 64
 """
 import argparse
 import csv
+import hashlib
 import io
 import json
 import os
@@ -24,15 +32,20 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import butter, get_window, resample_poly, sosfiltfilt
+import scipy
+from scipy.signal import butter, get_window, resample_poly, sosfiltfilt, stft
 
 HERE = Path(__file__).resolve().parent
 RECORDS = HERE / "records.csv"
+CONFIG = HERE.parent / "config.json"
+SCHEMA = 2
 
 SR = 44_100
 WINDOW_S = 5
@@ -48,14 +61,31 @@ WORKERS = 4
 NET_TIMEOUT_S = 60       # ffmpeg gives up if the server sends nothing for this long
 RECORDING_TIMEOUT_S = 600  # hard limit on one whole download and decode
 LENGTH_TOLERANCE_S = 1.0
+DUAL_TOLERANCE_S = 0.01  # the two decoder outputs must cover the same time
+SKIP_FORMATS = ("audio/mpeg",)   # MP3 cuts the top band by encoder, a recorder cue (P1)
+BG = "median"
+CLIP_LEVEL = 0.999       # a native sample at or above this magnitude counts as clipped
+GB_MARGIN = 2.0          # stop this far before --max-gb, not after passing it
 
-PERMANENT = {"http_404", "decode_error", "too_short"}
-TRANSIENT = {"timeout", "connection_reset", "length_mismatch", "http_error"}
+# Octave bands from native-rate audio (step 5 representation checks, C1 and C4).
+OCT_BANDS = [(1000 * 2 ** k, 2000 * 2 ** k) for k in range(7)] + [(128_000, 192_000)]
+OCT_FLOOR_DB = -100.0
+OCT_EPS = 1e-20          # resampling can ring below zero; clamp before the log
+NB_MAX_HZ = 192_000
+NB_BINS = 191            # 1 kHz bins from 1 kHz to below 192 kHz
+NB_LAG_S = (0.002, 0.5)
+
+# A decode error was a network failure in 8 of 8 pilot cases, so it gets one retry.
+PERMANENT = {"http_404", "too_short"}
+TRANSIENT = {"timeout", "connection_reset", "length_mismatch", "http_error", "decode_error"}
 
 CLIP_COLUMNS = ["clip_id", "recording_id", "shard", "index", "start_s", "bg_index",
                 "native_sr", "native_channels", "p5_db", "med_db", "p95_db",
-                "digital_silence_frac"]
-FAIL_COLUMNS = ["recording_id", "reason", "attempts"]
+                "digital_silence_frac", "excess_p99_db", "clip_frac"]
+DECODED_COLUMNS = ["recording_id", "shard", "bg_index", "native_sr", "native_channels",
+                   "n_samples_native", "n_samples_44k", "decoded_s",
+                   "sha256_native", "sha256_44k"]
+FAIL_COLUMNS = ["recording_id", "reason", "attempts", "detail"]
 STREAM_INFO = re.compile(r"Stream #0:\d+.*?: Audio: [^,]+, (\d+) Hz, ([^,\n]+)")
 CHANNEL_NAMES = {"mono": 1, "stereo": 2}
 
@@ -64,9 +94,36 @@ class Failure(Exception):
     def __init__(self, reason, detail=""):
         super().__init__(f"{reason}: {detail}")
         self.reason = reason
+        self.detail = " ".join(str(detail).split())[-200:]
 
 
 # ---------- audio ----------
+
+def ffmpeg_failure(err):
+    """Name an ffmpeg failure from its stderr."""
+    if "404" in err:
+        return Failure("http_404")
+    if re.search(r"Server returned [45]\d\d", err):
+        return Failure("http_error", err[-200:])
+    if re.search(r"timed out|Operation timed out", err, re.IGNORECASE):
+        return Failure("timeout", err[-200:])
+    if re.search(r"Connection reset|reset by peer|End of file|I/O error|resolve|"
+                 r"Network is unreachable|Connection refused", err, re.IGNORECASE):
+        return Failure("connection_reset", err[-200:])
+    return Failure("decode_error", err[-200:])
+
+
+def stream_info(err):
+    m = STREAM_INFO.search(err)
+    if not m:
+        raise Failure("decode_error", "no audio stream")
+    layout = m.group(2).strip()
+    channels = CHANNEL_NAMES.get(layout)
+    if channels is None:
+        n = re.match(r"(\d+) channels", layout)
+        channels = int(n.group(1)) if n else 0
+    return int(m.group(1)), channels
+
 
 def decode(url):
     """Stream up to MAX_S of a recording as mono float32 at SR. Returns (audio, native_sr, channels)."""
@@ -78,26 +135,63 @@ def decode(url):
         raise Failure("timeout", f"over {RECORDING_TIMEOUT_S} s")
     err = p.stderr.decode("utf-8", "replace")
     if p.returncode != 0:
-        if "404" in err:
-            raise Failure("http_404")
-        if re.search(r"Server returned [45]\d\d", err):
-            raise Failure("http_error", err[-200:])
-        if re.search(r"timed out|Operation timed out", err, re.IGNORECASE):
-            raise Failure("timeout")
-        if re.search(r"Connection reset|reset by peer|End of file|I/O error|resolve|"
-                     r"Network is unreachable|Connection refused", err, re.IGNORECASE):
-            raise Failure("connection_reset", err[-200:])
-        raise Failure("decode_error", err[-200:])
-    m = STREAM_INFO.search(err)
-    if not m:
-        raise Failure("decode_error", "no audio stream")
-    layout = m.group(2).strip()
-    channels = CHANNEL_NAMES.get(layout)
-    if channels is None:
-        n = re.match(r"(\d+) channels", layout)
-        channels = int(n.group(1)) if n else 0
-    audio = np.frombuffer(p.stdout, dtype="<f4")
-    return audio, int(m.group(1)), channels
+        raise ffmpeg_failure(err)
+    native_sr, channels = stream_info(err)
+    return np.frombuffer(p.stdout, dtype="<f4"), native_sr, channels
+
+
+def decode_dual(url):
+    """One ffmpeg per URL with two outputs: mono at SR (exactly as decode) and mono at the
+    native rate. All three pipes are drained in threads so neither output can block the
+    other. Returns (audio_44k, audio_native, native_sr, channels)."""
+    r3, w3 = os.pipe()     # the child sees this pipe under the same fd number
+    cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-rw_timeout", str(NET_TIMEOUT_S * 1_000_000),
+           "-t", str(MAX_S), "-i", url,
+           "-map", "0:a:0", "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1",
+           "-map", "0:a:0", "-ac", "1", "-f", "f32le", f"pipe:{w3}"]
+    try:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, pass_fds=(w3,))
+    except BaseException:
+        os.close(r3)
+        raise
+    finally:
+        os.close(w3)
+    bufs = {}
+
+    def drain(name, f):
+        bufs[name] = f.read()
+
+    with os.fdopen(r3, "rb") as f3:
+        threads = [threading.Thread(target=drain, args=("a", p.stdout), daemon=True),
+                   threading.Thread(target=drain, args=("n", f3), daemon=True),
+                   threading.Thread(target=drain, args=("e", p.stderr), daemon=True)]
+        for t in threads:
+            t.start()
+        try:
+            p.wait(timeout=RECORDING_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+            raise Failure("timeout", f"over {RECORDING_TIMEOUT_S} s")
+        finally:
+            for t in threads:
+                t.join(timeout=30)
+    if any(t.is_alive() for t in threads):
+        raise Failure("decode_error", "an output pipe did not close")
+    err = bufs["e"].decode("utf-8", "replace")
+    if p.returncode != 0:
+        raise ffmpeg_failure(err)
+    native_sr, channels = stream_info(err)
+    a = np.frombuffer(bufs["a"], dtype="<f4")
+    n = np.frombuffer(bufs["n"], dtype="<f4")
+    if abs(len(a) / SR - len(n) / native_sr) > DUAL_TOLERANCE_S:
+        raise Failure("length_mismatch", f"44.1 kHz output {len(a) / SR:.3f} s, "
+                      f"native output {len(n) / native_sr:.3f} s")
+    return a, n, native_sr, channels
+
+
+def sha256(audio):
+    return hashlib.sha256(np.ascontiguousarray(audio, dtype="<f4").tobytes()).hexdigest()
 
 
 def check_length(audio, duration_s):
@@ -172,15 +266,127 @@ def features(audio, spec):
     return specs, np.stack(envs), bg, stats
 
 
+def octave_missing(native_sr):
+    """Which of the 8 octave bands a recording at this native rate cannot have."""
+    return np.array([band_top(lo, hi, native_sr) is None for lo, hi in OCT_BANDS])
+
+
+def band_top(lo, hi, sr):
+    """The band's filter rate and top edge, or None when the band is missing: it starts at
+    or above Nyquist, or Nyquist leaves too little of it for a band-pass."""
+    if lo >= sr / 2:
+        return None
+    d = max(1, int(sr // (4 * hi)))
+    rate = Fraction(sr, d)
+    top = min(hi, 0.98 * float(rate) / 2)
+    return None if top <= 1.05 * lo else (d, rate, top)
+
+
+def octave_envelopes(x, sr, n_win):
+    """n_win x 8 x ENV_LEN float16 dB. Each band is band-passed (4th-order Butterworth,
+    forward and back), squared, and resampled to ENV_SR by resample_poly. Power is
+    relative to full scale, clamped at OCT_EPS before the log (resampling can ring
+    negative) and floored at OCT_FLOOR_DB. Missing bands are NaN; a band cut by Nyquist
+    keeps what exists below 0.98 x Nyquist. Low bands are filtered after decimating by
+    sr // (4 x band top), so a 1-2 kHz band at 384 kHz costs no more than at 8 kHz."""
+    n_out = n_win * ENV_LEN
+    out = np.full((len(OCT_BANDS), n_out), np.nan, dtype=np.float32)
+    x = np.asarray(x, dtype=np.float64)
+    dec = {}
+    for b, (lo, hi) in enumerate(OCT_BANDS):
+        t = band_top(lo, hi, sr)
+        if t is None:
+            continue
+        d, rate, top = t
+        if d not in dec:
+            dec[d] = x if d == 1 else resample_poly(x, 1, d)
+        sos = butter(4, [lo, top], btype="bandpass", fs=float(rate), output="sos")
+        y = sosfiltfilt(sos, dec[d])
+        ratio = Fraction(ENV_SR) / rate
+        pw = resample_poly(y * y, ratio.numerator, ratio.denominator)[:n_out]
+        pw = np.pad(pw, (0, n_out - len(pw)))
+        out[b] = np.maximum(10 * np.log10(np.maximum(pw, OCT_EPS)), OCT_FLOOR_DB)
+    return out.reshape(len(OCT_BANDS), n_win, ENV_LEN).transpose(1, 0, 2).astype(np.float16)
+
+
+def autocorr(e):
+    e = e - e.mean()
+    n = len(e)
+    spec = np.fft.rfft(e, 2 * n)
+    ac = np.fft.irfft(np.abs(spec) ** 2)[:n]
+    return ac / ac[0] if ac[0] > 0 else np.zeros(n)
+
+
+def local_peaks(ac, lo, hi):
+    k = np.arange(max(lo, 1), min(hi, len(ac) - 1))
+    return k[(ac[k] > ac[k - 1]) & (ac[k] >= ac[k + 1])]
+
+
+def band_profile(x, sr):
+    """NB_BINS x 3 float32 per recording: for each ~1 kHz band from 1 kHz up to Nyquist (at
+    most NB_MAX_HZ), its centre Hz, mean power (dB) and modulation score (the largest
+    autocorrelation peak of the band's power at 2-500 ms lags), from ~1 ms STFT frames over
+    the whole decoded audio. Rows past the recording's Nyquist are NaN."""
+    n = int(sr // 1000)
+    hop = max(1, int(round(sr / 1000)))
+    f, _, Z = stft(np.asarray(x, dtype=np.float64), fs=sr, nperseg=n, noverlap=n - hop,
+                   boundary=None, padded=False)
+    P = np.abs(Z) ** 2
+    fr = sr / hop
+    keep = (f >= 1000) & (f < min(sr / 2, NB_MAX_HZ))
+    f, P = f[keep], P[keep]
+    lo, hi = int(NB_LAG_S[0] * fr), int(NB_LAG_S[1] * fr)
+    score = np.zeros(len(f))
+    for i in range(len(f)):
+        ac = autocorr(P[i])
+        pk = local_peaks(ac, lo, hi + 1)
+        score[i] = float(ac[pk].max()) if len(pk) else 0.0
+    mean_db = 10 * np.log10(np.maximum(P.mean(axis=1), 1e-30))
+    out = np.full((3, NB_BINS), np.nan, dtype=np.float32)
+    out[:, :len(f)] = np.stack([f, mean_db, score])
+    return out
+
+
+def excess_p99(spec_db, bg_db, band):
+    """The song rule's statistic, R3: per frame, the loudest bin above BAND_HZ minus the
+    recording's background, smoothed over 3 frames; then the 99th percentile over the
+    window. Computed from the float16 values as stored, so it can be recomputed exactly
+    from disk, and as the pilot fitted theta on."""
+    ex = (spec_db.astype(np.float64) - bg_db.astype(np.float64)[:, None])[band].max(axis=0)
+    return float(np.percentile(np.convolve(ex, np.ones(3) / 3, "same"), 99))
+
+
+def clip_fracs(native, sr, n_win):
+    """Per window, the share of native-rate samples at full scale."""
+    per = WINDOW_S * sr
+    return [float(np.mean(np.abs(native[i * per:(i + 1) * per]) >= CLIP_LEVEL))
+            if len(native[i * per:(i + 1) * per]) else 0.0 for i in range(n_win)]
+
+
+def featurise(row, audio, native, native_sr, channels, spec):
+    """Everything stored for one decoded recording."""
+    specs, envs, bg, stats = features(audio, spec)
+    specs, bg = specs.astype(np.float16), bg.astype(np.float16)
+    n_win = len(specs)
+    clips = clip_fracs(native, native_sr, n_win)
+    for i, st in enumerate(stats):
+        st["excess_p99_db"] = excess_p99(specs[i], bg, spec.band)
+        st["clip_frac"] = clips[i]
+    return {"row": row, "native_sr": native_sr, "channels": channels,
+            "spec": specs, "env": envs.astype(np.float16), "bg": bg,
+            "oenv": octave_envelopes(native, native_sr, n_win),
+            "nb": band_profile(native, native_sr), "stats": stats,
+            "decoded": {"n_samples_native": len(native), "n_samples_44k": len(audio),
+                        "decoded_s": f"{len(audio) / SR:.4f}",
+                        "sha256_native": sha256(native), "sha256_44k": sha256(audio)}}
+
+
 def process(row, spec):
     """Download and featurise one recording. Returns a result dict or a Failure."""
     try:
-        audio, native_sr, channels = decode(row["audio_url"])
+        audio, native, native_sr, channels = decode_dual(row["audio_url"])
         check_length(audio, row["duration_s"])
-        specs, envs, bg, stats = features(audio, spec)
-        return {"row": row, "native_sr": native_sr, "channels": channels,
-                "spec": specs.astype(np.float16), "env": envs.astype(np.float16),
-                "bg": bg.astype(np.float16), "stats": stats}
+        return featurise(row, audio, native, native_sr, channels, spec)
     except Failure as f:
         return f
     except Exception as e:   # a bad file must not stop the run at the same place every rerun
@@ -206,8 +412,12 @@ def save_atomic(path, arr):
     os.replace(tmp, path)
 
 
+KINDS = ("spec", "env", "oenv", "bg", "nb")   # per window: spec, env, oenv; per recording: bg, nb
+SHARD_FILE = re.compile(r"(spec|env|oenv|bg|nb)_(\d+)\.npy")
+
+
 def shard_paths(out, k):
-    return [out / f"{kind}_{k:05d}.npy" for kind in ("spec", "env", "bg")]
+    return [out / f"{kind}_{k:05d}.npy" for kind in KINDS]
 
 
 def read_csv(path):
@@ -228,81 +438,135 @@ def write_csv_atomic(path, columns, rows):
     os.replace(tmp, path)
 
 
-def recover(out, clips_path):
-    """Bring the shard folder and clips.csv back to a consistent state after a crash.
+def read_appended(path):
+    """Rows of an append-only CSV, dropping a half-written last line."""
+    if not path.exists():
+        return []
+    with open(path, newline="") as f:
+        text = f.read()
+    if text and not text.endswith("\n"):
+        text = text[:text.rfind("\n") + 1]
+    return list(csv.DictReader(text.splitlines()))
 
-    clips.csv is the source of truth: a shard exists only if clips.csv lists all of
-    its windows. Returns the clips rows that survive."""
+
+def recover(out, clips_path, decoded_path):
+    """Bring the shard folder, clips.csv and decoded.csv back to a consistent state after
+    a crash.
+
+    A shard is written in this order: its five arrays, then its decoded.csv rows, then its
+    clips.csv rows. clips.csv is the source of truth: a shard exists only if clips.csv lists
+    all of its windows and decoded.csv lists all of its recordings. Anything else is
+    removed and the shard is redone. Returns (clips rows, decoded rows) that survive."""
     for p in out.glob("*.tmp.npy"):
         p.unlink()
-    if clips_path.with_suffix(".tmp").exists():
-        clips_path.with_suffix(".tmp").unlink()
-    rows = []
-    if clips_path.exists():
-        with open(clips_path, newline="") as f:
-            text = f.read()
-        if text and not text.endswith("\n"):
-            text = text[:text.rfind("\n") + 1]   # drop a half-written last line
-        rows = list(csv.DictReader(text.splitlines()))
-        # A crash during the append can leave only part of the last shard listed.
-        if rows:
-            last = max(int(r["shard"]) for r in rows)
-            listed = sum(int(r["shard"]) == last for r in rows)
-            spec_path = shard_paths(out, last)[0]
-            n = np.load(spec_path, mmap_mode="r").shape[0] if spec_path.exists() else -1
-            if listed != n:
-                print(f"recover: shard {last} has {n} windows but clips.csv lists {listed}; removing it")
-                rows = [r for r in rows if int(r["shard"]) != last]
-        write_csv_atomic(clips_path, CLIP_COLUMNS, rows)
+    for path in (clips_path, decoded_path):
+        if path.with_suffix(".tmp").exists():
+            path.with_suffix(".tmp").unlink()
+    rows = read_appended(clips_path)
+    decoded = read_appended(decoded_path)
+    # A crash during the clips append can leave only part of the last shard listed.
+    if rows:
+        last = max(int(r["shard"]) for r in rows)
+        listed = sum(int(r["shard"]) == last for r in rows)
+        paths = dict(zip(KINDS, shard_paths(out, last)))
+        n = {kind: np.load(paths[kind], mmap_mode="r").shape[0] if paths[kind].exists() else -1
+             for kind in KINDS}
+        n_rec = len({r["recording_id"] for r in rows if int(r["shard"]) == last})
+        if not (n["spec"] == n["env"] == n["oenv"] == listed and n["bg"] == n["nb"] == n_rec):
+            print(f"recover: shard {last} arrays {n} do not match clips.csv "
+                  f"({listed} windows, {n_rec} recordings); removing it")
+            rows = [r for r in rows if int(r["shard"]) != last]
+    # Every listed recording needs its decoded row (written before its clips rows).
+    have = {(d["recording_id"], d["shard"]) for d in decoded}
+    bad = {r["shard"] for r in rows if (r["recording_id"], r["shard"]) not in have}
+    if bad:
+        print(f"recover: shards {sorted(bad, key=int)} have no decoded.csv rows; removing them")
+        rows = [r for r in rows if r["shard"] not in bad]
     listed = {int(r["shard"]) for r in rows}
+    kept_ids = {(r["recording_id"], r["shard"]) for r in rows}
+    n_dec = len(decoded)
+    decoded = [d for d in decoded if (d["recording_id"], d["shard"]) in kept_ids]
+    if len(decoded) != n_dec:
+        print(f"recover: dropping {n_dec - len(decoded)} decoded.csv rows of unlisted shards")
+    if clips_path.exists():
+        write_csv_atomic(clips_path, CLIP_COLUMNS, rows)
+    if decoded_path.exists():
+        write_csv_atomic(decoded_path, DECODED_COLUMNS, decoded)
     for p in out.glob("*_*.npy"):
-        m = re.fullmatch(r"(spec|env|bg)_(\d+)\.npy", p.name)
+        m = SHARD_FILE.fullmatch(p.name)
         if m and int(m.group(2)) not in listed:
             print(f"recover: removing unlisted {p.name}")
             p.unlink()
-    return rows
+    return rows, decoded
 
 
-def verify_shard(out, k, spec, n_windows, n_rec, bg_index):
-    s, e, b = (np.load(p, mmap_mode="r") for p in shard_paths(out, k))
-    assert s.shape == (n_windows, spec.f, spec.t), s.shape
-    assert e.shape == (n_windows, ENV_LEN), e.shape
+def verify_shard(out, k, spec, rows, n_rec):
+    """Re-read a shard just written and check shapes, ranges and where NaN may appear."""
+    s, e, o, b, nb = (np.load(p, mmap_mode="r") for p in shard_paths(out, k))
+    n = len(rows)
+    assert s.shape == (n, spec.f, spec.t), s.shape
+    assert e.shape == (n, ENV_LEN), e.shape
+    assert o.shape == (n, len(OCT_BANDS), ENV_LEN) and o.dtype == np.float16, o.shape
     assert b.shape == (n_rec, spec.f), b.shape
+    assert nb.shape == (n_rec, 3, NB_BINS), nb.shape
     for a in (s, e, b):
         assert np.isfinite(a).all(), "NaN or Inf in shard"
     assert s.min() >= FLOOR_DB and s.max() <= 40, (float(s.min()), float(s.max()))
     assert b.min() >= FLOOR_DB and b.max() <= 40
     assert np.abs(e).max() <= 10
-    assert all(0 <= i < n_rec for i in bg_index)
+    assert all(0 <= int(r["bg_index"]) < n_rec for r in rows)
+    o = np.asarray(o)
+    for i, r in enumerate(rows):
+        missing = octave_missing(int(r["native_sr"]))
+        nan = np.isnan(o[i])
+        assert (nan.all(axis=1) == missing).all() and not nan[~missing].any(), \
+            f"{r['clip_id']}: NaN outside the missing bands"
+        live = o[i][~missing].astype(np.float32)
+        assert live.min() >= OCT_FLOOR_DB and live.max() <= 40, (float(live.min()), float(live.max()))
+    assert np.isfinite(np.asarray(nb)[:, :, 0]).any(axis=1).all(), "a recording with no nb band"
 
 
-def write_shard(out, clips_path, k, results, spec):
-    specs = np.concatenate([r["spec"] for r in results])
-    envs = np.concatenate([r["env"] for r in results])
-    bgs = np.stack([r["bg"] for r in results])
-    rows = []
+def fmt(key, v):
+    return f"{v:.4f}" if key in ("digital_silence_frac", "excess_p99_db") else \
+        f"{v:.6f}" if key == "clip_frac" else f"{v:.2f}"
+
+
+def append_rows(path, columns, rows):
+    new_file = not path.exists() or path.stat().st_size == 0
+    with open(path, "a", newline="") as f:
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=columns)
+        if new_file:
+            w.writeheader()
+        w.writerows(rows)
+        f.write(buf.getvalue())   # one write, so a crash leaves at most one partial line
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def write_shard(out, clips_path, decoded_path, k, results, spec):
+    arrays = {"spec": np.concatenate([r["spec"] for r in results]),
+              "env": np.concatenate([r["env"] for r in results]),
+              "oenv": np.concatenate([r["oenv"] for r in results]),
+              "bg": np.stack([r["bg"] for r in results]),
+              "nb": np.stack([r["nb"] for r in results])}
+    rows, decoded = [], []
     for bg_i, r in enumerate(results):
         rid = r["row"]["recording_id"]
+        decoded.append({"recording_id": rid, "shard": k, "bg_index": bg_i,
+                        "native_sr": r["native_sr"], "native_channels": r["channels"],
+                        **r["decoded"]})
         for w, st in enumerate(r["stats"]):
             rows.append({"clip_id": f"{rid}_{w:02d}", "recording_id": rid, "shard": k,
                          "index": len(rows), "start_s": w * WINDOW_S, "bg_index": bg_i,
                          "native_sr": r["native_sr"], "native_channels": r["channels"],
-                         **{key: f"{v:.2f}" if key != "digital_silence_frac" else f"{v:.4f}"
-                            for key, v in st.items()}})
-    for path, arr in zip(shard_paths(out, k), (specs, envs, bgs)):
-        save_atomic(path, arr)
+                         **{key: fmt(key, v) for key, v in st.items()}})
+    for path, kind in zip(shard_paths(out, k), KINDS):
+        save_atomic(path, arrays[kind])
     fsync_dir(out)
-    verify_shard(out, k, spec, len(rows), len(results), [r["bg_index"] for r in rows])
-    new_file = not clips_path.exists() or clips_path.stat().st_size == 0
-    with open(clips_path, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=CLIP_COLUMNS)
-        if new_file:
-            w.writeheader()
-        buf = io.StringIO()
-        csv.DictWriter(buf, fieldnames=CLIP_COLUMNS).writerows(rows)
-        f.write(buf.getvalue())   # one write, so a crash leaves at most one partial line
-        f.flush()
-        os.fsync(f.fileno())
+    verify_shard(out, k, spec, rows, len(results))
+    append_rows(decoded_path, DECODED_COLUMNS, decoded)
+    append_rows(clips_path, CLIP_COLUMNS, rows)
     return len(rows)
 
 
@@ -321,16 +585,53 @@ def git_commit():
         return "unknown"
 
 
-def check_config(out, spec):
-    cfg = {"SR": SR, "W": spec.w, "H": spec.h, "F": spec.f, "T": spec.t,
-           "window_s": WINDOW_S, "max_s": MAX_S, "floor_db": FLOOR_DB, "band_hz": BAND_HZ,
-           "env_sr": ENV_SR, "batch_size": BATCH}
+def ffmpeg_version():
+    try:
+        return subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout.split("\n")[0]
+    except OSError:
+        return "missing"
+
+
+def settings(spec):
+    """Everything that decides what lands on disk. A folder resumes only if all of it,
+    including this file's own hash, is unchanged."""
+    return {"schema": SCHEMA, "SR": SR, "W": spec.w, "H": spec.h, "F": spec.f, "T": spec.t,
+            "window_s": WINDOW_S, "max_s": MAX_S, "floor_db": FLOOR_DB, "band_hz": BAND_HZ,
+            "env_sr": ENV_SR, "batch_size": BATCH, "spec_dtype": "float16",
+            "skip_formats": list(SKIP_FORMATS), "bg": BG,
+            "octave": {"bands_hz": [list(b) for b in OCT_BANDS], "sr": ENV_SR,
+                       "floor_db": OCT_FLOOR_DB, "eps": OCT_EPS},
+            "nb": {"max_hz": NB_MAX_HZ, "bins": NB_BINS, "lag_s": list(NB_LAG_S)},
+            "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "ffmpeg": ffmpeg_version(), "numpy": np.__version__, "scipy": scipy.__version__}
+
+
+def config_mismatch(cfg, config_path=CONFIG):
+    """Keys where this code disagrees with config.json (the committed spec)."""
+    want = json.loads(Path(config_path).read_text())
+    keys = ["SR", "W", "H", "F", "T", "window_s", "max_s", "floor_db", "band_hz", "env_sr",
+            "batch_size", "spec_dtype", "skip_formats", "bg"]
+    bad = [k for k in keys if want.get(k) != cfg[k]]
+    for k in ("bands_hz", "sr", "floor_db", "eps"):
+        if want["octave"].get(k) != cfg["octave"][k]:
+            bad.append(f"octave.{k}")
+    if want["nb"].get("max_hz") != NB_MAX_HZ or want["nb"].get("lag_s") != list(NB_LAG_S):
+        bad.append("nb")
+    return bad
+
+
+def check_config(out, spec, config_path=CONFIG):
+    cfg = settings(spec)
+    bad = config_mismatch(cfg, config_path)
+    if bad:
+        sys.exit(f"settings differ from {config_path.name} on {bad}")
     path = out / "run_config.json"
     if path.exists():
         old = json.loads(path.read_text())
         old_cmp = {k: v for k, v in old.items() if k != "commit"}
         if old_cmp != cfg:
-            sys.exit(f"{out} was made with different settings: {old_cmp}; use another --out")
+            diff = sorted(k for k in set(old_cmp) | set(cfg) if old_cmp.get(k) != cfg.get(k))
+            sys.exit(f"{out} was made with different code or settings ({diff}); use another --out")
     else:
         path.write_text(json.dumps({**cfg, "commit": git_commit()}, indent=2) + "\n")
 
@@ -343,6 +644,7 @@ def main():
     ap.add_argument("--h", type=int, required=True, help="STFT hop in samples")
     ap.add_argument("--out", type=Path, default=HERE / "spectrograms")
     ap.add_argument("--clips", type=Path, default=HERE / "clips.csv")
+    ap.add_argument("--decoded", type=Path, default=HERE / "decoded.csv")
     ap.add_argument("--failures", type=Path, default=HERE / "prepare_failures.csv")
     ap.add_argument("--ids", type=Path, help="file with one recording_id per line (default: all eligible)")
     ap.add_argument("--max-gb", type=float, default=150.0, help="stop before the output folder passes this")
@@ -355,15 +657,18 @@ def main():
 
     with open(RECORDS, newline="", encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["eligible"] == "True"]
+    n_skip = sum(r["audio_format"] in SKIP_FORMATS for r in rows)
+    rows = [r for r in rows if r["audio_format"] not in SKIP_FORMATS]
+    print(f"skipping {n_skip} eligible recordings in {', '.join(SKIP_FORMATS)}")
     if args.ids:
         wanted = [l.strip() for l in args.ids.read_text().splitlines() if l.strip()]
         by_id = {r["recording_id"]: r for r in rows}
         missing = [i for i in wanted if i not in by_id]
         if missing:
-            sys.exit(f"--ids lists {len(missing)} recordings that are not eligible, e.g. {missing[:3]}")
+            sys.exit(f"--ids lists {len(missing)} recordings that are not eligible or are skipped formats, e.g. {missing[:3]}")
         rows = [by_id[i] for i in wanted]
 
-    clips = recover(args.out, args.clips)
+    clips, _ = recover(args.out, args.clips, args.decoded)
     done = {r["recording_id"] for r in clips}
     failures = {r["recording_id"]: r for r in read_csv(args.failures)}
     wanted_ids = {r["recording_id"] for r in rows}
@@ -396,15 +701,16 @@ def main():
                 rid = row["recording_id"]
                 if isinstance(r, Failure):
                     prev = int(failures.get(rid, {}).get("attempts", 0))
-                    failures[rid] = {"recording_id": rid, "reason": r.reason, "attempts": prev + 1}
+                    failures[rid] = {"recording_id": rid, "reason": r.reason,
+                                     "attempts": prev + 1, "detail": r.detail}
                 else:
                     failures.pop(rid, None)
             if good:
-                if folder_gb(args.out) > args.max_gb:
-                    sys.exit(f"stopped: {args.out} is over {args.max_gb} GB")
+                if folder_gb(args.out) + GB_MARGIN > args.max_gb:
+                    sys.exit(f"stopped: {args.out} is within {GB_MARGIN} GB of {args.max_gb} GB")
                 if shutil.disk_usage(args.out).free / 1e9 < args.min_free_gb:
                     sys.exit(f"stopped: less than {args.min_free_gb} GB free on disk")
-                n_windows += write_shard(args.out, args.clips, next_shard, good, spec)
+                n_windows += write_shard(args.out, args.clips, args.decoded, next_shard, good, spec)
                 next_shard += 1
                 n_done += len(good)
             write_csv_atomic(args.failures, FAIL_COLUMNS,
