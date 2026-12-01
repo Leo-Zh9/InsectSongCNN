@@ -1,0 +1,2322 @@
+{
+ "C1": {
+  "max_bg_abs": 0.03125,
+  "max_env_abs": 0,
+  "max_p999_abs_db": 0,
+  "pass": true,
+  "recordings": 199,
+  "source_changed": [
+   "XC866913"
+  ],
+  "window_count_mismatch": 0
+ },
+ "C2": {
+  "base_s_per_recording": 0.16749,
+  "extra_s_per_recording": 1.16402,
+  "projected_extra_hours": 1.082942773611111,
+  "step5_wall_s_per_recording": 12.6,
+  "stream_wall_s_per_recording": 14.9835
+ },
+ "C3": {
+  "continuous": {
+   "flagged_right": 0,
+   "n": 4,
+   "right": 0,
+   "weighted": {
+    "flagged_right": 0.0,
+    "right": 0.0,
+    "wrong": 1.0
+   },
+   "wrong": 4
+  },
+  "per_recording": {
+   "XC1019064": {
+    "blind": [
+     8.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC1019064_01",
+    "finder": [
+     41500.0,
+     48500.0,
+     45000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1021330": {
+    "blind": [
+     2.0,
+     24.0,
+     [
+      "broadband",
+      "truncated",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC1021330_01",
+    "finder": [
+     12500.0,
+     22500.0,
+     20000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1026378": {
+    "blind": [
+     4.0,
+     23.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC1026378_00",
+    "finder": [
+     5500.0,
+     21500.0,
+     7000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC1026506": {
+    "blind": [
+     5.0,
+     23.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC1026506_00",
+    "finder": [
+     500.0,
+     1500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1052219": {
+    "blind": [
+     7.0,
+     11.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC1052219_01",
+    "finder": [
+     6500.0,
+     10500.0,
+     7000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC1101017": {
+    "blind": [
+     4.0,
+     7.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC1101017_01",
+    "finder": [
+     3500.0,
+     6500.0,
+     6000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC1101020": {
+    "blind": [
+     3.0,
+     6.0,
+     []
+    ],
+    "clip_id": "XC1101020_00",
+    "finder": [
+     3500.0,
+     5500.0,
+     4000.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC1101535": {
+    "blind": [
+     3.0,
+     5.0,
+     []
+    ],
+    "clip_id": "XC1101535_10",
+    "finder": [
+     3509.0908203125,
+     5511.36376953125,
+     5011.36376953125,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1105410": {
+    "blind": [
+     2.0,
+     30.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC1105410_11",
+    "finder": [
+     500.0,
+     9500.0,
+     4000.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC1154650": {
+    "blind": [
+     9.0,
+     11.0,
+     []
+    ],
+    "clip_id": "XC1154650_11",
+    "finder": [
+     8500.0,
+     11500.0,
+     10000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1173674": {
+    "blind": [
+     10.0,
+     125.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC1173674_10",
+    "finder": [
+     16500.0,
+     29500.0,
+     25000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1174132": {
+    "blind": [
+     8.0,
+     50.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC1174132_01",
+    "finder": [
+     5500.0,
+     10500.0,
+     6000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1174155": {
+    "blind": [
+     5.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC1174155_01",
+    "finder": [
+     28500.0,
+     42500.0,
+     34000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1176262": {
+    "blind": [
+     null,
+     null,
+     [
+      "no_song"
+     ]
+    ],
+    "clip_id": "XC1176262_01",
+    "finder": [
+     19500.0,
+     20500.0,
+     20000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1176263": {
+    "blind": [
+     10.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC1176263_03",
+    "finder": [
+     500.0,
+     1500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC1186732": {
+    "blind": [
+     2.0,
+     4.0,
+     []
+    ],
+    "clip_id": "XC1186732_01",
+    "finder": [
+     2500.0,
+     5500.0,
+     3000.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC751614": {
+    "blind": [
+     3.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC751614_02",
+    "finder": [
+     1504.54541015625,
+     21547.7265625,
+     4009.0908203125,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC751693": {
+    "blind": [
+     2.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC751693_00",
+    "finder": [
+     4511.36376953125,
+     6513.63623046875,
+     6013.63623046875,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC751694": {
+    "blind": [
+     2.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC751694_00",
+    "finder": [
+     3509.0908203125,
+     21547.7265625,
+     9020.4541015625,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC751854": {
+    "blind": [
+     2.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC751854_05",
+    "finder": [
+     502.272705078125,
+     1502.272705078125,
+     1002.272705078125,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC752077": {
+    "blind": [
+     3.0,
+     5.0,
+     []
+    ],
+    "clip_id": "XC752077_08",
+    "finder": [
+     2506.818115234375,
+     5511.36376953125,
+     4009.0908203125,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC752086": {
+    "blind": [
+     1.0,
+     2.0,
+     []
+    ],
+    "clip_id": "XC752086_07",
+    "finder": [
+     502.272705078125,
+     2504.54541015625,
+     1002.272705078125,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC752088": {
+    "blind": [
+     1.0,
+     2.0,
+     []
+    ],
+    "clip_id": "XC752088_02",
+    "finder": [
+     502.272705078125,
+     3506.818115234375,
+     1002.272705078125,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC759375": {
+    "blind": [
+     6.0,
+     9.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC759375_06",
+    "finder": [
+     5500.0,
+     7500.0,
+     7000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC797743": {
+    "blind": [
+     1.0,
+     2.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC797743_02",
+    "finder": [
+     500.0,
+     2500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC819057": {
+    "blind": [
+     5.0,
+     7.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC819057_09",
+    "finder": [
+     5500.0,
+     7500.0,
+     7000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC822047": {
+    "blind": [
+     4.0,
+     5.0,
+     []
+    ],
+    "clip_id": "XC822047_08",
+    "finder": [
+     3500.0,
+     5500.0,
+     5000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC822554": {
+    "blind": [
+     2.0,
+     14.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC822554_06",
+    "finder": [
+     500.0,
+     5500.0,
+     4000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC822556": {
+    "blind": [
+     2.0,
+     16.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC822556_05",
+    "finder": [
+     1500.0,
+     3500.0,
+     3000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC845157": {
+    "blind": [
+     4.0,
+     20.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC845157_01",
+    "finder": [
+     10500.0,
+     20500.0,
+     16000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC848397": {
+    "blind": [
+     4.0,
+     6.0,
+     []
+    ],
+    "clip_id": "XC848397_09",
+    "finder": [
+     2500.0,
+     5500.0,
+     4000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC848635": {
+    "blind": [
+     7.0,
+     10.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC848635_01",
+    "finder": [
+     6500.0,
+     9500.0,
+     8000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC849219": {
+    "blind": [
+     15.0,
+     38.0,
+     []
+    ],
+    "clip_id": "XC849219_07",
+    "finder": [
+     19500.0,
+     42500.0,
+     31000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC853551": {
+    "blind": [
+     3.0,
+     25.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC853551_00",
+    "finder": [
+     500.0,
+     1500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC853552": {
+    "blind": [
+     4.0,
+     16.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC853552_07",
+    "finder": [
+     500.0,
+     1500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC853935": {
+    "blind": [
+     8.0,
+     70.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC853935_02",
+    "finder": [
+     24500.0,
+     35500.0,
+     31000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC860874": {
+    "blind": [
+     25.0,
+     45.0,
+     []
+    ],
+    "clip_id": "XC860874_06",
+    "finder": [
+     23500.0,
+     25500.0,
+     24000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC865135": {
+    "blind": [
+     4.0,
+     10.0,
+     []
+    ],
+    "clip_id": "XC865135_04",
+    "finder": [
+     3500.0,
+     9500.0,
+     6000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC865783": {
+    "blind": [
+     3.0,
+     24.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC865783_01",
+    "finder": [
+     1500.0,
+     19500.0,
+     4000.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC865784": {
+    "blind": [
+     3.0,
+     24.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC865784_00",
+    "finder": [
+     3500.0,
+     11500.0,
+     8000.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC866126": {
+    "blind": [
+     18.0,
+     38.0,
+     []
+    ],
+    "clip_id": "XC866126_03",
+    "finder": [
+     17500.0,
+     32500.0,
+     27000.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC867434": {
+    "blind": [
+     15.0,
+     40.0,
+     []
+    ],
+    "clip_id": "XC867434_02",
+    "finder": [
+     16500.0,
+     18500.0,
+     18000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC867435": {
+    "blind": [
+     12.0,
+     45.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC867435_00",
+    "finder": [
+     1500.0,
+     2500.0,
+     2000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC869318": {
+    "blind": [
+     9.0,
+     17.0,
+     []
+    ],
+    "clip_id": "XC869318_01",
+    "finder": [
+     9522.7275390625,
+     14531.818359375,
+     11025.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC869928": {
+    "blind": [
+     20.0,
+     55.0,
+     []
+    ],
+    "clip_id": "XC869928_02",
+    "finder": [
+     25500.0,
+     32500.0,
+     30000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC875169": {
+    "blind": [
+     1.0,
+     17.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC875169_07",
+    "finder": [
+     4511.36376953125,
+     12527.2724609375,
+     5011.36376953125,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC882489": {
+    "blind": [
+     3.0,
+     4.0,
+     []
+    ],
+    "clip_id": "XC882489_01",
+    "finder": [
+     1500.0,
+     5500.0,
+     2000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC885930": {
+    "blind": [
+     20.0,
+     48.0,
+     [
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC885930_04",
+    "finder": [
+     3500.0,
+     4500.0,
+     4000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC885932": {
+    "blind": [
+     15.0,
+     48.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC885932_02",
+    "finder": [
+     1500.0,
+     2500.0,
+     2000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC887310": {
+    "blind": [
+     3.0,
+     5.0,
+     []
+    ],
+    "clip_id": "XC887310_04",
+    "finder": [
+     2506.818115234375,
+     5511.36376953125,
+     3006.818115234375,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC894243": {
+    "blind": [
+     1.0,
+     3.0,
+     []
+    ],
+    "clip_id": "XC894243_07",
+    "finder": [
+     500.0,
+     2500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC907269": {
+    "blind": [
+     1.0,
+     48.0,
+     [
+      "broadband",
+      "truncated",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC907269_10",
+    "finder": [
+     21500.0,
+     22500.0,
+     22000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC907282": {
+    "blind": [
+     6.0,
+     48.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC907282_11",
+    "finder": [
+     7500.0,
+     12500.0,
+     10000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC907387": {
+    "blind": [
+     8.0,
+     50.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC907387_00",
+    "finder": [
+     6500.0,
+     11500.0,
+     7000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC907397": {
+    "blind": [
+     15.0,
+     50.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC907397_09",
+    "finder": [
+     6500.0,
+     9500.0,
+     8000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC907542": {
+    "blind": [
+     9.0,
+     12.0,
+     []
+    ],
+    "clip_id": "XC907542_03",
+    "finder": [
+     12500.0,
+     13500.0,
+     13000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC907691": {
+    "blind": [
+     6.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC907691_00",
+    "finder": [
+     4500.0,
+     29500.0,
+     6000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "flagged_right"
+   },
+   "XC907693": {
+    "blind": [
+     6.0,
+     40.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC907693_08",
+    "finder": [
+     5500.0,
+     10500.0,
+     10000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC907827": {
+    "blind": [
+     10.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC907827_09",
+    "finder": [
+     25500.0,
+     26500.0,
+     26000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC907828": {
+    "blind": [
+     10.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC907828_09",
+    "finder": [
+     15500.0,
+     19500.0,
+     17000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC908124": {
+    "blind": [
+     null,
+     null,
+     [
+      "no_song"
+     ]
+    ],
+    "clip_id": "XC908124_00",
+    "finder": [
+     34500.0,
+     36500.0,
+     35000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC908126": {
+    "blind": [
+     20.0,
+     48.0,
+     [
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC908126_09",
+    "finder": [
+     42500.0,
+     44500.0,
+     44000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC908194": {
+    "blind": [
+     5.0,
+     48.0,
+     [
+      "broadband",
+      "truncated",
+      "two_sources"
+     ]
+    ],
+    "clip_id": "XC908194_00",
+    "finder": [
+     1500.0,
+     3500.0,
+     3000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC912646": {
+    "blind": [
+     8.0,
+     40.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC912646_02",
+    "finder": [
+     500.0,
+     1500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC919064": {
+    "blind": [
+     8.0,
+     40.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC919064_04",
+    "finder": [
+     9500.0,
+     35500.0,
+     25000.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC920628": {
+    "blind": [
+     10.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC920628_00",
+    "finder": [
+     67500.0,
+     69500.0,
+     69000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC924417": {
+    "blind": [
+     5.0,
+     7.0,
+     []
+    ],
+    "clip_id": "XC924417_00",
+    "finder": [
+     4500.0,
+     7500.0,
+     6000.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC932855": {
+    "blind": [
+     10.0,
+     90.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC932855_07",
+    "finder": [
+     2500.0,
+     7500.0,
+     3000.0,
+     [
+      "broadband",
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC966989": {
+    "blind": [
+     10.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC966989_01",
+    "finder": [
+     34500.0,
+     61500.0,
+     51000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC967115": {
+    "blind": [
+     8.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC967115_00",
+    "finder": [
+     10500.0,
+     18500.0,
+     11000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC967180": {
+    "blind": [
+     3.0,
+     27.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC967180_09",
+    "finder": [
+     3500.0,
+     6500.0,
+     5000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC967481": {
+    "blind": [
+     3.0,
+     24.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC967481_09",
+    "finder": [
+     6500.0,
+     9500.0,
+     8000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC967520": {
+    "blind": [
+     1.0,
+     3.0,
+     []
+    ],
+    "clip_id": "XC967520_05",
+    "finder": [
+     500.0,
+     2500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC967547": {
+    "blind": [
+     1.0,
+     4.0,
+     []
+    ],
+    "clip_id": "XC967547_00",
+    "finder": [
+     500.0,
+     3500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC967575": {
+    "blind": [
+     3.0,
+     5.0,
+     []
+    ],
+    "clip_id": "XC967575_03",
+    "finder": [
+     1500.0,
+     5500.0,
+     2000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC967981": {
+    "blind": [
+     15.0,
+     70.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC967981_04",
+    "finder": [
+     11500.0,
+     13500.0,
+     12000.0,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC967982": {
+    "blind": [
+     15.0,
+     80.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC967982_04",
+    "finder": [
+     48500.0,
+     51500.0,
+     49000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC968233": {
+    "blind": [
+     10.0,
+     60.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC968233_01",
+    "finder": [
+     32500.0,
+     42500.0,
+     41000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC968860": {
+    "blind": [
+     4.0,
+     5.0,
+     []
+    ],
+    "clip_id": "XC968860_03",
+    "finder": [
+     2500.0,
+     5500.0,
+     4000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC969732": {
+    "blind": [
+     5.0,
+     8.0,
+     []
+    ],
+    "clip_id": "XC969732_01",
+    "finder": [
+     4500.0,
+     7500.0,
+     6000.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC969734": {
+    "blind": [
+     6.0,
+     8.0,
+     []
+    ],
+    "clip_id": "XC969734_02",
+    "finder": [
+     5500.0,
+     8500.0,
+     7000.0,
+     []
+    ],
+    "verdict": "right"
+   },
+   "XC969743": {
+    "blind": [
+     12.0,
+     50.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC969743_00",
+    "finder": [
+     11500.0,
+     24500.0,
+     15000.0,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC969751": {
+    "blind": [
+     15.0,
+     50.0,
+     [
+      "broadband"
+     ]
+    ],
+    "clip_id": "XC969751_00",
+    "finder": [
+     null,
+     null,
+     null,
+     [
+      "none"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC970002": {
+    "blind": [
+     2.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC970002_06",
+    "finder": [
+     502.272705078125,
+     1502.272705078125,
+     1002.272705078125,
+     []
+    ],
+    "verdict": "wrong"
+   },
+   "XC970495": {
+    "blind": [
+     2.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC970495_10",
+    "finder": [
+     16538.63671875,
+     21547.7265625,
+     20045.455078125,
+     [
+      "truncated",
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC970686": {
+    "blind": [
+     2.0,
+     22.0,
+     [
+      "broadband",
+      "truncated"
+     ]
+    ],
+    "clip_id": "XC970686_11",
+    "finder": [
+     3509.0908203125,
+     5511.36376953125,
+     5011.36376953125,
+     [
+      "two_sources"
+     ]
+    ],
+    "verdict": "wrong"
+   },
+   "XC990312": {
+    "blind": [
+     1.0,
+     3.0,
+     []
+    ],
+    "clip_id": "XC990312_00",
+    "finder": [
+     500.0,
+     2500.0,
+     1000.0,
+     [
+      "broadband"
+     ]
+    ],
+    "verdict": "wrong"
+   }
+  },
+  "random": {
+   "flagged_right": 7,
+   "n": 66,
+   "right": 7,
+   "weighted": {
+    "flagged_right": 0.0378523320375974,
+    "right": 0.12498320519519296,
+    "wrong": 0.8371644627672097
+   },
+   "wrong": 52
+  },
+  "ultrasound": {
+   "flagged_right": 0,
+   "n": 27,
+   "right": 1,
+   "weighted": {
+    "flagged_right": 0.0,
+    "right": 0.038583876619994004,
+    "wrong": 0.9614161233800059
+   },
+   "wrong": 26
+  }
+ },
+ "C4": {
+  "env_matches": 16,
+  "n": 20,
+  "oct_matches": 17,
+  "pass": true,
+  "ultrasound": {
+   "env_matches": 5,
+   "n": 27,
+   "oct_matches": 7,
+   "windows": [
+    {
+     "blind_hz": 33.0,
+     "clip_id": "XC907828_09",
+     "env_hz": 43.47826086956522,
+     "env_ok": false,
+     "oct_1k_hz": 34.48275862068966,
+     "oct_1k_ok": true,
+     "oct_hz": 34.48275862068966,
+     "oct_ok": true
+    },
+    {
+     "blind_hz": null,
+     "clip_id": "XC908124_00",
+     "env_hz": 117.6470588235294,
+     "env_ok": false,
+     "oct_1k_hz": 66.66666666666667,
+     "oct_1k_ok": false,
+     "oct_hz": 117.6470588235294,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 42.0,
+     "clip_id": "XC867435_00",
+     "env_hz": 500.0,
+     "env_ok": false,
+     "oct_1k_hz": 40.0,
+     "oct_1k_ok": true,
+     "oct_hz": 500.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": null,
+     "clip_id": "XC849219_07",
+     "env_hz": 400.0,
+     "env_ok": false,
+     "oct_1k_hz": 500.0,
+     "oct_1k_ok": false,
+     "oct_hz": 400.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 37.0,
+     "clip_id": "XC907827_09",
+     "env_hz": 66.66666666666667,
+     "env_ok": false,
+     "oct_1k_hz": 47.61904761904762,
+     "oct_1k_ok": false,
+     "oct_hz": 50.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 520.0,
+     "clip_id": "XC969743_00",
+     "env_hz": 333.3333333333333,
+     "env_ok": false,
+     "oct_1k_hz": 11.627906976744185,
+     "oct_1k_ok": false,
+     "oct_hz": 333.3333333333333,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": null,
+     "clip_id": "XC885930_04",
+     "env_hz": 90.9090909090909,
+     "env_ok": false,
+     "oct_1k_hz": 500.0,
+     "oct_1k_ok": false,
+     "oct_hz": 400.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 500.0,
+     "clip_id": "XC966989_01",
+     "env_hz": 285.7142857142857,
+     "env_ok": false,
+     "oct_1k_hz": 8.547008547008547,
+     "oct_1k_ok": false,
+     "oct_hz": 285.7142857142857,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 39.0,
+     "clip_id": "XC920628_00",
+     "env_hz": 181.8181818181818,
+     "env_ok": false,
+     "oct_1k_hz": 19.607843137254903,
+     "oct_1k_ok": false,
+     "oct_hz": 181.8181818181818,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 72.0,
+     "clip_id": "XC1174132_01",
+     "env_hz": 74.07407407407408,
+     "env_ok": true,
+     "oct_1k_hz": 76.92307692307692,
+     "oct_1k_ok": true,
+     "oct_hz": 153.84615384615384,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 420.0,
+     "clip_id": "XC869928_02",
+     "env_hz": 500.0,
+     "env_ok": false,
+     "oct_1k_hz": 38.46153846153846,
+     "oct_1k_ok": false,
+     "oct_hz": 500.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 2.2,
+     "clip_id": "XC866126_03",
+     "env_hz": 333.3333333333333,
+     "env_ok": false,
+     "oct_1k_hz": 142.85714285714286,
+     "oct_1k_ok": false,
+     "oct_hz": 400.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 500.0,
+     "clip_id": "XC908126_09",
+     "env_hz": 285.7142857142857,
+     "env_ok": false,
+     "oct_1k_hz": null,
+     "oct_1k_ok": false,
+     "oct_hz": 333.3333333333333,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 140.0,
+     "clip_id": "XC969751_00",
+     "env_hz": 400.0,
+     "env_ok": false,
+     "oct_1k_hz": 200.0,
+     "oct_1k_ok": false,
+     "oct_hz": 400.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 600.0,
+     "clip_id": "XC885932_02",
+     "env_hz": 500.0,
+     "env_ok": false,
+     "oct_1k_hz": 333.3333333333333,
+     "oct_1k_ok": false,
+     "oct_hz": 285.7142857142857,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 460.0,
+     "clip_id": "XC968233_01",
+     "env_hz": 400.0,
+     "env_ok": false,
+     "oct_1k_hz": 12.5,
+     "oct_1k_ok": false,
+     "oct_hz": 400.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 64.0,
+     "clip_id": "XC967115_00",
+     "env_hz": 64.51612903225806,
+     "env_ok": true,
+     "oct_1k_hz": 66.66666666666667,
+     "oct_1k_ok": true,
+     "oct_hz": 64.51612903225806,
+     "oct_ok": true
+    },
+    {
+     "blind_hz": 43.0,
+     "clip_id": "XC867434_02",
+     "env_hz": 500.0,
+     "env_ok": false,
+     "oct_1k_hz": 41.666666666666664,
+     "oct_1k_ok": true,
+     "oct_hz": 500.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 330.0,
+     "clip_id": "XC860874_06",
+     "env_hz": 500.0,
+     "env_ok": false,
+     "oct_1k_hz": 500.0,
+     "oct_1k_ok": false,
+     "oct_hz": 500.0,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 190.0,
+     "clip_id": "XC1019064_01",
+     "env_hz": 200.0,
+     "env_ok": true,
+     "oct_1k_hz": 200.0,
+     "oct_1k_ok": true,
+     "oct_hz": 200.0,
+     "oct_ok": true
+    },
+    {
+     "blind_hz": 12.0,
+     "clip_id": "XC907269_10",
+     "env_hz": 3.0864197530864197,
+     "env_ok": false,
+     "oct_1k_hz": 3.067484662576687,
+     "oct_1k_ok": false,
+     "oct_hz": 3.067484662576687,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 24.0,
+     "clip_id": "XC853935_02",
+     "env_hz": 5.9347181008902075,
+     "env_ok": false,
+     "oct_1k_hz": 5.9171597633136095,
+     "oct_1k_ok": false,
+     "oct_hz": 5.9880239520958085,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 1.1,
+     "clip_id": "XC912646_02",
+     "env_hz": 222.22222222222223,
+     "env_ok": false,
+     "oct_1k_hz": 200.0,
+     "oct_1k_ok": false,
+     "oct_hz": 222.22222222222223,
+     "oct_ok": false
+    },
+    {
+     "blind_hz": 42.0,
+     "clip_id": "XC967981_04",
+     "env_hz": 111.11111111111111,
+     "env_ok": false,
+     "oct_1k_hz": 43.47826086956522,
+     "oct_1k_ok": true,
+     "oct_hz": 42.5531914893617,
+     "oct_ok": true
+    },
+    {
+     "blind_hz": 125.0,
+     "clip_id": "XC1174155_01",
+     "env_hz": 125.0,
+     "env_ok": true,
+     "oct_1k_hz": 125.0,
+     "oct_1k_ok": true,
+     "oct_hz": 125.0,
+     "oct_ok": true
+    },
+    {
+     "blind_hz": 43.0,
+     "clip_id": "XC967982_04",
+     "env_hz": 46.51162790697674,
+     "env_ok": true,
+     "oct_1k_hz": 45.45454545454545,
+     "oct_1k_ok": true,
+     "oct_hz": 45.45454545454545,
+     "oct_ok": true
+    },
+    {
+     "blind_hz": null,
+     "clip_id": "XC907397_09",
+     "env_hz": 333.3333333333333,
+     "env_ok": false,
+     "oct_1k_hz": null,
+     "oct_1k_ok": true,
+     "oct_hz": null,
+     "oct_ok": true
+    }
+   ]
+  },
+  "windows": [
+   {
+    "blind_hz": 570.0,
+    "clip_id": "XC970552_00",
+    "env_hz": 333.3333333333333,
+    "env_ok": false,
+    "oct_1k_hz": null,
+    "oct_1k_ok": false,
+    "oct_hz": 333.3333333333333,
+    "oct_ok": false
+   },
+   {
+    "blind_hz": null,
+    "clip_id": "XC907397_08",
+    "env_hz": null,
+    "env_ok": true,
+    "oct_1k_hz": null,
+    "oct_1k_ok": true,
+    "oct_hz": null,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 17.0,
+    "clip_id": "XC970454_00",
+    "env_hz": 17.699115044247787,
+    "env_ok": true,
+    "oct_1k_hz": 17.24137931034483,
+    "oct_1k_ok": true,
+    "oct_hz": 17.24137931034483,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 20.0,
+    "clip_id": "XC970686_00",
+    "env_hz": 50.0,
+    "env_ok": false,
+    "oct_1k_hz": 50.0,
+    "oct_1k_ok": false,
+    "oct_hz": 50.0,
+    "oct_ok": false
+   },
+   {
+    "blind_hz": 5.5,
+    "clip_id": "XC1026378_00",
+    "env_hz": 222.22222222222223,
+    "env_ok": false,
+    "oct_1k_hz": 200.0,
+    "oct_1k_ok": false,
+    "oct_hz": 222.22222222222223,
+    "oct_ok": false
+   },
+   {
+    "blind_hz": null,
+    "clip_id": "XC1176263_03",
+    "env_hz": null,
+    "env_ok": true,
+    "oct_1k_hz": null,
+    "oct_1k_ok": true,
+    "oct_hz": null,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 40.0,
+    "clip_id": "XC875169_09",
+    "env_hz": 36.36363636363637,
+    "env_ok": true,
+    "oct_1k_hz": 35.714285714285715,
+    "oct_1k_ok": false,
+    "oct_hz": 36.36363636363637,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 77.0,
+    "clip_id": "XC845157_11",
+    "env_hz": 74.07407407407408,
+    "env_ok": true,
+    "oct_1k_hz": 71.42857142857143,
+    "oct_1k_ok": true,
+    "oct_hz": 74.07407407407408,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 240.0,
+    "clip_id": "XC874880_04",
+    "env_hz": 250.0,
+    "env_ok": true,
+    "oct_1k_hz": 250.0,
+    "oct_1k_ok": true,
+    "oct_hz": 250.0,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 20.0,
+    "clip_id": "XC752077_06",
+    "env_hz": 19.41747572815534,
+    "env_ok": true,
+    "oct_1k_hz": 19.23076923076923,
+    "oct_1k_ok": true,
+    "oct_hz": 19.41747572815534,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 66.0,
+    "clip_id": "XC967180_03",
+    "env_hz": 68.96551724137932,
+    "env_ok": true,
+    "oct_1k_hz": 66.66666666666667,
+    "oct_1k_ok": true,
+    "oct_hz": 68.96551724137932,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 27.0,
+    "clip_id": "XC1175053_01",
+    "env_hz": 26.666666666666668,
+    "env_ok": true,
+    "oct_1k_hz": 27.027027027027028,
+    "oct_1k_ok": true,
+    "oct_hz": 26.666666666666668,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 79.0,
+    "clip_id": "XC968860_02",
+    "env_hz": 83.33333333333333,
+    "env_ok": true,
+    "oct_1k_hz": 83.33333333333333,
+    "oct_1k_ok": true,
+    "oct_hz": 83.33333333333333,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 140.0,
+    "clip_id": "XC1154650_11",
+    "env_hz": 142.85714285714286,
+    "env_ok": true,
+    "oct_1k_hz": 142.85714285714286,
+    "oct_1k_ok": true,
+    "oct_hz": 142.85714285714286,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 31.0,
+    "clip_id": "XC968726_03",
+    "env_hz": 31.746031746031747,
+    "env_ok": true,
+    "oct_1k_hz": 31.25,
+    "oct_1k_ok": true,
+    "oct_hz": 31.746031746031747,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 140.0,
+    "clip_id": "XC1154650_03",
+    "env_hz": 142.85714285714286,
+    "env_ok": true,
+    "oct_1k_hz": 142.85714285714286,
+    "oct_1k_ok": true,
+    "oct_hz": 142.85714285714286,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 29.0,
+    "clip_id": "XC894244_09",
+    "env_hz": 29.850746268656717,
+    "env_ok": true,
+    "oct_1k_hz": 30.303030303030305,
+    "oct_1k_ok": true,
+    "oct_hz": 30.303030303030305,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 32.0,
+    "clip_id": "XC797743_00",
+    "env_hz": 200.0,
+    "env_ok": false,
+    "oct_1k_hz": 31.25,
+    "oct_1k_ok": true,
+    "oct_hz": 31.25,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 34.0,
+    "clip_id": "XC1101536_07",
+    "env_hz": 34.48275862068966,
+    "env_ok": true,
+    "oct_1k_hz": 34.48275862068966,
+    "oct_1k_ok": true,
+    "oct_hz": 34.48275862068966,
+    "oct_ok": true
+   },
+   {
+    "blind_hz": 34.0,
+    "clip_id": "XC998077_01",
+    "env_hz": 33.333333333333336,
+    "env_ok": true,
+    "oct_1k_hz": 33.333333333333336,
+    "oct_1k_ok": true,
+    "oct_hz": 33.333333333333336,
+    "oct_ok": true
+   }
+  ]
+ },
+ "C5": {
+  "auc": {
+   "family_only": 0.17389927146024706,
+   "mod_2_16k": 0.36479780382219407,
+   "mod_finder_band": 0.36331960722204626,
+   "spec_2_19k": 0.645021645021645,
+   "spec_2_22k": 0.646605427093232
+  },
+  "n": 200,
+  "n_high_rate": 123,
+  "n_recordists": 31
+ },
+ "C6": {
+  "auc_finder_band": 0.9377394636015326,
+  "auc_stored_env": 0.9386973180076629,
+  "n_no_song": 18,
+  "n_song": 58
+ },
+ "S1": {
+  "depth": [
+   {
+    "clip_id": "XC970552_00",
+    "depth_f16": 0.0,
+    "depth_u8": 0.0,
+    "kind": "check",
+    "rate_hz": 570.0
+   },
+   {
+    "clip_id": "XC970454_00",
+    "depth_f16": 10.88321304321289,
+    "depth_u8": 10.566967010498047,
+    "kind": "check",
+    "rate_hz": 17.0
+   },
+   {
+    "clip_id": "XC970686_00",
+    "depth_f16": 53.53877258300781,
+    "depth_u8": 53.33137893676758,
+    "kind": "check",
+    "rate_hz": 20.0
+   },
+   {
+    "clip_id": "XC1026378_00",
+    "depth_f16": 17.362396240234375,
+    "depth_u8": 17.51056671142578,
+    "kind": "check",
+    "rate_hz": 5.5
+   },
+   {
+    "clip_id": "XC875169_09",
+    "depth_f16": 12.166095733642578,
+    "depth_u8": 12.395896911621094,
+    "kind": "check",
+    "rate_hz": 40.0
+   },
+   {
+    "clip_id": "XC845157_11",
+    "depth_f16": 6.367500305175781,
+    "depth_u8": 6.371269226074219,
+    "kind": "check",
+    "rate_hz": 77.0
+   },
+   {
+    "clip_id": "XC874880_04",
+    "depth_f16": 4.03169059753418,
+    "depth_u8": 4.01376485824585,
+    "kind": "check",
+    "rate_hz": 240.0
+   },
+   {
+    "clip_id": "XC752077_06",
+    "depth_f16": 11.117095947265625,
+    "depth_u8": 10.991931915283203,
+    "kind": "check",
+    "rate_hz": 20.0
+   },
+   {
+    "clip_id": "XC967180_03",
+    "depth_f16": 28.21221923828125,
+    "depth_u8": 28.4355525970459,
+    "kind": "check",
+    "rate_hz": 66.0
+   },
+   {
+    "clip_id": "XC1175053_01",
+    "depth_f16": 30.62175941467285,
+    "depth_u8": 30.758163452148438,
+    "kind": "check",
+    "rate_hz": 27.0
+   },
+   {
+    "clip_id": "XC968860_02",
+    "depth_f16": 22.487255096435547,
+    "depth_u8": 22.518245697021484,
+    "kind": "check",
+    "rate_hz": 79.0
+   },
+   {
+    "clip_id": "XC1154650_11",
+    "depth_f16": 16.100688934326172,
+    "depth_u8": 16.146942138671875,
+    "kind": "check",
+    "rate_hz": 140.0
+   },
+   {
+    "clip_id": "XC968726_03",
+    "depth_f16": 35.12010955810547,
+    "depth_u8": 35.009159088134766,
+    "kind": "check",
+    "rate_hz": 31.0
+   },
+   {
+    "clip_id": "XC1154650_03",
+    "depth_f16": 16.23210334777832,
+    "depth_u8": 16.235794067382812,
+    "kind": "check",
+    "rate_hz": 140.0
+   },
+   {
+    "clip_id": "XC894244_09",
+    "depth_f16": 33.75648880004883,
+    "depth_u8": 33.76876449584961,
+    "kind": "check",
+    "rate_hz": 29.0
+   },
+   {
+    "clip_id": "XC797743_00",
+    "depth_f16": 9.847583770751953,
+    "depth_u8": 9.837760925292969,
+    "kind": "check",
+    "rate_hz": 32.0
+   },
+   {
+    "clip_id": "XC1101536_07",
+    "depth_f16": 31.802709579467773,
+    "depth_u8": 31.78026580810547,
+    "kind": "check",
+    "rate_hz": 34.0
+   },
+   {
+    "clip_id": "XC998077_01",
+    "depth_f16": 17.965770721435547,
+    "depth_u8": 18.003557205200195,
+    "kind": "check",
+    "rate_hz": 34.0
+   },
+   {
+    "clip_id": "XC860874_03",
+    "depth_f16": 0.0,
+    "depth_u8": 0.0,
+    "kind": "fast",
+    "rate_hz": 500.0
+   },
+   {
+    "clip_id": "XC866901_00",
+    "depth_f16": 0.0,
+    "depth_u8": 0.0,
+    "kind": "fast",
+    "rate_hz": 500.0
+   },
+   {
+    "clip_id": "XC867434_00",
+    "depth_f16": 0.0,
+    "depth_u8": 0.0,
+    "kind": "fast",
+    "rate_hz": 500.0
+   },
+   {
+    "clip_id": "XC867435_00",
+    "depth_f16": 0.0,
+    "depth_u8": 0.0,
+    "kind": "fast",
+    "rate_hz": 500.0
+   }
+  ],
+  "max_abs_db": 0.25,
+  "max_any_depth_change_db": 0.31624603271484375,
+  "max_fast_depth_change_db": 0.0,
+  "out_of_range_values": 0,
+  "pass": false,
+  "r3_flips": 2,
+  "windows": 1636
+ },
+ "S2": {
+  "n": 20,
+  "n_ultrasound": 27,
+  "oct_1k_matches": 16,
+  "oct_2k_matches": 17,
+  "ultrasound_1k": 10,
+  "ultrasound_2k": 7
+ },
+ "errors": {},
+ "n_streamed": 200,
+ "storage_gb": {
+  "env": 1.92322,
+  "octave_bands": 15.38576,
+  "spec_float16": 85.394429796,
+  "spec_uint8": 42.697214898
+ }
+}
