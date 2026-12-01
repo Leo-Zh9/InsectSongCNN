@@ -24,6 +24,7 @@ same code and settings. The settings must match config.json. Run from the repo r
 """
 import argparse
 import csv
+import fcntl
 import hashlib
 import io
 import json
@@ -33,7 +34,9 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 from collections import deque
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from pathlib import Path
@@ -45,7 +48,7 @@ from scipy.signal import butter, get_window, resample_poly, sosfiltfilt, stft
 HERE = Path(__file__).resolve().parent
 RECORDS = HERE / "records.csv"
 CONFIG = HERE.parent / "config.json"
-SCHEMA = 2
+SCHEMA = 3
 
 SR = 44_100
 WINDOW_S = 5
@@ -77,15 +80,28 @@ NB_LAG_S = (0.002, 0.5)
 
 # A decode error was a network failure in 8 of 8 pilot cases, so it gets one retry.
 PERMANENT = {"http_404", "too_short"}
-TRANSIENT = {"timeout", "connection_reset", "length_mismatch", "http_error", "decode_error"}
+TRANSIENT = {"timeout", "connection_reset", "length_mismatch", "http_error", "decode_error",
+             "rate_limited", "server_busy"}
+
+# Being a fair guest on xeno-canto's server (its terms discourage heavy automated use).
+USER_AGENT = "chirp-thermometer/1.0 (research download; https://github.com/Leo-Zh9/chirp-thermometer)"
+STOP_REASONS = {"access_denied"}            # HTTP 401 or 403: stop the whole run at once
+BRAKE_REASONS = {"rate_limited", "server_busy"}   # HTTP 429 or 5xx: every worker waits
+BRAKE_FIRST_S, BRAKE_MAX_S = 3600, 4 * 3600  # 1 h, doubling up to 4 h
+STREAK_LIMIT = 10                           # this many failures in a row pauses the run
+STREAK_PAUSE_S = 1800
+STREAK_PAUSES_MAX = 3                       # the third such pause stops the run
+NOT_RUN = "not_attempted"                   # a worker skipped its download because of a stop
 
 CLIP_COLUMNS = ["clip_id", "recording_id", "shard", "index", "start_s", "bg_index",
                 "native_sr", "native_channels", "p5_db", "med_db", "p95_db",
                 "digital_silence_frac", "excess_p99_db", "clip_frac"]
 DECODED_COLUMNS = ["recording_id", "shard", "bg_index", "native_sr", "native_channels",
                    "n_samples_native", "n_samples_44k", "decoded_s",
-                   "sha256_native", "sha256_44k"]
+                   "sha256_native", "sha256_44k", "retrieved_utc", "audio_url", "input_kbps"]
 FAIL_COLUMNS = ["recording_id", "reason", "attempts", "detail"]
+FAIL_LOG_COLUMNS = ["time_utc", "recording_id", "reason", "detail"]
+BITRATE = re.compile(r"Duration: [^\n]*?bitrate: (\d+) kb/s")
 STREAM_INFO = re.compile(r"Stream #0:\d+.*?: Audio: [^,]+, (\d+) Hz, ([^,\n]+)")
 CHANNEL_NAMES = {"mono": 1, "stereo": 2}
 
@@ -103,6 +119,12 @@ def ffmpeg_failure(err):
     """Name an ffmpeg failure from its stderr."""
     if "404" in err:
         return Failure("http_404")
+    if re.search(r"Server returned (401|403)", err):
+        return Failure("access_denied", err[-200:])
+    if re.search(r"Server returned 429", err):
+        return Failure("rate_limited", err[-200:])
+    if re.search(r"Server returned (5\d\d|5XX)", err):
+        return Failure("server_busy", err[-200:])
     if re.search(r"Server returned [45]\d\d", err):
         return Failure("http_error", err[-200:])
     if re.search(r"timed out|Operation timed out", err, re.IGNORECASE):
@@ -125,10 +147,15 @@ def stream_info(err):
     return int(m.group(1)), channels
 
 
+def ua_args(url):
+    """ffmpeg's -user_agent is an HTTP option; local files take none."""
+    return ["-user_agent", USER_AGENT] if re.match(r"https?://", str(url)) else []
+
+
 def decode(url):
     """Stream up to MAX_S of a recording as mono float32 at SR. Returns (audio, native_sr, channels)."""
     cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-rw_timeout", str(NET_TIMEOUT_S * 1_000_000),
-           "-t", str(MAX_S), "-i", url, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
+           *ua_args(url), "-t", str(MAX_S), "-i", url, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
     try:
         p = subprocess.run(cmd, capture_output=True, timeout=RECORDING_TIMEOUT_S)
     except subprocess.TimeoutExpired:
@@ -143,10 +170,11 @@ def decode(url):
 def decode_dual(url):
     """One ffmpeg per URL with two outputs: mono at SR (exactly as decode) and mono at the
     native rate. All three pipes are drained in threads so neither output can block the
-    other. Returns (audio_44k, audio_native, native_sr, channels)."""
+    other. Returns (audio_44k, audio_native, native_sr, channels, input_kbps); input_kbps
+    is ffmpeg's reading of the source bitrate, so bytes fetched are about kbps x seconds / 8."""
     r3, w3 = os.pipe()     # the child sees this pipe under the same fd number
     cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-rw_timeout", str(NET_TIMEOUT_S * 1_000_000),
-           "-t", str(MAX_S), "-i", url,
+           *ua_args(url), "-t", str(MAX_S), "-i", url,
            "-map", "0:a:0", "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1",
            "-map", "0:a:0", "-ac", "1", "-f", "f32le", f"pipe:{w3}"]
     try:
@@ -187,7 +215,8 @@ def decode_dual(url):
     if abs(len(a) / SR - len(n) / native_sr) > DUAL_TOLERANCE_S:
         raise Failure("length_mismatch", f"44.1 kHz output {len(a) / SR:.3f} s, "
                       f"native output {len(n) / native_sr:.3f} s")
-    return a, n, native_sr, channels
+    kb = BITRATE.search(err)
+    return a, n, native_sr, channels, int(kb.group(1)) if kb else 0
 
 
 def sha256(audio):
@@ -381,16 +410,77 @@ def featurise(row, audio, native, native_sr, channels, spec):
                         "sha256_native": sha256(native), "sha256_44k": sha256(audio)}}
 
 
-def process(row, spec):
+class Brake:
+    """Shared by all workers. An access denial stops every worker before its next download;
+    a rate limit or server error makes every worker wait, 1 h doubling to 4 h; a streak of
+    failures pauses the run, and too many such pauses stop it."""
+
+    def __init__(self, sleep=time.sleep, now=time.time):
+        self.lock = threading.Lock()
+        self.sleep, self.now = sleep, now
+        self.pause_until = 0.0
+        self.stop_reason = None
+        self.brakes = 0          # rate-limit pauses since the last success
+        self.streak = 0          # failures in a row
+        self.streak_pauses = 0
+
+    def wait(self):
+        """Called before each download. False means do not download."""
+        while True:
+            with self.lock:
+                if self.stop_reason:
+                    return False
+                left = self.pause_until - self.now()
+            if left <= 0:
+                return True
+            self.sleep(min(left, 30))
+
+    def record(self, result):
+        with self.lock:
+            if not isinstance(result, Failure):
+                self.streak, self.brakes = 0, 0
+                return
+            if result.reason == NOT_RUN:
+                return
+            if result.reason in STOP_REASONS:
+                self.stop_reason = f"{result.reason}: {result.detail}"
+                return
+            if result.reason in BRAKE_REASONS:
+                wait = min(BRAKE_FIRST_S * 2 ** self.brakes, BRAKE_MAX_S)
+                self.brakes += 1
+                self.pause_until = max(self.pause_until, self.now() + wait)
+                print(f"  server says {result.reason}; every worker waits {wait // 60:.0f} min",
+                      flush=True)
+            self.streak += 1
+            if self.streak >= STREAK_LIMIT:
+                self.streak = 0
+                self.streak_pauses += 1
+                if self.streak_pauses >= STREAK_PAUSES_MAX:
+                    self.stop_reason = f"{STREAK_LIMIT} failures in a row, {STREAK_PAUSES_MAX} times"
+                else:
+                    self.pause_until = max(self.pause_until, self.now() + STREAK_PAUSE_S)
+                    print(f"  {STREAK_LIMIT} failures in a row; pausing {STREAK_PAUSE_S // 60} min",
+                          flush=True)
+
+
+def process(row, spec, brake=None):
     """Download and featurise one recording. Returns a result dict or a Failure."""
+    if brake is not None and not brake.wait():
+        return Failure(NOT_RUN, "run stopping")
     try:
-        audio, native, native_sr, channels = decode_dual(row["audio_url"])
+        retrieved = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        audio, native, native_sr, channels, kbps = decode_dual(row["audio_url"])
         check_length(audio, row["duration_s"])
-        return featurise(row, audio, native, native_sr, channels, spec)
+        r = featurise(row, audio, native, native_sr, channels, spec)
+        r["decoded"].update(retrieved_utc=retrieved, audio_url=row["audio_url"], input_kbps=kbps)
+        result = r
     except Failure as f:
-        return f
+        result = f
     except Exception as e:   # a bad file must not stop the run at the same place every rerun
-        return Failure("decode_error", repr(e)[:200])
+        result = Failure("decode_error", repr(e)[:200])
+    if brake is not None:
+        brake.record(result)
+    return result
 
 
 # ---------- files ----------
@@ -570,6 +660,16 @@ def write_shard(out, clips_path, decoded_path, k, results, spec):
     return len(rows)
 
 
+def take_lock(out):
+    """One run per output folder: a second process exits instead of writing alongside."""
+    f = open(out / ".lock", "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(f"another prepare_data.py is already writing to {out}")
+    return f
+
+
 def folder_gb(out):
     return sum(p.stat().st_size for p in out.iterdir() if p.is_file()) / 1e9
 
@@ -646,6 +746,9 @@ def main():
     ap.add_argument("--clips", type=Path, default=HERE / "clips.csv")
     ap.add_argument("--decoded", type=Path, default=HERE / "decoded.csv")
     ap.add_argument("--failures", type=Path, default=HERE / "prepare_failures.csv")
+    ap.add_argument("--failure-log", type=Path, default=HERE / "prepare_failures_log.csv",
+                    help="append-only history of every failed attempt")
+    ap.add_argument("--workers", type=int, default=WORKERS, help="downloads at a time")
     ap.add_argument("--ids", type=Path, help="file with one recording_id per line (default: all eligible)")
     ap.add_argument("--max-gb", type=float, default=150.0, help="stop before the output folder passes this")
     ap.add_argument("--min-free-gb", type=float, default=20.0, help="stop if the disk has less free space")
@@ -653,6 +756,7 @@ def main():
 
     spec = Spec(args.w, args.h)
     args.out.mkdir(parents=True, exist_ok=True)
+    lock = take_lock(args.out)   # noqa: F841  (held until the process exits)
     check_config(args.out, spec)
 
     with open(RECORDS, newline="", encoding="utf-8") as f:
@@ -682,29 +786,39 @@ def main():
 
     batches = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
     n_done = n_windows = 0
-    with ThreadPoolExecutor(WORKERS) as ex:
+    brake = Brake()
+    with ThreadPoolExecutor(args.workers) as ex:
         # Keep two batches downloading while the current one is written.
         pending = deque()
         queue = iter(batches)
         for b in queue:
-            pending.append((b, [ex.submit(process, r, spec) for r in b]))
+            pending.append((b, [ex.submit(process, r, spec, brake) for r in b]))
             if len(pending) == 2:
                 break
         while pending:
             batch, futures = pending.popleft()
             b = next(queue, None)
-            if b is not None:
-                pending.append((b, [ex.submit(process, r, spec) for r in b]))
+            if b is not None and not brake.stop_reason:
+                pending.append((b, [ex.submit(process, r, spec, brake) for r in b]))
             results = [f.result() for f in futures]
             good = [r for r in results if not isinstance(r, Failure)]
+            log = []
             for row, r in zip(batch, results):
                 rid = row["recording_id"]
                 if isinstance(r, Failure):
+                    if r.reason == NOT_RUN:
+                        continue
                     prev = int(failures.get(rid, {}).get("attempts", 0))
+                    # A busy server is not the file's fault, so it uses up no attempt.
                     failures[rid] = {"recording_id": rid, "reason": r.reason,
-                                     "attempts": prev + 1, "detail": r.detail}
+                                     "attempts": prev + (r.reason not in BRAKE_REASONS),
+                                     "detail": r.detail}
+                    log.append({"time_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                "recording_id": rid, "reason": r.reason, "detail": r.detail})
                 else:
                     failures.pop(rid, None)
+            if log:
+                append_rows(args.failure_log, FAIL_LOG_COLUMNS, log)
             if good:
                 if folder_gb(args.out) + GB_MARGIN > args.max_gb:
                     sys.exit(f"stopped: {args.out} is within {GB_MARGIN} GB of {args.max_gb} GB")
@@ -717,6 +831,14 @@ def main():
                              sorted(failures.values(), key=lambda r: r["recording_id"]))
             print(f"  {n_done} recordings, {n_windows} windows, "
                   f"{len(failures)} failures listed, {folder_gb(args.out):.2f} GB", flush=True)
+            if brake.stop_reason:
+                for _, fs in pending:
+                    for f in fs:
+                        f.cancel()
+                break
+    if brake.stop_reason:
+        sys.exit(f"stopped to protect the server: {brake.stop_reason}. Nothing is lost; "
+                 f"rerun the same command to resume once it is safe.")
     print("done")
 
 

@@ -116,11 +116,12 @@ def test_dual_decode_and_hashes():
         left, right = tone(sr, 12, 30_000, 0.3), tone(sr, 12, 5_000, 0.3)
         write_wav(path, sr, np.stack([left, right], axis=1))
         single, sr1, ch1 = pd.decode(str(path))
-        a, n, sr2, ch2 = pd.decode_dual(str(path))
+        a, n, sr2, ch2, kbps = pd.decode_dual(str(path))
         assert (sr1, ch1, sr2, ch2) == (sr, 2, sr, 2)
         assert np.array_equal(single, a), "dual 44.1 kHz output differs from the single decode"
         assert len(n) == 12 * sr and len(a) == 12 * pd.SR
-        a2, n2, _, _ = pd.decode_dual(str(path))
+        a2, n2, _, _, _ = pd.decode_dual(str(path))
+        assert kbps == 96_000 * 2 * 16 // 1000, kbps
         assert pd.sha256(a) == pd.sha256(a2) and pd.sha256(n) == pd.sha256(n2)
         assert pd.sha256(a) != pd.sha256(a[:-1]) and len(pd.sha256(a)) == 64
         # The native output keeps the 30 kHz channel that 44.1 kHz cannot hold.
@@ -280,6 +281,108 @@ def test_skip_formats_match_records():
     fmts = {r["audio_format"] for r in rows if r["eligible"] == "True"}
     assert set(pd.SKIP_FORMATS) <= fmts and fmts - set(pd.SKIP_FORMATS) == {"audio/vnd.wave"}
     print("formats: skipping audio/mpeg leaves only WAV among eligible recordings")
+
+
+class Server:
+    """A local web server: /ok.wav serves a file; /deny, /busy and /down answer 403, 429
+    and 503. It records the User-Agent of every request."""
+
+    def __init__(self, wav_bytes):
+        import http.server
+        import threading
+        agents = self.agents = []
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                agents.append(self.headers.get("User-Agent"))
+                code = {"/deny": 403, "/busy": 429, "/down": 503}.get(self.path, 200)
+                if code != 200:
+                    self.send_error(code)
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "audio/wav")
+                self.send_header("Content-Length", str(len(wav_bytes)))
+                self.end_headers()
+                self.wfile.write(wav_bytes)
+
+            def log_message(self, *a):
+                pass
+
+        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.url = f"http://127.0.0.1:{self.httpd.server_address[1]}"
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.httpd.shutdown()
+
+
+def test_server_answers_and_user_agent():
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "a.wav"
+        write_wav(path, 48_000, tone(48_000, 6, 3000, 0.3)[:, None])
+        srv = Server(path.read_bytes())
+        try:
+            a, n, sr, ch, kbps = pd.decode_dual(srv.url + "/ok.wav")
+            assert sr == 48_000 and len(n) == 6 * 48_000 and kbps == 768, (sr, kbps)
+            assert srv.agents[-1] == pd.USER_AGENT, srv.agents
+            got = {}
+            for p in ("/deny", "/busy", "/down"):
+                try:
+                    pd.decode_dual(srv.url + p)
+                except pd.Failure as f:
+                    got[p] = f.reason
+            assert got == {"/deny": "access_denied", "/busy": "rate_limited",
+                           "/down": "server_busy"}, got
+        finally:
+            srv.close()
+    print("server: a local download works and sends the project User-Agent; 403, 429 and 503 "
+          "are named access_denied, rate_limited and server_busy")
+
+
+def test_brake():
+    clock = [0.0]
+    slept = []
+
+    def sleep(s):
+        slept.append(s)
+        clock[0] += s
+    b = pd.Brake(sleep=sleep, now=lambda: clock[0])
+    assert b.wait() and not slept
+    b.record(pd.Failure("rate_limited"))
+    assert b.pause_until == 3600
+    assert b.wait() and clock[0] >= 3600            # every worker waited the hour
+    b.record(pd.Failure("server_busy"))
+    assert b.pause_until - clock[0] == 7200         # doubles
+    b.record({"ok": 1})
+    assert b.brakes == 0 and b.streak == 0          # a success resets both
+    for _ in range(pd.STREAK_LIMIT):
+        b.record(pd.Failure("timeout"))
+    assert b.streak_pauses == 1 and not b.stop_reason
+    for _ in range(2 * pd.STREAK_LIMIT):
+        b.record(pd.Failure("timeout"))
+    assert b.stop_reason and not b.wait()           # third streak pause stops the run
+    b2 = pd.Brake(sleep=sleep, now=lambda: clock[0])
+    b2.record(pd.Failure("access_denied", "403 Forbidden"))
+    assert b2.stop_reason.startswith("access_denied") and not b2.wait()
+    b3 = pd.Brake(sleep=sleep, now=lambda: clock[0])
+    b3.record(pd.Failure(pd.NOT_RUN))
+    assert b3.streak == 0
+    print("brake: 429/503 make every worker wait 1 h then 2 h; a success resets; 10 failures "
+          "in a row pause and the third pause stops; a 403 stops at once")
+
+
+def test_lock():
+    with tempfile.TemporaryDirectory() as d:
+        held = pd.take_lock(Path(d))
+        try:
+            import subprocess
+            code = ("import sys; sys.path.insert(0, %r); import prepare_data as pd; "
+                    "from pathlib import Path; pd.take_lock(Path(%r))" % (str(ROOT / "data"), d))
+            r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+            assert r.returncode != 0 and "already writing" in r.stderr, r.stderr
+        finally:
+            held.close()
+    print("lock: a second process refuses to write to a folder another run holds")
 
 
 if __name__ == "__main__":
