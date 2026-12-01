@@ -1,0 +1,183 @@
+"""Step 9: window index, inputs, recording-balanced and pair sampling, losses, labels."""
+import csv
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from model import data as md  # noqa: E402
+from model import train as tr  # noqa: E402
+from model.cnn import ChirpCNN, EnvCNN  # noqa: E402
+
+
+def rec(k, y, species="A", person="p", group="g"):
+    return {"recording_id": k, "y": float(y), "species": species, "person": person, "group": group,
+            "genus": "G", "family": "F"}
+
+
+# ---------- a tiny fake dataset on disk ----------
+
+@pytest.fixture
+def fake(tmp_path, monkeypatch):
+    spectro = tmp_path / "spectrograms"
+    spectro.mkdir()
+    rng = np.random.default_rng(0)
+    # shard 0: 5 windows from 3 recordings; bg rows per recording
+    np.save(spectro / "spec_00000.npy", rng.normal(-60, 5, (5, 129, 40)).astype(np.float16))
+    np.save(spectro / "env_00000.npy", np.abs(rng.normal(0, 0.1, (5, 10_000))).astype(np.float16))
+    oenv = rng.normal(-50, 5, (5, 8, 10_000)).astype(np.float16)
+    oenv[:, 7] = np.nan                                       # a band some recordings lack
+    np.save(spectro / "oenv_00000.npy", oenv)
+    np.save(spectro / "bg_00000.npy", np.full((3, 129), -70, np.float16))
+    clips = tmp_path / "clips.csv"
+    cols = ["clip_id", "recording_id", "shard", "index", "bg_index", "excess_p99_db", "digital_silence_frac"]
+    rows = [("XC1_00", "XC1", 0, 0, 0, 20, 0), ("XC1_01", "XC1", 0, 1, 0, 20, 0),
+            ("XC1_02", "XC1", 0, 2, 0, 2, 0),                 # background window: not used
+            ("XC2_00", "XC2", 0, 3, 1, 20, 0), ("XC3_00", "XC3", 0, 4, 2, 20, 0)]
+    with open(clips, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(rows)
+    splits = tmp_path / "splits"
+    splits.mkdir()
+    with open(splits / "toy.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["recording_id", "split", "drop_reason"])
+        w.writerows([("XC1", "train", ""), ("XC2", "train", ""), ("XC3", "val", ""), ("XC4", "train", "")])
+    monkeypatch.setattr(md, "SPLITS", splits)
+    records = {k: rec(k, y) for k, y in (("XC1", 10), ("XC2", 20), ("XC3", 30), ("XC4", 40))}
+    return spectro, clips, records
+
+
+def test_index_uses_song_windows_of_listed_recordings(fake):
+    spectro, clips, records = fake
+    ix = md.Index("toy", clips, records, spectro)
+    assert [r["recording_id"] for r in ix.records["train"]] == ["XC1", "XC2"]   # XC4 has no windows
+    assert [r["recording_id"] for r in ix.records["val"]] == ["XC3"]
+    assert len(ix.rec_items["XC1"]) == 2                                          # background left out
+    assert [ix.item_rec[i] for i in ix.windows("train")] == ["XC1", "XC1", "XC2"]
+
+
+def test_index_refuses_rows_past_the_end_of_a_shard(fake, tmp_path):
+    spectro, clips, records = fake
+    with open(clips, "a", newline="") as f:
+        csv.writer(f).writerow(["XC2_01", "XC2", 0, 9, 1, 20, 0])
+    with pytest.raises(SystemExit, match="rows"):
+        md.Index("toy", clips, records, spectro)
+
+
+def test_snapshot_is_frozen(fake, tmp_path):
+    _, clips, _ = fake
+    snap = md.snapshot_clips(clips, tmp_path / "run" / "clips.csv")
+    with open(clips, "a") as f:
+        f.write("XC9_00,XC9,0,0,0,20,0\n")
+    md.snapshot_clips(clips, snap)
+    assert "XC9" not in snap.read_text()
+
+
+def test_inputs_and_standardisation(fake):
+    spectro, clips, records = fake
+    ix = md.Index("toy", clips, records, spectro)
+    items = [ix.items[i] for i in ix.windows("train")]
+    mean, std = md.norm_stats(items, "spec", spectro)
+    assert mean.shape == (129,) and np.all(std > 0)
+    x, i = md.Windows(ix.items, "spec", mean, std, spectro)[0]
+    assert x.shape == (1, 129, 40) and x.dtype == torch.float32
+    raw = np.load(spectro / "spec_00000.npy")[0].astype(np.float32) - np.float32(-70)
+    assert np.allclose(x[0].numpy(), (raw - mean[:, None]) / std[:, None], atol=1e-4)
+    mean, std = md.norm_stats(items, "env", spectro)
+    x, _ = md.Windows(ix.items, "env", mean, std, spectro)[0]
+    assert x.shape == (4, 10_000) and torch.isfinite(x).all()                    # NaN band not used
+
+
+def test_env_db_floor():
+    class M:
+        def get(self, kind, shard):
+            if kind == "env":
+                return np.zeros((1, 10), np.float16)
+            return np.zeros((1, 8, 10), np.float16)
+    x = md.env_input(M(), (0, 0, 0))
+    assert x.shape == (4, 10) and np.all(x[0] == md.ENV_FLOOR_DB)
+
+
+# ---------- sampling ----------
+
+def test_balanced_batches_weigh_recordings_equally():
+    rec_windows = [list(range(0, 12)), [12], [13, 14]]      # 12, 1 and 2 windows
+    s = md.BalancedBatches(rec_windows, n_draws=32 * 300, seed=0)
+    owner = {i: r for r, w in enumerate(rec_windows) for i in w}
+    counts = Counter(owner[i] for b in s for i in b)
+    share = np.array([counts[r] for r in range(3)]) / sum(counts.values())
+    assert np.allclose(share, 1 / 3, atol=0.02)
+    assert len(s) == 300
+
+
+def test_batches_repeat_per_epoch_and_change_between_epochs():
+    s = md.BalancedBatches([list(range(10)), [10, 11]], n_draws=64, seed=3)
+    s.set_epoch(0)
+    a = list(s)
+    assert a == list(s)
+    s.set_epoch(1)
+    assert a != list(s)
+
+
+def test_pairs_come_from_one_cell_and_different_groups():
+    records = [rec("a1", 10, "S", "p", "g1"), rec("a2", 12, "S", "p", "g2"), rec("a3", 13, "S", "p", "g2"),
+               rec("b1", 20, "T", "q", "h1"), rec("b2", 25, "T", "q", "h2"),
+               rec("c1", 30, "U", "r", "k1")]                  # a cell with one group: never paired
+    rec_windows = [[i] for i in range(len(records))]
+    s = md.PairBatches(rec_windows, records, n_draws=32 * 50, batch_size=32, n_pairs=8, seed=0)
+    for b in s:
+        assert len(b) == 32
+        for j in range(16, 32, 2):
+            r1, r2 = records[b[j]], records[b[j + 1]]
+            assert (r1["species"], r1["person"]) == (r2["species"], r2["person"])
+            assert r1["group"] != r2["group"]
+            assert r1["species"] != "U"
+
+
+def test_pairs_need_a_cell_with_two_groups():
+    records = [rec("a1", 10, "S", "p", "g1"), rec("a2", 12, "S", "p", "g1")]
+    with pytest.raises(SystemExit, match="2 leak groups"):
+        md.PairBatches([[0], [1]], records, n_draws=64)
+
+
+# ---------- losses and labels ----------
+
+def test_b_loss_by_hand():
+    pred = torch.tensor([10.0, 20.0, 11.0, 14.0])          # no singles, two pairs
+    y = torch.tensor([12.0, 20.0, 10.0, 15.0])
+    loss, ab, rel = tr.b_loss(pred, y, n_pairs=2, lam=1.0)
+    assert ab == pytest.approx((2 + 0 + 1 + 1) / 4)
+    # pairs (10,20) vs (12,20): diffs -10 vs -8 -> 2; (11,14) vs (10,15): -3 vs -5 -> 2
+    assert rel == pytest.approx(2.0)
+    assert float(loss) == pytest.approx(ab + rel)
+
+
+def test_relative_term_ignores_a_shared_offset():
+    y = torch.tensor([10.0, 20.0, 15.0, 25.0])
+    _, _, rel = tr.b_loss(y + 7.0, y, n_pairs=2, lam=1.0)
+    assert rel == pytest.approx(0.0)
+
+
+def test_shuffled_labels_permute_train_only(fake):
+    spectro, clips, records = fake
+    ix = md.Index("toy", clips, records, spectro)
+    true = tr.labels(ix, records, False)
+    shuf = tr.labels(ix, records, True)
+    train = [r["recording_id"] for r in ix.records["train"]]
+    assert sorted(shuf[k] for k in train) == sorted(true[k] for k in train)
+    assert shuf["XC3"] == true["XC3"]
+    assert shuf == tr.labels(ix, records, True)               # fixed seed
+
+
+# ---------- networks ----------
+
+def test_network_shapes():
+    assert ChirpCNN()(torch.zeros(2, 1, 129, 96)).shape == (2,)
+    assert EnvCNN()(torch.zeros(2, 4, 10_000)).shape == (2,)
