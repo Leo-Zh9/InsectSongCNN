@@ -23,3 +23,14 @@ https://doi.org/10.15468/76yp6j accessed via GBIF.org on 2026-11-29.
 Each recording keeps the licence its recordist chose (81% of those used are Creative
 Commons BY-SA; the rest are BY-NC-SA, BY-NC-ND, BY-NC or BY). Recordings are not
 redistributed in this repository.
+
+## Data processing
+
+`data/prepare_data.py` streams the first 60 s of each WAV recording once and keeps no
+audio. The 197 MP3s are dropped, since MP3 encoders cut the top band in a way that
+reveals the recorder. Each recording is decoded twice in one pass:
+
+- At 44.1 kHz mono it is cut into 5 s windows, each stored as a dB spectrogram (window 256, hop 64, float16) with loudness statistics, a 2 kHz pulse envelope and a per-recording median background.
+- At its native rate (up to 384 kHz) it gives eight octave-band power traces from 1 to 192 kHz at 2 kHz, so pulses above 22 kHz survive, plus a 1 kHz band profile. Bands a recording cannot have are stored as NaN.
+- A window counts as song when its loudest bin above 2 kHz rises at least 13 dB over the background at the 99th percentile (`data/song_rule.py`). In the 200-recording pilot, 27 recordings had their main song above 22 kHz, 16.6% after family weighting; 24 of them still show song below it.
+- `data/decoded.csv` keeps the SHA-256 of both decoded signals, so a file changed upstream is caught on any later download. All settings are in `config.json`.
