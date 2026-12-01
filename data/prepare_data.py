@@ -35,9 +35,8 @@ import subprocess
 import sys
 import threading
 import time
-from collections import deque
 from datetime import datetime, timezone
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from fractions import Fraction
 from pathlib import Path
 
@@ -749,6 +748,7 @@ def main():
     ap.add_argument("--failure-log", type=Path, default=HERE / "prepare_failures_log.csv",
                     help="append-only history of every failed attempt")
     ap.add_argument("--workers", type=int, default=WORKERS, help="downloads at a time")
+    ap.add_argument("--records", type=Path, default=RECORDS, help=argparse.SUPPRESS)  # tests
     ap.add_argument("--ids", type=Path, help="file with one recording_id per line (default: all eligible)")
     ap.add_argument("--max-gb", type=float, default=150.0, help="stop before the output folder passes this")
     ap.add_argument("--min-free-gb", type=float, default=20.0, help="stop if the disk has less free space")
@@ -759,7 +759,7 @@ def main():
     lock = take_lock(args.out)   # noqa: F841  (held until the process exits)
     check_config(args.out, spec)
 
-    with open(RECORDS, newline="", encoding="utf-8") as f:
+    with open(args.records, newline="", encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["eligible"] == "True"]
     n_skip = sum(r["audio_format"] in SKIP_FORMATS for r in rows)
     rows = [r for r in rows if r["audio_format"] not in SKIP_FORMATS]
@@ -784,27 +784,28 @@ def main():
           f"{len(skip)} skipped as failed, {len(todo)} to do; F={spec.f} T={spec.t}; "
           f"next shard {next_shard}", flush=True)
 
-    batches = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
     n_done = n_windows = 0
     brake = Brake()
+    queue = iter(todo)
+    inflight = {}            # future -> row; kept at 2 x workers so no worker ever waits
+    ready = []               # finished recordings not yet written; a shard takes the first BATCH
     with ThreadPoolExecutor(args.workers) as ex:
-        # Keep enough batches queued that no worker waits while a batch is written.
-        depth = max(2, args.workers // BATCH + 2)
-        pending = deque()
-        queue = iter(batches)
-        for b in queue:
-            pending.append((b, [ex.submit(process, r, spec, brake) for r in b]))
-            if len(pending) == depth:
-                break
-        while pending:
-            batch, futures = pending.popleft()
-            b = next(queue, None)
-            if b is not None and not brake.stop_reason:
-                pending.append((b, [ex.submit(process, r, spec, brake) for r in b]))
-            results = [f.result() for f in futures]
-            good = [r for r in results if not isinstance(r, Failure)]
+        def top_up():
+            while len(inflight) < 2 * args.workers and not brake.stop_reason:
+                row = next(queue, None)
+                if row is None:
+                    return
+                inflight[ex.submit(process, row, spec, brake)] = row
+
+        top_up()
+        while inflight or ready:
+            if inflight:
+                finished, _ = wait(list(inflight), return_when=FIRST_COMPLETED)
+            else:
+                finished = []
             log = []
-            for row, r in zip(batch, results):
+            for f in finished:
+                row, r = inflight.pop(f), f.result()
                 rid = row["recording_id"]
                 if isinstance(r, Failure):
                     if r.reason == NOT_RUN:
@@ -818,9 +819,15 @@ def main():
                                 "recording_id": rid, "reason": r.reason, "detail": r.detail})
                 else:
                     failures.pop(rid, None)
+                    ready.append(r)
             if log:
                 append_rows(args.failure_log, FAIL_LOG_COLUMNS, log)
-            if good:
+            top_up()
+            # Write a shard of BATCH recordings in the order they finished; at the end (or on
+            # a stop) write whatever is left.
+            last = not inflight
+            while len(ready) >= BATCH or (last and ready):
+                good, ready = ready[:BATCH], ready[BATCH:]
                 if folder_gb(args.out) + GB_MARGIN > args.max_gb:
                     sys.exit(f"stopped: {args.out} is within {GB_MARGIN} GB of {args.max_gb} GB")
                 if shutil.disk_usage(args.out).free / 1e9 < args.min_free_gb:
@@ -828,15 +835,13 @@ def main():
                 n_windows += write_shard(args.out, args.clips, args.decoded, next_shard, good, spec)
                 next_shard += 1
                 n_done += len(good)
-            write_csv_atomic(args.failures, FAIL_COLUMNS,
-                             sorted(failures.values(), key=lambda r: r["recording_id"]))
-            print(f"  {n_done} recordings, {n_windows} windows, "
-                  f"{len(failures)} failures listed, {folder_gb(args.out):.2f} GB", flush=True)
-            if brake.stop_reason:
-                for _, fs in pending:
-                    for f in fs:
-                        f.cancel()
-                break
+                write_csv_atomic(args.failures, FAIL_COLUMNS,
+                                 sorted(failures.values(), key=lambda r: r["recording_id"]))
+                print(f"  {n_done} recordings, {n_windows} windows, "
+                      f"{len(failures)} failures listed, {folder_gb(args.out):.2f} GB", flush=True)
+            if log:
+                write_csv_atomic(args.failures, FAIL_COLUMNS,
+                                 sorted(failures.values(), key=lambda r: r["recording_id"]))
     if brake.stop_reason:
         sys.exit(f"stopped to protect the server: {brake.stop_reason}. Nothing is lost; "
                  f"rerun the same command to resume once it is safe.")
