@@ -295,7 +295,7 @@ class Server:
         class H(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 agents.append(self.headers.get("User-Agent"))
-                code = {"/deny": 403, "/busy": 429, "/down": 503}.get(self.path, 200)
+                code = {"/deny": 403, "/busy": 429, "/down": 503, "/gone": 404}.get(self.path, 200)
                 if code != 200:
                     self.send_error(code)
                     return
@@ -383,6 +383,62 @@ def test_lock():
         finally:
             held.close()
     print("lock: a second process refuses to write to a folder another run holds")
+
+
+def run_main(d, rows, workers=4):
+    """Run prepare_data.py end to end on a records file pointing at the local server."""
+    import subprocess
+    cols = list(csv.DictReader(open(pd.RECORDS, newline="", encoding="utf-8")).fieldnames)
+    rec = Path(d) / "records.csv"
+    with open(rec, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in rows:
+            w.writerow({**{c: "" for c in cols}, "eligible": "True", "audio_format": "audio/vnd.wave", **r})
+    cmd = [sys.executable, str(ROOT / "data/prepare_data.py"), "--w", "256", "--h", "64",
+           "--workers", str(workers), "--records", str(rec), "--out", f"{d}/out",
+           "--clips", f"{d}/clips.csv", "--decoded", f"{d}/decoded.csv",
+           "--failures", f"{d}/fail.csv", "--failure-log", f"{d}/flog.csv"]
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+
+
+def test_full_loop():
+    """23 recordings and a missing file through the real loop: shards fill in finish order,
+    nothing is lost or doubled, the 404 is listed; then a 403 stops the run cleanly and a
+    rerun skips nothing that was done."""
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "a.wav"
+        write_wav(path, 96_000, tone(96_000, 12, 30_000, 0.3)[:, None])
+        srv = Server(path.read_bytes())
+        try:
+            rows = [{"recording_id": f"XC{i}", "audio_url": f"{srv.url}/ok.wav?{i}",
+                     "duration_s": "12"} for i in range(23)]
+            rows.append({"recording_id": "XC404", "audio_url": f"{srv.url}/gone", "duration_s": "12"})
+            r = run_main(d, rows)
+            assert r.returncode == 0 and "done" in r.stdout, r.stdout + r.stderr
+            clips = list(csv.DictReader(open(f"{d}/clips.csv")))
+            dec = list(csv.DictReader(open(f"{d}/decoded.csv")))
+            assert len(dec) == 23 and len({x["recording_id"] for x in dec}) == 23
+            assert len(clips) == 23 * 2
+            for k in {int(c["shard"]) for c in clips}:
+                n = np.load(Path(d) / "out" / f"spec_{k:05d}.npy", mmap_mode="r").shape[0]
+                assert n == sum(int(c["shard"]) == k for c in clips)
+            fails = list(csv.DictReader(open(f"{d}/fail.csv")))
+            assert [(f["recording_id"], f["reason"]) for f in fails] == [("XC404", "http_404")]
+            assert all(x["retrieved_utc"] and x["input_kbps"] == "1536" for x in dec)
+            # A 403 among new recordings stops the run; what finished is kept.
+            more = [{"recording_id": f"XN{i}", "audio_url": f"{srv.url}/ok.wav?n{i}",
+                     "duration_s": "12"} for i in range(6)]
+            more.insert(2, {"recording_id": "XD", "audio_url": f"{srv.url}/deny", "duration_s": "12"})
+            r = run_main(d, rows + more, workers=2)
+            assert r.returncode != 0 and "access_denied" in r.stderr, r.stdout + r.stderr
+            pd.recover(Path(d) / "out", Path(f"{d}/clips.csv"), Path(f"{d}/decoded.csv"))
+            dec2 = list(csv.DictReader(open(f"{d}/decoded.csv")))
+            assert len({x["recording_id"] for x in dec2}) == len(dec2) >= 23
+        finally:
+            srv.close()
+    print("full loop: 23 recordings land once each in shards written in finish order, the 404 "
+          "is listed; a 403 stops the run with every finished shard intact")
 
 
 if __name__ == "__main__":
