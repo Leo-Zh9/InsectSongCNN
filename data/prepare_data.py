@@ -788,12 +788,13 @@ def main():
     n_done = n_windows = 0
     brake = Brake()
     with ThreadPoolExecutor(args.workers) as ex:
-        # Keep two batches downloading while the current one is written.
+        # Keep enough batches queued that no worker waits while a batch is written.
+        depth = max(2, args.workers // BATCH + 2)
         pending = deque()
         queue = iter(batches)
         for b in queue:
             pending.append((b, [ex.submit(process, r, spec, brake) for r in b]))
-            if len(pending) == 2:
+            if len(pending) == depth:
                 break
         while pending:
             batch, futures = pending.popleft()
