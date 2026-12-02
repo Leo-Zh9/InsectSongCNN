@@ -126,3 +126,36 @@ def cell_units(rows, unit):
     """How many bootstrap units hold the recordings of the within-cell cells. Under 2, a
     within-cell CI has no between-unit spread to measure and decides nothing."""
     return len({unit_key(r, unit) for v in cells(rows).values() for r in v})
+
+
+SIGN_FLIP_MAX_UNITS = 20        # under this many units, an exact sign-flip test decides
+SIGN_FLIP_ALPHA = 0.025         # one-sided
+
+
+def centred_errors(rows, model):
+    """recording_id -> |centred prediction - centred truth| over every recording in a kept cell."""
+    out = {}
+    for v in cells(rows).values():
+        y = np.array([r["y"] for r in v])
+        p = np.array([r[model] for r in v])
+        for r, e in zip(v, np.abs((p - p.mean()) - (y - y.mean()))):
+            out[r["recording_id"]] = float(e)
+    return out
+
+
+def sign_flip(unit_sums):
+    """Exact one-sided sign-flip test of "below zero" on per-unit sums T_u (bug hunt B1).
+    The statistic is T = sum of T_u, where T_u sums (|model error| - |comparator error|) over
+    the unit's cell recordings, so T / N is the within-cell MAE difference. Every one of the
+    2^U sign assignments is scored; p = share with T_flip <= T. Assumes the units are
+    independent and, under the null, each T_u is as likely positive as negative (the two
+    predictions are exchangeable for each recording)."""
+    t = np.asarray(list(unit_sums), dtype=np.float64)
+    u = len(t)
+    if u == 0:
+        return {"p": float("nan"), "units": 0, "below_zero": False}
+    signs = 1 - 2 * ((np.arange(2 ** u)[:, None] >> np.arange(u)[None, :]) & 1)
+    flips = signs @ t
+    p = float(np.mean(flips <= t.sum() + 1e-12))
+    return {"p": p, "units": u, "below_zero": p <= SIGN_FLIP_ALPHA, "alpha": SIGN_FLIP_ALPHA}
+

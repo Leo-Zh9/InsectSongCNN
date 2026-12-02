@@ -3,6 +3,21 @@
 Reads the eligible rows of data/records.csv and writes one file per variant to
 data/splits/, each with columns recording_id,split (train, val, test, dropped)
 and drop_reason (filled only for dropped rows).
+
+Bug hunt of 2 Dec (group B), applied in one regeneration; the first splits are kept in
+data/splits_v1/ and every change is listed in data/splits/CHANGES.csv:
+- B2: a recording with no location joins that person's recordings of the same date.
+- B3: native rates under 44.1 kHz (decoded.csv) and confirmed heterodyne, time-expanded
+  or otherwise altered recordings (data/altered_recordings.csv) are excluded.
+- B4: identical or truncated copies (data/duplicates.csv, from find_duplicates.py) share
+  one leak group; one copy is kept when their temperatures agree, none when they differ.
+- B5: letters NFKD does not decompose (ł, ø, đ, ß, æ, œ, þ) are spelled out before
+  names are compared.
+The seeded draws run on every eligible recording with the splits_v1 person labels, so the
+corrections move only the recordings they concern. Excluded recordings are then listed as
+dropped with the reason, and leak-group precedence is applied to the rest.
+data/pilot/excluded.csv is rewritten from the new leak groups (the first list is kept as
+data/pilot/excluded_v1.csv).
 Run from the repo root after fetch_records.py:
 
     python3 data/create_splits.py
@@ -18,7 +33,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RECORDS = HERE / "records.csv"
+DECODED = HERE / "decoded.csv"
+DUPLICATES = HERE / "duplicates.csv"
+ALTERED = HERE / "altered_recordings.csv"
 OUT = HERE / "splits"
+V1 = HERE / "splits_v1"
+PILOT = HERE / "pilot"
+MIN_NATIVE_SR = 44_100
+SAME_TEMP_C = 0.1
+SPELL = str.maketrans({"ł": "l", "Ł": "L", "ø": "o", "Ø": "O", "đ": "d", "Đ": "D", "ß": "ss",
+                       "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "þ": "th", "Þ": "TH", "ı": "i"})
 
 EXP1_FOLDS = 5
 EXP1_VAL_CAP = 1000
@@ -41,31 +65,34 @@ def load_rows():
         rows = [r for r in csv.DictReader(f) if r["eligible"] == "True"]
     for r in rows:
         r["temperature_c"] = float(r["temperature_c"])
-    person = people({r["recordist"] for r in rows})
+    names = {r["recordist"] for r in rows}
+    person, draw = people(names), people(names, spell=False, quiet=True)
     for r in rows:
         r["person"] = person[r["recordist"]]
+        r["draw_person"] = draw[r["recordist"]]
     return rows
 
 
-def name_key(name):
-    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+def name_key(name, spell=True):
+    s = unicodedata.normalize("NFKD", name.translate(SPELL) if spell else name).encode("ascii", "ignore").decode().lower()
     s = re.sub("[^a-z]", "", s)
     return SAME_PERSON.get(s, s) or name
 
 
-def people(names):
-    """Map each recordist name to one label per person (the alphabetically first name)."""
+def people(names, spell=True, quiet=False):
+    """Map each recordist name to one label per person (the alphabetically first name).
+    spell=False reproduces the labels of splits_v1, which the seeded draws use."""
     parts = {n: [p for p in JOINT.split(n) if p] for n in names}
-    uf = UnionFind({name_key(x) for n in names for x in [n] + parts[n]})
+    uf = UnionFind({name_key(x, spell) for n in names for x in [n] + parts[n]})
     for n in names:
         for p in parts[n]:
-            uf.union(name_key(n), name_key(p))
+            uf.union(name_key(n, spell), name_key(p, spell))
     members = defaultdict(list)
     for n in names:
-        members[uf.find(name_key(n))].append(n)
+        members[uf.find(name_key(n, spell))].append(n)
     label = {}
     for v in members.values():
-        if len(v) > 1:
+        if len(v) > 1 and not quiet:
             print(f"one person: {sorted(v)}")
         for n in v:
             label[n] = min(v)
@@ -94,7 +121,8 @@ def km(a, b):
 
 def link_near(uf, rows, key, radius_km, join_unlocated):
     """Join rows that share `key` and lie within radius_km of each other. Rows with no
-    location are joined to each other only when join_unlocated is set."""
+    location are joined to each other when join_unlocated is set, and to every row of
+    the key (located ones too) when it is "all"."""
     buckets = defaultdict(list)
     for r in rows:
         buckets[key(r)].append(r)
@@ -103,6 +131,9 @@ def link_near(uf, rows, key, radius_km, join_unlocated):
         unlocated = [r for r in v if r["lat"] == "" or r["lon"] == ""]
         if join_unlocated:
             for r in unlocated[1:]:
+                uf.union(r["recording_id"], unlocated[0]["recording_id"])
+        if join_unlocated == "all" and unlocated:
+            for r in located:
                 uf.union(r["recording_id"], unlocated[0]["recording_id"])
         pts = [(float(r["lat"]), float(r["lon"])) for r in located]
         for i in range(len(located)):
@@ -114,13 +145,14 @@ def link_near(uf, rows, key, radius_km, join_unlocated):
 def leak_groups(rows):
     """Map recording_id to its leak group. Joined: the same person in the same month
     within LINK_KM (all their unlocated recordings that month count as one place);
-    the same person on the same date within OUTING_KM; anyone on the same date
-    within LINK_KM; and "same individual ... XC<n>" links."""
+    the same person on the same date within OUTING_KM, and any of their unlocated
+    recordings that date with all of them; anyone on the same date within LINK_KM;
+    "same individual ... XC<n>" links; and copies of the same audio (duplicates.csv)."""
     ids = {r["recording_id"] for r in rows}
     uf = UnionFind(ids)
     dated = [r for r in rows if r["date"]]
     link_near(uf, rows, lambda r: (r["person"], r["year"], r["month"]), LINK_KM, True)
-    link_near(uf, dated, lambda r: (r["person"], r["date"]), OUTING_KM, False)
+    link_near(uf, dated, lambda r: (r["person"], r["date"]), OUTING_KM, "all")
     link_near(uf, dated, lambda r: r["date"], LINK_KM, False)
     links = 0
     for r in rows:
@@ -130,9 +162,55 @@ def leak_groups(rows):
                 if other in ids and other != r["recording_id"]:
                     uf.union(r["recording_id"], other)
                     links += 1
+    dup = 0
+    for members in duplicate_sets().values():
+        for k in members[1:]:
+            if k in ids and members[0] in ids:
+                uf.union(k, members[0])
+                dup += 1
     groups = {i: uf.find(i) for i in ids}
-    print(f"leak groups: {len(set(groups.values()))}, {links} same-individual links")
+    print(f"leak groups: {len(set(groups.values()))}, {links} same-individual links, {dup} duplicate-audio links")
     return groups
+
+
+def duplicate_sets():
+    """set_id -> recording ids holding the same audio (empty before find_duplicates.py)."""
+    if not DUPLICATES.exists():
+        return {}
+    out = defaultdict(list)
+    for r in csv.DictReader(open(DUPLICATES, newline="")):
+        out[r["set_id"]].append(r["recording_id"])
+    return out
+
+
+def xc_number(rid):
+    return int(rid[2:])
+
+
+def exclusions(rows):
+    """recording_id -> reason, for recordings left out of every split (bug hunt B3, B4)."""
+    by_id = {r["recording_id"]: r for r in rows}
+    out = {}
+    if DECODED.exists():
+        for d in csv.DictReader(open(DECODED, newline="")):
+            if d["recording_id"] in by_id and int(d["native_sr"]) < MIN_NATIVE_SR:
+                out[d["recording_id"]] = f"native rate {int(d['native_sr'])} Hz is under 44.1 kHz"
+    if ALTERED.exists():
+        for r in csv.DictReader(open(ALTERED, newline="", encoding="utf-8")):
+            if r["recording_id"] in by_id:
+                out.setdefault(r["recording_id"], f"altered recording: {r['reason']}")
+    for members in duplicate_sets().values():
+        m = sorted((k for k in members if k in by_id), key=xc_number)
+        if len(m) < 2:
+            continue
+        temps = [by_id[k]["temperature_c"] for k in m]
+        if max(temps) - min(temps) > SAME_TEMP_C:
+            for k in m:
+                out.setdefault(k, "duplicate audio, conflicting temperatures: " + ", ".join(m))
+        else:
+            for k in m[1:]:
+                out.setdefault(k, f"duplicate audio of {m[0]}")
+    return out
 
 
 def apply_precedence(rows, split, groups, exp1=False):
@@ -182,8 +260,11 @@ def check_common(name, rows, split, groups, reasons):
     assert set(reasons) == {i for i, v in split.items() if v == "dropped"}, f"{name}: drop reasons"
 
 
-def write(name, rows, split, groups, reasons):
+def write(name, rows, split, groups, reasons, excluded=None):
     check_common(name, rows, split, groups, reasons)
+    split, reasons = dict(split), dict(reasons)
+    for rid, why in (excluded or {}).items():
+        split[rid], reasons[rid] = "dropped", why
     with open(OUT / f"{name}.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["recording_id", "split", "drop_reason"])
@@ -196,20 +277,26 @@ def write(name, rows, split, groups, reasons):
                     f"{len({r['species'] for r in R})} sp")
     print(f"{name}: " + "; ".join(line))
     for why, n in sorted(Counter(reasons.values()).items()):
-        print(f"    dropped {n}: {why}")
+        if not why.startswith(("duplicate audio", "altered recording", "native rate")):
+            print(f"    dropped {n}: {why}")
 
 
-def exp1(rows, groups):
-    counts = Counter(r["person"] for r in rows)
+def exp1(rows, groups, excluded=None):
+    """The draw runs on every eligible recording with the splits_v1 person labels, so the
+    corrections move only the recordings they concern. A person whose name variants (B5)
+    landed on two sides keeps the highest side (test, then val, then train); the rest drop."""
+    excluded = excluded or {}
+    counts = Counter(r["draw_person"] for r in rows)
     ranked = sorted(counts, key=lambda n: (-counts[n], n))
     top = ranked[:EXP1_FOLDS]
     others = sorted(ranked[EXP1_FOLDS:])
     random.Random(0).shuffle(others)
+    kept = [r for r in rows if r["recording_id"] not in excluded]
     for k in range(EXP1_FOLDS):
         test_rec = {top[k]} | set(others[k::EXP1_FOLDS])
-        side = [r for r in rows if r["person"] not in test_rec]
+        side = [r for r in rows if r["draw_person"] not in test_rec]
         target = min(VAL_SHARE * len(side), EXP1_VAL_CAP)
-        pool = sorted({r["person"] for r in side} - set(top))
+        pool = sorted({r["draw_person"] for r in side} - set(top))
         random.Random(100 + k).shuffle(pool)
         val_rec, n = set(), 0
         for name in pool:
@@ -218,17 +305,35 @@ def exp1(rows, groups):
             val_rec.add(name)
             n += counts[name]
         split = {}
-        for r in rows:
-            rec = r["person"]
+        for r in kept:
+            rec = r["draw_person"]
             split[r["recording_id"]] = "test" if rec in test_rec else "val" if rec in val_rec else "train"
-        reasons = apply_precedence(rows, split, groups, exp1=True)
-        rec = by_split(rows, split, "person")
+        reasons = person_variants(kept, split)
+        reasons.update(apply_precedence(kept, split, groups, exp1=True))
+        rec = by_split(kept, split, "person")
         assert not (rec["train"] & rec["val"] or rec["train"] & rec["test"] or rec["val"] & rec["test"]), \
             f"exp1_fold{k + 1}: recordist overlap"
-        write(f"exp1_fold{k + 1}", rows, split, groups, reasons)
+        write(f"exp1_fold{k + 1}", kept, split, groups, reasons, excluded)
 
 
-def exp2(rows, groups):
+def person_variants(rows, split):
+    sides = defaultdict(set)
+    for r in rows:
+        sides[r["person"]].add(split[r["recording_id"]])
+    reasons = {}
+    for r in rows:
+        s = sides[r["person"]]
+        top = "test" if "test" in s else "val" if "val" in s else "train"
+        rid = r["recording_id"]
+        if split[rid] != top:
+            reasons[rid] = f"{split[rid]} shares a recordist (name variant) with {top}"
+            split[rid] = "dropped"
+    return reasons
+
+
+def exp2(rows, groups, excluded=None):
+    excluded = excluded or {}
+    kept = [r for r in rows if r["recording_id"] not in excluded]
     genus_species = defaultdict(set)
     for r in rows:
         genus_species[r["genus"]].add(r["species"])
@@ -243,15 +348,17 @@ def exp2(rows, groups):
                 if len(sp) >= 4:
                     val_sp.add(rng.choice([x for x in sp if x != t]))
         split = {r["recording_id"]: "test" if r["species"] in test_sp else
-                 "val" if r["species"] in val_sp else "train" for r in rows}
-        reasons = apply_precedence(rows, split, groups)
-        sp = by_split(rows, split, "species")
+                 "val" if r["species"] in val_sp else "train" for r in kept}
+        reasons = apply_precedence(kept, split, groups)
+        sp = by_split(kept, split, "species")
         assert not (sp["train"] & sp["val"] or sp["train"] & sp["test"] or sp["val"] & sp["test"]), \
             f"exp2_draw{s}: species overlap"
-        write(f"exp2_draw{s}", rows, split, groups, reasons)
+        write(f"exp2_draw{s}", kept, split, groups, reasons, excluded)
 
 
-def exp3(rows, groups):
+def exp3(rows, groups, excluded=None):
+    excluded = excluded or {}
+    kept = [r for r in rows if r["recording_id"] not in excluded]
     genus_rows = Counter(r["genus"] for r in rows)
     for fam in EXP3_FAMILIES:
         side = [r for r in rows if r["family"] != fam]
@@ -265,13 +372,13 @@ def exp3(rows, groups):
             val_g.add(g)
             n += genus_rows[g]
         split = {r["recording_id"]: "test" if r["family"] == fam else
-                 "val" if r["genus"] in val_g else "train" for r in rows}
-        reasons = apply_precedence(rows, split, groups)
-        f = by_split(rows, split, "family")
-        g = by_split(rows, split, "genus")
+                 "val" if r["genus"] in val_g else "train" for r in kept}
+        reasons = apply_precedence(kept, split, groups)
+        f = by_split(kept, split, "family")
+        g = by_split(kept, split, "genus")
         assert not f["test"] & (f["train"] | f["val"]), f"exp3 {fam}: family overlap"
         assert not g["val"] & g["train"], f"exp3 {fam}: genus overlap between val and train"
-        write(f"exp3_{fam.lower()}", rows, split, groups, reasons)
+        write(f"exp3_{fam.lower()}", kept, split, groups, reasons, excluded)
 
 
 def main():
@@ -281,9 +388,45 @@ def main():
     print(f"eligible: {len(rows)} recordings, {len({r['species'] for r in rows})} species")
     OUT.mkdir(exist_ok=True)
     groups = leak_groups(rows)
-    exp1(rows, groups)
-    exp2(rows, groups)
-    exp3(rows, groups)
+    excluded = exclusions(rows)
+    for why, n in sorted(Counter(v.split(":")[0] for v in excluded.values()).items()):
+        print(f"excluded {n}: {why}")
+    exp1(rows, groups, excluded)
+    exp2(rows, groups, excluded)
+    exp3(rows, groups, excluded)
+    write_pilot_exclusion(rows, groups)
+    if V1.exists():
+        write_changes()
+
+
+def write_pilot_exclusion(rows, groups):
+    """Every recording in a leak group that holds a pilot recording leaves the test lists."""
+    pilot = set((PILOT / "ids.txt").read_text().split())
+    pilot_groups = {groups[i] for i in pilot if i in groups}
+    ids = sorted(r["recording_id"] for r in rows if groups[r["recording_id"]] in pilot_groups)
+    with open(PILOT / "excluded.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["recording_id", "pilot"])
+        w.writerows([i, i in pilot] for i in ids)
+    print(f"pilot exclusion: {len(ids)} recordings in {len(pilot_groups)} leak groups")
+
+
+def write_changes():
+    """Every recording whose split or drop reason differs from data/splits_v1/."""
+    out = []
+    for p in sorted(V1.glob("*.csv")):
+        old = {r["recording_id"]: r for r in csv.DictReader(open(p, newline=""))}
+        new = {r["recording_id"]: r for r in csv.DictReader(open(OUT / p.name, newline=""))}
+        for rid in sorted(set(old) | set(new)):
+            o, n = old.get(rid, {}), new.get(rid, {})
+            if (o.get("split"), o.get("drop_reason")) != (n.get("split"), n.get("drop_reason")):
+                out.append([p.stem, rid, o.get("split", ""), n.get("split", ""), n.get("drop_reason", "")])
+    with open(OUT / "CHANGES.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["file", "recording_id", "old_split", "new_split", "new_drop_reason"])
+        w.writerows(out)
+    moved = Counter((r[2], r[3]) for r in out)
+    print(f"changes against splits_v1: {len(out)} rows; " + ", ".join(f"{a}->{b} {n}" for (a, b), n in sorted(moved.items())))
 
 
 if __name__ == "__main__":

@@ -666,7 +666,7 @@ def window_counts(recs):
 def budget(ms, recs, song_frac):
     """Projected days for the 23 runs at epoch caps 30 and 20 (PLAN step 9)."""
     n_win = window_counts(recs)
-    files = sorted(p.stem for p in (HERE / "splits").glob("*.csv"))
+    files = sorted(p.stem for p in (HERE / "splits").glob("exp*.csv"))
     extra = ["exp1_fold1", "exp2_draw0", "exp3_acrididae"]
     per_file = {}
     for name in files:
