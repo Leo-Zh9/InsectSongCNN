@@ -166,7 +166,7 @@ def fit_b2(train, acs, group_key, b1):
             if x is not None:
                 return icept[g] + slope[r["family"]] * x, False
         return b1(r), True
-    predict.slopes = slope
+    predict.slopes, predict.banded = slope, banded
     return predict
 
 
@@ -351,6 +351,11 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(scored)
+    from model import train
+    fp = {"records_sha": train.records_sha(load_rows()), "clips_sha": train.file_sha(DATA / "clips.csv"),
+          "config_sha": train.config_sha(), "split_sha": train.file_sha(SPLITS / f"{a.split}.csv"),
+          "decoded_sha": train.file_sha(DATA / "decoded.csv")}
+    (OUT / f"{a.split}_{a.eval}_fingerprints.json").write_text(json.dumps(fp, indent=1))
     print(json.dumps(res, indent=1))
 
 
