@@ -2,7 +2,8 @@
 
     uv run python model/train.py --split exp1_fold1 --model A --seed 0
     uv run python model/train.py --split exp1_fold1 --model A --seed 0 --shuffle-labels
-    uv run python model/train.py --split exp1_fold1 --model B --max-batches 50 --epochs 1   # smoke
+    uv run python model/train.py --split exp1_fold1 --model A --seed 0 --rerun          # after a failed run
+    uv run python model/train.py --split exp1_fold1 --model B --max-batches 50 --epochs 1 --out /tmp/smoke
 
 Models (PLAN step 9 and "V1 additions"):
 - A: ChirpCNN on spectrograms, L1 loss.
@@ -16,12 +17,30 @@ recording-level MAE with patience 5. A recording's prediction is the mean over i
 windows. --shuffle-labels permutes temperatures across train recordings (seed 0); val keeps
 true labels.
 
-Writes to <out>/<split>_<model>_s<seed>[_shuffled]/: clips.csv (the frozen snapshot), norm.npz,
-run.json, history.jsonl, best.pt and last.pt. --resume continues from last.pt.
+Safeguards (step 10 plan, P1 and P2):
+- A non-finite batch loss or val metric stops the run at once (status "diverged"); an
+  epoch-mean train loss above 1.5 times the lowest earlier epoch mean stops it too
+  ("unstable"). Single batches are never compared. The checkpoints keep the last good epoch;
+  nothing from the failed epoch is saved.
+- The one response is --rerun: a single fresh run named <run>_r1 with seed + 100, which
+  replaces the original by rule. The failed run's folder and manifest line stay.
+- Checkpoints are written atomically; last.pt carries the best weights too, best.pt is
+  rewritten from it, and on resume history.jsonl is cut to the epochs last.pt holds.
+- run.json holds fingerprints (code, consumed inputs, records, clips, split, config without
+  its budget block) and settings. Resume refuses if code, inputs, config, --epochs or
+  --patience changed. No edits to the CODE files while formal runs are in flight.
+- <out>/manifest.jsonl gets one line per finished run. "done" only for the fixed settings
+  (the config's epoch cap, patience 5, lr 1e-3, batch 32, no --max-batches); anything else is
+  "smoke", which never blocks a run name. A name marked done, diverged or unstable cannot be
+  started or resumed again.
+
+Writes to <out>/<split>_<model>_s<seed>[_shuffled][_r1]/: clips.csv (the frozen snapshot),
+norm.npz, run.json, history.jsonl, best.pt and last.pt.
 """
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -33,14 +52,25 @@ from torch.utils.data import DataLoader
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import baselines, metrics  # noqa: E402
+from model import data as md  # noqa: E402
 from model.cnn import ChirpCNN, EnvCNN, raise_open_files  # noqa: E402
-from model.data import SPECTRO, BalancedBatches, Index, PairBatches, Windows, norm_stats, snapshot_clips  # noqa: E402
 
 CONFIG = ROOT / "config.json"
 OUT = ROOT / "data" / ".cache" / "runs"
 LR, BATCH, PATIENCE, LAM, N_PAIRS = 1e-3, 32, 5, 1.0, 8
+U2_RISE = 1.5
+RERUN_SEED = 100
 KIND = {"A": "spec", "B": "spec", "C": "env"}
-CODE = ("model/train.py", "model/data.py", "model/cnn.py")
+CODE = ("model/train.py", "model/data.py", "model/cnn.py", "model/metrics.py", "data/song_rule.py")
+BLOCKING = ("done", "diverged", "unstable")
+RECORD_KEYS = ("recording_id", "y", "species", "genus", "family", "person", "group",
+               "month", "country", "time", "native_sr")
+
+
+# ---------- fingerprints ----------
+
+def _sha(b):
+    return hashlib.sha256(b).hexdigest()
 
 
 def code_sha():
@@ -50,8 +80,86 @@ def code_sha():
     return h.hexdigest()
 
 
+def config_sha(path=CONFIG):
+    cfg = json.loads(Path(path).read_text())
+    cfg.pop("budget", None)
+    return _sha(json.dumps(cfg, sort_keys=True).encode())
+
+
+def epoch_cap(path=CONFIG):
+    return json.loads(Path(path).read_text())["budget"]["epoch_cap"]
+
+
+def records_sha(records):
+    rows = [[str(records[k][f]) for f in RECORD_KEYS] for k in sorted(records)]
+    return _sha(json.dumps(rows).encode())
+
+
+def inputs_sha(index, y):
+    """What training consumes: train and val ids with label, species, person and group, and
+    each recording's window items."""
+    rows = [[part, r["recording_id"], y[r["recording_id"]], r["species"], r["person"], r["group"],
+             [list(index.items[i]) for i in index.rec_items[r["recording_id"]]]]
+            for part in ("train", "val") for r in index.records[part]]
+    return _sha(json.dumps(rows).encode())
+
+
+def file_sha(path):
+    return _sha(Path(path).read_bytes())
+
+
+# ---------- manifest ----------
+
+def read_manifest(out):
+    p = Path(out) / "manifest.jsonl"
+    m = {}
+    if p.exists():
+        for line in p.read_text().splitlines():
+            if line.strip():
+                e = json.loads(line)
+                m[e["run"]] = e
+    return m
+
+
+def write_manifest(out, entry):
+    with open(Path(out) / "manifest.jsonl", "a") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+def check_start(out, name, rerun):
+    """Refuse names that are finished or failed; allow <run>_r1 only after a failed run."""
+    m = read_manifest(out)
+    if name in m and m[name]["status"] in BLOCKING:
+        raise SystemExit(f"{name} is marked {m[name]['status']} in the manifest; it cannot run again")
+    if rerun:
+        base = name[:-len("_r1")]
+        if base not in m or m[base]["status"] not in ("diverged", "unstable"):
+            raise SystemExit(f"--rerun needs {base} marked diverged or unstable in the manifest")
+
+
+# ---------- instability ----------
+
+def u2(train_losses):
+    """The last epoch-mean train loss is above U2_RISE times the lowest earlier epoch mean."""
+    return len(train_losses) > 1 and train_losses[-1] > U2_RISE * min(train_losses[:-1])
+
+
+def flags(history):
+    """Reported for every run: best epoch, val swing (median |val(e) - val(e-1)| over the
+    best val), and whether the best epoch came at 2 or earlier."""
+    v = [h["val_species_mae"] for h in history]
+    if not v:
+        return {"best_epoch": None, "val_swing": None, "early_best": None}
+    best = int(np.argmin(v))
+    swing = float(np.median(np.abs(np.diff(v))) / v[best]) if len(v) > 1 else 0.0
+    return {"best_epoch": best, "val_swing": swing, "early_best": best <= 2}
+
+
+# ---------- pieces ----------
+
 def run_name(a):
-    return f"{a.split}_{a.model}_s{a.seed}" + ("_shuffled" if a.shuffle_labels else "")
+    return (f"{a.split}_{a.model}_s{a.seed}" + ("_shuffled" if a.shuffle_labels else "")
+            + ("_r1" if a.rerun else ""))
 
 
 def labels(index, records, shuffle):
@@ -91,35 +199,64 @@ def evaluate(model, loader, index, y_true, dev):
     return metrics.balanced_mae(rows, "pred", "species"), metrics.mae(rows, "pred"), rows
 
 
-def main():
+def save_atomic(obj, path):
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+def write_best(run, ck, mean, std, info):
+    save_atomic({"model": ck["best_model"], "mean": mean, "std": std, "epoch": ck["state"]["best_epoch"],
+                 "val_species_mae": ck["state"]["best"], "info": info}, run / "best.pt")
+
+
+def read_history(run):
+    p = run / "history.jsonl"
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+
+
+def parse(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
     ap.add_argument("--model", required=True, choices=("A", "B", "C"))
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--shuffle-labels", action="store_true")
+    ap.add_argument("--rerun", action="store_true", help="the one rerun after a diverged or unstable run")
     ap.add_argument("--clips", default=str(ROOT / "data" / "clips.csv"))
     ap.add_argument("--out", default=str(OUT))
-    ap.add_argument("--epochs", type=int, default=json.loads(CONFIG.read_text())["budget"]["epoch_cap"])
+    ap.add_argument("--epochs", type=int, default=None, help="default: the config's epoch cap")
     ap.add_argument("--patience", type=int, default=PATIENCE)
     ap.add_argument("--max-batches", type=int, default=0, help="smoke runs: cap batches per epoch")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--device", default=None, help="default: mps if available, else cpu")
     ap.add_argument("--resume", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    if a.epochs is None:
+        a.epochs = epoch_cap()
+    return a
 
+
+def main(argv=None):
+    a = parse(argv)
     raise_open_files()
-    run = Path(a.out) / run_name(a)
+    out = Path(a.out)
+    name = run_name(a)
+    run = out / name
+    check_start(out, name, a.rerun)
     if run.exists() and not a.resume and (run / "last.pt").exists():
         raise SystemExit(f"{run} already has a run; pass --resume or remove it")
-    clips = snapshot_clips(Path(a.clips), run / "clips.csv")
+    seed = a.seed + (RERUN_SEED if a.rerun else 0)
+    spectro = md.SPECTRO
+    clips = md.snapshot_clips(Path(a.clips), run / "clips.csv")
     records = baselines.load_rows()
-    index = Index(a.split, clips, records)
+    index = md.Index(a.split, clips, records, spectro)
     kind = KIND[a.model]
     train_items = [index.items[i] for i in index.windows("train")]
     if (run / "norm.npz").exists():
         z = np.load(run / "norm.npz")
         mean, std = z["mean"], z["std"]
     else:
-        mean, std = norm_stats(train_items, kind)
+        mean, std = md.norm_stats(train_items, kind, spectro)
         np.savez(run / "norm.npz", mean=mean, std=std)
 
     y_train = labels(index, records, a.shuffle_labels)
@@ -128,42 +265,64 @@ def main():
     rec_windows = [index.rec_items[r["recording_id"]] for r in index.records["train"]]
     n_draws = len(train_items)
     if a.model == "B":
-        sampler = PairBatches(rec_windows, index.records["train"], n_draws, BATCH, N_PAIRS, a.seed)
+        sampler = md.PairBatches(rec_windows, index.records["train"], n_draws, BATCH, N_PAIRS, seed)
     else:
-        sampler = BalancedBatches(rec_windows, n_draws, BATCH, a.seed)
+        sampler = md.BalancedBatches(rec_windows, n_draws, BATCH, seed)
     if a.max_batches:
         sampler.n_batches = min(sampler.n_batches, a.max_batches)
 
-    ds = Windows(index.items, kind, mean, std, SPECTRO)
+    ds = md.Windows(index.items, kind, mean, std, spectro)
     common = dict(num_workers=a.workers, persistent_workers=a.workers > 0, pin_memory=False,
                   multiprocessing_context="spawn" if a.workers else None)
     train_dl = DataLoader(ds, batch_sampler=sampler, prefetch_factor=4 if a.workers else None, **common)
     val_dl = DataLoader(ds, sampler=index.windows("val"), batch_size=64, **common)
 
-    dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
-    torch.manual_seed(a.seed)
+    dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
+    torch.manual_seed(seed)
     model = (EnvCNN() if a.model == "C" else ChirpCNN()).to(dev)
     with torch.no_grad():
         model.head.bias.fill_(float(np.mean([y_train[r["recording_id"]] for r in index.records["train"]])))
     opt = torch.optim.Adam(model.parameters(), lr=LR)
 
-    state = {"epoch": 0, "best": None, "bad": 0}
+    settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": LR, "batch": BATCH,
+                "lam": LAM if a.model == "B" else None, "max_batches": a.max_batches}
+    formal = not a.max_batches and a.epochs == epoch_cap() and a.patience == PATIENCE
+    fp = {"code_sha": code_sha(), "inputs_sha": inputs_sha(index, y_train), "records_sha": records_sha(records),
+          "clips_sha": file_sha(clips), "split_sha": file_sha(md.SPLITS / f"{a.split}.csv"),
+          "config_sha": config_sha()}
+    info = {"run": name, "split": a.split, "model": a.model, "seed": a.seed, "train_seed": seed,
+            "shuffled": a.shuffle_labels, "rerun": a.rerun, "formal": formal, "settings": settings,
+            "fingerprints": fp, "train_recordings": len(index.records["train"]),
+            "val_recordings": len(index.records["val"]), "train_windows": n_draws,
+            "val_windows": len(index.windows("val")), "batches_per_epoch": len(sampler),
+            "torch": torch.__version__, "device": str(dev)}
+
+    state = {"epoch": 0, "best": None, "best_epoch": None, "bad": 0, "train_losses": []}
+    best_model = None
     if a.resume and (run / "last.pt").exists():
+        old = json.loads((run / "run.json").read_text())
+        for k in ("code_sha", "inputs_sha", "config_sha"):
+            if old["fingerprints"][k] != fp[k]:
+                raise SystemExit(f"{k} changed since this run started; start a new run")
+        for k in ("epochs_cap", "patience"):
+            if old["settings"][k] != settings[k]:
+                raise SystemExit(f"{k} was {old['settings'][k]} when this run started, now {settings[k]}; "
+                                 "resume with the same value")
         ck = torch.load(run / "last.pt", map_location=dev, weights_only=False)
-        if ck["code_sha"] != code_sha():
-            raise SystemExit("training code changed since this run started; start a new run")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
-        state = ck["state"]
-    info = {"split": a.split, "model": a.model, "seed": a.seed, "shuffled": a.shuffle_labels,
-            "epochs_cap": a.epochs, "patience": a.patience, "max_batches": a.max_batches,
-            "train_recordings": len(index.records["train"]), "val_recordings": len(index.records["val"]),
-            "train_windows": n_draws, "val_windows": len(index.windows("val")),
-            "batches_per_epoch": len(sampler), "code_sha": code_sha(), "torch": torch.__version__,
-            "device": str(dev), "lam": LAM if a.model == "B" else None}
-    (run / "run.json").write_text(json.dumps(info, indent=1))
+        state, best_model = ck["state"], ck["best_model"]
+        history = read_history(run)[:state["epoch"]]
+        (run / "history.jsonl").write_text("".join(json.dumps(h) + "\n" for h in history))
+        write_best(run, ck, mean, std, old)
+        info, fp, formal = old, old["fingerprints"], old["formal"]
+    else:
+        (run / "history.jsonl").unlink(missing_ok=True)
+        (run / "run.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info), flush=True)
 
+    t_start = time.time()
+    status = None
     model.train()
     while state["epoch"] < a.epochs and state["bad"] < a.patience:
         e = state["epoch"]
@@ -179,34 +338,61 @@ def main():
             else:
                 loss = (pred - y).abs().mean()
                 losses.append((loss.item(),))
+            if not np.isfinite(losses[-1][0]):
+                status = "diverged"
+                break
             loss.backward()
             opt.step()
             n += len(i)
+        if status:
+            print(f"epoch {e}: non-finite train loss; stopping", flush=True)
+            break
         if dev.type == "mps":
             torch.mps.synchronize()
         train_s = time.perf_counter() - t0
+        train_loss = float(np.mean([l[0] for l in losses]))
+        if u2(state["train_losses"] + [train_loss]):
+            status = "unstable"
+            print(f"epoch {e}: mean train loss {train_loss:.3f} is above {U2_RISE} x "
+                  f"{min(state['train_losses']):.3f}; stopping", flush=True)
+            break
         t1 = time.perf_counter()
         val_species, val_pooled, _ = evaluate(model, val_dl, index, y_true, dev)
-        log = {"epoch": e, "train_loss": float(np.mean([l[0] for l in losses])),
-               "val_species_mae": val_species, "val_pooled_mae": val_pooled,
-               "ms_per_sample": 1000 * train_s / max(n, 1), "train_s": train_s,
-               "val_s": time.perf_counter() - t1}
+        if not (np.isfinite(val_species) and np.isfinite(val_pooled)):
+            status = "diverged"
+            print(f"epoch {e}: non-finite val metric; stopping", flush=True)
+            break
+        log = {"epoch": e, "train_loss": train_loss, "val_species_mae": val_species, "val_pooled_mae": val_pooled,
+               "ms_per_sample": 1000 * train_s / max(n, 1), "train_s": train_s, "val_s": time.perf_counter() - t1}
         if a.model == "B":
             log["abs_loss"] = float(np.mean([l[1] for l in losses]))
             log["rel_loss"] = float(np.mean([l[2] for l in losses]))
         state["epoch"] = e + 1
+        state["train_losses"].append(train_loss)
         if state["best"] is None or val_species < state["best"]:
-            state["best"], state["bad"] = val_species, 0
-            torch.save({"model": model.state_dict(), "mean": mean, "std": std, "epoch": e,
-                        "val_species_mae": val_species, "info": info}, run / "best.pt")
+            state["best"], state["best_epoch"], state["bad"] = val_species, e, 0
+            best_model = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
             state["bad"] += 1
-        torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "state": state,
-                    "code_sha": code_sha()}, run / "last.pt")
         with open(run / "history.jsonl", "a") as f:
             f.write(json.dumps(log) + "\n")
+        ck = {"model": model.state_dict(), "opt": opt.state_dict(), "state": state, "best_model": best_model,
+              "code_sha": fp["code_sha"]}
+        save_atomic(ck, run / "last.pt")
+        write_best(run, ck, mean, std, info)
         print(json.dumps(log), flush=True)
-    print(f"done: best val species-balanced MAE {state['best']:.3f} after {state['epoch']} epochs", flush=True)
+
+    if not formal:
+        status = "smoke"
+    status = status or "done"
+    write_manifest(out, {"run": name, "status": status, "epochs": state["epoch"], "best": state["best"],
+                         "best_epoch": state["best_epoch"], "flags": flags(read_history(run)),
+                         "formal": formal, "settings": settings, "fingerprints": fp,
+                         "wall_s": round(time.time() - t_start, 1),
+                         "end_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    best = "none" if state["best"] is None else f"{state['best']:.3f}"
+    print(f"{status}: best val species-balanced MAE {best} after {state['epoch']} epochs", flush=True)
+    return status
 
 
 if __name__ == "__main__":
