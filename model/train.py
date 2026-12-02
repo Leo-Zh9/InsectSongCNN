@@ -11,6 +11,9 @@ Models (PLAN step 9 and "V1 additions"):
   (species, recordist) cell and different leak groups; loss = L1 on all 32 + lam x L1 of
   (predicted difference - true difference) over the pairs, lam = 1.
 - C: EnvCNN on envelope traces, L1 loss.
+- Claim 2c controls (--control bg | matched, model A only): A trained on the recordings with
+  both song and low-song windows, k matched windows each, low-song (bg) or song (matched);
+  early stopping on the val recordings with both kinds, matched the same way.
 All: Adam lr 1e-3, batch 32, recording-balanced draws (an epoch = as many draws as there are
 train song windows), at most the config's epoch cap, early stopping on val species-balanced
 recording-level MAE with patience 5. A recording's prediction is the mean over its song
@@ -34,7 +37,7 @@ Safeguards (step 10 plan, P1 and P2):
   "smoke", which never blocks a run name. A name marked done, diverged or unstable cannot be
   started or resumed again.
 
-Writes to <out>/<split>_<model>_s<seed>[_shuffled][_r1]/: clips.csv (the frozen snapshot),
+Writes to <out>/<split>_<model>_s<seed>[_shuffled][_bg|_matched][_r1]/: clips.csv (the frozen snapshot),
 norm.npz, run.json, history.jsonl, best.pt and last.pt.
 """
 import argparse
@@ -159,7 +162,7 @@ def flags(history):
 
 def run_name(a):
     return (f"{a.split}_{a.model}_s{a.seed}" + ("_shuffled" if a.shuffle_labels else "")
-            + ("_r1" if a.rerun else ""))
+            + (f"_{a.control}" if a.control else "") + ("_r1" if a.rerun else ""))
 
 
 def labels(index, records, shuffle):
@@ -222,6 +225,8 @@ def parse(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--shuffle-labels", action="store_true")
     ap.add_argument("--rerun", action="store_true", help="the one rerun after a diverged or unstable run")
+    ap.add_argument("--control", choices=("bg", "matched"), default=None,
+                    help="claim 2c: train on matched low-song (bg) or song (matched) windows; model A only")
     ap.add_argument("--clips", default=str(ROOT / "data" / "clips.csv"))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--epochs", type=int, default=None, help="default: the config's epoch cap")
@@ -233,6 +238,8 @@ def parse(argv=None):
     a = ap.parse_args(argv)
     if a.epochs is None:
         a.epochs = epoch_cap()
+    if a.control and (a.model != "A" or a.shuffle_labels):
+        ap.error("--control is for model A with true labels")
     return a
 
 
@@ -249,7 +256,7 @@ def main(argv=None):
     spectro = md.SPECTRO
     clips = md.snapshot_clips(Path(a.clips), run / "clips.csv")
     records = baselines.load_rows()
-    index = md.Index(a.split, clips, records, spectro)
+    index = md.Index(a.split, clips, records, spectro, control=a.control)
     kind = KIND[a.model]
     train_items = [index.items[i] for i in index.windows("train")]
     if (run / "norm.npz").exists():
@@ -291,7 +298,7 @@ def main(argv=None):
           "clips_sha": file_sha(clips), "split_sha": file_sha(md.SPLITS / f"{a.split}.csv"),
           "config_sha": config_sha()}
     info = {"run": name, "split": a.split, "model": a.model, "seed": a.seed, "train_seed": seed,
-            "shuffled": a.shuffle_labels, "rerun": a.rerun, "formal": formal, "settings": settings,
+            "shuffled": a.shuffle_labels, "control": a.control, "rerun": a.rerun, "formal": formal, "settings": settings,
             "fingerprints": fp, "train_recordings": len(index.records["train"]),
             "val_recordings": len(index.records["val"]), "train_windows": n_draws,
             "val_windows": len(index.windows("val")), "batches_per_epoch": len(sampler),

@@ -11,9 +11,16 @@ Inputs (PLAN step 9 and "V1 additions"):
 - envelope model (C): env in dB plus octave bands 2-4, 4-8 and 8-16 kHz, standardised per
   channel with train statistics.
 Statistics come from a fixed random sample of train windows (seed 0), kept with the model.
+
+Claim 2c controls (step 10 plan, P3): the population is the recordings with both song windows
+and low-song windows (below the song threshold and not mostly digital silence; not verified
+song-free). Each gets k = min(song, low-song) windows of each kind, drawn per recording with a
+fixed seed, so the background ("bg") and matched song ("matched") models see the same
+recordings with the same number of windows each.
 """
 import csv
 import shutil
+import zlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -38,12 +45,47 @@ def snapshot_clips(src, dst):
     return dst
 
 
-def song_rows(clips_path):
+def _song_rule():
     import sys
     sys.path.insert(0, str(DATA))
     import song_rule
+    return song_rule
+
+
+def song_rows(clips_path):
+    song_rule = _song_rule()
     rows = list(csv.DictReader(open(clips_path)))
     return [r for r, k in zip(rows, song_rule.kinds(rows)) if k == "song"]
+
+
+def clip_windows(clips_path):
+    """recording_id -> {"song": items, "low_song": items}, in clips.csv order. Low-song windows
+    fail the song rule and are not mostly digital silence."""
+    song_rule = _song_rule()
+    rule = song_rule.load_rule()
+    rows = list(csv.DictReader(open(clips_path)))
+    out = defaultdict(lambda: {"song": [], "low_song": []})
+    for r, k in zip(rows, song_rule.kinds(rows, rule)):
+        item = (int(r["shard"]), int(r["index"]), int(r["bg_index"]))
+        if k == "song":
+            out[r["recording_id"]]["song"].append(item)
+        elif float(r["digital_silence_frac"]) < rule["silence_max"]:
+            out[r["recording_id"]]["low_song"].append(item)
+    return dict(out)
+
+
+def matched(wins, seed=0):
+    """Recordings with both kinds -> k = min(song, low-song) windows of each kind, drawn without
+    replacement from a generator seeded by (seed, recording id), kept in clips order."""
+    out = {}
+    for k, w in wins.items():
+        s, b = w["song"], w["low_song"]
+        if s and b:
+            n = min(len(s), len(b))
+            rng = np.random.default_rng((seed, zlib.crc32(k.encode())))
+            out[k] = {"song": [s[i] for i in sorted(rng.choice(len(s), n, replace=False))],
+                      "low_song": [b[i] for i in sorted(rng.choice(len(b), n, replace=False))]}
+    return out
 
 
 def check_shards(items, spectro, kinds):
@@ -59,14 +101,23 @@ def check_shards(items, spectro, kinds):
                 raise SystemExit(f"{kind}_{shard:05d}.npy has {a.shape[0]} rows, clips.csv needs {n}")
 
 
-class Index:
-    """Train and val recordings of one split file and their song windows."""
+CONTROLS = (None, "bg", "matched")
 
-    def __init__(self, split_name, clips_path, records, spectro=SPECTRO, kinds=None):
+
+class Index:
+    """Train and val recordings of one split file and their song windows; with control "bg"
+    or "matched", the recordings with both kinds and their k matched low-song or song windows."""
+
+    def __init__(self, split_name, clips_path, records, spectro=SPECTRO, kinds=None, control=None):
+        if control not in CONTROLS:
+            raise ValueError(f"control must be one of {CONTROLS}")
         split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(SPLITS / f"{split_name}.csv"))}
-        wins = defaultdict(list)
-        for r in song_rows(clips_path):
-            wins[r["recording_id"]].append((int(r["shard"]), int(r["index"]), int(r["bg_index"])))
+        cw = clip_windows(clips_path)
+        if control is None:
+            wins = {k: w["song"] for k, w in cw.items()}
+        else:
+            wins = {k: w["low_song" if control == "bg" else "song"] for k, w in matched(cw).items()}
+        self.control = control
         self.records, self.items, self.rec_items = {}, [], {}
         for part in ("train", "val"):
             ids = sorted(k for k, s in split.items() if s == part and k in records and wins.get(k))
