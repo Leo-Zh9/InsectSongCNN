@@ -357,3 +357,83 @@ def test_config_sha_ignores_the_budget(tmp_path):
     assert tr.config_sha(tmp_path / "a.json") == tr.config_sha(tmp_path / "b.json")
     (tmp_path / "b.json").write_text(json.dumps({"W": 512, "budget": {}}))
     assert tr.config_sha(tmp_path / "a.json") != tr.config_sha(tmp_path / "b.json")
+
+
+# ---------- claim 2c controls (step 10 plan, P3) ----------
+
+@pytest.fixture
+def mixed(tmp_path, monkeypatch):
+    """Train XC1: 3 song + 2 low-song + 1 silent; XC2: 1 song + 4 low-song; XC3: song only;
+    XC4: low-song only. Val XC5: 2 song + 1 low-song."""
+    spectro = tmp_path / "spectrograms"
+    spectro.mkdir()
+    plan = {"XC1": [20, 20, 20, 5, 5, "silent"], "XC2": [20, 5, 5, 5, 5], "XC3": [20, 20],
+            "XC4": [5, 5], "XC5": [20, 20, 5]}
+    rows, i = [], 0
+    for r, (k, ws) in enumerate(plan.items()):
+        for j, w in enumerate(ws):
+            silent = w == "silent"
+            rows.append((f"{k}_{j:02d}", k, 0, i, r, 2 if silent else w, 0.9 if silent else 0))
+            i += 1
+    rng = np.random.default_rng(0)
+    np.save(spectro / "spec_00000.npy", rng.normal(-60, 5, (i, 129, 16)).astype(np.float16))
+    np.save(spectro / "env_00000.npy", np.abs(rng.normal(0, 0.1, (i, 100))).astype(np.float16))
+    np.save(spectro / "oenv_00000.npy", rng.normal(-50, 5, (i, 8, 100)).astype(np.float16))
+    np.save(spectro / "bg_00000.npy", np.full((len(plan), 129), -70, np.float16))
+    clips = tmp_path / "clips.csv"
+    with open(clips, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["clip_id", "recording_id", "shard", "index", "bg_index", "excess_p99_db",
+                    "digital_silence_frac"])
+        w.writerows(rows)
+    splits = tmp_path / "splits"
+    splits.mkdir()
+    with open(splits / "toy.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["recording_id", "split", "drop_reason"])
+        w.writerows([(k, "val" if k == "XC5" else "train", "") for k in plan])
+    monkeypatch.setattr(md, "SPLITS", splits)
+    records = {k: rec(k, 10 + r) for r, k in enumerate(plan)}
+    return spectro, clips, records, rows
+
+
+def test_bg_index_holds_only_low_song_windows(mixed):
+    spectro, clips, records, rows = mixed
+    ix = md.Index("toy", clips, records, spectro, control="bg")
+    assert [r["recording_id"] for r in ix.records["train"]] == ["XC1", "XC2"]
+    assert [r["recording_id"] for r in ix.records["val"]] == ["XC5"]
+    excess = {row[3]: (row[5], row[6]) for row in rows}
+    for item in ix.items:
+        e, silence = excess[item[1]]
+        assert e < 13 and silence < 0.5                     # no song, no mostly-silent window
+
+
+def test_bg_and_matched_share_recordings_and_counts(mixed):
+    spectro, clips, records, _ = mixed
+    bg = md.Index("toy", clips, records, spectro, control="bg")
+    ma = md.Index("toy", clips, records, spectro, control="matched")
+    song = md.Index("toy", clips, records, spectro)
+    for part in ("train", "val"):
+        assert [r["recording_id"] for r in bg.records[part]] == [r["recording_id"] for r in ma.records[part]]
+    counts = {k: len(v) for k, v in bg.rec_items.items()}
+    assert counts == {k: len(v) for k, v in ma.rec_items.items()} == {"XC1": 2, "XC2": 1, "XC5": 1}
+    assert set(ma.items) <= set(song.items)
+    again = md.Index("toy", clips, records, spectro, control="bg")
+    assert again.items == bg.items                         # fixed draw
+
+
+def test_matched_draws_depend_only_on_seed_and_recording():
+    wins = {"XC1": {"song": [(0, i, 0) for i in range(6)], "low_song": [(0, 9, 0), (0, 10, 0)]},
+            "XC2": {"song": [(0, 20, 1)], "low_song": [(0, 21, 1)]}}
+    a = md.matched(wins, seed=0)
+    b = md.matched({"XC1": wins["XC1"]}, seed=0)
+    assert a["XC1"] == b["XC1"] and len(a["XC1"]["song"]) == 2
+    draws = {tuple(md.matched(wins, seed=s)["XC1"]["song"]) for s in range(20)}
+    assert len(draws) > 1
+
+
+def test_control_is_for_model_a_with_true_labels():
+    with pytest.raises(SystemExit):
+        tr.parse(["--split", "x", "--model", "C", "--control", "bg", "--epochs", "1"])
+    a = tr.parse(["--split", "x", "--model", "A", "--control", "matched", "--seed", "0", "--epochs", "1"])
+    assert tr.run_name(a) == "x_A_s0_matched"
