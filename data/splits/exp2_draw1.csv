@@ -93,7 +93,7 @@ XC1021541,train,
 XC1021542,train,
 XC1022115,dropped,train shares a leak group with test or val
 XC1022116,dropped,train shares a leak group with test or val
-XC1022117,dropped,train shares a leak group with test or val
+XC1022117,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 XC1022118,train,
 XC1022119,dropped,train shares a leak group with test or val
 XC1022120,train,
@@ -125,11 +125,11 @@ XC1023259,test,
 XC1023264,test,
 XC1023546,dropped,train shares a leak group with test or val
 XC1023547,dropped,train shares a leak group with test or val
-XC1023548,test,
+XC1023548,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 XC1023550,test,
-XC1023552,test,
+XC1023552,dropped,duplicate audio of XC1023547
 XC1023553,dropped,train shares a leak group with test or val
-XC1023554,dropped,train shares a leak group with test or val
+XC1023554,dropped,duplicate audio of XC1023553
 XC1023556,dropped,train shares a leak group with test or val
 XC1023557,test,
 XC1023558,test,
@@ -281,7 +281,7 @@ XC1031551,train,
 XC1031552,train,
 XC1032447,train,
 XC1032448,train,
-XC1032952,dropped,train shares a leak group with test or val
+XC1032952,dropped,duplicate audio of XC1029938
 XC1032953,dropped,train shares a leak group with test or val
 XC1032954,train,
 XC1032958,dropped,train shares a leak group with test or val
@@ -1177,7 +1177,7 @@ XC1105486,train,
 XC1107601,train,
 XC1107602,train,
 XC1107603,train,
-XC1133471,test,
+XC1133471,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 XC1135633,train,
 XC1136685,test,
 XC1136686,test,
@@ -1256,7 +1256,7 @@ XC1154610,train,
 XC1154611,train,
 XC1154612,train,
 XC1154613,train,
-XC1154650,train,
+XC1154650,dropped,train shares a leak group with test or val
 XC1154666,test,
 XC1154669,test,
 XC1154670,dropped,train shares a leak group with test or val
@@ -1395,8 +1395,8 @@ XC1162240,train,
 XC1162359,train,
 XC1162360,test,
 XC1162405,train,
-XC1162565,train,
-XC1162603,train,
+XC1162565,dropped,native rate 38400 Hz is under 44.1 kHz
+XC1162603,dropped,native rate 38400 Hz is under 44.1 kHz
 XC1162669,dropped,train shares a leak group with test or val
 XC1162671,dropped,train shares a leak group with test or val
 XC1162672,dropped,train shares a leak group with test or val
@@ -1464,7 +1464,7 @@ XC1172469,train,
 XC1172667,train,
 XC1173312,train,
 XC1173379,test,
-XC1173673,val,
+XC1173673,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
 XC1173674,val,
 XC1173676,train,
 XC1173972,train,
@@ -1668,7 +1668,7 @@ XC751300,dropped,train shares a leak group with test or val
 XC751301,dropped,train shares a leak group with test or val
 XC751302,dropped,train shares a leak group with test or val
 XC751303,dropped,train shares a leak group with test or val
-XC751304,val,
+XC751304,dropped,val shares a leak group with test
 XC751305,dropped,train shares a leak group with test or val
 XC751306,val,
 XC751307,val,
@@ -1703,37 +1703,37 @@ XC751348,test,
 XC751350,test,
 XC751351,test,
 XC751352,test,
-XC751355,train,
-XC751356,train,
-XC751357,train,
-XC751358,train,
-XC751359,train,
-XC751360,train,
-XC751361,train,
-XC751362,train,
-XC751363,train,
-XC751364,train,
+XC751355,dropped,train shares a leak group with test or val
+XC751356,dropped,train shares a leak group with test or val
+XC751357,dropped,train shares a leak group with test or val
+XC751358,dropped,train shares a leak group with test or val
+XC751359,dropped,train shares a leak group with test or val
+XC751360,dropped,train shares a leak group with test or val
+XC751361,dropped,train shares a leak group with test or val
+XC751362,dropped,train shares a leak group with test or val
+XC751363,dropped,train shares a leak group with test or val
+XC751364,dropped,train shares a leak group with test or val
 XC751365,test,
 XC751366,test,
 XC751367,test,
-XC751368,train,
-XC751369,train,
+XC751368,dropped,train shares a leak group with test or val
+XC751369,dropped,train shares a leak group with test or val
 XC751391,train,
 XC751392,train,
-XC751396,train,
+XC751396,dropped,train shares a leak group with test or val
 XC751397,train,
-XC751398,train,
-XC751399,train,
-XC751401,train,
-XC751402,train,
-XC751403,train,
-XC751404,train,
+XC751398,dropped,train shares a leak group with test or val
+XC751399,dropped,train shares a leak group with test or val
+XC751401,dropped,train shares a leak group with test or val
+XC751402,dropped,train shares a leak group with test or val
+XC751403,dropped,train shares a leak group with test or val
+XC751404,dropped,train shares a leak group with test or val
 XC751406,train,
 XC751407,train,
 XC751416,train,
 XC751417,train,
 XC751418,train,
-XC751419,train,
+XC751419,dropped,train shares a leak group with test or val
 XC751420,test,
 XC751421,train,
 XC751422,train,
@@ -1774,19 +1774,19 @@ XC751458,train,
 XC751459,train,
 XC751460,train,
 XC751461,train,
-XC751462,train,
-XC751463,train,
-XC751464,train,
-XC751465,train,
-XC751466,train,
-XC751467,train,
-XC751468,train,
-XC751469,train,
-XC751470,train,
-XC751471,train,
-XC751472,train,
-XC751473,train,
-XC751474,train,
+XC751462,dropped,train shares a leak group with test or val
+XC751463,dropped,train shares a leak group with test or val
+XC751464,dropped,train shares a leak group with test or val
+XC751465,dropped,train shares a leak group with test or val
+XC751466,dropped,train shares a leak group with test or val
+XC751467,dropped,train shares a leak group with test or val
+XC751468,dropped,train shares a leak group with test or val
+XC751469,dropped,train shares a leak group with test or val
+XC751470,dropped,train shares a leak group with test or val
+XC751471,dropped,train shares a leak group with test or val
+XC751472,dropped,train shares a leak group with test or val
+XC751473,dropped,train shares a leak group with test or val
+XC751474,dropped,train shares a leak group with test or val
 XC751475,test,
 XC751476,dropped,train shares a leak group with test or val
 XC751477,dropped,train shares a leak group with test or val
@@ -1858,24 +1858,24 @@ XC751601,train,
 XC751602,train,
 XC751603,train,
 XC751604,train,
-XC751605,train,
-XC751606,train,
-XC751607,train,
-XC751608,train,
-XC751609,train,
-XC751610,train,
-XC751611,train,
-XC751612,train,
-XC751613,train,
+XC751605,dropped,train shares a leak group with test or val
+XC751606,dropped,train shares a leak group with test or val
+XC751607,dropped,train shares a leak group with test or val
+XC751608,dropped,train shares a leak group with test or val
+XC751609,dropped,train shares a leak group with test or val
+XC751610,dropped,train shares a leak group with test or val
+XC751611,dropped,train shares a leak group with test or val
+XC751612,dropped,train shares a leak group with test or val
+XC751613,dropped,train shares a leak group with test or val
 XC751614,test,
-XC751625,val,
-XC751626,val,
-XC751627,val,
-XC751628,val,
-XC751629,val,
-XC751630,val,
-XC751631,val,
-XC751632,val,
+XC751625,dropped,val shares a leak group with test
+XC751626,dropped,val shares a leak group with test
+XC751627,dropped,val shares a leak group with test
+XC751628,dropped,val shares a leak group with test
+XC751629,dropped,val shares a leak group with test
+XC751630,dropped,val shares a leak group with test
+XC751631,dropped,val shares a leak group with test
+XC751632,dropped,val shares a leak group with test
 XC751633,test,
 XC751635,test,
 XC751636,test,
@@ -1883,26 +1883,26 @@ XC751637,test,
 XC751638,test,
 XC751641,test,
 XC751642,test,
-XC751643,train,
-XC751644,train,
-XC751645,train,
+XC751643,dropped,train shares a leak group with test or val
+XC751644,dropped,train shares a leak group with test or val
+XC751645,dropped,train shares a leak group with test or val
 XC751646,test,
 XC751647,test,
 XC751648,test,
 XC751649,test,
 XC751650,test,
 XC751651,test,
-XC751652,train,
-XC751653,train,
-XC751654,train,
-XC751655,train,
-XC751656,train,
-XC751657,train,
-XC751658,train,
-XC751659,train,
-XC751660,train,
-XC751661,train,
-XC751662,train,
+XC751652,dropped,train shares a leak group with test or val
+XC751653,dropped,train shares a leak group with test or val
+XC751654,dropped,train shares a leak group with test or val
+XC751655,dropped,train shares a leak group with test or val
+XC751656,dropped,train shares a leak group with test or val
+XC751657,dropped,train shares a leak group with test or val
+XC751658,dropped,train shares a leak group with test or val
+XC751659,dropped,train shares a leak group with test or val
+XC751660,dropped,train shares a leak group with test or val
+XC751661,dropped,train shares a leak group with test or val
+XC751662,dropped,train shares a leak group with test or val
 XC751663,test,
 XC751664,test,
 XC751665,test,
@@ -1996,8 +1996,8 @@ XC751820,train,
 XC751821,train,
 XC751822,train,
 XC751823,train,
-XC751833,train,
-XC751834,train,
+XC751833,dropped,train shares a leak group with test or val
+XC751834,dropped,train shares a leak group with test or val
 XC751835,dropped,train shares a leak group with test or val
 XC751836,dropped,train shares a leak group with test or val
 XC751837,test,
@@ -2009,14 +2009,14 @@ XC751851,train,
 XC751852,train,
 XC751853,train,
 XC751854,train,
-XC751855,train,
-XC751856,train,
-XC751857,train,
-XC751858,train,
-XC751859,train,
-XC751860,train,
-XC751861,train,
-XC751862,train,
+XC751855,dropped,train shares a leak group with test or val
+XC751856,dropped,train shares a leak group with test or val
+XC751857,dropped,train shares a leak group with test or val
+XC751858,dropped,train shares a leak group with test or val
+XC751859,dropped,train shares a leak group with test or val
+XC751860,dropped,train shares a leak group with test or val
+XC751861,dropped,train shares a leak group with test or val
+XC751862,dropped,train shares a leak group with test or val
 XC751863,test,
 XC751864,dropped,train shares a leak group with test or val
 XC751865,test,
@@ -2024,8 +2024,8 @@ XC751866,dropped,train shares a leak group with test or val
 XC751867,dropped,train shares a leak group with test or val
 XC751868,dropped,train shares a leak group with test or val
 XC751869,dropped,train shares a leak group with test or val
-XC751872,train,
-XC751873,train,
+XC751872,dropped,train shares a leak group with test or val
+XC751873,dropped,train shares a leak group with test or val
 XC751874,dropped,train shares a leak group with test or val
 XC751876,train,
 XC751877,dropped,train shares a leak group with test or val
@@ -2047,7 +2047,7 @@ XC751896,test,
 XC751897,test,
 XC751898,test,
 XC751899,test,
-XC751906,train,
+XC751906,dropped,train shares a leak group with test or val
 XC751907,test,
 XC751908,test,
 XC751909,test,
@@ -2074,21 +2074,21 @@ XC751929,test,
 XC751930,test,
 XC751931,test,
 XC751932,test,
-XC751935,train,
-XC751936,train,
-XC751937,train,
-XC751938,train,
-XC751939,train,
-XC751940,train,
-XC751941,train,
-XC751942,train,
-XC751943,train,
-XC751944,train,
-XC751945,train,
-XC751946,train,
+XC751935,dropped,train shares a leak group with test or val
+XC751936,dropped,train shares a leak group with test or val
+XC751937,dropped,train shares a leak group with test or val
+XC751938,dropped,train shares a leak group with test or val
+XC751939,dropped,train shares a leak group with test or val
+XC751940,dropped,train shares a leak group with test or val
+XC751941,dropped,train shares a leak group with test or val
+XC751942,dropped,train shares a leak group with test or val
+XC751943,dropped,train shares a leak group with test or val
+XC751944,dropped,train shares a leak group with test or val
+XC751945,dropped,train shares a leak group with test or val
+XC751946,dropped,train shares a leak group with test or val
 XC751948,train,
 XC751949,train,
-XC751950,train,
+XC751950,dropped,train shares a leak group with test or val
 XC751951,train,
 XC751952,train,
 XC751953,train,
@@ -2168,21 +2168,21 @@ XC752087,test,
 XC752088,test,
 XC752089,test,
 XC752090,test,
-XC752091,train,
-XC752092,train,
-XC752093,train,
-XC752094,train,
-XC752095,train,
-XC752096,train,
-XC752097,train,
-XC752098,train,
-XC752099,train,
-XC752100,train,
-XC752101,train,
-XC752102,train,
-XC752103,train,
-XC752104,train,
-XC752105,train,
+XC752091,dropped,train shares a leak group with test or val
+XC752092,dropped,train shares a leak group with test or val
+XC752093,dropped,train shares a leak group with test or val
+XC752094,dropped,train shares a leak group with test or val
+XC752095,dropped,train shares a leak group with test or val
+XC752096,dropped,train shares a leak group with test or val
+XC752097,dropped,train shares a leak group with test or val
+XC752098,dropped,train shares a leak group with test or val
+XC752099,dropped,train shares a leak group with test or val
+XC752100,dropped,train shares a leak group with test or val
+XC752101,dropped,train shares a leak group with test or val
+XC752102,dropped,train shares a leak group with test or val
+XC752103,dropped,train shares a leak group with test or val
+XC752104,dropped,train shares a leak group with test or val
+XC752105,dropped,train shares a leak group with test or val
 XC752106,train,
 XC752107,test,
 XC752108,train,
@@ -2198,16 +2198,16 @@ XC752119,test,
 XC752120,dropped,train shares a leak group with test or val
 XC752121,dropped,train shares a leak group with test or val
 XC752122,dropped,train shares a leak group with test or val
-XC752123,train,
-XC752124,train,
-XC752125,train,
-XC752126,train,
-XC752127,train,
-XC752128,train,
+XC752123,dropped,train shares a leak group with test or val
+XC752124,dropped,train shares a leak group with test or val
+XC752125,dropped,train shares a leak group with test or val
+XC752126,dropped,train shares a leak group with test or val
+XC752127,dropped,train shares a leak group with test or val
+XC752128,dropped,train shares a leak group with test or val
 XC752129,train,
 XC752130,train,
 XC752131,train,
-XC752132,train,
+XC752132,dropped,train shares a leak group with test or val
 XC752133,train,
 XC752134,dropped,train shares a leak group with test or val
 XC752139,test,
@@ -2359,7 +2359,7 @@ XC752401,train,
 XC752402,train,
 XC752403,train,
 XC752404,train,
-XC752408,train,
+XC752408,dropped,train shares a leak group with test or val
 XC752409,dropped,train shares a leak group with test or val
 XC752414,dropped,train shares a leak group with test or val
 XC752415,dropped,train shares a leak group with test or val
@@ -2454,8 +2454,8 @@ XC752521,train,
 XC752522,train,
 XC752525,train,
 XC752526,train,
-XC752527,train,
-XC752528,train,
+XC752527,dropped,train shares a leak group with test or val
+XC752528,dropped,train shares a leak group with test or val
 XC752529,train,
 XC752530,test,
 XC752531,train,
@@ -2527,11 +2527,11 @@ XC753800,train,
 XC753956,test,
 XC754190,train,
 XC754392,train,
-XC754703,val,
+XC754703,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
 XC754708,train,
 XC755443,train,
 XC755506,train,
-XC755717,train,
+XC755717,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
 XC756703,train,
 XC756705,train,
 XC756780,dropped,train shares a leak group with test or val
@@ -2598,7 +2598,7 @@ XC761047,test,
 XC761216,test,
 XC761219,test,
 XC762382,test,
-XC763629,train,
+XC763629,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
 XC765932,train,
 XC765954,train,
 XC769567,dropped,train shares a leak group with test or val
@@ -2780,8 +2780,8 @@ XC804289,dropped,train shares a leak group with test or val
 XC804290,dropped,train shares a leak group with test or val
 XC804291,dropped,train shares a leak group with test or val
 XC804758,dropped,train shares a leak group with test or val
-XC805100,train,
-XC805101,train,
+XC805100,dropped,train shares a leak group with test or val
+XC805101,dropped,train shares a leak group with test or val
 XC805104,dropped,train shares a leak group with test or val
 XC805110,dropped,train shares a leak group with test or val
 XC805112,dropped,train shares a leak group with test or val
@@ -3785,7 +3785,7 @@ XC848058,test,
 XC848059,test,
 XC848061,dropped,train shares a leak group with test or val
 XC848062,dropped,train shares a leak group with test or val
-XC848063,dropped,train shares a leak group with test or val
+XC848063,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
 XC848065,train,
 XC848102,dropped,train shares a leak group with test or val
 XC848103,dropped,train shares a leak group with test or val
@@ -4421,10 +4421,10 @@ XC853595,test,
 XC853596,train,
 XC853597,dropped,train shares a leak group with test or val
 XC853602,train,
-XC853614,train,
-XC853615,train,
+XC853614,dropped,train shares a leak group with test or val
+XC853615,dropped,train shares a leak group with test or val
 XC853620,dropped,val shares a leak group with test
-XC853621,train,
+XC853621,dropped,train shares a leak group with test or val
 XC853628,test,
 XC853629,val,
 XC853630,val,
@@ -4561,7 +4561,7 @@ XC854055,dropped,train shares a leak group with test or val
 XC854058,dropped,train shares a leak group with test or val
 XC854060,dropped,train shares a leak group with test or val
 XC854061,dropped,train shares a leak group with test or val
-XC854062,dropped,train shares a leak group with test or val
+XC854062,dropped,altered recording: heterodyne: remark says recorded from bat detector
 XC854063,dropped,train shares a leak group with test or val
 XC854064,dropped,train shares a leak group with test or val
 XC854065,test,
@@ -4609,41 +4609,41 @@ XC854295,train,
 XC854296,train,
 XC854297,train,
 XC854298,train,
-XC860833,test,
-XC860834,dropped,train shares a leak group with test or val
-XC860838,train,
-XC860839,dropped,train shares a leak group with test or val
-XC860843,dropped,train shares a leak group with test or val
-XC860844,dropped,train shares a leak group with test or val
-XC860845,dropped,train shares a leak group with test or val
-XC860847,train,
-XC860848,train,
-XC860849,dropped,train shares a leak group with test or val
-XC860850,dropped,train shares a leak group with test or val
-XC860851,dropped,train shares a leak group with test or val
-XC860852,dropped,train shares a leak group with test or val
-XC860854,dropped,val shares a leak group with test
-XC860856,dropped,val shares a leak group with test
-XC860857,dropped,val shares a leak group with test
-XC860858,test,
-XC860860,dropped,train shares a leak group with test or val
-XC860861,dropped,val shares a leak group with test
-XC860862,train,
-XC860863,dropped,val shares a leak group with test
-XC860864,dropped,val shares a leak group with test
-XC860868,train,
-XC860869,train,
-XC860870,train,
-XC860871,train,
-XC860872,test,
-XC860873,dropped,train shares a leak group with test or val
-XC860874,test,
-XC860875,train,
-XC860876,train,
-XC860917,train,
-XC860919,train,
-XC860930,test,
-XC860933,test,
+XC860833,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860834,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860838,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860839,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860843,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860844,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860845,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860847,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860848,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860849,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860850,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860851,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860852,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860854,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860856,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860857,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860858,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860860,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860861,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860862,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860863,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860864,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860868,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860869,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860870,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860871,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860872,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860873,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860874,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860875,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860876,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860917,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860919,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860930,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860933,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
 XC861107,dropped,train shares a leak group with test or val
 XC861120,test,
 XC861124,test,
@@ -4783,7 +4783,7 @@ XC864936,train,
 XC864937,train,
 XC864938,train,
 XC864939,train,
-XC864941,train,
+XC864941,dropped,train shares a leak group with test or val
 XC864942,test,
 XC864943,dropped,train shares a leak group with test or val
 XC864944,dropped,train shares a leak group with test or val
@@ -4872,7 +4872,7 @@ XC865093,dropped,train shares a leak group with test or val
 XC865094,dropped,val shares a leak group with test
 XC865095,dropped,val shares a leak group with test
 XC865096,dropped,val shares a leak group with test
-XC865100,train,
+XC865100,dropped,train shares a leak group with test or val
 XC865101,dropped,train shares a leak group with test or val
 XC865102,dropped,train shares a leak group with test or val
 XC865103,dropped,train shares a leak group with test or val
@@ -5072,11 +5072,11 @@ XC865359,val,
 XC865360,val,
 XC865361,val,
 XC865362,test,
-XC865366,train,
-XC865367,train,
-XC865368,train,
-XC865369,train,
-XC865370,train,
+XC865366,dropped,train shares a leak group with test or val
+XC865367,dropped,train shares a leak group with test or val
+XC865368,dropped,train shares a leak group with test or val
+XC865369,dropped,train shares a leak group with test or val
+XC865370,dropped,train shares a leak group with test or val
 XC865371,dropped,val shares a leak group with test
 XC865372,dropped,val shares a leak group with test
 XC865373,dropped,train shares a leak group with test or val
@@ -5130,9 +5130,9 @@ XC865425,dropped,val shares a leak group with test
 XC865426,test,
 XC865427,test,
 XC865428,test,
-XC865430,train,
-XC865431,train,
-XC865432,train,
+XC865430,dropped,train shares a leak group with test or val
+XC865431,dropped,train shares a leak group with test or val
+XC865432,dropped,train shares a leak group with test or val
 XC865434,dropped,train shares a leak group with test or val
 XC865435,dropped,train shares a leak group with test or val
 XC865436,dropped,train shares a leak group with test or val
@@ -5230,36 +5230,36 @@ XC865605,train,
 XC865607,train,
 XC865608,train,
 XC865609,train,
-XC865615,train,
-XC865616,train,
-XC865617,train,
-XC865619,train,
-XC865620,train,
-XC865621,train,
-XC865622,train,
-XC865623,train,
-XC865624,train,
+XC865615,dropped,train shares a leak group with test or val
+XC865616,dropped,train shares a leak group with test or val
+XC865617,dropped,train shares a leak group with test or val
+XC865619,dropped,train shares a leak group with test or val
+XC865620,dropped,train shares a leak group with test or val
+XC865621,dropped,train shares a leak group with test or val
+XC865622,dropped,train shares a leak group with test or val
+XC865623,dropped,train shares a leak group with test or val
+XC865624,dropped,train shares a leak group with test or val
 XC865625,dropped,val shares a leak group with test
 XC865626,dropped,val shares a leak group with test
 XC865627,dropped,val shares a leak group with test
-XC865628,train,
+XC865628,dropped,train shares a leak group with test or val
 XC865629,test,
 XC865630,dropped,train shares a leak group with test or val
-XC865631,train,
+XC865631,dropped,train shares a leak group with test or val
 XC865632,dropped,train shares a leak group with test or val
 XC865633,dropped,train shares a leak group with test or val
 XC865634,dropped,train shares a leak group with test or val
 XC865635,test,
-XC865636,train,
-XC865637,train,
-XC865638,train,
-XC865639,train,
-XC865640,train,
+XC865636,dropped,train shares a leak group with test or val
+XC865637,dropped,train shares a leak group with test or val
+XC865638,dropped,train shares a leak group with test or val
+XC865639,dropped,train shares a leak group with test or val
+XC865640,dropped,train shares a leak group with test or val
 XC865641,test,
 XC865643,dropped,train shares a leak group with test or val
 XC865644,dropped,train shares a leak group with test or val
 XC865646,dropped,train shares a leak group with test or val
-XC865648,train,
+XC865648,dropped,train shares a leak group with test or val
 XC865649,val,
 XC865650,train,
 XC865651,train,
@@ -5267,14 +5267,14 @@ XC865652,train,
 XC865653,train,
 XC865654,train,
 XC865655,train,
-XC865656,train,
-XC865657,train,
-XC865658,train,
-XC865659,train,
-XC865660,train,
-XC865661,train,
-XC865662,train,
-XC865663,train,
+XC865656,dropped,train shares a leak group with test or val
+XC865657,dropped,train shares a leak group with test or val
+XC865658,dropped,train shares a leak group with test or val
+XC865659,dropped,train shares a leak group with test or val
+XC865660,dropped,train shares a leak group with test or val
+XC865661,dropped,train shares a leak group with test or val
+XC865662,dropped,train shares a leak group with test or val
+XC865663,dropped,train shares a leak group with test or val
 XC865664,dropped,train shares a leak group with test or val
 XC865665,dropped,train shares a leak group with test or val
 XC865666,test,
@@ -5502,27 +5502,27 @@ XC866193,train,
 XC866194,train,
 XC866195,train,
 XC866196,train,
-XC866197,train,
-XC866198,train,
-XC866199,train,
-XC866200,train,
-XC866201,train,
-XC866202,train,
-XC866203,train,
-XC866204,train,
-XC866205,train,
+XC866197,dropped,train shares a leak group with test or val
+XC866198,dropped,train shares a leak group with test or val
+XC866199,dropped,train shares a leak group with test or val
+XC866200,dropped,train shares a leak group with test or val
+XC866201,dropped,train shares a leak group with test or val
+XC866202,dropped,train shares a leak group with test or val
+XC866203,dropped,train shares a leak group with test or val
+XC866204,dropped,train shares a leak group with test or val
+XC866205,dropped,train shares a leak group with test or val
 XC866207,train,
 XC866208,train,
 XC866209,train,
-XC866210,train,
+XC866210,dropped,train shares a leak group with test or val
 XC866211,train,
-XC866212,train,
-XC866213,train,
-XC866214,train,
-XC866215,train,
-XC866216,train,
-XC866217,train,
-XC866218,train,
+XC866212,dropped,train shares a leak group with test or val
+XC866213,dropped,train shares a leak group with test or val
+XC866214,dropped,train shares a leak group with test or val
+XC866215,dropped,train shares a leak group with test or val
+XC866216,dropped,train shares a leak group with test or val
+XC866217,dropped,train shares a leak group with test or val
+XC866218,dropped,train shares a leak group with test or val
 XC866226,train,
 XC866228,test,
 XC866229,test,
@@ -5688,18 +5688,18 @@ XC866423,val,
 XC866424,val,
 XC866425,val,
 XC866426,val,
-XC866427,val,
+XC866427,dropped,native rate 15625 Hz is under 44.1 kHz
 XC866428,val,
 XC866429,val,
 XC866430,val,
-XC866431,val,
-XC866432,val,
-XC866433,val,
-XC866434,val,
-XC866436,val,
-XC866437,val,
-XC866438,val,
-XC866439,val,
+XC866431,dropped,val shares a leak group with test
+XC866432,dropped,val shares a leak group with test
+XC866433,dropped,val shares a leak group with test
+XC866434,dropped,val shares a leak group with test
+XC866436,dropped,val shares a leak group with test
+XC866437,dropped,val shares a leak group with test
+XC866438,dropped,val shares a leak group with test
+XC866439,dropped,val shares a leak group with test
 XC866440,train,
 XC866442,train,
 XC866443,train,
@@ -5751,7 +5751,7 @@ XC866537,train,
 XC866538,dropped,train shares a leak group with test or val
 XC866540,train,
 XC866541,train,
-XC866542,train,
+XC866542,dropped,duplicate audio of XC866541
 XC866543,train,
 XC866544,train,
 XC866545,dropped,train shares a leak group with test or val
@@ -5766,17 +5766,17 @@ XC866554,train,
 XC866555,train,
 XC866556,train,
 XC866558,train,
-XC866559,train,
-XC866560,train,
-XC866561,train,
-XC866562,train,
-XC866563,train,
-XC866564,train,
-XC866565,train,
-XC866566,train,
-XC866567,train,
-XC866568,train,
-XC866569,train,
+XC866559,dropped,train shares a leak group with test or val
+XC866560,dropped,train shares a leak group with test or val
+XC866561,dropped,train shares a leak group with test or val
+XC866562,dropped,train shares a leak group with test or val
+XC866563,dropped,train shares a leak group with test or val
+XC866564,dropped,train shares a leak group with test or val
+XC866565,dropped,train shares a leak group with test or val
+XC866566,dropped,train shares a leak group with test or val
+XC866567,dropped,train shares a leak group with test or val
+XC866568,dropped,train shares a leak group with test or val
+XC866569,dropped,train shares a leak group with test or val
 XC866570,train,
 XC866571,train,
 XC866572,train,
@@ -5941,13 +5941,13 @@ XC866901,val,
 XC866902,dropped,train shares a leak group with test or val
 XC866903,dropped,train shares a leak group with test or val
 XC866904,val,
-XC866905,val,
-XC866906,val,
-XC866907,val,
-XC866908,val,
-XC866909,val,
-XC866911,val,
-XC866913,val,
+XC866905,dropped,val shares a leak group with test
+XC866906,dropped,val shares a leak group with test
+XC866907,dropped,val shares a leak group with test
+XC866908,dropped,val shares a leak group with test
+XC866909,dropped,val shares a leak group with test
+XC866911,dropped,val shares a leak group with test
+XC866913,dropped,val shares a leak group with test
 XC866914,val,
 XC866917,val,
 XC866918,val,
@@ -6128,11 +6128,11 @@ XC867236,train,
 XC867237,train,
 XC867238,train,
 XC867239,train,
-XC867240,train,
-XC867241,train,
-XC867242,train,
-XC867243,train,
-XC867244,train,
+XC867240,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867241,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867242,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867243,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867244,dropped,native rate 22050 Hz is under 44.1 kHz
 XC867245,train,
 XC867252,train,
 XC867253,train,
@@ -6191,7 +6191,7 @@ XC867322,train,
 XC867323,train,
 XC867324,train,
 XC867325,train,
-XC867330,train,
+XC867330,dropped,train shares a leak group with test or val
 XC867331,dropped,train shares a leak group with test or val
 XC867332,dropped,train shares a leak group with test or val
 XC867333,dropped,train shares a leak group with test or val
@@ -6377,15 +6377,15 @@ XC867543,train,
 XC867544,dropped,train shares a leak group with test or val
 XC867545,dropped,train shares a leak group with test or val
 XC867546,dropped,train shares a leak group with test or val
-XC867547,train,
-XC867548,train,
-XC867549,train,
+XC867547,dropped,train shares a leak group with test or val
+XC867548,dropped,train shares a leak group with test or val
+XC867549,dropped,train shares a leak group with test or val
 XC867550,dropped,train shares a leak group with test or val
 XC867551,dropped,train shares a leak group with test or val
 XC867552,dropped,train shares a leak group with test or val
-XC867553,train,
-XC867554,train,
-XC867555,train,
+XC867553,dropped,train shares a leak group with test or val
+XC867554,dropped,train shares a leak group with test or val
+XC867555,dropped,train shares a leak group with test or val
 XC867556,train,
 XC867557,train,
 XC867586,test,
@@ -6491,21 +6491,21 @@ XC867689,train,
 XC867690,train,
 XC867691,train,
 XC867692,train,
-XC867707,test,
+XC867707,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867708,test,
-XC867709,test,
+XC867709,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867710,test,
-XC867711,test,
+XC867711,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867712,test,
 XC867713,test,
 XC867714,test,
 XC867715,test,
 XC867716,test,
-XC867717,test,
+XC867717,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867718,test,
-XC867719,test,
+XC867719,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867720,test,
-XC867721,test,
+XC867721,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867722,test,
 XC867723,test,
 XC867724,test,
@@ -6548,15 +6548,15 @@ XC867876,dropped,train shares a leak group with test or val
 XC867877,dropped,train shares a leak group with test or val
 XC867878,dropped,train shares a leak group with test or val
 XC867879,dropped,train shares a leak group with test or val
-XC867881,train,
-XC867882,train,
-XC867883,train,
-XC867884,train,
+XC867881,dropped,train shares a leak group with test or val
+XC867882,dropped,train shares a leak group with test or val
+XC867883,dropped,train shares a leak group with test or val
+XC867884,dropped,train shares a leak group with test or val
 XC867885,train,
-XC867886,train,
-XC867887,train,
-XC867888,train,
-XC867889,train,
+XC867886,dropped,train shares a leak group with test or val
+XC867887,dropped,train shares a leak group with test or val
+XC867888,dropped,train shares a leak group with test or val
+XC867889,dropped,train shares a leak group with test or val
 XC867890,train,
 XC867893,train,
 XC867894,train,
@@ -6579,12 +6579,12 @@ XC867917,val,
 XC867920,val,
 XC867921,val,
 XC867922,val,
-XC867924,train,
-XC867925,train,
-XC867926,train,
-XC867927,train,
-XC867932,train,
-XC867934,train,
+XC867924,dropped,train shares a leak group with test or val
+XC867925,dropped,train shares a leak group with test or val
+XC867926,dropped,train shares a leak group with test or val
+XC867927,dropped,train shares a leak group with test or val
+XC867932,dropped,train shares a leak group with test or val
+XC867934,dropped,train shares a leak group with test or val
 XC867937,train,
 XC867938,train,
 XC867939,train,
@@ -7364,7 +7364,7 @@ XC869766,train,
 XC869767,train,
 XC869768,train,
 XC869770,train,
-XC869771,train,
+XC869771,dropped,duplicate audio of XC869770
 XC869772,train,
 XC869773,train,
 XC869774,train,
@@ -7375,14 +7375,14 @@ XC869778,train,
 XC869780,train,
 XC869781,train,
 XC869782,train,
-XC869783,train,
-XC869785,train,
-XC869786,train,
-XC869787,train,
+XC869783,dropped,train shares a leak group with test or val
+XC869785,dropped,train shares a leak group with test or val
+XC869786,dropped,train shares a leak group with test or val
+XC869787,dropped,train shares a leak group with test or val
 XC869788,train,
 XC869789,train,
-XC869790,train,
-XC869791,train,
+XC869790,dropped,train shares a leak group with test or val
+XC869791,dropped,train shares a leak group with test or val
 XC869792,train,
 XC869886,dropped,train shares a leak group with test or val
 XC869887,dropped,train shares a leak group with test or val
@@ -7486,7 +7486,7 @@ XC870045,dropped,train shares a leak group with test or val
 XC870046,dropped,train shares a leak group with test or val
 XC870047,dropped,train shares a leak group with test or val
 XC870048,dropped,train shares a leak group with test or val
-XC870049,dropped,train shares a leak group with test or val
+XC870049,dropped,duplicate audio of XC870048
 XC870050,train,
 XC870051,train,
 XC870052,train,
@@ -7673,16 +7673,16 @@ XC870318,dropped,train shares a leak group with test or val
 XC870320,train,
 XC870321,train,
 XC870322,train,
-XC870326,train,
-XC870327,train,
-XC870328,train,
-XC870329,train,
-XC870330,train,
-XC870331,train,
-XC870332,train,
-XC870333,train,
-XC870334,train,
-XC870336,train,
+XC870326,dropped,train shares a leak group with test or val
+XC870327,dropped,train shares a leak group with test or val
+XC870328,dropped,train shares a leak group with test or val
+XC870329,dropped,train shares a leak group with test or val
+XC870330,dropped,train shares a leak group with test or val
+XC870331,dropped,train shares a leak group with test or val
+XC870332,dropped,train shares a leak group with test or val
+XC870333,dropped,train shares a leak group with test or val
+XC870334,dropped,train shares a leak group with test or val
+XC870336,dropped,train shares a leak group with test or val
 XC870337,train,
 XC870338,train,
 XC870339,train,
@@ -8146,7 +8146,7 @@ XC876844,val,
 XC876847,val,
 XC876849,val,
 XC876851,val,
-XC877136,dropped,train shares a leak group with test or val
+XC877136,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 XC877137,dropped,train shares a leak group with test or val
 XC877138,dropped,train shares a leak group with test or val
 XC877139,dropped,train shares a leak group with test or val
@@ -8180,7 +8180,7 @@ XC877208,test,
 XC877209,test,
 XC877210,test,
 XC877215,dropped,train shares a leak group with test or val
-XC877216,dropped,train shares a leak group with test or val
+XC877216,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 XC877247,train,
 XC877248,train,
 XC877269,train,
@@ -9362,7 +9362,7 @@ XC887371,val,
 XC887372,val,
 XC887392,train,
 XC887393,train,
-XC887394,train,
+XC887394,dropped,native rate 22050 Hz is under 44.1 kHz
 XC887395,train,
 XC887396,train,
 XC887397,test,
@@ -9500,7 +9500,7 @@ XC907438,val,
 XC907443,val,
 XC907444,val,
 XC907445,val,
-XC907447,train,
+XC907447,dropped,train shares a leak group with test or val
 XC907449,val,
 XC907450,val,
 XC907454,test,
@@ -9678,7 +9678,7 @@ XC908187,test,
 XC908188,test,
 XC908189,test,
 XC908190,test,
-XC908193,train,
+XC908193,dropped,duplicate audio of XC908138
 XC908194,train,
 XC908195,train,
 XC908196,train,
@@ -10023,7 +10023,7 @@ XC926402,dropped,train shares a leak group with test or val
 XC926403,dropped,train shares a leak group with test or val
 XC926490,train,
 XC926494,train,
-XC926496,dropped,val shares a leak group with test
+XC926496,dropped,native rate 22050 Hz is under 44.1 kHz
 XC926500,train,
 XC926501,dropped,train shares a leak group with test or val
 XC926502,dropped,train shares a leak group with test or val
@@ -10297,9 +10297,9 @@ XC958693,dropped,train shares a leak group with test or val
 XC958694,dropped,train shares a leak group with test or val
 XC958695,dropped,train shares a leak group with test or val
 XC958696,dropped,train shares a leak group with test or val
-XC958697,train,
-XC958698,train,
-XC958699,train,
+XC958697,dropped,train shares a leak group with test or val
+XC958698,dropped,train shares a leak group with test or val
+XC958699,dropped,train shares a leak group with test or val
 XC958700,dropped,train shares a leak group with test or val
 XC958701,dropped,train shares a leak group with test or val
 XC958702,dropped,train shares a leak group with test or val
@@ -13223,27 +13223,27 @@ XC970150,train,
 XC970151,train,
 XC970153,train,
 XC970160,dropped,train shares a leak group with test or val
-XC970161,train,
-XC970162,train,
-XC970163,train,
-XC970165,train,
-XC970166,train,
-XC970167,train,
-XC970168,train,
+XC970161,dropped,train shares a leak group with test or val
+XC970162,dropped,train shares a leak group with test or val
+XC970163,dropped,train shares a leak group with test or val
+XC970165,dropped,train shares a leak group with test or val
+XC970166,dropped,train shares a leak group with test or val
+XC970167,dropped,train shares a leak group with test or val
+XC970168,dropped,train shares a leak group with test or val
 XC970169,test,
-XC970170,train,
-XC970177,train,
+XC970170,dropped,train shares a leak group with test or val
+XC970177,dropped,train shares a leak group with test or val
 XC970180,test,
-XC970190,val,
-XC970192,val,
-XC970193,val,
+XC970190,dropped,val shares a leak group with test
+XC970192,dropped,val shares a leak group with test
+XC970193,dropped,val shares a leak group with test
 XC970195,test,
 XC970196,test,
 XC970197,test,
-XC970203,val,
+XC970203,dropped,val shares a leak group with test
 XC970204,dropped,train shares a leak group with test or val
 XC970205,dropped,train shares a leak group with test or val
-XC970209,train,
+XC970209,dropped,train shares a leak group with test or val
 XC970210,train,
 XC970211,train,
 XC970212,train,

@@ -1,0 +1,1975 @@
+file,recording_id,old_split,new_split,new_drop_reason
+exp1_fold1,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold1,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold1,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp1_fold1,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp1_fold1,XC1032952,test,dropped,duplicate audio of XC1029938
+exp1_fold1,XC1133471,val,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp1_fold1,XC1162565,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold1,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold1,XC1173673,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold1,XC751906,train,dropped,train shares a leak group with test or val
+exp1_fold1,XC752132,train,dropped,train shares a leak group with test or val
+exp1_fold1,XC752527,train,dropped,train shares a leak group with test or val
+exp1_fold1,XC752528,train,dropped,train shares a leak group with test or val
+exp1_fold1,XC754703,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold1,XC755717,val,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp1_fold1,XC763629,test,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp1_fold1,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp1_fold1,XC854062,train,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp1_fold1,XC860833,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860834,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860838,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860851,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860852,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860872,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860873,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860874,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860917,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860919,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860930,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC860933,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold1,XC866427,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC866542,test,dropped,duplicate audio of XC866541
+exp1_fold1,XC867240,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC867241,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC867242,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC867243,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC867244,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC867707,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC867709,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC867711,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC867717,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC867719,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC867721,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold1,XC869771,test,dropped,duplicate audio of XC869770
+exp1_fold1,XC870049,test,dropped,duplicate audio of XC870048
+exp1_fold1,XC877136,train,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold1,XC877216,train,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold1,XC887394,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC908193,train,dropped,duplicate audio of XC908138
+exp1_fold1,XC919735,dropped,dropped,val shares a recordist (name variant) with test
+exp1_fold1,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold2,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold2,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp1_fold2,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp1_fold2,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold2,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp1_fold2,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold2,XC1162603,test,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold2,XC1173673,dropped,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold2,XC751906,train,dropped,train shares a leak group with test or val
+exp1_fold2,XC752132,train,dropped,train shares a leak group with test or val
+exp1_fold2,XC752527,train,dropped,train shares a leak group with test or val
+exp1_fold2,XC752528,train,dropped,train shares a leak group with test or val
+exp1_fold2,XC754703,dropped,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold2,XC755717,val,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp1_fold2,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp1_fold2,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp1_fold2,XC854062,train,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp1_fold2,XC860833,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860834,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860838,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860851,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860852,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860872,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860873,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860874,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860917,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860919,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860930,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC860933,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold2,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC866542,train,dropped,duplicate audio of XC866541
+exp1_fold2,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold2,XC869771,train,dropped,duplicate audio of XC869770
+exp1_fold2,XC870049,train,dropped,duplicate audio of XC870048
+exp1_fold2,XC877136,test,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold2,XC877216,test,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold2,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC908193,test,dropped,duplicate audio of XC908138
+exp1_fold2,XC919494,val,dropped,val shares a recordist (name variant) with test
+exp1_fold2,XC919721,dropped,dropped,val shares a recordist (name variant) with test
+exp1_fold2,XC926496,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold3,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold3,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp1_fold3,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp1_fold3,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold3,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp1_fold3,XC1162565,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold3,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold3,XC1173673,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold3,XC754703,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold3,XC755717,val,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp1_fold3,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp1_fold3,XC848063,test,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp1_fold3,XC854062,test,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp1_fold3,XC860833,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860834,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860838,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860839,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860843,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860844,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860845,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860847,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860848,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860849,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860850,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860851,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860852,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860854,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860856,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860857,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860858,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860860,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860861,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860862,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860863,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860864,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860868,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860869,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860870,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860871,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860872,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860873,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860874,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860875,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860876,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860917,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860919,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860930,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC860933,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold3,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC866542,train,dropped,duplicate audio of XC866541
+exp1_fold3,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold3,XC869771,train,dropped,duplicate audio of XC869770
+exp1_fold3,XC870049,train,dropped,duplicate audio of XC870048
+exp1_fold3,XC877136,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold3,XC877216,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold3,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC908193,val,dropped,duplicate audio of XC908138
+exp1_fold3,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold4,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold4,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp1_fold4,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp1_fold4,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold4,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp1_fold4,XC1162565,train,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold4,XC1162603,train,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold4,XC1173673,test,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold4,XC751906,train,dropped,train shares a leak group with test or val
+exp1_fold4,XC752132,train,dropped,train shares a leak group with test or val
+exp1_fold4,XC752527,train,dropped,train shares a leak group with test or val
+exp1_fold4,XC752528,train,dropped,train shares a leak group with test or val
+exp1_fold4,XC754703,test,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold4,XC755717,test,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp1_fold4,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp1_fold4,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp1_fold4,XC854062,train,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp1_fold4,XC860833,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860834,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860838,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860851,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860852,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860872,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860873,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860874,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860917,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860919,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860930,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC860933,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold4,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC866542,train,dropped,duplicate audio of XC866541
+exp1_fold4,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold4,XC869771,train,dropped,duplicate audio of XC869770
+exp1_fold4,XC870049,train,dropped,duplicate audio of XC870048
+exp1_fold4,XC877136,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold4,XC877216,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold4,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC908193,val,dropped,duplicate audio of XC908138
+exp1_fold4,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC1022117,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold5,XC1023548,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp1_fold5,XC1023552,test,dropped,duplicate audio of XC1023547
+exp1_fold5,XC1023554,test,dropped,duplicate audio of XC1023553
+exp1_fold5,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold5,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp1_fold5,XC1162565,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold5,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp1_fold5,XC1173673,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold5,XC751906,train,dropped,train shares a leak group with test or val
+exp1_fold5,XC752132,train,dropped,train shares a leak group with test or val
+exp1_fold5,XC752527,train,dropped,train shares a leak group with test or val
+exp1_fold5,XC752528,train,dropped,train shares a leak group with test or val
+exp1_fold5,XC754703,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp1_fold5,XC755717,val,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp1_fold5,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp1_fold5,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp1_fold5,XC854062,train,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp1_fold5,XC860833,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860834,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860838,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860851,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860852,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860872,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860873,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860874,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860917,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860919,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860930,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC860933,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp1_fold5,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC866542,train,dropped,duplicate audio of XC866541
+exp1_fold5,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp1_fold5,XC869771,train,dropped,duplicate audio of XC869770
+exp1_fold5,XC870049,train,dropped,duplicate audio of XC870048
+exp1_fold5,XC877136,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold5,XC877216,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp1_fold5,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC908193,val,dropped,duplicate audio of XC908138
+exp1_fold5,XC919735,dropped,dropped,train shares a recordist (name variant) with val
+exp1_fold5,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp2_draw0,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp2_draw0,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp2_draw0,XC1023554,test,dropped,duplicate audio of XC1023553
+exp2_draw0,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp2_draw0,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp2_draw0,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
+exp2_draw0,XC1162603,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
+exp2_draw0,XC1173673,train,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp2_draw0,XC751300,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751301,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751302,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751303,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751304,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751305,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751327,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751328,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751362,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751363,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751364,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751365,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751366,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751367,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751368,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751369,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751396,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751398,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751399,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751401,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751402,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751403,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751404,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751419,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751462,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751463,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751464,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751465,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751466,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751467,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751468,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751469,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751470,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751471,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751472,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751473,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751474,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751605,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751606,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751607,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751608,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751609,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751610,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751611,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751612,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751613,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751802,val,dropped,val shares a leak group with test
+exp2_draw0,XC751803,val,dropped,val shares a leak group with test
+exp2_draw0,XC751804,val,dropped,val shares a leak group with test
+exp2_draw0,XC751833,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751834,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751835,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751836,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751855,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751856,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751857,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751858,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751859,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751860,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751874,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751877,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751878,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751898,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751899,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751907,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751908,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC751909,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752091,val,dropped,val shares a leak group with test
+exp2_draw0,XC752092,val,dropped,val shares a leak group with test
+exp2_draw0,XC752093,val,dropped,val shares a leak group with test
+exp2_draw0,XC752094,val,dropped,val shares a leak group with test
+exp2_draw0,XC752095,val,dropped,val shares a leak group with test
+exp2_draw0,XC752096,val,dropped,val shares a leak group with test
+exp2_draw0,XC752097,val,dropped,val shares a leak group with test
+exp2_draw0,XC752098,val,dropped,val shares a leak group with test
+exp2_draw0,XC752099,val,dropped,val shares a leak group with test
+exp2_draw0,XC752100,val,dropped,val shares a leak group with test
+exp2_draw0,XC752101,val,dropped,val shares a leak group with test
+exp2_draw0,XC752102,val,dropped,val shares a leak group with test
+exp2_draw0,XC752103,val,dropped,val shares a leak group with test
+exp2_draw0,XC752104,val,dropped,val shares a leak group with test
+exp2_draw0,XC752105,val,dropped,val shares a leak group with test
+exp2_draw0,XC752112,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752123,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752124,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752125,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752126,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752127,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752128,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752379,val,dropped,val shares a leak group with test
+exp2_draw0,XC752380,val,dropped,val shares a leak group with test
+exp2_draw0,XC752381,val,dropped,val shares a leak group with test
+exp2_draw0,XC752382,val,dropped,val shares a leak group with test
+exp2_draw0,XC752383,val,dropped,val shares a leak group with test
+exp2_draw0,XC752384,val,dropped,val shares a leak group with test
+exp2_draw0,XC752385,val,dropped,val shares a leak group with test
+exp2_draw0,XC752386,val,dropped,val shares a leak group with test
+exp2_draw0,XC752387,val,dropped,val shares a leak group with test
+exp2_draw0,XC752388,val,dropped,val shares a leak group with test
+exp2_draw0,XC752389,val,dropped,val shares a leak group with test
+exp2_draw0,XC752408,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752417,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752418,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752518,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752519,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752525,val,dropped,val shares a leak group with test
+exp2_draw0,XC752526,val,dropped,val shares a leak group with test
+exp2_draw0,XC752527,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC752528,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC754703,train,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp2_draw0,XC755717,test,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp2_draw0,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp2_draw0,XC805100,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC805101,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp2_draw0,XC853614,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC853615,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC853621,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC854062,train,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp2_draw0,XC860833,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860834,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860838,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860839,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860849,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860851,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860852,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860860,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860868,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860872,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860873,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860874,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860875,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860876,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860917,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860919,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860930,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC860933,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw0,XC864941,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865100,val,dropped,val shares a leak group with test
+exp2_draw0,XC865366,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865367,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865368,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865369,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865370,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865430,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865431,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865432,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865615,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865616,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865617,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865619,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865620,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865621,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865622,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865623,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865624,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865628,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865631,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865635,val,dropped,val shares a leak group with test
+exp2_draw0,XC865636,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865637,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865638,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865639,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865640,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865648,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865656,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865657,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865658,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865659,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865660,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865661,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865662,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC865663,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC866542,val,dropped,duplicate audio of XC866541
+exp2_draw0,XC866559,val,dropped,val shares a leak group with test
+exp2_draw0,XC866560,val,dropped,val shares a leak group with test
+exp2_draw0,XC866561,val,dropped,val shares a leak group with test
+exp2_draw0,XC866562,val,dropped,val shares a leak group with test
+exp2_draw0,XC866563,val,dropped,val shares a leak group with test
+exp2_draw0,XC866564,val,dropped,val shares a leak group with test
+exp2_draw0,XC866565,val,dropped,val shares a leak group with test
+exp2_draw0,XC866566,val,dropped,val shares a leak group with test
+exp2_draw0,XC866567,val,dropped,val shares a leak group with test
+exp2_draw0,XC866568,val,dropped,val shares a leak group with test
+exp2_draw0,XC866569,val,dropped,val shares a leak group with test
+exp2_draw0,XC866905,val,dropped,val shares a leak group with test
+exp2_draw0,XC866906,val,dropped,val shares a leak group with test
+exp2_draw0,XC866907,val,dropped,val shares a leak group with test
+exp2_draw0,XC866908,val,dropped,val shares a leak group with test
+exp2_draw0,XC866909,val,dropped,val shares a leak group with test
+exp2_draw0,XC866911,val,dropped,val shares a leak group with test
+exp2_draw0,XC866913,val,dropped,val shares a leak group with test
+exp2_draw0,XC867240,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC867241,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC867242,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC867243,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC867244,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC867330,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867547,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867548,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867549,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867553,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867554,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867555,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw0,XC867881,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867882,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867883,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867884,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867886,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867887,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867888,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867889,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867924,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867925,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867926,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867927,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867932,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC867934,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC868094,val,dropped,val shares a leak group with test
+exp2_draw0,XC869771,train,dropped,duplicate audio of XC869770
+exp2_draw0,XC870049,dropped,dropped,duplicate audio of XC870048
+exp2_draw0,XC870326,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870327,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870328,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870329,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870330,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870331,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870332,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870333,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870334,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC870336,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC877136,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp2_draw0,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp2_draw0,XC887394,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC907449,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC907450,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC908193,dropped,dropped,duplicate audio of XC908138
+exp2_draw0,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw0,XC958697,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC958698,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC958699,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC970026,val,dropped,val shares a leak group with test
+exp2_draw0,XC970190,val,dropped,val shares a leak group with test
+exp2_draw0,XC970192,val,dropped,val shares a leak group with test
+exp2_draw0,XC970204,val,dropped,val shares a leak group with test
+exp2_draw1,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp2_draw1,XC1023548,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp2_draw1,XC1023552,test,dropped,duplicate audio of XC1023547
+exp2_draw1,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp2_draw1,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp2_draw1,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp2_draw1,XC1154650,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC1162565,train,dropped,native rate 38400 Hz is under 44.1 kHz
+exp2_draw1,XC1162603,train,dropped,native rate 38400 Hz is under 44.1 kHz
+exp2_draw1,XC1173673,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp2_draw1,XC751304,val,dropped,val shares a leak group with test
+exp2_draw1,XC751355,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751356,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751357,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751358,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751359,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751360,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751361,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751362,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751363,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751364,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751368,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751369,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751396,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751398,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751399,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751401,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751402,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751403,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751404,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751419,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751462,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751463,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751464,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751465,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751466,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751467,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751468,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751469,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751470,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751471,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751472,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751473,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751474,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751605,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751606,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751607,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751608,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751609,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751610,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751611,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751612,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751613,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751625,val,dropped,val shares a leak group with test
+exp2_draw1,XC751626,val,dropped,val shares a leak group with test
+exp2_draw1,XC751627,val,dropped,val shares a leak group with test
+exp2_draw1,XC751628,val,dropped,val shares a leak group with test
+exp2_draw1,XC751629,val,dropped,val shares a leak group with test
+exp2_draw1,XC751630,val,dropped,val shares a leak group with test
+exp2_draw1,XC751631,val,dropped,val shares a leak group with test
+exp2_draw1,XC751632,val,dropped,val shares a leak group with test
+exp2_draw1,XC751643,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751644,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751645,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751652,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751653,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751654,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751655,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751656,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751657,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751658,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751659,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751660,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751661,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751662,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751833,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751834,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751855,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751856,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751857,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751858,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751859,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751860,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751861,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751862,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751872,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751873,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751906,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751935,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751936,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751937,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751938,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751939,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751940,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751941,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751942,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751943,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751944,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751945,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751946,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC751950,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752091,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752092,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752093,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752094,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752095,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752096,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752097,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752098,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752099,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752100,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752101,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752102,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752103,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752104,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752105,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752123,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752124,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752125,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752126,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752127,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752128,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752132,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752408,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752527,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC752528,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC754703,val,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp2_draw1,XC755717,train,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp2_draw1,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp2_draw1,XC805100,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC805101,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC848063,dropped,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp2_draw1,XC853614,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC853615,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC853621,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC854062,dropped,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp2_draw1,XC860833,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860834,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860838,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860851,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860852,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860858,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860872,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860873,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860874,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860917,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860919,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860930,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC860933,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw1,XC864941,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865100,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865366,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865367,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865368,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865369,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865370,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865430,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865431,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865432,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865615,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865616,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865617,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865619,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865620,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865621,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865622,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865623,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865624,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865628,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865631,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865636,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865637,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865638,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865639,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865640,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865648,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865656,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865657,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865658,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865659,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865660,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865661,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865662,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC865663,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866197,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866198,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866199,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866200,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866201,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866202,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866203,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866204,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866205,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866210,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866212,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866213,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866214,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866215,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866216,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866217,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866218,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866427,val,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC866431,val,dropped,val shares a leak group with test
+exp2_draw1,XC866432,val,dropped,val shares a leak group with test
+exp2_draw1,XC866433,val,dropped,val shares a leak group with test
+exp2_draw1,XC866434,val,dropped,val shares a leak group with test
+exp2_draw1,XC866436,val,dropped,val shares a leak group with test
+exp2_draw1,XC866437,val,dropped,val shares a leak group with test
+exp2_draw1,XC866438,val,dropped,val shares a leak group with test
+exp2_draw1,XC866439,val,dropped,val shares a leak group with test
+exp2_draw1,XC866542,train,dropped,duplicate audio of XC866541
+exp2_draw1,XC866559,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866560,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866561,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866562,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866563,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866564,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866565,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866566,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866567,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866568,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866569,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC866905,val,dropped,val shares a leak group with test
+exp2_draw1,XC866906,val,dropped,val shares a leak group with test
+exp2_draw1,XC866907,val,dropped,val shares a leak group with test
+exp2_draw1,XC866908,val,dropped,val shares a leak group with test
+exp2_draw1,XC866909,val,dropped,val shares a leak group with test
+exp2_draw1,XC866911,val,dropped,val shares a leak group with test
+exp2_draw1,XC866913,val,dropped,val shares a leak group with test
+exp2_draw1,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC867330,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867547,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867548,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867549,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867553,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867554,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867555,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867707,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC867709,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC867711,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC867717,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC867719,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC867721,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw1,XC867881,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867882,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867883,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867884,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867886,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867887,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867888,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867889,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867924,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867925,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867926,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867927,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867932,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC867934,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC869771,train,dropped,duplicate audio of XC869770
+exp2_draw1,XC869783,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC869785,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC869786,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC869787,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC869790,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC869791,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870049,dropped,dropped,duplicate audio of XC870048
+exp2_draw1,XC870326,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870327,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870328,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870329,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870330,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870331,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870332,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870333,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870334,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC870336,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC877136,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp2_draw1,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp2_draw1,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC907447,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC908193,train,dropped,duplicate audio of XC908138
+exp2_draw1,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw1,XC958697,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC958698,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC958699,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970161,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970162,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970163,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970165,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970166,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970167,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970168,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970170,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970177,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC970190,val,dropped,val shares a leak group with test
+exp2_draw1,XC970192,val,dropped,val shares a leak group with test
+exp2_draw1,XC970193,val,dropped,val shares a leak group with test
+exp2_draw1,XC970203,val,dropped,val shares a leak group with test
+exp2_draw1,XC970209,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp2_draw2,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp2_draw2,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp2_draw2,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp2_draw2,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp2_draw2,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp2_draw2,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
+exp2_draw2,XC1162603,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
+exp2_draw2,XC1173673,test,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp2_draw2,XC751355,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751356,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751357,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751358,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751359,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751360,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751361,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751362,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751363,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751364,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751368,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751369,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751419,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751462,val,dropped,val shares a leak group with test
+exp2_draw2,XC751463,val,dropped,val shares a leak group with test
+exp2_draw2,XC751464,val,dropped,val shares a leak group with test
+exp2_draw2,XC751465,val,dropped,val shares a leak group with test
+exp2_draw2,XC751605,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751606,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751607,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751608,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751609,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751610,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751611,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751612,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751613,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751625,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751626,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751627,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751628,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751629,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751630,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751631,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751632,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751833,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751834,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751873,val,dropped,val shares a leak group with test
+exp2_draw2,XC751906,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751935,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751936,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751937,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751938,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751939,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751940,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751941,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751942,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751943,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751944,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751945,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751946,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC751950,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752091,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752092,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752093,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752094,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752095,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752096,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752097,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752098,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752099,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752100,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752101,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752102,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752103,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752104,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752105,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752123,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752124,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752125,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752126,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752127,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752128,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752279,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752323,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752324,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752378,val,dropped,val shares a leak group with test
+exp2_draw2,XC752408,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752425,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752426,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752428,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752429,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752430,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752431,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752432,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752433,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752434,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752530,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752600,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752601,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752602,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752603,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752604,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752605,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752606,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752607,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752608,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752609,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC752610,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC754703,test,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp2_draw2,XC755717,test,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp2_draw2,XC763629,val,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp2_draw2,XC848053,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC848063,dropped,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp2_draw2,XC854062,train,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp2_draw2,XC860833,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860834,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860838,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860851,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860852,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860862,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860869,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860872,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860873,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860874,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860917,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860919,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860930,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC860933,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp2_draw2,XC865100,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865430,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865431,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865432,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865648,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865656,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865657,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865658,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865659,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865660,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865661,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865662,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC865663,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC866431,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866432,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866433,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866434,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866436,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866437,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866438,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866439,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866542,train,dropped,duplicate audio of XC866541
+exp2_draw2,XC866559,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866560,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866561,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866562,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866563,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866564,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866565,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866566,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866567,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866568,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866569,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866905,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866906,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866907,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866908,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866909,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866911,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC866913,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867100,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867101,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867102,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867103,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867104,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867105,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867106,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867107,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC867330,val,dropped,val shares a leak group with test
+exp2_draw2,XC867547,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867548,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867549,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867553,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867554,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867555,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867707,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC867709,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC867711,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC867717,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC867719,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC867721,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp2_draw2,XC867924,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867925,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867926,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867927,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867932,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC867934,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869571,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869572,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869573,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869574,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869575,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869576,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC869771,test,dropped,duplicate audio of XC869770
+exp2_draw2,XC870049,train,dropped,duplicate audio of XC870048
+exp2_draw2,XC870326,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870327,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870328,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870329,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870330,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870331,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870332,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870333,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870334,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC870336,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC877136,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp2_draw2,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp2_draw2,XC887394,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC908193,train,dropped,duplicate audio of XC908138
+exp2_draw2,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp2_draw2,XC958697,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC958698,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC958699,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970026,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970160,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970193,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970195,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970196,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970197,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC970203,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp3_acrididae,XC1023548,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp3_acrididae,XC1023552,test,dropped,duplicate audio of XC1023547
+exp3_acrididae,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp3_acrididae,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp3_acrididae,XC1133471,val,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp3_acrididae,XC1162565,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
+exp3_acrididae,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
+exp3_acrididae,XC1173673,train,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp3_acrididae,XC751334,val,dropped,val shares a leak group with test
+exp3_acrididae,XC751347,val,dropped,val shares a leak group with test
+exp3_acrididae,XC751362,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751363,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751364,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751368,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751369,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751419,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751462,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751463,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751464,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751465,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751466,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751467,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751468,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751469,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751470,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751471,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751472,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751473,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751474,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751633,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751635,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751636,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751637,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751638,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751641,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751642,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751643,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751644,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751645,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751646,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751647,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751648,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751649,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751650,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751651,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751652,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751653,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751654,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751655,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751656,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751657,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751658,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751659,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751660,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751661,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751662,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751663,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751664,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751665,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751667,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751668,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751935,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751936,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751937,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751938,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751939,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751940,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751941,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751942,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751943,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751944,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751945,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751946,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC751950,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752091,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752092,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752093,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752094,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752095,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752096,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752097,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752098,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752099,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752100,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752101,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752102,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752103,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752104,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752105,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752378,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752379,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752380,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752381,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752382,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752383,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752384,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752385,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752386,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752387,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752388,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752389,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752525,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC752526,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC754703,train,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp3_acrididae,XC755717,train,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp3_acrididae,XC763629,val,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp3_acrididae,XC805100,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC805101,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp3_acrididae,XC853620,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC853621,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC853628,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC854062,dropped,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp3_acrididae,XC860833,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860834,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860838,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860851,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860852,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860862,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860872,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860873,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860874,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860917,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860919,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860930,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC860933,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_acrididae,XC865100,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865371,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865372,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865373,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865374,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865376,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865625,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865626,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865627,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865629,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865630,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865641,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC865644,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC866542,dropped,dropped,duplicate audio of XC866541
+exp3_acrididae,XC866559,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866560,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866561,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866562,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866563,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866564,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866565,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866566,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866567,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866568,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866569,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866905,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866906,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866907,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866908,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866909,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866911,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC866913,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867240,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC867241,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC867242,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC867243,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC867244,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC867330,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_acrididae,XC867881,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867882,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867883,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867884,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867886,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867887,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867888,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867889,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867924,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867925,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867926,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867927,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867932,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC867934,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869571,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869572,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869573,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869574,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869575,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869576,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC869771,train,dropped,duplicate audio of XC869770
+exp3_acrididae,XC870049,dropped,dropped,duplicate audio of XC870048
+exp3_acrididae,XC877136,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp3_acrididae,XC877137,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877138,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877139,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877141,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877142,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877143,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877144,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877145,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877146,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877147,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877148,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877149,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877150,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877158,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877159,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877160,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877161,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877162,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877167,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877168,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877169,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877177,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877178,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877179,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877180,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877181,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877183,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877192,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877207,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877208,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877209,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877210,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877215,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC877216,train,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp3_acrididae,XC887394,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC908193,train,dropped,duplicate audio of XC908138
+exp3_acrididae,XC926496,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC970026,val,dropped,val shares a leak group with test
+exp3_acrididae,XC970190,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970192,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970195,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970196,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970197,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970204,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970205,train,dropped,train shares a leak group with test or val
+exp3_acrididae,XC970619,val,dropped,val shares a leak group with test
+exp3_acrididae,XC970620,val,dropped,val shares a leak group with test
+exp3_acrididae,XC970621,val,dropped,val shares a leak group with test
+exp3_acrididae,XC970688,val,dropped,val shares a leak group with test
+exp3_gryllidae,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp3_gryllidae,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp3_gryllidae,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp3_gryllidae,XC1023554,test,dropped,duplicate audio of XC1023553
+exp3_gryllidae,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp3_gryllidae,XC1133471,val,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp3_gryllidae,XC1154650,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC1162565,train,dropped,native rate 38400 Hz is under 44.1 kHz
+exp3_gryllidae,XC1162603,train,dropped,native rate 38400 Hz is under 44.1 kHz
+exp3_gryllidae,XC1173673,train,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp3_gryllidae,XC751327,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751328,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751346,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751347,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751351,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751352,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751605,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751606,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751607,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751608,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751609,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751610,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751611,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751612,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751613,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751625,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751626,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751627,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751628,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751629,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751630,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751631,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751632,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751633,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751635,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751636,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751637,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751638,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751641,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751642,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751643,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751644,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751645,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751646,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751647,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751648,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751649,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751650,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751651,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751652,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751653,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751654,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751655,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751656,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751657,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751658,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751659,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751660,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751661,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751662,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751663,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751664,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751665,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751667,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751668,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751802,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751803,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751804,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751805,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751806,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751807,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751808,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751809,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751810,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751811,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751833,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751834,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751855,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751856,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751857,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751858,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751859,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751860,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751861,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751862,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751872,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751873,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751894,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751895,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751896,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751897,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751906,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751907,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751908,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751909,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751935,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751936,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751937,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751938,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751939,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751940,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751941,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751942,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751943,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751944,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751945,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751946,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC751950,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752091,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752092,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752093,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752094,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752095,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752096,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752097,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752098,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752099,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752100,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752101,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752102,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752103,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752104,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752105,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752107,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752123,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752124,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752125,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752126,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752127,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752128,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752132,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752258,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752259,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752279,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752323,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752324,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752378,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752379,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752380,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752381,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752382,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752383,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752384,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752385,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752386,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752387,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752388,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752389,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752408,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752514,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752515,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752516,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752517,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752527,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752528,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC752530,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC754703,train,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp3_gryllidae,XC755717,train,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp3_gryllidae,XC763629,train,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp3_gryllidae,XC805100,val,dropped,val shares a leak group with test
+exp3_gryllidae,XC805101,val,dropped,val shares a leak group with test
+exp3_gryllidae,XC848048,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC848063,train,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp3_gryllidae,XC853614,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC853615,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC853621,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC854062,dropped,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp3_gryllidae,XC860833,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860834,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860838,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860839,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860843,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860844,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860845,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860847,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860848,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860849,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860850,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860851,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860852,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860854,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860856,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860857,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860858,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860860,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860861,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860862,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860863,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860864,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860868,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860869,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860870,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860871,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860872,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860873,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860874,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860875,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860876,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860917,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860919,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860930,dropped,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC860933,val,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_gryllidae,XC864941,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865100,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865366,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865367,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865368,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865369,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865370,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865430,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865431,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865432,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865615,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865616,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865617,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865619,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865620,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865621,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865622,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865623,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865624,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865628,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865631,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865632,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865633,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865634,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865635,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865636,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865637,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865638,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865639,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865640,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865643,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865646,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865648,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865656,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865657,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865658,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865659,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865660,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865661,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865662,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC865663,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866197,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866198,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866199,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866200,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866201,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866202,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866203,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866204,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866205,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866210,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866212,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866213,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866214,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866215,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866216,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866217,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866218,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866427,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC866431,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866432,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866433,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866434,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866436,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866437,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866438,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866439,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866542,dropped,dropped,duplicate audio of XC866541
+exp3_gryllidae,XC866559,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866560,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866561,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866562,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866563,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866564,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866565,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866566,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866567,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866568,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866569,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866694,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866695,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866905,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866906,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866907,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866908,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866909,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866911,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC866913,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC867240,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC867241,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC867242,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC867243,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC867244,val,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC867550,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC867551,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC867552,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC867707,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC867709,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC867711,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC867717,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC867719,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC867721,train,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_gryllidae,XC868094,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869571,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869572,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869573,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869574,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869575,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869576,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869771,train,dropped,duplicate audio of XC869770
+exp3_gryllidae,XC869783,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869785,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869786,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869787,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869790,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869791,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869934,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869935,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869936,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869937,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC869939,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC870049,train,dropped,duplicate audio of XC870048
+exp3_gryllidae,XC877136,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp3_gryllidae,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp3_gryllidae,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC908193,train,dropped,duplicate audio of XC908138
+exp3_gryllidae,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_gryllidae,XC958697,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC958698,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC958699,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC1022117,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp3_tettigoniidae,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
+exp3_tettigoniidae,XC1023552,dropped,dropped,duplicate audio of XC1023547
+exp3_tettigoniidae,XC1023554,dropped,dropped,duplicate audio of XC1023553
+exp3_tettigoniidae,XC1032952,test,dropped,duplicate audio of XC1029938
+exp3_tettigoniidae,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
+exp3_tettigoniidae,XC1154666,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC1154669,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC1154670,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC1156216,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC1162603,test,dropped,native rate 38400 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC1173673,test,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp3_tettigoniidae,XC751355,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751356,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751357,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751358,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751359,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751360,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751361,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751396,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751398,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751399,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751401,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751402,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751403,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751404,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751625,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751626,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751627,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751628,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751629,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751630,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751631,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751632,val,dropped,val shares a leak group with test
+exp3_tettigoniidae,XC751833,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751834,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751855,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751856,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751857,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751858,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751859,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751860,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC751906,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752408,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752527,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752528,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752600,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752601,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752602,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752603,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752604,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752605,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752606,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752607,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752608,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752609,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC752610,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC754703,test,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
+exp3_tettigoniidae,XC755717,test,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
+exp3_tettigoniidae,XC763629,test,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
+exp3_tettigoniidae,XC848063,test,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
+exp3_tettigoniidae,XC853614,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC853615,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC854062,test,dropped,altered recording: heterodyne: remark says recorded from bat detector
+exp3_tettigoniidae,XC860833,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860834,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860838,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860839,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860843,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860844,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860845,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860847,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860848,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860849,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860850,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860851,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860852,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860854,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860856,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860857,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860858,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860860,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860861,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860862,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860863,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860864,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860868,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860869,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860870,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860871,train,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860872,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860873,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860874,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860875,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860876,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860917,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860919,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860930,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC860933,test,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+exp3_tettigoniidae,XC864941,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865366,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865367,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865368,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865369,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865370,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865430,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865431,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865432,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865615,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865616,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865617,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865619,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865620,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865621,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865622,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865623,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865624,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865628,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865631,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865636,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865637,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865638,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865639,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865640,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865648,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865656,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865657,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865658,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865659,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865660,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865661,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865662,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC865663,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC866427,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC866542,test,dropped,duplicate audio of XC866541
+exp3_tettigoniidae,XC867240,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867241,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867242,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867243,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867244,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867707,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867709,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867711,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867717,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867719,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC867721,test,dropped,native rate 15625 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC869771,test,dropped,duplicate audio of XC869770
+exp3_tettigoniidae,XC870049,test,dropped,duplicate audio of XC870048
+exp3_tettigoniidae,XC877136,test,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp3_tettigoniidae,XC877216,test,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
+exp3_tettigoniidae,XC887394,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC908193,test,dropped,duplicate audio of XC908138
+exp3_tettigoniidae,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_tettigoniidae,XC927381,train,dropped,train shares a leak group with test or val

@@ -288,3 +288,50 @@ def test_main_table_cis_and_practical_size():
     assert d["size_note"] == "detectable"
     assert ev.size({"value": -0.1, "ci": [-0.2, -0.05]}, 4.0)["size_note"] == "detectable, below label resolution"
     assert ev.size({"value": -0.1, "ci": [-0.2, 0.05]}, 4.0)["size_note"] == "not detectable"
+
+
+# ---------- bug hunt B1: few-unit decisions ----------
+
+def cell_rows(n_units, skill, seed):
+    """n_units recordists, one 6-session cell each; M tracks truth by `skill`, B1 does not."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for u in range(n_units):
+        for i in range(6):
+            y = 20 + rng.normal(0, 3)
+            rows.append({"recording_id": f"u{u}_{i}", "species": "S", "person": f"p{u}", "group": f"g{u}_{i}",
+                         "y": y, "M": 20 + skill * (y - 20) + rng.normal(0, 3), "B1": 20.0,
+                         "N": 20 + rng.normal(0, 3)})               # no skill, as noisy as M
+    return rows
+
+
+def test_sign_flip_holds_its_level_with_six_units():
+    """No-skill model, 6 units: an exact test passes at most 1/64 of the time (all 6 agree)."""
+    rng = np.random.default_rng(0)
+    passes = [metrics.sign_flip(rng.normal(size=6))["below_zero"] for _ in range(4000)]
+    assert np.mean(passes) <= metrics.SIGN_FLIP_ALPHA
+    assert metrics.sign_flip([-1.0] * 6)["p"] == pytest.approx(1 / 64)
+    assert not metrics.sign_flip([-1.0] * 5)["below_zero"]           # 1/32 > 0.025: cannot decide
+
+
+def test_decide_uses_the_sign_flip_under_20_units_and_its_statistic_is_the_delta():
+    rows = cell_rows(6, skill=1.0, seed=1)
+    d = ev.decide(rows, "B1", "M", "person", {"value": -1.0, "ci": [-2.0, 1.0]})
+    assert d["decided_by"] == "sign flip" and d["sign_flip"]["units"] == 6
+    em, ec = metrics.centred_errors(rows, "M"), metrics.centred_errors(rows, "B1")
+    total = sum(em[k] - ec[k] for k in em)
+    assert total / len(em) == pytest.approx(metrics.within_cell_mae(rows, "M") - metrics.within_cell_mae(rows, "B1"))
+    big = cell_rows(25, skill=1.0, seed=2)
+    d = ev.decide(big, "B1", "M", "person", {"value": -1.0, "ci": [-2.0, -0.5]})
+    assert d["decided_by"] == "bootstrap CI" and d["below_zero"]
+    assert ev.claim2a({"cell_units": 25, "models": {"M": {"within_vs_B1": d, "within_vs_B3": d}}}, "M") == "pass"
+
+
+def test_no_skill_model_rarely_beats_an_equal_one_on_six_units():
+    """The bug: a 6-unit bootstrap CI passed under the null about 7% of the time. Here M and
+    N are exchangeable (both no skill, same noise), so "M beats N" should pass at most ~1/64."""
+    passes = 0
+    for seed in range(400):
+        rows = cell_rows(6, skill=0.0, seed=seed)
+        passes += ev.decide(rows, "N", "M", "person", {"value": 0.0, "ci": [-1.0, 1.0]})["below_zero"]
+    assert passes / 400 <= 0.03

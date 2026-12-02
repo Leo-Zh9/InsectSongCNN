@@ -93,7 +93,7 @@ XC1021541,train,
 XC1021542,train,
 XC1022115,val,
 XC1022116,val,
-XC1022117,dropped,train shares a leak group with test or val
+XC1022117,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 XC1022118,val,
 XC1022119,dropped,train shares a leak group with test or val
 XC1022120,val,
@@ -125,11 +125,11 @@ XC1023259,train,
 XC1023264,train,
 XC1023546,dropped,train shares a leak group with test or val
 XC1023547,dropped,train shares a leak group with test or val
-XC1023548,dropped,train shares a leak group with test or val
+XC1023548,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 XC1023550,dropped,train shares a leak group with test or val
-XC1023552,dropped,train shares a leak group with test or val
+XC1023552,dropped,duplicate audio of XC1023547
 XC1023553,dropped,train shares a leak group with test or val
-XC1023554,dropped,train shares a leak group with test or val
+XC1023554,dropped,duplicate audio of XC1023553
 XC1023556,dropped,train shares a leak group with test or val
 XC1023557,dropped,train shares a leak group with test or val
 XC1023558,dropped,train shares a leak group with test or val
@@ -281,7 +281,7 @@ XC1031551,train,
 XC1031552,train,
 XC1032447,val,
 XC1032448,train,
-XC1032952,dropped,train shares a leak group with test or val
+XC1032952,dropped,duplicate audio of XC1029938
 XC1032953,dropped,train shares a leak group with test or val
 XC1032954,train,
 XC1032958,dropped,train shares a leak group with test or val
@@ -1177,7 +1177,7 @@ XC1105486,val,
 XC1107601,val,
 XC1107602,val,
 XC1107603,val,
-XC1133471,train,
+XC1133471,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 XC1135633,train,
 XC1136685,test,
 XC1136686,test,
@@ -1395,8 +1395,8 @@ XC1162240,train,
 XC1162359,train,
 XC1162360,val,
 XC1162405,val,
-XC1162565,test,
-XC1162603,test,
+XC1162565,dropped,native rate 38400 Hz is under 44.1 kHz
+XC1162603,dropped,native rate 38400 Hz is under 44.1 kHz
 XC1162669,train,
 XC1162671,train,
 XC1162672,train,
@@ -1464,7 +1464,7 @@ XC1172469,val,
 XC1172667,train,
 XC1173312,val,
 XC1173379,val,
-XC1173673,dropped,val species absent from train
+XC1173673,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
 XC1173674,dropped,val species absent from train
 XC1173676,val,
 XC1173972,val,
@@ -2047,7 +2047,7 @@ XC751896,train,
 XC751897,train,
 XC751898,train,
 XC751899,train,
-XC751906,train,
+XC751906,dropped,train shares a leak group with test or val
 XC751907,train,
 XC751908,train,
 XC751909,train,
@@ -2207,7 +2207,7 @@ XC752128,train,
 XC752129,train,
 XC752130,train,
 XC752131,train,
-XC752132,train,
+XC752132,dropped,train shares a leak group with test or val
 XC752133,train,
 XC752134,dropped,train shares a leak group with test or val
 XC752139,dropped,train shares a leak group with test or val
@@ -2454,8 +2454,8 @@ XC752521,train,
 XC752522,train,
 XC752525,train,
 XC752526,train,
-XC752527,train,
-XC752528,train,
+XC752527,dropped,train shares a leak group with test or val
+XC752528,dropped,train shares a leak group with test or val
 XC752529,train,
 XC752530,train,
 XC752531,train,
@@ -2527,11 +2527,11 @@ XC753800,val,
 XC753956,train,
 XC754190,val,
 XC754392,train,
-XC754703,dropped,val species absent from train
+XC754703,dropped,"duplicate audio, conflicting temperatures: XC754703, XC1173673"
 XC754708,train,
 XC755443,train,
 XC755506,val,
-XC755717,val,
+XC755717,dropped,altered recording: heterodyne: remark says the bat detector's low-pitched output made it into the recording
 XC756703,train,
 XC756705,train,
 XC756780,train,
@@ -2598,7 +2598,7 @@ XC761047,train,
 XC761216,train,
 XC761219,train,
 XC762382,train,
-XC763629,train,
+XC763629,dropped,altered recording: heterodyne: SSF BAT2 bat detector output recorded on a Zoom H4n Pro
 XC765932,test,
 XC765954,test,
 XC769567,train,
@@ -3785,7 +3785,7 @@ XC848058,train,
 XC848059,train,
 XC848061,train,
 XC848062,train,
-XC848063,train,
+XC848063,dropped,altered recording: heterodyne: remark says recorded from bat detector (20 kHz)
 XC848065,train,
 XC848102,train,
 XC848103,train,
@@ -4561,7 +4561,7 @@ XC854055,train,
 XC854058,train,
 XC854060,train,
 XC854061,train,
-XC854062,train,
+XC854062,dropped,altered recording: heterodyne: remark says recorded from bat detector
 XC854063,train,
 XC854064,train,
 XC854065,train,
@@ -4609,41 +4609,41 @@ XC854295,train,
 XC854296,train,
 XC854297,train,
 XC854298,train,
-XC860833,train,
-XC860834,train,
-XC860838,train,
-XC860839,dropped,train shares a leak group with test or val
-XC860843,dropped,train shares a leak group with test or val
-XC860844,dropped,train shares a leak group with test or val
-XC860845,dropped,train shares a leak group with test or val
-XC860847,train,
-XC860848,train,
-XC860849,dropped,train shares a leak group with test or val
-XC860850,dropped,train shares a leak group with test or val
-XC860851,train,
-XC860852,dropped,train shares a leak group with test or val
-XC860854,dropped,train shares a leak group with test or val
-XC860856,dropped,train shares a leak group with test or val
-XC860857,dropped,train shares a leak group with test or val
-XC860858,dropped,train shares a leak group with test or val
-XC860860,dropped,train shares a leak group with test or val
-XC860861,dropped,train shares a leak group with test or val
-XC860862,train,
-XC860863,dropped,train shares a leak group with test or val
-XC860864,dropped,train shares a leak group with test or val
-XC860868,train,
-XC860869,train,
-XC860870,train,
-XC860871,train,
-XC860872,train,
-XC860873,train,
-XC860874,train,
-XC860875,train,
-XC860876,train,
-XC860917,train,
-XC860919,train,
-XC860930,train,
-XC860933,train,
+XC860833,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860834,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860838,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860839,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860843,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860844,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860845,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860847,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860848,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860849,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860850,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860851,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860852,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860854,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860856,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860857,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860858,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860860,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860861,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860862,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860863,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860864,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860868,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860869,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860870,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860871,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860872,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860873,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860874,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860875,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860876,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860917,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860919,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860930,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
+XC860933,dropped,altered recording: heterodyne or time expansion: Pettersson D240 has no real-time full-spectrum output
 XC861107,train,
 XC861120,train,
 XC861124,train,
@@ -5688,7 +5688,7 @@ XC866423,train,
 XC866424,train,
 XC866425,train,
 XC866426,train,
-XC866427,train,
+XC866427,dropped,native rate 15625 Hz is under 44.1 kHz
 XC866428,train,
 XC866429,train,
 XC866430,train,
@@ -5751,7 +5751,7 @@ XC866537,train,
 XC866538,train,
 XC866540,train,
 XC866541,train,
-XC866542,train,
+XC866542,dropped,duplicate audio of XC866541
 XC866543,train,
 XC866544,train,
 XC866545,train,
@@ -6128,11 +6128,11 @@ XC867236,train,
 XC867237,train,
 XC867238,train,
 XC867239,train,
-XC867240,train,
-XC867241,train,
-XC867242,train,
-XC867243,train,
-XC867244,train,
+XC867240,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867241,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867242,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867243,dropped,native rate 22050 Hz is under 44.1 kHz
+XC867244,dropped,native rate 22050 Hz is under 44.1 kHz
 XC867245,train,
 XC867252,train,
 XC867253,train,
@@ -6491,21 +6491,21 @@ XC867689,train,
 XC867690,train,
 XC867691,train,
 XC867692,train,
-XC867707,train,
+XC867707,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867708,train,
-XC867709,train,
+XC867709,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867710,train,
-XC867711,train,
+XC867711,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867712,train,
 XC867713,train,
 XC867714,train,
 XC867715,train,
 XC867716,train,
-XC867717,train,
+XC867717,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867718,train,
-XC867719,train,
+XC867719,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867720,train,
-XC867721,train,
+XC867721,dropped,native rate 15625 Hz is under 44.1 kHz
 XC867722,train,
 XC867723,train,
 XC867724,train,
@@ -7364,7 +7364,7 @@ XC869766,train,
 XC869767,train,
 XC869768,train,
 XC869770,train,
-XC869771,train,
+XC869771,dropped,duplicate audio of XC869770
 XC869772,train,
 XC869773,train,
 XC869774,train,
@@ -7486,7 +7486,7 @@ XC870045,train,
 XC870046,train,
 XC870047,train,
 XC870048,train,
-XC870049,train,
+XC870049,dropped,duplicate audio of XC870048
 XC870050,train,
 XC870051,train,
 XC870052,train,
@@ -8146,7 +8146,7 @@ XC876844,test,
 XC876847,test,
 XC876849,test,
 XC876851,test,
-XC877136,test,
+XC877136,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 XC877137,test,
 XC877138,test,
 XC877139,test,
@@ -8180,7 +8180,7 @@ XC877208,test,
 XC877209,test,
 XC877210,test,
 XC877215,test,
-XC877216,test,
+XC877216,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 XC877247,test,
 XC877248,test,
 XC877269,test,
@@ -9362,7 +9362,7 @@ XC887371,train,
 XC887372,train,
 XC887392,train,
 XC887393,train,
-XC887394,train,
+XC887394,dropped,native rate 22050 Hz is under 44.1 kHz
 XC887395,train,
 XC887396,train,
 XC887397,train,
@@ -9678,7 +9678,7 @@ XC908187,test,
 XC908188,test,
 XC908189,test,
 XC908190,test,
-XC908193,test,
+XC908193,dropped,duplicate audio of XC908138
 XC908194,test,
 XC908195,test,
 XC908196,test,
@@ -9818,7 +9818,7 @@ XC919480,dropped,val shares a leak group with test
 XC919482,val,
 XC919483,test,
 XC919488,dropped,val shares a leak group with test
-XC919494,val,
+XC919494,dropped,val shares a recordist (name variant) with test
 XC919495,dropped,val shares a leak group with test
 XC919559,dropped,val shares a leak group with test
 XC919566,dropped,val shares a leak group with test
@@ -9830,7 +9830,7 @@ XC919712,dropped,val shares a leak group with test
 XC919715,test,
 XC919717,dropped,val shares a leak group with test
 XC919719,test,
-XC919721,dropped,val shares a leak group with test
+XC919721,dropped,val shares a recordist (name variant) with test
 XC919722,dropped,val shares a leak group with test
 XC919726,dropped,val shares a leak group with test
 XC919729,test,
@@ -10023,7 +10023,7 @@ XC926402,test,
 XC926403,dropped,train shares a leak group with test or val
 XC926490,test,
 XC926494,dropped,val shares a leak group with test
-XC926496,test,
+XC926496,dropped,native rate 22050 Hz is under 44.1 kHz
 XC926500,val,
 XC926501,val,
 XC926502,val,

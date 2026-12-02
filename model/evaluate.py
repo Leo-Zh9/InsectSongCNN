@@ -236,6 +236,41 @@ def below_zero(ci):
     return ci[1] < 0
 
 
+def rec_errors(rows, m):
+    """recording_id -> centred within-cell |error|; a name ending in '*' averages its draws."""
+    if m.endswith("*"):
+        per = [metrics.centred_errors(rows, f"{m[:-1]}{s}") for s in range(N_DRAWS)]
+        return {k: float(np.mean([e[k] for e in per])) for k in per[0]}
+    return metrics.centred_errors(rows, m)
+
+
+def decide(rows, comparator, model, unit, delta):
+    """Bug hunt B1, frozen before unlock: under SIGN_FLIP_MAX_UNITS units the exact sign-flip
+    test decides whether the within-cell ΔMAE (model - comparator) is below zero; at or above
+    it, the bootstrap CI does. The CI is always reported."""
+    d = dict(delta)
+    units_ = metrics.cell_units(rows, unit)
+    if units_ < metrics.SIGN_FLIP_MAX_UNITS:
+        em, ec = rec_errors(rows, model), rec_errors(rows, comparator)
+        by = defaultdict(float)
+        for r in rows:
+            k = r["recording_id"]
+            if k in em:
+                by[metrics.unit_key(r, unit)] += em[k] - ec[k]
+        d["sign_flip"] = metrics.sign_flip(by.values())
+        d["decided_by"], d["below_zero"] = "sign flip", d["sign_flip"]["below_zero"]
+    else:
+        d["decided_by"], d["below_zero"] = "bootstrap CI", below_zero(d["ci"])
+    return d
+
+
+def is_below(d):
+    """A delta dict decided by decide(), or a bare CI."""
+    if isinstance(d, dict):
+        return d["below_zero"] if "below_zero" in d else below_zero(d["ci"])
+    return below_zero(d)
+
+
 def draws_metric(rows, m):
     """Within-cell MAE; a model name ending in '*' is averaged over its N_DRAWS draw columns."""
     if m.endswith("*"):
@@ -268,10 +303,9 @@ def main_table(rows, models, name, n=metrics.N_BOOT):
         if m.startswith(("A", "B_", "C")):
             e["pooled_vs_B3"] = size(boot(rows, "pooled_mae", ["B3", m], pooled_u, n)["delta"],
                                      metrics.mae(rows, "B3"))
-            e["within_vs_B1"] = size(boot(rows, "within_cell_mae", ["B1", m], cell_u, n)["delta"],
-                                     metrics.within_cell_mae(rows, "B1"))
-            e["within_vs_B3"] = size(boot(rows, "within_cell_mae", ["B3", m], cell_u, n)["delta"],
-                                     metrics.within_cell_mae(rows, "B3"))
+            for c in ("B1", "B3"):
+                d = boot(rows, "within_cell_mae", [c, m], cell_u, n)["delta"]
+                e[f"within_vs_{c}"] = size(decide(rows, c, m, cell_u, d), metrics.within_cell_mae(rows, c))
         t["models"][m] = e
     return t
 
@@ -284,7 +318,7 @@ def claim2a(t, m):
     e = t["models"][m]
     if t["cell_units"] < MIN_CELL_UNITS:
         return "not established"
-    return "pass" if below_zero(e["within_vs_B1"]["ci"]) and below_zero(e["within_vs_B3"]["ci"]) else "fail"
+    return "pass" if is_below(e["within_vs_B1"]) and is_below(e["within_vs_B3"]) else "fail"
 
 
 def judge_2b(shift, expected_11):
@@ -301,10 +335,11 @@ def judge_2b(shift, expected_11):
     return {"pass": bool(mono and RATIO[0] <= ratio <= RATIO[1]), "monotone": mono, "ratio": ratio}
 
 
-def verdict_2c(m_vs_b1_ci, m_vs_bg_ci, cell_units=MIN_CELL_UNITS):
-    if cell_units < MIN_CELL_UNITS or not below_zero(m_vs_b1_ci):
+def verdict_2c(m_vs_b1, m_vs_bg, cell_units=MIN_CELL_UNITS):
+    """Arguments: delta dicts from decide(), or bare CIs."""
+    if cell_units < MIN_CELL_UNITS or not is_below(m_vs_b1):
         return "inconclusive, control too small"
-    return "pass" if below_zero(m_vs_bg_ci) else "fail"
+    return "pass" if is_below(m_vs_bg) else "fail"
 
 
 def claim2(s2a, s2b, s2c, judged):
@@ -708,10 +743,10 @@ def control_2c(name, part, rows, preds, resolved, runs_dir, wins, n_boot):
     res["cell_units"] = metrics.cell_units(brows, cell_u)
     pre = boot(brows, draws_metric, ["B1", "M*"], cell_u, n_boot)
     main = boot(brows, draws_metric, ["G*", "M*"], cell_u, n_boot)
-    res["matched_vs_B1"] = pre["delta"]
-    res["matched_vs_lowsong"] = main["delta"]
+    res["matched_vs_B1"] = decide(brows, "B1", "M*", cell_u, pre["delta"])
+    res["matched_vs_lowsong"] = decide(brows, "G*", "M*", cell_u, main["delta"])
     res["within_cell_mae"] = {"B1": pre["B1"], "matched": pre["M*"], "low_song_cnn": main["G*"]}
-    res["state"] = verdict_2c(pre["delta"]["ci"], main["delta"]["ci"], res["cell_units"])
+    res["state"] = verdict_2c(res["matched_vs_B1"], res["matched_vs_lowsong"], res["cell_units"])
     for k in ("matched", "bg"):
         info = json.loads((runs_dir / resolved[(name, k)]["run"] / "run.json").read_text())
         res[f"{k}_train_windows"] = info["train_windows"]
