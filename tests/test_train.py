@@ -106,6 +106,29 @@ def test_env_db_floor():
     assert x.shape == (4, 10) and np.all(x[0] == md.ENV_FLOOR_DB)
 
 
+
+def test_missing_band_reads_as_the_floor_not_nan(fake):
+    """Bug hunt A2: a 15.6 kHz recording has no 8-16 kHz band (stored NaN, band 3, used by C)."""
+    spectro, clips, records = fake
+    oenv = np.load(spectro / "oenv_00000.npy")
+    oenv[1, 3] = np.nan
+    np.save(spectro / "oenv_00000.npy", oenv)
+    ix = md.Index("toy", clips, records, spectro)
+    items = [ix.items[i] for i in ix.windows("train")]
+    x = md.env_input(md._Maps(spectro), items[1])
+    assert np.isfinite(x).all() and np.all(x[3] == md.ENV_FLOOR_DB)
+    mean, std = md.norm_stats(items, "env", spectro)
+    assert np.isfinite(mean).all() and np.isfinite(std).all()
+
+
+def test_norm_stats_refuse_non_finite_inputs(fake, monkeypatch):
+    spectro, clips, records = fake
+    ix = md.Index("toy", clips, records, spectro)
+    items = [ix.items[i] for i in ix.windows("train")]
+    monkeypatch.setitem(md.INPUTS, "env", lambda maps, it: np.full((4, 10), np.nan, np.float32))
+    with pytest.raises(SystemExit, match="not finite"):
+        md.norm_stats(items, "env", spectro)
+
 # ---------- sampling ----------
 
 def test_balanced_batches_weigh_recordings_equally():
@@ -288,6 +311,44 @@ def test_resume_refuses_a_different_epoch_cap_or_changed_inputs(runset, monkeypa
     monkeypatch.setattr(tr, "inputs_sha", lambda index, y: "changed")
     with pytest.raises(SystemExit, match="inputs_sha"):
         train("--resume", "--epochs", "1")
+
+
+def test_resume_refuses_a_different_max_batches(runset):
+    """Bug hunt A3: a run resumed with --max-batches must not end on capped epochs."""
+    train, out = runset
+    train("--epochs", "1")
+    with pytest.raises(SystemExit, match="max_batches"):
+        train("--resume", "--epochs", "1", "--max-batches", "1")
+
+
+def test_formal_start_refuses_a_different_data_snapshot(runset, monkeypatch):
+    """Bug hunt A4: refuse at the start, not after hours of training."""
+    train, out = runset
+    assert train() == "done"
+    monkeypatch.setattr(tr, "records_sha", lambda records: "other snapshot")
+    with pytest.raises(SystemExit, match="records_sha differs"):
+        train(model="C")
+
+
+def test_fresh_start_clears_what_a_failed_start_left(runset):
+    """Bug hunt A5: a stale norm.npz (say NaN) or clips snapshot is not reused."""
+    train, out = runset
+    run = out / "toy_A_s0"
+    run.mkdir(parents=True)
+    np.savez(run / "norm.npz", mean=np.full(129, np.nan, np.float32), std=np.ones(129, np.float32))
+    (run / "clips.csv").write_text("clip_id,recording_id,shard,index,bg_index,excess_p99_db,digital_silence_frac\n")
+    assert train() == "done"
+    assert np.isfinite(np.load(run / "norm.npz")["mean"]).all()
+    assert len((run / "clips.csv").read_text().splitlines()) > 1
+
+
+def test_smoke_settings_are_refused_in_the_formal_folder(runset, monkeypatch):
+    """Bug hunt A6."""
+    train, out = runset
+    monkeypatch.setattr(tr, "OUT", out)
+    with pytest.raises(SystemExit, match="refused in"):
+        train("--max-batches", "1")
+    assert train() == "done"
 
 
 def test_smoke_runs_never_block_a_formal_name(runset):

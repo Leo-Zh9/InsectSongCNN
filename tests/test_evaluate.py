@@ -48,6 +48,26 @@ def test_time_stretch_speeds_pulses_by_f_and_shortens_the_input(rate):
     assert np.abs(ref - x).mean() > 0                                 # the processing is real
 
 
+def test_reference_gets_the_same_smoothing_as_every_factor():
+    """Bug hunt A1: f = 1.0 must not be smoothed less than a one-frame change."""
+    x = np.random.default_rng(1).normal(size=(129, 3442)).astype(np.float32)
+    rough = lambda y: float(np.abs(np.diff(y, axis=1)).mean())   # noqa: E731
+    ref, near = st.time(x, 1.0), st.time(x, 3442 / 3441)
+    assert rough(near) == pytest.approx(rough(ref), rel=1e-3)
+    assert near.std() == pytest.approx(ref.std(), rel=1e-3)
+    for f in st.GATE + st.EXTRA:                                   # nothing aliases or is lost
+        assert st.time(x, f).std() == pytest.approx(ref.std(), rel=5e-3)
+
+
+def test_reference_sits_on_the_curve_of_a_blur_sensitive_stand_in():
+    """A rate-blind model that reads peak level (so it feels smoothing) must see f = 1.0 in
+    line with 0.95 and 1.05: within 10% of the expected 2b shift (the old resize: 18%)."""
+    peak = lambda x: float(x.max(axis=1).mean())                   # noqa: E731
+    xs = [pulse_spec(r, seed=i) for i, r in enumerate((40, 60, 90))]
+    v = {f: np.mean([peak(st.time(x, f)) for x in xs]) for f in (0.95, 1.0, 1.05)}
+    assert abs(v[1.0] - (v[0.95] + v[1.05]) / 2) < 0.1 * 8 * math.log(1.1)
+
+
 def test_band_rate_reads_the_pulse_rate():
     assert st.band_rate(pulse_spec(80), 40, 130) == pytest.approx(80, rel=0.01)
 
@@ -200,3 +220,71 @@ def test_one_unit_of_cells_decides_nothing():
     assert ev.verdict_2c(d["ci"], [-1, -0.5], cell_units=1) == "inconclusive, control too small"
     t = {"cell_units": 1, "models": {"A": {"within_vs_B1": {"ci": [-1, -0.5]}, "within_vs_B3": {"ci": [-1, -0.5]}}}}
     assert ev.claim2a(t, "A") == "not established"
+
+
+# ---------- bug hunt 2 Dec, A7 to A12 ----------
+
+def test_report_refuses_live_data_that_differ_from_the_runs(monkeypatch):
+    """A7."""
+    monkeypatch.setattr(ev.train, "records_sha", lambda records: "live")
+    monkeypatch.setattr(ev.train, "file_sha", lambda path: "clips")
+    same = {"records_sha": "live", "clips_sha": "clips"}
+    ev.check_live({}, {"x": {"fingerprints": same}}, {"f": same})
+    with pytest.raises(SystemExit, match="records_sha"):
+        ev.check_live({}, {"x": {"fingerprints": dict(same, records_sha="made")}}, {})
+    with pytest.raises(SystemExit, match="clips_sha"):
+        ev.check_live({}, {}, {"f": dict(same, clips_sha="made")})
+
+
+def test_shuffled_gate_decides():
+    """A8: a failed gate blocks every claim; a missing gate leaves none passed."""
+    out = {"exp1": {"claim1": "pass", "claim2a_pooled": "fail"}, "exp3": {"x": {"claim2": "n/a", "weak_evidence": True}}}
+    assert ev.gate_claims(out, {"pass": True})["exp1"] == out["exp1"]
+    blocked = ev.gate_claims(out, {"pass": False})
+    assert blocked["exp1"] == {"claim1": "blocked: label leak", "claim2a_pooled": "blocked: label leak"}
+    assert blocked["exp3"]["x"] == {"claim2": "n/a", "weak_evidence": True} and blocked["shuffled_gate"] == "fail"
+    missing = ev.gate_claims(out, None)
+    assert missing["exp1"] == {"claim1": "not established", "claim2a_pooled": "fail"}
+
+
+def test_claim2_follows_plan_step_0():
+    """A9: an inconclusive 2c or no judged family is "not established", even when 2a fails."""
+    assert ev.claim2("fail", "pass", "inconclusive, control too small", ["Gryllidae"]) == "not established"
+    assert ev.claim2("fail", "not established", "pass", []) == "not established"
+    assert ev.claim2("fail", "pass", "pass", ["Gryllidae"]) == "fail"
+    assert ev.claim2("pass", "pass", "pass", ["Gryllidae"]) == "pass"
+
+
+def test_exp2_without_draw_0_is_not_established():
+    """A10."""
+    tables = {"exp2_draw0": {"models": {}}, "exp2_draw1": {"models": {"A_s0": {"pooled_vs_B3": {"value": -1}}}}}
+    claims = {"exp2_draw0": {"claim1": {}, "claim2": {}}}
+    out = ev.experiment_claims(tables, claims)
+    assert out["exp2"]["claim1"] == "not established" and out["exp2"]["claim2"] == "not established"
+
+
+def test_native_rate_bins_by_value():
+    """A11."""
+    got = [ev.rate_bin(x) for x in ("15625", "44100", "48000", "64000", "96000", "125000", "192000", "384000", "")]
+    assert got == ["under 44.1", "44.1/48", "44.1/48", "above 48, under 96", "96", "above 96, under 192",
+                   "192 and up", "192 and up", "unknown"]
+
+
+def test_main_table_cis_and_practical_size():
+    """A12: CIs on species MAE, recordist MAE and slope; Δ as % of the comparator."""
+    rng = np.random.default_rng(0)
+    rows = []
+    for p in range(8):
+        for i in range(6):
+            y = 15 + 2 * i + rng.normal()
+            rows.append({"recording_id": f"r{p}_{i}", "species": f"S{p % 2}", "person": f"p{p}", "group": f"g{p}_{i}",
+                         "y": y, "A_s0": y + rng.normal(0, 0.5), "B1": 20.0, "B3": 20.0 + rng.normal()})
+    t = ev.main_table(rows, ["B1", "B3", "A_s0"], "exp1_fold1", n=200)
+    e = t["models"]["A_s0"]
+    for k in ("pooled_mae", "species_mae", "recordist_mae", "within_cell_mae", "within_cell_slope"):
+        assert len(e[k]["ci"]) == 2 and e[k]["ci"][0] <= e[k]["value"] <= e[k]["ci"][1]
+    d = e["within_vs_B1"]
+    assert d["pct_of_comparator"] == pytest.approx(100 * d["value"] / metrics.within_cell_mae(rows, "B1"))
+    assert d["size_note"] == "detectable"
+    assert ev.size({"value": -0.1, "ci": [-0.2, -0.05]}, 4.0)["size_note"] == "detectable, below label resolution"
+    assert ev.size({"value": -0.1, "ci": [-0.2, 0.05]}, 4.0)["size_note"] == "not detectable"

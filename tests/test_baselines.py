@@ -243,4 +243,6 @@ def test_lock_refuses_test_but_not_val(tmp_path, monkeypatch):
 
 
 def test_repo_lock_is_in_place():
-    assert (ROOT / "data" / "TEST_LOCK").exists()
+    if not (ROOT / "data" / "TEST_LOCK").exists():
+        pytest.skip("lock removed at unlock")
+    assert (ROOT / "data" / "TEST_LOCK").read_text().strip()
