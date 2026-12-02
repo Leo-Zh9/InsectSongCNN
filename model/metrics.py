@@ -99,8 +99,9 @@ def resample(rows, unit, rng):
 
 def bootstrap(rows, metric, models, unit, n=N_BOOT, seed=0):
     """Point value and 95% CI of metric for each model, and of model[1] - model[0] when
-    two models are given (paired: the same draws score both)."""
-    fn = METRICS[metric]
+    two models are given (paired: the same draws score both). metric is a METRICS name or a
+    function (rows, model) -> value."""
+    fn = metric if callable(metric) else METRICS[metric]
     rng = np.random.default_rng(seed)
     draws = defaultdict(list)
     for _ in range(n):
@@ -112,8 +113,16 @@ def bootstrap(rows, metric, models, unit, n=N_BOOT, seed=0):
             draws["delta"].append(vals[1] - vals[0])
     res = {}
     for m in models:
-        res[m] = {"value": fn(rows, m), "ci": [float(np.nanpercentile(draws[m], c)) for c in CI]}
+        res[m] = {"value": fn(rows, m), "ci": [float(np.nanpercentile(draws[m], c)) for c in CI],
+                  "nan_draws": int(np.sum(~np.isfinite(draws[m])))}
     if len(models) == 2:
         res["delta"] = {"value": fn(rows, models[1]) - fn(rows, models[0]),
-                        "ci": [float(np.nanpercentile(draws["delta"], c)) for c in CI]}
+                        "ci": [float(np.nanpercentile(draws["delta"], c)) for c in CI],
+                        "nan_draws": int(np.sum(~np.isfinite(draws["delta"])))}
     return res
+
+
+def cell_units(rows, unit):
+    """How many bootstrap units hold the recordings of the within-cell cells. Under 2, a
+    within-cell CI has no between-unit spread to measure and decides nothing."""
+    return len({unit_key(r, unit) for v in cells(rows).values() for r in v})
