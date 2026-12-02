@@ -1,5 +1,6 @@
 """Step 9: window index, inputs, recording-balanced and pair sampling, losses, labels."""
 import csv
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -181,3 +182,178 @@ def test_shuffled_labels_permute_train_only(fake):
 def test_network_shapes():
     assert ChirpCNN()(torch.zeros(2, 1, 129, 96)).shape == (2,)
     assert EnvCNN()(torch.zeros(2, 4, 10_000)).shape == (2,)
+
+
+# ---------- safeguards (step 10 plan, P1 and P2) ----------
+
+@pytest.fixture
+def runset(tmp_path, monkeypatch):
+    """5 train recordings with 14 song windows each (2 batches of 32) and 1 val recording."""
+    spectro = tmp_path / "spectrograms"
+    spectro.mkdir()
+    rng = np.random.default_rng(0)
+    n = 74
+    np.save(spectro / "spec_00000.npy", rng.normal(-60, 5, (n, 129, 16)).astype(np.float16))
+    np.save(spectro / "env_00000.npy", np.abs(rng.normal(0, 0.1, (n, 10_000))).astype(np.float16))
+    np.save(spectro / "oenv_00000.npy", rng.normal(-50, 5, (n, 8, 10_000)).astype(np.float16))
+    np.save(spectro / "bg_00000.npy", np.full((6, 129), -70, np.float16))
+    clips = tmp_path / "clips.csv"
+    cols = ["clip_id", "recording_id", "shard", "index", "bg_index", "excess_p99_db", "digital_silence_frac"]
+    rows, i = [], 0
+    for r in range(6):
+        for j in range(14 if r < 5 else 4):
+            rows.append((f"XC{r}_{j:02d}", f"XC{r}", 0, i, r, 20, 0))
+            i += 1
+    with open(clips, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(rows)
+    splits = tmp_path / "splits"
+    splits.mkdir()
+    with open(splits / "toy.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["recording_id", "split", "drop_reason"])
+        w.writerows([(f"XC{r}", "train" if r < 5 else "val", "") for r in range(6)])
+    records = {f"XC{r}": dict(rec(f"XC{r}", 10 + 3 * r, species="AB"[r % 2], group=f"g{r}"),
+                              month="7", country="IT", time="22:00", native_sr="44100") for r in range(6)}
+    monkeypatch.setattr(md, "SPLITS", splits)
+    monkeypatch.setattr(md, "SPECTRO", spectro)
+    monkeypatch.setattr(tr.baselines, "load_rows", lambda: dict(records))
+    monkeypatch.setattr(tr, "epoch_cap", lambda path=None: 3)
+    out = tmp_path / "runs"
+
+    def train(*extra, model="A"):
+        return tr.main(["--split", "toy", "--model", model, "--clips", str(clips), "--out", str(out),
+                        "--workers", "0", "--device", "cpu", *extra])
+    return train, out
+
+
+class NaNAfter(ChirpCNN):
+    """Returns NaN from the k-th training forward pass on (2 passes per epoch here)."""
+    k = 0
+
+    def __init__(self):
+        super().__init__()
+        self.calls = 0
+
+    def forward(self, x):
+        out = super().forward(x)
+        if self.training:
+            self.calls += 1
+            if self.calls > NaNAfter.k:
+                return out * float("nan")
+        return out
+
+
+def test_formal_run_is_done_and_cannot_run_again(runset):
+    train, out = runset
+    assert train() == "done"
+    e = tr.read_manifest(out)["toy_A_s0"]
+    assert e["status"] == "done" and e["epochs"] == 3 and e["formal"]
+    assert set(e["fingerprints"]) == {"code_sha", "inputs_sha", "records_sha", "clips_sha", "split_sha", "config_sha"}
+    with pytest.raises(SystemExit, match="marked done"):
+        train()
+    with pytest.raises(SystemExit, match="marked done"):
+        train("--resume")
+
+
+def test_resume_matches_a_straight_run(runset, tmp_path):
+    train, out = runset
+    train()
+    straight = [json.loads(x) for x in (out / "toy_A_s0" / "history.jsonl").read_text().splitlines()]
+    w_straight = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
+    (out / "manifest.jsonl").unlink()
+    import shutil
+    shutil.rmtree(out / "toy_A_s0")
+    train("--epochs", "2")                                  # a 2-epoch run is only smoke
+    assert tr.read_manifest(out)["toy_A_s0"]["status"] == "smoke"
+    (out / "manifest.jsonl").unlink()
+    run = json.loads((out / "toy_A_s0" / "run.json").read_text())
+    run["settings"]["epochs_cap"] = 3                       # stands in for an interrupted 3-epoch run
+    (out / "toy_A_s0" / "run.json").write_text(json.dumps(run))
+    assert train("--resume") == "smoke"                     # run.json says it was not formal
+    resumed = [json.loads(x) for x in (out / "toy_A_s0" / "history.jsonl").read_text().splitlines()]
+    assert [h["epoch"] for h in resumed] == [0, 1, 2]
+    assert [h["val_species_mae"] for h in resumed] == pytest.approx([h["val_species_mae"] for h in straight])
+    w = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
+    assert all(torch.allclose(w[k].float(), w_straight[k].float()) for k in w)
+
+
+def test_resume_refuses_a_different_epoch_cap_or_changed_inputs(runset, monkeypatch):
+    train, out = runset
+    monkeypatch.setattr(tr, "epoch_cap", lambda path=None: 5)
+    train("--epochs", "1")
+    with pytest.raises(SystemExit, match="epochs_cap"):
+        train("--resume", "--epochs", "2")
+    monkeypatch.setattr(tr, "inputs_sha", lambda index, y: "changed")
+    with pytest.raises(SystemExit, match="inputs_sha"):
+        train("--resume", "--epochs", "1")
+
+
+def test_smoke_runs_never_block_a_formal_name(runset):
+    train, out = runset
+    assert train("--max-batches", "1") == "smoke"
+    import shutil
+    shutil.rmtree(out / "toy_A_s0")
+    assert train() == "done"
+
+
+def test_nan_at_epoch_1_keeps_epoch_0_and_marks_diverged(runset, monkeypatch):
+    train, out = runset
+    NaNAfter.k = 2
+    monkeypatch.setattr(tr, "ChirpCNN", NaNAfter)
+    assert train() == "diverged"
+    ck = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)
+    assert ck["state"]["epoch"] == 1 and all(torch.isfinite(v.float()).all() for v in ck["model"].values())
+    assert len((out / "toy_A_s0" / "history.jsonl").read_text().splitlines()) == 1
+    with pytest.raises(SystemExit, match="marked diverged"):
+        train("--resume")
+
+
+def test_nan_at_epoch_0_leaves_no_checkpoint(runset, monkeypatch):
+    train, out = runset
+    NaNAfter.k = 0
+    monkeypatch.setattr(tr, "ChirpCNN", NaNAfter)
+    assert train() == "diverged"
+    assert not list((out / "toy_A_s0").glob("*.pt"))
+    assert tr.read_manifest(out)["toy_A_s0"]["best"] is None
+
+
+def test_one_rerun_only_and_only_after_a_failure(runset, monkeypatch):
+    train, out = runset
+    with pytest.raises(SystemExit, match="--rerun needs"):
+        train("--rerun")
+    NaNAfter.k = 0
+    monkeypatch.setattr(tr, "ChirpCNN", NaNAfter)
+    train()
+    assert train("--rerun") == "diverged"                   # the rerun fails too
+    m = tr.read_manifest(out)
+    assert m["toy_A_s0"]["status"] == "diverged" and m["toy_A_s0_r1"]["status"] == "diverged"
+    assert json.loads((out / "toy_A_s0_r1" / "run.json").read_text())["train_seed"] == 100
+    with pytest.raises(SystemExit, match="marked diverged"):
+        train("--rerun")
+    assert (out / "toy_A_s0" / "run.json").exists()         # the failed original is kept
+
+
+def test_u2_uses_epoch_means():
+    assert not tr.u2([4.0])
+    assert tr.u2([4.0, 3.0, 4.8])                            # 1.6 x the lowest earlier mean
+    assert not tr.u2([4.0, 3.0, 4.2])                        # 1.4 x
+    assert not tr.u2([4.0, 3.0, 2.0])
+
+
+def test_flags():
+    h = [{"val_species_mae": v} for v in (4.0, 3.0, 3.5, 3.2)]
+    f = tr.flags(h)
+    assert f["best_epoch"] == 1 and f["early_best"]
+    assert f["val_swing"] == pytest.approx(0.5 / 3.0)
+
+
+def test_config_sha_ignores_the_budget(tmp_path):
+    a = {"W": 256, "budget": {"epoch_cap": 20}}
+    b = {"W": 256, "budget": {"epoch_cap": 30}}
+    (tmp_path / "a.json").write_text(json.dumps(a))
+    (tmp_path / "b.json").write_text(json.dumps(b))
+    assert tr.config_sha(tmp_path / "a.json") == tr.config_sha(tmp_path / "b.json")
+    (tmp_path / "b.json").write_text(json.dumps({"W": 512, "budget": {}}))
+    assert tr.config_sha(tmp_path / "a.json") != tr.config_sha(tmp_path / "b.json")
