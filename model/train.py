@@ -30,8 +30,11 @@ Safeguards (step 10 plan, P1 and P2):
 - Checkpoints are written atomically; last.pt carries the best weights too, best.pt is
   rewritten from it, and on resume history.jsonl is cut to the epochs last.pt holds.
 - run.json holds fingerprints (code, consumed inputs, records, clips, split, config without
-  its budget block) and settings. Resume refuses if code, inputs, config, --epochs or
-  --patience changed. No edits to the CODE files while formal runs are in flight.
+  its budget block) and settings. Resume refuses if code, inputs, config or any setting
+  (--epochs, --patience, --max-batches, lr, batch, lam) changed. A fresh start clears what a
+  run that never saved left behind. A formal start refuses if records, clips or config differ
+  from any other formal run in --out. Smoke settings are refused in the formal folder.
+  No edits to the CODE files while formal runs are in flight.
 - <out>/manifest.jsonl gets one line per finished run. "done" only for the fixed settings
   (the config's epoch cap, patience 5, lr 1e-3, batch 32, no --max-batches); anything else is
   "smoke", which never blocks a run name. A name marked done, diverged or unstable cannot be
@@ -138,6 +141,25 @@ def check_start(out, name, rerun):
         base = name[:-len("_r1")]
         if base not in m or m[base]["status"] not in ("diverged", "unstable"):
             raise SystemExit(f"--rerun needs {base} marked diverged or unstable in the manifest")
+
+
+SHARED_FPS = ("records_sha", "clips_sha", "config_sha")
+
+
+def check_formal(out, run, fp, split):
+    """A formal run must start on the same data snapshot as every other formal run in `out`
+    (finished or still running), or evaluate would refuse it after hours of training."""
+    for p in sorted(Path(out).glob("*/run.json")):
+        if p.parent == run:
+            continue
+        other = json.loads(p.read_text())
+        if not other.get("formal"):
+            continue
+        for k in SHARED_FPS:
+            if other["fingerprints"][k] != fp[k]:
+                raise SystemExit(f"{k} differs from formal run {other['run']}; refusing to start")
+        if other["split"] == split and other["fingerprints"]["split_sha"] != fp["split_sha"]:
+            raise SystemExit(f"split file {split} differs from formal run {other['run']}; refusing to start")
 
 
 # ---------- instability ----------
@@ -250,8 +272,16 @@ def main(argv=None):
     name = run_name(a)
     run = out / name
     check_start(out, name, a.rerun)
+    formal = not a.max_batches and a.epochs == epoch_cap() and a.patience == PATIENCE
+    if not formal and out.resolve() == OUT.resolve():
+        raise SystemExit(f"smoke settings (--max-batches, --epochs or --patience) are refused in {OUT}; "
+                         "pass another --out")
     if run.exists() and not a.resume and (run / "last.pt").exists():
         raise SystemExit(f"{run} already has a run; pass --resume or remove it")
+    resuming = a.resume and (run / "last.pt").exists()
+    if not resuming:                                    # nothing left by a run that never saved
+        for f in ("clips.csv", "norm.npz", "run.json", "history.jsonl", "best.pt"):
+            (run / f).unlink(missing_ok=True)
     seed = a.seed + (RERUN_SEED if a.rerun else 0)
     spectro = md.SPECTRO
     clips = md.snapshot_clips(Path(a.clips), run / "clips.csv")
@@ -293,7 +323,6 @@ def main(argv=None):
 
     settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": LR, "batch": BATCH,
                 "lam": LAM if a.model == "B" else None, "max_batches": a.max_batches}
-    formal = not a.max_batches and a.epochs == epoch_cap() and a.patience == PATIENCE
     fp = {"code_sha": code_sha(), "inputs_sha": inputs_sha(index, y_train), "records_sha": records_sha(records),
           "clips_sha": file_sha(clips), "split_sha": file_sha(md.SPLITS / f"{a.split}.csv"),
           "config_sha": config_sha()}
@@ -306,14 +335,16 @@ def main(argv=None):
 
     state = {"epoch": 0, "best": None, "best_epoch": None, "bad": 0, "train_losses": []}
     best_model = None
-    if a.resume and (run / "last.pt").exists():
+    if not resuming and formal:
+        check_formal(out, run, fp, a.split)
+    if resuming:
         old = json.loads((run / "run.json").read_text())
         for k in ("code_sha", "inputs_sha", "config_sha"):
             if old["fingerprints"][k] != fp[k]:
                 raise SystemExit(f"{k} changed since this run started; start a new run")
-        for k in ("epochs_cap", "patience"):
-            if old["settings"][k] != settings[k]:
-                raise SystemExit(f"{k} was {old['settings'][k]} when this run started, now {settings[k]}; "
+        for k in settings:
+            if old["settings"].get(k) != settings[k]:
+                raise SystemExit(f"{k} was {old['settings'].get(k)} when this run started, now {settings[k]}; "
                                  "resume with the same value")
         ck = torch.load(run / "last.pt", map_location=dev, weights_only=False)
         model.load_state_dict(ck["model"])
@@ -322,7 +353,7 @@ def main(argv=None):
         history = read_history(run)[:state["epoch"]]
         (run / "history.jsonl").write_text("".join(json.dumps(h) + "\n" for h in history))
         write_best(run, ck, mean, std, old)
-        info, fp, formal = old, old["fingerprints"], old["formal"]
+        info, fp, formal, settings = old, old["fingerprints"], old["formal"], old["settings"]
     else:
         (run / "history.jsonl").unlink(missing_ok=True)
         (run / "run.json").write_text(json.dumps(info, indent=1))

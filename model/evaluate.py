@@ -116,6 +116,16 @@ def expected_runs(name):
     return out
 
 
+def check_live(records, infos, base_fps):
+    """The report reads the live records and clips.csv; they must be what the runs and
+    baselines were made from."""
+    live = {"records_sha": train.records_sha(records), "clips_sha": train.file_sha(baselines.DATA / "clips.csv")}
+    for k, v in live.items():
+        made = {i["fingerprints"][k] for i in infos.values()} | {f[k] for f in base_fps.values()}
+        if made and made != {v}:
+            raise SystemExit(f"live {k} differs from the one the runs and baselines were made from; refusing")
+
+
 def check_fingerprints(runs, base_fps):
     """runs: column -> run.json info; base_fps: file -> baselines fingerprints."""
     infos = list(runs.values())
@@ -233,21 +243,35 @@ def draws_metric(rows, m):
     return metrics.within_cell_mae(rows, m)
 
 
+def size(d, comparator_mae):
+    """Practical size of a paired ΔMAE (descriptive, no pass bar): °C, % of the comparator's
+    MAE, and "detectable, below label resolution" for a CI-excluding-0 gain under 0.25 °C."""
+    d = dict(d)
+    d["pct_of_comparator"] = 100 * d["value"] / comparator_mae if comparator_mae else None
+    detectable = below_zero(d["ci"])
+    d["size_note"] = ("detectable, below label resolution" if detectable and -d["value"] < LABEL_ROUNDING_C
+                      else "detectable" if detectable else "not detectable")
+    return d
+
+
 def main_table(rows, models, name, n=metrics.N_BOOT):
     pooled_u, cell_u = units(name)
     t = {"n": len(rows), "n_cells": len(metrics.cells(rows)),
          "cell_units": metrics.cell_units(rows, cell_u), "models": {}}
     for m in models:
         e = {"pooled_mae": boot(rows, "pooled_mae", [m], pooled_u, n)[m],
-             "species_mae": metrics.balanced_mae(rows, m, "species"),
+             "species_mae": boot(rows, "species_mae", [m], pooled_u, n)[m],
              "within_cell_mae": boot(rows, "within_cell_mae", [m], cell_u, n)[m],
-             "within_cell_slope": metrics.within_cell_slope(rows, m)}
+             "within_cell_slope": boot(rows, "within_cell_slope", [m], cell_u, n)[m]}
         if exp_of(name) == "exp1":
-            e["recordist_mae"] = metrics.balanced_mae(rows, m, "person")
+            e["recordist_mae"] = boot(rows, "recordist_mae", [m], pooled_u, n)[m]
         if m.startswith(("A", "B_", "C")):
-            e["pooled_vs_B3"] = boot(rows, "pooled_mae", ["B3", m], pooled_u, n)["delta"]
-            e["within_vs_B1"] = boot(rows, "within_cell_mae", ["B1", m], cell_u, n)["delta"]
-            e["within_vs_B3"] = boot(rows, "within_cell_mae", ["B3", m], cell_u, n)["delta"]
+            e["pooled_vs_B3"] = size(boot(rows, "pooled_mae", ["B3", m], pooled_u, n)["delta"],
+                                     metrics.mae(rows, "B3"))
+            e["within_vs_B1"] = size(boot(rows, "within_cell_mae", ["B1", m], cell_u, n)["delta"],
+                                     metrics.within_cell_mae(rows, "B1"))
+            e["within_vs_B3"] = size(boot(rows, "within_cell_mae", ["B3", m], cell_u, n)["delta"],
+                                     metrics.within_cell_mae(rows, "B3"))
         t["models"][m] = e
     return t
 
@@ -281,6 +305,14 @@ def verdict_2c(m_vs_b1_ci, m_vs_bg_ci, cell_units=MIN_CELL_UNITS):
     if cell_units < MIN_CELL_UNITS or not below_zero(m_vs_b1_ci):
         return "inconclusive, control too small"
     return "pass" if below_zero(m_vs_bg_ci) else "fail"
+
+
+def claim2(s2a, s2b, s2c, judged):
+    """PLAN step 0: an inconclusive 2c, or no judged family, leaves claim 2 "not established"
+    on that file, neither passed nor failed, whatever 2a and 2b say."""
+    if s2c.startswith("inconclusive") or not judged:
+        return "not established"
+    return combine([s2a, s2b, s2c])
 
 
 def combine(states):
@@ -419,8 +451,7 @@ def condition_table(rows, cols, wins_stats):
         if not s:
             continue
         feats[r["recording_id"]] = {
-            "native_rate": ("44.1/48" if r["native_sr"] in ("44100", "48000") else
-                            "96" if r["native_sr"] == "96000" else "192 and up" if r["native_sr"] else "unknown"),
+            "native_rate": rate_bin(r["native_sr"]),
             "song_windows": ("1" if s["n"] == 1 else "2 to 3" if s["n"] <= 3 else "4 to 7" if s["n"] <= 7 else "8 and up"),
             "any_clipping": "yes" if s["clip"] > 0 else "no",
             "excess_db": s["excess"], "silence": s["silence"], "rhythm": s.get("rhythm")}
@@ -447,6 +478,14 @@ def condition_table(rows, cols, wins_stats):
                     by[int(np.searchsorted(cuts, f[key]))].append(abs(r[c] - r["y"]))
             out[key][c] = {["low", "mid", "high"][b]: {"mae": float(np.mean(v)), "n": len(v)} for b, v in sorted(by.items())}
     return out
+
+
+def rate_bin(native_sr):
+    if not native_sr:
+        return "unknown"
+    sr = int(native_sr)
+    return ("under 44.1" if sr < 44_100 else "44.1/48" if sr <= 48_000 else "above 48, under 96" if sr < 96_000
+            else "96" if sr == 96_000 else "above 96, under 192" if sr < 192_000 else "192 and up")
 
 
 def window_stats(clips, ids, with_rhythm=True):
@@ -492,12 +531,16 @@ def report(part, runs_dir, smoke=False, n_boot=metrics.N_BOOT, with_rhythm=True)
             else:
                 missing.append(stem)
     check_fingerprints(infos, base_fps)
+    check_live(records, infos, base_fps)
     files = [f for f in FILES if f in base_fps]
     tables, claims, explore, ws_rows = {}, {}, {}, []
     rows_by_file, preds = {}, {}
     replaced = sorted(r["run"] for r in resolved.values() if r["replaced"])
     unstable = sorted(r["run"] for r in resolved.values() if r["unstable"])
-    b2 = b2_slope_ci(n=n_boot) if any(f in CONTROL_FILES for f in files) else {}
+    if part == "test":
+        b2 = json.loads(JUDGED.read_text())["b2_reference"]
+    else:
+        b2 = b2_slope_ci(n=n_boot) if any(f in CONTROL_FILES for f in files) else {}
 
     for name in files:
         rows = scored_rows(name, part, records)
@@ -590,7 +633,7 @@ def file_claims(name, part, rows, table, cols, preds, resolved, runs_dir, record
     if name not in CONTROL_FILES:
         return c
     # 2b
-    judged = (json.loads(JUDGED.read_text())[name] if part == "test"
+    judged = (json.loads(JUDGED.read_text())["families"][name] if part == "test"
               else judged_families(name, part, records, wins, b2))
     c["claim2b"] = {"judged_families": judged, "by_seed": {}}
     for s in need:
@@ -613,8 +656,8 @@ def file_claims(name, part, rows, table, cols, preds, resolved, runs_dir, record
     c["claim2c"] = control_2c(name, part, rows, preds, resolved, runs_dir, wins, n_boot)
     for s in need:
         col = f"A_s{s}"
-        c.setdefault("claim2", {})[col] = combine([c["claim2a"][col], c["claim2b"]["by_seed"].get(col, {}).get(
-            "state", "not established"), c["claim2c"]["state"]])
+        c.setdefault("claim2", {})[col] = claim2(c["claim2a"][col], c["claim2b"]["by_seed"].get(col, {}).get(
+            "state", "not established"), c["claim2c"]["state"], judged)
     # C's own stretch response, reported only, never compared with A
     pc = preds.get((name, "C_s0"))
     if pc is not None and ("time_1.0", "song") in pc:
@@ -683,6 +726,28 @@ def control_2c(name, part, rows, preds, resolved, runs_dir, wins, n_boot):
     return res
 
 
+STATES = ("pass", "fail", "not established")
+
+
+def gate_claims(out, gate):
+    """The shuffled-temperature gate (exp1_fold1): a fail blocks every claim (the write-up
+    stops until the leak is found); a missing gate leaves no claim passed."""
+    state = "missing" if gate is None else "pass" if gate["pass"] else "fail"
+
+    def walk(v):
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        if v in STATES:
+            if state == "fail":
+                return "blocked: label leak"
+            if state == "missing" and v == "pass":
+                return "not established"
+        return v
+    res = walk(out)
+    res["shuffled_gate"] = state
+    return res
+
+
 def experiment_claims(tables, claims):
     out = {}
     if "exp1_pooled" in tables:
@@ -694,9 +759,10 @@ def experiment_claims(tables, claims):
     else:
         out["exp1"] = {"claim1": "not established", "why": "pooled table needs seed 0 of all 5 folds"}
     d0 = claims.get("exp2_draw0")
-    if d0:
-        sign0 = np.sign(tables["exp2_draw0"]["models"]["A_s0"]["pooled_vs_B3"]["value"]) \
-            if "A_s0" in tables["exp2_draw0"]["models"] else None
+    if not d0 or "A_s0" not in tables["exp2_draw0"]["models"]:
+        out["exp2"] = {"claim1": "not established", "claim2": "not established", "why": "draw 0 seed 0 missing"}
+    else:
+        sign0 = np.sign(tables["exp2_draw0"]["models"]["A_s0"]["pooled_vs_B3"]["value"])
         agree = [np.sign(tables[d]["models"]["A_s0"]["pooled_vs_B3"]["value"]) == sign0
                  for d in ("exp2_draw1", "exp2_draw2") if d in tables and "A_s0" in tables[d]["models"]]
         draws_ok = "pass" if len(agree) == 2 and all(agree) else "fail" if len(agree) == 2 else "not established"
@@ -707,7 +773,7 @@ def experiment_claims(tables, claims):
                        "claim2": combine(list(claims[f].get("claim2", {}).values())) if f in CONTROL_FILES else "n/a",
                        "weak_evidence": f == "exp3_tettigoniidae"}
                    for f in FILES if f.startswith("exp3") and f in claims}
-    return out
+    return gate_claims(out, tables.get("exp1_fold1", {}).get("shuffled_gate"))
 
 
 def practical_size(records):
@@ -741,7 +807,7 @@ def write_lists():
             w.writerow(["recording_id"])
             w.writerows([[k] for k in ids])
         judged[name] = judged_families(name, "test", records, wins, b2)
-    JUDGED.write_text(json.dumps(judged, indent=1))
+    JUDGED.write_text(json.dumps({"b2_reference": b2, "families": judged}, indent=1))
     return judged
 
 

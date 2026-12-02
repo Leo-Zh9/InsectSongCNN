@@ -160,6 +160,9 @@ def env_input(maps, item):
     env = maps.get("env", shard)[idx].astype(np.float32)
     env_db = np.maximum(20 * np.log10(np.maximum(env, 1e-30)), ENV_FLOOR_DB)
     bands = maps.get("oenv", shard)[idx][list(OCT_BANDS_USED)].astype(np.float32)
+    # A band the native rate cannot hold is stored as NaN; it is an empty band, so it reads
+    # as the floor (no signal), the same cue the spectrogram shows as floor-level bins.
+    bands = np.nan_to_num(bands, nan=ENV_FLOOR_DB, posinf=ENV_FLOOR_DB, neginf=ENV_FLOOR_DB)
     return np.concatenate([env_db[None], bands], axis=0)
 
 
@@ -182,6 +185,8 @@ def norm_stats(items, kind, spectro=SPECTRO, n=NORM_SAMPLE, seed=0):
         count += x.shape[1]
     mean = s / count
     std = np.sqrt(np.maximum(ss / count - mean ** 2, 0)) + 1e-6
+    if not (np.isfinite(mean).all() and np.isfinite(std).all()):
+        raise SystemExit(f"{kind} normalisation is not finite: an input holds NaN or inf")
     return mean.astype(np.float32), std.astype(np.float32)
 
 
