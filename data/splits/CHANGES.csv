@@ -4,6 +4,7 @@ exp1_fold1,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures:
 exp1_fold1,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp1_fold1,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp1_fold1,XC1032952,test,dropped,duplicate audio of XC1029938
+exp1_fold1,XC1033626,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp1_fold1,XC1133471,val,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp1_fold1,XC1162565,val,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold1,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -72,12 +73,16 @@ exp1_fold1,XC877216,train,dropped,"duplicate audio, conflicting temperatures: XC
 exp1_fold1,XC887394,test,dropped,native rate 22050 Hz is under 44.1 kHz
 exp1_fold1,XC908193,train,dropped,duplicate audio of XC908138
 exp1_fold1,XC919735,dropped,dropped,val shares a recordist (name variant) with test
+exp1_fold1,XC922933,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp1_fold1,XC926364,dropped,dropped,duplicate audio of XC926361
 exp1_fold1,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold1,XC968856,train,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold2,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold2,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold2,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp1_fold2,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp1_fold2,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold2,XC1033626,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp1_fold2,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp1_fold2,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold2,XC1162603,test,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -147,12 +152,16 @@ exp1_fold2,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
 exp1_fold2,XC908193,test,dropped,duplicate audio of XC908138
 exp1_fold2,XC919494,val,dropped,val shares a recordist (name variant) with test
 exp1_fold2,XC919721,dropped,dropped,val shares a recordist (name variant) with test
+exp1_fold2,XC922933,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp1_fold2,XC926364,dropped,dropped,duplicate audio of XC926361
 exp1_fold2,XC926496,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold2,XC968856,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold3,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold3,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold3,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp1_fold3,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp1_fold3,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold3,XC1033626,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp1_fold3,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp1_fold3,XC1162565,val,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold3,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -216,12 +225,16 @@ exp1_fold3,XC877136,val,dropped,"duplicate audio, conflicting temperatures: XC87
 exp1_fold3,XC877216,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 exp1_fold3,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
 exp1_fold3,XC908193,val,dropped,duplicate audio of XC908138
+exp1_fold3,XC922933,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp1_fold3,XC926364,dropped,dropped,duplicate audio of XC926361
 exp1_fold3,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold3,XC968856,train,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold4,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold4,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold4,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp1_fold4,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp1_fold4,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold4,XC1033626,test,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp1_fold4,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp1_fold4,XC1162565,train,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold4,XC1162603,train,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -289,12 +302,16 @@ exp1_fold4,XC877136,val,dropped,"duplicate audio, conflicting temperatures: XC87
 exp1_fold4,XC877216,val,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 exp1_fold4,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
 exp1_fold4,XC908193,val,dropped,duplicate audio of XC908138
+exp1_fold4,XC922933,test,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp1_fold4,XC926364,train,dropped,duplicate audio of XC926361
 exp1_fold4,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold4,XC968856,train,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold5,XC1022117,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold5,XC1023548,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp1_fold5,XC1023552,test,dropped,duplicate audio of XC1023547
 exp1_fold5,XC1023554,test,dropped,duplicate audio of XC1023553
 exp1_fold5,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp1_fold5,XC1033626,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp1_fold5,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp1_fold5,XC1162565,val,dropped,native rate 38400 Hz is under 44.1 kHz
 exp1_fold5,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -363,12 +380,16 @@ exp1_fold5,XC877216,val,dropped,"duplicate audio, conflicting temperatures: XC87
 exp1_fold5,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
 exp1_fold5,XC908193,val,dropped,duplicate audio of XC908138
 exp1_fold5,XC919735,dropped,dropped,train shares a recordist (name variant) with val
+exp1_fold5,XC922933,val,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp1_fold5,XC926364,test,dropped,duplicate audio of XC926361
 exp1_fold5,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
+exp1_fold5,XC968856,train,dropped,native rate 38400 Hz is under 44.1 kHz
 exp2_draw0,XC1022117,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp2_draw0,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp2_draw0,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp2_draw0,XC1023554,test,dropped,duplicate audio of XC1023553
 exp2_draw0,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp2_draw0,XC1033626,train,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp2_draw0,XC1133471,train,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp2_draw0,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp2_draw0,XC1162603,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -634,10 +655,13 @@ exp2_draw0,XC887394,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp2_draw0,XC907449,train,dropped,train shares a leak group with test or val
 exp2_draw0,XC907450,train,dropped,train shares a leak group with test or val
 exp2_draw0,XC908193,dropped,dropped,duplicate audio of XC908138
+exp2_draw0,XC922933,train,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp2_draw0,XC926364,test,dropped,duplicate audio of XC926361
 exp2_draw0,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp2_draw0,XC958697,train,dropped,train shares a leak group with test or val
 exp2_draw0,XC958698,train,dropped,train shares a leak group with test or val
 exp2_draw0,XC958699,train,dropped,train shares a leak group with test or val
+exp2_draw0,XC968856,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp2_draw0,XC970026,val,dropped,val shares a leak group with test
 exp2_draw0,XC970190,val,dropped,val shares a leak group with test
 exp2_draw0,XC970192,val,dropped,val shares a leak group with test
@@ -647,6 +671,7 @@ exp2_draw1,XC1023548,test,dropped,"duplicate audio, conflicting temperatures: XC
 exp2_draw1,XC1023552,test,dropped,duplicate audio of XC1023547
 exp2_draw1,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp2_draw1,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp2_draw1,XC1033626,train,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp2_draw1,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp2_draw1,XC1154650,train,dropped,train shares a leak group with test or val
 exp2_draw1,XC1162565,train,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -948,10 +973,13 @@ exp2_draw1,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: 
 exp2_draw1,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
 exp2_draw1,XC907447,train,dropped,train shares a leak group with test or val
 exp2_draw1,XC908193,train,dropped,duplicate audio of XC908138
+exp2_draw1,XC922933,train,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp2_draw1,XC926364,train,dropped,duplicate audio of XC926361
 exp2_draw1,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp2_draw1,XC958697,train,dropped,train shares a leak group with test or val
 exp2_draw1,XC958698,train,dropped,train shares a leak group with test or val
 exp2_draw1,XC958699,train,dropped,train shares a leak group with test or val
+exp2_draw1,XC968856,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp2_draw1,XC970161,train,dropped,train shares a leak group with test or val
 exp2_draw1,XC970162,train,dropped,train shares a leak group with test or val
 exp2_draw1,XC970163,train,dropped,train shares a leak group with test or val
@@ -971,6 +999,7 @@ exp2_draw2,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures:
 exp2_draw2,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp2_draw2,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp2_draw2,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp2_draw2,XC1033626,dropped,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp2_draw2,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp2_draw2,XC1162565,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp2_draw2,XC1162603,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -1209,10 +1238,13 @@ exp2_draw2,XC877136,dropped,dropped,"duplicate audio, conflicting temperatures: 
 exp2_draw2,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 exp2_draw2,XC887394,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp2_draw2,XC908193,train,dropped,duplicate audio of XC908138
+exp2_draw2,XC922933,dropped,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp2_draw2,XC926364,test,dropped,duplicate audio of XC926361
 exp2_draw2,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp2_draw2,XC958697,train,dropped,train shares a leak group with test or val
 exp2_draw2,XC958698,train,dropped,train shares a leak group with test or val
 exp2_draw2,XC958699,train,dropped,train shares a leak group with test or val
+exp2_draw2,XC968856,test,dropped,native rate 38400 Hz is under 44.1 kHz
 exp2_draw2,XC970026,train,dropped,train shares a leak group with test or val
 exp2_draw2,XC970160,train,dropped,train shares a leak group with test or val
 exp2_draw2,XC970193,train,dropped,train shares a leak group with test or val
@@ -1225,6 +1257,7 @@ exp3_acrididae,XC1023548,test,dropped,"duplicate audio, conflicting temperatures
 exp3_acrididae,XC1023552,test,dropped,duplicate audio of XC1023547
 exp3_acrididae,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp3_acrididae,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp3_acrididae,XC1033626,train,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp3_acrididae,XC1133471,val,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp3_acrididae,XC1162565,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
 exp3_acrididae,XC1162603,val,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -1473,7 +1506,10 @@ exp3_acrididae,XC877215,train,dropped,train shares a leak group with test or val
 exp3_acrididae,XC877216,train,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 exp3_acrididae,XC887394,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp3_acrididae,XC908193,train,dropped,duplicate audio of XC908138
+exp3_acrididae,XC922933,train,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp3_acrididae,XC926364,test,dropped,duplicate audio of XC926361
 exp3_acrididae,XC926496,test,dropped,native rate 22050 Hz is under 44.1 kHz
+exp3_acrididae,XC968856,train,dropped,native rate 38400 Hz is under 44.1 kHz
 exp3_acrididae,XC970026,val,dropped,val shares a leak group with test
 exp3_acrididae,XC970190,train,dropped,train shares a leak group with test or val
 exp3_acrididae,XC970192,train,dropped,train shares a leak group with test or val
@@ -1491,6 +1527,7 @@ exp3_gryllidae,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatu
 exp3_gryllidae,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp3_gryllidae,XC1023554,test,dropped,duplicate audio of XC1023553
 exp3_gryllidae,XC1032952,dropped,dropped,duplicate audio of XC1029938
+exp3_gryllidae,XC1033626,dropped,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp3_gryllidae,XC1133471,val,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp3_gryllidae,XC1154650,train,dropped,train shares a leak group with test or val
 exp3_gryllidae,XC1162565,train,dropped,native rate 38400 Hz is under 44.1 kHz
@@ -1814,15 +1851,19 @@ exp3_gryllidae,XC877136,val,dropped,"duplicate audio, conflicting temperatures: 
 exp3_gryllidae,XC877216,dropped,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 exp3_gryllidae,XC887394,train,dropped,native rate 22050 Hz is under 44.1 kHz
 exp3_gryllidae,XC908193,train,dropped,duplicate audio of XC908138
+exp3_gryllidae,XC922933,dropped,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp3_gryllidae,XC926364,dropped,dropped,duplicate audio of XC926361
 exp3_gryllidae,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp3_gryllidae,XC958697,train,dropped,train shares a leak group with test or val
 exp3_gryllidae,XC958698,train,dropped,train shares a leak group with test or val
 exp3_gryllidae,XC958699,train,dropped,train shares a leak group with test or val
+exp3_gryllidae,XC968856,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
 exp3_tettigoniidae,XC1022117,test,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp3_tettigoniidae,XC1023548,dropped,dropped,"duplicate audio, conflicting temperatures: XC1022117, XC1023548"
 exp3_tettigoniidae,XC1023552,dropped,dropped,duplicate audio of XC1023547
 exp3_tettigoniidae,XC1023554,dropped,dropped,duplicate audio of XC1023553
 exp3_tettigoniidae,XC1032952,test,dropped,duplicate audio of XC1029938
+exp3_tettigoniidae,XC1033626,test,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 exp3_tettigoniidae,XC1133471,test,dropped,altered recording: heterodyne: Magenta Bat4 heterodyne detector output recorded on a phone
 exp3_tettigoniidae,XC1154666,train,dropped,train shares a leak group with test or val
 exp3_tettigoniidae,XC1154669,train,dropped,train shares a leak group with test or val
@@ -1971,5 +2012,8 @@ exp3_tettigoniidae,XC877136,test,dropped,"duplicate audio, conflicting temperatu
 exp3_tettigoniidae,XC877216,test,dropped,"duplicate audio, conflicting temperatures: XC877136, XC877216"
 exp3_tettigoniidae,XC887394,test,dropped,native rate 22050 Hz is under 44.1 kHz
 exp3_tettigoniidae,XC908193,test,dropped,duplicate audio of XC908138
+exp3_tettigoniidae,XC922933,test,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
+exp3_tettigoniidae,XC926364,dropped,dropped,duplicate audio of XC926361
 exp3_tettigoniidae,XC926496,dropped,dropped,native rate 22050 Hz is under 44.1 kHz
 exp3_tettigoniidae,XC927381,train,dropped,train shares a leak group with test or val
+exp3_tettigoniidae,XC968856,dropped,dropped,native rate 38400 Hz is under 44.1 kHz
