@@ -324,7 +324,7 @@ XC1033175,dropped,train shares a leak group with test or val
 XC1033179,train,
 XC1033188,dropped,val shares a leak group with test
 XC1033581,train,
-XC1033626,dropped,val shares a leak group with test
+XC1033626,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 XC1033628,test,
 XC1033657,val,
 XC1033766,dropped,train shares a leak group with test or val
@@ -9920,7 +9920,7 @@ XC922653,val,
 XC922655,val,
 XC922656,dropped,train shares a leak group with test or val
 XC922657,dropped,train shares a leak group with test or val
-XC922933,dropped,val shares a leak group with test
+XC922933,dropped,"duplicate audio, conflicting temperatures: XC922933, XC1033626"
 XC922934,dropped,val shares a leak group with test
 XC923256,train,
 XC923276,test,
@@ -10011,7 +10011,7 @@ XC926355,dropped,train shares a leak group with test or val
 XC926356,dropped,train shares a leak group with test or val
 XC926359,dropped,train shares a leak group with test or val
 XC926361,dropped,train shares a leak group with test or val
-XC926364,dropped,train shares a leak group with test or val
+XC926364,dropped,duplicate audio of XC926361
 XC926368,val,
 XC926369,dropped,train shares a leak group with test or val
 XC926370,dropped,train shares a leak group with test or val
@@ -12286,7 +12286,7 @@ XC968851,dropped,train shares a leak group with test or val
 XC968852,train,
 XC968853,train,
 XC968854,dropped,train shares a leak group with test or val
-XC968856,dropped,train shares a leak group with test or val
+XC968856,dropped,native rate 38400 Hz is under 44.1 kHz
 XC968857,train,
 XC968858,train,
 XC968859,train,
