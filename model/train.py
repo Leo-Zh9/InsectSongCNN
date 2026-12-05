@@ -29,8 +29,9 @@ Safeguards (step 10 plan, P1 and P2):
   replaces the original by rule. The failed run's folder and manifest line stay.
 - Checkpoints are written atomically; last.pt carries the best weights too, best.pt is
   rewritten from it, and on resume history.jsonl is cut to the epochs last.pt holds.
-- run.json holds fingerprints (code, consumed inputs, records, clips, split, config without
-  its budget block) and settings. Resume refuses if code, inputs, config or any setting
+- run.json holds fingerprints (code, consumed inputs, records, clips, split file with its scored
+  list, config without its budget block) and settings. Resume refuses if code, inputs, config,
+  split or any setting
   (--epochs, --patience, --max-batches, lr, batch, lam) changed. A fresh start clears what a
   run that never saved left behind. A formal start refuses if records, clips or config differ
   from any other formal run in --out. Smoke settings are refused in the formal folder.
@@ -112,6 +113,12 @@ def inputs_sha(index, y):
 
 def file_sha(path):
     return _sha(Path(path).read_bytes())
+
+
+def split_sha(name):
+    """The split file and its scored list together (training reads its val rows; evaluation its
+    val and test rows). baselines.py records the same value."""
+    return _sha((file_sha(md.SPLITS / f"{name}.csv") + file_sha(md.SPLITS / "scored" / f"{name}.csv")).encode())
 
 
 # ---------- manifest ----------
@@ -324,7 +331,7 @@ def main(argv=None):
     settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": LR, "batch": BATCH,
                 "lam": LAM if a.model == "B" else None, "max_batches": a.max_batches}
     fp = {"code_sha": code_sha(), "inputs_sha": inputs_sha(index, y_train), "records_sha": records_sha(records),
-          "clips_sha": file_sha(clips), "split_sha": file_sha(md.SPLITS / f"{a.split}.csv"),
+          "clips_sha": file_sha(clips), "split_sha": split_sha(a.split),
           "config_sha": config_sha()}
     info = {"run": name, "split": a.split, "model": a.model, "seed": a.seed, "train_seed": seed,
             "shuffled": a.shuffle_labels, "control": a.control, "rerun": a.rerun, "formal": formal, "settings": settings,
@@ -339,7 +346,7 @@ def main(argv=None):
         check_formal(out, run, fp, a.split)
     if resuming:
         old = json.loads((run / "run.json").read_text())
-        for k in ("code_sha", "inputs_sha", "config_sha"):
+        for k in ("code_sha", "inputs_sha", "config_sha", "split_sha"):
             if old["fingerprints"][k] != fp[k]:
                 raise SystemExit(f"{k} changed since this run started; start a new run")
         for k in settings:

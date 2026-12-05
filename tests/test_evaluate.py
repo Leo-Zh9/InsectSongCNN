@@ -236,6 +236,42 @@ def test_report_refuses_live_data_that_differ_from_the_runs(monkeypatch):
         ev.check_live({}, {}, {"f": dict(same, clips_sha="made")})
 
 
+def test_val_row_is_never_read_as_test(tmp_path, monkeypatch):
+    """Scored lists hold val and test rows; every reader picks rows by the split column."""
+    from model import baselines as bl
+    splits = tmp_path / "splits"
+    (splits / "scored").mkdir(parents=True)
+    (splits / "f.csv").write_text("recording_id,split,drop_reason\nT1,train,\nV1,val,\nV2,val,\nX1,test,\n")
+    (splits / "scored" / "f.csv").write_text("recording_id,split\nV1,val\nX1,test\n")   # V2 left out
+    monkeypatch.setattr(ev, "SCORED", splits / "scored")
+    monkeypatch.setattr(bl, "SCORED", splits / "scored")
+    monkeypatch.setattr(bl, "SPLITS", splits)
+    records = {k: {"recording_id": k} for k in ("T1", "V1", "V2", "X1")}
+    wins = {k: {"song": [(0, 0, 0)], "low_song": []} for k in records}
+    assert ev.population("f", "test", records, wins) == ["X1"]
+    assert ev.population("f", "val", records, wins) == ["V1"]
+    windows = {k: [(0, 0)] for k in records}
+    for part, want in (("test", ["X1"]), ("val", ["V1"])):
+        train, held = bl.populations("f", records, windows, part)
+        assert [r["recording_id"] for r in train] == ["T1"]
+        assert [r["recording_id"] for r in held] == want
+
+
+def test_shuffled_gate_reports_the_median_beside_b0_and_decides_on_b0():
+    rng = np.random.default_rng(0)
+    rows = [{"recording_id": f"r{i}", "y": float(y), "person": f"p{i % 30}", "species": "s", "group": f"g{i}"}
+            for i, y in enumerate(rng.exponential(5.0, 300) + 10)]                # skewed: median < mean
+    mean, med = float(np.mean([r["y"] for r in rows])), float(np.median([r["y"] for r in rows]))
+    for r in rows:
+        r["B0"], r["A_shuffled"] = mean, med
+    g = ev.shuffled_gate(rows, "person", n=200)
+    assert g["report_only_vs_median"]["median"] == pytest.approx(med)
+    assert g["report_only_vs_median"]["delta"]["value"] == pytest.approx(0.0)
+    assert g["report_only_vs_median"]["delta"]["ci"] == pytest.approx([0.0, 0.0])
+    assert ev.below_zero(g["delta_vs_B0"]["ci"])            # setup: shuffled reliably beats B0 ...
+    assert g["pass"] is False                               # ... so the gate fails, although it ties the median
+
+
 def test_shuffled_gate_decides():
     """A8: a failed gate blocks every claim; a missing gate leaves none passed."""
     out = {"exp1": {"claim1": "pass", "claim2a_pooled": "fail"}, "exp3": {"x": {"claim2": "n/a", "weak_evidence": True}}}
