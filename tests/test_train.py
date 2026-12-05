@@ -21,6 +21,17 @@ def rec(k, y, species="A", person="p", group="g"):
             "genus": "G", "family": "F"}
 
 
+def write_scored(splits, name="toy", drop=()):
+    """The step 7.8 scored list beside a split file: its val and test rows, less `drop`."""
+    rows = [r for r in csv.DictReader(open(splits / f"{name}.csv"))
+            if r["split"] in ("val", "test") and r["recording_id"] not in drop]
+    (splits / "scored").mkdir(exist_ok=True)
+    with open(splits / "scored" / f"{name}.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["recording_id", "split"])
+        w.writerows([(r["recording_id"], r["split"]) for r in rows])
+
+
 # ---------- a tiny fake dataset on disk ----------
 
 @pytest.fixture
@@ -51,6 +62,7 @@ def fake(tmp_path, monkeypatch):
         w.writerow(["recording_id", "split", "drop_reason"])
         w.writerows([("XC1", "train", ""), ("XC2", "train", ""), ("XC3", "val", ""), ("XC4", "train", "")])
     monkeypatch.setattr(md, "SPLITS", splits)
+    write_scored(splits)
     records = {k: rec(k, y) for k, y in (("XC1", 10), ("XC2", 20), ("XC3", 30), ("XC4", 40))}
     return spectro, clips, records
 
@@ -62,6 +74,29 @@ def test_index_uses_song_windows_of_listed_recordings(fake):
     assert [r["recording_id"] for r in ix.records["val"]] == ["XC3"]
     assert len(ix.rec_items["XC1"]) == 2                                          # background left out
     assert [ix.item_rec[i] for i in ix.windows("train")] == ["XC1", "XC1", "XC2"]
+
+
+def test_val_is_the_val_rows_of_the_scored_list(fake):
+    """A split-file val row that the scored list leaves out (an untrained species) is not used
+    for early stopping; train rows come from the split file whatever the list says."""
+    spectro, clips, records = fake
+    write_scored(md.SPLITS, drop={"XC3"})
+    ix = md.Index("toy", clips, records, spectro)
+    assert ix.records["val"] == []
+    assert [r["recording_id"] for r in ix.records["train"]] == ["XC1", "XC2"]
+
+
+def test_split_sha_covers_the_scored_list_and_matches_the_baselines(fake, monkeypatch):
+    """Evaluation refuses a run whose split_sha differs from the baselines' for the same file,
+    so both sides must compute it the same way."""
+    monkeypatch.setattr(tr.baselines, "load_rows", lambda: {})
+    before = tr.split_sha("toy")
+    assert tr.baselines.fingerprints("toy")["split_sha"] == before
+    with open(md.SPLITS / "scored" / "toy.csv", "a") as f:
+        f.write("XC9,test\n")                                # a test row edited in the list only
+    after = tr.split_sha("toy")
+    assert after != before
+    assert tr.baselines.fingerprints("toy")["split_sha"] == after
 
 
 def test_index_refuses_rows_past_the_end_of_a_shard(fake, tmp_path):
@@ -240,6 +275,7 @@ def runset(tmp_path, monkeypatch):
     records = {f"XC{r}": dict(rec(f"XC{r}", 10 + 3 * r, species="AB"[r % 2], group=f"g{r}"),
                               month="7", country="IT", time="22:00", native_sr="44100") for r in range(6)}
     monkeypatch.setattr(md, "SPLITS", splits)
+    write_scored(splits)
     monkeypatch.setattr(md, "SPECTRO", spectro)
     monkeypatch.setattr(tr.baselines, "load_rows", lambda: dict(records))
     monkeypatch.setattr(tr, "epoch_cap", lambda path=None: 3)
@@ -311,6 +347,43 @@ def test_resume_refuses_a_different_epoch_cap_or_changed_inputs(runset, monkeypa
     monkeypatch.setattr(tr, "inputs_sha", lambda index, y: "changed")
     with pytest.raises(SystemExit, match="inputs_sha"):
         train("--resume", "--epochs", "1")
+
+
+def test_resume_refuses_an_edited_scored_list(runset):
+    """An edit to test rows changes nothing training consumes (inputs_sha), so resume must
+    compare split_sha itself."""
+    train, out = runset
+    train("--epochs", "1")
+    with open(md.SPLITS / "scored" / "toy.csv", "a") as f:
+        f.write("XC9,test\n")
+    with pytest.raises(SystemExit, match="split_sha"):
+        train("--resume", "--epochs", "1")
+
+
+def test_best_pt_keeps_the_best_epoch_when_val_worsens(runset, monkeypatch, tmp_path):
+    """best.pt is written every epoch but changes only when val species-balanced MAE improves."""
+    train, out = runset
+    real = tr.evaluate
+
+    def scripted(vals):
+        it = iter(vals)
+
+        def evaluate(*a):
+            _, pooled, rows = real(*a)
+            return next(it), pooled, rows
+        return evaluate
+
+    monkeypatch.setattr(tr, "evaluate", scripted([3.0, 2.0, 2.5]))   # improves, then worsens
+    assert train() == "done"
+    best = torch.load(out / "toy_A_s0" / "best.pt", weights_only=False)
+    last = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
+    assert best["epoch"] == 1 and best["val_species_mae"] == 2.0
+    assert not all(torch.allclose(best["model"][k].float(), last[k].float()) for k in last)
+    monkeypatch.setattr(tr, "evaluate", scripted([3.0, 2.0]))
+    other = tmp_path / "two_epochs"
+    train("--epochs", "2", "--out", str(other))               # same seed, stopped after epoch 1
+    w2 = torch.load(other / "toy_A_s0" / "last.pt", weights_only=False)["model"]
+    assert all(torch.allclose(best["model"][k].float(), w2[k].float()) for k in w2)
 
 
 def test_resume_refuses_a_different_max_batches(runset):
@@ -454,6 +527,7 @@ def mixed(tmp_path, monkeypatch):
         w.writerow(["recording_id", "split", "drop_reason"])
         w.writerows([(k, "val" if k == "XC5" else "train", "") for k in plan])
     monkeypatch.setattr(md, "SPLITS", splits)
+    write_scored(splits)
     records = {k: rec(k, 10 + r) for r, k in enumerate(plan)}
     return spectro, clips, records, rows
 

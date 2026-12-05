@@ -2,8 +2,9 @@
 
 The index is built from a snapshot of clips.csv taken when a run starts, so windows the
 running download adds later never enter it, and every shard it references is checked
-first. Train and val recordings are the split file's rows that have at least one song
-window, the same populations the baselines use.
+first. Train recordings are the split file's train rows that have at least one song window;
+val recordings are the val rows of the split's scored list (splits/scored/<name>.csv, the
+approved step 7.8 population) that have one. Baselines and evaluation use the same populations.
 
 Inputs (PLAN step 9 and "V1 additions"):
 - spectrogram models (A, B): the window's dB spectrogram minus its recording's background,
@@ -104,6 +105,12 @@ def check_shards(items, spectro, kinds):
 CONTROLS = (None, "bg", "matched")
 
 
+def scored_ids(split_name, part):
+    """The ids of one part ("val" or "test") of a split's scored list, in list order."""
+    path = SPLITS / "scored" / f"{split_name}.csv"
+    return [r["recording_id"] for r in csv.DictReader(open(path)) if r["split"] == part]
+
+
 class Index:
     """Train and val recordings of one split file and their song windows; with control "bg"
     or "matched", the recordings with both kinds and their k matched low-song or song windows."""
@@ -112,6 +119,7 @@ class Index:
         if control not in CONTROLS:
             raise ValueError(f"control must be one of {CONTROLS}")
         split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(SPLITS / f"{split_name}.csv"))}
+        scored_val = scored_ids(split_name, "val")
         cw = clip_windows(clips_path)
         if control is None:
             wins = {k: w["song"] for k, w in cw.items()}
@@ -120,7 +128,8 @@ class Index:
         self.control = control
         self.records, self.items, self.rec_items = {}, [], {}
         for part in ("train", "val"):
-            ids = sorted(k for k, s in split.items() if s == part and k in records and wins.get(k))
+            ids = sorted(k for k, s in split.items() if s == part and k in records and wins.get(k)
+                         and (part == "train" or k in scored_val))
             self.records[part] = [records[k] for k in ids]
             for k in ids:
                 start = len(self.items)

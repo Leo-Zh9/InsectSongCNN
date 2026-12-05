@@ -9,8 +9,8 @@ report joins those with baselines.py's predictions and writes data/.cache/eval/<
 tables.json, claims.json, exploratory.json and within_species.csv. --eval test is refused
 while data/TEST_LOCK exists.
 
-Populations: test = the step 7.8 scored list of each file; val = the file's val recordings
-with a song window (as baselines.py). Every main table scores every model on exactly the
+Populations: test and val = the rows marked test and val in the step 7.8 scored list of each
+file, with a song window (as baselines.py and training). Every main table scores every model on exactly the
 same recordings. The background controls and the inference-only probe are scored only on
 the recordings with both song and low-song windows ("both").
 
@@ -74,10 +74,7 @@ def units(name):
 # ---------- populations ----------
 
 def population(split, part, records, wins):
-    if part == "test":
-        ids = [r["recording_id"] for r in csv.DictReader(open(SCORED / f"{split}.csv"))]
-    else:
-        ids = [r["recording_id"] for r in csv.DictReader(open(md.SPLITS / f"{split}.csv")) if r["split"] == "val"]
+    ids = [r["recording_id"] for r in csv.DictReader(open(SCORED / f"{split}.csv")) if r["split"] == part]
     return [k for k in ids if k in records and wins.get(k, {}).get("song")]
 
 
@@ -234,6 +231,18 @@ def boot(rows, metric, models, unit, n=metrics.N_BOOT):
 
 def below_zero(ci):
     return ci[1] < 0
+
+
+def shuffled_gate(rows, unit, n=metrics.N_BOOT):
+    """The shuffled-temperature gate: A_shuffled against B0 (the train mean), pooled MAE, paired.
+    Beside it, report only: A_shuffled against the median of these rows' own labels, the best
+    constant under MAE, so a gate fail can be told from a weak mean baseline. Decides nothing."""
+    d = boot(rows, "pooled_mae", ["B0", "A_shuffled"], unit, n)["delta"]
+    med = float(np.median([r["y"] for r in rows]))
+    ref = [dict(r, median_ref=med) for r in rows]
+    m = boot(ref, "pooled_mae", ["median_ref", "A_shuffled"], unit, n)["delta"]
+    return {"delta_vs_B0": d, "pass": not below_zero(d["ci"]),
+            "report_only_vs_median": {"median": med, "delta": m}}
 
 
 def rec_errors(rows, m):
@@ -596,8 +605,7 @@ def report(part, runs_dir, smoke=False, n_boot=metrics.N_BOOT, with_rhythm=True)
         models = [m for m in baselines.MODELS if rows and m in rows[0]] + sorted(c for c in cols if c != "A_shuffled")
         tables[name] = main_table(rows, models, name, n_boot)
         if "A_shuffled" in cols:
-            d = boot(rows, "pooled_mae", ["B0", "A_shuffled"], units(name)[0], n_boot)["delta"]
-            tables[name]["shuffled_gate"] = {"delta_vs_B0": d, "pass": not below_zero(d["ci"])}
+            tables[name]["shuffled_gate"] = shuffled_gate(rows, units(name)[0], n_boot)
         if name in CONTROL_FILES:
             sec = {}
             cell_u = units(name)[1]

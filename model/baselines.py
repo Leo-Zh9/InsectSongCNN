@@ -4,8 +4,8 @@
     uv run python model/baselines.py --split exp1_fold1 --eval test  # refused while data/TEST_LOCK exists
 
 Fit population: exactly the CNN's train recordings, that is train rows of the split file
-that are in clips.csv with at least one song window. Val is scored on the same kind of
-rows; test on the step 7.8 scored list.
+that are in clips.csv with at least one song window. Val and test are scored on the rows
+marked val and test in the step 7.8 scored list (the same val the CNN early-stops on).
 
 - B0: the train mean.
 - B1: species mean, else genus, else family, else B0.
@@ -289,11 +289,8 @@ def populations(name, rows, windows, evaluating):
     split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(SPLITS / f"{name}.csv"))}
     have = lambda k: k in rows and windows.get(k)  # noqa: E731
     train = [rows[k] for k, s in split.items() if s == "train" and have(k)]
-    if evaluating == "test":
-        scored = [r["recording_id"] for r in csv.DictReader(open(SCORED / f"{name}.csv"))]
-        held = [rows[k] for k in scored if have(k)]
-    else:
-        held = [rows[k] for k, s in split.items() if s == "val" and have(k)]
+    scored = [r["recording_id"] for r in csv.DictReader(open(SCORED / f"{name}.csv")) if r["split"] == evaluating]
+    held = [rows[k] for k in scored if have(k)]
     return train, held
 
 
@@ -336,6 +333,15 @@ def run(name, evaluating, rows, windows, spectro=SPECTRO):
     return res, scored
 
 
+def fingerprints(name):
+    """What the baseline predictions were made from; split_sha is train.split_sha, so it
+    matches the runs' value for the same split file and scored list."""
+    from model import train
+    return {"records_sha": train.records_sha(load_rows()), "clips_sha": train.file_sha(DATA / "clips.csv"),
+            "config_sha": train.config_sha(), "split_sha": train.split_sha(name),
+            "decoded_sha": train.file_sha(DATA / "decoded.csv")}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
@@ -351,10 +357,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(scored)
-    from model import train
-    fp = {"records_sha": train.records_sha(load_rows()), "clips_sha": train.file_sha(DATA / "clips.csv"),
-          "config_sha": train.config_sha(), "split_sha": train.file_sha(SPLITS / f"{a.split}.csv"),
-          "decoded_sha": train.file_sha(DATA / "decoded.csv")}
+    fp = fingerprints(a.split)
     (OUT / f"{a.split}_{a.eval}_fingerprints.json").write_text(json.dumps(fp, indent=1))
     print(json.dumps(res, indent=1))
 
