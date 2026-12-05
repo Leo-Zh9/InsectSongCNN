@@ -1,0 +1,9 @@
+{
+ "days_20": 3.551396250307876,
+ "days_30": 5.327094375461814,
+ "ms_per_sample": 19.317809557469445,
+ "samples_per_epoch": 794191.0678686579,
+ "shards": "spectrograms",
+ "wh": 256,
+ "windows_available": 95296
+}
