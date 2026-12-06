@@ -14,9 +14,10 @@ Models (PLAN step 9 and "V1 additions"):
 - Claim 2c controls (--control bg | matched, model A only): A trained on the recordings with
   both song and low-song windows, k matched windows each, low-song (bg) or song (matched);
   early stopping on the val recordings with both kinds, matched the same way.
-All: Adam lr 1e-3, batch 32, recording-balanced draws (an epoch = as many draws as there are
-train song windows), at most the config's epoch cap, early stopping on val species-balanced
-recording-level MAE with patience 5. A recording's prediction is the mean over its song
+All: Adam from lr 3e-4 with cosine decay to 1e-5 over the epoch cap (set once per epoch, from the
+epoch number), batch 32, recording-balanced draws (an epoch = as many draws as there are train song
+windows), every run trained to the config's epoch cap (patience 20), keeping the epoch with the best val
+species-balanced recording-level MAE. A recording's prediction is the mean over its song
 windows. --shuffle-labels permutes temperatures across train recordings (seed 0); val keeps
 true labels.
 
@@ -32,12 +33,12 @@ Safeguards (step 10 plan, P1 and P2):
 - run.json holds fingerprints (code, consumed inputs, records, clips, split file with its scored
   list, config without its budget block) and settings. Resume refuses if code, inputs, config,
   split or any setting
-  (--epochs, --patience, --max-batches, lr, batch, lam) changed. A fresh start clears what a
+  (--epochs, --patience, --max-batches, lr, lr_min, batch, lam) changed. A fresh start clears what a
   run that never saved left behind. A formal start refuses if records, clips or config differ
   from any other formal run in --out. Smoke settings are refused in the formal folder.
   No edits to the CODE files while formal runs are in flight.
 - <out>/manifest.jsonl gets one line per finished run. "done" only for the fixed settings
-  (the config's epoch cap, patience 5, lr 1e-3, batch 32, no --max-batches); anything else is
+  (the config's epoch cap, patience 20, lr 3e-4 to 1e-5, batch 32, no --max-batches); anything else is
   "smoke", which never blocks a run name. A name marked done, diverged or unstable cannot be
   started or resumed again.
 
@@ -47,6 +48,7 @@ norm.npz, run.json, history.jsonl, best.pt and last.pt.
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 import time
@@ -64,7 +66,7 @@ from model.cnn import ChirpCNN, EnvCNN, raise_open_files  # noqa: E402
 
 CONFIG = ROOT / "config.json"
 OUT = ROOT / "data" / ".cache" / "runs"
-LR, BATCH, PATIENCE, LAM, N_PAIRS = 1e-3, 32, 5, 1.0, 8
+LR, LR_MIN, BATCH, PATIENCE, LAM, N_PAIRS = 3e-4, 1e-5, 32, 20, 1.0, 8
 U2_RISE = 1.5
 RERUN_SEED = 100
 KIND = {"A": "spec", "B": "spec", "C": "env"}
@@ -188,6 +190,11 @@ def flags(history):
 
 
 # ---------- pieces ----------
+
+def lr_at(e, cap):
+    """Cosine from LR at epoch 0 to LR_MIN at the last epoch (cap - 1); e is 0-based."""
+    return LR_MIN + (LR - LR_MIN) * (1 + math.cos(math.pi * e / max(cap - 1, 1))) / 2
+
 
 def run_name(a):
     return (f"{a.split}_{a.model}_s{a.seed}" + ("_shuffled" if a.shuffle_labels else "")
@@ -328,7 +335,7 @@ def main(argv=None):
         model.head.bias.fill_(float(np.mean([y_train[r["recording_id"]] for r in index.records["train"]])))
     opt = torch.optim.Adam(model.parameters(), lr=LR)
 
-    settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": LR, "batch": BATCH,
+    settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": LR, "lr_min": LR_MIN, "batch": BATCH,
                 "lam": LAM if a.model == "B" else None, "max_batches": a.max_batches}
     fp = {"code_sha": code_sha(), "inputs_sha": inputs_sha(index, y_train), "records_sha": records_sha(records),
           "clips_sha": file_sha(clips), "split_sha": split_sha(a.split),
@@ -372,6 +379,8 @@ def main(argv=None):
     while state["epoch"] < a.epochs and state["bad"] < a.patience:
         e = state["epoch"]
         sampler.set_epoch(e)
+        for g in opt.param_groups:                      # from the epoch number, so resume gets the same rate
+            g["lr"] = lr_at(e, a.epochs)
         t0, n, losses = time.perf_counter(), 0, []
         for x, i in train_dl:
             x, y = x.to(dev, non_blocking=True), item_y[i].to(dev)
@@ -407,7 +416,8 @@ def main(argv=None):
             status = "diverged"
             print(f"epoch {e}: non-finite val metric; stopping", flush=True)
             break
-        log = {"epoch": e, "train_loss": train_loss, "val_species_mae": val_species, "val_pooled_mae": val_pooled,
+        log = {"epoch": e, "lr": opt.param_groups[0]["lr"], "train_loss": train_loss,
+               "val_species_mae": val_species, "val_pooled_mae": val_pooled,
                "ms_per_sample": 1000 * train_s / max(n, 1), "train_s": train_s, "val_s": time.perf_counter() - t1}
         if a.model == "B":
             log["abs_loss"] = float(np.mean([l[1] for l in losses]))
