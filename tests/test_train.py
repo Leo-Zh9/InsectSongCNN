@@ -316,23 +316,44 @@ def test_formal_run_is_done_and_cannot_run_again(runset):
         train("--resume")
 
 
-def test_resume_matches_a_straight_run(runset, tmp_path):
+def test_lr_follows_the_cosine_schedule(runset):
+    assert tr.lr_at(0, 20) == pytest.approx(3e-4)
+    assert tr.lr_at(9, 20) == pytest.approx(1.67e-4, rel=1e-2)
+    assert tr.lr_at(19, 20) == pytest.approx(1e-5)
+    rates = [tr.lr_at(e, 20) for e in range(20)]
+    assert all(a > b for a, b in zip(rates, rates[1:]))
     train, out = runset
-    train()
-    straight = [json.loads(x) for x in (out / "toy_A_s0" / "history.jsonl").read_text().splitlines()]
-    w_straight = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
-    (out / "manifest.jsonl").unlink()
-    import shutil
-    shutil.rmtree(out / "toy_A_s0")
-    train("--epochs", "2")                                  # a 2-epoch run is only smoke
-    assert tr.read_manifest(out)["toy_A_s0"]["status"] == "smoke"
-    (out / "manifest.jsonl").unlink()
-    run = json.loads((out / "toy_A_s0" / "run.json").read_text())
-    run["settings"]["epochs_cap"] = 3                       # stands in for an interrupted 3-epoch run
-    (out / "toy_A_s0" / "run.json").write_text(json.dumps(run))
-    assert train("--resume") == "smoke"                     # run.json says it was not formal
+    assert train() == "done"
+    h = [json.loads(x) for x in (out / "toy_A_s0" / "history.jsonl").read_text().splitlines()]
+    assert [x["lr"] for x in h] == pytest.approx([3e-4, 1.55e-4, 1e-5])
+    assert json.loads((out / "toy_A_s0" / "run.json").read_text())["settings"]["lr_min"] == 1e-5
+
+
+def test_resume_matches_a_straight_run(runset, tmp_path, monkeypatch):
+    """A run that crashes after epoch 1 and resumes trains epoch 2 exactly as a straight run does,
+    at the same learning rate."""
+    train, out = runset
+    straight_out = tmp_path / "straight"
+    train("--out", str(straight_out))
+    straight = [json.loads(x) for x in (straight_out / "toy_A_s0" / "history.jsonl").read_text().splitlines()]
+    w_straight = torch.load(straight_out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
+
+    real, calls = tr.write_best, []
+
+    def crash_after_epoch_1(*a):
+        calls.append(1)
+        if len(calls) == 2:                                 # last.pt for epoch 1 is already saved
+            raise RuntimeError("crash")
+        return real(*a)
+    monkeypatch.setattr(tr, "write_best", crash_after_epoch_1)
+    with pytest.raises(RuntimeError, match="crash"):
+        train()
+    monkeypatch.setattr(tr, "write_best", real)
+    assert "toy_A_s0" not in tr.read_manifest(out)
+    assert train("--resume") == "done"
     resumed = [json.loads(x) for x in (out / "toy_A_s0" / "history.jsonl").read_text().splitlines()]
     assert [h["epoch"] for h in resumed] == [0, 1, 2]
+    assert [h["lr"] for h in resumed] == pytest.approx([h["lr"] for h in straight])
     assert [h["val_species_mae"] for h in resumed] == pytest.approx([h["val_species_mae"] for h in straight])
     w = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
     assert all(torch.allclose(w[k].float(), w_straight[k].float()) for k in w)
@@ -360,7 +381,7 @@ def test_resume_refuses_an_edited_scored_list(runset):
         train("--resume", "--epochs", "1")
 
 
-def test_best_pt_keeps_the_best_epoch_when_val_worsens(runset, monkeypatch, tmp_path):
+def test_best_pt_keeps_the_best_epoch_when_val_worsens(runset, monkeypatch):
     """best.pt is written every epoch but changes only when val species-balanced MAE improves."""
     train, out = runset
     real = tr.evaluate
@@ -374,16 +395,19 @@ def test_best_pt_keeps_the_best_epoch_when_val_worsens(runset, monkeypatch, tmp_
         return evaluate
 
     monkeypatch.setattr(tr, "evaluate", scripted([3.0, 2.0, 2.5]))   # improves, then worsens
+    real_save, per_epoch = tr.save_atomic, []
+
+    def save_atomic(obj, path):
+        if path.name == "last.pt":                          # this epoch's weights, as trained
+            per_epoch.append({k: v.detach().cpu().clone() for k, v in obj["model"].items()})
+        return real_save(obj, path)
+    monkeypatch.setattr(tr, "save_atomic", save_atomic)
     assert train() == "done"
     best = torch.load(out / "toy_A_s0" / "best.pt", weights_only=False)
     last = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
-    assert best["epoch"] == 1 and best["val_species_mae"] == 2.0
+    assert best["epoch"] == 1 and best["val_species_mae"] == 2.0 and len(per_epoch) == 3
     assert not all(torch.allclose(best["model"][k].float(), last[k].float()) for k in last)
-    monkeypatch.setattr(tr, "evaluate", scripted([3.0, 2.0]))
-    other = tmp_path / "two_epochs"
-    train("--epochs", "2", "--out", str(other))               # same seed, stopped after epoch 1
-    w2 = torch.load(other / "toy_A_s0" / "last.pt", weights_only=False)["model"]
-    assert all(torch.allclose(best["model"][k].float(), w2[k].float()) for k in w2)
+    assert all(torch.allclose(best["model"][k].float(), per_epoch[1][k].float()) for k in per_epoch[1])
 
 
 def test_resume_refuses_a_different_max_batches(runset):
