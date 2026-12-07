@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import data as md  # noqa: E402
 from model import train as tr  # noqa: E402
-from model.cnn import ChirpCNN, EnvCNN, RhythmCNN, RhythmHead  # noqa: E402
+from model.cnn import ChirpCNN, EnvCNN, RhythmCNN, RhythmHead, SpeciesRhythmCNN, SpeciesRhythmHead  # noqa: E402
 
 
 def rec(k, y, species="A", person="p", group="g"):
@@ -241,6 +241,33 @@ def test_network_shapes():
     assert ChirpCNN()(torch.zeros(2, 1, 129, 96)).shape == (2,)
     assert EnvCNN()(torch.zeros(2, 4, 10_000)).shape == (2,)
     assert RhythmCNN()(torch.zeros(2, 1, 129, 96)).shape == (2,)
+    assert SpeciesRhythmCNN([0, 0, 1], [20.0, 22.0, 25.0])(torch.zeros(2, 1, 129, 96)).shape == (2,)
+
+
+def test_species_head_by_hand():
+    """temperature = sum_s p(s) [A(s) + sum_k (family slope + species adjustment)(s, k) r_k]; rhythm off -> A."""
+    head = SpeciesRhythmHead([0, 1, 1], [20.0, 22.0, 25.0], K=2)
+    with torch.no_grad():
+        head.Bfam.copy_(torch.tensor([[1.0, 2.0], [3.0, -1.0]]))
+        head.Boff.copy_(torch.tensor([[0.0, 0.0], [0.5, 0.0], [0.0, 0.0]]))
+    f = torch.randn(3, 128, 40)
+    p = torch.eye(3)
+    r = torch.tensor([[1.0, 1.0], [2.0, 0.0], [0.0, 3.0]])
+    t, logits, _ = head(f, p=p, r=r)
+    assert t.tolist() == pytest.approx([20 + 1 + 2, 22 + 3.5 * 2, 25 - 3])
+    assert head(f, p=p, r=torch.zeros(3, 2))[0].tolist() == pytest.approx([20, 22, 25])
+    assert logits.shape == (3, 3)
+    mix = torch.tensor([[0.5, 0.5, 0.0]])
+    assert head(f[:1], p=mix, r=r[:1])[0].item() == pytest.approx(0.5 * (20 + 3) + 0.5 * (22 + 3.5 - 1))
+
+
+def test_species_baselines_shrink_toward_the_family():
+    rows = [rec("a", 10, species="X") | {"family": "F"}, rec("b", 20, species="Y") | {"family": "F"},
+            rec("c", 20, species="Y") | {"family": "F"}, rec("d", 30, species="Z") | {"family": "G"}]
+    t = tr.species_table(rows, {r["recording_id"]: r["y"] for r in rows})
+    assert t["species"] == ["X", "Y", "Z"] and t["families"] == ["F", "G"] and t["fam_of_species"] == [0, 0, 1]
+    fam_f = 50 / 3
+    assert t["base"] == pytest.approx([(10 + 5 * fam_f) / 6, (40 + 5 * fam_f) / 7, 30])
 
 
 def test_rhythm_head_reads_autocorrelation_by_hand():
@@ -380,6 +407,23 @@ def test_rhythm_start_reproduces_the_loaded_weights(runset, tmp_path):
     m2.head.load_state_dict(hd)
     m2.eval()
     assert torch.allclose(m2(x), ref)
+
+
+def test_species_cnn_trains_from_a_listener_and_a_probe_head(runset, tmp_path):
+    train, out = runset
+    assert train() == "done"
+    head = SpeciesRhythmHead([0, 0], [20.0, 20.0]).state_dict()
+    for k in ("fam", "A0"):
+        head.pop(k)                                     # a probe-trained head has no buffers
+    path = tmp_path / "shead.pt"
+    torch.save(head, path)
+    assert train("--init-from", str(out / "toy_A_s0" / "last.pt"), "--init-head", str(path), "--lr", "1e-4",
+                 model="S") == "smoke"
+    info = json.loads((out / "toy_S_s0" / "run.json").read_text())
+    assert info["species"]["species"] == ["A", "B"] and info["species_loss"]["ce_weight"] == tr.CE_W
+    assert np.isfinite(info["start_val_species_mae"])
+    h = [json.loads(x) for x in (out / "toy_S_s0" / "history.jsonl").read_text().splitlines()]
+    assert all(np.isfinite(x["species_ce"]) and np.isfinite(x["temp_l1"]) for x in h)
 
 
 def test_init_options_are_for_model_r_only(runset):

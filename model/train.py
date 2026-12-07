@@ -13,6 +13,9 @@ Models (PLAN step 9 and "V1 additions"):
 - C: EnvCNN on envelope traces, L1 loss.
 - R: RhythmCNN (CNN v2) on spectrograms, L1 loss. --init-from loads a trained ChirpCNN's listener
   (its checkpoint's "model" weights) and --init-head a trained RhythmHead; --lr sets the peak rate.
+- S: SpeciesRhythmCNN (species-aware CNN v2), same init options. Loss = L1 + CE_W x species cross-entropy +
+  PEN x head penalty (species slope adjustments to zero, baselines to train means shrunk SHRINK recordings
+  toward the family mean). Species and families are the sorted train ones, saved in run.json.
 - Claim 2c controls (--control bg | matched, model A only): A trained on the recordings with
   both song and low-song windows, k matched windows each, low-song (bg) or song (matched);
   early stopping on the val recordings with both kinds, matched the same way.
@@ -64,14 +67,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import baselines, metrics  # noqa: E402
 from model import data as md  # noqa: E402
-from model.cnn import ChirpCNN, EnvCNN, RhythmCNN, raise_open_files  # noqa: E402
+from model.cnn import ChirpCNN, EnvCNN, RhythmCNN, SpeciesRhythmCNN, raise_open_files  # noqa: E402
 
 CONFIG = ROOT / "config.json"
 OUT = ROOT / "data" / ".cache" / "runs"
 LR, LR_MIN, BATCH, PATIENCE, LAM, N_PAIRS = 3e-4, 1e-5, 32, 20, 1.0, 8
 U2_RISE = 1.5
 RERUN_SEED = 100
-KIND = {"A": "spec", "B": "spec", "C": "env", "R": "spec"}
+KIND = {"A": "spec", "B": "spec", "C": "env", "R": "spec", "S": "spec"}
+CE_W, PEN, SHRINK, K_READINGS = 1.0, 1e-3, 5, 4
 CODE = ("model/train.py", "model/data.py", "model/cnn.py", "model/metrics.py", "data/song_rule.py")
 BLOCKING = ("done", "diverged", "unstable")
 RECORD_KEYS = ("recording_id", "y", "species", "genus", "family", "person", "group",
@@ -216,6 +220,21 @@ def labels(index, records, shuffle):
     return y
 
 
+def species_table(train_rows, y):
+    """Sorted train species and families; each species' baseline is its train mean temperature shrunk
+    toward its family's mean as if the family added SHRINK recordings (rare species lean on the family)."""
+    species = sorted({r["species"] for r in train_rows})
+    families = sorted({r["family"] for r in train_rows})
+    fam = {r["species"]: r["family"] for r in train_rows}
+    by_s, by_f = {}, {}
+    for r in train_rows:
+        by_s.setdefault(r["species"], []).append(y[r["recording_id"]])
+        by_f.setdefault(r["family"], []).append(y[r["recording_id"]])
+    base = [(sum(by_s[s]) + SHRINK * float(np.mean(by_f[fam[s]]))) / (len(by_s[s]) + SHRINK) for s in species]
+    return {"species": species, "families": families, "fam_of_species": [families.index(fam[s]) for s in species],
+            "base": base}
+
+
 def b_loss(pred, y, n_pairs, lam):
     absolute = (pred - y).abs().mean()
     p = pred[-2 * n_pairs:].view(n_pairs, 2)
@@ -259,7 +278,7 @@ def read_history(run):
 def parse(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
-    ap.add_argument("--model", required=True, choices=("A", "B", "C", "R"))
+    ap.add_argument("--model", required=True, choices=("A", "B", "C", "R", "S"))
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--shuffle-labels", action="store_true")
     ap.add_argument("--rerun", action="store_true", help="the one rerun after a diverged or unstable run")
@@ -277,8 +296,8 @@ def parse(argv=None):
     ap.add_argument("--init-from", default=None, help="model R: a ChirpCNN checkpoint whose listener to load")
     ap.add_argument("--init-head", default=None, help="model R: a RhythmHead state dict to start the head from")
     a = ap.parse_args(argv)
-    if (a.init_from or a.init_head) and a.model != "R":
-        ap.error("--init-from and --init-head are for model R")
+    if (a.init_from or a.init_head) and a.model not in ("R", "S"):
+        ap.error("--init-from and --init-head are for models R and S")
     if a.epochs is None:
         a.epochs = epoch_cap()
     if a.control and (a.model != "A" or a.shuffle_labels):
@@ -338,10 +357,17 @@ def main(argv=None):
 
     dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
     torch.manual_seed(seed)
-    model = {"C": EnvCNN, "R": RhythmCNN}.get(a.model, ChirpCNN)().to(dev)
-    out_layer = model.head.out if a.model == "R" else model.head
-    with torch.no_grad():
-        out_layer.bias.fill_(float(np.mean([y_train[r["recording_id"]] for r in index.records["train"]])))
+    species_info = None
+    if a.model == "S":
+        species_info = species_table(index.records["train"], y_train)
+        model = SpeciesRhythmCNN(species_info["fam_of_species"], species_info["base"], K_READINGS).to(dev)
+        sp_i = {s: i for i, s in enumerate(species_info["species"])}
+        item_sp = torch.tensor([sp_i.get(records[k]["species"], -100) for k in index.item_rec], dtype=torch.long)
+    else:
+        model = {"C": EnvCNN, "R": RhythmCNN}.get(a.model, ChirpCNN)().to(dev)
+        out_layer = model.head.out if a.model == "R" else model.head
+        with torch.no_grad():
+            out_layer.bias.fill_(float(np.mean([y_train[r["recording_id"]] for r in index.records["train"]])))
     if a.init_from:
         listener = {k: v for k, v in torch.load(a.init_from, map_location="cpu", weights_only=False)["model"].items()
                     if k.startswith("features.")}
@@ -349,7 +375,9 @@ def main(argv=None):
         if unexpected or any(not k.startswith("head.") for k in missing):
             raise SystemExit(f"--init-from does not match the listener: missing {missing}, unexpected {unexpected}")
     if a.init_head:
-        model.head.load_state_dict(torch.load(a.init_head, map_location="cpu"))
+        missing, unexpected = model.head.load_state_dict(torch.load(a.init_head, map_location="cpu"), strict=False)
+        if unexpected or set(missing) - {"fam", "A0"}:
+            raise SystemExit(f"--init-head does not match the head: missing {missing}, unexpected {unexpected}")
     model.to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=a.lr)
 
@@ -365,6 +393,9 @@ def main(argv=None):
             "val_recordings": len(index.records["val"]), "train_windows": n_draws,
             "val_windows": len(index.windows("val")), "batches_per_epoch": len(sampler),
             "torch": torch.__version__, "device": str(dev)}
+    if species_info:
+        info["species"] = {k: species_info[k] for k in ("species", "families", "fam_of_species")}
+        info["species_loss"] = {"ce_weight": CE_W, "penalty": PEN, "shrink_recordings": SHRINK, "readings": K_READINGS}
 
     state = {"epoch": 0, "best": None, "best_epoch": None, "bad": 0, "train_losses": []}
     best_model = None
@@ -406,10 +437,16 @@ def main(argv=None):
         for x, i in train_dl:
             x, y = x.to(dev, non_blocking=True), item_y[i].to(dev)
             opt.zero_grad()
-            pred = model(x)
+            pred = None if a.model == "S" else model(x)
             if a.model == "B":
                 loss, ab, rel = b_loss(pred, y, N_PAIRS, LAM)
                 losses.append((loss.item(), ab, rel))
+            elif a.model == "S":
+                pred, logits, _ = model(x, parts=True)
+                l1 = (pred - y).abs().mean()
+                ce = torch.nn.functional.cross_entropy(logits, item_sp[i].to(dev), ignore_index=-100)
+                loss = l1 + CE_W * ce + PEN * model.head.penalty()
+                losses.append((loss.item(), l1.item(), ce.item()))
             else:
                 loss = (pred - y).abs().mean()
                 losses.append((loss.item(),))
@@ -443,6 +480,9 @@ def main(argv=None):
         if a.model == "B":
             log["abs_loss"] = float(np.mean([l[1] for l in losses]))
             log["rel_loss"] = float(np.mean([l[2] for l in losses]))
+        if a.model == "S":
+            log["temp_l1"] = float(np.mean([l[1] for l in losses]))
+            log["species_ce"] = float(np.mean([l[2] for l in losses]))
         state["epoch"] = e + 1
         state["train_losses"].append(train_loss)
         if state["best"] is None or val_species < state["best"]:
