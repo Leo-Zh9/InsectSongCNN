@@ -3,8 +3,9 @@
     uv run --offline python -m model.cache_v3            # build or resume data/.cache/v3/
 
 Writes data/.cache/v3/ (gitignored):
-- index.csv: row, recording_id, part (train|val), pos, shard, idx, n_win; rows grouped by
-  recording in position order (train recordings, then val, each sorted by id).
+- index.csv: row, recording_id, part (train|val), pos, shard, idx, n_win, native_sr (Hz, from
+  the clips snapshot); rows grouped by recording in position order (train recordings, then
+  val, each sorted by id).
 - spec.npy: float16, N x 2 x F x 430. Channel 0 is the window minus the recording's p10
   background (per bin, 10th percentile over the live frames of ALL its stored windows, song
   and low-song; a frame is live if its max over bins exceeds the floor). Channel 1 is the raw
@@ -49,7 +50,7 @@ WORKERS = 6
 NORM_SAMPLE = 1_000
 N_CHECK = 20
 CHECK_ATOL = 0.07            # float16 holds |x| < 128 to within 0.031
-INDEX_COLUMNS = ["row", "recording_id", "part", "pos", "shard", "idx", "n_win"]
+INDEX_COLUMNS = ["row", "recording_id", "part", "pos", "shard", "idx", "n_win", "native_sr"]
 
 
 # ---------- per-recording transforms ----------
@@ -168,7 +169,7 @@ def index_rows(plan):
     for p in plan:
         for pos, (shard, idx) in enumerate(p["song"]):
             rows.append({"row": len(rows), "recording_id": p["recording_id"], "part": p["part"], "pos": pos,
-                         "shard": shard, "idx": idx, "n_win": len(p["song"])})
+                         "shard": shard, "idx": idx, "n_win": len(p["song"]), "native_sr": p["native_sr"]})
     return rows
 
 
@@ -371,10 +372,11 @@ def fold1_plan(clips=CLIPS, split=SPLIT):
                if part_of.get(k) in ("train", "val")}
     ix = md.Index(split, clips, records)
     wanted = {r["recording_id"] for part in ("train", "val") for r in ix.records[part]}
-    stored = {}
+    stored, native = {}, {}
     for r in csv.DictReader(open(clips)):
         if r["recording_id"] in wanted:
             stored.setdefault(r["recording_id"], []).append((int(r["shard"]), int(r["index"])))
+            native.setdefault(r["recording_id"], set()).add(int(r["native_sr"]))
     plan = []
     for part in ("train", "val"):
         for rec in ix.records[part]:
@@ -382,7 +384,10 @@ def fold1_plan(clips=CLIPS, split=SPLIT):
             if part_of[rid] != part:
                 raise SystemExit(f"{rid} is {part_of[rid]} in the split but {part} in the index")
             song = [(s, i) for s, i, _ in (ix.items[j] for j in ix.rec_items[rid])]
-            plan.append({"recording_id": rid, "part": part, "stored": stored[rid], "song": song})
+            if len(native[rid]) != 1:
+                raise SystemExit(f"{rid} has native rates {sorted(native[rid])} in the clips snapshot")
+            plan.append({"recording_id": rid, "part": part, "stored": stored[rid], "song": song,
+                         "native_sr": native[rid].pop()})
     return plan
 
 

@@ -118,7 +118,8 @@ def make_plan(rows):
         stored.setdefault(r["recording_id"], []).append((r["shard"], r["index"]))
     song = {"XA": [0, 2], "XB": [1], "XC": [0, 1, 3], "XD": [0]}
     parts = {"XA": "train", "XB": "train", "XC": "train", "XD": "val"}
-    return [{"recording_id": k, "part": parts[k], "stored": stored[k], "song": [stored[k][j] for j in song[k]]}
+    return [{"recording_id": k, "part": parts[k], "stored": stored[k], "song": [stored[k][j] for j in song[k]],
+             "native_sr": 44100 if k == "XC" else 96000}
             for k in ("XA", "XB", "XC", "XD")]
 
 
@@ -131,9 +132,10 @@ def test_build_and_resume():
         kw = dict(workers=2, n_check=7, norm_n=5, quiet=True)
         assert cv.build(out, spectro, plan, {"test": 1}, **kw) == 4
         idx = list(csv.DictReader(open(out / "index.csv")))
-        assert [(r["recording_id"], r["pos"], r["n_win"]) for r in idx] == [
-            ("XA", "0", "2"), ("XA", "1", "2"), ("XB", "0", "1"),
-            ("XC", "0", "3"), ("XC", "1", "3"), ("XC", "2", "3"), ("XD", "0", "1")]
+        assert [(r["recording_id"], r["pos"], r["n_win"], r["native_sr"]) for r in idx] == [
+            ("XA", "0", "2", "96000"), ("XA", "1", "2", "96000"), ("XB", "0", "1", "96000"),
+            ("XC", "0", "3", "44100"), ("XC", "1", "3", "44100"), ("XC", "2", "3", "44100"),
+            ("XD", "0", "1", "96000")]
         spec, env = np.load(out / "spec.npy"), np.load(out / "env.npy")
         assert spec.shape == (7, 2, 9, 8) and env.shape == (7, 8, 40) and spec.dtype == np.float16
         row = 0
