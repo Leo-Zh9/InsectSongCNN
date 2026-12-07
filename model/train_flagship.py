@@ -1,0 +1,375 @@
+"""Train flagship CNN v3 (model/flagship.py) on the v3 cache. Train and val only; this script never scores test.
+
+    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0
+    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0 --resume
+    uv run --offline python -m model.train_flagship --out data/.cache/flagship/smoke --smoke
+
+Three stages in one network (passes P1, P2, P3; default 4, 4, 10):
+1. species: loss = CE(logits + log prior, smoothing 0.1); species-tempered draws (a species with probability
+   proportional to its train recordings ** 0.5, then one of its recordings uniformly);
+2. known species: p = one-hot(true); loss = L1(T) + 0.5 L1(adj_true, y - A0[true]) + 0.3 CE + 1e-3 penalty;
+   recording-uniform draws;
+3. joint: loss = L1(T(p_pred)) + L1(T(p_true)) + 0.5 L1(adj_true, y - A0[true]) + 1.0 CE + 1e-3 penalty, with
+   p_pred the model's posterior and p_true one-hot(true).
+A draw is a group of up to 4 consecutive song windows of one recording. A pass is as many windows as the cache
+has train windows (batches = ceil(windows / (4 x 8))). Batch 8 groups. AdamW (wd 1e-4 on weights), ResNet lr
+1e-4, the rest 1e-3; within each stage, linear warmup over 0.25 pass then cosine to 1/100. EMA 0.999 of the
+weights.
+
+Safeguards: a non-finite loss stops the run ("diverged"); a pass-mean temperature L1 above 1.5 x the lowest
+earlier pass mean of the same stage stops it ("unstable"); nothing else is watched. ckpt.pt every 200 batches and
+at each pass end (model, EMA, optimiser, scheduler position, stage, pass, batch, torch / MPS / numpy / python
+RNG states, the pass's running losses); every batch's
+draws and augmentation come from (seed, stage, pass, batch), so --resume repeats exactly what a run without the
+stop would have done. last.pt (model + EMA) at each pass end; never "best". The val read after each pass is for
+monitoring only (EMA weights, BatchNorm statistics recomputed on 2,000 train windows); nothing is chosen on it.
+Resume refuses if the code, the cache or a setting changed.
+
+Writes to --out: run.json, history.jsonl, ckpt.pt, last.pt.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import math
+import os
+import random
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader
+
+from model import metrics
+from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches, TrainGroups, _loader, bn_groups,
+                            cosine_factor, recompute_bn,
+                            eval_groups, group_rows, n_params)
+from model.train import species_table
+
+ROOT = Path(__file__).resolve().parents[1]
+CODE = ("model/flagship.py", "model/train_flagship.py", "model/cnn.py")
+PASSES = (4, 4, 10)
+BATCH_GROUPS = 8
+LR_RESNET, LR_REST, WD = 1e-4, 1e-3, 1e-4
+WARMUP_PASS, LR_FLOOR = 0.25, 0.01
+SMOOTH, ADJ_W, PEN = 0.1, 0.5, 1e-3
+CE_W = {1: 1.0, 2: 0.3, 3: 1.0}
+DRAWS = {1: "tempered", 2: "recording", 3: "recording"}
+EMA_DECAY = 0.999
+BN_WINDOWS = 2_000
+CKPT_EVERY = 200
+SMOKE_BATCHES, SMOKE_WARMUP = 200, 20
+U2_RISE = 1.5
+LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty")
+
+
+# ---------- losses ----------
+
+def stage_loss(model, out, stage, y, sp):
+    """The spec's per-stage loss. Returns (loss, parts); parts not used by a stage are absent."""
+    ce = F.cross_entropy(out["logits"] + model.log_prior, sp, label_smoothing=SMOOTH)
+    if stage == 1:
+        return ce, {"loss": ce, "ce": ce}
+    true_l1 = (model.temperature(F.one_hot(sp, model.A.shape[0]).to(out["r"].dtype), out["r"]) - y).abs().mean()
+    adj_l1 = (model.adjustment(sp, out["r"]) - (y - model.A0[sp])).abs().mean()
+    pen = model.penalty()
+    if stage == 2:                          # true species fed in: the temperature L1 is the true-species one
+        loss = true_l1 + ADJ_W * adj_l1 + CE_W[stage] * ce + PEN * pen
+        return loss, {"loss": loss, "temp_l1": true_l1, "adj_l1": adj_l1, "ce": ce, "penalty": pen}
+    temp_l1 = (model.temperature(model.posterior(out["logits"]), out["r"]) - y).abs().mean()
+    loss = temp_l1 + true_l1 + ADJ_W * adj_l1 + CE_W[stage] * ce + PEN * pen
+    return loss, {"loss": loss, "temp_l1": temp_l1, "temp_true_l1": true_l1, "adj_l1": adj_l1, "ce": ce,
+                  "penalty": pen}
+
+
+# ---------- EMA and BatchNorm ----------
+
+class EMA:
+    def __init__(self, model, decay=EMA_DECAY):
+        self.decay = decay
+        self.model = copy.deepcopy(model).eval()
+        for p in self.model.parameters():
+            p.requires_grad_(False)
+
+    @torch.no_grad()
+    def update(self, model):
+        for pe, p in zip(self.model.parameters(), model.parameters()):
+            pe.lerp_(p.detach(), 1 - self.decay)
+        for be, b in zip(self.model.buffers(), model.buffers()):
+            be.copy_(b)
+
+
+@torch.no_grad()
+def predict(model, cache, recs, dev, batch_groups=BATCH_GROUPS, workers=0, p_of=None):
+    """Recording-level predictions: all song windows in consecutive groups of 4, logits and T averaged over the
+    groups. T uses the model's posterior, or p_of(recording) if given. Model must be in eval mode."""
+    groups, owner = [], []
+    for k in recs:
+        for g in eval_groups(cache.rec_rows[k]):
+            groups.append(g)
+            owner.append(k)
+    logits, temps, j = {}, {}, 0
+    for spec, env, mask, cont, eo, _ in _loader(cache, groups, batch_groups, workers):
+        out = model(spec.to(dev), env.to(dev), mask.to(dev), cont.to(dev), eo.to(dev))
+        ks = owner[j:j + len(mask)]
+        j += len(mask)
+        if p_of is None:
+            p = model.posterior(out["logits"])
+        else:
+            p = torch.stack([torch.as_tensor(p_of(k), dtype=torch.float32) for k in ks]).to(dev)
+        t = model.temperature(p, out["r"]).cpu().numpy()
+        for k, lg, tt in zip(ks, out["logits"].cpu().numpy(), t):
+            logits.setdefault(k, []).append(lg)
+            temps.setdefault(k, []).append(float(tt))
+    return {k: {"logits": np.mean(logits[k], axis=0), "T": float(np.mean(temps[k]))} for k in recs}
+
+
+def val_read(ema_model, cache, train_recs, val_recs, records, species, dev, workers, bn_windows, seed):
+    m = copy.deepcopy(ema_model)
+    recompute_bn(m, cache, bn_groups(cache, train_recs, bn_windows, seed), dev, workers=workers)
+    pred = predict(m, cache, val_recs, dev, workers=workers)
+    rows = [dict(records[k], pred=pred[k]["T"]) for k in val_recs]
+    top1 = float(np.mean([species[int(np.argmax(pred[k]["logits"]))] == records[k]["species"] for k in val_recs]))
+    return {"val_mae": metrics.mae(rows, "pred"), "val_species_mae": metrics.balanced_mae(rows, "pred", "species"),
+            "val_top1": top1}
+
+
+# ---------- run bookkeeping ----------
+
+def _sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def code_sha():
+    return _sha(b"".join((ROOT / p).read_bytes() for p in CODE))
+
+
+def save_atomic(obj, path):
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+def parse(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True, help="run folder, e.g. data/.cache/flagship/v3_s0")
+    ap.add_argument("--cache", default=str(CACHE))
+    ap.add_argument("--passes", default=",".join(map(str, PASSES)), help="P1,P2,P3")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--batch-groups", type=int, default=BATCH_GROUPS)
+    ap.add_argument("--pass-batches", type=int, default=0, help="tests: batches per pass (default from the cache)")
+    ap.add_argument("--ckpt-every", type=int, default=CKPT_EVERY)
+    ap.add_argument("--bn-windows", type=int, default=BN_WINDOWS)
+    ap.add_argument("--no-val", action="store_true", help="skip the per-pass val read")
+    ap.add_argument("--pretrained", default=str(PRETRAINED), help="'none' for a random ResNet (tests)")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--device", default=None, help="default: mps if available, else cpu")
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--smoke", action="store_true", help=f"{SMOKE_BATCHES} batches of stage 3; speed and memory")
+    ap.add_argument("--stop-after", type=int, default=0, help="tests: stop (as a crash would) after n batches")
+    a = ap.parse_args(argv)
+    a.passes = tuple(int(x) for x in a.passes.split(","))
+    if len(a.passes) != 3:
+        ap.error("--passes takes three numbers")
+    if a.smoke:
+        a.passes, a.pass_batches, a.no_val = (0, 0, 1), a.pass_batches or SMOKE_BATCHES, True
+    return a
+
+
+def main(argv=None, records=None):
+    a = parse(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    resuming = a.resume and (out / "ckpt.pt").exists()
+    if (out / "ckpt.pt").exists() and not a.resume:
+        raise SystemExit(f"{out} already has a run; pass --resume or remove it")
+    cache = Cache(a.cache)
+    if records is None:
+        from model import baselines
+        records = baselines.load_rows()
+    train_recs, val_recs = cache.recordings("train"), cache.recordings("val")
+    y = {k: float(records[k]["y"]) for k in train_recs + val_recs}
+    table = species_table([records[k] for k in train_recs], y)
+    species = table["species"]
+    sp_i = {s: i for i, s in enumerate(species)}
+    counts = np.bincount([sp_i[records[k]["species"]] for k in train_recs], minlength=len(species))
+    prior = (counts / counts.sum()).tolist()
+    rec_sp = torch.tensor([sp_i[records[k]["species"]] for k in train_recs])
+    rec_y = torch.tensor([y[k] for k in train_recs], dtype=torch.float32)
+    n_train_windows = cache.windows("train")
+    nb = a.pass_batches or math.ceil(n_train_windows / (W * a.batch_groups))
+
+    dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
+    torch.manual_seed(a.seed)
+    pretrained = None if a.pretrained == "none" else a.pretrained
+    model = Flagship(table["fam_of_species"], table["base"], prior, pretrained=pretrained).to(dev)
+    ema = EMA(model)
+    opt = torch.optim.AdamW(model.param_groups(LR_RESNET, LR_REST, WD))
+
+    settings = {"passes": list(a.passes), "batch_groups": a.batch_groups, "pass_batches": nb, "seed": a.seed,
+                "ckpt_every": a.ckpt_every, "bn_windows": a.bn_windows, "val": not a.no_val, "smoke": a.smoke,
+                "pretrained": pretrained and _sha(Path(pretrained).read_bytes()),
+                "lr": [LR_RESNET, LR_REST], "wd": WD, "warmup_pass": WARMUP_PASS, "lr_floor": LR_FLOOR,
+                "smooth": SMOOTH, "adj_w": ADJ_W, "ce_w": CE_W, "penalty": PEN, "ema": EMA_DECAY}
+    fp = {"code_sha": code_sha(), "meta_sha": _sha((cache.root / "meta.json").read_bytes()),
+          "index_sha": _sha((cache.root / "index.csv").read_bytes()),
+          "labels_sha": _sha(json.dumps([[k, y[k], records[k]["species"], records[k]["family"]]
+                                         for k in train_recs + val_recs]).encode())}
+    info = {"model": "flagship_v3", "cache": str(cache.root.resolve()), "settings": settings, "fingerprints": fp,
+            "species": table, "prior": prior, "train_recordings": len(train_recs), "val_recordings": len(val_recs),
+            "train_windows": n_train_windows, "val_windows": cache.windows("val"), "params": n_params(model),
+            "torch": torch.__version__, "device": str(dev)}
+    state = {"stage": 1, "pass": 0, "batch": 0, "acc": None, "stage_l1": {}, "status": None}
+    sched = {"stage": 1, "step": 0, "total": None, "warmup": None, "lr_factor": None}
+    if resuming:
+        old = json.loads((out / "run.json").read_text())
+        for k in fp:
+            if old["fingerprints"][k] != fp[k]:
+                raise SystemExit(f"{k} changed since this run started; start a new run")
+        if old["settings"] != json.loads(json.dumps(settings)):
+            raise SystemExit("settings changed since this run started; resume with the same ones")
+        ck = torch.load(out / "ckpt.pt", map_location=dev, weights_only=False)
+        model.load_state_dict(ck["model"])
+        ema.model.load_state_dict(ck["ema"])
+        opt.load_state_dict(ck["opt"])
+        state, sched = ck["state"], ck["sched"]
+        torch.set_rng_state(ck["rng"]["torch"])
+        if dev.type == "mps" and ck["rng"]["mps"] is not None:
+            torch.mps.set_rng_state(ck["rng"]["mps"])
+        np.random.set_state(ck["rng"]["numpy"])
+        random.setstate(ck["rng"]["python"])
+        hist = [json.loads(x) for x in (out / "history.jsonl").read_text().splitlines() if x.strip()] \
+            if (out / "history.jsonl").exists() else []
+        (out / "history.jsonl").write_text("".join(json.dumps(h) + "\n" for h in hist[:ck["n_history"]]))
+        info = old
+        if state["status"]:
+            raise SystemExit(f"this run is marked {state['status']}")
+    else:
+        (out / "history.jsonl").unlink(missing_ok=True)
+        (out / "run.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps({k: v for k, v in info.items() if k not in ("species", "prior")}), flush=True)
+
+    def n_history():
+        p = out / "history.jsonl"
+        return len(p.read_text().splitlines()) if p.exists() else 0
+
+    def checkpoint(path=out / "ckpt.pt"):
+        save_atomic({"model": model.state_dict(), "ema": ema.model.state_dict(), "opt": opt.state_dict(),
+                     "state": state, "sched": sched,
+                     "rng": {"torch": torch.get_rng_state(),
+                             "mps": torch.mps.get_rng_state() if dev.type == "mps" else None,
+                             "numpy": np.random.get_state(), "python": random.getstate()},
+                     "n_history": n_history()}, path)
+
+    ds = TrainGroups(cache)
+    done_batches, peak = 0, 0
+    smoke_t = None
+    model.train()
+    for stage in (1, 2, 3):
+        P = a.passes[stage - 1]
+        for pas in range(P):
+            if (stage, pas) < (state["stage"], state["pass"]):
+                continue
+            start = state["batch"] if (stage, pas) == (state["stage"], state["pass"]) else 0
+            state.update(stage=stage, **{"pass": pas}, batch=start)
+            if start == 0 or state["acc"] is None:
+                state["acc"] = {"sums": {k: 0.0 for k in LOSS_KEYS}, "n": 0, "groups": 0, "correct": 0,
+                                "windows": 0, "seconds": 0.0}
+            acc = state["acc"]
+            sampler = GroupBatches(cache.rec_rows, train_recs, {k: records[k]["species"] for k in train_recs},
+                                   nb, a.batch_groups, DRAWS[stage], a.seed, stage, pas, start=start)
+            dl = DataLoader(ds, batch_sampler=sampler, num_workers=a.workers, prefetch_factor=4 if a.workers else None,
+                            multiprocessing_context="spawn" if a.workers else None)
+            warm, total = max(1, round(WARMUP_PASS * nb)), P * nb
+            t0 = time.perf_counter()
+            win0 = acc["windows"]
+            for b, (spec, env, mask, cont, eo, off, ri) in enumerate(dl, start):
+                f = cosine_factor(pas * nb + b, total, warm, LR_FLOOR)
+                sched.update(stage=stage, step=pas * nb + b + 1, total=total, warmup=warm, lr_factor=f)
+                for g in opt.param_groups:
+                    g["lr"] = g["base_lr"] * f
+                spec, env, mask, cont, eo, off = (x.to(dev) for x in (spec, env, mask, cont, eo, off))
+                sp, yy = rec_sp[ri].to(dev), rec_y[ri].to(dev)
+                out_ = model(spec, env, mask, cont, eo, rhythm_off=off)
+                loss, parts = stage_loss(model, out_, stage, yy, sp)
+                lv = loss.item()
+                if not math.isfinite(lv):
+                    state["status"] = "diverged"
+                    print(f"stage {stage} pass {pas} batch {b}: non-finite loss; stopping", flush=True)
+                    break
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                opt.step()
+                ema.update(model)
+                for k, v in parts.items():
+                    acc["sums"][k] += float(v.item())
+                acc["n"] += 1
+                acc["groups"] += len(ri)
+                acc["correct"] += int((model.posterior(out_["logits"].detach()).argmax(1) == sp).sum().item())
+                acc["windows"] += int(mask.sum().item())
+                if dev.type == "mps":
+                    peak = max(peak, torch.mps.driver_allocated_memory())
+                state["batch"] = b + 1
+                done_batches += 1
+                if a.smoke and done_batches == SMOKE_WARMUP:
+                    torch.mps.synchronize() if dev.type == "mps" else None
+                    smoke_t = (time.perf_counter(), acc["windows"])
+                if (b + 1) % a.ckpt_every == 0 and b + 1 < nb:
+                    acc["seconds"] += time.perf_counter() - t0
+                    t0 = time.perf_counter()
+                    checkpoint()
+                if a.stop_after and done_batches >= a.stop_after:
+                    return "stopped"
+            if state["status"]:
+                break
+            if dev.type == "mps":
+                torch.mps.synchronize()
+            now = time.perf_counter()
+            acc["seconds"] += now - t0
+            n = max(acc["n"], 1)
+            log = {"stage": stage, "pass": pas, "batches": acc["n"], "lr_last": opt.param_groups[0]["lr"],
+                   **{k: acc["sums"][k] / n for k in LOSS_KEYS if acc["sums"][k] or k in ("loss", "ce")},
+                   "train_top1": acc["correct"] / max(acc["groups"], 1),
+                   "ms_per_window": 1000 * acc["seconds"] / max(acc["windows"], 1)}
+            if a.smoke:
+                t, w0 = smoke_t or (t0, win0)
+                log["ms_per_window_after_warmup"] = 1000 * (now - t) / max(acc["windows"] - w0, 1)
+                log["peak_mps_gb"] = peak / 2 ** 30
+                log["projected_hours"] = {"P=" + ",".join(map(str, PASSES)): sum(PASSES) * math.ceil(
+                    n_train_windows / (W * a.batch_groups)) * W * a.batch_groups * log["ms_per_window_after_warmup"]
+                    / 1000 / 3600}
+            if stage > 1:
+                hist_l1 = state["stage_l1"].setdefault(str(stage), [])
+                hist_l1.append(log["temp_l1"])
+                if len(hist_l1) > 1 and hist_l1[-1] > U2_RISE * min(hist_l1[:-1]):
+                    state["status"] = "unstable"
+                    print(f"stage {stage} pass {pas}: temperature L1 {hist_l1[-1]:.3f} is above {U2_RISE} x "
+                          f"{min(hist_l1[:-1]):.3f}; stopping", flush=True)
+            if not a.no_val and not state["status"]:
+                tv = time.perf_counter()
+                log.update(val_read(ema.model, cache, train_recs, val_recs, records, species, dev, a.workers,
+                                    a.bn_windows, a.seed))
+                log["val_s"] = time.perf_counter() - tv
+            with open(out / "history.jsonl", "a") as fh:
+                fh.write(json.dumps(log) + "\n")
+            print(json.dumps(log), flush=True)
+            if state["status"]:
+                break
+            state.update(batch=0, acc=None, **({"pass": pas + 1} if pas + 1 < P else {"stage": stage + 1, "pass": 0}))
+            save_atomic({"model": model.state_dict(), "ema": ema.model.state_dict(), "info": info,
+                         "stage": stage, "pass": pas}, out / "last.pt")
+            checkpoint()
+            model.train()
+        if state["status"]:
+            break
+    status = state["status"] or "done"
+    if state["status"]:
+        checkpoint()
+    print(f"{status}", flush=True)
+    return status
+
+
+if __name__ == "__main__":
+    main()
