@@ -243,24 +243,45 @@ def fit_b3(train):
 
 # ---------- data ----------
 
+LOCKED_SPLITS = ("exp1_fold1",)       # the development file whose test rows the lock guards
+
+
+def locked_test_ids():
+    """Recordings whose temperature is hidden: the test rows of LOCKED_SPLITS while data/TEST_LOCK
+    exists, else none. Split-scoped because every eligible recording is test in some file."""
+    if not LOCK.exists():
+        return set()
+    return {r["recording_id"] for name in LOCKED_SPLITS
+            for r in csv.DictReader(open(SPLITS / f"{name}.csv")) if r["split"] == "test"}
+
+
 def load_rows():
-    """Eligible records with temperature y, normalised person, leak group and native rate."""
+    """Eligible records with temperature y, normalised person, leak group, native rate, and the
+    place and time fields of the kNN control. While data/TEST_LOCK exists, y is None for every
+    locked test recording, so nothing downstream can read a test temperature by accident."""
     import create_splits as cs
     rows = cs.load_rows()
     groups = cs.leak_groups(rows)
+    hidden = locked_test_ids()
     native = {}
     if (DATA / "decoded.csv").exists():
         native = {d["recording_id"]: d["native_sr"] for d in csv.DictReader(open(DATA / "decoded.csv"))}
     out = {}
     for r in rows:
-        out[r["recording_id"]] = {
-            "recording_id": r["recording_id"], "y": r["temperature_c"],
+        k = r["recording_id"]
+        out[k] = {
+            "recording_id": k, "y": None if k in hidden else r["temperature_c"],
             "species": r["species"], "genus": r["genus"], "family": r["family"],
-            "person": r["person"], "group": groups[r["recording_id"]],
+            "person": r["person"], "group": groups[k],
             "month": r["month"], "country": r["country"], "time": r["time"],
-            "native_sr": native.get(r["recording_id"], ""),
+            "native_sr": native.get(k, ""),
+            "date": r.get("date", ""), "lat": _coord(r.get("lat")), "lon": _coord(r.get("lon")),
         }
     return out
+
+
+def _coord(v):
+    return float(v) if v not in ("", None) else None
 
 
 def song_windows(clips_path=DATA / "clips.csv"):
@@ -291,6 +312,9 @@ def populations(name, rows, windows, evaluating):
     train = [rows[k] for k, s in split.items() if s == "train" and have(k)]
     scored = [r["recording_id"] for r in csv.DictReader(open(SCORED / f"{name}.csv")) if r["split"] == evaluating]
     held = [rows[k] for k in scored if have(k)]
+    if any("y" in r and r["y"] is None for r in train + held):
+        raise SystemExit(f"refused: {name} uses recordings whose temperature {LOCK.name} hides "
+                         f"(test rows of {', '.join(LOCKED_SPLITS)})")
     return train, held
 
 
