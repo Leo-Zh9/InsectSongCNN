@@ -446,3 +446,172 @@ def test_load_for_scoring_uses_ema_and_recomputed_bn(tmp_path, cache):
         assert not torch.allclose(rr, r)
         with pytest.raises(ValueError, match="cont"):
             sc(raw[0], raw[1], raw[2])
+
+
+# ---------- warming twins (thermal consistency experiment) ----------
+
+def _pulse_window(rate_hz, n=1):
+    """Raw group: envelope channel 0 and spectrogram rows 40-50 carry a pulse train at rate_hz."""
+    t_env = np.arange(fl.ENV_T) / fl.ENV_RATE
+    t_spec = (np.arange(fl.SPEC_T) * fl.FRAME_SAMPLES + fl.FRAME0_START) / fl.SR
+    env = np.zeros((fl.W, 8, fl.ENV_T), np.float32)
+    spec = np.zeros((fl.W, 2, fl.N_BINS, fl.SPEC_T), np.float32)
+    env[:n, 0] = 20 * (np.sin(2 * np.pi * rate_hz * t_env) > 0.5)
+    spec[:n, :, 40:50] = 20 * (np.sin(2 * np.pi * (rate_hz / 10) * t_spec) > 0.5)
+    return spec, env
+
+
+def _rate(x, sr, lo, hi):
+    x = x - x.mean()
+    s = np.abs(np.fft.rfft(x, 16 * len(x)))
+    hz = np.fft.rfftfreq(16 * len(x), 1 / sr)
+    m = (hz >= lo) & (hz <= hi)
+    return hz[m][np.argmax(s[m])]
+
+
+def _pair(b=0.02, carrier=0.0035, seed=0):
+    return fl.warm_factors(b, carrier=carrier, rng=np.random.default_rng(seed))
+
+
+def test_warming_speeds_the_song_by_the_applied_factor():
+    spec, env = _pulse_window(40.0)
+    (wf, dtw), _ = _pair()
+    f = wf[0]
+    s2, e2, lcut = fl.warm_group(spec, env, 1, f, 1.0, 0.4, f, 1.0)
+    assert s2.shape == (fl.W, 2, fl.N_BINS, round(fl.SPEC_T / f)) and e2.shape == env.shape
+    assert abs(math.log(f) / 0.02 - dtw) < 1e-9
+    r0 = _rate(env[0, 0], fl.ENV_RATE, 20, 60)
+    r1 = _rate(e2[0, 0, :lcut], fl.ENV_RATE, 20, 60)
+    assert abs(r1 / r0 - f) < 0.005
+    frame_hz = fl.SR / fl.FRAME_SAMPLES
+    assert abs(_rate(s2[0, 0, 45], frame_hz, 2, 6) / _rate(spec[0, 0, 45], frame_hz, 2, 6) - f) < 0.01
+    assert (e2[0, 0, lcut:] == 0).all() and (s2[1:] == 0).all()
+
+
+def test_twins_share_padding_and_top_fill():
+    """The review's two shortcuts: the zero tail of the envelopes and the copied top rows must be identical in
+    extent for the warm and the cool twin of a pair."""
+    rng = np.random.default_rng(3)
+    spec = rng.normal(5, 6, (fl.W, 2, fl.N_BINS, fl.SPEC_T)).astype(np.float32)
+    env = rng.normal(3, 4, (fl.W, 8, fl.ENV_T)).astype(np.float32)
+    (wf, _), (cf, _) = _pair(b=0.0215, carrier=0.0035, seed=5)
+    sw, ew, lw = fl.warm_group(spec, env, 2, *wf[:2], 0.35, *wf[2:])
+    sc, ec, lc = fl.warm_group(spec, env, 2, *cf[:2], 0.35, *cf[2:])
+    assert lw == lc
+    zw = (ew[:2] == 0).all(axis=(0, 1))
+    zc = (ec[:2] == 0).all(axis=(0, 1))
+    assert np.array_equal(np.flatnonzero(zw), np.flatnonzero(zc)) and zw[lw:].all() and not zw[:lw].any()
+    flat_w = [np.allclose(sw[:2, :, r], sw[:2, :, r - 1]) for r in range(100, fl.N_BINS)]
+    flat_c = [np.allclose(sc[:2, :, r], sc[:2, :, r - 1]) for r in range(100, fl.N_BINS)]
+    assert flat_w == flat_c and any(flat_w)
+
+
+def test_pitch_shift_moves_bins():
+    spec = np.zeros((fl.W, 2, fl.N_BINS, fl.SPEC_T), np.float32)
+    spec[0, :, 60] = 30.0
+    env = np.zeros((fl.W, 8, fl.ENV_T), np.float32)
+    up, _, _ = fl.warm_group(spec, env, 1, 1.0, 1.03, 0.4, 1.0, 1.03)
+    down, _, _ = fl.warm_group(spec, env, 1, 1.0, 1 / 1.03, 0.4, 1.0, 1.03)
+    assert np.argmax(up[0, 0, :, 200]) > 60 > np.argmax(down[0, 0, :, 200])
+
+
+def test_noise_does_not_reveal_which_twin_is_warm():
+    """White-noise windows have no song: whatever separates the warm twin from the cool one is an artefact.
+    With each twin low-passed at its own random cut, the best single threshold on level spread or frame-to-frame
+    roughness must guess the warm twin no better than 70% of the time (with one fixed cut it is 98-100%)."""
+    rng = np.random.default_rng(1)
+    f = math.exp(fl.WARM_MAX_LOG)
+    feats = {1: [], 0: []}
+    for k in range(60):
+        spec = rng.normal(5, 6, (fl.W, 2, fl.N_BINS, fl.SPEC_T)).astype(np.float32)
+        env = rng.normal(3, 4, (fl.W, 8, fl.ENV_T)).astype(np.float32)
+        for warm, ff in ((1, f), (0, 1 / f)):
+            cut = np.random.default_rng((k, warm)).uniform(*fl.WARM_CUT)
+            s, e, _ = fl.warm_group(spec, env, 1, ff, 1.0, cut, f, 1.0)
+            x, y = s[0, 0, :, 10:400], e[0, 0, 100:9000]
+            feats[warm].append([x.std(), np.abs(np.diff(x, axis=-1)).mean(), y.std(), np.abs(np.diff(y)).mean()])
+    w, c = np.array(feats[1]), np.array(feats[0])
+    for j in range(4):
+        v = np.concatenate([w[:, j], c[:, j]])
+        lab = np.r_[np.ones(len(w)), np.zeros(len(c))]
+        best = max(max(np.mean((v > t) == lab), np.mean((v <= t) == lab)) for t in v)
+        assert best <= 0.70, (j, best)
+
+
+def test_warm_offset_keeps_the_rhythm_reach_inside_real_samples():
+    for f in (math.exp(fl.WARM_MAX_LOG), 1.02, 1.0, 0.96):
+        T2, lcut = round(fl.SPEC_T / f), min(round(fl.ENV_T / max(f, 1 / f)), fl.ENV_T)
+        for u in (0.0, 0.5, 0.999):
+            o = fl.warm_offset(T2, lcut, u)
+            assert 0 <= o <= T2 - fl.SPEC_CROP
+            assert fl.env_offset(o) + fl.ENV_CROP + fl.WARM_RF <= lcut
+
+
+def test_warm_factors_respect_the_cap_and_round_to_frames():
+    rng = np.random.default_rng(0)
+    for b in (0.0215, 0.0041, 0.007):
+        for _ in range(200):
+            ((fw, cw, fr, cr), dtw), ((fc, cc, fr2, cr2), dtc) = fl.warm_factors(b, carrier=0.0035, rng=rng)
+            assert dtw > 0 > dtc and (fr, cr) == (fr2, cr2)
+            assert abs(fl.SPEC_T / fw - round(fl.SPEC_T / fw)) < 1e-9
+            assert math.log(fw) <= fl.WARM_MAX_LOG + 1e-3 and fl.SPEC_T / fw >= fl.SPEC_CROP
+            assert abs(math.log(fw) / b - dtw) < 1e-9 and abs(math.log(fc) / b - dtc) < 1e-9
+
+
+def test_twin_items_share_draws_and_blanked_bands_stay_zero(cache):
+    ds = fl.TrainGroups(cache)
+    rows = tuple(cache.rec_rows["XC2"])               # 96 kHz: bands 32+ kHz blanked
+    (wf, dtw), (cf, dtc) = _pair()
+    w = ds[(rows, 9, True, 1, wf, dtw)]
+    c = ds[(rows, 9, True, 1, cf, dtc)]
+    assert float(w[-1]) > 0 > float(c[-1])
+    assert not w[3].any() and not c[3].any()          # twins never stitch
+    assert not bool(w[5]) and not bool(c[5])          # rhythm never off for twins
+    blank = (0 - 3.0) / 4.0
+    for x in (w, c):
+        assert (x[1][:3, 6:] == blank).all()
+
+
+def test_processed_ordinary_items_carry_the_twin_marks(cache):
+    ds = fl.TrainGroups(cache, process_p=1.0)
+    plain = fl.TrainGroups(cache)
+    rows = tuple(cache.rec_rows["XC1"][:4])
+    a, b = ds[(rows, 4, True, 0)], plain[(rows, 4, True, 0)]
+    assert not a[3].any()                             # no stitching, like twins
+    env = a[1].numpy() * 4.0 + 3.0                     # back to raw
+    assert (env[:, 0, -50:] == 0).all() and (b[1].numpy()[:, 0, -50:] != (0 - 3.0) / 4.0).any()
+    assert a[0].shape == b[0].shape
+
+
+def test_pairs_leave_main_draws_unchanged_and_recordist_draws(cache):
+    recs = cache.recordings("train")
+    sp = {k: RECS[k][2] for k in recs}
+    wb = {k: 0.01 for k in recs}
+    plain = list(fl.GroupBatches(cache.rec_rows, recs, sp, 5, 2, "recording", 0, 2, 0))
+    paired = list(fl.GroupBatches(cache.rec_rows, recs, sp, 5, 2, "recording", 0, 2, 0, pairs=2, warm_b=wb))
+    for p, q in zip(plain, paired):
+        assert q[:2] == p and len(q) == 6
+        for warm, cool in zip(q[2::2], q[3::2]):
+            assert warm[:4] == cool[:4] and warm[5] > 0 > cool[5] and warm[4][0] > 1 > cool[4][0]
+    persons = {k: ("big" if k in ("XC1", "XC2", "XC3") else "small") for k in recs}
+    s = fl.GroupBatches(cache.rec_rows, recs, sp, 400, 8, "recordist", 0, 2, 0, persons=persons)
+    small = sum(persons[recs[it[3]]] == "small" for b in s for it in b) / 3200
+    w = np.array([3, 1]) ** 0.5
+    assert abs(small - w[1] / w.sum()) < 0.03
+
+
+def test_training_with_twins_runs_and_logs_the_thermal_loss(tmp_path, cache):
+    th = {"within_species": {"fast": {"per_degC": 0.007, "ci": [0.004, 0.009], "n": 100},
+                             "carrier": {"per_degC": 0.0035, "pct_per_degC": 0.35, "ci": [0.0002, 0.01]}},
+          "family": {"fast": {"F1": {"per_degC": 0.02, "ci": [0.01, 0.03], "n": 50}}}}
+    (tmp_path / "thermal.json").write_text(json.dumps(th))
+    args = ["--cache", str(cache.root), "--passes", "1,1,1", "--pass-batches", "2", "--batch-groups", "2",
+            "--workers", "0", "--device", "cpu", "--pretrained", "none", "--no-val", "--out", str(tmp_path / "t"),
+            "--pairs", "1", "--thermal", str(tmp_path / "thermal.json"), "--draws", "recordist",
+            "--dropout", "0.2", "--wd", "0.05", "--process-p", "0.5"]
+    assert tf.main(args, records=records()) == "done"
+    hist = [json.loads(x) for x in (tmp_path / "t" / "history.jsonl").read_text().splitlines()]
+    assert "thermal" not in hist[0] and all("thermal" in h for h in hist[1:])
+    run = json.loads((tmp_path / "t" / "run.json").read_text())
+    assert run["settings"]["warm_table"] == {"overall": 0.007, "F1": 0.02}
+    assert run["settings"]["carrier"] == 0.0035 and run["settings"]["process_p"] == 0.5

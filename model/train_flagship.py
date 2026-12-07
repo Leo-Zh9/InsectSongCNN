@@ -16,6 +16,14 @@ has train windows (batches = ceil(windows / (4 x 8))). Batch 8 groups. AdamW (wd
 1e-4, the rest 1e-3; within each stage, linear warmup over 0.25 pass then cosine to 1/100. EMA 0.999 of the
 weights.
 
+Options for the thermal experiment (all off by default, so the v3 recipe is unchanged): --draws recordist (stages
+2 and 3 draw a recordist with probability proportional to their train recordings ** 0.5, then a recording);
+--dropout and --wd (regularisation); --pairs N (stages 2 and 3 add N warm/cool twin pairs per batch, built by
+flagship.warm_group from the family coefficients of model.thermal; loss THERMAL_W x a band on the true-species
+temperature gap, 0.5 to 1.5 x (dt_w - dt_c); TWIN_CE_W x twin naming, 0 here); --process-p (ordinary items
+processed like an unwarped twin, so the twins' processing is not a twin-only cue). The twins' draws come from
+their own random stream, so a run with --pairs sees the same ordinary batches as one without.
+
 Safeguards: a non-finite loss stops the run ("diverged"); a pass-mean temperature L1 above 1.5 x the lowest
 earlier pass mean of the same stage stops it ("unstable"); nothing else is watched. ckpt.pt every 200 batches and
 at each pass end (model, EMA, optimiser, scheduler position, stage, pass, batch, torch / MPS / numpy / python
@@ -49,7 +57,7 @@ from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches,
 from model.train import species_table
 
 ROOT = Path(__file__).resolve().parents[1]
-CODE = ("model/flagship.py", "model/train_flagship.py", "model/cnn.py")
+CODE = ("model/flagship.py", "model/train_flagship.py", "model/cnn.py", "model/thermal.py", "model/stretch.py")
 PASSES = (4, 4, 10)
 BATCH_GROUPS = 8
 LR_RESNET, LR_REST, WD = 1e-4, 1e-3, 1e-4
@@ -62,7 +70,9 @@ BN_WINDOWS = 2_000
 CKPT_EVERY = 200
 SMOKE_BATCHES, SMOKE_WARMUP = 200, 20
 U2_RISE = 1.5
-LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty")
+LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty", "thermal", "thermal_gap", "ce_twin")
+THERMAL_W, TWIN_CE_W = 1.0, 0.0        # twin naming off: the treatment differs from the control by the band only
+THERMAL_BAND = (0.5, 1.5)               # the warm - cool gap must be 0.5 to 1.5 x the implied 2 dt
 
 
 # ---------- losses ----------
@@ -82,6 +92,18 @@ def stage_loss(model, out, stage, y, sp):
     loss = temp_l1 + true_l1 + ADJ_W * adj_l1 + CE_W[stage] * ce + PEN * pen
     return loss, {"loss": loss, "temp_l1": temp_l1, "temp_true_l1": true_l1, "adj_l1": adj_l1, "ce": ce,
                   "penalty": pen}
+
+
+def thermal_loss(model, out, sp, dt, ce_w):
+    """Twins come in (warm, cool) order with offsets dt_w > 0 > dt_c. The true-species temperature gap between them
+    must lie within THERMAL_BAND x (dt_w - dt_c) (a band, not a point: field coefficients are attenuated by label noise, so
+    the implied size is uncertain); the twins are also named with the true species (tempo-invariant naming)."""
+    t = model.temperature(F.one_hot(sp, model.A.shape[0]).to(out["r"].dtype), out["r"])
+    gap, want = t[0::2] - t[1::2], dt[0::2] - dt[1::2]
+    band = (F.relu(THERMAL_BAND[0] * want - gap) + F.relu(gap - THERMAL_BAND[1] * want)).mean()
+    ce = F.cross_entropy(out["logits"] + model.log_prior, sp, label_smoothing=SMOOTH)
+    loss = THERMAL_W * band + TWIN_CE_W * ce_w * ce
+    return loss, {"thermal": band, "thermal_gap": (gap / want).mean(), "ce_twin": ce}
 
 
 # ---------- EMA and BatchNorm ----------
@@ -169,6 +191,12 @@ def parse(argv=None):
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--smoke", action="store_true", help=f"{SMOKE_BATCHES} batches of stage 3; speed and memory")
     ap.add_argument("--stop-after", type=int, default=0, help="tests: stop (as a crash would) after n batches")
+    ap.add_argument("--draws", choices=("recording", "recordist"), default="recording", help="stages 2 and 3")
+    ap.add_argument("--wd", type=float, default=WD)
+    ap.add_argument("--dropout", type=float, default=0.0)
+    ap.add_argument("--process-p", type=float, default=0.0, help="share of ordinary train items processed like a twin")
+    ap.add_argument("--pairs", type=int, default=0, help="warm/cool twin pairs per batch in stages 2 and 3")
+    ap.add_argument("--thermal", default=str(CACHE / "thermal.json"), help="model.thermal output (with --pairs)")
     a = ap.parse_args(argv)
     a.passes = tuple(int(x) for x in a.passes.split(","))
     if len(a.passes) != 3:
@@ -204,14 +232,22 @@ def main(argv=None, records=None):
     dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
     torch.manual_seed(a.seed)
     pretrained = None if a.pretrained == "none" else a.pretrained
-    model = Flagship(table["fam_of_species"], table["base"], prior, pretrained=pretrained).to(dev)
+    model = Flagship(table["fam_of_species"], table["base"], prior, pretrained=pretrained, dropout=a.dropout).to(dev)
     ema = EMA(model)
-    opt = torch.optim.AdamW(model.param_groups(LR_RESNET, LR_REST, WD))
+    opt = torch.optim.AdamW(model.param_groups(LR_RESNET, LR_REST, a.wd))
+    warm_b, carrier, warm_table = None, 0.0, None
+    if a.pairs:
+        from model import thermal
+        warm_b, carrier, warm_table = thermal.warm_coefficients(json.loads(Path(a.thermal).read_text()), records,
+                                                                 train_recs)
+    persons = {k: records[k]["person"] for k in train_recs}
 
     settings = {"passes": list(a.passes), "batch_groups": a.batch_groups, "pass_batches": nb, "seed": a.seed,
                 "ckpt_every": a.ckpt_every, "bn_windows": a.bn_windows, "val": not a.no_val, "smoke": a.smoke,
                 "pretrained": pretrained and _sha(Path(pretrained).read_bytes()),
-                "lr": [LR_RESNET, LR_REST], "wd": WD, "warmup_pass": WARMUP_PASS, "lr_floor": LR_FLOOR,
+                "lr": [LR_RESNET, LR_REST], "wd": a.wd, "dropout": a.dropout,
+                "draws_23": a.draws, "pairs": a.pairs, "process_p": a.process_p, "warm_table": warm_table, "carrier": carrier,
+                "thermal_w": THERMAL_W, "twin_ce_w": TWIN_CE_W, "thermal_band": THERMAL_BAND, "warmup_pass": WARMUP_PASS, "lr_floor": LR_FLOOR,
                 "smooth": SMOOTH, "adj_w": ADJ_W, "ce_w": CE_W, "penalty": PEN, "ema": EMA_DECAY}
     fp = {"code_sha": code_sha(), "meta_sha": _sha((cache.root / "meta.json").read_bytes()),
           "index_sha": _sha((cache.root / "index.csv").read_bytes()),
@@ -263,7 +299,7 @@ def main(argv=None, records=None):
                              "numpy": np.random.get_state(), "python": random.getstate()},
                      "n_history": n_history()}, path)
 
-    ds = TrainGroups(cache)
+    ds = TrainGroups(cache, process_p=a.process_p)
     done_batches, peak = 0, 0
     smoke_t = None
     model.train()
@@ -278,22 +314,33 @@ def main(argv=None, records=None):
                 state["acc"] = {"sums": {k: 0.0 for k in LOSS_KEYS}, "n": 0, "groups": 0, "correct": 0,
                                 "windows": 0, "seconds": 0.0}
             acc = state["acc"]
+            mode = DRAWS[stage] if stage == 1 else a.draws
+            pairs = a.pairs if stage > 1 else 0
             sampler = GroupBatches(cache.rec_rows, train_recs, {k: records[k]["species"] for k in train_recs},
-                                   nb, a.batch_groups, DRAWS[stage], a.seed, stage, pas, start=start)
+                                   nb, a.batch_groups, mode, a.seed, stage, pas, start=start, persons=persons,
+                                   pairs=pairs, warm_b=warm_b, carrier=carrier)
             dl = DataLoader(ds, batch_sampler=sampler, num_workers=a.workers, prefetch_factor=4 if a.workers else None,
                             multiprocessing_context="spawn" if a.workers else None)
             warm, total = max(1, round(WARMUP_PASS * nb)), P * nb
             t0 = time.perf_counter()
             win0 = acc["windows"]
-            for b, (spec, env, mask, cont, eo, off, ri) in enumerate(dl, start):
+            for b, (spec, env, mask, cont, eo, off, ri, dt) in enumerate(dl, start):
                 f = cosine_factor(pas * nb + b, total, warm, LR_FLOOR)
                 sched.update(stage=stage, step=pas * nb + b + 1, total=total, warmup=warm, lr_factor=f)
                 for g in opt.param_groups:
                     g["lr"] = g["base_lr"] * f
                 spec, env, mask, cont, eo, off = (x.to(dev) for x in (spec, env, mask, cont, eo, off))
-                sp, yy = rec_sp[ri].to(dev), rec_y[ri].to(dev)
-                out_ = model(spec, env, mask, cont, eo, rhythm_off=off)
+                sp_all, yy = rec_sp[ri].to(dev), rec_y[ri].to(dev)
+                out_all = model(spec, env, mask, cont, eo, rhythm_off=off)
+                G = a.batch_groups
+                out_ = {k: v[:G] for k, v in out_all.items()}
+                sp, yy, mask = sp_all[:G], yy[:G], mask[:G]
                 loss, parts = stage_loss(model, out_, stage, yy, sp)
+                if len(ri) > G:
+                    tl, tparts = thermal_loss(model, {k: v[G:] for k, v in out_all.items()}, sp_all[G:],
+                                              dt[G:].to(dev), CE_W[stage])
+                    loss = loss + tl
+                    parts = {**parts, **tparts, "loss": loss}
                 lv = loss.item()
                 if not math.isfinite(lv):
                     state["status"] = "diverged"
@@ -306,7 +353,7 @@ def main(argv=None, records=None):
                 for k, v in parts.items():
                     acc["sums"][k] += float(v.item())
                 acc["n"] += 1
-                acc["groups"] += len(ri)
+                acc["groups"] += len(sp)
                 acc["correct"] += int((model.posterior(out_["logits"].detach()).argmax(1) == sp).sum().item())
                 acc["windows"] += int(mask.sum().item())
                 if dev.type == "mps":
