@@ -28,6 +28,7 @@ Band availability: an octave band counts only if the recording's native rate hol
 (prepare_data.band_top gives top == hi); other bands are blanked to 0 at load (no availability input).
 """
 import csv
+import functools
 import hashlib
 import json
 import math
@@ -67,6 +68,11 @@ RHYTHM_D = RUN_D + TRACES                             # 2396
 # augmentation (train only)
 GAIN_DB, MAX_FMASKS, FMASK_MAX = 6.0, 2, 8
 ULTRA_CUT_P, RHYTHM_OFF_P = 0.3, 0.1
+WARM_MAX_LOG = 0.045                    # |log f| cap: a song made f times faster still fills the 410-frame crop
+WARM_C_MAX = 0.021                      # largest |log pitch factor| (6 °C at 0.35% per °C), for processed items
+WARM_RF = 12                            # env samples the rhythm CNN reads past the crop end
+PROCESS_P = 0.5                         # share of ordinary train items processed like a twin (f = 1)
+WARM_DT = (1.0, 6.0)                    # partner temperature offsets, °C, before the per-family cap
 
 
 def env_offset(o):
@@ -273,8 +279,9 @@ class UltraBranch(nn.Module):
 # ---------- the network ----------
 
 class Flagship(nn.Module):
-    def __init__(self, fam_of_species, base, prior, K=K_READINGS, d=D, pretrained=PRETRAINED):
+    def __init__(self, fam_of_species, base, prior, K=K_READINGS, d=D, pretrained=PRETRAINED, dropout=0.0):
         super().__init__()
+        self.drop = nn.Dropout(dropout)    # on window embeddings and h; 0 in v3
         S, Fm = len(fam_of_species), int(max(fam_of_species)) + 1
         self.resnet = ResNet18(2)
         if pretrained:
@@ -319,14 +326,14 @@ class Flagship(nn.Module):
             rhythm = rhythm * keep[:, None].to(rhythm.dtype)
         eo_w = eo.repeat_interleave(Wn)[flat].tolist()
         ultra = self.ultra(torch.stack([env_v[i, list(ULTRA_CH), o:o + ENV_CROP] for i, o in enumerate(eo_w)]))
-        e = self.embed(torch.cat([sound, rhythm], dim=1))
+        e = self.drop(self.embed(torch.cat([sound, rhythm], dim=1)))
         seq = e.new_zeros(B * Wn, e.shape[1])
         seq[flat] = e
         seq = seq.view(B, Wn, -1) + self.pos[:Wn]
         seq = self.seq(seq, src_key_padding_mask=~mask)
         m = mask.to(seq.dtype)[..., None]
         n = m.sum(dim=1)
-        h = self.out_norm((seq * m).sum(dim=1) / n)
+        h = self.drop(self.out_norm((seq * m).sum(dim=1) / n))
         u = ultra.new_zeros(B * Wn, ultra.shape[1])
         u[flat] = ultra
         u = (u.view(B, Wn, -1) * m).sum(dim=1) / n
@@ -489,18 +496,32 @@ class Groups(Dataset):
     one time shift per group, song gain per group on channel 0, ultrasound cut-off per group, rhythm off per
     group, up to 2 frequency masks per window. Eval items take the centre crop."""
 
-    def __init__(self, cache):
-        self.cache = cache
+    def __init__(self, cache, process_p=0.0):
+        self.cache, self.process_p = cache, process_p
 
     def __len__(self):
         return self.cache.n
 
     def __getitem__(self, item):
-        rows, seed, train = item
+        rows, seed, train = item[:3]
+        warm = item[3] if len(item) > 3 else None
         c, n = self.cache, len(rows)
         raw_s, env, mask, cont = c.raw_group(list(rows))
         rng = np.random.default_rng(seed) if train else None
-        o = int(rng.integers(0, SPEC_T - SPEC_CROP + 1)) if train else CENTRE
+        if warm is None:
+            o = int(rng.integers(0, SPEC_T - SPEC_CROP + 1)) if train else CENTRE
+            prng = np.random.default_rng((seed, 2)) if train else None
+            if train and prng.random() < self.process_p:   # processed like a twin, unwarped, so "processed"
+                fr, cr = math.exp(prng.uniform(0, WARM_MAX_LOG)), math.exp(prng.uniform(0, WARM_C_MAX))
+                raw_s, env, lcut = warm_group(raw_s, env, n, 1.0, 1.0, prng.uniform(*WARM_CUT), fr, cr)
+                cont = np.zeros_like(cont)  # is not a cue that only twins carry
+                o = min(o, warm_offset(SPEC_T, lcut, 1.0))
+        else:                               # a warming twin: same draws as its twin, only f and c differ
+            f, c_, fr, cr = warm
+            cut = np.random.default_rng((seed, int(f > 1))).uniform(*WARM_CUT)   # own draw per twin
+            raw_s, env, lcut = warm_group(raw_s, env, n, f, c_, cut, fr, cr)
+            cont = np.zeros_like(cont)      # no stitching: a stretched window's tail is padding
+            o = warm_offset(raw_s.shape[-1], lcut, rng.random())
         spec = raw_s[:, :, :, o:o + SPEC_CROP].copy()
         off = False
         if train:
@@ -508,7 +529,7 @@ class Groups(Dataset):
             spec[:n, 0] = gain(spec[:n, 0], g)
             if rng.random() < ULTRA_CUT_P:
                 env[:n, list(ULTRA_EDGES[int(rng.choice(list(ULTRA_EDGES)))])] = 0.0
-            off = bool(rng.random() < RHYTHM_OFF_P)
+            off = bool(rng.random() < RHYTHM_OFF_P) and warm is None
         spec[:n] = (spec[:n] - c.spec_mean[:, None, None]) / c.spec_std[:, None, None]
         env[:n] = (env[:n] - c.env_mean[:, None]) / c.env_std[:, None]
         if train:
@@ -519,6 +540,94 @@ class Groups(Dataset):
                     spec[j, :, f0:f0 + w] = 0.0
         return (torch.from_numpy(spec), torch.from_numpy(env), torch.from_numpy(mask), torch.from_numpy(cont),
                 torch.tensor(env_offset(o)), torch.tensor(off))
+
+
+# ---------- warming partners ----------
+
+WARM_CUT = (0.25, 0.45)                 # low-pass, cycles per OUTPUT sample, drawn per twin
+
+
+WARM_PAD = 32                           # reflect padding (input samples) so the FFT's wrap-around stays off the window
+
+
+def _resample_axis(x, size, axis, cut):
+    """Band-limited resampling of one axis to `size` samples by FFT (zero-padded or truncated spectrum, reflect
+    padding against wrap-around), low-passed with a raised-cosine edge from 0.9 to 1.1 x `cut` cycles per OUTPUT
+    sample. Levels (the mean) are kept."""
+    x = np.moveaxis(np.asarray(x, np.float32), axis, -1)
+    n = x.shape[-1]
+    pad = min(WARM_PAD, n - 1)
+    xp = np.pad(x, [(0, 0)] * (x.ndim - 1) + [(pad, pad)], mode="reflect")
+    N = n + 2 * pad
+    M = round(N * size / n)
+    X = np.fft.rfft(xp, axis=-1)
+    k = np.arange(min(X.shape[-1], M // 2 + 1))
+    edge = np.clip((k / M - 0.9 * cut) / (0.2 * cut), 0, 1)
+    gain = (0.5 + 0.5 * np.cos(np.pi * edge)) * (M / N)
+    Y = np.zeros(x.shape[:-1] + (M // 2 + 1,), np.complex64)
+    Y[..., :len(k)] = X[..., :len(k)] * gain
+    y = np.fft.irfft(Y, M, axis=-1)
+    s0 = round(pad * M / N)
+    y = y[..., s0:s0 + size].astype(np.float32)
+    if y.shape[-1] < size:
+        y = np.concatenate([y, np.repeat(y[..., -1:], size - y.shape[-1], axis=-1)], axis=-1)
+    return np.moveaxis(y, -1, axis)
+
+
+def warm_group(raw_s, env, n, f, c, cut, f_ref, c_ref):
+    """A group as if the insect were warmer (f > 1) or cooler (f < 1). Raw (unstandardised) values in and out.
+    - Time: every window resampled so the song runs SPEC_T / round(SPEC_T / f) times faster (the factor actually
+      applied; envelopes by the same factor), low-passed at `cut` cycles per output sample. Speeding a window up
+      also speeds up its background noise, which a network could read as "warm"; each twin draws its own cut
+      (WARM_CUT), whose spread swamps that cue.
+    - Pitch: the frequency axis scaled by c (always resampled, so c = 1 looks the same).
+    - Shared marks: both twins of a pair get the same top-row fill (rows from round(129 / c_ref) copy the row
+      below) and the same zero tail in the envelopes (from round(10,000 / f_ref)), where c_ref and f_ref are the
+      pair's larger factors; so neither padding nor fill tells the warm twin from the cool one.
+    Unavailable bands stay 0. Returns (spec, env, env samples before the tail)."""
+    T2 = round(SPEC_T / f)
+    L2 = round(ENV_T * T2 / SPEC_T)
+    s = np.zeros((raw_s.shape[0], raw_s.shape[1], N_BINS, T2), np.float32)
+    x = _resample_axis(raw_s[:n], T2, 3, cut)
+    nb = round(N_BINS * c)
+    x = _resample_axis(x, nb, 2, 0.45)
+    s[:n] = x[:, :, :N_BINS] if nb >= N_BINS else np.concatenate(
+        [x, np.repeat(x[:, :, -1:], N_BINS - nb, axis=2)], axis=2)
+    top = round(N_BINS / c_ref)
+    if top < N_BINS:
+        s[:n, :, top:] = s[:n, :, top - 1:top]
+    lcut = min(round(ENV_T / f_ref), ENV_T)
+    e = np.zeros_like(env)
+    y = _resample_axis(env[:n], L2, 2, cut)
+    m = min(L2, lcut)
+    e[:n, :, :m] = y[..., :m]
+    for j in range(n):                      # blanked (unavailable) bands stay exactly 0
+        e[j, ~env[j].any(axis=1)] = 0.0
+    return s, e, lcut
+
+
+def warm_offset(T2, lcut, u):
+    """Crop start for a twin of T2 frames whose envelopes are real up to sample lcut, at relative position u in
+    [0, 1): the envelope crop plus the rhythm CNN's reach (WARM_RF) stays inside the real samples."""
+    hi = T2 - SPEC_CROP
+    while hi > 0 and env_offset(hi) + ENV_CROP + WARM_RF > lcut:
+        hi -= 1
+    return int(round(u * max(hi, 0)))
+
+
+def warm_factors(b_family, dt_range=WARM_DT, carrier=0.0, rng=None):
+    """One pair: dt uniform in [lo, min(hi, cap)] (cap keeps |b dt| <= WARM_MAX_LOG). Time factors are rounded to
+    whole spectrogram frames and each twin's offset recomputed from the factor actually applied. Returns
+    ((f_w, c_w, f_ref, c_ref), dt_w), ((f_c, c_c, f_ref, c_ref), dt_c) with dt_w > 0 > dt_c."""
+    lo, hi = dt_range
+    b = max(b_family, 1e-9)
+    hi = max(min(hi, WARM_MAX_LOG / b), lo)
+    dt = min(float(rng.uniform(lo, hi)), WARM_MAX_LOG / b)
+    fw = SPEC_T / round(SPEC_T / math.exp(b * dt))
+    fc = SPEC_T / round(SPEC_T * math.exp(b * dt))
+    cw, cc = math.exp(carrier * dt), math.exp(-carrier * dt)
+    ref = (max(fw, 1 / fc), max(cw, 1 / cc))
+    return ((fw, cw) + ref, math.log(fw) / b), ((fc, cc) + ref, math.log(fc) / b)
 
 
 def group_rows(rows, rng):
@@ -536,16 +645,22 @@ def eval_groups(rows):
 
 class GroupBatches(Sampler):
     """Batches of `groups` groups. "recording": a train recording uniformly; "tempered": a species with
-    probability proportional to (its train recordings) ** 0.5, then one of its recordings uniformly. Each batch
-    item is (rows, seed, True, the recording's position in `recs`). Deterministic in (seed, stage, pass);
+    probability proportional to (its train recordings) ** 0.5, then one of its recordings uniformly; "recordist":
+    a recordist with probability proportional to (their train recordings) ** 0.5, then one of their recordings
+    uniformly (needs `persons`). Each batch item is (rows, seed, True, the recording's position in `recs`).
+    With pairs > 0 (needs warm_b, recording -> family warming coefficient), each batch then gets `pairs` warm
+    and cool twins of extra groups drawn the same way, from a separate random stream so the main draws equal a
+    run without pairs; twin items are (rows, seed, True, i, (f, c, f_ref, c_ref), dt), warm then cool. Deterministic in (seed, stage, pass);
     `start` skips batches already done."""
 
-    def __init__(self, rec_rows, recs, species, n_batches, groups, mode, seed, stage, pas, start=0, power=0.5):
+    def __init__(self, rec_rows, recs, species, n_batches, groups, mode, seed, stage, pas, start=0, power=0.5,
+                 persons=None, pairs=0, warm_b=None, carrier=0.0):
         self.rec_rows, self.recs, self.n_batches, self.groups = rec_rows, recs, n_batches, groups
         self.mode, self.key, self.start = mode, (seed, stage, pas), start
+        self.pairs, self.warm_b, self.carrier = pairs, warm_b, carrier
         by = {}
         for i, k in enumerate(recs):
-            by.setdefault(species[k], []).append(i)
+            by.setdefault(species[k] if mode != "recordist" else persons[k], []).append(i)
         self.sp_recs = [by[s] for s in sorted(by)]
         w = np.array([len(v) for v in self.sp_recs], np.float64) ** power
         self.sp_p = w / w.sum()
@@ -553,18 +668,28 @@ class GroupBatches(Sampler):
     def __len__(self):
         return self.n_batches - self.start
 
+    def _draw(self, rng):
+        if self.mode in ("tempered", "recordist"):
+            cand = self.sp_recs[rng.choice(len(self.sp_recs), p=self.sp_p)]
+            return cand[int(rng.integers(0, len(cand)))]
+        return int(rng.integers(0, len(self.recs)))
+
     def batches(self):
         rng = np.random.default_rng(self.key)
+        prng = np.random.default_rng((*self.key, 1))
         for _ in range(self.n_batches):
             out = []
             for _ in range(self.groups):
-                if self.mode == "tempered":
-                    cand = self.sp_recs[rng.choice(len(self.sp_recs), p=self.sp_p)]
-                    i = cand[int(rng.integers(0, len(cand)))]
-                else:
-                    i = int(rng.integers(0, len(self.recs)))
+                i = self._draw(rng)
                 rows = group_rows(self.rec_rows[self.recs[i]], rng)
                 out.append((tuple(rows), int(rng.integers(0, 2 ** 62)), True, i))
+            for _ in range(self.pairs):
+                i = self._draw(prng)
+                rows = tuple(group_rows(self.rec_rows[self.recs[i]], prng))
+                seed = int(prng.integers(0, 2 ** 62))
+                (wf, dtw), (cf, dtc) = warm_factors(self.warm_b[self.recs[i]], carrier=self.carrier, rng=prng)
+                out.append((rows, seed, True, i, wf, dtw))
+                out.append((rows, seed, True, i, cf, dtc))
             yield out
 
     def __iter__(self):
@@ -574,11 +699,13 @@ class GroupBatches(Sampler):
 
 
 class TrainGroups(Groups):
-    """Groups whose items carry the recording index, returned last."""
+    """Groups whose items carry the recording index and the warming offset (0 for ordinary items), last."""
 
     def __getitem__(self, item):
-        rows, seed, train, i = item
-        return (*super().__getitem__((list(rows), seed, train)), torch.tensor(i))
+        rows, seed, train, i = item[:4]
+        warm, dt = (item[4], item[5]) if len(item) > 4 else (None, 0.0)
+        base = (list(rows), seed, train) + ((warm,) if warm is not None else ())
+        return (*super().__getitem__(base), torch.tensor(i), torch.tensor(dt, dtype=torch.float32))
 
 
 # ---------- BatchNorm statistics and scoring ----------
