@@ -11,6 +11,8 @@ Models (PLAN step 9 and "V1 additions"):
   (species, recordist) cell and different leak groups; loss = L1 on all 32 + lam x L1 of
   (predicted difference - true difference) over the pairs, lam = 1.
 - C: EnvCNN on envelope traces, L1 loss.
+- R: RhythmCNN (CNN v2) on spectrograms, L1 loss. --init-from loads a trained ChirpCNN's listener
+  (its checkpoint's "model" weights) and --init-head a trained RhythmHead; --lr sets the peak rate.
 - Claim 2c controls (--control bg | matched, model A only): A trained on the recordings with
   both song and low-song windows, k matched windows each, low-song (bg) or song (matched);
   early stopping on the val recordings with both kinds, matched the same way.
@@ -62,14 +64,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import baselines, metrics  # noqa: E402
 from model import data as md  # noqa: E402
-from model.cnn import ChirpCNN, EnvCNN, raise_open_files  # noqa: E402
+from model.cnn import ChirpCNN, EnvCNN, RhythmCNN, raise_open_files  # noqa: E402
 
 CONFIG = ROOT / "config.json"
 OUT = ROOT / "data" / ".cache" / "runs"
 LR, LR_MIN, BATCH, PATIENCE, LAM, N_PAIRS = 3e-4, 1e-5, 32, 20, 1.0, 8
 U2_RISE = 1.5
 RERUN_SEED = 100
-KIND = {"A": "spec", "B": "spec", "C": "env"}
+KIND = {"A": "spec", "B": "spec", "C": "env", "R": "spec"}
 CODE = ("model/train.py", "model/data.py", "model/cnn.py", "model/metrics.py", "data/song_rule.py")
 BLOCKING = ("done", "diverged", "unstable")
 RECORD_KEYS = ("recording_id", "y", "species", "genus", "family", "person", "group",
@@ -191,9 +193,9 @@ def flags(history):
 
 # ---------- pieces ----------
 
-def lr_at(e, cap):
-    """Cosine from LR at epoch 0 to LR_MIN at the last epoch (cap - 1); e is 0-based."""
-    return LR_MIN + (LR - LR_MIN) * (1 + math.cos(math.pi * e / max(cap - 1, 1))) / 2
+def lr_at(e, cap, peak=LR):
+    """Cosine from the peak at epoch 0 to LR_MIN at the last epoch (cap - 1); e is 0-based."""
+    return LR_MIN + (peak - LR_MIN) * (1 + math.cos(math.pi * e / max(cap - 1, 1))) / 2
 
 
 def run_name(a):
@@ -257,7 +259,7 @@ def read_history(run):
 def parse(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
-    ap.add_argument("--model", required=True, choices=("A", "B", "C"))
+    ap.add_argument("--model", required=True, choices=("A", "B", "C", "R"))
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--shuffle-labels", action="store_true")
     ap.add_argument("--rerun", action="store_true", help="the one rerun after a diverged or unstable run")
@@ -271,7 +273,12 @@ def parse(argv=None):
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default=None, help="default: mps if available, else cpu")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--lr", type=float, default=LR, help="peak learning rate")
+    ap.add_argument("--init-from", default=None, help="model R: a ChirpCNN checkpoint whose listener to load")
+    ap.add_argument("--init-head", default=None, help="model R: a RhythmHead state dict to start the head from")
     a = ap.parse_args(argv)
+    if (a.init_from or a.init_head) and a.model != "R":
+        ap.error("--init-from and --init-head are for model R")
     if a.epochs is None:
         a.epochs = epoch_cap()
     if a.control and (a.model != "A" or a.shuffle_labels):
@@ -286,7 +293,8 @@ def main(argv=None):
     name = run_name(a)
     run = out / name
     check_start(out, name, a.rerun)
-    formal = not a.max_batches and a.epochs == epoch_cap() and a.patience == PATIENCE
+    formal = (not a.max_batches and a.epochs == epoch_cap() and a.patience == PATIENCE and a.lr == LR
+              and not a.init_from and not a.init_head)
     if not formal and out.resolve() == OUT.resolve():
         raise SystemExit(f"smoke settings (--max-batches, --epochs or --patience) are refused in {OUT}; "
                          "pass another --out")
@@ -330,13 +338,24 @@ def main(argv=None):
 
     dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
     torch.manual_seed(seed)
-    model = (EnvCNN() if a.model == "C" else ChirpCNN()).to(dev)
+    model = {"C": EnvCNN, "R": RhythmCNN}.get(a.model, ChirpCNN)().to(dev)
+    out_layer = model.head.out if a.model == "R" else model.head
     with torch.no_grad():
-        model.head.bias.fill_(float(np.mean([y_train[r["recording_id"]] for r in index.records["train"]])))
-    opt = torch.optim.Adam(model.parameters(), lr=LR)
+        out_layer.bias.fill_(float(np.mean([y_train[r["recording_id"]] for r in index.records["train"]])))
+    if a.init_from:
+        listener = {k: v for k, v in torch.load(a.init_from, map_location="cpu", weights_only=False)["model"].items()
+                    if k.startswith("features.")}
+        missing, unexpected = model.load_state_dict(listener, strict=False)
+        if unexpected or any(not k.startswith("head.") for k in missing):
+            raise SystemExit(f"--init-from does not match the listener: missing {missing}, unexpected {unexpected}")
+    if a.init_head:
+        model.head.load_state_dict(torch.load(a.init_head, map_location="cpu"))
+    model.to(dev)
+    opt = torch.optim.Adam(model.parameters(), lr=a.lr)
 
-    settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": LR, "lr_min": LR_MIN, "batch": BATCH,
-                "lam": LAM if a.model == "B" else None, "max_batches": a.max_batches}
+    settings = {"epochs_cap": a.epochs, "patience": a.patience, "lr": a.lr, "lr_min": LR_MIN, "batch": BATCH,
+                "lam": LAM if a.model == "B" else None, "max_batches": a.max_batches,
+                "init_from": a.init_from and file_sha(a.init_from), "init_head": a.init_head and file_sha(a.init_head)}
     fp = {"code_sha": code_sha(), "inputs_sha": inputs_sha(index, y_train), "records_sha": records_sha(records),
           "clips_sha": file_sha(clips), "split_sha": split_sha(a.split),
           "config_sha": config_sha()}
@@ -370,6 +389,8 @@ def main(argv=None):
         info, fp, formal, settings = old, old["fingerprints"], old["formal"], old["settings"]
     else:
         (run / "history.jsonl").unlink(missing_ok=True)
+        if a.init_from or a.init_head:              # the starting point, before any training
+            info["start_val_species_mae"], info["start_val_pooled_mae"], _ = evaluate(model, val_dl, index, y_true, dev)
         (run / "run.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info), flush=True)
 
@@ -380,7 +401,7 @@ def main(argv=None):
         e = state["epoch"]
         sampler.set_epoch(e)
         for g in opt.param_groups:                      # from the epoch number, so resume gets the same rate
-            g["lr"] = lr_at(e, a.epochs)
+            g["lr"] = lr_at(e, a.epochs, a.lr)
         t0, n, losses = time.perf_counter(), 0, []
         for x, i in train_dl:
             x, y = x.to(dev, non_blocking=True), item_y[i].to(dev)

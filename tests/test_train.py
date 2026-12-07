@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import data as md  # noqa: E402
 from model import train as tr  # noqa: E402
-from model.cnn import ChirpCNN, EnvCNN  # noqa: E402
+from model.cnn import ChirpCNN, EnvCNN, RhythmCNN, RhythmHead  # noqa: E402
 
 
 def rec(k, y, species="A", person="p", group="g"):
@@ -240,6 +240,36 @@ def test_shuffled_labels_permute_train_only(fake):
 def test_network_shapes():
     assert ChirpCNN()(torch.zeros(2, 1, 129, 96)).shape == (2,)
     assert EnvCNN()(torch.zeros(2, 4, 10_000)).shape == (2,)
+    assert RhythmCNN()(torch.zeros(2, 1, 129, 96)).shape == (2,)
+
+
+def test_rhythm_head_reads_autocorrelation_by_hand():
+    torch.manual_seed(0)
+    head = RhythmHead()
+    f = torch.randn(1, 128, 215)
+    seen = {}
+    head.out.register_forward_hook(lambda m, i, o: seen.update(z=i[0]))
+    head(f)
+    h = head.proj(f)[0].detach().numpy()
+    h = h - h.mean(axis=1, keepdims=True)
+    for c, lag in ((0, 1), (5, 40), (15, 107)):
+        want = (h[c, :-lag] * h[c, lag:]).sum() / (h[c] ** 2).sum()
+        assert seen["z"][0, c * 107 + lag - 1].item() == pytest.approx(want, abs=1e-4)
+    assert torch.allclose(seen["z"][0, -128:], f.mean(dim=2)[0])
+
+
+def test_rhythm_head_sees_a_period_far_beyond_the_listener():
+    """A channel that repeats every 20 steps (about 0.47 s) peaks at lag 20, not at 19 or 21."""
+    head = RhythmHead()
+    with torch.no_grad():
+        head.proj.weight.zero_(); head.proj.bias.zero_(); head.proj.weight[0, 0, 0] = 1
+    f = torch.zeros(1, 128, 215)
+    f[0, 0, ::20] = 1
+    seen = {}
+    head.out.register_forward_hook(lambda m, i, o: seen.update(z=i[0]))
+    head(f)
+    ac = seen["z"][0, :107]
+    assert ac[19] > ac[18] and ac[19] > ac[20]
 
 
 # ---------- safeguards (step 10 plan, P1 and P2) ----------
@@ -314,6 +344,48 @@ def test_formal_run_is_done_and_cannot_run_again(runset):
         train()
     with pytest.raises(SystemExit, match="marked done"):
         train("--resume")
+
+
+def test_rhythm_cnn_starts_from_a_trained_listener_and_head(runset, tmp_path):
+    train, out = runset
+    assert train() == "done"
+    head = tmp_path / "head.pt"
+    torch.manual_seed(1)
+    torch.save(RhythmHead().state_dict(), head)
+    a_ck = out / "toy_A_s0" / "last.pt"
+    assert train("--init-from", str(a_ck), "--init-head", str(head), "--lr", "1e-4", model="R") == "smoke"
+    info = json.loads((out / "toy_R_s0" / "run.json").read_text())
+    assert not info["formal"] and info["settings"]["lr"] == 1e-4
+    assert info["settings"]["init_from"] == tr.file_sha(a_ck) and info["settings"]["init_head"] == tr.file_sha(head)
+    assert np.isfinite(info["start_val_species_mae"])
+    h = [json.loads(x) for x in (out / "toy_R_s0" / "history.jsonl").read_text().splitlines()]
+    assert h[0]["lr"] == pytest.approx(1e-4) and h[-1]["lr"] == pytest.approx(1e-5)
+
+
+def test_rhythm_start_reproduces_the_loaded_weights(runset, tmp_path):
+    """Loading takes the listener by name and the whole head: the started model equals one built by hand."""
+    train, out = runset
+    assert train() == "done"
+    a = torch.load(out / "toy_A_s0" / "last.pt", weights_only=False)["model"]
+    torch.manual_seed(2)
+    hd = RhythmHead().state_dict()
+    m = RhythmCNN()
+    m.load_state_dict({**{k: v for k, v in a.items() if k.startswith("features.")}, **{"head." + k: v for k, v in hd.items()}})
+    m.eval()
+    x = torch.randn(3, 1, 129, 16)
+    ref = m(x)
+    m2 = RhythmCNN()
+    missing, unexpected = m2.load_state_dict({k: v for k, v in a.items() if k.startswith("features.")}, strict=False)
+    assert not unexpected and all(k.startswith("head.") for k in missing)
+    m2.head.load_state_dict(hd)
+    m2.eval()
+    assert torch.allclose(m2(x), ref)
+
+
+def test_init_options_are_for_model_r_only(runset):
+    train, _ = runset
+    with pytest.raises(SystemExit):
+        train("--init-from", "x.pt")
 
 
 def test_lr_follows_the_cosine_schedule(runset):
