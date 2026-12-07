@@ -371,3 +371,16 @@ def test_no_skill_model_rarely_beats_an_equal_one_on_six_units():
         rows = cell_rows(6, skill=0.0, seed=seed)
         passes += ev.decide(rows, "N", "M", "person", {"value": 0.0, "ci": [-1.0, 1.0]})["below_zero"]
     assert passes / 400 <= 0.03
+
+
+def test_predict_loads_the_last_pass_unless_best_is_asked(tmp_path):
+    import torch
+    from model import evaluate as ev
+    torch.save({"model": {"w": torch.tensor([1.0])}, "opt": {}}, tmp_path / "last.pt")
+    torch.save({"model": {"w": torch.tensor([2.0])}, "mean": np.zeros(3), "std": np.ones(3)}, tmp_path / "best.pt")
+    np.savez(tmp_path / "norm.npz", mean=np.full(3, 5.0), std=np.full(3, 6.0))
+    w, mean, std = ev.load_weights(tmp_path)
+    assert float(w["w"]) == 1.0 and mean[0] == 5.0 and std[0] == 6.0
+    assert float(ev.load_weights(tmp_path, "best")[0]["w"]) == 2.0
+    import inspect
+    assert inspect.signature(ev.predict).parameters["checkpoint"].default == "last"

@@ -246,3 +246,110 @@ def test_repo_lock_is_in_place():
     if not (ROOT / "data" / "TEST_LOCK").exists():
         pytest.skip("lock removed at unlock")
     assert (ROOT / "data" / "TEST_LOCK").read_text().strip()
+
+
+def _fake_split(tmp_path, monkeypatch, locked):
+    """A tiny records set (t1 test, v1 val, a train) behind a temp split file and lock."""
+    import create_splits as cs
+    rows = [{"recording_id": k, "temperature_c": t, "species": "Sp a", "genus": "Sp", "family": "F1",
+             "person": "p1", "month": "7", "country": "IT", "time": "22:00", "date": "2020-07-01",
+             "lat": "45.0", "lon": "9.0"} for k, t in (("t1", 31.0), ("v1", 22.0), ("a", 18.0))]
+    monkeypatch.setattr(cs, "load_rows", lambda: [dict(r) for r in rows])
+    monkeypatch.setattr(cs, "leak_groups", lambda rs: {r["recording_id"]: r["recording_id"] for r in rs})
+    splits = tmp_path / "splits"
+    (splits / "scored").mkdir(parents=True)
+    for path in (splits / "exp1_fold1.csv", splits / "scored" / "exp1_fold1.csv"):
+        path.write_text("recording_id,split,drop_reason\nt1,test,\nv1,val,\na,train,\n")
+    monkeypatch.setattr(bl, "SPLITS", splits)
+    monkeypatch.setattr(bl, "SCORED", splits / "scored")
+    lock = tmp_path / "TEST_LOCK"
+    if locked:
+        lock.write_text("locked")
+    monkeypatch.setattr(bl, "LOCK", lock)
+
+
+def test_locked_test_temperatures_are_blank_and_unlocked_ones_are_back(tmp_path, monkeypatch):
+    _fake_split(tmp_path, monkeypatch, locked=True)
+    rows = bl.load_rows()
+    assert rows["t1"]["y"] is None
+    assert (rows["v1"]["y"], rows["a"]["y"]) == (22.0, 18.0)
+    assert (rows["a"]["lat"], rows["a"]["date"]) == (45.0, "2020-07-01")
+    with pytest.raises(TypeError):
+        rows["t1"]["y"] + 0.0                                   # unreadable, not a silent number
+    with pytest.raises(SystemExit, match="refused"):            # a file whose val holds a hidden row
+        bl.populations("exp1_fold1", {k: dict(v, y=None) for k, v in rows.items()}, {"a": [1], "v1": [1]}, "val")
+    bl.LOCK.unlink()
+    assert bl.load_rows()["t1"]["y"] == 31.0
+
+
+def test_repo_test_temperatures_are_unreadable_under_the_lock():
+    """On the real records: while data/TEST_LOCK exists, every exp1_fold1 test recording loads
+    with y None, and train and val keep their temperatures."""
+    if not bl.LOCK.exists():
+        pytest.skip("lock removed at unlock")
+    import csv
+    split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(bl.SPLITS / "exp1_fold1.csv"))}
+    rows = bl.load_rows()
+    test = [k for k, s in split.items() if s == "test" and k in rows]
+    assert test and all(rows[k]["y"] is None for k in test)
+    assert all(isinstance(rows[k]["y"], float) for k, s in split.items() if s in ("train", "val") and k in rows)
+
+
+# ---------- within-species slope, across-outing partial, kNN control ----------
+
+def test_within_species_slope_centres_each_species_and_skips_small_ones():
+    rows = [dict(rec(i, y, species=s), M=0.5 * y + off) for i, (y, s, off) in enumerate(
+        [(10, "A", 0), (20, "A", 0), (30, "A", 0), (40, "B", 50), (50, "B", 50), (60, "B", 50),
+         (0, "C", 99), (99, "C", -99)])]                       # C has 2 rows: skipped
+    assert metrics.within_species_slope(rows, "M") == pytest.approx(0.5)
+
+
+def test_across_outing_partial_is_the_textbook_partial_for_any_control():
+    rng = np.random.default_rng(0)
+    rows = []
+    for i in range(300):
+        y = rng.normal(25, 4)
+        z = y + rng.normal(0, 3)
+        rows.append(dict(rec(i, y, species=f"S{i % 10}", person=f"p{i % 30}"), date=f"2020-07-{i % 28 + 1:02d}",
+                         M=y + rng.normal(0, 4) + 0.5 * z, KNN=z, B3=-z))
+    a = metrics.outing_points(rows, "M", "KNN")
+    r = np.corrcoef(a.T)
+    textbook = (r[0, 1] - r[0, 2] * r[1, 2]) / math.sqrt((1 - r[0, 2] ** 2) * (1 - r[1, 2] ** 2))
+    got = metrics.across_outing(rows, "M")
+    assert got["partial"] == pytest.approx(textbook)
+    assert got["corr"] == pytest.approx(r[0, 1])
+    assert metrics.across_outing(rows, "M", "B3")["partial"] == pytest.approx(textbook)   # the old control stays
+    assert got["partial"] < got["corr"]
+
+
+def test_outings_are_person_and_date_and_need_two_per_species():
+    rows = [dict(rec(i, y, species="A", person=p), date=d, M=y, KNN=0.0)
+            for i, (y, p, d) in enumerate([(10, "p1", "d1"), (12, "p1", "d1"), (20, "p1", "d2"), (30, "p2", "d1")])]
+    rows.append(dict(rec(9, 50, species="B"), date="d1", M=50, KNN=0.0))        # one outing: no point
+    a = metrics.outing_points(rows, "M", "KNN")
+    assert sorted(a[:, 0]) == pytest.approx(sorted(np.array([11, 20, 30]) - np.mean([11, 20, 30])))
+
+
+def test_knn_control_uses_place_season_and_hour():
+    near = dict(rec(1, 30.0, time="22:00"), lat=45.0, lon=9.0, date="2020-07-01")
+    far = dict(rec(2, 10.0, time="22:00"), lat=60.0, lon=25.0, date="2020-07-01")
+    winter = dict(rec(3, 0.0, time="22:00"), lat=45.0, lon=9.0, date="2020-01-01")
+    q = dict(rec(4, 0.0, time="21:00"), lat=45.1, lon=9.1, date="2021-07-03")
+    assert metrics.fit_knn([near, far, winter], k=1)([q])[0] == 30.0
+    assert metrics.fit_knn([near, far, winter], k=2)([q])[0] == 20.0          # summer far beats winter near
+    missing = dict(q, lat=None, lon=None, date="", time="")
+    assert np.isfinite(metrics.fit_knn([near, far], k=1)([missing])[0])
+
+
+def test_knn_tuning_never_lets_a_recordist_see_itself():
+    train = [dict(rec(i, 10.0 if p == "a" else 30.0, person=p), lat=45.0, lon=9.0, date="2020-07-01")
+             for i, p in enumerate("aaaabbbb")]
+    k, w, table = metrics.tune_knn(train, grid=((1,), (metrics.KNN_W,)))
+    assert table == [(1, metrics.KNN_W, 20.0)]
+
+
+def test_a_species_constant_prediction_has_no_across_outing_correlation():
+    rows = [dict(rec(i, 20 + i, species=f"S{i % 3}", person=f"p{i}"), date="d", M=0.1 * (i % 3) + 1e-15 * i,
+                 KNN=float(i)) for i in range(30)]
+    got = metrics.across_outing(rows, "M")
+    assert math.isnan(got["corr"]) and math.isnan(got["partial"])

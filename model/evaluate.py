@@ -1,10 +1,11 @@
 """Step 10: evaluation, built to research_notes STEP10_PLAN.md (approved by Leo 2 Dec).
 
-    uv run python model/evaluate.py predict --run data/.cache/runs/exp1_fold1_A_s0 --eval val [--stretch gate|full] [--probe]
+    uv run python model/evaluate.py predict --run data/.cache/runs/exp1_fold1_A_s0 --eval val [--stretch gate|full] [--probe] [--checkpoint last|best]
     uv run python model/evaluate.py report --eval val [--runs DIR] [--smoke]
     uv run python model/evaluate.py lists          # at 7.8: both-lists and the judged families
 
-predict scores one run's windows under every needed condition and writes <run>/pred_<eval>.csv.
+predict scores one run's windows under every needed condition and writes <run>/pred_<eval>.csv,
+from last.pt (the last pass) unless --checkpoint best is given.
 report joins those with baselines.py's predictions and writes data/.cache/eval/<eval>/
 tables.json, claims.json, exploratory.json and within_species.csv. --eval test is refused
 while data/TEST_LOCK exists.
@@ -162,15 +163,31 @@ def conditions(model, mode):
     return c
 
 
-def predict(run, part, mode=None, probe=False, device=None, batch=64):
+CHECKPOINTS = ("last", "best")
+
+
+def load_weights(run, checkpoint="last"):
+    """(state dict, mean, std). The default is last.pt, the last pass as trained (the v2 rule:
+    last pass only); best.pt was picked on val and stays available only for old comparisons."""
+    if checkpoint not in CHECKPOINTS:
+        raise ValueError(f"checkpoint must be one of {CHECKPOINTS}")
+    if checkpoint == "best":
+        ck = torch.load(run / "best.pt", map_location="cpu", weights_only=False)
+        return ck["model"], ck["mean"], ck["std"]
+    ck = torch.load(run / "last.pt", map_location="cpu", weights_only=False)
+    z = np.load(run / "norm.npz")
+    return ck["model"], z["mean"], z["std"]
+
+
+def predict(run, part, mode=None, probe=False, device=None, batch=64, checkpoint="last"):
     baselines.check_lock(part)
     info = json.loads((run / "run.json").read_text())
     dev = torch.device(device or ("mps" if torch.backends.mps.is_available() else "cpu"))
-    ck = torch.load(run / "best.pt", map_location="cpu", weights_only=False)
+    weights, mean, std = load_weights(run, checkpoint)
     model = EnvCNN() if info["model"] == "C" else ChirpCNN()
-    model.load_state_dict(ck["model"])
+    model.load_state_dict(weights)
     model.to(dev).eval()
-    mean, std = ck["mean"][:, None], ck["std"][:, None]
+    mean, std = mean[:, None], std[:, None]
     kind = train.KIND[info["model"]]
     records = baselines.load_rows()
     wins = md.clip_windows(run / "clips.csv")
@@ -200,7 +217,8 @@ def predict(run, part, mode=None, probe=False, device=None, batch=64):
         w.writerows(rows)
     (run / f"pred_{part}.json").write_text(json.dumps(
         {"run": info["run"], "eval": part, "stretch": mode, "probe": probe, "n_windows": len(jobs),
-         "conditions": [c for c, _ in conditions(info["model"], mode)], "fingerprints": info["fingerprints"]},
+         "conditions": [c for c, _ in conditions(info["model"], mode)], "checkpoint": checkpoint,
+         "fingerprints": info["fingerprints"]},
         indent=1))
     return len(rows)
 
@@ -863,6 +881,7 @@ def main(argv=None):
     p.add_argument("--stretch", choices=("gate", "full"), default=None)
     p.add_argument("--probe", action="store_true")
     p.add_argument("--device", default=None)
+    p.add_argument("--checkpoint", choices=CHECKPOINTS, default="last")
     r = sub.add_parser("report")
     r.add_argument("--eval", default="val", choices=("val", "test"))
     r.add_argument("--runs", default=str(train.OUT))
@@ -871,7 +890,8 @@ def main(argv=None):
     sub.add_parser("lists")
     a = ap.parse_args(argv)
     if a.cmd == "predict":
-        print(predict(Path(a.run), a.eval, a.stretch, a.probe, a.device), "predictions written")
+        print(predict(Path(a.run), a.eval, a.stretch, a.probe, a.device, checkpoint=a.checkpoint),
+              "predictions written")
     elif a.cmd == "report":
         res = report(a.eval, a.runs, a.smoke, a.boot)
         print(json.dumps(res["claims"]["experiments"], indent=1))
