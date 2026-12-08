@@ -24,6 +24,7 @@ freedom: 2.36 for 95%, 4.03 for 99.5% at 8 blocks):
   R = |w_s s + w_t t + w_p p| / (w_s|s| + w_t|t| + w_p|p|) (description only);
 - per-batch conflict share (cosine of s and t below 0), description only.
 The reading rules are applied in code (read_component, read_chain, combine) and written with the numbers.
+--rederive FILE re-applies the rules to a saved JSON on CPU in seconds (no network, no batches).
 """
 import argparse
 import hashlib
@@ -194,6 +195,8 @@ def read_chain(reads, chain=CHAIN):
         out["outcome"] = "gradients uninformative at this checkpoint"
     elif confirmed and confirmed[0] == 0:
         out["outcome"] = "no shared early part indicated"
+        out["split_range"] = {"last_shared_from": None, "last_shared_to": None, "lo": -1, "hi": -1,
+                              "first_conflict": chain[0]}
     elif confirmed:
         first = confirmed[0]
         coop = [i for i in range(first) if st[i] == "cooperates"]
@@ -201,29 +204,35 @@ def read_chain(reads, chain=CHAIN):
         out["outcome"] = "split range named"
         out["split_range"] = {"last_shared_from": chain[lo] if lo >= 0 else None, "last_shared_to": chain[first - 1],
                               "lo": lo, "hi": first - 1, "first_conflict": chain[first]}
-    else:
+    elif all(s in ("cooperates", "uninformative") for s in st) and not isolated:
         out["outcome"] = "no split point indicated"
+    else:
+        unresolved = [c for c, s in zip(chain, st) if s == "unresolved"]
+        out["outcome"] = f"no confirmed split (unresolved: {', '.join(unresolved) or 'none'}; " \
+                         f"isolated: {', '.join(isolated) or 'none'})"
     return out
 
 
 def combine(chain_reads):
-    """checkpoint -> read_chain output. Gradients name a split range only where every informative checkpoint
-    names one and the ranges overlap (the overlap is carried); otherwise both are reported and none named."""
-    blind = "gradients uninformative at this checkpoint"
-    informative = {k: v for k, v in chain_reads.items() if v["outcome"] != blind}
-    if not informative:
-        return {"outcome": "gradients uninformative", "split_range": None, "informative_checkpoints": []}
-    ranges = [v["split_range"] for v in informative.values()]
-    if any(r is None for r in ranges):
-        return {"outcome": "no split range named", "split_range": None,
-                "informative_checkpoints": sorted(informative),
-                "per_checkpoint": {k: v["outcome"] for k, v in informative.items()}}
-    lo, hi = max(r["lo"] for r in ranges), min(r["hi"] for r in ranges)
+    """checkpoint -> read_chain output. A checkpoint names a range ("split range named", or "no shared early part
+    indicated" as the range -1..-1) or vetoes ("no split point indicated"); "no confirmed split" and
+    "uninformative" do neither. Gradients name a range only if at least one checkpoint names one, none vetoes,
+    and all named ranges overlap (the overlap is carried); otherwise every checkpoint's read is reported and
+    none is named."""
+    per = {k: v["outcome"] for k, v in chain_reads.items()}
+    named = {k: v["split_range"] for k, v in chain_reads.items() if v["split_range"] is not None}
+    vetoes = sorted(k for k, o in per.items() if o == "no split point indicated")
+    base = {"per_checkpoint": per, "named_by": sorted(named), "vetoed_by": vetoes, "split_range": None}
+    if vetoes:
+        return {**base, "outcome": "no split range named (a checkpoint indicates no split point)"}
+    if not named:
+        blind = all(o == "gradients uninformative at this checkpoint" for o in per.values())
+        return {**base, "outcome": "gradients uninformative" if blind else "no confirmed split"}
+    lo, hi = max(r["lo"] for r in named.values()), min(r["hi"] for r in named.values())
     if lo > hi:
-        return {"outcome": "ranges do not overlap: none named", "split_range": None,
-                "informative_checkpoints": sorted(informative),
-                "ranges": {k: v["split_range"] for k, v in informative.items()}}
-    return {"outcome": "split range named", "informative_checkpoints": sorted(informative),
+        return {**base, "outcome": "ranges do not overlap: none named", "ranges": named}
+    outcome = "no shared early part indicated" if hi == -1 else "split range named"
+    return {**base, "outcome": outcome,
             "split_range": {"lo": lo, "hi": hi, "last_shared_from": CHAIN[lo] if lo >= 0 else None,
                             "last_shared_to": CHAIN[hi] if hi >= 0 else None}}
 
@@ -330,6 +339,21 @@ def run_checkpoint(name, folder, cache, train_recs, records, dev, n_batches, n_b
             "reweighting_components": reweighting(res, reads)}
 
 
+def rederive(saved):
+    """Re-apply the reading rules to a saved run (its per-component statistics), with no network: every read,
+    chain outcome, rhythm read, reweighting list and the combined outcome are recomputed in place."""
+    for ck in saved["checkpoints"].values():
+        comp = ck["components"]
+        reads = {c: read_component(comp[c]) for c in comp}
+        for c in comp:
+            comp[c]["read"] = reads[c]
+        ck["chain"] = read_chain(reads)
+        ck["rhythm"] = reads["rhythm"]
+        ck["reweighting_components"] = reweighting(comp, reads)
+    saved["combined"] = combine({k: v["chain"] for k, v in saved["checkpoints"].items()})
+    return saved
+
+
 def main(argv=None, records=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--runs", nargs="*", default=[f"{k}={v}" for k, v in RUNS.items()], help="NAME=FOLDER")
@@ -338,9 +362,19 @@ def main(argv=None, records=None):
     ap.add_argument("--blocks", type=int, default=BLOCKS)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--rederive", default=None,
+                    help="a saved diag_gradients JSON: re-apply the reading rules to it (CPU, seconds), write --out")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     baselines.check_lock("val")
+    if a.rederive:
+        saved = rederive(json.loads(Path(a.rederive).read_text()))
+        saved["rederived_from"] = a.rederive
+        Path(a.out).write_text(json.dumps(saved, indent=1))
+        for k, v in saved["checkpoints"].items():
+            print(f"{k}: {v['chain']['outcome']}", flush=True)
+        print(f"combined: {saved['combined']['outcome']}; written {a.out}", flush=True)
+        return saved
     if a.batches % a.blocks or a.blocks < 3:
         raise SystemExit("--batches must be a multiple of --blocks, and --blocks at least 3")
     if records is None:

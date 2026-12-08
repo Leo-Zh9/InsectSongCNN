@@ -102,9 +102,18 @@ def test_gap_status():
     assert dp.gap_status([-0.01, 0.015], 0.02) == "no gap"
     assert dp.gap_status([0.005, 0.015], 0.02) == "no gap"            # within the margin wins
     assert dp.gap_status([0.01, 0.08], 0.02) == "gap"
-    assert dp.gap_status([-0.3, -0.12], 0.10) == "gap"
     assert dp.gap_status([-0.05, 0.3], 0.10) == "unresolved"          # includes zero but also the margin
+    assert dp.gap_status([-0.4, 0.05], 0.10) == "no gap"              # one-sided: a large v3 advantage is no gap
     assert dp.gap_status(None, 0.1) == "unresolved"
+
+
+def test_a_reverse_range_reads_no_gap():
+    # naming minus v3 wholly below zero: v3 better (species) or naming's features better (temperature)
+    assert dp.gap_status([-0.3, -0.12], 0.10) == "no gap (reverse)"
+    assert dp.no_gap(dp.gap_status([-0.3, -0.12], 0.10))
+    out = dp.read_species_chain(dict(zip(dp.POINTS, ["no gap (reverse)", "no gap", "no gap (reverse)", "gap",
+                                                     "gap", "gap", "gap"])))
+    assert out["split_range"]["last_clean_point"] == "S3"               # reverse counts as clean
 
 
 G, NG, UN = "gap", "no gap", "unresolved"
@@ -123,10 +132,20 @@ def test_species_chain_rules():
     out = dp.read_species_chain(chain(NG, NG, NG, NG, G, G, G))       # gap at projection: pools may still be shared
     assert out["split_range"]["last_shared_to"] == "sound_pools"
     assert dp.read_species_chain(chain(G, G, G, G, G, G, G))["outcome"].startswith("gap at stage 1")
-    assert dp.read_species_chain(chain(NG, UN, UN, NG, NG, UN, NG))["outcome"] == "no split point indicated"
+    assert dp.read_species_chain(chain(NG, NG, NG, NG, NG, NG, NG))["outcome"] == "no split point indicated"
     assert dp.read_species_chain(chain(UN, UN, UN, UN, NG, NG, G))["outcome"] == "probes uninformative"
     r = dp.read_species_chain(chain(UN, G, G, G, G, G, G))["split_range"]
     assert r["lo"] == -1 and r["last_shared_to"] == "layer1"
+
+
+def test_unresolved_points_without_a_gap_read_no_confirmed_split():
+    out = dp.read_species_chain(chain(NG, UN, UN, NG, NG, UN, NG))
+    assert out["outcome"].startswith("no confirmed split") and out["split_range"] is None
+    assert "S2" in out["outcome"] and "T0" in out["outcome"]
+
+
+def test_sound_pools_lower_end_reads_at_s4():
+    assert dp.read_point(dp.dg.CHAIN.index("sound_pools")) == "S4"
 
 
 def test_read_point_is_the_first_probe_point_at_or_after_the_lower_end():
@@ -134,7 +153,7 @@ def test_read_point_is_the_first_probe_point_at_or_after_the_lower_end():
     assert dp.read_point(-1) == "S1"
     assert dp.read_point(idx("stem")) == "S1"
     assert dp.read_point(idx("layer2")) == "S2"
-    assert dp.read_point(idx("sound_pools")) == "projection"
+    assert dp.read_point(idx("projection")) == "projection"
     assert dp.read_point(idx("transformer1")) == "h"
 
 
@@ -169,7 +188,11 @@ def test_capture_gives_every_point_at_the_planned_width_and_h_matches_the_networ
     assert keys == sorted(groups)
     want = {"S1": 4224, "S2": 4352, "S3": 4608, "S4": 5120, "rhythm": 16 * 140 + 140 + 16,
             "projection": 512, "T0": 512, "h": 512}
+    glog, grec = feats.pop(dp.GROUP_LOGITS), feats.pop(dp.GROUP_REC)
     assert {k: v.shape[1] for k, v in feats.items()} == want
+    assert len(glog) == sum(len(g) for g in groups.values()) == len(grec)
+    for i in range(len(keys)):                                         # recording logits = mean of its groups'
+        assert np.allclose(glog[grec == i].mean(0), logits[i], atol=1e-5)
     i = keys.index("XC1")
     hs, ls, s1 = [], [], []
     with torch.no_grad():
@@ -254,10 +277,21 @@ def test_end_to_end_on_tiny_caches(tmp_path, monkeypatch):
     assert t["read_points"][-1] == "h" and t["split_source"] in ("species probes", "gradients")
     if t["split_source"] == "gradients":
         assert t["read_points"][0] == "S2"                              # lower end layer2 -> S2
-    assert "outcome" in saved["calibration"] and saved["calibration"]["v3"]["tau_nll_best_by_fold"]
+    cal = saved["calibration"]
+    assert cal["v3"]["tau_nll_best_by_fold"] and cal["rule_level"] == "group"
+    assert set(cal["levels"]) == {"recording", "group"}
+    assert "entropy_group_recordist" in cal["table"]["v3"]
     assert (tmp_path / "diag" / "v3_eco.npz").exists()
     again = dp.main(argv + ["--reuse"], records=recs)                    # CPU part from saved features
-    assert again["species"]["read"] == out["species"]["read"]
+    assert again["species"]["read"] == out["species"]["read"] and again["calibration"]["rule_level"] == "group"
+    for name in ("v3", "naming"):                                        # features saved before group logits were kept
+        path = tmp_path / "diag" / f"{name}_eco.npz"
+        z = dict(np.load(path))
+        np.savez(path, **{k: v for k, v in z.items() if k not in (dp.GROUP_LOGITS, dp.GROUP_REC)})
+    old = dp.main(argv + ["--reuse"], records=recs)
+    assert old["calibration"]["rule_level"] == "recording" and "group" not in old["calibration"]["levels"]
+    with pytest.raises(SystemExit, match="joint run first"):
+        dp.main(["--runs", f"naming={tmp_path / 'nrun'}", f"v3={tmp_path / 'v3run'}"] + argv[3:], records=recs)
     leaky = dict(recs)
     leaky["XV0"] = dict(leaky["XV0"], person="t1")                       # a val recordist who also recorded train
     with pytest.raises(SystemExit, match="recordists"):

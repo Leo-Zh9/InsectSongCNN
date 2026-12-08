@@ -149,9 +149,27 @@ def test_uninformative_counts_as_unresolved_and_widens_the_range():
 
 def test_a_lone_95_conflict_is_isolated_and_a_995_one_counts():
     out = dg.read_chain(reads([C, C, C, K, C, C, C, C, C]))
-    assert out["outcome"] == "no split point indicated" and out["isolated_unconfirmed"] == ["layer3"]
+    assert out["outcome"].startswith("no confirmed split") and out["isolated_unconfirmed"] == ["layer3"]
+    assert out["split_range"] is None
     out = dg.read_chain(reads([C, C, C, K, C, C, C, C, C], strong=("layer3",)))
     assert out["outcome"] == "split range named" and out["split_range"]["hi"] == 2
+
+
+def test_mixed_cooperate_and_unresolved_reads_no_confirmed_split():
+    out = dg.read_chain(reads([C, U, C, U, C, C, U, C, C]))
+    assert out["outcome"] == "no confirmed split (unresolved: layer1, layer3, projection; isolated: none)"
+    assert dg.read_chain(reads([C, N, C, N, C, C, N, C, C]))["outcome"] == "no split point indicated"
+
+
+def test_a_no_confirmed_split_checkpoint_does_not_veto():
+    a = dg.read_chain(reads([C, C, U, K, K, C, C, C, C]))                  # names lo 1, hi 2
+    mixed = dg.read_chain(reads([C, U, C, U, C, C, U, C, C]))
+    out = dg.combine({"v3": a, "frozen": mixed})
+    assert out["outcome"] == "split range named" and (out["split_range"]["lo"], out["split_range"]["hi"]) == (1, 2)
+    assert dg.combine({"v3": mixed, "frozen": mixed})["outcome"] == "no confirmed split"
+    stem = dg.read_chain(reads([K, K, C, C, C, C, C, C, C]))
+    assert dg.combine({"v3": stem, "frozen": mixed})["outcome"] == "no shared early part indicated"
+    assert dg.combine({"v3": stem, "frozen": a})["split_range"] is None     # -1..-1 vs 1..2: no overlap
 
 
 def test_stem_conflict_mostly_unresolved_and_all_cooperate():
@@ -190,6 +208,9 @@ def test_end_to_end_on_a_tiny_run(tmp_path):
         assert c["read"]["status"] in ("cooperates", "conflicts", "unresolved", "uninformative")
         assert set(c["signal"]) == {"s", "t", "p"} and "ci99.5" in c["cos_st"]
     assert saved["combined"]["outcome"] and out["settings"]["t95"] == pytest.approx(dg.t_mult(3, 0.95))
+    re = dg.main(["--rederive", str(tmp_path / "g.json"), "--out", str(tmp_path / "r.json")])
+    assert re["combined"] == saved["combined"]
+    assert re["checkpoints"]["tiny"]["chain"] == saved["checkpoints"]["tiny"]["chain"]
     with pytest.raises(SystemExit):
         dg.main(["--runs", f"tiny={tmp_path / 'run'}", "--cache", str(cache), "--batches", "4", "--blocks", "3",
                  "--out", str(tmp_path / "x.json")], records=records())
