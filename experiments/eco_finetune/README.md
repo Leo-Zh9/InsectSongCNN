@@ -1,0 +1,37 @@
+# ECOSoundSet fine-tune of flagship v3
+
+Question: does adding recordings from new recordists (ECOSoundSet, CC BY-NC 4.0, Zenodo 18636037) make v3
+better, especially at naming insects recorded by people it has never heard?
+
+Background and reasons: `notes/DATASET_FEASIBILITY.md` (why ECOSoundSet), `notes/v3_val_naming_by_species.csv`
+(naming accuracy rises with the number of recordists per species: 26% with 1, 66% with 5-7).
+
+## Design (fixed before any scoring)
+
+- **Recordings** (`data/eco_records.py`, list in `selection.csv`): one species per recording, a species v3
+  names, sample rate at least 44.1 kHz, recordist not in our data (name and surname checks), not on the same
+  date and species within 5 km of one of ours. 3,853 recordings.
+- **Split by recordist:** ECO-train 3,228 recordings from 38 people (744 with air temperature); ECO-test 625
+  from 13 people (298 with air temperature; Forstmeier plus a seeded 25% draw).
+- **Runs**, both from v3's weights, identical steps (3 passes, learning rate x0.3, stage 3 joint loss):
+  - `eco`: fold-1 train + ECO-train, species prior from the combined set;
+  - `ctrl`: fold-1 train only (separates "new data" from "more training").
+- Temperature loss only on recordings with an air temperature; substrate temperatures are not used.
+- **Scoring** (`model/score_eco.py`), once, all three together: naming on ECO-test and fold-1 val (pooled,
+  species-balanced, recordist-balanced, top-5); temperature on fold-1 val; ECO-test temperature per recordist as
+  description only (too few labelled people for a verdict).
+- **Success:** `eco` minus `ctrl` naming top-1 on ECO-test has a range excluding zero, and fold-1 val naming
+  and pooled temperature error are not worse with a range excluding zero.
+- Unchanged: v3's files, the locked test set.
+
+## Pipeline
+
+1. `data/eco_download.py`: stream the 7 archives (101.7 GB), MD5-checked, keep only the selected WAVs.
+2. `data/prepare_data.py` (unchanged) on the ECO records: spectrogram shards.
+3. `model/cache_eco.py`: ECO cache, standardised with v3's statistics.
+4. `model/finetune_eco.py`: the `eco` run, then the `ctrl` run.
+5. `model/score_eco.py`: the joint scoring.
+
+Each step commits its log under `logs/` and a line below when it finishes.
+
+## Progress

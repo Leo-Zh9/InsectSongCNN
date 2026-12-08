@@ -24,6 +24,17 @@ Each recording keeps the licence its recordist chose (81% of those used are Crea
 Commons BY-SA; the rest are BY-NC-SA, BY-NC-ND, BY-NC or BY). Recordings are not
 redistributed in this repository.
 
+The fine-tuning experiment (`data/eco_records.py`, `model/finetune_eco.py`) also uses
+recordings from ECOSoundSet, made by David Funosas Planas and the entomologists who
+contributed to it:
+
+Funosas Planas D (2026). ECOSoundSet: a finely annotated dataset for the automated
+acoustic identification of Orthoptera and Cicadidae in North, Central and temperate
+Western Europe. Zenodo. https://doi.org/10.5281/zenodo.18636037
+
+ECOSoundSet is licensed CC BY-NC 4.0. It is used here for non-commercial research only,
+and its recordings are not redistributed in this repository.
+
 ## Data processing
 
 `data/prepare_data.py` streams the first 60 s of each WAV recording once and keeps no
