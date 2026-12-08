@@ -100,3 +100,4 @@ because each species' fitted slope is applied at full strength.
   combined at scoring with naming-only's species probabilities. Queued after the ECOSoundSet pipeline (GPU rule).
 - Not concluded: a frozen readout fitted on held-out recordings (not memorised ones) was not tested.
 - 08 Dec 10:20: temperature-only run trained (18 passes); per-pass val error (true species, C): 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
+- 08 Dec 10:23: scored once with temp: recordist-balanced error naming+temp minus v3 +0.34 [-0.018, 0.78] C; temp_true minus v3_true +0.14 [-0.181, 0.445] C; full numbers in scores_with_temp.json
