@@ -1,0 +1,12 @@
+one person: ['Matthew', 'Matthew Calleja']
+one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
+one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
+one person: ['Karol Walach', 'Karol Wałach']
+one person: ['Clement Bruneau', 'Clément Bruneau']
+one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
+leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
+{"control": true, "passes": 3, "pass_batches": 2247, "batch_groups": 8, "lr": [3e-05, 0.0003], "wd": 0.0001, "stage": 3, "draws": "recording", "seed": 0, "ema": 0.999, "warmup_pass": 0.25, "lr_floor": 0.01, "bn_windows": 2000} train recordings 7594, labelled 7594
+{"pass": 0, "batches": 2247, "lr_last": 0.00024879869023220814, "ce": 1.253919982464514, "penalty": 30.245471036747183, "temp_l1": 0.9614366126898718, "temp_true_l1": 0.9402665984222079, "adj_l1": 0.9406379280644201, "loss": 3.656187629720928, "seconds": 618.2295018748846}
+{"pass": 1, "batches": 2247, "lr_last": 8.984209498970512e-05, "ce": 1.2256882025180098, "penalty": 29.983033948014672, "temp_l1": 0.8745328160885657, "temp_true_l1": 0.852935816082999, "adj_l1": 0.8532209948441374, "loss": 3.409750370380875, "seconds": 617.4543192079291}
+{"pass": 2, "batches": 2247, "lr_last": 2.9999999999999997e-06, "ce": 1.1985635388199891, "penalty": 29.83231815784626, "temp_l1": 0.7640079803927294, "temp_true_l1": 0.7488662251961407, "adj_l1": 0.7495874769034044, "loss": 3.116063794932686, "seconds": 620.3134096248541}
+done
