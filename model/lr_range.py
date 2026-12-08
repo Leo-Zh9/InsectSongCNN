@@ -31,6 +31,7 @@ from model.train import species_table
 
 BATCHES, START, END = 500, 1e-2, 1e2
 BETA, RISE, STOP = 0.98, 1.5, 4.0
+SKIP = 20                       # first steps not used for the running minimum: a noisy start is not an edge
 
 
 def smoothed(losses, beta=BETA):
@@ -42,10 +43,13 @@ def smoothed(losses, beta=BETA):
     return out
 
 
-def edge(lrs, smooth, rise=RISE):
-    """Index of the first step whose smoothed loss exceeds rise x the running minimum before it, or None."""
+def edge(lrs, smooth, rise=RISE, skip=SKIP):
+    """Index of the first step whose smoothed loss exceeds rise x the running minimum before it, or None. The
+    running minimum starts at step skip, so the first, noisiest steps can neither set it nor trip it."""
     lo = math.inf
     for i, s in enumerate(smooth):
+        if i < skip:
+            continue
         if s > rise * lo:
             return i
         lo = min(lo, s)

@@ -374,8 +374,18 @@ def test_lr_range_edge_on_a_synthetic_curve():
     s = lr.smoothed(loss)
     i = lr.edge(m, s)
     assert i is not None and 300 < i < 330
-    assert s[i] > 1.5 * min(s[:i]) and all(s[j] <= 1.5 * min(s[:j]) for j in range(1, i))
+    assert s[i] > 1.5 * min(s[lr.SKIP:i]) and all(s[j] <= 1.5 * min(s[lr.SKIP:j]) for j in range(lr.SKIP + 1, i))
     assert lr.edge(m, lr.smoothed([2.0] * 50)) is None
+    # a noisy start (batch 1 twice batch 0) is not an edge
+    assert lr.edge(m, lr.smoothed([2.0, 4.0] + [2.0] * 100)) is None
+
+
+def test_recordist_score_balances_unequal_recordists():
+    # Ana: one recording, error 2; Ben: three recordings, error 0 -> recordist-balanced 1.0, pooled 0.5
+    arr = {"T": np.array([22.0, 20.0, 20.0, 20.0]), "y": np.array([20.0] * 4),
+           "person": np.array(["Ana", "Ben", "Ben", "Ben"])}
+    assert tf.recordist_score(arr, "temperature") == pytest.approx(1.0)
+    assert tf.recordist_score(arr, "temperature", keep=["Ben"]) == pytest.approx(0.0)
 
 
 def test_lr_range_runs_and_never_writes_into_a_run_folder(tmp_path):

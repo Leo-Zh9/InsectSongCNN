@@ -50,8 +50,9 @@ of them trains exactly as before: same learning rate at every step, same draws, 
 
 Per-pass saves (every run with the val read): after each pass's val read, the EMA weights with their BatchNorm
 statistics recomputed (exactly what was evaluated) go to passes/pNN.pt (NN = the pass's index over the whole
-run; "ema", stage, pass; no run info, so equal weights hash equal; add last.pt's "info" to load it with
-flagship.load_for_scoring) and the per-recording val predictions to passes/pNN_val.npz: ids, species (true),
+run; "ema", stage, pass; no run info, so equal weights hash equal. The BatchNorm statistics are already the
+evaluated ones: load the weights as they are and do not recompute; flagship.load_for_scoring recomputes on v3
+train only, which is wrong for --eco-cache runs) and the per-recording val predictions to passes/pNN_val.npz: ids, species (true),
 person, y, T (posterior temperature), logits (mean over groups, without the log prior), log_prior, species_list;
 enough for model.select_pass to recompute pooled, species- and recordist-balanced measures. Both are written
 atomically (temporary file, then os.replace) and their sha256 recorded in that pass's history.jsonl entry;
