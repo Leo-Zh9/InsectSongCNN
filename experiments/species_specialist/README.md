@@ -35,3 +35,37 @@ recordist-balanced, and top-5.
   later choice it counts as development data, not independent evidence.
 
 ## Progress
+
+- Trained 8 Dec 14:59 to 18:20 (18 passes, about 11 min each, no val reads). Train loss flattened at the end
+  (0.919 then 0.914 over the last two passes; train top-1 99.2%). Log: logs/1_history.jsonl, logs/1_train.log.
+- The chain's first read (logs/2_score.log) labelled this run `species`. score_split copies each run's
+  predictions into the scored rows under its label, so the label overwrote every row's species field and the
+  species-balanced figures silently equalled pooled top-1. That read is discarded (kept outside the repo).
+  score_split now refuses labels that match a record field (`check_labels`, with a test), and the read was redone
+  with the label `specialist` (logs/3_rescore.log, scores.json). Pooled and recordist-balanced figures were
+  unaffected; only the species-balanced columns change.
+
+## Results
+
+Fold-1 val, 794 recordings, 59 recordists, 91 species; 95% recordist-bootstrap ranges, deltas paired.
+
+| | top-1 | species-balanced top-1 | recordist-balanced top-1 | top-5 |
+|---|---|---|---|---|
+| v3 (seed 0) | 54.7% | 44.4% | 55.2% | 78.6% |
+| naming_s0 | 65.2% | 55.7% | 67.9% | 83.5% |
+| species_s0 | **70.4%** | **60.7%** | **70.5%** | **84.3%** |
+| species_s0 minus naming_s0 | +5.2 [+2.2, +7.8] | +5.0 [+1.2, +6.6] | +2.5 [-5.0, +10.0] | +0.8 [-2.9, +2.9] |
+
+- **Verdict by the rule: species_s0 replaces naming_s0 as the species network.** It is not worse on top-1 or
+  species-balanced top-1; it is ahead on both with ranges excluding zero.
+- One seed each. The ranges cover val sampling, not training noise, and two runs with identical settings have
+  differed by up to 4.6 points (ctrl_s0 vs warm_s0, stage 1). So "ahead by about 5" is suggestive, not shown
+  beyond training noise.
+- Calibration is unchanged (expected calibration error 0.063 vs 0.060).
+
+**ECO-test, description only (development evidence; no rule uses it).** 491 recordings, 12 recordists
+(eco_test_description.json, from eco_test_read.py run at the repo root). species_s0 trained on ECO-train and naming_s0 did not, so this credits that
+exposure: top-1 66.8% vs 55.2%, species-balanced 62.4% vs 51.6%, recordist-balanced 61.8% vs 51.6%.
+
+Next: the species network's training recipe is tested in experiments/train_method (continuous schedule,
+species-balanced sampling); species_s0 is its baseline.

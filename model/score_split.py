@@ -24,6 +24,16 @@ from model import baselines, metrics
 from model import score_flagship as sf
 
 
+# record fields copied into every scored row (sf.scored_rows); a run label equal to one would overwrite it
+ROW_FIELDS = {"recording_id", "y", "species", "genus", "family", "person", "group", "date", "native_sr", "KNN"}
+
+
+def check_labels(labels):
+    clash = set(labels) & ROW_FIELDS
+    if clash:
+        raise SystemExit(f"run labels {sorted(clash)} would overwrite a record field; pick other labels")
+
+
 def naming_metrics(rows, m):
     out = sf.naming_metrics(rows, m)
     by_p = defaultdict(list)
@@ -107,8 +117,9 @@ def score(runs, combos=(), device="cpu", n=metrics.N_BOOT, cache=sf.CACHE, extra
         columns[label] = combo(scorers[namer], reader, groups, fcache.raw_group, device)
         combo_names.append(label)
         print(label, "read", flush=True)
-    rows = sf.scored_rows(val_ids, records, columns, knn)
     names = [nm for nm, _ in runs]
+    check_labels(names + combo_names)
+    rows = sf.scored_rows(val_ids, records, columns, knn)
     for r in rows:
         for nm in names:
             r[f"rank_{nm}"], r[f"conf_{nm}"] = ranks[nm][r["recording_id"]]
