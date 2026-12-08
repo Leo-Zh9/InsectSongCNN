@@ -99,5 +99,45 @@ because each species' fitted slope is applied at full strength.
 - Frozen listener worse -> next, the dedicated temperature network (`temp_s0`, `--task temperature`),
   combined at scoring with naming-only's species probabilities. Queued after the ECOSoundSet pipeline (GPU rule).
 - Not concluded: a frozen readout fitted on held-out recordings (not memorised ones) was not tested.
-- 08 Dec 10:20: temperature-only run trained (18 passes); per-pass val error (true species, C): 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
+- 08 Dec 10:20: temperature-only run trained (18 passes); per-pass val error through its own untrained naming head (not meaningful, monitoring only), C: 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
 - 08 Dec 10:23: scored once with temp: recordist-balanced error naming+temp minus v3 +0.34 [-0.018, 0.78] C; temp_true minus v3_true +0.14 [-0.181, 0.445] C; full numbers in scores_with_temp.json
+
+### Temperature: the dedicated temperature network is worse (shared training helps temperature)
+
+One paired read with the temperature-only network (`temp_s0`) added; naming+temp = naming-only's species
+probabilities with temp's readout.
+
+| Error, °C (lower is better) | v3 | naming+temp | temp, true species | v3, true species |
+|---|---|---|---|---|
+| Recordist-balanced (primary) | **3.06** | 3.40 | 3.32 | 3.18 |
+| Pooled | **3.38** | 3.61 | 3.49 | 3.22 |
+| Species-balanced | 3.60 | 3.70 | 3.79 | **3.48** |
+| Within-species slope | 0.23 | 0.20 | 0.19 | **0.25** |
+
+| Difference [95% range] | Recordist-balanced | Pooled |
+|---|---|---|
+| naming+temp minus v3 | +0.35 [-0.02, +0.78] | +0.23 [+0.09, +0.64] worse |
+| temp minus v3, both with true species | +0.14 [-0.18, +0.45] | +0.28 [+0.11, +0.69] worse |
+
+The temperature-only network memorised more: its train error fell to 1.29 °C (v3: 0.89 with naming on, but
+val 3.38 vs 3.49 here with true species). Without the naming task pulling the shared features toward what
+generalises across recordings, it fits the train recordings and reads temperature worse on new ones.
+
+## Consolidated answer (8 Dec 2026)
+
+The interference runs one way:
+- **Naming is hurt by temperature training**: +10.6 points top-1 when the temperature loss is removed.
+- **Temperature is helped by naming training**: a temperature-only network is worse (pooled +0.23 to +0.28 °C,
+  ranges exclude zero), and a frozen naming network is worse still (+1.11 °C recordist-balanced).
+
+So neither "fully shared" (v3) nor "fully independent" wins both jobs. Best measured system: species from a
+naming-only network (65.2%), temperature from the shared network v3 (3.38 °C / 3.06 recordist-balanced).
+
+Recommended next design, to be planned and approved before any run:
+1. Naming network: naming-only training on v3's data plus ECOSoundSet (the two naming levers, +10.6 points
+   from separation and +9 points on new recordists from the data, are independent).
+2. Temperature: keep v3-style shared training (naming as a helper task), optionally with the naming loss
+   weighted so it helps temperature without the temperature loss dragging naming down.
+3. Not yet tested: a partly shared network (shared early layers, separate later ones); seed-to-seed spread
+   (one seed per arm here); a frozen readout fitted on held-out recordings; the draw switch and learning-rate
+   restart on their own.
