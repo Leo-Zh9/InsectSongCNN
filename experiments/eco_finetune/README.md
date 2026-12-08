@@ -40,3 +40,4 @@ Each step commits its log under `logs/` and a line below when it finishes.
 - 08 Dec 06:23: spectrograms: 3450 recordings, 21104 windows; 179 skipped by prepare_data: {'too_short': 178, 'decode_error': 1}; plus 311 under 4.9 s left out beforehand
 - 08 Dec 06:24: cache: 2913 ECO-train and 491 ECO-test recordings with song, 18490 + 1796 windows; v3 standardisation applied
 - 08 Dec 06:54: eco run trained: 
+- 08 Dec 07:25: control run trained: 
