@@ -38,3 +38,4 @@ Each step commits its log under `logs/` and a line below when it finishes.
 - 08 Dec 05:38: download done: 3,853 of 3,853 recordings, all 7 archives MD5-checked, 7 reconnects
 - 08 Dec 06:16: spectrogram step restarted: prepare_data paused twice on runs of too-short recordings (its 10-failures-in-a-row rule, built for download errors; a third pause stops it). The 311 recordings under 4.9 s, which cannot hold a 5 s window, are left out before preparation and the 301 five-second ones are spread through the list (records_prep.csv); the same recordings come out, prepare_data.py unchanged.
 - 08 Dec 06:23: spectrograms: 
+- 08 Dec 06:24: cache: 
