@@ -142,3 +142,42 @@ Recommended next design, to be planned and approved before any run:
 3. Not yet tested: a partly shared network (shared early layers, separate later ones); seed-to-seed spread
    (one seed per arm here); a frozen readout fitted on held-out recordings; the draw switch and learning-rate
    restart on their own.
+
+## Checkpoint combinations (8 Dec 2026, inference only)
+
+Approved by Leo and GPT after the consolidated answer: before any new design, see how the existing networks
+cooperate without changing a weight. One paired read of fold-1 val (`scores_combos.json`, `logs/4_combos.log`).
+"X+Y" = species probabilities of X fed into Y's own temperature reader (Y's features, readings and slopes). The
+ECOSoundSet run is loaded as `model/score_eco.py` loads it (`score_split.load_run`). Check before reading: every
+run reproduced its earlier score (v3 54.7% / 3.38 C, naming-only 65.2%, ECOSoundSet 57.2% / 3.42 C). Pre-set
+margin as before: a temperature gain counts if the recordist-balanced error falls by at least 0.10 C with a range
+excluding zero.
+
+| Error, C (lower is better) | Recordist-balanced (primary) | Pooled | Species-balanced |
+|---|---|---|---|
+| v3 (baseline) | **3.06** | 3.38 | 3.60 |
+| naming-only + v3 reader | 3.37 | 3.41 | 3.53 |
+| ECOSoundSet + v3 reader | **3.06** | 3.43 | 3.60 |
+| naming-only + ECOSoundSet reader | 3.33 | 3.39 | 3.43 |
+| true species + v3 reader (reference) | 3.18 | **3.22** | 3.48 |
+| species average of train (reference) | 3.41 | 3.73 | 3.73 |
+
+| Difference [95% range] | Recordist-balanced | Pooled |
+|---|---|---|
+| naming-only + v3 reader minus v3 | +0.31 [+0.01, +0.67] worse | +0.02 [-0.07, +0.36] |
+| ECOSoundSet + v3 reader minus v3 | -0.00 [-0.14, +0.16] | +0.05 [-0.04, +0.08] |
+| naming-only + ECOSoundSet reader minus v3 | +0.27 [-0.13, +0.72] | +0.00 [-0.11, +0.34] |
+| ECOSoundSet reader minus v3 reader, both fed naming-only | -0.04 [-0.25, +0.17] | -0.02 [-0.15, +0.09] |
+
+What it says:
+- **Better species guesses do not make v3 a better thermometer.** Naming-only names 10.6 points more recordings
+  correctly, yet fed into v3's reader the pooled error does not move and the recordist-balanced error gets worse.
+  Even perfect species (true labels) lower the pooled error by only 0.17 C and not the recordist-balanced one.
+  v3's reader is tuned to its own probability distribution, and naming accuracy is not what limits temperature.
+- **ECOSoundSet did not improve the temperature features**: its reader and v3's give the same error with the same
+  species guesses.
+- Design consequence: a separate species specialist gives better species names, but its probabilities should not
+  simply be swapped into an existing temperature reader. The temperature side keeps its own species
+  probabilities (or is trained with the ones it will receive).
+- Calibration, first look (recorded by the same read): expected calibration error 0.051 (v3), 0.060
+  (naming-only), 0.055 (ECOSoundSet); all three are reasonably calibrated at the top choice.
