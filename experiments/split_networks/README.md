@@ -119,9 +119,10 @@ probabilities with temp's readout.
 | naming+temp minus v3 | +0.35 [-0.02, +0.78] | +0.23 [+0.09, +0.64] worse |
 | temp minus v3, both with true species | +0.14 [-0.18, +0.45] | +0.28 [+0.11, +0.69] worse |
 
-The temperature-only network memorised more: its train error fell to 1.29 °C (v3: 0.89 with naming on, but
-val 3.38 vs 3.49 here with true species). Without the naming task pulling the shared features toward what
-generalises across recordings, it fits the train recordings and reads temperature worse on new ones.
+The temperature-only network did not memorise more: it fits its own train recordings worse than v3 (final
+train error with the true species 1.29 °C vs v3's 0.88) and reads new recordings worse too. Learning to name the
+species gives the shared features structure that temperature reading then uses; without it, the network learns
+weaker features for temperature, not just looser ones. (This corrects an earlier version of this paragraph.)
 
 ## Consolidated answer (8 Dec 2026)
 
