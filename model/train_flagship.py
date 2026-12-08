@@ -50,12 +50,12 @@ of them trains exactly as before: same learning rate at every step, same draws, 
 
 Per-pass saves (every run with the val read): after each pass's val read, the EMA weights with their BatchNorm
 statistics recomputed (exactly what was evaluated) go to passes/pNN.pt (NN = the pass's index over the whole
-run; "ema", "info", stage, pass; loadable by flagship.load_for_scoring) and the per-recording val predictions
-to passes/pNN_val.npz: ids, species (true), person, y, T (posterior temperature), logits (mean over groups,
-without the log prior), log_prior, species_list; enough for model.select_pass to recompute pooled, species- and
-recordist-balanced measures. Both are written atomically (temporary file, then os.replace) and their sha256
-recorded in that pass's history.jsonl entry; --resume checks every recorded file against its hash and refuses
-on a mismatch or a missing file.
+run; "ema", stage, pass; no run info, so equal weights hash equal; add last.pt's "info" to load it with
+flagship.load_for_scoring) and the per-recording val predictions to passes/pNN_val.npz: ids, species (true),
+person, y, T (posterior temperature), logits (mean over groups, without the log prior), log_prior, species_list;
+enough for model.select_pass to recompute pooled, species- and recordist-balanced measures. Both are written
+atomically (temporary file, then os.replace) and their sha256 recorded in that pass's history.jsonl entry;
+--resume checks every recorded file against its hash and refuses on a mismatch or a missing file.
 
 Safeguards: a non-finite loss stops the run ("diverged"); a pass-mean temperature L1 above 1.5 x the lowest
 earlier pass mean of the same stage stops it ("unstable"); nothing else is watched. ckpt.pt every 200 batches and
@@ -278,12 +278,13 @@ def recordist_score(arr, kind, keep=None):
     return _balanced(v, units)
 
 
-def save_pass(out, g, model, arrays, info, stage, pas):
-    """passes/pNN.pt (the evaluated weights) and passes/pNN_val.npz, atomically; their history.jsonl fields."""
+def save_pass(out, g, model, arrays, stage, pas):
+    """passes/pNN.pt (the evaluated weights) and passes/pNN_val.npz, atomically; their history.jsonl fields.
+    No run info inside, so equal weights give equal bytes and hashes (a resumed run's included)."""
     d = out / "passes"
     d.mkdir(exist_ok=True)
     buf = io.BytesIO()
-    torch.save({"ema": model.state_dict(), "info": info, "stage": stage, "pass": pas, "bn": "recomputed"}, buf)
+    torch.save({"ema": model.state_dict(), "stage": stage, "pass": pas, "bn": "recomputed"}, buf)
     log = {"pass_index": g, "pass_file": f"passes/p{g:02d}.pt"}
     log["pass_sha"] = write_atomic(buf.getvalue(), out / log["pass_file"])
     buf = io.BytesIO()
@@ -606,7 +607,7 @@ def main(argv=None, records=None):
                 log.update(vlog)
                 log["val_s"] = time.perf_counter() - tv
                 arrays = val_arrays(pred, val_recs, records, species, m.log_prior.cpu().numpy())
-                log.update(save_pass(out, sum(a.passes[:stage - 1]) + pas, m, arrays, info, stage, pas))
+                log.update(save_pass(out, sum(a.passes[:stage - 1]) + pas, m, arrays, stage, pas))
                 if a.lr_plateau and stage == final_stage(a.passes):
                     pl = state["plateau"]
                     log["plateau_half_a"] = recordist_score(arrays, kind, half)
