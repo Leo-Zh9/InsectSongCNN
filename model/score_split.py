@@ -45,7 +45,7 @@ def load_run(path, device):
     joint = Joint(info["cache"], info["eco_cache"])
     net, ck = load_v3(Path(path) / "last.pt", dev=device)
     s = info["settings"]
-    train = joint._a.recordings("train") if s["control"] else joint.recordings("train")
+    train = joint._a.recordings("train") if s.get("control") else joint.recordings("train")
     fl.recompute_bn(net, joint, fl.bn_groups(joint, train, s["bn_windows"], s["seed"]), device)
     return fl.Scorer(net, ck["species"]["species"], joint.spec_mean, joint.spec_std, joint.env_mean,
                      joint.env_std).to(device).eval()

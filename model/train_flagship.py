@@ -27,6 +27,8 @@ their own random stream, so a run with --pairs sees the same ordinary batches as
 --task (default both = the v3 recipe) switches one task's loss off and changes nothing else (draws, schedule,
 restarts, EMA, seed): naming = CE only in every stage; temperature = the stage-2 true-species terms
 (L1(T(p_true)) + 0.5 L1(adj) + 1e-3 penalty, no CE) in every stage. For the split-network experiment.
+--eco-cache (naming only) adds ECO-train to the train part (finetune_eco.Joint; ECO-test stays out): species list,
+families and bases from fold-1 train alone, so the run names v3's species; the prior covers the combined train.
 
 Safeguards: a non-finite loss stops the run ("diverged"); a pass-mean temperature L1 above 1.5 x the lowest
 earlier pass mean of the same stage stops it ("unstable"); nothing else is watched. ckpt.pt every 200 batches and
@@ -206,9 +208,13 @@ def parse(argv=None):
     ap.add_argument("--pairs", type=int, default=0, help="warm/cool twin pairs per batch in stages 2 and 3")
     ap.add_argument("--thermal", default=str(CACHE / "thermal.json"), help="model.thermal output (with --pairs)")
     ap.add_argument("--task", choices=TASKS, default="both", help="switch one task's loss off (see the docstring)")
+    ap.add_argument("--eco-cache", default=None,
+                    help="naming task only: also train on this ECOSoundSet cache's train part (finetune_eco.Joint)")
     a = ap.parse_args(argv)
     if a.task != "both" and (a.pairs or a.process_p):
         ap.error("--task runs take no twins")
+    if a.eco_cache and a.task != "naming":
+        ap.error("--eco-cache is for --task naming only (most ECO recordings have no temperature)")
     a.passes = tuple(int(x) for x in a.passes.split(","))
     if len(a.passes) != 3:
         ap.error("--passes takes three numbers")
@@ -228,11 +234,22 @@ def main(argv=None, records=None):
     if records is None:
         from model import baselines
         records = baselines.load_rows()
+        if a.eco_cache:
+            from model.finetune_eco import eco_records
+            records.update(eco_records())
+    v3_train = cache.recordings("train")
+    if a.eco_cache:                         # v3's cache + ECO-train as one; ECO-test stays out ("eco_test")
+        from model.finetune_eco import Joint
+        cache = Joint(cache, a.eco_cache)
     train_recs, val_recs = cache.recordings("train"), cache.recordings("val")
     y = {k: float(records[k]["y"]) for k in train_recs + val_recs}
-    table = species_table([records[k] for k in train_recs], y)
+    # species list, families and bases from fold-1 train only, so an ECO run names exactly v3's species
+    table = species_table([records[k] for k in v3_train], {k: y[k] for k in v3_train})
     species = table["species"]
     sp_i = {s: i for i, s in enumerate(species)}
+    missing = sorted({records[k]["species"] for k in train_recs} - set(sp_i))
+    if missing:
+        raise SystemExit(f"train species outside fold-1 train's list: {missing[:5]}")
     counts = np.bincount([sp_i[records[k]["species"]] for k in train_recs], minlength=len(species))
     prior = (counts / counts.sum()).tolist()
     rec_sp = torch.tensor([sp_i[records[k]["species"]] for k in train_recs])
@@ -262,6 +279,8 @@ def main(argv=None, records=None):
                 "smooth": SMOOTH, "adj_w": ADJ_W, "ce_w": CE_W, "penalty": PEN, "ema": EMA_DECAY}
     if a.task != "both":                    # v3's settings stay byte-identical
         settings["task"] = a.task
+    if a.eco_cache:
+        settings["eco"] = True
     fp = {"code_sha": code_sha(), "meta_sha": _sha((cache.root / "meta.json").read_bytes()),
           "index_sha": _sha((cache.root / "index.csv").read_bytes()),
           "labels_sha": _sha(json.dumps([[k, y[k], records[k]["species"], records[k]["family"]]
@@ -270,6 +289,10 @@ def main(argv=None, records=None):
             "species": table, "prior": prior, "train_recordings": len(train_recs), "val_recordings": len(val_recs),
             "train_windows": n_train_windows, "val_windows": cache.windows("val"), "params": n_params(model),
             "torch": torch.__version__, "device": str(dev)}
+    if a.eco_cache:                         # score_split.load_run reads this key: BatchNorm on the combined train mix
+        info["eco_cache"] = str(Path(a.eco_cache).resolve())
+        fp["eco_meta_sha"] = _sha((Path(a.eco_cache) / "meta.json").read_bytes())
+        fp["eco_index_sha"] = _sha((Path(a.eco_cache) / "index.csv").read_bytes())
     state = {"stage": 1, "pass": 0, "batch": 0, "acc": None, "stage_l1": {}, "status": None}
     sched = {"stage": 1, "step": 0, "total": None, "warmup": None, "lr_factor": None}
     if resuming:
