@@ -167,8 +167,18 @@ def parse(argv=None):
     return ap.parse_args(argv)
 
 
+def wait_for_gpu(pattern="model.train_flagship", poll_s=60):
+    """Never two GPU trainings at once: wait while a train_flagship run (the split-network experiment) is going."""
+    import subprocess
+    while subprocess.run(["pgrep", "-f", pattern], capture_output=True).returncode == 0:
+        print(f"waiting: a {pattern} run is using the GPU", flush=True)
+        time.sleep(poll_s)
+
+
 def main(argv=None, records=None):
     a = parse(argv)
+    if a.device != "cpu":
+        wait_for_gpu()
     out = Path(a.out)
     if (out / "last.pt").exists():
         raise SystemExit(f"{out} already has a run")
