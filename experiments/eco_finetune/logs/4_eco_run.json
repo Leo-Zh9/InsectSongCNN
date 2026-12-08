@@ -1,0 +1,40 @@
+{
+ "model": "flagship_v3_eco_finetune",
+ "cache": "/Users/leozhang/chirp-thermometer/data/.cache/v3",
+ "settings": {
+  "control": false,
+  "passes": 3,
+  "pass_batches": 2247,
+  "batch_groups": 8,
+  "lr": [
+   3e-05,
+   0.0003
+  ],
+  "wd": 0.0001,
+  "stage": 3,
+  "draws": "recording",
+  "seed": 0,
+  "ema": 0.999,
+  "warmup_pass": 0.25,
+  "lr_floor": 0.01,
+  "bn_windows": 2000
+ },
+ "fingerprints": {
+  "code_sha": "2e7aa4150e5daae0ab28bb38a7ab2eae6fb8f6f7613abb40f99a312014151fd7",
+  "meta_sha": "a1b5bc4646b48e93e671e9f99a0dad366da7019e4fe2d9166cbdfa47b81d1046",
+  "index_sha": "0916710247ba771d26ef45cf11e926c72d3234b2f4547a380172ae97c1c1ba7e",
+  "labels_sha": "c789bc7e7c603124ecadaa115d0e5a3c5dc2b6489ad9783ea672049be5b8b11b",
+  "eco_meta_sha": "e66dff4253e9234c0557c77e90221debe50e7c9171da9bca3ed7b43c382fcc43",
+  "eco_index_sha": "e0c876267672391b547da5aac348a376624021a12a6e7344d626e17dbf0466b0"
+ },
+ "train_recordings": 10507,
+ "val_recordings": 794,
+ "train_windows": 53401,
+ "val_windows": 5441,
+ "params": 22126736,
+ "torch": "2.15.0",
+ "device": "mps",
+ "from": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/v3_s0/last.pt",
+ "eco_cache": "/Users/leozhang/chirp-thermometer/data/.cache/eco/v3",
+ "train_labelled": 8270
+}
