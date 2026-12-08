@@ -61,3 +61,4 @@ GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any o
   first measure of run-to-run spread; passes 1-3 are reported against v3's as they land. The verdict's 2-point
   naming margin stands.
 - 08 Dec 06:14: naming-only run trained (18 passes); per-pass val naming: 0.377, 0.501, 0.568, 0.565, 0.589, 0.584, 0.617, 0.632, 0.611, 0.617, 0.631, 0.640, 0.649, 0.651, 0.659, 0.657, 0.654, 0.655
+- 08 Dec 06:18: frozen listener fitted: train temperature L1 3.56 -> 1.25 C over 3000 steps
