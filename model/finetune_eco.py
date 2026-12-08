@@ -167,8 +167,8 @@ def parse(argv=None):
     return ap.parse_args(argv)
 
 
-def wait_for_gpu(pattern="model.train_flagship", poll_s=60):
-    """Never two GPU trainings at once: wait while a train_flagship run (the split-network experiment) is going."""
+def wait_for_gpu(pattern="model[.](train_flagship|frozen_head|score_split)", poll_s=60):
+    """Never two GPU jobs at once: wait while a split-network step (training, the frozen fit, its scoring) runs."""
     import subprocess
     while subprocess.run(["pgrep", "-f", pattern], capture_output=True).returncode == 0:
         print(f"waiting: a {pattern} run is using the GPU", flush=True)
