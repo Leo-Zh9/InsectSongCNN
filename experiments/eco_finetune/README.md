@@ -41,3 +41,4 @@ Each step commits its log under `logs/` and a line below when it finishes.
 - 08 Dec 06:24: cache: 2913 ECO-train and 491 ECO-test recordings with song, 18490 + 1796 windows; v3 standardisation applied
 - 08 Dec 06:54: eco run trained: 
 - 08 Dec 07:25: control run trained: 
+- 08 Dec 07:31: scored once: ; full numbers in scores.json
