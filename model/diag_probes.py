@@ -60,6 +60,7 @@ L2, LBFGS_STEPS = 1e-3, 200
 ALPHAS = tuple(10.0 ** e for e in range(-2, 5))
 MARGIN = {"species": 0.02, "temperature": 0.10}
 ENTROPY_REL = 0.10
+GROUP_LOGITS, GROUP_REC = "group_logits", "group_rec"
 
 
 # ---------- guards ----------
@@ -150,13 +151,16 @@ class Capture:
 @torch.no_grad()
 def extract(scorer, groups, fetch, dev, batch=8):
     """recording_id -> groups => (sorted ids, {point: [n, d] float32}, logits + log prior [n, S]), each the mean
-    over the recording's groups of the group values."""
+    over the recording's groups of the group values. The dict also holds GROUP_LOGITS [n_groups, S] (logits +
+    log prior of every group, the p the temperature reader applies per group) and GROUP_REC (each group's
+    recording index into the ids)."""
     cap = Capture(scorer.net)
     keys = sorted(groups)
     pos = {k: i for i, k in enumerate(keys)}
     n_groups = np.array([len(groups[k]) for k in keys], np.float32)
     jobs = [(k, g) for k in keys for g in groups[k]]
     feats, logits = {}, np.zeros((len(keys), len(scorer.species)), np.float32)
+    group_logits = []
     try:
         for b in range(0, len(jobs), batch):
             chunk = jobs[b:b + batch]
@@ -164,6 +168,7 @@ def extract(scorer, groups, fetch, dev, batch=8):
             cap.mask = m.bool()
             _, lg, _ = scorer(s, e, m, c)
             rows = [pos[k] for k, _ in chunk]
+            group_logits.append(lg.float().cpu().numpy())
             for name, v in list(cap.out.items()) + [("logits", lg.float())]:
                 v = v.cpu().numpy()
                 if name == "logits":
@@ -176,6 +181,8 @@ def extract(scorer, groups, fetch, dev, batch=8):
         cap.remove()
     for v in list(feats.values()) + [logits]:
         v /= n_groups[:, None]
+    feats[GROUP_LOGITS] = np.concatenate(group_logits)
+    feats[GROUP_REC] = np.array([pos[k] for k, _ in jobs])
     return keys, feats, logits
 
 
@@ -190,7 +197,10 @@ def features(name, folder, pools, dev, reuse, cache):
             ids = [str(x) for x in z["ids"]]
             if ids != sorted(groups):
                 raise SystemExit(f"{path} holds other recordings; run without --reuse")
-            out[pool] = (ids, {p: z[p] for p in POINTS + (RHYTHM,)}, z["logits"])
+            fe = {p: z[p] for p in POINTS + (RHYTHM,)}
+            if GROUP_LOGITS in z.files:                 # absent in features saved before group logits were kept
+                fe[GROUP_LOGITS], fe[GROUP_REC] = z[GROUP_LOGITS], z[GROUP_REC]
+            out[pool] = (ids, fe, z["logits"])
             print(f"{name}: {pool} features read from {path}", flush=True)
             continue
         if scorer is None:
@@ -284,15 +294,29 @@ def out_of_fold(x, folds, fit_predict):
 # ---------- reading rules ----------
 
 def gap_status(ci, margin):
-    """"no gap" only when the whole range lies within +- margin; "gap" when it excludes zero; else unresolved."""
+    """One-sided, on a difference naming minus v3 oriented so that positive is a gap: species
+    top-1(naming) - top-1(v3) > 0 means v3 lost information; temperature MAE(naming) - MAE(v3) > 0 means
+    naming's features are worse. "no gap (reverse)" when the range lies wholly
+    below 0; "no gap" when its upper end is at or below the margin (this includes v3 being worse); "gap" when its
+    lower end is above 0; else unresolved. A range inside the margin that also excludes zero reads "no gap"."""
     if ci is None:
         return "unresolved"
     lo, hi = ci
-    if -margin <= lo and hi <= margin:
+    if hi < 0:
+        return "no gap (reverse)"
+    if hi <= margin:
         return "no gap"
-    if lo > 0 or hi < 0:
+    if lo > 0:
         return "gap"
     return "unresolved"
+
+
+SPLIT_OUTCOME = {"no gap": "evidence for that split", "gap": "evidence against that split",
+                 "unresolved": "unresolved"}
+
+
+def no_gap(status):
+    return status.startswith("no gap")
 
 
 def read_species_chain(status):
@@ -304,13 +328,16 @@ def read_species_chain(status):
     gaps = [i for i, s in enumerate(st) if s == "gap"]
     if sum(s == "unresolved" for s in st) > n / 2:
         out["outcome"] = "probes uninformative"
-    elif not gaps:
+    elif not gaps and all(no_gap(s) for s in st):
         out["outcome"] = "no split point indicated"
+    elif not gaps:
+        unresolved = [p for p, s in zip(POINTS, st) if s == "unresolved"]
+        out["outcome"] = f"no confirmed split (unresolved: {', '.join(unresolved)})"
     elif gaps[0] == 0:
         out["outcome"] = "gap at stage 1: early sharing would cost naming"
     else:
         first = gaps[0]
-        clean = [i for i in range(first) if st[i] == "no gap"]
+        clean = [i for i in range(first) if no_gap(st[i])]
         lo = clean[-1] if clean else -1
         lo_c = dg.CHAIN.index(POINT_COMPONENT[POINTS[lo]]) if lo >= 0 else -1
         hi_c = dg.CHAIN.index(POINT_COMPONENT[POINTS[first]]) - 1
@@ -321,13 +348,15 @@ def read_species_chain(status):
     return out
 
 
+READ_POINT = {"stem": "S1", "layer1": "S1", "layer2": "S2", "layer3": "S3", "layer4": "S4",
+              "sound_pools": "S4", "projection": "projection", "transformer0": "T0", "transformer1": "h"}
+
+
 def read_point(lo_component):
-    """The first probe point at or after the split range's lower end (a depth-chain index, -1 = nothing
-    shared, which reads at S1)."""
-    for p in POINTS:
-        if dg.CHAIN.index(POINT_COMPONENT[p]) >= lo_component:
-            return p
-    return POINTS[-1]
+    """The probe point read for a split range's lower end (a depth-chain index; -1 = nothing shared reads at
+    S1). Components without a probe point of their own: the stem reads at S1; the sound pools, which pool the
+    stage 3-4 maps, read at S4 (their parameter-free input); transformer layer 1 reads at h."""
+    return "S1" if lo_component < 0 else READ_POINT[dg.CHAIN[lo_component]]
 
 
 def ranges_overlap(a, b):
@@ -420,11 +449,35 @@ def temperature_fn(rows, m):
     return {"recordist_mae": metrics.balanced_mae(rows, m, "person"), "pooled_mae": metrics.mae(rows, m)}
 
 
+def group_entropy(glog, grec, n_rec, tau=1.0):
+    """Per recording: the mean over its groups of the entropy of p = softmax(group logits / tau)."""
+    ent = calib_rows(glog, np.zeros(len(glog), int), tau)[2]
+    return np.bincount(grec, ent, n_rec) / np.bincount(grec, minlength=n_rec)
+
+
+def balanced_group_entropy(glog, grec, persons, tau=1.0):
+    return balanced_mae(group_entropy(glog, grec, len(persons), tau), persons)
+
+
+def entropy_match_tau_groups(glog, grec, persons, target, lo=-5.0, hi=5.0, iters=60):
+    """As entropy_match_tau, on per-group entropies (the p the reader applies per group)."""
+    for _ in range(iters):
+        mid = (lo + hi) / 2
+        if balanced_group_entropy(glog, grec, persons, np.exp(mid)) < target:
+            lo = mid
+        else:
+            hi = mid
+    return float(np.exp((lo + hi) / 2))
+
+
 def calibration_fn(rows, m):
-    by = defaultdict(list)
+    by, byg = defaultdict(list), defaultdict(list)
     for r in rows:
         by[r["person"]].append(r[f"H_{m}"])
-    return {"entropy_recordist": float(np.mean([np.mean(v) for v in by.values()])),
+        if f"Hg_{m}" in r:
+            byg[r["person"]].append(r[f"Hg_{m}"])
+    group = {"entropy_group_recordist": float(np.mean([np.mean(v) for v in byg.values()]))} if byg else {}
+    return {**group, "entropy_recordist": float(np.mean([np.mean(v) for v in by.values()])),
             "nll": float(np.mean([r[f"nll_{m}"] for r in rows])),
             "nll_crossfit_tau": float(np.mean([r[f"nllcf_{m}"] for r in rows])),
             "brier": float(np.mean([r[f"brier_{m}"] for r in rows]))}
@@ -462,10 +515,14 @@ def main(argv=None, records=None):
         guard_unseen(train_ids, ids)
     guard_persons(train_persons, {records[k]["person"] for k in val_ids}, "fold-1 val")
     guard_persons(train_persons, {records[k]["person"] for k in eco_groups}, "ECO-train")
-    for _, folder in runs:
+    for i, (_, folder) in enumerate(runs):
         info = check_run(folder)
         if Path(info["cache"]).resolve() != cache.root.resolve():
             raise SystemExit(f"{folder} trained on another cache")
+        task = info.get("settings", {}).get("task", "both")
+        if task != ("both" if i == 0 else "naming"):
+            raise SystemExit("--runs must be the joint run first and the naming-only run second: every rule reads "
+                             "naming minus v3")
     print(f"populations: {len(val_ids)} val, {len(eco_groups)} ECO-train recordings", flush=True)
 
     # features
@@ -563,13 +620,12 @@ def main(argv=None, records=None):
     if rng_:
         s = gap_status(td(read_points[0])["ci"], MARGIN["temperature"])
         temp_read["at_split"] = {"point": read_points[0], "status": s,
-                                 "outcome": {"no gap": "evidence for that split", "gap": "evidence against that split",
-                                             "unresolved": "unresolved"}[s]}
+                                 "outcome": SPLIT_OUTCOME["no gap" if no_gap(s) else s]}
     else:
         temp_read["at_split"] = {"point": None, "outcome": "no split range named; not read"}
     s = gap_status(td("h")["ci"], MARGIN["temperature"])
     temp_read["at_h"] = {"status": s, "outcome": "add candidate: naming trunk + readout fitted on held-out recordings "
-                         "with that trunk's own probabilities" if s == "no gap" else "not added"}
+                         "with that trunk's own probabilities" if no_gap(s) else "not added"}
     print(f"temperature probes: split {temp_read['at_split']['outcome']}; h {temp_read['at_h']['outcome']}", flush=True)
 
     # calibration on ECO-train (every ECO-train recording)
@@ -579,21 +635,41 @@ def main(argv=None, records=None):
     guard_folds(cfolds, cpersons)
     crow = [{"recording_id": k, "person": p, "species": records[k]["species"]} for k, p in zip(eco_ids, cpersons)]
     cal = {"n": len(eco_ids)}
+    has_groups = all(GROUP_LOGITS in feats[name]["eco"][1] for name, _ in runs)
     for name, _ in runs:
         z = feats[name]["eco"][2]
         nll, brier, ent = calib_rows(z, cy)
         nllcf, taus = crossfit_tau(z, cy, cfolds)
         for r, *v in zip(crow, nll, brier, ent, nllcf):
             r[f"nll_{name}"], r[f"brier_{name}"], r[f"H_{name}"], r[f"nllcf_{name}"] = v
+        if has_groups:
+            fe = feats[name]["eco"][1]
+            for r, v in zip(crow, group_entropy(fe[GROUP_LOGITS], fe[GROUP_REC], len(eco_ids))):
+                r[f"Hg_{name}"] = v
         cal[name] = {"tau_nll_best_by_fold": taus, "tau_nll_best_all": fit_tau(z, cy)}
     c_table = sf.boot_table(crow, [r for r, _ in runs], calibration_fn, a.boot, 0, [(ref, other)])
+    delta = c_table["delta"][f"{other} - {ref}"]
     h_ref = balanced_entropy(feats[ref]["eco"][2], cpersons)
     h_oth = balanced_entropy(feats[other]["eco"][2], cpersons)
-    rel = (h_oth - h_ref) / h_ref
-    dci = c_table["delta"][f"{other} - {ref}"]["entropy_recordist"]["ci"]
+    levels = {"recording": {"entropy_v3": h_ref, "entropy_naming": h_oth,
+                            "relative_difference": (h_oth - h_ref) / h_ref,
+                            "ci_difference": delta["entropy_recordist"]["ci"],
+                            "tau_entropy_match": entropy_match_tau(feats[other]["eco"][2], cpersons, h_ref)}}
+    if has_groups:
+        fr, fo = feats[ref]["eco"][1], feats[other]["eco"][1]
+        g_ref = balanced_group_entropy(fr[GROUP_LOGITS], fr[GROUP_REC], cpersons)
+        g_oth = balanced_group_entropy(fo[GROUP_LOGITS], fo[GROUP_REC], cpersons)
+        levels["group"] = {"entropy_v3": g_ref, "entropy_naming": g_oth, "relative_difference": (g_oth - g_ref) / g_ref,
+                           "ci_difference": delta["entropy_group_recordist"]["ci"],
+                           "tau_entropy_match": entropy_match_tau_groups(fo[GROUP_LOGITS], fo[GROUP_REC], cpersons,
+                                                                         g_ref)}
+    used = "group" if has_groups else "recording"
+    rel, dci = levels[used]["relative_difference"], levels[used]["ci_difference"]
     named = abs(rel) > ENTROPY_REL and dci is not None and (dci[0] > 0 or dci[1] < 0)
-    cal.update(table=c_table, entropy_relative_difference=rel,
-               tau_entropy_match=entropy_match_tau(feats[other]["eco"][2], cpersons, h_ref),
+    cal.update(table=c_table, levels=levels, rule_level=used,
+               rule_level_note="per-group p, as the reader applies it" if has_groups else
+               "recording-level: the saved features hold no per-group logits (rerun without --reuse for group level)",
+               entropy_relative_difference=rel, tau_entropy_match=levels[used]["tau_entropy_match"],
                outcome="candidate named: naming-only p, entropy-matched to v3 by one tau, into v3's reader "
                        "(read only in step 6's single read)" if named else
                        "a sharpness difference was not detected; the scalar candidate is not named")

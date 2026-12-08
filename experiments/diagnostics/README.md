@@ -83,11 +83,15 @@ How the code applies these rules (`read_component`, `read_chain`, `combine`, `re
 above leaves a case open:
 - A lone 95% conflict counts as unresolved when the range is built, so it never names or bounds a split.
 - "Conflict from the stem" means a confirmed conflict (stem with layer1, or the stem at 99.5%).
-- No confirmed conflict and at most half the chain unresolved or uninformative -> "no split point indicated",
-  with the unresolved and isolated components listed.
-- A checkpoint whose outcome is "no split point indicated" or "no shared early part indicated" names no range,
-  so the combined read names none either (every informative checkpoint must name one).
+- "No split point indicated" only when every informative chain component cooperates (uninformative allowed,
+  up to half the chain) and no conflict is isolated. Any other case without a confirmed conflict reads
+  "no confirmed split (unresolved: ...; isolated: ...)", which drives nothing (corrected, see below).
+- In the combined read, a checkpoint names a range ("split range named", or "no shared early part indicated"
+  as the range -1..-1) or vetoes ("no split point indicated"); "no confirmed split" and "uninformative" do
+  neither. A range is named only if at least one checkpoint names one, none vetoes, and all named ranges
+  overlap (corrected, see below).
 - The range is written as the last shared component, from `lo` to `hi` along the chain (-1: nothing shared).
+- `--rederive gradients.json` re-applies these rules to the saved per-component statistics on CPU.
 
 ## Item 3. Intermediate feature probes (`model/diag_probes.py`, GPU about 16 min, CPU about 25 min)
 
@@ -113,6 +117,7 @@ then over the recording's groups, as the scorer does.
 
 Reading rule. "No gap" only when the whole range of the difference lies within the margin (2 points naming,
 0.10 C temperature); "gap" when the range excludes zero; otherwise unresolved, which drives nothing.
+(Corrected to a one-sided rule after code review, before any result was read; see below.)
 - Species d_L = top-1(naming_s0) - top-1(v3) along the depth chain (rhythm read on its own). No-gap layers
   from stage 1 followed by a gap -> species probes name a split range (see "Depth chain"). Gap at stage 1 ->
   early sharing would cost naming. No gap anywhere -> no split point indicated. Mostly unresolved -> probes
@@ -135,12 +140,20 @@ folds; val persons disjoint from train persons; refuse eco runs; lock check.
 
 How the code applies these rules (`gap_status`, `read_species_chain`, `read_point`), where the text above
 leaves a case open:
-- A range that lies within the margin and also excludes zero reads "no gap" (within the margin wins).
+- One-sided (corrected, see below). Both differences are naming minus v3, oriented so that positive is a gap
+  (species: v3 lost information; temperature: naming's features are worse). Range wholly below 0:
+  "no gap (reverse)", treated as no gap. Upper end at or below the margin: "no gap" (this includes v3 being
+  worse, and a range inside the margin that excludes zero). Lower end above 0: "gap". Otherwise unresolved.
+  The code refuses `--runs` unless the joint run comes first and the naming-only run second.
+- Species: "no split point indicated" only when every point is no gap; no gap anywhere but some points
+  unresolved (at most half) reads "no confirmed split (unresolved: ...)", which drives nothing.
 - A species split range is carried in depth-chain components: last shared component from the component of the
   last no-gap point before the first gap (-1 if none) to the component just before the first gap point's
   (a gap first seen at the projection leaves the sound pools inside the range).
-- A lower end of -1 (nothing shared) reads the temperature probe at S1. When the split lower end falls in
-  transformer layer 1, the split read and the h read are the same point.
+- The temperature read point for a lower end: -1 (nothing shared) and the stem read at S1; layer1 to layer4
+  at S1 to S4; the sound pools, which pool the stage 3-4 maps, at S4 (their parameter-free input; corrected
+  from "projection", see below); projection, transformer layer 0 and transformer layer 1 at projection, T0 and
+  h. When the lower end is transformer layer 1, the split read and the h read are the same point.
 - Temperature probes are fitted only at the read points, never at the other layers, so val produces no
   numbers without a rule.
 - B1 is the baselines' val prediction file (species mean, falling back to genus, family, overall).
@@ -162,6 +175,11 @@ candidate is not named". (d268027's own statement, that a reader should be train
 will receive, stands on its own; 4a does not add to it.)
 Population: every ECO-train recording (2,913; all are species the networks name). The range is the recordist
 bootstrap of the entropy difference.
+Level: the temperature reader applies p per group of 4 windows and then averages over groups, so the rule uses
+per-group entropy (each recording's mean over its groups, then recordist-balanced) and the per-group
+entropy-matched tau. The recording-level numbers (entropy of the softmax of the recording's mean logits) are
+reported beside them. Features saved before per-group logits were kept hold none; with those, the rule falls
+back to the recording level and the JSON says so (`rule_level`, `rule_level_note`).
 
 ## Item 4b. Training curves, sampling and learning-rate isolation (`model/diag_curves.py`, CPU, seconds)
 
@@ -173,14 +191,32 @@ differences under 3 points are not read.
 Existing runs answer: naming_s0 went through the same draw switch and LR restart and rose (56.5% to 58.9%), so
 switch plus restart alone do not cause the naming drop. v3's val MAE is U-shaped: 3.39 right after the
 temperature loss starts, up to 3.62 through stage 2 while train L1 falls, back to 3.38 at the end of stage 3.
-naming_s0 plateaus near 65% from stage 3 pass 4 while train top-1 reaches 99.7%. (The code defines the plateau
-as the first pass from which every later pass stays within the 3-point floor of the final value.)
+naming_s0's val top-1 stays within the 3-point floor of its final 65.5% from stage 3 pass 2 on (the code's
+plateau: the first pass from which every later pass stays within the floor of the final value), while train
+top-1 reaches 99.7%.
 They cannot answer: whether the draw switch or restart amplify the conflict under the joint loss, or whether
 another schedule helps temperature. ctrl/warm change four settings at once and are not used for either. Both
 need training (step 6).
 Reading rule: curves give candidate schedules only (for example no extra naming passes; whether stage 2 earns
 its place given the stage-3 recovery). As val reads they never confirm their own candidate: a schedule is fixed
 before its run and judged in that run's single read.
+
+## Corrections made after the code review, before results were read
+
+A second agent reviewed the code (82c9861) and found two rule errors before any result was read:
+1. The probe gap rule was two-sided: a range wholly below zero (v3 better than naming, or naming's features
+   better for temperature) read "gap" and could name a split or count as evidence against one. It is now
+   one-sided, as described under item 3.
+2. "No split point indicated" over-read unresolved components, in the gradient chain, in the probe chain and
+   in the combined gradient read (where it also let such a checkpoint veto a range). Mixed cases now read
+   "no confirmed split", which neither names nor vetoes.
+Also corrected: a split lower end at the sound pools reads at S4, not the projection; calibration's rule uses
+per-group entropy; the 4b plateau sentence now matches the code's definition.
+By the time the fix landed, the gradient run had finished and printed its headline outcome: "gradients
+uninformative" for the frozen checkpoint and for the combined read. Fixes 1 and 2 leave that outcome
+unchanged (uninformative stays uninformative), but every gradient rule outcome is re-derived under the fixed
+code (`--rederive`) before it is reported. The probe run then in progress used the old code; its outcomes are
+re-derived from its saved features with `--reuse` under the fixed code.
 
 ## Decisions made on Leo's behalf
 
@@ -206,6 +242,13 @@ before its run and judged in that run's single read.
     uv run --offline python -m model.diag_probes --device mps --gradients experiments/diagnostics/gradients.json \
         --out experiments/diagnostics/probes.json
     uv run --offline python -m model.diag_curves --device mps --out experiments/diagnostics/curves.json
+
+Re-applying the rules after a code fix, CPU only:
+
+    uv run --offline python -m model.diag_gradients --rederive experiments/diagnostics/gradients.json \
+        --out experiments/diagnostics/gradients.json
+    uv run --offline python -m model.diag_probes --reuse --gradients experiments/diagnostics/gradients.json \
+        --out experiments/diagnostics/probes.json
 
 Each writes one JSON holding every number the rules need and the rule outcome computed by code. Features are
 saved in data/.cache/diag/ (git-ignored); `diag_probes --reuse` reruns only its CPU part.
