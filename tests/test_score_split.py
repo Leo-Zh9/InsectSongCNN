@@ -50,3 +50,14 @@ def test_recordist_balanced_top1():
 def test_parse_combo():
     assert ss.parse_combo("naming+eco") == ("naming+eco", "naming", "eco", None)
     assert ss.parse_combo("naming+temp=/x/temp_s0") == ("naming+temp", "naming", "temp", "/x/temp_s0")
+
+
+def test_labels_cannot_overwrite_record_fields():
+    import pytest
+    from model import score_flagship as sf
+    rec = {f: 0 for f in ("recording_id", "y", "species", "genus", "family", "person", "group", "date", "native_sr")}
+    row = sf.scored_rows(["k"], {"k": rec}, {}, [0.0])[0]
+    assert set(row) == ss.ROW_FIELDS
+    with pytest.raises(SystemExit):
+        ss.check_labels(["v3", "species"])
+    ss.check_labels(["v3", "naming", "specialist"])
