@@ -63,3 +63,39 @@ GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any o
 - 08 Dec 06:14: naming-only run trained (18 passes); per-pass val naming: 0.377, 0.501, 0.568, 0.565, 0.589, 0.584, 0.617, 0.632, 0.611, 0.617, 0.631, 0.640, 0.649, 0.651, 0.659, 0.657, 0.654, 0.655
 - 08 Dec 06:18: frozen listener fitted: train temperature L1 3.56 -> 1.25 C over 3000 steps
 - 08 Dec 06:21: scored once: naming top-1 naming minus v3 +0.106 [0.048, 0.124]; recordist-balanced error frozen minus v3 +1.11 [0.486, 1.847] C; full numbers in scores.json
+
+## Results (one paired read of fold-1 val, 794 recordings, 59 recordists, final pass)
+
+### Naming: the temperature task was costing naming (pre-set margin met)
+
+| | v3 | naming-only | difference [95% range] |
+|---|---|---|---|
+| Top-1 | 54.7% | **65.2%** | +10.6 [+4.8, +12.4] |
+| Species-balanced top-1 | 44.4% | **55.7%** | +11.3 [+4.3, +15.7] |
+| Recordist-balanced top-1 | 55.2% | **67.9%** | +12.7 [+2.4, +23.8] |
+| Top-5 | 78.6% | 83.5% | +4.9 [0.0, +6.3] |
+
+Same steps, draws and learning-rate restarts as v3; only the temperature loss was off. Per pass, the two runs
+matched within noise through the naming stage, then split as soon as v3 started temperature training
+(v3 fell to about 52%, naming-only rose to about 65%). One seed per arm.
+
+### Temperature: the frozen listener is worse
+
+| Error, °C (lower is better) | v3 | frozen listener | difference [95% range] |
+|---|---|---|---|
+| Recordist-balanced (primary) | **3.06** | 4.17 | +1.11 [+0.49, +1.85] |
+| Pooled | **3.38** | 3.96 | +0.58 [+0.43, +1.05] |
+| Pooled, true species fed in | **3.22** | 5.85 | +2.63 [+1.92, +3.07] |
+| Within-species slope | 0.23 | 0.22 | -0.01 [-0.21, +0.05] |
+
+The readout fitted the train recordings to 1.25 °C but did worse than the species-mean baseline on val
+(3.73): the naming network's features for its own train recordings are memorised (train naming 99.7%), so a
+readout fitted on them learns those recordings, not temperature. With true species fed in it is worse still,
+because each species' fitted slope is applied at full strength.
+
+### What the pre-set tree says
+
+- Naming improved -> negative transfer is real: a split design is a real candidate.
+- Frozen listener worse -> next, the dedicated temperature network (`temp_s0`, `--task temperature`),
+  combined at scoring with naming-only's species probabilities. Queued after the ECOSoundSet pipeline (GPU rule).
+- Not concluded: a frozen readout fitted on held-out recordings (not memorised ones) was not tested.
