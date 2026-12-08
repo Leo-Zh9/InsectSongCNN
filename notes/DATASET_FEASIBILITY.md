@@ -1,0 +1,84 @@
+# Can other datasets fix chirp's data problem? Metadata-only check (8 Dec 2026)
+
+Asked by GPT and Leo: before more training, check whether other datasets add the variety (new recordists) and
+better temperature labels that our own data lacks. Only metadata was downloaded (about 18 MB, with Leo's yes).
+No audio, no training. Our test temperatures were not read; only recording ids, recordist names, species and
+dates of our records were compared.
+
+Files: `notes/dataset_feasibility.py` (the counting script; it reads the downloaded metadata from research_notes/chirp-thermometer/external/).
+
+## Decision rules (fixed before looking)
+
+- Naming bar: at least 30 of our 108 species that have 4 or fewer recordists today gain 2 or more
+  confirmed-new recordists.
+- Temperature bar: at least 10 of our species each gain 3 or more confirmed-new recordists whose temperature
+  labels are new (not copied from xeno-canto) and span at least 6 °C.
+- Cricket bar: a cricket source with temperature measured at recording time, spanning at least 6 °C across
+  at least 3 individuals or recordists.
+- Outcome: temperature bar met across families -> EXPAND; met only by crickets, or only the cricket bar ->
+  SPECIALISE; neither -> PIVOT. Naming bar met -> add the recordings for naming.
+- "Confirmed new" = name does not match anyone in our 37,137 fetched xeno-canto records after the same name
+  clean-up our split code uses, and no shared surname. iNaturalist usernames and blanks don't count.
+
+## Result
+
+| Bar | Needed | Found | Met? |
+|---|---|---|---|
+| Naming (weak species gaining 2+ new recordists) | 30 | 23 | **No** |
+| Temperature, air (species gaining 3+ new recordists, 6 °C+) | 10 | **10** (5 katydid, 3 grasshopper, 2 cricket species) | **Yes, exactly at the bar** |
+| Temperature, substrate (separate quantity, for reference) | | 19 | |
+| Cricket bar | 1 source | Field cricket set: 48 crickets, 24.3 to 32.7 °C | **Yes** |
+
+By the rules: **EXPAND the thermometer; don't count on naming gains.** But the margin is thin (see below).
+
+## Source by source
+
+**ECOSoundSet** (Zenodo 18636037, CC BY-NC 4.0): the one source that matters.
+- 11,224 own recordings by 91 people; 3,459 carry a temperature: 1,907 air, 2,321 substrate (the surface the
+  insect sits on, up to 62 °C in sun), 769 both.
+- 72 of the 91 people are confirmed new to us; 17 are already in our data (including Barataud and Mroczko).
+- 175 recordings may be copies of ours (same person, date and species) and were dropped.
+- On our species, from new people, single-species recordings: **1,057 with air temperature (93 species)** and
+  1,346 with substrate temperature (74 species). For scale, our fold-1 train has 7,594 recordings.
+- Same concentration problem as ours: two people (Massol 1,102, Forstmeier 467) hold 83% of the air labels.
+  Massol's air values are 96% whole degrees; her substrate values have decimals (a probe or IR thermometer).
+  How each person measured is not stated.
+- Its 28,658 "online" links are other libraries (16,386 xeno-canto, 9,251 iNaturalist) with no temperatures;
+  10,618 of the xeno-canto ones are already in our fetch.
+- Audio comes only as 7 + 2 tar archives of 9 to 16 GB each (about 144 GB in all); single files can't be
+  picked. We have 306 GB free.
+
+**InsectSet459** (Zenodo 18554693): adds almost nothing. 7,218 of its 7,228 xeno-canto recordings are already in
+our fetch, and all 4,908 of its temperatures are copies of the xeno-canto field. Its 19,057 iNaturalist
+recordings have no temperature and unverifiable usernames (4,734 on our species): usable for naming only,
+and only as unproven "new people".
+
+**Field cricket set** (Zenodo 20596912, CC BY 4.0): 139 recordings of 48 marked crickets of one Indian species
+(not one of ours), 2 to 6 nights each, temperature to 0.1 °C. Range 24.3 to 32.7 °C overall, but only about
+1.9 °C within one cricket (median). Good for one question: how much of song variation is the individual
+rather than temperature. 782 MB of audio.
+
+**Gryllus rubens** (Dryad): Dryad refused automated downloads (403), so only the study description was read.
+It varies rearing temperature (cool vs warm), not air temperature at recording, so it fails the cricket bar.
+
+**SINA** and **Rothamsted**: not checked. orthsoc.org is blocked by this network's security filter ("Potential
+Threat Detected"), and data.rothamsted.ac.uk does not resolve (the link may be wrong). Neither can add to our
+species: SINA is North American, Rothamsted is aphid and beetle wingbeats.
+
+## What this means
+
+- ECOSoundSet is the first source of temperature labels from people outside our five big recordists. That is
+  exactly the gap the earlier investigation found, so the rule's EXPAND is the right direction.
+- It is a small top-up, not a fix: 10 species clear the bar with 3 or 4 new people and 9 to 53 recordings
+  each. Two people supply most labels, so their labelling habits will matter as much as Barataud's and Odé's.
+- Its best use may be as an independent check rather than bulk training: score the existing v3 thermometer on
+  ECOSoundSet's air-labelled recordings by people it has never heard. That would show whether our 3.4 °C
+  error holds up on someone else's labels, without retraining.
+- Naming will gain little from it: only 23 of the 108 weak species get 2 or more new people.
+- Weather-matched labels, individual recognition, soundscapes and behaviour were not needed by the rules and
+  were not pursued.
+
+## Decision needed (Leo, GPT)
+
+Whether to download ECOSoundSet audio (up to about 144 GB, CC BY-NC) to (a) score v3 on its air-labelled
+recordings as an independent check, then (b) add them to training if (a) looks sound. No GPU run until then.
