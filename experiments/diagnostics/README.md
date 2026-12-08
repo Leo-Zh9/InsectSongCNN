@@ -253,14 +253,96 @@ Re-applying the rules after a code fix, CPU only:
 Each writes one JSON holding every number the rules need and the rule outcome computed by code. Features are
 saved in data/.cache/diag/ (git-ignored); `diag_probes --reuse` reruns only its CPU part.
 
-## Results
+## Results (8 Dec 2026, read under the corrected code, 0758c01)
+
+Rule outcomes below are the ones the code computed (`gradients.json`, `probes.json`, `curves.json`); anything
+marked "description" is not a rule outcome and drives nothing. The pre-fix outputs are kept in
+`logs/*_before_review_fix.json`.
 
 ### Item 2. Gradient conflict
 
+**Rule outcome: gradients uninformative at both checkpoints (v3 and frozen_s0); no split range named, none
+vetoed.** At both end states the mean gradient of each job could not be told from zero in almost every component
+(signal check failed for the species gradient everywhere, and for the temperature gradient everywhere but
+frozen_s0's layer2), so no cosine is read.
+
+| v3 component | cosine species vs temperature [95%] | weighted norm ratio temperature / species |
+|---|---|---|
+| stem | -0.32 [-0.68, +0.04] | 6.4 |
+| layer1 to layer4 | about 0.00, ranges within +/-0.16 | 5.8, 5.3, 5.3, 4.9 |
+| sound pools | -0.13 [-0.42, +0.16] | 3.8 |
+| projection, transformer 0, transformer 1 | +0.01, +0.08, -0.10 | 2.4, 3.1, 2.7 |
+| rhythm (read on its own) | -0.06 [-0.46, +0.34] | 3.0 |
+
+Description only: per batch, the two jobs disagree in direction about as often as chance (40 to 50% of batches
+in every component), and in v3's shared layers the temperature job's push is 2.4 to 6.4 times the naming job's.
+The reweighting option was not triggered (its rule needs informative components). What this cannot tell: how
+conflict behaves during training, which needs saved mid-training weights.
+
 ### Item 3. Feature probes
+
+**Species (ECO-train, 2,887 recordings, 34 recordists, recordist-balanced top-1, naming-only minus v3):**
+
+| Probe point | Difference [95% range] | Status |
+|---|---|---|
+| S1 (layer1 output) | +0.1 points [-3.2, +3.1] | unresolved |
+| S2 | +4.1 [-1.3, +9.6] | unresolved |
+| S3 | +8.9 [+3.1, +16.3] | gap |
+| S4 | +9.2 [+3.4, +15.2] | gap |
+| projection | +5.9 [-3.3, +14.9] | unresolved |
+| transformer 0 | +7.5 [-3.5, +17.0] | unresolved |
+| h | +12.7 [+7.6, +18.4] | gap |
+| rhythm (on its own) | +5.1 [-2.4, +13.8] | unresolved |
+
+**Rule outcome: probes uninformative** (4 of 7 chain points unresolved), so the species probes name no split
+range. Description only: the two networks' layer1 features are almost identical for species (+0.1 points);
+from layer3 on, the naming-only network's features hold clearly more species information than v3's. No layer was
+shown to be equal within the 2-point margin, so no shared early part is confirmed either.
+
+**Temperature (fold-1 val, recordist cross-fitted, error of species mean + probe):** read at h only (no split
+range was named). v3 h 3.25 C, naming-only h 3.36 C, species mean alone 3.41 C. Difference +0.10 [-0.11, +0.31]:
+**unresolved, so the held-out readout candidate is not added.** Description only: a readout fitted on recordings
+the network never saw reads naming-only's features at 3.36 C, far better than the frozen listener's 4.17 C, which
+points at memorisation (not missing information) as the main cause of that failure; but the two numbers come
+from different methods and are not a paired comparison.
 
 ### Item 4a. Calibration
 
+On ECO-train species labels only (2,913 recordings), per group as the reader sees it:
+
+| | v3 | naming-only | difference [95% range] |
+|---|---|---|---|
+| Mean entropy, recordist-balanced | 2.31 | 2.86 | +0.55 [+0.36, +0.74] (+24%) |
+| Negative log-likelihood | 2.72 | 2.40 | -0.32 [-0.42, -0.20] |
+| Brier score | 0.67 | 0.60 | -0.07 [-0.10, -0.05] |
+| Best single temperature tau (1 = as is) | 1.19 (overconfident) | 0.95 (slightly underconfident) | |
+
+**Rule outcome: candidate named** for step 5: naming-only's probabilities sharpened by one tau (0.876, matching
+v3's entropy) and fed into v3's temperature reader, to be judged only in step 6's single read. Description only:
+naming-only's probabilities are flatter and more honest than v3's; v3's reader was trained on v3's sharper
+ones, which fits the +0.31 C mismatch seen in the checkpoint combinations.
+
 ### Item 4b. Training curves
 
+- Same-computation noise floor (stage 1, v3 vs naming-only): up to 2.6 points; differences under 3 are not read.
+- naming-only went through the draw switch and learning-rate restart and rose (56.5% to 58.9%): the switch and
+  restart alone do not cause v3's naming drop.
+- v3's val naming: 57.8% peak in stage 1, 52.5% at the end of stage 2, 51.0% at the end.
+- naming-only plateaus within 3 points of its final 65.5% from stage 3 pass 2 on, while train top-1 reaches
+  99.7%: the last passes add little (candidate: shorter naming training, or early stopping, fixed before a run).
+- v3's val temperature error is U-shaped: 3.39 C right after the temperature loss starts, 3.62 at stage 2's
+  peak, back to 3.38 at the end; stage 2 alone does not earn its place on these curves, but stage 3 recovers it
+  (candidate: test a schedule without a separate stage 2, fixed before a run).
+- Candidates only: none is confirmed by the curves it came from.
+
 ### What steps 2-4 hand to step 5
+
+- No split point is named by the gradients or the probes. Gradients are uninformative at end-state weights;
+  probes show the two networks' features diverge for species by layer3, but no early layer is confirmed equal.
+  So partial sharing is neither supported nor ruled out; its split point would have to be chosen by training.
+- Named candidate from 4a: naming-only probabilities, entropy-matched, into v3's reader.
+- Not added: the held-out readout on naming-only's features (unresolved).
+- Schedule candidates from the curves: shorter naming training; no separate temperature stage 2.
+- Description that matters for design: the temperature job's gradient dominates the shared layers by 2.4 to 6.4
+  times, consistent with naming being dragged down; loss weighting stays a design option even though its rule did
+  not fire.

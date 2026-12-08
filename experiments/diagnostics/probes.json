@@ -1,0 +1,766 @@
+{
+ "runs": {
+  "v3": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/v3_s0",
+  "naming": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/naming_s0"
+ },
+ "reference": "v3",
+ "difference": "naming - v3",
+ "settings": {
+  "folds": 5,
+  "inner_folds": 4,
+  "l2": 0.001,
+  "lbfgs_steps": 200,
+  "alphas": [
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "margin": {
+   "species": 0.02,
+   "temperature": 0.1
+  },
+  "boot": 2000,
+  "points": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "projection",
+   "T0",
+   "h"
+  ],
+  "entropy_rel": 0.1
+ },
+ "n": {
+  "species_rows": 2887,
+  "species": 89,
+  "species_recordists": 34,
+  "val": 794,
+  "val_recordists": 59,
+  "eco_train": 2913
+ },
+ "species": {
+  "table": {
+   "v3|own_clf": {
+    "recordist_top1": {
+     "value": 0.413,
+     "ci": [
+      0.319,
+      0.509
+     ]
+    },
+    "top1": {
+     "value": 0.478,
+     "ci": [
+      0.391,
+      0.594
+     ]
+    }
+   },
+   "v3|S1": {
+    "recordist_top1": {
+     "value": 0.267,
+     "ci": [
+      0.194,
+      0.351
+     ]
+    },
+    "top1": {
+     "value": 0.339,
+     "ci": [
+      0.273,
+      0.421
+     ]
+    }
+   },
+   "v3|S2": {
+    "recordist_top1": {
+     "value": 0.277,
+     "ci": [
+      0.186,
+      0.383
+     ]
+    },
+    "top1": {
+     "value": 0.369,
+     "ci": [
+      0.293,
+      0.465
+     ]
+    }
+   },
+   "v3|S3": {
+    "recordist_top1": {
+     "value": 0.301,
+     "ci": [
+      0.205,
+      0.409
+     ]
+    },
+    "top1": {
+     "value": 0.378,
+     "ci": [
+      0.303,
+      0.479
+     ]
+    }
+   },
+   "v3|S4": {
+    "recordist_top1": {
+     "value": 0.284,
+     "ci": [
+      0.186,
+      0.399
+     ]
+    },
+    "top1": {
+     "value": 0.343,
+     "ci": [
+      0.273,
+      0.435
+     ]
+    }
+   },
+   "v3|projection": {
+    "recordist_top1": {
+     "value": 0.335,
+     "ci": [
+      0.236,
+      0.441
+     ]
+    },
+    "top1": {
+     "value": 0.416,
+     "ci": [
+      0.345,
+      0.528
+     ]
+    }
+   },
+   "v3|T0": {
+    "recordist_top1": {
+     "value": 0.343,
+     "ci": [
+      0.238,
+      0.452
+     ]
+    },
+    "top1": {
+     "value": 0.414,
+     "ci": [
+      0.332,
+      0.524
+     ]
+    }
+   },
+   "v3|h": {
+    "recordist_top1": {
+     "value": 0.315,
+     "ci": [
+      0.221,
+      0.417
+     ]
+    },
+    "top1": {
+     "value": 0.427,
+     "ci": [
+      0.354,
+      0.535
+     ]
+    }
+   },
+   "v3|rhythm": {
+    "recordist_top1": {
+     "value": 0.329,
+     "ci": [
+      0.249,
+      0.415
+     ]
+    },
+    "top1": {
+     "value": 0.377,
+     "ci": [
+      0.311,
+      0.476
+     ]
+    }
+   },
+   "naming|own_clf": {
+    "recordist_top1": {
+     "value": 0.402,
+     "ci": [
+      0.306,
+      0.499
+     ]
+    },
+    "top1": {
+     "value": 0.54,
+     "ci": [
+      0.436,
+      0.672
+     ]
+    }
+   },
+   "naming|S1": {
+    "recordist_top1": {
+     "value": 0.268,
+     "ci": [
+      0.186,
+      0.36
+     ]
+    },
+    "top1": {
+     "value": 0.346,
+     "ci": [
+      0.284,
+      0.427
+     ]
+    }
+   },
+   "naming|S2": {
+    "recordist_top1": {
+     "value": 0.318,
+     "ci": [
+      0.24,
+      0.403
+     ]
+    },
+    "top1": {
+     "value": 0.401,
+     "ci": [
+      0.327,
+      0.5
+     ]
+    }
+   },
+   "naming|S3": {
+    "recordist_top1": {
+     "value": 0.389,
+     "ci": [
+      0.287,
+      0.497
+     ]
+    },
+    "top1": {
+     "value": 0.406,
+     "ci": [
+      0.335,
+      0.515
+     ]
+    }
+   },
+   "naming|S4": {
+    "recordist_top1": {
+     "value": 0.376,
+     "ci": [
+      0.281,
+      0.483
+     ]
+    },
+    "top1": {
+     "value": 0.436,
+     "ci": [
+      0.372,
+      0.539
+     ]
+    }
+   },
+   "naming|projection": {
+    "recordist_top1": {
+     "value": 0.395,
+     "ci": [
+      0.309,
+      0.491
+     ]
+    },
+    "top1": {
+     "value": 0.483,
+     "ci": [
+      0.41,
+      0.593
+     ]
+    }
+   },
+   "naming|T0": {
+    "recordist_top1": {
+     "value": 0.418,
+     "ci": [
+      0.329,
+      0.51
+     ]
+    },
+    "top1": {
+     "value": 0.508,
+     "ci": [
+      0.425,
+      0.629
+     ]
+    }
+   },
+   "naming|h": {
+    "recordist_top1": {
+     "value": 0.442,
+     "ci": [
+      0.343,
+      0.547
+     ]
+    },
+    "top1": {
+     "value": 0.528,
+     "ci": [
+      0.436,
+      0.654
+     ]
+    }
+   },
+   "naming|rhythm": {
+    "recordist_top1": {
+     "value": 0.38,
+     "ci": [
+      0.282,
+      0.481
+     ]
+    },
+    "top1": {
+     "value": 0.392,
+     "ci": [
+      0.324,
+      0.49
+     ]
+    }
+   },
+   "delta": {
+    "naming|S1 - v3|S1": {
+     "recordist_top1": {
+      "value": 0.001,
+      "ci": [
+       -0.032,
+       0.031
+      ]
+     },
+     "top1": {
+      "value": 0.007,
+      "ci": [
+       0.001,
+       0.018
+      ]
+     }
+    },
+    "naming|S2 - v3|S2": {
+     "recordist_top1": {
+      "value": 0.041,
+      "ci": [
+       -0.013,
+       0.096
+      ]
+     },
+     "top1": {
+      "value": 0.032,
+      "ci": [
+       0.024,
+       0.048
+      ]
+     }
+    },
+    "naming|S3 - v3|S3": {
+     "recordist_top1": {
+      "value": 0.089,
+      "ci": [
+       0.031,
+       0.163
+      ]
+     },
+     "top1": {
+      "value": 0.027,
+      "ci": [
+       0.015,
+       0.059
+      ]
+     }
+    },
+    "naming|S4 - v3|S4": {
+     "recordist_top1": {
+      "value": 0.092,
+      "ci": [
+       0.034,
+       0.152
+      ]
+     },
+     "top1": {
+      "value": 0.094,
+      "ci": [
+       0.075,
+       0.129
+      ]
+     }
+    },
+    "naming|projection - v3|projection": {
+     "recordist_top1": {
+      "value": 0.059,
+      "ci": [
+       -0.033,
+       0.149
+      ]
+     },
+     "top1": {
+      "value": 0.067,
+      "ci": [
+       0.046,
+       0.1
+      ]
+     }
+    },
+    "naming|T0 - v3|T0": {
+     "recordist_top1": {
+      "value": 0.075,
+      "ci": [
+       -0.035,
+       0.17
+      ]
+     },
+     "top1": {
+      "value": 0.095,
+      "ci": [
+       0.056,
+       0.148
+      ]
+     }
+    },
+    "naming|h - v3|h": {
+     "recordist_top1": {
+      "value": 0.127,
+      "ci": [
+       0.076,
+       0.184
+      ]
+     },
+     "top1": {
+      "value": 0.1,
+      "ci": [
+       0.056,
+       0.156
+      ]
+     }
+    },
+    "naming|rhythm - v3|rhythm": {
+     "recordist_top1": {
+      "value": 0.051,
+      "ci": [
+       -0.024,
+       0.138
+      ]
+     },
+     "top1": {
+      "value": 0.015,
+      "ci": [
+       -0.01,
+       0.029
+      ]
+     }
+    },
+    "naming|own_clf - v3|own_clf": {
+     "recordist_top1": {
+      "value": -0.011,
+      "ci": [
+       -0.094,
+       0.054
+      ]
+     },
+     "top1": {
+      "value": 0.061,
+      "ci": [
+       0.04,
+       0.09
+      ]
+     }
+    }
+   }
+  },
+  "read": {
+   "statuses": {
+    "S1": "unresolved",
+    "S2": "unresolved",
+    "S3": "gap",
+    "S4": "gap",
+    "projection": "unresolved",
+    "T0": "unresolved",
+    "h": "gap"
+   },
+   "split_range": null,
+   "outcome": "probes uninformative",
+   "rhythm": "unresolved"
+  }
+ },
+ "temperature": {
+  "table": {
+   "B1": {
+    "recordist_mae": {
+     "value": 3.411,
+     "ci": [
+      2.83,
+      4.078
+     ]
+    },
+    "pooled_mae": {
+     "value": 3.728,
+     "ci": [
+      3.135,
+      4.335
+     ]
+    }
+   },
+   "v3|h": {
+    "recordist_mae": {
+     "value": 3.25,
+     "ci": [
+      2.667,
+      3.912
+     ]
+    },
+    "pooled_mae": {
+     "value": 3.806,
+     "ci": [
+      3.024,
+      4.402
+     ]
+    }
+   },
+   "naming|h": {
+    "recordist_mae": {
+     "value": 3.355,
+     "ci": [
+      2.747,
+      4.04
+     ]
+    },
+    "pooled_mae": {
+     "value": 3.853,
+     "ci": [
+      3.138,
+      4.361
+     ]
+    }
+   },
+   "delta": {
+    "naming|h - v3|h": {
+     "recordist_mae": {
+      "value": 0.105,
+      "ci": [
+       -0.106,
+       0.313
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.047,
+      "ci": [
+       -0.132,
+       0.168
+      ]
+     }
+    }
+   }
+  },
+  "alphas": {
+   "v3|h": {
+    "0": 10000.0,
+    "1": 10000.0,
+    "2": 10000.0,
+    "3": 10000.0,
+    "4": 10000.0
+   },
+   "naming|h": {
+    "0": 1000.0,
+    "1": 10000.0,
+    "2": 10000.0,
+    "3": 10000.0,
+    "4": 10000.0
+   }
+  },
+  "read": {
+   "read_points": [
+    "h"
+   ],
+   "split_source": null,
+   "split_range": null,
+   "at_split": {
+    "point": null,
+    "outcome": "no split range named; not read"
+   },
+   "at_h": {
+    "status": "unresolved",
+    "outcome": "not added"
+   }
+  }
+ },
+ "gradient_split_range": null,
+ "species_vs_gradients": null,
+ "calibration": {
+  "n": 2913,
+  "v3": {
+   "tau_nll_best_by_fold": {
+    "0": 1.101517440083249,
+    "1": 1.2339980145544793,
+    "2": 1.1930848393800675,
+    "3": 1.2252611148633483,
+    "4": 1.1663806207770648
+   },
+   "tau_nll_best_all": 1.1865313427297839
+  },
+  "naming": {
+   "tau_nll_best_by_fold": {
+    "0": 0.9178232266555032,
+    "1": 0.9823118504149185,
+    "2": 0.9479196414374644,
+    "3": 0.9761324981435326,
+    "4": 0.9386278263859811
+   },
+   "tau_nll_best_all": 0.9535758709566222
+  },
+  "table": {
+   "v3": {
+    "entropy_group_recordist": {
+     "value": 2.306,
+     "ci": [
+      2.093,
+      2.506
+     ]
+    },
+    "entropy_recordist": {
+     "value": 2.33,
+     "ci": [
+      2.115,
+      2.533
+     ]
+    },
+    "nll": {
+     "value": 2.715,
+     "ci": [
+      1.889,
+      3.395
+     ]
+    },
+    "nll_crossfit_tau": {
+     "value": 2.687,
+     "ci": [
+      1.941,
+      3.3
+     ]
+    },
+    "brier": {
+     "value": 0.671,
+     "ci": [
+      0.536,
+      0.771
+     ]
+    }
+   },
+   "naming": {
+    "entropy_group_recordist": {
+     "value": 2.857,
+     "ci": [
+      2.586,
+      3.121
+     ]
+    },
+    "entropy_recordist": {
+     "value": 2.906,
+     "ci": [
+      2.637,
+      3.18
+     ]
+    },
+    "nll": {
+     "value": 2.398,
+     "ci": [
+      1.657,
+      3.008
+     ]
+    },
+    "nll_crossfit_tau": {
+     "value": 2.405,
+     "ci": [
+      1.642,
+      3.036
+     ]
+    },
+    "brier": {
+     "value": 0.604,
+     "ci": [
+      0.445,
+      0.718
+     ]
+    }
+   },
+   "delta": {
+    "naming - v3": {
+     "entropy_group_recordist": {
+      "value": 0.551,
+      "ci": [
+       0.362,
+       0.737
+      ]
+     },
+     "entropy_recordist": {
+      "value": 0.575,
+      "ci": [
+       0.389,
+       0.763
+      ]
+     },
+     "nll": {
+      "value": -0.318,
+      "ci": [
+       -0.424,
+       -0.203
+      ]
+     },
+     "nll_crossfit_tau": {
+      "value": -0.282,
+      "ci": [
+       -0.382,
+       -0.233
+      ]
+     },
+     "brier": {
+      "value": -0.068,
+      "ci": [
+       -0.095,
+       -0.052
+      ]
+     }
+    }
+   }
+  },
+  "levels": {
+   "recording": {
+    "entropy_v3": 2.3304305848066553,
+    "entropy_naming": 2.905517877934199,
+    "relative_difference": 0.24677297700984976,
+    "ci_difference": [
+     0.389,
+     0.763
+    ],
+    "tau_entropy_match": 0.8691722581337056
+   },
+   "group": {
+    "entropy_v3": 2.3064221600590993,
+    "entropy_naming": 2.857190270213037,
+    "relative_difference": 0.23879761463089,
+    "ci_difference": [
+     0.362,
+     0.737
+    ],
+    "tau_entropy_match": 0.8756032327050869
+   }
+  },
+  "rule_level": "group",
+  "rule_level_note": "per-group p, as the reader applies it",
+  "entropy_relative_difference": 0.23879761463089,
+  "tau_entropy_match": 0.8756032327050869,
+  "outcome": "candidate named: naming-only p, entropy-matched to v3 by one tau, into v3's reader (read only in step 6's single read)"
+ }
+}
