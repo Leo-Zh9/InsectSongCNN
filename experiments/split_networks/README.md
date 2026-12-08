@@ -99,3 +99,4 @@ because each species' fitted slope is applied at full strength.
 - Frozen listener worse -> next, the dedicated temperature network (`temp_s0`, `--task temperature`),
   combined at scoring with naming-only's species probabilities. Queued after the ECOSoundSet pipeline (GPU rule).
 - Not concluded: a frozen readout fitted on held-out recordings (not memorised ones) was not tested.
+- 08 Dec 10:20: temperature-only run trained (18 passes); per-pass val error (true species, C): 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
