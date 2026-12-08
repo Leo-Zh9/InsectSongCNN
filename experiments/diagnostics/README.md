@@ -1,0 +1,223 @@
+# Diagnostics before any new design: gradients, feature probes, calibration, training curves
+
+Approved order (Leo and GPT): (1) checkpoint combinations (done, `experiments/split_networks/`, d268027),
+(2) gradient analysis, (3) intermediate feature probes, (4) confidence calibration and training-curve analysis,
+(5) consolidated architecture proposal, (6) review and approval before any new full training. This file holds
+steps 2 to 4: questions, methods and every reading rule, fixed before any run (plan written by one agent,
+attacked by a second over three rounds, agreed). No training; the locked test set and its temperatures are
+never read; fold-1 val is read only by the temperature probes, as described in item 3.
+
+## What the diagnostics are for
+
+d268027: naming accuracy does not limit temperature, and two networks (naming-only for names, v3 for
+temperature: 65.2%, 3.06 C) is the best measured system. The open design question is whether one partly shared
+network could match it, and where it would split. Steps 2-4 name a candidate split point or say "none
+indicated", with evidence for and against. There is no default. Step 5 lays out both designs side by side
+(evidence, unresolved points, cost: two full networks at inference vs one), and whether to train a partly
+shared candidate is a step-6 decision for Leo and the reviewer.
+
+## Ground facts
+
+- Only end-state weights exist (last.pt; ckpt.pt is the same point, n_history 18). The time course of conflict
+  during training cannot be measured without training.
+- frozen_s0 = naming_s0's trunk after all 18 naming passes (train top-1 99.7%) with a temperature readout fitted
+  on its frozen train features. It is the only state whose trunk never co-adapted to temperature. It is NOT the
+  start of joint training.
+- ECO-train in the cache: 2,913 recordings, 34 recordists; 2,887 of them in 89 species with 2+ recordists
+  (largest recordist 905). Seen only by the eco runs. Its air temperatures (721 of 744 from one recordist)
+  cannot support grouped fitting, so temperature work can only use fold-1 val (59 recordists).
+- The ultrasound branch feeds only clf: no temperature gradient, not shared.
+- No sklearn or matplotlib: ridge in numpy (dual form for wide features), logistic regression in torch.
+
+## Depth chain (both items)
+
+stem -> ResNet layer1..4 -> sound pools (+sound_norm) -> projection (embed, pos) -> transformer layer 0 ->
+transformer layer 1 (+out_norm) / h. The rhythm branch is a parallel 1D CNN on the envelope that joins only at
+embed: it is read on its own, as a separate step-5 line ("share the rhythm branch or not"), never inside a run.
+A split point is always reported as a range: after the last clean component, at or before the first
+conflicting (or gap) one. An unresolved component between them widens the range; it is never resolved by choice.
+
+## Item 2. Gradient conflict (`model/diag_gradients.py`, GPU about 12 min)
+
+Question: per shared component, do the species and temperature gradients cooperate or conflict, and does the
+pattern along the depth chain point to a split?
+
+Method:
+- Checkpoints, both read under the same rules: v3_s0 "model" weights (co-adapted end state; train CE 0.39 above
+  the 0.852 label-smoothing floor for 203 species, so its species gradient still carries signal) and frozen_s0
+  "model" weights (trunk never co-adapted to temperature, but its train CE is 0.05 above the floor, so its
+  species gradient may be mostly noise).
+- Batches: 64 fold-1 train batches, recording-uniform draws (v3's stage 2-3 mode), 8 groups, seed 1, the same
+  for both. Train mode; one forward per batch, torch.autograd.grad with retain_graph.
+- Gradients: g_s = smoothed CE; g_t = true-species L1 + 0.5 adj (stage 2's temperature part); g_p = posterior
+  temperature L1 (stage 3's path through clf into h). The penalty has no trunk gradient.
+- Components: the depth chain plus rhythm (+rhythm_norm). The ultrasound branch is excluded (no temperature
+  gradient).
+- Ranges: 8 blocks of 8 batches; per component, keep the 24 block-mean gradients (8 per gradient) on CPU only
+  long enough to form their 24 x 24 Gram matrix, then drop them. Every range is a leave-one-block-out
+  jackknife with t(7) = 2.36 (95%) or t(7) = 4.03 (99.5%).
+- Per component: signal check per gradient = the unbiased squared norm of its mean (mean of the off-diagonal
+  block inner products of that gradient), 95% range; cosine of the mean g_s and g_t, 95% and 99.5% ranges;
+  norms and weighted ratio; stationarity R = |sum of the weighted stage-3 terms| / sum of their weighted norms
+  (CE, true L1 + adj, posterior L1), descriptive only. Per-batch conflict share (cosine < 0) as description.
+
+Reading rule, per checkpoint:
+- A component is informative only if both g_s and g_t pass the signal check (range excludes zero); otherwise
+  its cosine is reported as uninformative and drives nothing.
+- Informative component: conflicts if the cosine's 95% range lies wholly below 0, cooperates if wholly above
+  0, else unresolved.
+- A checkpoint names a split range only if two adjacent components in the depth chain both conflict, or one
+  conflicts at the 99.5% range; the range runs from after the last cooperating component before them
+  (uninformative components count as unresolved and widen it). A single 95% conflict alone is reported as
+  "isolated, unconfirmed".
+- All informative components cooperate -> "no split point indicated". All or mostly (more than half)
+  uninformative or unresolved -> "gradients uninformative at this checkpoint", which drives nothing.
+- Conflict from the stem -> "no shared early part indicated" at that checkpoint.
+- Gradients name a split range for step 5 only where every informative checkpoint names one and the ranges
+  overlap (the overlap is carried). Non-overlapping ranges: both reported, none named.
+- At v3, any conflict is described with its R in words (cancellation is expected at a joint optimum); no cut.
+- Weighted ratio w_t|g_t| / w_s|g_s| > 1 in shared components that are not uninformative -> loss reweighting
+  is listed in step 5 as an option alongside the designs.
+
+How the code applies these rules (`read_component`, `read_chain`, `combine`, `reweighting`), where the text
+above leaves a case open:
+- A lone 95% conflict counts as unresolved when the range is built, so it never names or bounds a split.
+- "Conflict from the stem" means a confirmed conflict (stem with layer1, or the stem at 99.5%).
+- No confirmed conflict and at most half the chain unresolved or uninformative -> "no split point indicated",
+  with the unresolved and isolated components listed.
+- A checkpoint whose outcome is "no split point indicated" or "no shared early part indicated" names no range,
+  so the combined read names none either (every informative checkpoint must name one).
+- The range is written as the last shared component, from `lo` to `hi` along the chain (-1: nothing shared).
+
+## Item 3. Intermediate feature probes (`model/diag_probes.py`, GPU about 16 min, CPU about 25 min)
+
+Question: where does v3 lose species information relative to the naming-only network, and do the
+naming-trained features at the candidate split hold the temperature information as well as v3's?
+
+Checkpoints: v3_s0 and naming_s0 via fl.load_for_scoring (EMA, scorer BatchNorm). Both trained on fold-1 train
+only; neither saw val or ECO-train. Eco runs and temp_s0 are not probed.
+Probe points (8; rhythm read on its own, the rest form the depth chain): stages 1-4 as parameter-free mean and
+std over time per (channel, frequency row) of the ResNet stage map (for stages 1-2 this is exactly
+FreqKeepPool's input, captured by a forward pre-hook before the learned projection; 4,224 / 4,352 / 4,608 /
+5,120 values); rhythm output; projection output; transformer layer 0 output; h. Averaged over real windows,
+then over the recording's groups, as the scorer does.
+- Species (names the split point, no val): ECO-train, 2,887 recordings, five folds by recordist (seeded,
+  balanced by count); multinomial logistic regression, standardised features, L2 fixed now (1e-3), LBFGS 200
+  steps. Metric: recordist-balanced top-1 on held-out recordists; anchor: each network's own clf on the same
+  recordings.
+- Temperature (yes/no only, on val): fold-1 val, five folds by recordist; target y minus the B1 species mean
+  (train labels, true species); ridge, standardised features, alpha from a fixed grid (1e-2 to 1e4) by inner
+  recordist-grouped CV inside the fit folds. Metric: recordist-balanced MAE of B1 + probe. Read at two layers
+  only: the named split point and h.
+- Ranges: sf.boot_table over out-of-fold predictions, one set of recordist draws per pool (paired).
+
+Reading rule. "No gap" only when the whole range of the difference lies within the margin (2 points naming,
+0.10 C temperature); "gap" when the range excludes zero; otherwise unresolved, which drives nothing.
+- Species d_L = top-1(naming_s0) - top-1(v3) along the depth chain (rhythm read on its own). No-gap layers
+  from stage 1 followed by a gap -> species probes name a split range (see "Depth chain"). Gap at stage 1 ->
+  early sharing would cost naming. No gap anywhere -> no split point indicated. Mostly unresolved -> probes
+  uninformative, drives nothing.
+- Temperature at the first probe point at or after the split range's lower end (from species, or from
+  gradients if species name none; the conservative end; stem, sound pools and transformer layer 1 have no probe
+  point of their own): naming_s0 vs v3 no gap -> naming-trained early layers hold the temperature
+  information: evidence for that split. Gap -> evidence against. Unresolved -> step 5 says so.
+- Temperature at h: no gap -> the frozen listener failed from memorisation, not missing information; step 5
+  adds "naming trunk + readout fitted on held-out recordings with that trunk's own probabilities" and must say
+  where those recordings come from. Gap or unresolved -> not added.
+- Gradients and species probes naming different split points: both are reported, neither wins.
+
+Why val does not become a training set: each val prediction comes from a probe that never saw that recordist;
+probe settings are fixed or chosen inside fit folds; no CNN weight, checkpoint, schedule or split point is
+chosen on val (the split point comes from ECO-train and train-batch gradients); probe outputs are never scored
+as a system. Val answers two yes/no questions. See decision 2.
+Guards (tests): refuse probe rows in the checkpoint's train recordings; no recordist in both fit and eval
+folds; val persons disjoint from train persons; refuse eco runs; lock check.
+
+How the code applies these rules (`gap_status`, `read_species_chain`, `read_point`), where the text above
+leaves a case open:
+- A range that lies within the margin and also excludes zero reads "no gap" (within the margin wins).
+- A species split range is carried in depth-chain components: last shared component from the component of the
+  last no-gap point before the first gap (-1 if none) to the component just before the first gap point's
+  (a gap first seen at the projection leaves the sound pools inside the range).
+- A lower end of -1 (nothing shared) reads the temperature probe at S1. When the split lower end falls in
+  transformer layer 1, the split read and the h read are the same point.
+- Temperature probes are fitted only at the read points, never at the other layers, so val produces no
+  numbers without a rule.
+- B1 is the baselines' val prediction file (species mean, falling back to genus, family, overall).
+
+## Item 4a. Calibration of the whole distribution (`model/diag_probes.py`, no extra GPU)
+
+Why it stays open: T(p) is linear in the whole of p, and d268027 shows that changing p's shape moves the primary
+error by 0.12-0.31 C (v3's own p 3.06 vs true one-hot 3.18; naming-only's p in v3's reader +0.31). Top-choice
+ECE (0.051 / 0.060 / 0.055) does not cover this.
+Method: from the logits item 3 already reads on ECO-train, for v3 and naming_s0, on the distribution the reader
+sees, p = softmax((logits + log_prior) / tau): NLL, Brier, recordist-balanced mean entropy, and the NLL-best tau
+per network, fitted by recordist-grouped cross-fitting on ECO-train species labels (no temperature labels, no
+val). Also the tau (by bisection; entropy rises with tau) that matches naming_s0's recordist-balanced mean
+entropy to v3's.
+Reading rule: naming_s0's recordist-balanced mean entropy differs from v3's by more than 10% (relative) with a
+range excluding zero -> step 5 names the candidate "naming-only p, entropy-matched to v3 by one tau, into v3's
+reader", read only in step 6's single read. Otherwise: "a sharpness difference was not detected; the scalar
+candidate is not named". (d268027's own statement, that a reader should be trained with the probabilities it
+will receive, stands on its own; 4a does not add to it.)
+Population: every ECO-train recording (2,913; all are species the networks name). The range is the recordist
+bootstrap of the entropy difference.
+
+## Item 4b. Training curves, sampling and learning-rate isolation (`model/diag_curves.py`, CPU, seconds)
+
+Method: one markdown table from every history.jsonl (v3, naming, temp, ctrl, warm; eco runs have train
+columns only): loss parts, train top-1, val top-1, val MAE, LR per pass, stage boundaries. temp_s0's val MAE
+runs through its untrained naming head and is shown as monitoring only.
+Noise floor: v3 and naming_s0 run the same computation in stage 1; per-pass gaps 2.1, 2.7, 1.0, 0.3 points;
+differences under 3 points are not read.
+Existing runs answer: naming_s0 went through the same draw switch and LR restart and rose (56.5% to 58.9%), so
+switch plus restart alone do not cause the naming drop. v3's val MAE is U-shaped: 3.39 right after the
+temperature loss starts, up to 3.62 through stage 2 while train L1 falls, back to 3.38 at the end of stage 3.
+naming_s0 plateaus near 65% from stage 3 pass 4 while train top-1 reaches 99.7%. (The code defines the plateau
+as the first pass from which every later pass stays within the 3-point floor of the final value.)
+They cannot answer: whether the draw switch or restart amplify the conflict under the joint loss, or whether
+another schedule helps temperature. ctrl/warm change four settings at once and are not used for either. Both
+need training (step 6).
+Reading rule: curves give candidate schedules only (for example no extra naming passes; whether stage 2 earns
+its place given the stage-3 recovery). As val reads they never confirm their own candidate: a schedule is fixed
+before its run and judged in that run's single read.
+
+## Decisions made on Leo's behalf
+
+1. Both v3 and frozen_s0 are read under the same gradient rules; neither is primary.
+2. Temperature probes cross-fitted by recordist inside fold-1 val. This bends "nothing chosen on val": val
+   answers two yes/no questions (split point, h), while the split point itself is named from ECO-train and
+   train-batch gradients. Leo can veto; without it there is no temperature probe at all.
+3. Early probe points are parameter-free time statistics of the stage maps, before any learned projection.
+4. Calibration is read on ECO-train species labels only.
+
+## Left out, and why
+
+- Re-running stage 1 for a real stage-1-end checkpoint: about 40 min of training, outside "no training".
+- Draw-mode gradient side read: a share difference of 0.15 is under 2 SE over 10 components, so likely noise;
+  naming_s0 already answers the draw switch alone.
+- temp_s0 probes and a raw-y temperature target: no reading rule leads to an action.
+- Adam-preconditioned cosines; MLP probes (overfit 59 recordists); probes on ctrl / warm / eco runs.
+- Val reads of tau-scaled temperature or a refitted frozen readout: candidate systems, for step 6's single read.
+
+## Commands (one GPU job at a time, in this order)
+
+    uv run --offline python -m model.diag_gradients --device mps --out experiments/diagnostics/gradients.json
+    uv run --offline python -m model.diag_probes --device mps --gradients experiments/diagnostics/gradients.json \
+        --out experiments/diagnostics/probes.json
+    uv run --offline python -m model.diag_curves --device mps --out experiments/diagnostics/curves.json
+
+Each writes one JSON holding every number the rules need and the rule outcome computed by code. Features are
+saved in data/.cache/diag/ (git-ignored); `diag_probes --reuse` reruns only its CPU part.
+
+## Results
+
+### Item 2. Gradient conflict
+
+### Item 3. Feature probes
+
+### Item 4a. Calibration
+
+### Item 4b. Training curves
+
+### What steps 2-4 hand to step 5
