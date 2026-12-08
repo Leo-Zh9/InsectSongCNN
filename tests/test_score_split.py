@@ -45,3 +45,8 @@ def test_recordist_balanced_top1():
             {"person": "q", "species": "b", "rank_m": 3, "conf_m": 0.2}]
     m = ss.naming_metrics(rows, "m")
     assert m["top1"] == 0.75 and m["recordist_top1"] == 0.5
+
+
+def test_parse_combo():
+    assert ss.parse_combo("naming+eco") == ("naming+eco", "naming", "eco", None)
+    assert ss.parse_combo("naming+temp=/x/temp_s0") == ("naming+temp", "naming", "temp", "/x/temp_s0")
