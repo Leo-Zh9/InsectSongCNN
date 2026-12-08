@@ -35,3 +35,4 @@ Background and reasons: `notes/DATASET_FEASIBILITY.md` (why ECOSoundSet), `notes
 Each step commits its log under `logs/` and a line below when it finishes.
 
 ## Progress
+- 08 Dec 05:38: download done: 3,853 of 3,853 recordings, all 7 archives MD5-checked, 7 reconnects
