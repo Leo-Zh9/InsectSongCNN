@@ -30,6 +30,33 @@ restarts, EMA, seed): naming = CE only in every stage; temperature = the stage-2
 --eco-cache (naming only) adds ECO-train to the train part (finetune_eco.Joint; ECO-test stays out): species list,
 families and bases from fold-1 train alone, so the run names v3's species; the prior covers the combined train.
 
+Options for the training-method investigation (experiments/train_method; all off by default, so a run with none
+of them trains exactly as before: same learning rate at every step, same draws, same losses):
+--schedule single: one warmup (WARMUP_PASS of a pass) and one cosine to LR_FLOOR over all passes of all stages,
+  instead of a warmup and cosine restarting in each stage; stages (losses) and draws are unchanged.
+--draws-all-tempered: species-tempered draws (as stage 1's) in every stage.
+--lr-scale X: both parameter groups' learning rates times X (their 10x ratio kept).
+--temp-w X: the temperature loss terms (L1(T(p_pred)), L1(T(p_true)), 0.5 L1(adj)) times X; CE, the 1e-3
+  penalty and the twins' loss keep their weights.
+--lr-plateau (needs the val read; stages schedule only): in the final stage (the last with passes), after
+  warmup the learning rate holds at its peak; at each pass end the run's primary measure is read on half A of
+  val (half_a: a fixed, seeded half of val's recordists, Poveda as one): recordist-balanced error for the
+  temperature and both tasks, recordist-balanced top-1 for naming. When its trailing mean over PLATEAU_SMOOTH
+  passes has not improved by MIN_DELTA (0.02 °C or 0.5 point) for PLATEAU_PATIENCE passes, the learning rate is
+  multiplied by PLATEAU_CUT, at most PLATEAU_MAX_CUTS times. The plateau state is in ckpt.pt, so it survives
+  --resume. Every new setting is recorded in run.json, and every run's settings hold half_seed and the half-A
+  recordist list itself, so half A and its complement half B are reproducible from run.json alone
+  (model.select_pass reports any run on them, --half-from another run's list).
+
+Per-pass saves (every run with the val read): after each pass's val read, the EMA weights with their BatchNorm
+statistics recomputed (exactly what was evaluated) go to passes/pNN.pt (NN = the pass's index over the whole
+run; "ema", "info", stage, pass; loadable by flagship.load_for_scoring) and the per-recording val predictions
+to passes/pNN_val.npz: ids, species (true), person, y, T (posterior temperature), logits (mean over groups,
+without the log prior), log_prior, species_list; enough for model.select_pass to recompute pooled, species- and
+recordist-balanced measures. Both are written atomically (temporary file, then os.replace) and their sha256
+recorded in that pass's history.jsonl entry; --resume checks every recorded file against its hash and refuses
+on a mismatch or a missing file.
+
 Safeguards: a non-finite loss stops the run ("diverged"); a pass-mean temperature L1 above 1.5 x the lowest
 earlier pass mean of the same stage stops it ("unstable"); nothing else is watched. ckpt.pt every 200 batches and
 at each pass end (model, EMA, optimiser, scheduler position, stage, pass, batch, torch / MPS / numpy / python
@@ -39,11 +66,12 @@ stop would have done. last.pt (model + EMA) at each pass end; never "best". The 
 monitoring only (EMA weights, BatchNorm statistics recomputed on 2,000 train windows); nothing is chosen on it.
 Resume refuses if the code, the cache or a setting changed.
 
-Writes to --out: run.json, history.jsonl, ckpt.pt, last.pt.
+Writes to --out: run.json, history.jsonl, ckpt.pt, last.pt, and passes/ with the val read.
 """
 import argparse
 import copy
 import hashlib
+import io
 import json
 import math
 import os
@@ -80,12 +108,18 @@ LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty", "ther
 THERMAL_W, TWIN_CE_W = 1.0, 0.0        # twin naming off: the treatment differs from the control by the band only
 THERMAL_BAND = (0.5, 1.5)               # the warm - cool gap must be 0.5 to 1.5 x the implied 2 dt
 TASKS = ("both", "naming", "temperature")
+SCHEDULES = ("stages", "single")
+POVEDA = "Poveda"                       # val's largest recordist: every name holding it counts as one recordist
+HALF_SEED = 0                           # half A of val's recordists, the same for every run
+PLATEAU_SMOOTH, PLATEAU_PATIENCE, PLATEAU_CUT, PLATEAU_MAX_CUTS = 3, 2, 0.3, 2
+MIN_DELTA = {"temperature": 0.02, "naming": 0.005}     # °C; 0.5 point of top-1 as a fraction
 
 
 # ---------- losses ----------
 
-def stage_loss(model, out, stage, y, sp, task="both"):
-    """The spec's per-stage loss. Returns (loss, parts); parts not used by a stage are absent. task: see --task."""
+def stage_loss(model, out, stage, y, sp, task="both", temp_w=1.0):
+    """The spec's per-stage loss. Returns (loss, parts); parts not used by a stage are absent. task: see --task;
+    temp_w: see --temp-w."""
     ce = F.cross_entropy(out["logits"] + model.log_prior, sp, label_smoothing=SMOOTH)
     if task == "naming" or (stage == 1 and task == "both"):
         return ce, {"loss": ce, "ce": ce}
@@ -93,13 +127,13 @@ def stage_loss(model, out, stage, y, sp, task="both"):
     adj_l1 = (model.adjustment(sp, out["r"]) - (y - model.A0[sp])).abs().mean()
     pen = model.penalty()
     if task == "temperature":               # every stage; CE is logged, never trained on
-        loss = true_l1 + ADJ_W * adj_l1 + PEN * pen
+        loss = temp_w * (true_l1 + ADJ_W * adj_l1) + PEN * pen
         return loss, {"loss": loss, "temp_l1": true_l1, "adj_l1": adj_l1, "ce": ce.detach(), "penalty": pen}
     if stage == 2:                          # true species fed in: the temperature L1 is the true-species one
-        loss = true_l1 + ADJ_W * adj_l1 + CE_W[stage] * ce + PEN * pen
+        loss = temp_w * (true_l1 + ADJ_W * adj_l1) + CE_W[stage] * ce + PEN * pen
         return loss, {"loss": loss, "temp_l1": true_l1, "adj_l1": adj_l1, "ce": ce, "penalty": pen}
     temp_l1 = (model.temperature(model.posterior(out["logits"]), out["r"]) - y).abs().mean()
-    loss = temp_l1 + true_l1 + ADJ_W * adj_l1 + CE_W[stage] * ce + PEN * pen
+    loss = temp_w * (temp_l1 + true_l1 + ADJ_W * adj_l1) + CE_W[stage] * ce + PEN * pen
     return loss, {"loss": loss, "temp_l1": temp_l1, "temp_true_l1": true_l1, "adj_l1": adj_l1, "ce": ce,
                   "penalty": pen}
 
@@ -165,7 +199,7 @@ def val_read(ema_model, cache, train_recs, val_recs, records, species, dev, work
     rows = [dict(records[k], pred=pred[k]["T"]) for k in val_recs]
     top1 = float(np.mean([species[int(np.argmax(pred[k]["logits"]))] == records[k]["species"] for k in val_recs]))
     return {"val_mae": metrics.mae(rows, "pred"), "val_species_mae": metrics.balanced_mae(rows, "pred", "species"),
-            "val_top1": top1}
+            "val_top1": top1}, m, pred
 
 
 # ---------- run bookkeeping ----------
@@ -182,6 +216,121 @@ def save_atomic(obj, path):
     tmp = path.with_name(path.name + ".tmp")
     torch.save(obj, tmp)
     os.replace(tmp, path)
+
+
+def write_atomic(data, path):
+    """Write bytes through a temporary file and os.replace; returns their sha256."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+    return _sha(data)
+
+
+def file_sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ---------- per-pass saves, val halves and the plateau ----------
+
+def recordist(person):
+    return POVEDA if POVEDA in person else person
+
+
+def half_a(persons, seed=HALF_SEED):
+    """A fixed, seeded half of the recordists among persons (Poveda as one): sorted, permuted, the first half."""
+    units = sorted({recordist(p) for p in persons})
+    perm = np.random.default_rng(seed).permutation(len(units))
+    return sorted(units[i] for i in perm[:len(units) // 2])
+
+
+def val_arrays(pred, val_recs, records, species, log_prior):
+    """The per-recording val predictions saved at each pass (passes/pNN_val.npz)."""
+    return {"ids": np.array(val_recs), "species": np.array([records[k]["species"] for k in val_recs]),
+            "person": np.array([records[k]["person"] for k in val_recs]),
+            "y": np.array([float(records[k]["y"]) for k in val_recs]),
+            "T": np.array([pred[k]["T"] for k in val_recs]),
+            "logits": np.stack([pred[k]["logits"] for k in val_recs]).astype(np.float32),
+            "log_prior": np.asarray(log_prior, np.float32), "species_list": np.array(species)}
+
+
+def correct(arr):
+    """Per recording: does the argmax of logits + log prior (the scorer's ranking) name the true species?"""
+    names = np.asarray(arr["species_list"])
+    return names[np.argmax(arr["logits"] + arr["log_prior"], axis=1)] == np.asarray(arr["species"])
+
+
+def _balanced(values, keys):
+    keys = np.asarray(keys)
+    return float(np.mean([values[keys == k].mean() for k in np.unique(keys)]))
+
+
+def recordist_score(arr, kind, keep=None):
+    """Recordist-balanced error (kind temperature) or top-1 (naming) over the recordists in keep (all if None)."""
+    v = np.abs(arr["T"] - arr["y"]) if kind == "temperature" else correct(arr).astype(float)
+    units = np.array([recordist(p) for p in arr["person"]])
+    if keep is not None:
+        m = np.isin(units, list(keep))
+        v, units = v[m], units[m]
+    return _balanced(v, units)
+
+
+def save_pass(out, g, model, arrays, info, stage, pas):
+    """passes/pNN.pt (the evaluated weights) and passes/pNN_val.npz, atomically; their history.jsonl fields."""
+    d = out / "passes"
+    d.mkdir(exist_ok=True)
+    buf = io.BytesIO()
+    torch.save({"ema": model.state_dict(), "info": info, "stage": stage, "pass": pas, "bn": "recomputed"}, buf)
+    log = {"pass_index": g, "pass_file": f"passes/p{g:02d}.pt"}
+    log["pass_sha"] = write_atomic(buf.getvalue(), out / log["pass_file"])
+    buf = io.BytesIO()
+    np.savez(buf, **arrays)
+    log["val_file"] = f"passes/p{g:02d}_val.npz"
+    log["val_sha"] = write_atomic(buf.getvalue(), out / log["val_file"])
+    return log
+
+
+def verify_passes(out, hist):
+    """Every pass file named in history.jsonl must exist and match its recorded sha256."""
+    for h in hist:
+        for f, s in (("pass_file", "pass_sha"), ("val_file", "val_sha")):
+            if f in h and (not (out / h[f]).exists() or file_sha(out / h[f]) != h[s]):
+                raise SystemExit(f"{out / h[f]} is missing or does not match the sha256 in history.jsonl; "
+                                 "refusing to resume")
+
+
+def plateau_step(pl, value, kind):
+    """One pass end of --lr-plateau. pl: {"hist", "best", "bad", "cuts"} (in ckpt.pt), value: the half-A
+    measure. Lower is better inside (naming's top-1 is negated). Returns the trailing mean, in value's units."""
+    sign = 1.0 if kind == "temperature" else -1.0
+    pl["hist"].append(sign * value)
+    m = float(np.mean(pl["hist"][-PLATEAU_SMOOTH:]))
+    if pl["best"] is None or m <= pl["best"] - MIN_DELTA[kind]:
+        pl["best"], pl["bad"] = m, 0
+    else:
+        pl["bad"] += 1
+        if pl["bad"] >= PLATEAU_PATIENCE and pl["cuts"] < PLATEAU_MAX_CUTS:
+            pl["cuts"], pl["bad"] = pl["cuts"] + 1, 0
+    return sign * m
+
+
+def final_stage(passes):
+    return max(s for s in (1, 2, 3) if passes[s - 1] > 0)
+
+
+def lr_factor(schedule, passes, stage, pas, b, nb, plateau_cuts=None):
+    """Learning-rate factor of batch b of pass pas of a stage. stages: per-stage warmup and cosine (v3); single:
+    one warmup and cosine over the whole run; plateau_cuts (an int, with --lr-plateau): in the final stage, after
+    warmup, PLATEAU_CUT ** cuts."""
+    warm = max(1, round(WARMUP_PASS * nb))
+    if schedule == "single":
+        return cosine_factor(sum(passes[:stage - 1]) * nb + pas * nb + b, sum(passes) * nb, warm, LR_FLOOR)
+    if plateau_cuts is not None and stage == final_stage(passes) and pas * nb + b >= warm:
+        return PLATEAU_CUT ** plateau_cuts
+    return cosine_factor(pas * nb + b, passes[stage - 1] * nb, warm, LR_FLOOR)
 
 
 def parse(argv=None):
@@ -210,7 +359,14 @@ def parse(argv=None):
     ap.add_argument("--task", choices=TASKS, default="both", help="switch one task's loss off (see the docstring)")
     ap.add_argument("--eco-cache", default=None,
                     help="naming task only: also train on this ECOSoundSet cache's train part (finetune_eco.Joint)")
+    ap.add_argument("--schedule", choices=SCHEDULES, default="stages", help="see the docstring")
+    ap.add_argument("--draws-all-tempered", action="store_true", help="species-tempered draws in every stage")
+    ap.add_argument("--lr-scale", type=float, default=1.0, help="both parameter groups' learning rates times X")
+    ap.add_argument("--temp-w", type=float, default=1.0, help="the temperature loss terms times X")
+    ap.add_argument("--lr-plateau", action="store_true", help="final stage: hold, cut on a half-A plateau")
     a = ap.parse_args(argv)
+    if a.draws_all_tempered and a.draws != "recording":
+        ap.error("--draws-all-tempered replaces --draws")
     if a.task != "both" and (a.pairs or a.process_p):
         ap.error("--task runs take no twins")
     if a.eco_cache and a.task != "naming":
@@ -220,6 +376,8 @@ def parse(argv=None):
         ap.error("--passes takes three numbers")
     if a.smoke:
         a.passes, a.pass_batches, a.no_val = (0, 0, 1), a.pass_batches or SMOKE_BATCHES, True
+    if a.lr_plateau and (a.no_val or a.schedule != "stages"):
+        ap.error("--lr-plateau needs the val read and the stages schedule")
     return a
 
 
@@ -262,13 +420,15 @@ def main(argv=None, records=None):
     pretrained = None if a.pretrained == "none" else a.pretrained
     model = Flagship(table["fam_of_species"], table["base"], prior, pretrained=pretrained, dropout=a.dropout).to(dev)
     ema = EMA(model)
-    opt = torch.optim.AdamW(model.param_groups(LR_RESNET, LR_REST, a.wd))
+    opt = torch.optim.AdamW(model.param_groups(LR_RESNET * a.lr_scale, LR_REST * a.lr_scale, a.wd))
     warm_b, carrier, warm_table = None, 0.0, None
     if a.pairs:
         from model import thermal
         warm_b, carrier, warm_table = thermal.warm_coefficients(json.loads(Path(a.thermal).read_text()), records,
                                                                  train_recs)
     persons = {k: records[k]["person"] for k in train_recs}
+    kind = "naming" if a.task == "naming" else "temperature"
+    half = half_a([records[k]["person"] for k in val_recs])
 
     settings = {"passes": list(a.passes), "batch_groups": a.batch_groups, "pass_batches": nb, "seed": a.seed,
                 "ckpt_every": a.ckpt_every, "bn_windows": a.bn_windows, "val": not a.no_val, "smoke": a.smoke,
@@ -276,7 +436,12 @@ def main(argv=None, records=None):
                 "lr": [LR_RESNET, LR_REST], "wd": a.wd, "dropout": a.dropout,
                 "draws_23": a.draws, "pairs": a.pairs, "process_p": a.process_p, "warm_table": warm_table, "carrier": carrier,
                 "thermal_w": THERMAL_W, "twin_ce_w": TWIN_CE_W, "thermal_band": THERMAL_BAND, "warmup_pass": WARMUP_PASS, "lr_floor": LR_FLOOR,
-                "smooth": SMOOTH, "adj_w": ADJ_W, "ce_w": CE_W, "penalty": PEN, "ema": EMA_DECAY}
+                "smooth": SMOOTH, "adj_w": ADJ_W, "ce_w": CE_W, "penalty": PEN, "ema": EMA_DECAY,
+                "schedule": a.schedule, "draws_all_tempered": a.draws_all_tempered, "lr_scale": a.lr_scale,
+                "temp_w": a.temp_w, "lr_plateau": a.lr_plateau and {
+                    "smooth": PLATEAU_SMOOTH, "patience": PLATEAU_PATIENCE, "cut": PLATEAU_CUT,
+                    "max_cuts": PLATEAU_MAX_CUTS, "min_delta": MIN_DELTA[kind], "measure": f"recordist_{kind}"},
+                "half_seed": HALF_SEED, "half_a": half}
     if a.task != "both":                    # v3's settings stay byte-identical
         settings["task"] = a.task
     if a.eco_cache:
@@ -294,6 +459,8 @@ def main(argv=None, records=None):
         fp["eco_meta_sha"] = _sha((Path(a.eco_cache) / "meta.json").read_bytes())
         fp["eco_index_sha"] = _sha((Path(a.eco_cache) / "index.csv").read_bytes())
     state = {"stage": 1, "pass": 0, "batch": 0, "acc": None, "stage_l1": {}, "status": None}
+    if a.lr_plateau:
+        state["plateau"] = {"hist": [], "best": None, "bad": 0, "cuts": 0}
     sched = {"stage": 1, "step": 0, "total": None, "warmup": None, "lr_factor": None}
     if resuming:
         old = json.loads((out / "run.json").read_text())
@@ -315,6 +482,7 @@ def main(argv=None, records=None):
         hist = [json.loads(x) for x in (out / "history.jsonl").read_text().splitlines() if x.strip()] \
             if (out / "history.jsonl").exists() else []
         (out / "history.jsonl").write_text("".join(json.dumps(h) + "\n" for h in hist[:ck["n_history"]]))
+        verify_passes(out, hist[:ck["n_history"]])
         info = old
         if state["status"]:
             raise SystemExit(f"this run is marked {state['status']}")
@@ -350,19 +518,20 @@ def main(argv=None, records=None):
                 state["acc"] = {"sums": {k: 0.0 for k in LOSS_KEYS}, "n": 0, "groups": 0, "correct": 0,
                                 "windows": 0, "seconds": 0.0}
             acc = state["acc"]
-            mode = DRAWS[stage] if stage == 1 else a.draws
+            mode = "tempered" if a.draws_all_tempered else DRAWS[stage] if stage == 1 else a.draws
             pairs = a.pairs if stage > 1 else 0
             sampler = GroupBatches(cache.rec_rows, train_recs, {k: records[k]["species"] for k in train_recs},
                                    nb, a.batch_groups, mode, a.seed, stage, pas, start=start, persons=persons,
                                    pairs=pairs, warm_b=warm_b, carrier=carrier)
             dl = DataLoader(ds, batch_sampler=sampler, num_workers=a.workers, prefetch_factor=4 if a.workers else None,
                             multiprocessing_context="spawn" if a.workers else None)
-            warm, total = max(1, round(WARMUP_PASS * nb)), P * nb
             t0 = time.perf_counter()
             win0 = acc["windows"]
             for b, (spec, env, mask, cont, eo, off, ri, dt) in enumerate(dl, start):
-                f = cosine_factor(pas * nb + b, total, warm, LR_FLOOR)
-                sched.update(stage=stage, step=pas * nb + b + 1, total=total, warmup=warm, lr_factor=f)
+                f = lr_factor(a.schedule, a.passes, stage, pas, b, nb,
+                              state["plateau"]["cuts"] if a.lr_plateau else None)
+                sched.update(stage=stage, step=pas * nb + b + 1, total=P * nb, warmup=max(1, round(WARMUP_PASS * nb)),
+                             lr_factor=f)
                 for g in opt.param_groups:
                     g["lr"] = g["base_lr"] * f
                 spec, env, mask, cont, eo, off = (x.to(dev) for x in (spec, env, mask, cont, eo, off))
@@ -371,7 +540,7 @@ def main(argv=None, records=None):
                 G = a.batch_groups
                 out_ = {k: v[:G] for k, v in out_all.items()}
                 sp, yy, mask = sp_all[:G], yy[:G], mask[:G]
-                loss, parts = stage_loss(model, out_, stage, yy, sp, a.task)
+                loss, parts = stage_loss(model, out_, stage, yy, sp, a.task, a.temp_w)
                 if len(ri) > G:
                     tl, tparts = thermal_loss(model, {k: v[G:] for k, v in out_all.items()}, sp_all[G:],
                                               dt[G:].to(dev), CE_W[stage])
@@ -432,9 +601,18 @@ def main(argv=None, records=None):
                           f"{min(hist_l1[:-1]):.3f}; stopping", flush=True)
             if not a.no_val and not state["status"]:
                 tv = time.perf_counter()
-                log.update(val_read(ema.model, cache, train_recs, val_recs, records, species, dev, a.workers,
-                                    a.bn_windows, a.seed))
+                vlog, m, pred = val_read(ema.model, cache, train_recs, val_recs, records, species, dev, a.workers,
+                                         a.bn_windows, a.seed)
+                log.update(vlog)
                 log["val_s"] = time.perf_counter() - tv
+                arrays = val_arrays(pred, val_recs, records, species, m.log_prior.cpu().numpy())
+                log.update(save_pass(out, sum(a.passes[:stage - 1]) + pas, m, arrays, info, stage, pas))
+                if a.lr_plateau and stage == final_stage(a.passes):
+                    pl = state["plateau"]
+                    log["plateau_half_a"] = recordist_score(arrays, kind, half)
+                    log["plateau_mean"] = plateau_step(pl, log["plateau_half_a"], kind)
+                    log["lr_cuts"] = pl["cuts"]
+                del m, pred
             with open(out / "history.jsonl", "a") as fh:
                 fh.write(json.dumps(log) + "\n")
             print(json.dumps(log), flush=True)
