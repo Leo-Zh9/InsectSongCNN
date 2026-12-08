@@ -52,7 +52,7 @@ GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any o
 - The design is chosen on measured generalisation across all of the above.
 
 ## Progress
-- 08 Dec 04:05: reproduction check, revised in the open. The 1-point rule assumed bit-exact training; it is
+- 08 Dec 03:40: reproduction check, revised in the open. The 1-point rule assumed bit-exact training; it is
   not met at stage 1 pass 0 (val naming 37.7% vs v3's 35.6%; train loss 3.7018 vs 3.6961). Cause tested on
   CPU, 3 batches on the real cache: v3's trainer (e682f41) and today's give identical losses to 15 digits (same
   data, draws and computation), yet today's trainer run twice differs from itself by as much as it differs from
