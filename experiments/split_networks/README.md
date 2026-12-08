@@ -52,3 +52,11 @@ GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any o
 - The design is chosen on measured generalisation across all of the above.
 
 ## Progress
+- 08 Dec 04:05: reproduction check, revised in the open. The 1-point rule assumed bit-exact training; it is
+  not met at stage 1 pass 0 (val naming 37.7% vs v3's 35.6%; train loss 3.7018 vs 3.6961). Cause tested on
+  CPU, 3 batches on the real cache: v3's trainer (e682f41) and today's give identical losses to 15 digits (same
+  data, draws and computation), yet today's trainer run twice differs from itself by as much as it differs from
+  the old one (weights after 3 batches, max relative difference 0.20 vs 0.05). So the gap is run-to-run
+  floating-point non-determinism, not code drift, and the run continues. The pass-0 gap (2.1 points) is the
+  first measure of run-to-run spread; passes 1-3 are reported against v3's as they land. The verdict's 2-point
+  naming margin stands.
