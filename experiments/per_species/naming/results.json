@@ -1,0 +1,8204 @@
+{
+ "population": {
+  "val": {
+   "recordings": 794,
+   "recordists": 59,
+   "species": 91,
+   "without_poveda": 351
+  },
+  "eco_train": {
+   "recordings": 2887,
+   "recordists": 34,
+   "species": 89,
+   "poveda_rows": 0
+  }
+ },
+ "rules": {
+  "boot": 2000,
+  "min_n": 5,
+  "min_recordists": 2,
+  "recordist_bins": [
+   "1",
+   "2",
+   "3-4",
+   "5-7",
+   "8+"
+  ],
+  "recording_bins": [
+   "<20",
+   "20-49",
+   "50-99",
+   "100+"
+  ],
+  "train_cap": 10,
+  "fit_train": 0.9,
+  "reliability_bins": 10,
+  "reliability_min": 20,
+  "ece_bins": 15,
+  "confusion_min": 3
+ },
+ "reproduction": {
+  "species_s0": {
+   "top1": 0.704,
+   "species_top1": 0.6072
+  },
+  "naming_s0": {
+   "top1": 0.6524,
+   "species_top1": 0.5573
+  },
+  "v3_s0": {
+   "top1": 0.5466,
+   "species_top1": 0.4439
+  },
+  "eco_top1": {
+   "naming_s0": 0.5397,
+   "v3_s0": 0.4784
+  }
+ },
+ "A": {
+  "species": {
+   "Acheta domesticus": {
+    "fold1_train": [
+     24,
+     3
+    ],
+    "combined_train": [
+     35,
+     5
+    ],
+    "genus": "Acheta",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 8,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.125,
+     "top5": 0.25,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 8,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.125,
+     "top5": 0.25,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 8,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.125,
+     "top5": 0.5,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 8,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.125,
+     "top5": 0.5,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "v3_s0": {
+     "n": 8,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.125,
+     "top5": 0.375,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 8,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.125,
+     "top5": 0.375,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Acheta hispanicus": {
+    "fold1_train": [
+     10,
+     1
+    ],
+    "combined_train": [
+     10,
+     1
+    ],
+    "genus": "Acheta",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 0.9091,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.9091,
+     "top5": 0.9091,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.3636,
+     "top5": 0.8182,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Anonconotus alpinus": {
+    "fold1_train": [
+     15,
+     2
+    ],
+    "combined_train": [
+     15,
+     2
+    ],
+    "genus": "Anonconotus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Antaxius hispanicus": {
+    "fold1_train": [
+     32,
+     3
+    ],
+    "combined_train": [
+     33,
+     4
+    ],
+    "genus": "Antaxius",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Bicolorana bicolor": {
+    "fold1_train": [
+     76,
+     5
+    ],
+    "combined_train": [
+     101,
+     10
+    ],
+    "genus": "Bicolorana",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 9,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7778,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 9,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7778,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 9,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7778,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 9,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7778,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 9,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.5556,
+     "top5": 0.8889,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 9,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.5556,
+     "top5": 0.8889,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus apicalis": {
+    "fold1_train": [
+     9,
+     4
+    ],
+    "combined_train": [
+     9,
+     4
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 15,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.5333,
+     "top5": 0.9333,
+     "ci": [
+      0.0,
+      0.5714
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 9,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 15,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.4667,
+     "top5": 0.6667,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 15,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.4667,
+     "top5": 0.6,
+     "ci": [
+      0.4286,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.8889,
+     "train_n": 9,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus biguttulus": {
+    "fold1_train": [
+     221,
+     7
+    ],
+    "combined_train": [
+     269,
+     11
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8261,
+     "top5": 0.913,
+     "ci": [
+      0.7273,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8261,
+     "top5": 0.913,
+     "ci": [
+      0.7273,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8261,
+     "top5": 0.913,
+     "ci": [
+      0.7273,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8261,
+     "top5": 0.913,
+     "ci": [
+      0.7273,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6087,
+     "top5": 0.7826,
+     "ci": [
+      0.2727,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6087,
+     "top5": 0.7826,
+     "ci": [
+      0.2727,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus binotatus": {
+    "fold1_train": [
+     23,
+     3
+    ],
+    "combined_train": [
+     76,
+     6
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus brunneus": {
+    "fold1_train": [
+     96,
+     6
+    ],
+    "combined_train": [
+     136,
+     10
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.4286,
+     "top5": 0.4286,
+     "ci": [
+      0.0,
+      0.75
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.4286,
+     "top5": 0.4286,
+     "ci": [
+      0.0,
+      0.7806
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.5714,
+     "top5": 0.8571,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.5714,
+     "top5": 0.8571,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.4286,
+     "top5": 0.5714,
+     "ci": [
+      0.0,
+      0.75
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.4286,
+     "top5": 0.5714,
+     "ci": [
+      0.0,
+      0.7806
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus dorsatus": {
+    "fold1_train": [
+     21,
+     5
+    ],
+    "combined_train": [
+     40,
+     10
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 22,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.5455,
+     "top5": 0.8182,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 6,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.8333,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 22,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.3636,
+     "top5": 0.6818,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 6,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 22,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.0909,
+     "top5": 0.3636,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 6,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.3333,
+     "top5": 0.3333,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus jacobsi": {
+    "fold1_train": [
+     37,
+     5
+    ],
+    "combined_train": [
+     63,
+     9
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus mollis": {
+    "fold1_train": [
+     169,
+     5
+    ],
+    "combined_train": [
+     201,
+     9
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 without Poveda": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "naming_s0 without Poveda": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0 without Poveda": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chorthippus vagans": {
+    "fold1_train": [
+     40,
+     5
+    ],
+    "combined_train": [
+     84,
+     9
+    ],
+    "genus": "Chorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 25,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 25,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.96,
+     "top5": 1.0,
+     "ci": [
+      0.9565,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 25,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Chrysochraon dispar": {
+    "fold1_train": [
+     25,
+     4
+    ],
+    "combined_train": [
+     29,
+     6
+    ],
+    "genus": "Chrysochraon",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Conocephalus conocephalus": {
+    "fold1_train": [
+     38,
+     2
+    ],
+    "combined_train": [
+     38,
+     2
+    ],
+    "genus": "Conocephalus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Conocephalus dorsalis": {
+    "fold1_train": [
+     43,
+     3
+    ],
+    "combined_train": [
+     58,
+     5
+    ],
+    "genus": "Conocephalus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Conocephalus fuscus": {
+    "fold1_train": [
+     69,
+     5
+    ],
+    "combined_train": [
+     80,
+     9
+    ],
+    "genus": "Conocephalus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 11,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.8182,
+     "top5": 0.8182,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 11,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.8182,
+     "top5": 0.8182,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 11,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.7273,
+     "top5": 0.8182,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Ctenodecticus bolivari": {
+    "fold1_train": [
+     20,
+     2
+    ],
+    "combined_train": [
+     20,
+     2
+    ],
+    "genus": "Ctenodecticus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Decticus albifrons": {
+    "fold1_train": [
+     109,
+     3
+    ],
+    "combined_train": [
+     177,
+     6
+    ],
+    "genus": "Decticus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 10,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.9,
+     "top5": 0.9,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.8,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 10,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.9,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.8,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 10,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.7,
+     "top5": 0.9,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.8,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Decticus verrucivorus": {
+    "fold1_train": [
+     109,
+     6
+    ],
+    "combined_train": [
+     146,
+     11
+    ],
+    "genus": "Decticus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Dociostaurus jagoi": {
+    "fold1_train": [
+     8,
+     2
+    ],
+    "combined_train": [
+     10,
+     3
+    ],
+    "genus": "Dociostaurus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 27,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.7407,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 8,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 27,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.4815,
+     "top5": 0.8889,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 27,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.4444,
+     "top5": 0.7407,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 8,
+     "read": "subsample"
+    }
+   },
+   "Ducetia japonica": {
+    "fold1_train": [
+     18,
+     3
+    ],
+    "combined_train": [
+     18,
+     3
+    ],
+    "genus": "Ducetia",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Ephippiger persicarius": {
+    "fold1_train": [
+     15,
+     1
+    ],
+    "combined_train": [
+     15,
+     1
+    ],
+    "genus": "Ephippiger",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Euchorthippus declivus": {
+    "fold1_train": [
+     21,
+     4
+    ],
+    "combined_train": [
+     36,
+     9
+    ],
+    "genus": "Euchorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 5,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 1.0,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 5,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 1.0,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 5,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.6,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 5,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.6,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 5,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.4,
+     "top5": 0.6,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 5,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.4,
+     "top5": 0.6,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Euchorthippus elegantulus": {
+    "fold1_train": [
+     7,
+     3
+    ],
+    "combined_train": [
+     63,
+     7
+    ],
+    "genus": "Euchorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 29,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.5517,
+     "top5": 0.931,
+     "ci": [
+      0.0,
+      0.5714
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 7,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 29,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.4138,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      0.4286
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 29,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.1379,
+     "top5": 0.8966,
+     "ci": [
+      0.0,
+      0.1429
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 7,
+     "read": "subsample"
+    }
+   },
+   "Eugryllodes escalerae": {
+    "fold1_train": [
+     30,
+     2
+    ],
+    "combined_train": [
+     30,
+     2
+    ],
+    "genus": "Eugryllodes",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 28,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.0,
+     "top5": 0.0714,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 28,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.0,
+     "top5": 0.2143,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 28,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.1429,
+     "top5": 0.3214,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Eugryllodes pipiens": {
+    "fold1_train": [
+     44,
+     1
+    ],
+    "combined_train": [
+     75,
+     3
+    ],
+    "genus": "Eugryllodes",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 18,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.9444,
+     "ci": [
+      0.0,
+      0.5294
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 18,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.9444,
+     "ci": [
+      0.0,
+      0.7059
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 18,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.3333,
+     "top5": 0.7778,
+     "ci": [
+      0.0,
+      0.3529
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Eumodicogryllus bordigalensis": {
+    "fold1_train": [
+     68,
+     3
+    ],
+    "combined_train": [
+     175,
+     9
+    ],
+    "genus": "Eumodicogryllus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 23,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 23,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.9565,
+     "top5": 1.0,
+     "ci": [
+      0.9423,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 23,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.913,
+     "top5": 1.0,
+     "ci": [
+      0.7,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 7,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 1.0,
+     "ci": [
+      0.6429,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Eumodicogryllus theryi": {
+    "fold1_train": [
+     14,
+     2
+    ],
+    "combined_train": [
+     14,
+     2
+    ],
+    "genus": "Eumodicogryllus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Eupholidoptera chabrieri": {
+    "fold1_train": [
+     19,
+     2
+    ],
+    "combined_train": [
+     47,
+     4
+    ],
+    "genus": "Eupholidoptera",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Eupholidoptera schmidti": {
+    "fold1_train": [
+     57,
+     3
+    ],
+    "combined_train": [
+     57,
+     3
+    ],
+    "genus": "Eupholidoptera",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Euthystira brachyptera": {
+    "fold1_train": [
+     19,
+     4
+    ],
+    "combined_train": [
+     36,
+     9
+    ],
+    "genus": "Euthystira",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gomphocerippus rufus": {
+    "fold1_train": [
+     25,
+     2
+    ],
+    "combined_train": [
+     34,
+     6
+    ],
+    "genus": "Gomphocerippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 6,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 6,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 6,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.0,
+     "top5": 0.3333,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 6,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.0,
+     "top5": 0.3333,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "v3_s0": {
+     "n": 6,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.0,
+     "top5": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 6,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.0,
+     "top5": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gomphocerus sibiricus": {
+    "fold1_train": [
+     26,
+     4
+    ],
+    "combined_train": [
+     43,
+     11
+    ],
+    "genus": "Gomphocerus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gryllodes sigillatus": {
+    "fold1_train": [
+     9,
+     3
+    ],
+    "combined_train": [
+     15,
+     5
+    ],
+    "genus": "Gryllodes",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 without Poveda": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 9,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "naming_s0 without Poveda": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0 without Poveda": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 0.8889,
+     "train_n": 9,
+     "read": "subsample"
+    }
+   },
+   "Gryllotalpa africana": {
+    "fold1_train": [
+     44,
+     3
+    ],
+    "combined_train": [
+     48,
+     6
+    ],
+    "genus": "Gryllotalpa",
+    "family": "Gryllotalpidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gryllotalpa gryllotalpa": {
+    "fold1_train": [
+     67,
+     4
+    ],
+    "combined_train": [
+     73,
+     7
+    ],
+    "genus": "Gryllotalpa",
+    "family": "Gryllotalpidae",
+    "species_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gryllotalpa vineae": {
+    "fold1_train": [
+     31,
+     2
+    ],
+    "combined_train": [
+     78,
+     8
+    ],
+    "genus": "Gryllotalpa",
+    "family": "Gryllotalpidae",
+    "species_s0": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.6,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.6,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 5,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.6,
+     "top5": 0.8,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gryllus bimaculatus": {
+    "fold1_train": [
+     84,
+     6
+    ],
+    "combined_train": [
+     169,
+     11
+    ],
+    "genus": "Gryllus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 30,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.9,
+     "ci": [
+      0.3636,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 8,
+     "recordists": 5,
+     "one_recordist": false,
+     "top1": 0.625,
+     "top5": 1.0,
+     "ci": [
+      0.25,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 30,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.8,
+     "ci": [
+      0.5142,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 8,
+     "recordists": 5,
+     "one_recordist": false,
+     "top1": 0.875,
+     "top5": 1.0,
+     "ci": [
+      0.625,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 30,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.4,
+     "top5": 0.7,
+     "ci": [
+      0.294,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 8,
+     "recordists": 5,
+     "one_recordist": false,
+     "top1": 0.625,
+     "top5": 1.0,
+     "ci": [
+      0.25,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Gryllus campestris": {
+    "fold1_train": [
+     178,
+     7
+    ],
+    "combined_train": [
+     372,
+     13
+    ],
+    "genus": "Gryllus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 21,
+     "recordists": 8,
+     "one_recordist": false,
+     "top1": 0.9048,
+     "top5": 1.0,
+     "ci": [
+      0.5832,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 1.0,
+     "ci": [
+      0.4,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 21,
+     "recordists": 8,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 1.0,
+     "ci": [
+      0.5556,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.7857,
+     "top5": 1.0,
+     "ci": [
+      0.4,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 21,
+     "recordists": 8,
+     "one_recordist": false,
+     "top1": 0.9048,
+     "top5": 1.0,
+     "ci": [
+      0.5714,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 1.0,
+     "ci": [
+      0.4286,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Isophya modestior": {
+    "fold1_train": [
+     77,
+     3
+    ],
+    "combined_train": [
+     77,
+     3
+    ],
+    "genus": "Isophya",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Leptophyes punctatissima": {
+    "fold1_train": [
+     73,
+     4
+    ],
+    "combined_train": [
+     85,
+     8
+    ],
+    "genus": "Leptophyes",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Loxoblemmus equestris": {
+    "fold1_train": [
+     12,
+     2
+    ],
+    "combined_train": [
+     12,
+     2
+    ],
+    "genus": "Loxoblemmus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Metrioptera brachyptera": {
+    "fold1_train": [
+     61,
+     3
+    ],
+    "combined_train": [
+     65,
+     5
+    ],
+    "genus": "Metrioptera",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Metrioptera saussuriana": {
+    "fold1_train": [
+     121,
+     4
+    ],
+    "combined_train": [
+     190,
+     9
+    ],
+    "genus": "Metrioptera",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Myrmeleotettix maculatus": {
+    "fold1_train": [
+     43,
+     5
+    ],
+    "combined_train": [
+     60,
+     10
+    ],
+    "genus": "Myrmeleotettix",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Natula averni": {
+    "fold1_train": [
+     53,
+     2
+    ],
+    "combined_train": [
+     58,
+     4
+    ],
+    "genus": "Natula",
+    "family": "Trigonidiidae",
+    "species_s0": {
+     "n": 13,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.9231,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 13,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 13,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Nemobius sylvestris": {
+    "fold1_train": [
+     51,
+     4
+    ],
+    "combined_train": [
+     122,
+     9
+    ],
+    "genus": "Nemobius",
+    "family": "Trigonidiidae",
+    "species_s0": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.8,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.8,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.6,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6,
+     "top5": 0.6,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.4,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      0.6667
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.4,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      0.6667
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Neocallicrania selligera": {
+    "fold1_train": [
+     18,
+     3
+    ],
+    "combined_train": [
+     18,
+     3
+    ],
+    "genus": "Neocallicrania",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Oecanthus dulcisonans": {
+    "fold1_train": [
+     55,
+     4
+    ],
+    "combined_train": [
+     74,
+     7
+    ],
+    "genus": "Oecanthus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 20,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.85,
+     "top5": 0.95,
+     "ci": [
+      0.5,
+      0.9091
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 9,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.7778,
+     "top5": 0.8889,
+     "ci": [
+      0.5,
+      0.8571
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 20,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.9,
+     "top5": 0.95,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 9,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.8889,
+     "top5": 0.8889,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 20,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7,
+     "top5": 0.95,
+     "ci": [
+      0.5,
+      0.8571
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 9,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.7778,
+     "top5": 0.8889,
+     "ci": [
+      0.5,
+      0.8571
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Oecanthus pellucens": {
+    "fold1_train": [
+     90,
+     5
+    ],
+    "combined_train": [
+     142,
+     12
+    ],
+    "genus": "Oecanthus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 37,
+     "recordists": 11,
+     "one_recordist": false,
+     "top1": 0.8649,
+     "top5": 0.9459,
+     "ci": [
+      0.7273,
+      0.95
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 23,
+     "recordists": 10,
+     "one_recordist": false,
+     "top1": 0.8696,
+     "top5": 0.913,
+     "ci": [
+      0.6364,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 37,
+     "recordists": 11,
+     "one_recordist": false,
+     "top1": 0.8378,
+     "top5": 0.973,
+     "ci": [
+      0.625,
+      0.9231
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 23,
+     "recordists": 10,
+     "one_recordist": false,
+     "top1": 0.8261,
+     "top5": 0.9565,
+     "ci": [
+      0.5385,
+      0.9429
+     ]
+    },
+    "v3_s0": {
+     "n": 37,
+     "recordists": 11,
+     "one_recordist": false,
+     "top1": 0.8378,
+     "top5": 1.0,
+     "ci": [
+      0.6248,
+      0.9269
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 23,
+     "recordists": 10,
+     "one_recordist": false,
+     "top1": 0.8261,
+     "top5": 1.0,
+     "ci": [
+      0.5332,
+      0.9445
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Omocestus panteli": {
+    "fold1_train": [
+     10,
+     2
+    ],
+    "combined_train": [
+     10,
+     2
+    ],
+    "genus": "Omocestus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 6,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.3333,
+     "top5": 0.5,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 6,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.3333,
+     "top5": 0.6667,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 6,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.0,
+     "top5": 0.5,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Omocestus rufipes": {
+    "fold1_train": [
+     31,
+     3
+    ],
+    "combined_train": [
+     125,
+     8
+    ],
+    "genus": "Omocestus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Omocestus viridulus": {
+    "fold1_train": [
+     45,
+     5
+    ],
+    "combined_train": [
+     54,
+     7
+    ],
+    "genus": "Omocestus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 3,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 3,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 3,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 3,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 3,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 3,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Phaneroptera nana": {
+    "fold1_train": [
+     224,
+     6
+    ],
+    "combined_train": [
+     276,
+     16
+    ],
+    "genus": "Phaneroptera",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 12,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.75,
+     "top5": 0.9167,
+     "ci": [
+      0.3333,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 12,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.75,
+     "top5": 0.9167,
+     "ci": [
+      0.3333,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 12,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.6667,
+     "ci": [
+      0.0,
+      0.8571
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 12,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.6667,
+     "ci": [
+      0.0,
+      0.8571
+     ]
+    },
+    "v3_s0": {
+     "n": 12,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.75,
+     "ci": [
+      0.0,
+      0.8571
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 12,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.75,
+     "ci": [
+      0.0,
+      0.8571
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pholidoptera femorata": {
+    "fold1_train": [
+     106,
+     5
+    ],
+    "combined_train": [
+     118,
+     8
+    ],
+    "genus": "Pholidoptera",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Platycleis affinis": {
+    "fold1_train": [
+     78,
+     4
+    ],
+    "combined_train": [
+     112,
+     10
+    ],
+    "genus": "Platycleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Platycleis albopunctata": {
+    "fold1_train": [
+     154,
+     4
+    ],
+    "combined_train": [
+     236,
+     9
+    ],
+    "genus": "Platycleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 11,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.8182,
+     "top5": 0.8182,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 10,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.9,
+     "top5": 0.9,
+     "ci": [
+      0.875,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 11,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.7273,
+     "top5": 0.8182,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 10,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.9,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 11,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.6364,
+     "top5": 0.9091,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 10,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7,
+     "top5": 1.0,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Platycleis falx": {
+    "fold1_train": [
+     54,
+     2
+    ],
+    "combined_train": [
+     73,
+     7
+    ],
+    "genus": "Platycleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 8,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.625,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 8,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.625,
+     "top5": 0.875,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 8,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.625,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Platycleis grisea": {
+    "fold1_train": [
+     42,
+     4
+    ],
+    "combined_train": [
+     46,
+     6
+    ],
+    "genus": "Platycleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Platycleis intermedia": {
+    "fold1_train": [
+     65,
+     3
+    ],
+    "combined_train": [
+     108,
+     10
+    ],
+    "genus": "Platycleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 34,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.7353,
+     "top5": 0.8235,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 11,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6364,
+     "top5": 0.8182,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 34,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.7059,
+     "top5": 0.7647,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 11,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.5455,
+     "top5": 0.7273,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 34,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.5882,
+     "top5": 0.7059,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 11,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.5455,
+     "top5": 0.6364,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Platycleis sabulosa": {
+    "fold1_train": [
+     62,
+     2
+    ],
+    "combined_train": [
+     75,
+     6
+    ],
+    "genus": "Platycleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.913,
+     "top5": 0.913,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.6957,
+     "top5": 0.8261,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 23,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.7391,
+     "top5": 0.9565,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Poecilimon ornatus": {
+    "fold1_train": [
+     22,
+     4
+    ],
+    "combined_train": [
+     23,
+     5
+    ],
+    "genus": "Poecilimon",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Poecilimon superbus": {
+    "fold1_train": [
+     1,
+     1
+    ],
+    "combined_train": [
+     1,
+     1
+    ],
+    "genus": "Poecilimon",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 1,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 1,
+     "read": "subsample"
+    }
+   },
+   "Polionemobius taprobanense": {
+    "fold1_train": [
+     11,
+     2
+    ],
+    "combined_train": [
+     11,
+     2
+    ],
+    "genus": "Polionemobius",
+    "family": "Trigonidiidae",
+    "species_s0": {
+     "n": 26,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 without Poveda": {
+     "n": 26,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 26,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.7308,
+     "top5": 1.0,
+     "ci": null
+    },
+    "naming_s0 without Poveda": {
+     "n": 26,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.7308,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 26,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.6923,
+     "top5": 0.9615,
+     "ci": null
+    },
+    "v3_s0 without Poveda": {
+     "n": 26,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.6923,
+     "top5": 0.9615,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pseudochorthippus parallelus": {
+    "fold1_train": [
+     78,
+     7
+    ],
+    "combined_train": [
+     145,
+     12
+    ],
+    "genus": "Pseudochorthippus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 1.0,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 1.0,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 0.9286,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 0.9286,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 0.9286,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 14,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.8571,
+     "top5": 0.9286,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pterolepis cordubensis": {
+    "fold1_train": [
+     28,
+     2
+    ],
+    "combined_train": [
+     28,
+     2
+    ],
+    "genus": "Pterolepis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pterolepis spoliata": {
+    "fold1_train": [
+     52,
+     2
+    ],
+    "combined_train": [
+     52,
+     2
+    ],
+    "genus": "Pterolepis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pteronemobius heydenii": {
+    "fold1_train": [
+     132,
+     3
+    ],
+    "combined_train": [
+     198,
+     10
+    ],
+    "genus": "Pteronemobius",
+    "family": "Trigonidiidae",
+    "species_s0": {
+     "n": 13,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.9231,
+     "top5": 1.0,
+     "ci": [
+      0.875,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 13,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.7692,
+     "top5": 0.9231,
+     "ci": [
+      0.6667,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 1.0,
+     "ci": [
+      0.6667,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 13,
+     "recordists": 4,
+     "one_recordist": false,
+     "top1": 0.6923,
+     "top5": 0.8462,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 5,
+     "recordists": 3,
+     "one_recordist": false,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pteronemobius lineolatus": {
+    "fold1_train": [
+     33,
+     2
+    ],
+    "combined_train": [
+     46,
+     8
+    ],
+    "genus": "Pteronemobius",
+    "family": "Trigonidiidae",
+    "species_s0": {
+     "n": 16,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.5625,
+     "top5": 0.8125,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 16,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.3125,
+     "top5": 0.75,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 16,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.1875,
+     "top5": 0.5625,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Pterophylla camellifolia": {
+    "fold1_train": [
+     19,
+     1
+    ],
+    "combined_train": [
+     19,
+     1
+    ],
+    "genus": "Pterophylla",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Rhacocleis annulata": {
+    "fold1_train": [
+     50,
+     3
+    ],
+    "combined_train": [
+     56,
+     4
+    ],
+    "genus": "Rhacocleis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Roeseliana azami": {
+    "fold1_train": [
+     89,
+     2
+    ],
+    "combined_train": [
+     115,
+     5
+    ],
+    "genus": "Roeseliana",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Roeseliana roeselii": {
+    "fold1_train": [
+     106,
+     7
+    ],
+    "combined_train": [
+     153,
+     10
+    ],
+    "genus": "Roeseliana",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Ruspolia nitidula": {
+    "fold1_train": [
+     46,
+     4
+    ],
+    "combined_train": [
+     122,
+     9
+    ],
+    "genus": "Ruspolia",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 12,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.75,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 9,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.7778,
+     "ci": [
+      0.415,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 12,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.75,
+     "ci": [
+      0.5,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 9,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.7778,
+     "ci": [
+      0.415,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 12,
+     "recordists": 7,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 0.9167,
+     "ci": [
+      0.375,
+      0.8889
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 9,
+     "recordists": 6,
+     "one_recordist": false,
+     "top1": 0.6667,
+     "top5": 1.0,
+     "ci": [
+      0.25,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Saga hellenica": {
+    "fold1_train": [
+     88,
+     2
+    ],
+    "combined_train": [
+     88,
+     2
+    ],
+    "genus": "Saga",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Sepiana sepium": {
+    "fold1_train": [
+     64,
+     4
+    ],
+    "combined_train": [
+     100,
+     9
+    ],
+    "genus": "Sepiana",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Stauroderus scalaris": {
+    "fold1_train": [
+     51,
+     4
+    ],
+    "combined_train": [
+     83,
+     9
+    ],
+    "genus": "Stauroderus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 2,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Stenobothrus lineatus": {
+    "fold1_train": [
+     37,
+     6
+    ],
+    "combined_train": [
+     68,
+     11
+    ],
+    "genus": "Stenobothrus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Stenobothrus stigmaticus": {
+    "fold1_train": [
+     22,
+     5
+    ],
+    "combined_train": [
+     33,
+     8
+    ],
+    "genus": "Stenobothrus",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Steropleurus andalusius": {
+    "fold1_train": [
+     26,
+     2
+    ],
+    "combined_train": [
+     26,
+     2
+    ],
+    "genus": "Steropleurus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Stethophyma grossum": {
+    "fold1_train": [
+     5,
+     2
+    ],
+    "combined_train": [
+     14,
+     4
+    ],
+    "genus": "Stethophyma",
+    "family": "Acrididae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 5,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 0.8,
+     "train_n": 5,
+     "read": "subsample"
+    }
+   },
+   "Svercus palmetorum": {
+    "fold1_train": [
+     63,
+     2
+    ],
+    "combined_train": [
+     72,
+     5
+    ],
+    "genus": "Svercus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 27,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.8889,
+     "top5": 0.963,
+     "ci": [
+      0.8696,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 27,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.9259,
+     "top5": 1.0,
+     "ci": [
+      0.913,
+      1.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 27,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.7037,
+     "top5": 0.963,
+     "ci": [
+      0.5,
+      0.7391
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Tessellana tessellata": {
+    "fold1_train": [
+     47,
+     4
+    ],
+    "combined_train": [
+     59,
+     6
+    ],
+    "genus": "Tessellana",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 10,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.5,
+     "top5": 0.7,
+     "ci": [
+      0.25,
+      0.6667
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 10,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.3,
+     "top5": 0.9,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 10,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.1,
+     "top5": 0.7,
+     "ci": [
+      0.0,
+      0.25
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 0.9,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Tettigonia cantans": {
+    "fold1_train": [
+     104,
+     5
+    ],
+    "combined_train": [
+     132,
+     11
+    ],
+    "genus": "Tettigonia",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "naming_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 without Poveda": {
+     "n": 4,
+     "recordists": 3,
+     "one_recordist": false
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Tettigonia viridissima": {
+    "fold1_train": [
+     125,
+     9
+    ],
+    "combined_train": [
+     265,
+     18
+    ],
+    "genus": "Tettigonia",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 31,
+     "recordists": 10,
+     "one_recordist": false,
+     "top1": 0.7742,
+     "top5": 0.9032,
+     "ci": [
+      0.5,
+      0.8889
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 10,
+     "recordists": 9,
+     "one_recordist": false,
+     "top1": 0.7,
+     "top5": 0.8,
+     "ci": [
+      0.4,
+      1.0
+     ]
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 31,
+     "recordists": 10,
+     "one_recordist": false,
+     "top1": 0.8387,
+     "top5": 0.9355,
+     "ci": [
+      0.5,
+      0.9259
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 10,
+     "recordists": 9,
+     "one_recordist": false,
+     "top1": 0.7,
+     "top5": 0.8,
+     "ci": [
+      0.4,
+      1.0
+     ]
+    },
+    "v3_s0": {
+     "n": 31,
+     "recordists": 10,
+     "one_recordist": false,
+     "top1": 0.8387,
+     "top5": 0.9677,
+     "ci": [
+      0.4444,
+      1.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 10,
+     "recordists": 9,
+     "one_recordist": false,
+     "top1": 0.7,
+     "top5": 0.9,
+     "ci": [
+      0.375,
+      1.0
+     ]
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Thyreonotus bidens": {
+    "fold1_train": [
+     16,
+     1
+    ],
+    "combined_train": [
+     16,
+     1
+    ],
+    "genus": "Thyreonotus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 14,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.6429,
+     "top5": 0.7857,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 14,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8571,
+     "top5": 0.9286,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 14,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.1429,
+     "top5": 0.6429,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Thyreonotus corsicus": {
+    "fold1_train": [
+     48,
+     3
+    ],
+    "combined_train": [
+     58,
+     6
+    ],
+    "genus": "Thyreonotus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.8182,
+     "top5": 1.0,
+     "ci": null
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 1.0,
+     "top5": 1.0,
+     "ci": null
+    },
+    "v3_s0": {
+     "n": 11,
+     "recordists": 1,
+     "one_recordist": true,
+     "top1": 0.9091,
+     "top5": 0.9091,
+     "ci": null
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Tylopsis lilifolia": {
+    "fold1_train": [
+     22,
+     3
+    ],
+    "combined_train": [
+     50,
+     6
+    ],
+    "genus": "Tylopsis",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 5,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.8,
+     "top5": 0.8,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "species_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 5,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.0,
+     "top5": 0.4,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "naming_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 5,
+     "recordists": 2,
+     "one_recordist": false,
+     "top1": 0.0,
+     "top5": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "v3_s0 without Poveda": {
+     "n": 1,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Uromenus rugosicollis": {
+    "fold1_train": [
+     113,
+     3
+    ],
+    "combined_train": [
+     155,
+     7
+    ],
+    "genus": "Uromenus",
+    "family": "Tettigoniidae",
+    "species_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 2,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   },
+   "Velarifictorus micado": {
+    "fold1_train": [
+     13,
+     2
+    ],
+    "combined_train": [
+     13,
+     2
+    ],
+    "genus": "Velarifictorus",
+    "family": "Gryllidae",
+    "species_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "species_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    },
+    "naming_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "naming_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 without Poveda": {
+     "n": 3,
+     "recordists": 1,
+     "one_recordist": true
+    },
+    "v3_s0 train": {
+     "train_top1": 1.0,
+     "train_n": 10,
+     "read": "subsample"
+    }
+   }
+  },
+  "train_fit": {
+   "species_s0": {
+    "species_read": 203,
+    "recordings_read": 1890,
+    "misses_train_too": [],
+    "subsample_top1": 0.9989
+   },
+   "v3_s0": {
+    "species_read": 203,
+    "recordings_read": 2088,
+    "misses_train_too": [
+     "Acrometopa servillea",
+     "Barbitistes serricauda",
+     "Chorthippus apicalis",
+     "Conocephalus concolor",
+     "Ephippiger terrestris",
+     "Gryllodes sigillatus",
+     "Leptophyes boscii",
+     "Montana stricta",
+     "Omocestus raymondi",
+     "Platycleis escalerai",
+     "Poecilimon laevissimus",
+     "Poecilimon obesus",
+     "Poecilimon schmidtii",
+     "Poecilimon thoracicus",
+     "Pycnogaster inermis",
+     "Stethophyma grossum",
+     "Tessellana orina"
+    ],
+    "subsample_top1": 0.9598
+   }
+  },
+  "miss_train_share": {
+   "species_s0": {
+    "all": {
+     "share": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "share_of_val_recordings": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without_poveda": {
+     "share": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "share_of_val_recordings": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "status": "description (a share, not a contrast with a zero to exclude)"
+   },
+   "v3_s0": {
+    "all": {
+     "share": {
+      "value": 0.0389,
+      "ci": [
+       0.0147,
+       0.0614
+      ]
+     },
+     "share_of_val_recordings": {
+      "value": 0.0378,
+      "ci": [
+       0.0087,
+       0.0867
+      ]
+     }
+    },
+    "without_poveda": {
+     "share": {
+      "value": 0.04,
+      "ci": [
+       0.0107,
+       0.0682
+      ]
+     },
+     "share_of_val_recordings": {
+      "value": 0.0456,
+      "ci": [
+       0.0073,
+       0.102
+      ]
+     }
+    },
+    "status": "description (a share, not a contrast with a zero to exclude)"
+   }
+  },
+  "changes": {
+   "naming_s0 vs v3_s0": {
+    "species": 43,
+    "higher": 25,
+    "equal": 14,
+    "lower": 4
+   },
+   "species_s0 vs naming_s0": {
+    "species": 43,
+    "higher": 21,
+    "equal": 13,
+    "lower": 9
+   },
+   "species_s0 vs v3_s0": {
+    "species": 43,
+    "higher": 29,
+    "equal": 10,
+    "lower": 4
+   },
+   "status": "description"
+  }
+ },
+ "B": {
+  "species_s0": {
+   "counts": "fold-1 train + ECO-train",
+   "recordists": {
+    "all": {
+     "1": {
+      "value": 0.74,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "n": 28,
+      "species": 5,
+      "recordists": 3
+     },
+     "2": {
+      "value": 0.4614,
+      "ci": [
+       0.0625,
+       1.0
+      ],
+      "n": 84,
+      "species": 13,
+      "recordists": 5
+     },
+     "3-4": {
+      "value": 0.1575,
+      "ci": [
+       0.0,
+       0.3571
+      ],
+      "n": 88,
+      "species": 12,
+      "recordists": 12
+     },
+     "5-7": {
+      "value": 0.4889,
+      "ci": [
+       0.2633,
+       0.7194
+      ],
+      "n": 192,
+      "species": 23,
+      "recordists": 15
+     },
+     "8+": {
+      "value": 0.8082,
+      "ci": [
+       0.7164,
+       0.8888
+      ],
+      "n": 402,
+      "species": 38,
+      "recordists": 49
+     },
+     "8+ - 1": {
+      "value": 0.0682,
+      "ci": [
+       -0.2062,
+       0.3387
+      ]
+     }
+    },
+    "without_poveda": {
+     "1": {
+      "value": 0.75,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "n": 3,
+      "species": 3,
+      "recordists": 2
+     },
+     "2": {
+      "value": 0.5312,
+      "ci": [
+       0.0,
+       1.0
+      ],
+      "n": 40,
+      "species": 7,
+      "recordists": 4
+     },
+     "3-4": {
+      "value": 0.1091,
+      "ci": [
+       0.0,
+       0.3231
+      ],
+      "n": 17,
+      "species": 10,
+      "recordists": 11
+     },
+     "5-7": {
+      "value": 0.4672,
+      "ci": [
+       0.2373,
+       0.7091
+      ],
+      "n": 71,
+      "species": 20,
+      "recordists": 14
+     },
+     "8+": {
+      "value": 0.8088,
+      "ci": [
+       0.7146,
+       0.8921
+      ],
+      "n": 220,
+      "species": 36,
+      "recordists": 48
+     },
+     "8+ - 1": {
+      "value": 0.0588,
+      "ci": [
+       -0.2552,
+       0.3619
+      ]
+     }
+    },
+    "label": {
+     "label": "description",
+     "failed": [
+      "range includes zero"
+     ],
+     "second_population": null
+    }
+   },
+   "recordings": {
+    "all": {
+     "<20": {
+      "value": 0.3206,
+      "ci": [
+       0.0411,
+       0.6098
+      ],
+      "n": 130,
+      "species": 17,
+      "recordists": 9
+     },
+     "20-49": {
+      "value": 0.4818,
+      "ci": [
+       0.2349,
+       0.7333
+      ],
+      "n": 113,
+      "species": 19,
+      "recordists": 12
+     },
+     "50-99": {
+      "value": 0.5745,
+      "ci": [
+       0.3718,
+       0.7639
+      ],
+      "n": 234,
+      "species": 28,
+      "recordists": 18
+     },
+     "100+": {
+      "value": 0.7903,
+      "ci": [
+       0.6861,
+       0.8816
+      ],
+      "n": 317,
+      "species": 27,
+      "recordists": 45
+     },
+     "100+ - <20": {
+      "value": 0.4697,
+      "ci": [
+       0.1567,
+       0.775
+      ]
+     }
+    },
+    "without_poveda": {
+     "<20": {
+      "value": 0.2767,
+      "ci": [
+       0.025,
+       0.6069
+      ],
+      "n": 57,
+      "species": 12,
+      "recordists": 8
+     },
+     "20-49": {
+      "value": 0.4948,
+      "ci": [
+       0.2313,
+       0.75
+      ],
+      "n": 42,
+      "species": 14,
+      "recordists": 11
+     },
+     "50-99": {
+      "value": 0.5613,
+      "ci": [
+       0.3601,
+       0.7604
+      ],
+      "n": 55,
+      "species": 23,
+      "recordists": 17
+     },
+     "100+": {
+      "value": 0.7899,
+      "ci": [
+       0.6834,
+       0.8843
+      ],
+      "n": 197,
+      "species": 27,
+      "recordists": 44
+     },
+     "100+ - <20": {
+      "value": 0.5132,
+      "ci": [
+       0.1638,
+       0.8017
+      ]
+     }
+    },
+    "label": {
+     "label": "finding",
+     "failed": [],
+     "second_population": null
+    }
+   },
+   "two_by_two": {
+    "all": {
+     "recordists <= 6, recordings <= 60": {
+      "value": 0.2445,
+      "ci": [
+       0.0786,
+       0.4365
+      ],
+      "n": 243,
+      "species": 38
+     },
+     "recordists <= 6, recordings > 60": {
+      "value": 0.6471,
+      "ci": [
+       0.3833,
+       0.9
+      ],
+      "n": 84,
+      "species": 9
+     },
+     "recordists > 6, recordings <= 60": {
+      "value": 0.8324,
+      "ci": [
+       0.652,
+       1.0
+      ],
+      "n": 51,
+      "species": 8
+     },
+     "recordists > 6, recordings > 60": {
+      "value": 0.7944,
+      "ci": [
+       0.6986,
+       0.8805
+      ],
+      "n": 416,
+      "species": 36
+     }
+    },
+    "without_poveda": {
+     "recordists <= 7, recordings <= 72.5": {
+      "value": 0.2355,
+      "ci": [
+       0.0799,
+       0.4226
+      ],
+      "n": 105,
+      "species": 30
+     },
+     "recordists <= 7, recordings > 72.5": {
+      "value": 0.6136,
+      "ci": [
+       0.3462,
+       0.8636
+      ],
+      "n": 26,
+      "species": 10
+     },
+     "recordists > 7, recordings <= 72.5": {
+      "value": 0.8278,
+      "ci": [
+       0.5899,
+       1.0
+      ],
+      "n": 22,
+      "species": 8
+     },
+     "recordists > 7, recordings > 72.5": {
+      "value": 0.8013,
+      "ci": [
+       0.6972,
+       0.8884
+      ],
+      "n": 198,
+      "species": 28
+     }
+    },
+    "status": "description (the two counts are collinear)"
+   }
+  },
+  "naming_s0": {
+   "counts": "fold-1 train",
+   "recordists": {
+    "all": {
+     "1": {
+      "value": 0.2024,
+      "ci": [
+       0.0,
+       0.8095
+      ],
+      "n": 46,
+      "species": 6,
+      "recordists": 4
+     },
+     "2": {
+      "value": 0.4326,
+      "ci": [
+       0.1488,
+       0.6986
+      ],
+      "n": 215,
+      "species": 24,
+      "recordists": 10
+     },
+     "3-4": {
+      "value": 0.5977,
+      "ci": [
+       0.4591,
+       0.7376
+      ],
+      "n": 264,
+      "species": 39,
+      "recordists": 36
+     },
+     "5-7": {
+      "value": 0.7436,
+      "ci": [
+       0.6261,
+       0.8516
+      ],
+      "n": 238,
+      "species": 21,
+      "recordists": 38
+     },
+     "8+": {
+      "value": 0.7405,
+      "ci": [
+       0.4504,
+       0.9864
+      ],
+      "n": 31,
+      "species": 1,
+      "recordists": 10
+     },
+     "8+ - 1": {
+      "value": 0.5381,
+      "ci": [
+       -0.0352,
+       0.9167
+      ]
+     }
+    },
+    "without_poveda": {
+     "1": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "species": 4,
+      "recordists": 3
+     },
+     "2": {
+      "value": 0.4219,
+      "ci": [
+       0.1407,
+       0.7195
+      ],
+      "n": 58,
+      "species": 13,
+      "recordists": 9
+     },
+     "3-4": {
+      "value": 0.5954,
+      "ci": [
+       0.4507,
+       0.7338
+      ],
+      "n": 130,
+      "species": 37,
+      "recordists": 35
+     },
+     "5-7": {
+      "value": 0.7445,
+      "ci": [
+       0.62,
+       0.8576
+      ],
+      "n": 149,
+      "species": 21,
+      "recordists": 37
+     },
+     "8+": {
+      "value": 0.7222,
+      "ci": [
+       0.4,
+       1.0
+      ],
+      "n": 10,
+      "species": 1,
+      "recordists": 9
+     },
+     "8+ - 1": {
+      "value": 0.7222,
+      "ci": [
+       0.4,
+       1.0
+      ]
+     }
+    },
+    "eco_train": {
+     "1": {
+      "value": 0.1849,
+      "ci": [
+       0.0333,
+       0.4
+      ],
+      "n": 56,
+      "species": 3,
+      "recordists": 6
+     },
+     "2": {
+      "value": 0.5094,
+      "ci": [
+       0.3566,
+       0.6564
+      ],
+      "n": 249,
+      "species": 15,
+      "recordists": 18
+     },
+     "3-4": {
+      "value": 0.4293,
+      "ci": [
+       0.3021,
+       0.5607
+      ],
+      "n": 1359,
+      "species": 42,
+      "recordists": 27
+     },
+     "5-7": {
+      "value": 0.5116,
+      "ci": [
+       0.3701,
+       0.6461
+      ],
+      "n": 1083,
+      "species": 28,
+      "recordists": 25
+     },
+     "8+": {
+      "value": 0.5201,
+      "ci": [
+       0.265,
+       0.7812
+      ],
+      "n": 140,
+      "species": 1,
+      "recordists": 9
+     },
+     "8+ - 1": {
+      "value": 0.3352,
+      "ci": [
+       0.0286,
+       0.6728
+      ]
+     }
+    },
+    "label": {
+     "label": "description",
+     "failed": [
+      "an end bin holds one species",
+      "range includes zero"
+     ],
+     "second_population": "ECO-train"
+    }
+   },
+   "recordings": {
+    "all": {
+     "<20": {
+      "value": 0.3149,
+      "ci": [
+       0.0687,
+       0.5714
+      ],
+      "n": 161,
+      "species": 20,
+      "recordists": 11
+     },
+     "20-49": {
+      "value": 0.5572,
+      "ci": [
+       0.3677,
+       0.7422
+      ],
+      "n": 211,
+      "species": 31,
+      "recordists": 23
+     },
+     "50-99": {
+      "value": 0.7744,
+      "ci": [
+       0.6484,
+       0.8817
+      ],
+      "n": 282,
+      "species": 26,
+      "recordists": 33
+     },
+     "100+": {
+      "value": 0.702,
+      "ci": [
+       0.5564,
+       0.8408
+      ],
+      "n": 140,
+      "species": 14,
+      "recordists": 29
+     },
+     "100+ - <20": {
+      "value": 0.3871,
+      "ci": [
+       0.1098,
+       0.6614
+      ]
+     }
+    },
+    "without_poveda": {
+     "<20": {
+      "value": 0.29,
+      "ci": [
+       0.0238,
+       0.5714
+      ],
+      "n": 60,
+      "species": 15,
+      "recordists": 10
+     },
+     "20-49": {
+      "value": 0.5601,
+      "ci": [
+       0.365,
+       0.746
+      ],
+      "n": 71,
+      "species": 24,
+      "recordists": 22
+     },
+     "50-99": {
+      "value": 0.7736,
+      "ci": [
+       0.6417,
+       0.8915
+      ],
+      "n": 122,
+      "species": 23,
+      "recordists": 32
+     },
+     "100+": {
+      "value": 0.6965,
+      "ci": [
+       0.5417,
+       0.8342
+      ],
+      "n": 98,
+      "species": 14,
+      "recordists": 28
+     },
+     "100+ - <20": {
+      "value": 0.4065,
+      "ci": [
+       0.1063,
+       0.6757
+      ]
+     }
+    },
+    "eco_train": {
+     "<20": {
+      "value": 0.201,
+      "ci": [
+       0.0723,
+       0.337
+      ],
+      "n": 190,
+      "species": 9,
+      "recordists": 13
+     },
+     "20-49": {
+      "value": 0.4479,
+      "ci": [
+       0.3125,
+       0.5899
+      ],
+      "n": 926,
+      "species": 39,
+      "recordists": 22
+     },
+     "50-99": {
+      "value": 0.5488,
+      "ci": [
+       0.4052,
+       0.6905
+      ],
+      "n": 763,
+      "species": 25,
+      "recordists": 23
+     },
+     "100+": {
+      "value": 0.5951,
+      "ci": [
+       0.4385,
+       0.7438
+      ],
+      "n": 1008,
+      "species": 16,
+      "recordists": 21
+     },
+     "100+ - <20": {
+      "value": 0.3941,
+      "ci": [
+       0.2168,
+       0.569
+      ]
+     }
+    },
+    "label": {
+     "label": "finding",
+     "failed": [],
+     "second_population": "ECO-train"
+    }
+   },
+   "two_by_two": {
+    "all": {
+     "recordists <= 3, recordings <= 44": {
+      "value": 0.3144,
+      "ci": [
+       0.1222,
+       0.5236
+      ],
+      "n": 251,
+      "species": 34
+     },
+     "recordists <= 3, recordings > 44": {
+      "value": 0.7474,
+      "ci": [
+       0.5556,
+       0.9144
+      ],
+      "n": 176,
+      "species": 17
+     },
+     "recordists > 3, recordings <= 44": {
+      "value": 0.566,
+      "ci": [
+       0.3367,
+       0.788
+      ],
+      "n": 85,
+      "species": 13
+     },
+     "recordists > 3, recordings > 44": {
+      "value": 0.7678,
+      "ci": [
+       0.6576,
+       0.868
+      ],
+      "n": 282,
+      "species": 27
+     }
+    },
+    "without_poveda": {
+     "recordists <= 4, recordings <= 46.5": {
+      "value": 0.4476,
+      "ci": [
+       0.273,
+       0.6312
+      ],
+      "n": 108,
+      "species": 31
+     },
+     "recordists <= 4, recordings > 46.5": {
+      "value": 0.6472,
+      "ci": [
+       0.4647,
+       0.8216
+      ],
+      "n": 84,
+      "species": 23
+     },
+     "recordists > 4, recordings <= 46.5": {
+      "value": 0.7969,
+      "ci": [
+       0.5203,
+       1.0
+      ],
+      "n": 19,
+      "species": 7
+     },
+     "recordists > 4, recordings > 46.5": {
+      "value": 0.7824,
+      "ci": [
+       0.6702,
+       0.8853
+      ],
+      "n": 140,
+      "species": 15
+     }
+    },
+    "status": "description (the two counts are collinear)"
+   }
+  },
+  "v3_s0": {
+   "counts": "fold-1 train",
+   "recordists": {
+    "all": {
+     "1": {
+      "value": 0.0714,
+      "ci": [
+       0.0,
+       0.2857
+      ],
+      "n": 46,
+      "species": 6,
+      "recordists": 4
+     },
+     "2": {
+      "value": 0.2283,
+      "ci": [
+       0.0667,
+       0.3975
+      ],
+      "n": 215,
+      "species": 24,
+      "recordists": 10
+     },
+     "3-4": {
+      "value": 0.5065,
+      "ci": [
+       0.3733,
+       0.6477
+      ],
+      "n": 264,
+      "species": 39,
+      "recordists": 36
+     },
+     "5-7": {
+      "value": 0.6293,
+      "ci": [
+       0.4904,
+       0.7601
+      ],
+      "n": 238,
+      "species": 21,
+      "recordists": 38
+     },
+     "8+": {
+      "value": 0.7905,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "n": 31,
+      "species": 1,
+      "recordists": 10
+     },
+     "8+ - 1": {
+      "value": 0.719,
+      "ci": [
+       0.3995,
+       1.0
+      ]
+     }
+    },
+    "without_poveda": {
+     "1": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "species": 4,
+      "recordists": 3
+     },
+     "2": {
+      "value": 0.1991,
+      "ci": [
+       0.0333,
+       0.3769
+      ],
+      "n": 58,
+      "species": 13,
+      "recordists": 9
+     },
+     "3-4": {
+      "value": 0.5063,
+      "ci": [
+       0.3583,
+       0.6427
+      ],
+      "n": 130,
+      "species": 37,
+      "recordists": 35
+     },
+     "5-7": {
+      "value": 0.6293,
+      "ci": [
+       0.4899,
+       0.7649
+      ],
+      "n": 149,
+      "species": 21,
+      "recordists": 37
+     },
+     "8+": {
+      "value": 0.7778,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "n": 10,
+      "species": 1,
+      "recordists": 9
+     },
+     "8+ - 1": {
+      "value": 0.7778,
+      "ci": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "eco_train": {
+     "1": {
+      "value": 0.1472,
+      "ci": [
+       0.0,
+       0.3667
+      ],
+      "n": 56,
+      "species": 3,
+      "recordists": 6
+     },
+     "2": {
+      "value": 0.4533,
+      "ci": [
+       0.2912,
+       0.6137
+      ],
+      "n": 249,
+      "species": 15,
+      "recordists": 18
+     },
+     "3-4": {
+      "value": 0.3976,
+      "ci": [
+       0.2844,
+       0.5193
+      ],
+      "n": 1359,
+      "species": 42,
+      "recordists": 27
+     },
+     "5-7": {
+      "value": 0.4663,
+      "ci": [
+       0.3367,
+       0.599
+      ],
+      "n": 1083,
+      "species": 28,
+      "recordists": 25
+     },
+     "8+": {
+      "value": 0.4056,
+      "ci": [
+       0.1667,
+       0.6786
+      ],
+      "n": 140,
+      "species": 1,
+      "recordists": 9
+     },
+     "8+ - 1": {
+      "value": 0.2583,
+      "ci": [
+       0.0333,
+       0.5282
+      ]
+     }
+    },
+    "label": {
+     "label": "description",
+     "failed": [
+      "an end bin holds one species"
+     ],
+     "second_population": "ECO-train"
+    }
+   },
+   "recordings": {
+    "all": {
+     "<20": {
+      "value": 0.2872,
+      "ci": [
+       0.055,
+       0.5476
+      ],
+      "n": 161,
+      "species": 20,
+      "recordists": 11
+     },
+     "20-49": {
+      "value": 0.4203,
+      "ci": [
+       0.2308,
+       0.6026
+      ],
+      "n": 211,
+      "species": 31,
+      "recordists": 23
+     },
+     "50-99": {
+      "value": 0.6827,
+      "ci": [
+       0.5512,
+       0.8074
+      ],
+      "n": 282,
+      "species": 26,
+      "recordists": 33
+     },
+     "100+": {
+      "value": 0.6006,
+      "ci": [
+       0.4373,
+       0.757
+      ],
+      "n": 140,
+      "species": 14,
+      "recordists": 29
+     },
+     "100+ - <20": {
+      "value": 0.3133,
+      "ci": [
+       -0.0077,
+       0.5833
+      ]
+     }
+    },
+    "without_poveda": {
+     "<20": {
+      "value": 0.2873,
+      "ci": [
+       0.0203,
+       0.5578
+      ],
+      "n": 60,
+      "species": 15,
+      "recordists": 10
+     },
+     "20-49": {
+      "value": 0.4212,
+      "ci": [
+       0.2279,
+       0.6203
+      ],
+      "n": 71,
+      "species": 24,
+      "recordists": 22
+     },
+     "50-99": {
+      "value": 0.6817,
+      "ci": [
+       0.5367,
+       0.8145
+      ],
+      "n": 122,
+      "species": 23,
+      "recordists": 32
+     },
+     "100+": {
+      "value": 0.5931,
+      "ci": [
+       0.4264,
+       0.7489
+      ],
+      "n": 98,
+      "species": 14,
+      "recordists": 28
+     },
+     "100+ - <20": {
+      "value": 0.3058,
+      "ci": [
+       -0.0239,
+       0.619
+      ]
+     }
+    },
+    "eco_train": {
+     "<20": {
+      "value": 0.1468,
+      "ci": [
+       0.0683,
+       0.2305
+      ],
+      "n": 190,
+      "species": 9,
+      "recordists": 13
+     },
+     "20-49": {
+      "value": 0.3898,
+      "ci": [
+       0.2673,
+       0.5224
+      ],
+      "n": 926,
+      "species": 39,
+      "recordists": 22
+     },
+     "50-99": {
+      "value": 0.5477,
+      "ci": [
+       0.4148,
+       0.6807
+      ],
+      "n": 763,
+      "species": 25,
+      "recordists": 23
+     },
+     "100+": {
+      "value": 0.5979,
+      "ci": [
+       0.4573,
+       0.7386
+      ],
+      "n": 1008,
+      "species": 16,
+      "recordists": 21
+     },
+     "100+ - <20": {
+      "value": 0.4511,
+      "ci": [
+       0.2942,
+       0.6055
+      ]
+     }
+    },
+    "label": {
+     "label": "description",
+     "failed": [
+      "range includes zero"
+     ],
+     "second_population": "ECO-train"
+    }
+   },
+   "two_by_two": {
+    "all": {
+     "recordists <= 3, recordings <= 44": {
+      "value": 0.1687,
+      "ci": [
+       0.0357,
+       0.3455
+      ],
+      "n": 251,
+      "species": 34
+     },
+     "recordists <= 3, recordings > 44": {
+      "value": 0.6767,
+      "ci": [
+       0.4878,
+       0.8438
+      ],
+      "n": 176,
+      "species": 17
+     },
+     "recordists > 3, recordings <= 44": {
+      "value": 0.5404,
+      "ci": [
+       0.3124,
+       0.7748
+      ],
+      "n": 85,
+      "species": 13
+     },
+     "recordists > 3, recordings > 44": {
+      "value": 0.6249,
+      "ci": [
+       0.4899,
+       0.752
+      ],
+      "n": 282,
+      "species": 27
+     }
+    },
+    "without_poveda": {
+     "recordists <= 4, recordings <= 46.5": {
+      "value": 0.3107,
+      "ci": [
+       0.1557,
+       0.4832
+      ],
+      "n": 108,
+      "species": 31
+     },
+     "recordists <= 4, recordings > 46.5": {
+      "value": 0.5941,
+      "ci": [
+       0.414,
+       0.7598
+      ],
+      "n": 84,
+      "species": 23
+     },
+     "recordists > 4, recordings <= 46.5": {
+      "value": 0.7969,
+      "ci": [
+       0.5,
+       1.0
+      ],
+      "n": 19,
+      "species": 7
+     },
+     "recordists > 4, recordings > 46.5": {
+      "value": 0.6594,
+      "ci": [
+       0.5203,
+       0.7953
+      ],
+      "n": 140,
+      "species": 15
+     }
+    },
+    "status": "description (the two counts are collinear)"
+   }
+  }
+ },
+ "C": {
+  "species_s0": {
+   "all": {
+    "pairs": [
+     {
+      "true": "Eugryllodes escalerae",
+      "predicted": "Eugryllodes pipiens",
+      "recordings": 10,
+      "recordists": 1,
+      "same_genus": true
+     },
+     {
+      "true": "Eugryllodes escalerae",
+      "predicted": "Gryllus bimaculatus",
+      "recordings": 6,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Eugryllodes escalerae",
+      "predicted": "Gryllus campestris",
+      "recordings": 6,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Eugryllodes pipiens",
+      "predicted": "Oecanthus pellucens",
+      "recordings": 6,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Gryllus bimaculatus",
+      "predicted": "Gryllus campestris",
+      "recordings": 6,
+      "recordists": 2,
+      "same_genus": true
+     },
+     {
+      "true": "Chorthippus apicalis",
+      "predicted": "Omocestus rufipes",
+      "recordings": 4,
+      "recordists": 2,
+      "same_genus": false
+     },
+     {
+      "true": "Chorthippus dorsatus",
+      "predicted": "Myrmeleotettix maculatus",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Dociostaurus jagoi",
+      "predicted": "Pseudochorthippus parallelus",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Euchorthippus elegantulus",
+      "predicted": "Chorthippus brunneus",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Euchorthippus elegantulus",
+      "predicted": "Euchorthippus declivus",
+      "recordings": 4,
+      "recordists": 2,
+      "same_genus": true
+     },
+     {
+      "true": "Platycleis intermedia",
+      "predicted": "Platycleis sabulosa",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": true
+     },
+     {
+      "true": "Acheta domesticus",
+      "predicted": "Svercus palmetorum",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Tettigonia viridissima",
+      "predicted": "Platycleis sabulosa",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     }
+    ],
+    "n_errors": 235,
+    "levels": {
+     "top1": {
+      "value": 0.7047,
+      "ci": [
+       0.6102,
+       0.8012
+      ]
+     },
+     "genus_top1": {
+      "value": 0.7639,
+      "ci": [
+       0.6717,
+       0.8539
+      ]
+     },
+     "family_top1": {
+      "value": 0.8733,
+      "ci": [
+       0.7975,
+       0.9407
+      ]
+     },
+     "pooled_genus_top1": {
+      "value": 0.7594,
+      "ci": [
+       0.6783,
+       0.8275
+      ]
+     },
+     "pooled_family_top1": {
+      "value": 0.9169,
+      "ci": [
+       0.8745,
+       0.932
+      ]
+     },
+     "errors_within_genus": {
+      "value": 0.1872,
+      "ci": [
+       0.1211,
+       0.2289
+      ]
+     },
+     "errors_within_family": {
+      "value": 0.7191,
+      "ci": [
+       0.6161,
+       0.7516
+      ]
+     }
+    }
+   },
+   "without_poveda": {
+    "pairs": [
+     {
+      "true": "Acheta domesticus",
+      "predicted": "Svercus palmetorum",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     }
+    ],
+    "n_errors": 105,
+    "levels": {
+     "top1": {
+      "value": 0.7046,
+      "ci": [
+       0.6055,
+       0.7981
+      ]
+     },
+     "genus_top1": {
+      "value": 0.7639,
+      "ci": [
+       0.6704,
+       0.8505
+      ]
+     },
+     "family_top1": {
+      "value": 0.8723,
+      "ci": [
+       0.7915,
+       0.9387
+      ]
+     },
+     "pooled_genus_top1": {
+      "value": 0.7493,
+      "ci": [
+       0.6597,
+       0.8472
+      ]
+     },
+     "pooled_family_top1": {
+      "value": 0.9003,
+      "ci": [
+       0.8662,
+       0.9349
+      ]
+     },
+     "errors_within_genus": {
+      "value": 0.1619,
+      "ci": [
+       0.1102,
+       0.254
+      ]
+     },
+     "errors_within_family": {
+      "value": 0.6667,
+      "ci": [
+       0.5897,
+       0.7234
+      ]
+     }
+    }
+   }
+  },
+  "naming_s0": {
+   "all": {
+    "pairs": [
+     {
+      "true": "Eugryllodes escalerae",
+      "predicted": "Gryllus campestris",
+      "recordings": 12,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Euchorthippus elegantulus",
+      "predicted": "Euchorthippus declivus",
+      "recordings": 10,
+      "recordists": 2,
+      "same_genus": true
+     },
+     {
+      "true": "Eugryllodes escalerae",
+      "predicted": "Eugryllodes pipiens",
+      "recordings": 10,
+      "recordists": 1,
+      "same_genus": true
+     },
+     {
+      "true": "Dociostaurus jagoi",
+      "predicted": "Chorthippus vagans",
+      "recordings": 8,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Gryllus bimaculatus",
+      "predicted": "Gryllus campestris",
+      "recordings": 8,
+      "recordists": 1,
+      "same_genus": true
+     },
+     {
+      "true": "Polionemobius taprobanense",
+      "predicted": "Gampsocleis glabra",
+      "recordings": 7,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Chorthippus apicalis",
+      "predicted": "Omocestus rufipes",
+      "recordings": 5,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Chorthippus dorsatus",
+      "predicted": "Myrmeleotettix maculatus",
+      "recordings": 5,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Platycleis intermedia",
+      "predicted": "Platycleis sabulosa",
+      "recordings": 5,
+      "recordists": 1,
+      "same_genus": true
+     },
+     {
+      "true": "Pteronemobius lineolatus",
+      "predicted": "Tarbinskiellus portentosus",
+      "recordings": 5,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Anonconotus alpinus",
+      "predicted": "Poecilimon jonicus",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Chorthippus dorsatus",
+      "predicted": "Pseudochorthippus parallelus",
+      "recordings": 4,
+      "recordists": 2,
+      "same_genus": false
+     },
+     {
+      "true": "Eugryllodes escalerae",
+      "predicted": "Omocestus rufipes",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Tylopsis lilifolia",
+      "predicted": "Isophya rhodopensis",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Acheta domesticus",
+      "predicted": "Gryllodinus kerkennensis",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Acheta domesticus",
+      "predicted": "Pholidoptera littoralis",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Dociostaurus jagoi",
+      "predicted": "Chorthippus mollis",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Euchorthippus elegantulus",
+      "predicted": "Chorthippus brunneus",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Gryllus campestris",
+      "predicted": "Gryllus bimaculatus",
+      "recordings": 3,
+      "recordists": 3,
+      "same_genus": true
+     },
+     {
+      "true": "Oecanthus pellucens",
+      "predicted": "Oecanthus dulcisonans",
+      "recordings": 3,
+      "recordists": 2,
+      "same_genus": true
+     },
+     {
+      "true": "Platycleis sabulosa",
+      "predicted": "Platycleis intermedia",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": true
+     },
+     {
+      "true": "Tessellana tessellata",
+      "predicted": "Antaxius spinibrachius",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Tessellana tessellata",
+      "predicted": "Metrioptera brachyptera",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     }
+    ],
+    "n_errors": 276,
+    "levels": {
+     "top1": {
+      "value": 0.6794,
+      "ci": [
+       0.5816,
+       0.7807
+      ]
+     },
+     "genus_top1": {
+      "value": 0.7449,
+      "ci": [
+       0.6499,
+       0.8374
+      ]
+     },
+     "family_top1": {
+      "value": 0.8775,
+      "ci": [
+       0.7988,
+       0.9472
+      ]
+     },
+     "pooled_genus_top1": {
+      "value": 0.728,
+      "ci": [
+       0.6334,
+       0.7827
+      ]
+     },
+     "pooled_family_top1": {
+      "value": 0.8992,
+      "ci": [
+       0.8352,
+       0.9243
+      ]
+     },
+     "errors_within_genus": {
+      "value": 0.2174,
+      "ci": [
+       0.1066,
+       0.2616
+      ]
+     },
+     "errors_within_family": {
+      "value": 0.7101,
+      "ci": [
+       0.5469,
+       0.7674
+      ]
+     }
+    }
+   },
+   "without_poveda": {
+    "pairs": [
+     {
+      "true": "Polionemobius taprobanense",
+      "predicted": "Gampsocleis glabra",
+      "recordings": 7,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Anonconotus alpinus",
+      "predicted": "Poecilimon jonicus",
+      "recordings": 4,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Acheta domesticus",
+      "predicted": "Gryllodinus kerkennensis",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Acheta domesticus",
+      "predicted": "Pholidoptera littoralis",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     },
+     {
+      "true": "Gryllus campestris",
+      "predicted": "Gryllus bimaculatus",
+      "recordings": 3,
+      "recordists": 3,
+      "same_genus": true
+     },
+     {
+      "true": "Tessellana tessellata",
+      "predicted": "Metrioptera brachyptera",
+      "recordings": 3,
+      "recordists": 1,
+      "same_genus": false
+     }
+    ],
+    "n_errors": 123,
+    "levels": {
+     "top1": {
+      "value": 0.6798,
+      "ci": [
+       0.5746,
+       0.7763
+      ]
+     },
+     "genus_top1": {
+      "value": 0.7448,
+      "ci": [
+       0.6508,
+       0.831
+      ]
+     },
+     "family_top1": {
+      "value": 0.8767,
+      "ci": [
+       0.7975,
+       0.9439
+      ]
+     },
+     "pooled_genus_top1": {
+      "value": 0.7009,
+      "ci": [
+       0.6163,
+       0.8084
+      ]
+     },
+     "pooled_family_top1": {
+      "value": 0.8689,
+      "ci": [
+       0.8257,
+       0.9261
+      ]
+     },
+     "errors_within_genus": {
+      "value": 0.1463,
+      "ci": [
+       0.09,
+       0.2154
+      ]
+     },
+     "errors_within_family": {
+      "value": 0.626,
+      "ci": [
+       0.5039,
+       0.7273
+      ]
+     }
+    }
+   }
+  },
+  "status": "description"
+ },
+ "F": {
+  "all": {
+   "table": {
+    "species_s0 ece": {
+     "value": 0.063,
+     "ci": [
+      0.0486,
+      0.1499
+     ]
+    },
+    "species_s0 mean_confidence": {
+     "value": 0.648,
+     "ci": [
+      0.566,
+      0.6894
+     ]
+    },
+    "species_s0 top1": {
+     "value": 0.704,
+     "ci": [
+      0.626,
+      0.7836
+     ]
+    },
+    "species_s0 recordist_top1 at 50%": {
+     "value": 0.9088,
+     "ci": [
+      0.7715,
+      0.9776
+     ]
+    },
+    "species_s0 recordist_top1 at 75%": {
+     "value": 0.8247,
+     "ci": [
+      0.7332,
+      0.9106
+     ]
+    },
+    "species_s0 recordist_top1 at 100%": {
+     "value": 0.7047,
+     "ci": [
+      0.6102,
+      0.8012
+     ]
+    },
+    "naming_s0 ece": {
+     "value": 0.0603,
+     "ci": [
+      0.0392,
+      0.1479
+     ]
+    },
+    "naming_s0 mean_confidence": {
+     "value": 0.5946,
+     "ci": [
+      0.515,
+      0.6593
+     ]
+    },
+    "naming_s0 top1": {
+     "value": 0.6524,
+     "ci": [
+      0.5662,
+      0.7401
+     ]
+    },
+    "naming_s0 recordist_top1 at 50%": {
+     "value": 0.8904,
+     "ci": [
+      0.7957,
+      0.9721
+     ]
+    },
+    "naming_s0 recordist_top1 at 75%": {
+     "value": 0.7948,
+     "ci": [
+      0.7052,
+      0.9049
+     ]
+    },
+    "naming_s0 recordist_top1 at 100%": {
+     "value": 0.6794,
+     "ci": [
+      0.5816,
+      0.7807
+     ]
+    },
+    "v3_s0 ece": {
+     "value": 0.0513,
+     "ci": [
+      0.0471,
+      0.1233
+     ]
+    },
+    "v3_s0 mean_confidence": {
+     "value": 0.5395,
+     "ci": [
+      0.5127,
+      0.6171
+     ]
+    },
+    "v3_s0 top1": {
+     "value": 0.5466,
+     "ci": [
+      0.4867,
+      0.6667
+     ]
+    },
+    "v3_s0 recordist_top1 at 50%": {
+     "value": 0.8301,
+     "ci": [
+      0.7189,
+      0.9338
+     ]
+    },
+    "v3_s0 recordist_top1 at 75%": {
+     "value": 0.679,
+     "ci": [
+      0.5553,
+      0.8083
+     ]
+    },
+    "v3_s0 recordist_top1 at 100%": {
+     "value": 0.552,
+     "ci": [
+      0.4428,
+      0.6652
+     ]
+    },
+    "species_s0 - naming_s0 ece": {
+     "value": 0.0027,
+     "ci": [
+      -0.0236,
+      0.0331
+     ]
+    },
+    "species_s0 - v3_s0 ece": {
+     "value": 0.0117,
+     "ci": [
+      -0.0282,
+      0.0567
+     ]
+    },
+    "naming_s0 - v3_s0 ece": {
+     "value": 0.009,
+     "ci": [
+      -0.0388,
+      0.0531
+     ]
+    }
+   },
+   "reliability": {
+    "species_s0": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 69,
+      "mean_confidence": 0.1308,
+      "top1": 0.2609,
+      "gap": 0.13
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 53,
+      "mean_confidence": 0.2429,
+      "top1": 0.3396,
+      "gap": 0.0967
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 68,
+      "mean_confidence": 0.3498,
+      "top1": 0.4265,
+      "gap": 0.0767
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 48,
+      "mean_confidence": 0.4455,
+      "top1": 0.5833,
+      "gap": 0.1378
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 51,
+      "mean_confidence": 0.5463,
+      "top1": 0.6275,
+      "gap": 0.0811
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 70,
+      "mean_confidence": 0.654,
+      "top1": 0.7571,
+      "gap": 0.1031
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 87,
+      "mean_confidence": 0.7493,
+      "top1": 0.7586,
+      "gap": 0.0093
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 196,
+      "mean_confidence": 0.8627,
+      "top1": 0.9031,
+      "gap": 0.0403
+     },
+     {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 152,
+      "mean_confidence": 0.9178,
+      "top1": 0.9079,
+      "gap": -0.0099
+     }
+    ],
+    "naming_s0": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 106,
+      "mean_confidence": 0.1449,
+      "top1": 0.2358,
+      "gap": 0.091
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 63,
+      "mean_confidence": 0.2518,
+      "top1": 0.4286,
+      "gap": 0.1768
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 82,
+      "mean_confidence": 0.3534,
+      "top1": 0.439,
+      "gap": 0.0856
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 71,
+      "mean_confidence": 0.452,
+      "top1": 0.507,
+      "gap": 0.0551
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 48,
+      "mean_confidence": 0.5481,
+      "top1": 0.6042,
+      "gap": 0.056
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 56,
+      "mean_confidence": 0.6489,
+      "top1": 0.6071,
+      "gap": -0.0418
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 69,
+      "mean_confidence": 0.7559,
+      "top1": 0.8551,
+      "gap": 0.0992
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 178,
+      "mean_confidence": 0.8632,
+      "top1": 0.882,
+      "gap": 0.0189
+     },
+     {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 121,
+      "mean_confidence": 0.9204,
+      "top1": 0.9504,
+      "gap": 0.03
+     }
+    ],
+    "v3_s0": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 98,
+      "mean_confidence": 0.1527,
+      "top1": 0.102,
+      "gap": -0.0506
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 113,
+      "mean_confidence": 0.245,
+      "top1": 0.2389,
+      "gap": -0.006
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 97,
+      "mean_confidence": 0.3495,
+      "top1": 0.4227,
+      "gap": 0.0732
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 94,
+      "mean_confidence": 0.4488,
+      "top1": 0.5,
+      "gap": 0.0512
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 71,
+      "mean_confidence": 0.5484,
+      "top1": 0.662,
+      "gap": 0.1136
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 54,
+      "mean_confidence": 0.6527,
+      "top1": 0.6111,
+      "gap": -0.0416
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 60,
+      "mean_confidence": 0.7503,
+      "top1": 0.7333,
+      "gap": -0.0169
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 70,
+      "mean_confidence": 0.8533,
+      "top1": 0.7571,
+      "gap": -0.0962
+     },
+     {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 137,
+      "mean_confidence": 0.9538,
+      "top1": 0.9635,
+      "gap": 0.0097
+     }
+    ]
+   }
+  },
+  "without_poveda": {
+   "table": {
+    "species_s0 ece": {
+     "value": 0.0905,
+     "ci": [
+      0.0651,
+      0.1647
+     ]
+    },
+    "species_s0 mean_confidence": {
+     "value": 0.6207,
+     "ci": [
+      0.5521,
+      0.7088
+     ]
+    },
+    "species_s0 top1": {
+     "value": 0.7009,
+     "ci": [
+      0.6039,
+      0.8064
+     ]
+    },
+    "species_s0 recordist_top1 at 50%": {
+     "value": 0.873,
+     "ci": [
+      0.7557,
+      0.9814
+     ]
+    },
+    "species_s0 recordist_top1 at 75%": {
+     "value": 0.8273,
+     "ci": [
+      0.7265,
+      0.9146
+     ]
+    },
+    "species_s0 recordist_top1 at 100%": {
+     "value": 0.7046,
+     "ci": [
+      0.6055,
+      0.7981
+     ]
+    },
+    "naming_s0 ece": {
+     "value": 0.0688,
+     "ci": [
+      0.0532,
+      0.1714
+     ]
+    },
+    "naming_s0 mean_confidence": {
+     "value": 0.584,
+     "ci": [
+      0.4934,
+      0.6867
+     ]
+    },
+    "naming_s0 top1": {
+     "value": 0.6496,
+     "ci": [
+      0.5483,
+      0.7723
+     ]
+    },
+    "naming_s0 recordist_top1 at 50%": {
+     "value": 0.8956,
+     "ci": [
+      0.7886,
+      0.9813
+     ]
+    },
+    "naming_s0 recordist_top1 at 75%": {
+     "value": 0.8,
+     "ci": [
+      0.6966,
+      0.9119
+     ]
+    },
+    "naming_s0 recordist_top1 at 100%": {
+     "value": 0.6798,
+     "ci": [
+      0.5746,
+      0.7763
+     ]
+    },
+    "v3_s0 ece": {
+     "value": 0.0553,
+     "ci": [
+      0.0551,
+      0.1369
+     ]
+    },
+    "v3_s0 mean_confidence": {
+     "value": 0.5687,
+     "ci": [
+      0.5107,
+      0.6364
+     ]
+    },
+    "v3_s0 top1": {
+     "value": 0.5726,
+     "ci": [
+      0.4636,
+      0.6978
+     ]
+    },
+    "v3_s0 recordist_top1 at 50%": {
+     "value": 0.8493,
+     "ci": [
+      0.722,
+      0.9431
+     ]
+    },
+    "v3_s0 recordist_top1 at 75%": {
+     "value": 0.7076,
+     "ci": [
+      0.5698,
+      0.8359
+     ]
+    },
+    "v3_s0 recordist_top1 at 100%": {
+     "value": 0.5525,
+     "ci": [
+      0.4374,
+      0.6548
+     ]
+    },
+    "species_s0 - naming_s0 ece": {
+     "value": 0.0218,
+     "ci": [
+      -0.0225,
+      0.0387
+     ]
+    },
+    "species_s0 - v3_s0 ece": {
+     "value": 0.0352,
+     "ci": [
+      -0.0444,
+      0.0637
+     ]
+    },
+    "naming_s0 - v3_s0 ece": {
+     "value": 0.0135,
+     "ci": [
+      -0.0556,
+      0.0672
+     ]
+    }
+   },
+   "reliability": {
+    "species_s0": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 44,
+      "mean_confidence": 0.1227,
+      "top1": 0.25,
+      "gap": 0.1273
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 26,
+      "mean_confidence": 0.2456,
+      "top1": 0.2308,
+      "gap": -0.0148
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 26,
+      "mean_confidence": 0.348,
+      "top1": 0.5,
+      "gap": 0.152
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 22,
+      "mean_confidence": 0.4448,
+      "top1": 0.7273,
+      "gap": 0.2825
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 24,
+      "mean_confidence": 0.5531,
+      "top1": 0.7083,
+      "gap": 0.1553
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 30,
+      "mean_confidence": 0.6516,
+      "top1": 0.8,
+      "gap": 0.1484
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 36,
+      "mean_confidence": 0.7504,
+      "top1": 0.8056,
+      "gap": 0.0551
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 74,
+      "mean_confidence": 0.8658,
+      "top1": 0.8919,
+      "gap": 0.0261
+     },
+     {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 69,
+      "mean_confidence": 0.9183,
+      "top1": 0.9275,
+      "gap": 0.0092
+     }
+    ],
+    "naming_s0": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 58,
+      "mean_confidence": 0.1393,
+      "top1": 0.1897,
+      "gap": 0.0503
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 26,
+      "mean_confidence": 0.2462,
+      "top1": 0.4231,
+      "gap": 0.1768
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 34,
+      "mean_confidence": 0.3553,
+      "top1": 0.4706,
+      "gap": 0.1153
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 24,
+      "mean_confidence": 0.4474,
+      "top1": 0.4167,
+      "gap": -0.0307
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 20,
+      "mean_confidence": 0.5479,
+      "top1": 0.6,
+      "gap": 0.0521
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 27,
+      "mean_confidence": 0.6516,
+      "top1": 0.7407,
+      "gap": 0.0891
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 31,
+      "mean_confidence": 0.7576,
+      "top1": 0.871,
+      "gap": 0.1133
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 78,
+      "mean_confidence": 0.8624,
+      "top1": 0.9231,
+      "gap": 0.0607
+     },
+     {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 53,
+      "mean_confidence": 0.913,
+      "top1": 0.9245,
+      "gap": 0.0115
+     }
+    ],
+    "v3_s0": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 31,
+      "mean_confidence": 0.1549,
+      "top1": 0.129,
+      "gap": -0.0258
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 44,
+      "mean_confidence": 0.2464,
+      "top1": 0.2273,
+      "gap": -0.0191
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 40,
+      "mean_confidence": 0.3538,
+      "top1": 0.45,
+      "gap": 0.0962
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 49,
+      "mean_confidence": 0.4509,
+      "top1": 0.4286,
+      "gap": -0.0223
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 31,
+      "mean_confidence": 0.5472,
+      "top1": 0.6774,
+      "gap": 0.1303
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 28,
+      "mean_confidence": 0.6558,
+      "top1": 0.5357,
+      "gap": -0.1201
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 35,
+      "mean_confidence": 0.7462,
+      "top1": 0.7714,
+      "gap": 0.0252
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 24,
+      "mean_confidence": 0.8571,
+      "top1": 0.8333,
+      "gap": -0.0237
+     },
+     {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 69,
+      "mean_confidence": 0.9525,
+      "top1": 0.942,
+      "gap": -0.0105
+     }
+    ]
+   }
+  },
+  "status": "description (no named contrast for the naming half)"
+ }
+}

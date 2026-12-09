@@ -88,16 +88,18 @@ matched within noise through the naming stage, then split as soon as v3 started 
 | Within-species slope | 0.23 | 0.22 | -0.01 [-0.21, +0.05] |
 
 The readout fitted the train recordings to 1.25 °C but did worse than the species-mean baseline on val
-(3.73): the naming network's features for its own train recordings are memorised (train naming 99.7%), so a
-readout fitted on them learns those recordings, not temperature. With true species fed in it is worse still,
-because each species' fitted slope is applied at full strength.
+(3.73): the naming network fits its own train recordings far better than new ones (train naming 99.7%), so a
+readout fitted on its train features learns those recordings, not temperature. With true species fed in it is
+worse still, because each species' fitted slope is applied at full strength. (Corrected wording: an earlier
+version said the features are memorised; the gap shows overfitting, and what is stored was not measured.)
 
 ### What the pre-set tree says
 
 - Naming improved -> negative transfer is real: a split design is a real candidate.
 - Frozen listener worse -> next, the dedicated temperature network (`temp_s0`, `--task temperature`),
   combined at scoring with naming-only's species probabilities.
-- Not concluded: a frozen readout fitted on held-out recordings (not memorised ones) was not tested.
+- Not concluded: a frozen readout fitted on held-out recordings (ones the network did not train on) was not
+  tested.
 - 08 Dec: temperature-only run trained (18 passes); per-pass val error through its own untrained naming head (not meaningful, monitoring only), C: 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
 - 08 Dec: scored once with temp: recordist-balanced error naming+temp minus v3 +0.34 [-0.018, 0.78] C; temp_true minus v3_true +0.14 [-0.181, 0.445] C; full numbers in scores_with_temp.json
 
@@ -118,7 +120,7 @@ probabilities with temp's readout.
 | naming+temp minus v3 | +0.35 [-0.02, +0.78] | +0.23 [+0.09, +0.64] worse |
 | temp minus v3, both with true species | +0.14 [-0.18, +0.45] | +0.28 [+0.11, +0.69] worse |
 
-The temperature-only network did not memorise more: it fits its own train recordings worse than v3 (final
+The temperature-only network did not overfit more: it fits its own train recordings worse than v3 (final
 train error with the true species 1.29 °C vs v3's 0.88) and reads new recordings worse too. Learning to name the
 species gives the shared features structure that temperature reading then uses; without it, the network learns
 weaker features for temperature, not just looser ones. (This corrects an earlier version of this paragraph.)
@@ -134,8 +136,11 @@ So neither "fully shared" (v3) nor "fully independent" wins both jobs. Best meas
 naming-only network (65.2%), temperature from the shared network v3 (3.38 °C / 3.06 recordist-balanced).
 
 Recommended next design, to be planned and fixed before any run:
-1. Naming network: naming-only training on v3's data plus ECOSoundSet (the two naming levers, +10.6 points
-   from separation and +9 points on new recordists from the data, are independent).
+1. Naming network: naming-only training on v3's data plus ECOSoundSet. Two naming gains are on record:
+   +10.6 points on fold-1 val from separation, and +9.2 points on ECO-test from adding ECOSoundSet to a
+   fine-tune of v3 (+1.5, range -1.3 to +6.0, on fold-1 val). Whether they add up was not tested. (Corrected:
+   an earlier version called the two independent.) The combined run is `experiments/species_specialist/`:
+   70.4% on fold-1 val, +5.2 over naming-only, with more steps per pass and a combined prior bundled in.
 2. Temperature: keep v3-style shared training (naming as a helper task), optionally with the naming loss
    weighted so it helps temperature without the temperature loss dragging naming down.
 3. Not yet tested: a partly shared network (shared early layers, separate later ones); seed-to-seed spread
