@@ -51,6 +51,8 @@ def records():
     for k, (part, _, sp) in {**V3, **ECO}.items():
         y = float("nan") if k == "ECO1" else 20.0 + len(k)
         out[k] = {"recording_id": k, "species": sp, "family": "F", "person": "p" + k, "y": y}
+        if k in ECO:
+            out[k]["eco_part"] = "train" if part == "train" else "test"
     return out
 
 

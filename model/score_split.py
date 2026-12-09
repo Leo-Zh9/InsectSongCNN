@@ -8,9 +8,10 @@ Same population, references, metrics and recordist bootstrap as model.score_flag
 columns, so every difference is paired). Per run: the full network (NAME) and with the true species fed in
 (NAME_true); naming for each run, with a recordist-balanced top-1 added. --combo X+Y=FOLDER: the species
 probabilities of run X with the temperature readout of the run in FOLDER (T = p_X @ A_Y + ((p_X @ slope_Y) * r_Y)
-per group, then the recording mean, as the scorer does); X+Y with Y a run name reuses that run. ECOSoundSet runs
-load as model.score_eco does (load_run). Pairs: the first run against each other run (naming
-and temperature), each run's true-species column against the first run's, and any --pair. Writes --out.
+per group, then the recording mean, as the scorer does); X+Y with Y a run name reuses that run. Runs trained with
+an ECOSoundSet cache, extra caches or an exclusion list load through load_net. Pairs: the first run against each
+other run (naming and temperature), each run's true-species column against the first run's, and any --pair.
+Writes --out.
 """
 import argparse
 import json
@@ -43,20 +44,43 @@ def naming_metrics(rows, m):
     return out
 
 
-def load_run(path, device):
-    """Run folder -> Scorer. An ECOSoundSet run (run.json names an eco_cache) is loaded as model.score_eco does:
-    its own species prior, BatchNorm recomputed on its own train mix (fold-1 train + ECO-train; the control:
-    fold-1 train only), v3's cache standardisation."""
+def load_net(path, device):
+    """Run folder -> (network, run info, cache view, train recordings): EMA weights with the run's own species
+    prior, in eval mode, BatchNorm recomputed on the run's own train mix. The view is rebuilt from run.json: v3's
+    cache, the ECOSoundSet cache if the run had one, and its extra caches in their training order. The train mix
+    is the run's own draw list (finetune_eco.train_recordings with its task and exclusion list), checked against
+    the fingerprint saved at training; a finetune_eco control: fold-1 train only."""
+    from model import finetune_eco as fe
     from model import flagship as fl
     info = json.loads((Path(path) / "run.json").read_text())
-    if "eco_cache" not in info:
-        return fl.load_for_scoring(Path(path) / "last.pt", device)
-    from model.finetune_eco import Joint, load_v3
-    joint = Joint(info["cache"], info["eco_cache"])
-    net, ck = load_v3(Path(path) / "last.pt", dev=device)
+    extras = list(info.get("extra_caches", {}).items())
+    for key, sha in fe.extra_fingerprints(extras).items():
+        if info["fingerprints"][key] != sha:
+            raise SystemExit(f"{path}: {key} differs from the extra cache this run trained on")
+    joint = fe.Joint(info["cache"], info.get("eco_cache"), with_eco="eco_cache" in info, extras=extras)
+    net, ck = fe.load_v3(Path(path) / "last.pt", dev=device)
     s = info["settings"]
-    train = joint._a.recordings("train") if s.get("control") else joint.recordings("train")
+    if s.get("control"):
+        train = joint._a.recordings("train")
+    elif "train_ids_sha" in info:
+        train, _ = fe.train_recordings(joint, s.get("task", "both"), info.get("excluded", {}).get("removed", ()))
+        if fe.ids_sha(train) != info["train_ids_sha"]:
+            raise SystemExit(f"{path}: the caches no longer give the train list this run drew from")
+    else:
+        train = joint.recordings("train")
     fl.recompute_bn(net, joint, fl.bn_groups(joint, train, s["bn_windows"], s["seed"]), device)
+    return net, ck, joint, train
+
+
+def load_run(path, device):
+    """Run folder -> Scorer. A run with an ECOSoundSet cache, extra caches or an exclusion list is loaded by
+    load_net (its own species prior, BatchNorm recomputed on its own train mix, v3's cache standardisation);
+    any other run by flagship.load_for_scoring."""
+    from model import flagship as fl
+    info = json.loads((Path(path) / "run.json").read_text())
+    if not {"eco_cache", "extra_caches", "excluded"} & set(info):
+        return fl.load_for_scoring(Path(path) / "last.pt", device)
+    net, ck, joint, _ = load_net(path, device)
     return fl.Scorer(net, ck["species"]["species"], joint.spec_mean, joint.spec_std, joint.env_mean,
                      joint.env_std).to(device).eval()
 

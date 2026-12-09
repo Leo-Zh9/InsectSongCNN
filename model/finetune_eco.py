@@ -14,6 +14,29 @@ recordings train naming only). ECO windows are standardised with v3's statistics
 v3 cache). BatchNorm statistics are recomputed at scoring time on each run's own train mix.
 
 Writes to --out: run.json, history.jsonl, last.pt (model, ema, info), as train_flagship does.
+
+Extra caches (Joint's `extras`, train_flagship --extra-cache NAME=PATH): more recordings of fold-1 train's
+species from other sources, each source in its own cache folder. The contract of such a folder:
+- index.csv, meta.json, spec.npy, env.npy: the v3 cache layout (model.cache_v3.build, as model.cache_eco writes
+  for ECOSoundSet), song windows only. index.csv's part column is "train" for a training recording and "val"
+  for a held one. Recording ids are unique across every cache of a run. The folder's own standardisation in
+  meta.json is not used: every window is scaled with v3's statistics.
+- records.csv, one row per recording of index.csv and no others, with the columns
+    recording_id   as in index.csv
+    species        a species of fold-1 train's list (a run stops on any other)
+    unit           the recordist key, or the linked unit when accounts were linked; it is the recordist of
+                   recordist draws, of the recordist-balanced measures and of the recordist bootstrap, so one
+                   string must mean one person or linked unit across caches
+    part           train or dev; must agree with index.csv (train with "train", dev with "val")
+    source         where the recording came from (free text, kept for reports)
+    lossless       1 for a lossless file (wav, flac), 0 for a lossy one (mp3, m4a)
+    temperature_c  optional column; the air temperature in degrees C, or blank
+  A records file with an eco_part column is refused: an ECOSoundSet cache is never an extra cache.
+- NAME is lower case ([a-z][a-z0-9_]*), not "v3" or "eco". Only the cache named "inat" may hold a dev part; it
+  becomes the part "inat_dev" of the joint view. A dev row in any other cache stops the run.
+Only the part "train" is ever drawn (train_recordings, check_train). Naming runs draw every train recording of
+an extra cache; runs that train the temperature head (task both or temperature) draw only its lossless
+recordings with a temperature.
 """
 import argparse
 import copy
@@ -21,6 +44,7 @@ import csv
 import json
 import math
 import os
+import re
 import time
 from pathlib import Path
 
@@ -41,38 +65,102 @@ ECO_RECORDS = ECO / "records.csv"
 PASSES = 3
 LR_SCALE = 0.3
 STAGE = 3
-SHARD_OFFSET = 1_000_000       # keeps ECO shard numbers apart from v3's in Joint.src
+SHARD_OFFSET = 1_000_000       # keeps each added cache's shard numbers apart from v3's in Joint.src
+EXTRA_RECORDS = "records.csv"
+EXTRA_COLUMNS = ("recording_id", "species", "unit", "part", "source", "lossless")
+EXTRA_NAME = re.compile(r"[a-z][a-z0-9_]*$")
+RESERVED_NAMES = ("v3", "eco")
+DEV_CACHES = ("inat",)         # the only extra cache that may hold a dev part
+TEMPERATURE_TASKS = ("both", "temperature")
+
+
+def extra_records(root, name):
+    """An extra cache's records.csv -> recording_id -> record (species, person = the unit, y = temperature or NaN,
+    part, source, lossless, cache = name). Stops on a missing column, an eco_part column or a malformed row."""
+    path = Path(root) / EXTRA_RECORDS
+    if not path.exists():
+        raise SystemExit(f"extra cache {name}: {path} is missing")
+    out = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        cols = reader.fieldnames or []
+        if "eco_part" in cols:
+            raise SystemExit(f"refused: {path} carries an eco_part column; an ECOSoundSet cache is not an extra cache")
+        missing = [c for c in EXTRA_COLUMNS if c not in cols]
+        if missing:
+            raise SystemExit(f"extra cache {name}: {path} lacks the columns {missing}")
+        for r in reader:
+            k = r["recording_id"]
+            t = (r.get("temperature_c") or "").strip()
+            try:
+                y = float(t) if t else float("nan")
+            except ValueError:
+                raise SystemExit(f"extra cache {name}: {k} has the temperature {t!r}")
+            if k in out or not k or not r["species"] or not r["unit"] or r["part"] not in ("train", "dev") \
+                    or r["lossless"] not in ("0", "1"):
+                raise SystemExit(f"extra cache {name}: the records row of {k!r} is repeated or malformed")
+            out[k] = {"recording_id": k, "species": r["species"], "person": r["unit"], "y": y, "part": r["part"],
+                      "source": r["source"], "lossless": r["lossless"] == "1", "cache": name}
+    return out
 
 
 class Joint:
-    """v3's cache and the ECO cache seen as one: global row = v3 row, or v3.n + ECO row. Parts: v3 train and
-    val keep theirs; ECO "train" is "train", ECO "val" (ECO-test) becomes "eco_test". Standardisation comes from
-    v3's cache for every window. Only the attributes Groups, GroupBatches, bn_groups and _loader use."""
+    """v3's cache, the ECO cache and any extra caches seen as one: global row = v3 row, then each added cache's
+    rows after the ones before it (ECO first, then the extras in the order given). Parts: v3 train and val keep
+    theirs; ECO "train" is "train", ECO "val" (ECO-test) becomes "eco_test"; an extra cache NAME's "train" is
+    "train" and its held part becomes "NAME_dev" (only "inat" may have one; the module docstring has the
+    contract). cache_of names each recording's cache ("v3", "eco" or NAME); extra_records holds the extras'
+    records. Standardisation comes from v3's cache for every window. Only the attributes Groups, GroupBatches,
+    bn_groups and _loader use."""
 
-    def __init__(self, v3=CACHE, eco=ECO_CACHE, with_eco=True):
+    def __init__(self, v3=CACHE, eco=ECO_CACHE, with_eco=True, extras=()):
         a = v3 if isinstance(v3, Cache) else Cache(v3)
         self.parts_of = [a]
         self.root = a.root
         self.spec_mean, self.spec_std, self.env_mean, self.env_std = a.spec_mean, a.spec_std, a.env_mean, a.env_std
         self.rec_rows, self.part, self.avail = dict(a.rec_rows), dict(a.part), dict(a.avail)
         self.src, self.row_rec, self.n = list(a.src), list(a.row_rec), a.n
-        self.offset = {}
+        self.offset, self.blocks = {}, []
+        self.cache_of = {k: "v3" for k in a.part}
+        self.extra_records, self.extra_roots = {}, {}
         self.eco = None
         if with_eco:
-            b = eco if isinstance(eco, Cache) else Cache(eco)
-            self.eco = b
-            off = a.n
-            for k, rows in b.rec_rows.items():
-                if k in self.part:
-                    raise SystemExit(f"{k} is in both caches")
-                self.rec_rows[k] = [off + r for r in rows]
-                self.part[k] = "train" if b.part[k] == "train" else "eco_test"
-                self.avail[k] = b.avail[k]
-            self.src += [(s + SHARD_OFFSET, i) for s, i in b.src]
-            self.row_rec += b.row_rec
-            self.n = a.n + b.n
-            self.offset = {"eco": off}
+            self.eco = eco if isinstance(eco, Cache) else Cache(eco)
+            self._add("eco", self.eco, "eco_test")
+        for name, root in extras:
+            if not EXTRA_NAME.match(name) or name in RESERVED_NAMES or name in self.offset:
+                raise SystemExit(f"extra cache name {name!r}: lower case, unique, and not one of {RESERVED_NAMES}")
+            b = root if isinstance(root, Cache) else Cache(root)
+            recs = extra_records(b.root, name)
+            if set(recs) != set(b.part):
+                raise SystemExit(f"extra cache {name}: records.csv and index.csv list different recordings")
+            wrong = sorted(k for k, r in recs.items() if (r["part"] == "train") != (b.part[k] == "train"))
+            if wrong:
+                raise SystemExit(f"extra cache {name}: records.csv and index.csv disagree on the part of {wrong[:3]}")
+            held = sorted(k for k, r in recs.items() if r["part"] != "train")
+            if held and name not in DEV_CACHES:
+                raise SystemExit(f"extra cache {name}: {len(held)} dev recordings, but only {DEV_CACHES} may hold "
+                                 "a dev part")
+            self._add(name, b, f"{name}_dev")
+            self.extra_records.update(recs)
+            self.extra_roots[name] = b.root
         self._a = a
+
+    def _add(self, name, b, held):
+        """Append cache b: its train part joins "train", every other recording gets the part `held`."""
+        off = self.n
+        for k, rows in b.rec_rows.items():
+            if k in self.part:
+                raise SystemExit(f"{k} is in both caches")
+            self.rec_rows[k] = [off + r for r in rows]
+            self.part[k] = "train" if b.part[k] == "train" else held
+            self.avail[k] = b.avail[k]
+            self.cache_of[k] = name
+        self.src += [(s + (len(self.blocks) + 1) * SHARD_OFFSET, i) for s, i in b.src]
+        self.row_rec += b.row_rec
+        self.n = off + b.n
+        self.offset[name] = off
+        self.blocks.append((off, b))
 
     def __getstate__(self):
         return self.__dict__
@@ -85,11 +173,61 @@ class Joint:
 
     def raw_group(self, rows):
         rows = list(rows)
-        off = self.offset.get("eco")
-        if off is not None and rows[0] >= off:
-            spec, env, mask, cont = self.eco.raw_group([r - off for r in rows])
-            return spec, env, mask, cont
+        for off, b in reversed(self.blocks):
+            if rows[0] >= off:
+                spec, env, mask, cont = b.raw_group([r - off for r in rows])
+                return spec, env, mask, cont
         return self._a.raw_group(rows)
+
+
+def read_ids(path):
+    """Recording ids of an exclusion list: one per line; blank lines and lines starting with # are skipped."""
+    lines = (x.strip() for x in Path(path).read_text(encoding="utf-8").splitlines())
+    ids = [x for x in lines if x and not x.startswith("#")]
+    if len(set(ids)) != len(ids) or any(len(x.split()) != 1 or "," in x for x in ids):
+        raise SystemExit(f"{path}: one recording id per line, each once")
+    return ids
+
+
+def train_recordings(cache, task="naming", exclude=()):
+    """(the recordings a run draws from, sorted; what was left out of the train part). Left out: the ids in
+    `exclude`, and, when the task trains the temperature head, an extra cache's recordings without a temperature
+    ("no_temperature", a count) or from a lossy file ("lossy", a count). cache: a Cache or a Joint."""
+    extra, exclude = getattr(cache, "extra_records", {}), set(exclude)
+    out, left = [], {"excluded": [], "no_temperature": 0, "lossy": 0}
+    for k in cache.recordings("train"):
+        r = extra.get(k)
+        if k in exclude:
+            left["excluded"].append(k)
+        elif r is not None and task in TEMPERATURE_TASKS and not math.isfinite(r["y"]):
+            left["no_temperature"] += 1
+        elif r is not None and task in TEMPERATURE_TASKS and not r["lossless"]:
+            left["lossy"] += 1
+        else:
+            out.append(k)
+    return out, left
+
+
+def ids_sha(recs):
+    """Fingerprint of a recording list, in order."""
+    return tf._sha("\n".join(recs).encode())
+
+
+def extra_fingerprints(extras):
+    """{NAME_meta_sha, NAME_index_sha, NAME_records_sha} of each (name, folder)."""
+    return {f"{name}_{key}_sha": tf._sha((Path(root) / file).read_bytes()) for name, root in extras
+            for key, file in (("meta", "meta.json"), ("index", "index.csv"), ("records", EXTRA_RECORDS))}
+
+
+def check_train(cache, recs, records):
+    """Stop unless every recording of recs may be drawn: part "train" in the view, and "train" again in its own
+    records (eco_part for an ECO recording, part for an extra cache's)."""
+    cache_of, extra = getattr(cache, "cache_of", {}), getattr(cache, "extra_records", {})
+    for k in recs:
+        src = cache_of.get(k, "v3")
+        if cache.part.get(k) != "train" or (src == "eco" and records[k].get("eco_part") != "train") \
+                or (k in extra and extra[k]["part"] != "train"):
+            raise SystemExit(f"refused: {k} ({src}) is not a training recording")
 
 
 def eco_records(path=ECO_RECORDS):
