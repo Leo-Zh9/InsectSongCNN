@@ -64,3 +64,19 @@ Run folders: data/.cache/flagship/tm_<job>. GPU time per job: ledger.tsv (all GP
 - **T0 pass selection (`select_T0.json`):** in the cross-check over 200 recordist splits, keeping the final
   pass beat both picking the best pass in hindsight (0.18 °C worse) and simulated early stopping
   (0.06 °C worse). For this recipe the final pass is the right pick.
+- **8 Dec 21:53 to 9 Dec 00:06, T1 (stage 2 dropped, passes 4,0,10, seed 1): done, 2.22 GPU h.** T5 started straight after.
+- **9 Dec 00:23, T1 screening read against T0, final passes, CPU (`screen_T1.json`, `select_T1.json`):**
+
+  | | T0 | T1 | T1 minus T0 (range) |
+  |---|---|---|---|
+  | Recordist-balanced MAE | 3.264 °C | 3.272 °C | +0.007 (-0.40 to +0.41) |
+  | Pooled MAE | 3.63 °C | 3.68 °C | +0.05 (-0.30 to +0.17) |
+  | Species-balanced top-1 | 47.3% | 48.0% | +0.6 (-3.1 to +5.3) |
+
+  T1 is not better on temperature (a gain of -0.007 °C, short of the 0.05 °C needed to enter confirmation), so it
+  does not go to confirmation. It is 22% cheaper, but cost does not decide. Pass selection again favoured the
+  final pass (picking the best pass in hindsight was 0.10 °C worse, early stopping 0.07 °C worse in the cross-check).
+- **T3's parent is T0's recipe (the current one)**, since T1 was not better. T3 is `--seed 1 --temp-w 0.5`. It is
+  queued in a second chain that starts only after the first one prints "all done" (after T4), with the same budget
+  check, followed by the longer learning-rate range test (3,000 batches). This puts T3 after T4 rather than
+  before; with the estimates the budget still fits (about 16.5 h spent after T4, plus 3.2 + 14.2 reserve, is 33.9 h).
