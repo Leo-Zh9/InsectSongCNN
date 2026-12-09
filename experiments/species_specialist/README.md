@@ -10,7 +10,7 @@ Chosen 8 Dec 2026 (option (c) of the diagnostics step-5 proposal, after `experim
 
 `species_s0`: `model.train_flagship --task naming --eco-cache data/.cache/eco/v3 --no-val`, seed 0.
 - Data: fold-1 train (7,594 recordings) plus ECO-train (2,913 cached recordings, 34 recordists): 10,507 in all,
-  71,891 windows, 2,247 batches per pass (v3: 1,669), so about 35% more compute than naming_s0.
+  71,891 windows, 2,247 batches per pass (v3: 1,669).
   ECO-test (491 recordings, 12 recordists) and fold-1 val are never trained on. The locked test set is untouched.
 - Species list, families and bases from fold-1 train alone (identical to v3 and naming_s0); the species prior
   covers the combined train.
@@ -36,7 +36,7 @@ recordist-balanced, and top-5.
 
 ## Progress
 
-- Trained 8 Dec 14:59 to 18:20 (18 passes, about 11 min each, no val reads). Train loss flattened at the end
+- Trained 8 Dec (18 passes, no val reads). Train loss flattened at the end
   (0.919 then 0.914 over the last two passes; train top-1 99.2%). Log: logs/1_history.jsonl, logs/1_train.log.
 - The chain's first read (logs/2_score.log) labelled this run `species`. score_split copies each run's
   predictions into the scored rows under its label, so the label overwrote every row's species field and the

@@ -17,7 +17,7 @@ Raw scores: `data/.cache/flagship/v3_s0/score.json`. Design: FLAGSHIP_V3.md, wit
 - Output: species probabilities p, and temperature = sum over species of p x (species base + species slope
   x 16 learned readings), slopes shared within a family. Temperature can only pass through the naming.
 - 22.1M parameters. Training: 4 passes naming, 4 passes temperature with the true species fed in, 10 passes
-  both together; EMA weights; 2.5 h on the GPU.
+  both together; EMA weights.
 
 ## Changes from v1 (beyond the network)
 
@@ -86,7 +86,7 @@ The reading is weak and the naming is not, so:
 1. **Artificial warming and cooling (first).** Speed the same recording up or slow it down by a known
    amount and require the predicted temperature to move in the right direction, by about the expected size.
    This teaches the slope directly from every recording, which is exactly what is weak (0.23) and what
-   memorisation cannot fake. Cost: one more training run of about 2.5 h, same code with one added loss.
+   memorisation cannot fake. It needs one more training run, same code with one added loss.
 2. **Species templates (second).** Give each species a learned "song at its typical temperature" and read
    temperature from how far a recording's rhythm sits from that template. Only if warming and cooling helps
    but stalls.

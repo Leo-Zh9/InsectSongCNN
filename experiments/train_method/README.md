@@ -1,10 +1,10 @@
 # Training method: which way of training gives the most accurate networks
 
-The plan, with every rule fixed before the first run, is PLAN.md (v2 with the four amendments and the
+The plan, with every rule fixed before the first run, is PLAN.md (v2 with the amendments and the
 final safeguards at its end; those override anything earlier in it). Fixed 8 Dec 2026.
 
 - Goal: accuracy on new recordists. Species network: species-balanced top-1. Temperature network:
-  recordist-balanced error. Compute is a 35 GPU-hour cap, with 14.2 h held for confirmation runs.
+  recordist-balanced error.
 - Every run saves each pass's evaluated weights and per-recording val predictions (`passes/`). Checkpoint
   selection, the cross-fit and the live-stop simulation come from `model/select_pass.py`, never from the
   `val_top1` field in history.jsonl (that one ignores the species prior).
@@ -22,9 +22,9 @@ final safeguards at its end; those override anything earlier in it). Fixed 8 Dec
 | S3 | species | species-balanced draws throughout | S1 plus `--draws-all-tempered` | species_s0 |
 | T4 | temperature | joint from the start | `--seed 1 --passes 0,0,8` | T0 |
 | T3 | temperature | temperature loss at half weight | `--temp-w 0.5` on the better of T0's and T1's recipe | T0 |
-| S4 | species | dropout 0.2, weight decay 0.05 | S1 plus `--dropout 0.2 --wd 0.05`; only if the budget allows | species_s0 |
+| S4 | species | dropout 0.2, weight decay 0.05 | S1 plus `--dropout 0.2 --wd 0.05`; runs last | species_s0 |
 
-Run folders: data/.cache/flagship/tm_<job>. GPU time per job: ledger.tsv (all GPU time, scoring included).
+Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
 
 ## Known limits of the code
 
@@ -36,16 +36,15 @@ Run folders: data/.cache/flagship/tm_<job>. GPU time per job: ledger.tsv (all GP
 
 ## Progress
 
-- **8 Dec 19:00, learning-rate range test: no answer.** 500 batches with the learning rate ramped 0.01x to 100x
+- **Learning-rate range test (8 Dec): no answer.** 500 batches with the learning rate ramped 0.01x to 100x
   of the current (1e-5 to 1e-1 for the non-ResNet group). The smoothed loss stayed at chance level (about 5.4,
   the log of the number of species) the whole way and only drifted up to 1.09x its minimum at the top: the network
   learns too little in 500 batches from its start for a rise to show, so no edge was found. The rule for the
-  learning-rate arm needs an edge, so it is not triggered by this. A longer test (about 3,000 batches, 0.3 GPU h)
+  learning-rate arm needs an edge, so it is not triggered by this. A longer test (about 3,000 batches)
   is queued after the screening chain, since the learning-rate arm comes after confirmations anyway.
-  0.05 GPU h.
-- **8 Dec 19:02 to 21:53, T0 (current recipe, seed 1): done, 2.84 GPU h.** T1 started straight after.
-- **8 Dec 22:08, temperature seed gap (T0 against v3_s0, same recipe, seeds 1 and 0), final passes, scored on
-  the CPU (0.25 h wall, no GPU), `seed_gap_temp.json`:**
+- **T0 (current recipe, seed 1): done (8 Dec).**
+- **Temperature seed gap (T0 against v3_s0, same recipe, seeds 1 and 0), final passes, scored on
+  the CPU, `seed_gap_temp.json`:**
 
   | | v3_s0 (seed 0) | T0 (seed 1) | T0 minus v3_s0 (range) |
   |---|---|---|---|
@@ -64,8 +63,8 @@ Run folders: data/.cache/flagship/tm_<job>. GPU time per job: ledger.tsv (all GP
 - **T0 pass selection (`select_T0.json`):** in the cross-check over 200 recordist splits, keeping the final
   pass beat both picking the best pass in hindsight (0.18 °C worse) and simulated early stopping
   (0.06 °C worse). For this recipe the final pass is the right pick.
-- **8 Dec 21:53 to 9 Dec 00:06, T1 (stage 2 dropped, passes 4,0,10, seed 1): done, 2.22 GPU h.** T5 started straight after.
-- **9 Dec 00:23, T1 screening read against T0, final passes, CPU (`screen_T1.json`, `select_T1.json`):**
+- **T1 (stage 2 dropped, passes 4,0,10, seed 1): done (9 Dec).**
+- **T1 screening read against T0, final passes, CPU (`screen_T1.json`, `select_T1.json`):**
 
   | | T0 | T1 | T1 minus T0 (range) |
   |---|---|---|---|
@@ -74,9 +73,7 @@ Run folders: data/.cache/flagship/tm_<job>. GPU time per job: ledger.tsv (all GP
   | Species-balanced top-1 | 47.3% | 48.0% | +0.6 (-3.1 to +5.3) |
 
   T1 is not better on temperature (a gain of -0.007 °C, short of the 0.05 °C needed to enter confirmation), so it
-  does not go to confirmation. It is 22% cheaper, but cost does not decide. Pass selection again favoured the
+  does not go to confirmation. Pass selection again favoured the
   final pass (picking the best pass in hindsight was 0.10 °C worse, early stopping 0.07 °C worse in the cross-check).
-- **T3's parent is T0's recipe (the current one)**, since T1 was not better. T3 is `--seed 1 --temp-w 0.5`. It is
-  queued in a second chain that starts only after the first one prints "all done" (after T4), with the same budget
-  check, followed by the longer learning-rate range test (3,000 batches). This puts T3 after T4 rather than
-  before; with the estimates the budget still fits (about 16.5 h spent after T4, plus 3.2 + 14.2 reserve, is 33.9 h).
+- **T3's parent is T0's recipe (the current one)**, since T1 was not better. T3 is `--seed 1 --temp-w 0.5`. It runs after T4,
+  followed by the longer learning-rate range test (3,000 batches).

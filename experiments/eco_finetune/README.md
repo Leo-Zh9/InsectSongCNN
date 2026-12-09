@@ -35,10 +35,10 @@ Background and reasons: `notes/DATASET_FEASIBILITY.md` (why ECOSoundSet), `notes
 Each step commits its log under `logs/` and a line below when it finishes.
 
 ## Progress
-- 08 Dec 05:38: download done: 3,853 of 3,853 recordings, all 7 archives MD5-checked, 7 reconnects
-- 08 Dec 06:16: spectrogram step restarted: prepare_data paused twice on runs of too-short recordings (its 10-failures-in-a-row rule, built for download errors; a third pause stops it). The 311 recordings under 4.9 s, which cannot hold a 5 s window, are left out before preparation and the 301 five-second ones are spread through the list (records_prep.csv); the same recordings come out, prepare_data.py unchanged.
-- 08 Dec 06:23: spectrograms: 3,450 recordings, 21,104 windows; 402 too short in all (311 under 4.9 s left out beforehand, 91 more by prepare_data), 1 decode error
-- 08 Dec 06:24: cache: 2913 ECO-train and 491 ECO-test recordings with song, 18490 + 1796 windows; v3 standardisation applied
-- 08 Dec 06:54: eco run trained: pass 0: loss 4.791, 10 min, pass 1: loss 4.224, 10 min, pass 2: loss 3.899, 10 min
-- 08 Dec 07:25: control run trained: pass 0: loss 3.656, 10 min, pass 1: loss 3.410, 10 min, pass 2: loss 3.116, 10 min
-- 08 Dec 07:31: scored once: ECO-test naming eco minus ctrl +0.092 [0.073, 0.125]; fold-1 val +0.015 [-0.013, 0.06]; v3 reproduced: True; success rule met, see ECO_FINETUNE_RESULTS.md; full numbers in scores.json
+- 08 Dec: download done: 3,853 of 3,853 recordings, all 7 archives MD5-checked, 7 reconnects
+- 08 Dec: spectrogram step restarted: prepare_data paused twice on runs of too-short recordings (its 10-failures-in-a-row rule, built for download errors; a third pause stops it). The 311 recordings under 4.9 s, which cannot hold a 5 s window, are left out before preparation and the 301 five-second ones are spread through the list (records_prep.csv); the same recordings come out, prepare_data.py unchanged.
+- 08 Dec: spectrograms: 3,450 recordings, 21,104 windows; 402 too short in all (311 under 4.9 s left out beforehand, 91 more by prepare_data), 1 decode error
+- 08 Dec: cache: 2913 ECO-train and 491 ECO-test recordings with song, 18490 + 1796 windows; v3 standardisation applied
+- 08 Dec: eco run trained: pass 0: loss 4.791, pass 1: loss 4.224, pass 2: loss 3.899
+- 08 Dec: control run trained: pass 0: loss 3.656, pass 1: loss 3.410, pass 2: loss 3.116
+- 08 Dec: scored once: ECO-test naming eco minus ctrl +0.092 [0.073, 0.125]; fold-1 val +0.015 [-0.013, 0.06]; v3 reproduced: True; success rule met, see ECO_FINETUNE_RESULTS.md; full numbers in scores.json

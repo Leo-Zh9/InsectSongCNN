@@ -4,7 +4,7 @@ Goal: from audio alone, name the species (soft: a probability for every trained 
 temperature through that naming. Research target under 2 °C MAE, not promised. Test stays locked.
 Supersedes FLAGSHIP_DESIGN.md and PRETRAINED_PLAN.md where they differ.
 
-## Data pipeline (CPU, about 1.5 to 2 h, one pass over the stored shards)
+## Data pipeline (CPU, one pass over the stored shards)
 
 Nothing in data/spectrograms, prepare_data.py or song_rule.py changes. A new script writes a cache to
 `data/.cache/v3/` for fold-1 train and val recordings only (67,193 windows; no test windows).
@@ -60,7 +60,7 @@ temperature = sum_s p_s x (A_s + slope_s . r)               (slope_s = family sl
 | Augmentation | time shift (crop 410 of 430 steps at random, envelopes shifted to match; centre at scoring); song gain ±6 dB applied in power above the background only; up to 2 frequency masks of 8 bins or fewer; ultrasound cut-offs as above; rhythm branch zeroed in 10% of draws so "rhythm off" at scoring is not out of distribution | shift sensitivity (model audit 4); reviews 1, 6, 8 |
 | Not used | time stretch, pitch shift, mixup, a separate within-species loss, per-recordist bias | stretch and pitch change the true temperature; model B's pair loss made things worse (3.16 vs 3.10 with the formula); the bias term could not be attributed |
 | Optimiser | AdamW, ResNet at 1e-4, everything else at 1e-3, weight decay 1e-4, warmup over the first quarter pass, cosine to 1/100, batch 32 | |
-| Length | 12 passes, set by the smoke run so the run fits 8 h; never fewer than 8 passes | review 9: compute is about 1.3x v1 at 129 x 430 (about 2.5x at 129 x 860) |
+| Length | 12 passes, set by the smoke run's speed and memory measurements; never fewer than 8 passes | |
 | Stability | weight average (EMA 0.999), scored after recomputing BatchNorm statistics on 2,000 train windows | v1's val swung 3.64 to 4.46 between passes |
 | Saving | mid-pass checkpoint every 200 batches; the last pass is the result, never "best" | |
 
@@ -83,21 +83,9 @@ pulse train read at the right rate), and a tiny overfit test of the whole networ
   range, fixed from train counts before scoring).
 - Every number with a recordist-bootstrap 95% range; a gain counts only if its range excludes zero.
 
-## Compute and order of work
+## Design review
 
-| Work | Where | Time |
-|---|---|---|
-| Code fixes, cache script, network, tests | CPU | about 2 to 3 h of writing |
-| Build the cache | CPU, overlapped with writing | 1.5 to 2 h |
-| Smoke run: 200 batches, measure speed and memory | GPU | 10 min |
-| Flagship: 12 passes (8 to 12, fixed by the smoke run) | GPU | at most 8 h |
-| Score and report | CPU | 15 min |
-
-Total from start to results: about 10 to 12 h, unattended. Commits go to main with short lowercase
-messages, pushed as each piece passes its tests.
-
-Design review: it caught 9 problems, all fixed: ultrasound still revealed
+A design review caught these problems, all fixed: ultrasound still revealed
 the recorder's sample rate; absolute envelope loudness revealed the recorder; a free term let temperature
 bypass naming; label smoothing pulled temperatures toward the mean; the fast-rhythm resolution was overstated;
-rhythm-off was untrained; silent frames would break the p10 floor; the gain augmentation was unrealistic;
-compute was underestimated 2.5x.
+rhythm-off was untrained; silent frames would break the p10 floor; and the gain augmentation was unrealistic.
