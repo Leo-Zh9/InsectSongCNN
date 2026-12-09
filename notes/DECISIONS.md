@@ -47,12 +47,25 @@ and the same sign in a second population or seed (9 Dec).**
 - Known cost: a hedged species guess pulls the prediction toward the mean, and within-species slope is weak
   (0.19 to 0.23). Reopen if a reader trained on the species network's probabilities, or a direct path, beats it.
 
-**N3. Backbone: ImageNet ResNet-18 so far; an audio-pretrained backbone is under test (9 Dec).**
-- The backbone was never varied before. First candidate: PANNs Cnn14, pretrained on AudioSet.
+**N3. Backbone: the ImageNet ResNet-18 on our own 0 to 22 kHz input stays (9 Dec).**
+- Chosen: keep the ImageNet ResNet-18 on our own 0 to 22 kHz input. PANNs Cnn14 (pretrained on AudioSet) is not
+  fine-tuned, and fold-1 raw audio is not downloaded again for a native-audio backbone.
 - Excluded on purpose: models pretrained on xeno-canto (BirdNET, Perch, BioLingual). Their pretraining saw our val
   and test recordings, so their val accuracy would not measure accuracy on new recordists.
-- Residual risk accepted: AudioSet comes from YouTube and cannot be checked for copies of our recordings.
-- Evidence: experiments/pretrained_probe.
+- Given up: knowing whether a fine-tuned Cnn14 would beat the fine-tuned ResNet-18. That was not tested, and a
+  frozen probe cannot show it either way.
+- Why: both backbones were probed frozen, a linear classifier fitted on fold-1 train and scored on fold-1 val
+  (experiments/pretrained_probe). On equal input (the log-mel Cnn14 takes) the two are not told apart: Cnn14 minus
+  ResNet-18 is +0.3 points pooled top-1 (range -5.1 to +2.9), -2.6 species-balanced (range -7.4 to +0.7) and -7.0
+  recordist-balanced (range -16.9 to +1.8). Cnn14's input stops at 14 kHz: against the ResNet-18 on our own input
+  it is 9.7 points lower pooled (range -14.3 to -4.9) and 12.7 lower species-balanced (range -17.3 to -8.9), and
+  on the 34 val species that sing mainly above 14 kHz it names 5.3% of recordings against 33.5%. With native audio
+  on ECO-train it shows no advantage either: 21.3% against 23.7% pooled (difference -2.4, range -5.3 to +1.7).
+  Using it natively on fold-1 would need audio that is not on disk (D1). AudioSet comes from YouTube and cannot be
+  checked for copies of our recordings; any overlap would have favoured Cnn14.
+- Reopen if: an audio-pretrained model appears whose input reaches 22 kHz or more and whose training data can be
+  shown to exclude our val and test recordings; or, after the data expansion, the naming gap to new recordists is
+  unchanged and a backbone change is the next untested lever.
 
 ## Training recipe
 
@@ -91,7 +104,9 @@ and the same sign in a second population or seed (9 Dec).**
 - Given up: later parts of long recordings, the 1,075 mp3 recordings, and any representation that needs the
   waveform (for example a pretrained model's own front end) for fold-1.
 - Why: disk and a clean recorder cue (mp3 encoders cut the top band).
-- Reopen if: the audio-pretrained probe shows that approximating its input from our spectrograms costs accuracy.
+- Reopen if: a model that needs the waveform becomes the chosen backbone. The frozen probe measured the cost of
+  approximating a pretrained front end from our spectrograms at about 2 points, and found no advantage for that
+  model even on native audio (N3), so fold-1 audio is not re-downloaded.
 
 **D2. New training data never includes a val or test recordist, a val or test recording, or a duplicate of one
 (9 Dec).**
@@ -140,8 +155,8 @@ not (9 Dec).**
 **D8. Temperature labels: drop labels that are not measurements; keep caged recordings; lamp-heated at reduced
 weight is tested, not assumed (9 Dec).**
 - Evidence: experiments/temp_labels. 50 train labels are not measurements (one recordist's "temperature unknown"
-  entries are only 15, 20 or 25 and sit 2.9 °C below his other labels for the same species). 396 are lamp-heated;
-  the data cannot show whether they are shifted. Caged recordings show no shift.
+  entries are only 15, 20 or 25 and sit 2.9 °C below his other labels for the same species). 396 were recorded at a
+  manipulated temperature (382 lamp-heated, 5 cooled, 9 held in sun); the data cannot show whether they are shifted. Caged recordings show no shift.
 - Given up: nothing measurable for the 50. For lamp-heated, dropping them would cut three grasshopper species by
   half or more, so they are down-weighted in a test run and not removed.
 - The larger constraint is recordists: temperature training has 26, five of them holding 97%. New
