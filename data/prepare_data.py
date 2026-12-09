@@ -69,7 +69,7 @@ BG = "median"
 CLIP_LEVEL = 0.999       # a native sample at or above this magnitude counts as clipped
 GB_MARGIN = 2.0          # stop this far before --max-gb, not after passing it
 
-# Octave bands from native-rate audio (step 5 representation checks, C1 and C4).
+# Octave bands from native-rate audio (chosen by the checks in data/pilot_repr.py, C1 and C4).
 OCT_BANDS = [(1000 * 2 ** k, 2000 * 2 ** k) for k in range(7)] + [(128_000, 192_000)]
 OCT_FLOOR_DB = -100.0
 OCT_EPS = 1e-20          # resampling can ring below zero; clamp before the log

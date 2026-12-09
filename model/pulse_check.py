@@ -1,4 +1,4 @@
-"""Step 9 pulse-preservation gate ("V1 additions"): can model A's network read a pulse rate?
+"""Pulse-preservation check: can model A's network read a pulse rate?
 
 Synthetic 5 s calls: an 8 kHz carrier gated into pulses at rates log-uniform over 20 to
 200 Hz, duty cycle drawn from 20 to 50% (so pulse length does not give the rate away), each
@@ -9,7 +9,7 @@ background subtraction and per-bin standardisation as training).
 ChirpCNN is trained for 40 epochs to predict log rate (standardised for training only). The
 checkpoint is chosen by error on 500 validation calls; 500 test calls are scored once, on
 that checkpoint. Pass: mean |ln predicted rate - ln true rate| on the test calls < 0.05.
-Failing stops step 9 and goes back to Leo; the next step would be a comparison with a
+Failing stops training for a manual review; the next step would be a comparison with a
 version of A that pools less in time.
 
 This design was fixed on 1 Dec after the first build failed (800 calls, fixed 30% duty, 25

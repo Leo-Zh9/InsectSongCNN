@@ -1,11 +1,11 @@
 # Can other datasets fix chirp's data problem? Metadata-only check (8 Dec 2026)
 
-Asked by GPT and Leo: before more training, check whether other datasets add the variety (new recordists) and
-better temperature labels that our own data lacks. Only metadata was downloaded (about 18 MB, with Leo's yes).
+Before more training, check whether other datasets add the variety (new recordists) and
+better temperature labels that our own data lacks. Only metadata was downloaded (about 18 MB).
 No audio, no training. Our test temperatures were not read; only recording ids, recordist names, species and
 dates of our records were compared.
 
-Files: `notes/dataset_feasibility.py` (the counting script; it reads the downloaded metadata from research_notes/chirp-thermometer/external/).
+Files: `notes/dataset_feasibility.py` (the counting script; it reads the downloaded metadata from the folder in CHIRP_EXTERNAL, default `external/`).
 
 ## Decision rules (fixed before looking)
 
@@ -78,7 +78,7 @@ species: SINA is North American, Rothamsted is aphid and beetle wingbeats.
 - Weather-matched labels, individual recognition, soundscapes and behaviour were not needed by the rules and
   were not pursued.
 
-## Decision needed (Leo, GPT)
+## Decision needed
 
 Whether to download ECOSoundSet audio (up to about 144 GB, CC BY-NC) to (a) score v3 on its air-labelled
 recordings as an independent check, then (b) add them to training if (a) looks sound. No GPU run until then.

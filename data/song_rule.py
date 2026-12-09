@@ -1,6 +1,6 @@
 """The one place the song rule lives: is a 5 s window song or background?
 
-Rule R3 from the pilot (step 5): a window is song when excess_p99_db (per frame, the
+Rule R3 from the pilot (data/pilot.py): a window is song when excess_p99_db (per frame, the
 loudest bin above 2 kHz minus the recording's background, smoothed over 3 frames, 99th
 percentile over the window) reaches theta_db, unless the window is mostly digital silence.
 """

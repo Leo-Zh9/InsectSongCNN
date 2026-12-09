@@ -1,10 +1,11 @@
 """Metadata-only dataset feasibility check. Reads ids, names, species, dates; never temperature_c of ours."""
-import csv, json, re, sys
+import csv, json, os, re, sys
+from pathlib import Path
 from collections import defaultdict, Counter
 import numpy as np
 
-REPO = "/Users/leozhang/chirp-thermometer"
-EXT = "/Users/leozhang/research_notes/chirp-thermometer/external"
+REPO = str(Path(__file__).resolve().parents[1])
+EXT = os.environ.get("CHIRP_EXTERNAL", REPO + "/external")
 sys.path.insert(0, REPO + "/data")
 import create_splits as cs  # name_key, JOINT, people
 

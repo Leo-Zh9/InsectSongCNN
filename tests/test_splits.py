@@ -1,4 +1,4 @@
-"""Bug hunt of 2 Dec, group B: the split corrections in data/create_splits.py."""
+"""The split corrections in data/create_splits.py."""
 import csv
 import sys
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Checks the step 6 additions to prepare_data.py: octave bands, the band profile, the dual
+"""Checks the storage additions to prepare_data.py: octave bands, the band profile, the dual
 decode and its hashes, the song rule, and recovery after a crash between shard files.
 
     uv run python tests/test_storage.py

@@ -1,4 +1,4 @@
-"""Step 5 pilot: settle the spectrogram settings on 200 recordings before the full run.
+"""Pilot: settle the spectrogram settings on 200 recordings before the full run.
 
 The pilot never reads a temperature. Its recordings are development data: their
 whole leak groups are left out of every scored test list (data/pilot/excluded.csv).
@@ -664,7 +664,7 @@ def window_counts(recs):
 
 
 def budget(ms, recs, song_frac):
-    """Projected days for the 23 runs at epoch caps 30 and 20 (PLAN step 9)."""
+    """Projected days for the 23 runs at epoch caps 30 and 20."""
     n_win = window_counts(recs)
     files = sorted(p.stem for p in (HERE / "splits").glob("exp*.csv"))
     extra = ["exp1_fold1", "exp2_draw0", "exp3_acrididae"]
@@ -752,7 +752,7 @@ def time_training(args):
 
 
 def report(args):
-    """5.11: one file with every pilot result step 6 and step 10 need."""
+    """One file with every pilot result that data preparation and evaluation need."""
     recs = records()
     wts = family_weights(recs)
     wh = chosen_wh()

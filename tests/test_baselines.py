@@ -1,4 +1,4 @@
-"""Step 8: baselines, metrics and the test lock, on synthetic records."""
+"""Baselines, metrics and the test lock, on synthetic records."""
 import math
 import sys
 from pathlib import Path

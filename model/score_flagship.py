@@ -1,4 +1,4 @@
-"""Scorer for the flagship v3 network on fold-1 val, beside matched references (BUILD_SPEC "Scorer").
+"""Scorer for the flagship v3 network on fold-1 val, beside matched references.
 
     uv run --offline python -m model.score_flagship --run data/.cache/v3/runs/<name>   # last.pt + references
     uv run --offline python -m model.score_flagship --references                        # references only

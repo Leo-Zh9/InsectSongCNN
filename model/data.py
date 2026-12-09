@@ -1,19 +1,19 @@
-"""Step 9 data: a frozen window index, memory-mapped datasets, recording-balanced sampling.
+"""Training data: a frozen window index, memory-mapped datasets, recording-balanced sampling.
 
 The index is built from a snapshot of clips.csv taken when a run starts, so windows the
 running download adds later never enter it, and every shard it references is checked
 first. Train recordings are the split file's train rows that have at least one song window;
 val recordings are the val rows of the split's scored list (splits/scored/<name>.csv, the
-approved step 7.8 population) that have one. Baselines and evaluation use the same populations.
+fixed evaluation population) that have one. Baselines and evaluation use the same populations.
 
-Inputs (PLAN step 9 and "V1 additions"):
+Inputs:
 - spectrogram models (A, B): the window's dB spectrogram minus its recording's background,
   standardised per frequency bin with train statistics;
 - envelope model (C): env in dB plus octave bands 2-4, 4-8 and 8-16 kHz, standardised per
   channel with train statistics.
 Statistics come from a fixed random sample of train windows (seed 0), kept with the model.
 
-Claim 2c controls (step 10 plan, P3): the population is the recordings with both song windows
+Background controls (evaluate.py's claim 2c): the population is the recordings with both song windows
 and low-song windows (below the song threshold and not mostly digital silence; not verified
 song-free). Each gets k = min(song, low-song) windows of each kind, drawn per recording with a
 fixed seed, so the background ("bg") and matched song ("matched") models see the same

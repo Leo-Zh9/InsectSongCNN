@@ -1,11 +1,11 @@
-"""Step 8 baselines, fitted on one split file's train recordings and scored at recording level.
+"""Baselines, fitted on one split file's train recordings and scored at recording level.
 
     uv run python model/baselines.py --split exp1_fold1            # val, for debugging only
     uv run python model/baselines.py --split exp1_fold1 --eval test  # refused while data/TEST_LOCK exists
 
 Fit population: exactly the CNN's train recordings, that is train rows of the split file
 that are in clips.csv with at least one song window. Val and test are scored on the rows
-marked val and test in the step 7.8 scored list (the same val the CNN early-stops on).
+marked val and test in the scored list (data/splits/scored/; the same val the CNN early-stops on).
 
 - B0: the train mean.
 - B1: species mean, else genus, else family, else B0.
@@ -56,8 +56,8 @@ MODELS = ("B0", "B1", "B2", "B3")
 
 def check_lock(evaluating):
     if evaluating == "test" and LOCK.exists():
-        raise SystemExit(f"refused: {LOCK.relative_to(ROOT)} exists. Test scores wait until step 9 "
-                         "settings and step 10 code are frozen; the lock is removed in its own commit.")
+        raise SystemExit(f"refused: {LOCK.relative_to(ROOT)} exists. Test scores wait until the training "
+                         "settings and evaluation code are frozen; the lock is removed in its own commit.")
 
 
 # ---------- rates ----------

@@ -1,9 +1,9 @@
 """Run the 30 formal training runs one at a time, in priority order, under the rules of
-TRAINING_PLAN.md ("Runner rules"). Results are read from <out>/manifest.jsonl, never from exit codes.
+the training plan's runner rules. Results are read from <out>/manifest.jsonl, never from exit codes.
 
     nohup caffeinate -i -s uv run python model/run_matrix.py >> data/.cache/runs/matrix.log 2>&1 &
 
-Stops write "STOPPED: <reason>" as the last line and exit 1; relaunch only after Leo rules, with the
+Stops write "STOPPED: <reason>" as the last line and exit 1; relaunch only after a manual review, with the
 matching flag (--first-run-cleared, --shuffled-cleared, --cleared-triggers N, --budget-days D).
 Files in <out>: runner.lock, frozen.json, attempts.jsonl (budget ledger), checks.json, <run>.log.
 """
@@ -268,7 +268,7 @@ class Runner:
             raise Stop("a model/train.py is still running")
         n_failed = sum(1 for e in m.values() if e["status"] in FAILED)
         if n_failed >= 3 and n_failed > self.cleared_triggers:
-            raise Stop(f"{n_failed} runs diverged or unstable (escalation); --cleared-triggers {n_failed} after Leo rules")
+            raise Stop(f"{n_failed} runs diverged or unstable (escalation); --cleared-triggers {n_failed} after a manual review")
         if s["name"] in DROPPABLE:
             if self.projected(m) > self.limit_s:
                 for d in DROPPABLE:
@@ -338,19 +338,19 @@ class Runner:
         n = s["name"]
         if n == FIRST and n not in self.done_checks() and self.first_run_cleared:
             self.passed(n)                              # recorded, so a later relaunch needs no flag
-            self.say("first-run check cleared by Leo")
+            self.say("first-run check cleared after review")
         if n == FIRST and n not in self.done_checks():
             r = ev.resolve(m, n)
             f = m[r["run"]].get("flags") if r else None
             if not f or f.get("val_swing") is None or f["val_swing"] > SWING_MAX or f.get("early_best"):
-                raise Stop(f"first-run check: {r and r['run']} flags {f}; Leo looks at its val history "
+                raise Stop(f"first-run check: {r and r['run']} flags {f}; review its val history "
                            "(--first-run-cleared)")
             self.passed(n)
             self.say(f"first-run check passed: {r['run']} {f}; best val {m[r['run']]['best']:.3f}; "
                      f"projected {self.projected(m) / 86400:.2f} d (worst case, every run to the cap)")
         if n == SHUFFLED and n not in self.done_checks() and self.shuffled_cleared:
             self.passed(n)
-            self.say("shuffled check cleared by Leo")
+            self.say("shuffled check cleared after review")
         if n == SHUFFLED and n not in self.done_checks():
             r = ev.resolve(m, n)
             if not r:

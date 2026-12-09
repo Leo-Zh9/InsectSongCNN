@@ -1,10 +1,10 @@
-"""Recording-level metrics and paired bootstrap, shared by step 8 (baselines) and step 10.
+"""Recording-level metrics and paired bootstrap, shared by baselines.py and evaluate.py.
 
 A scored row is a dict with: recording_id, y (true temperature), species, person
 (the recordist, names normalised as in create_splits), group (leak group), and one
 prediction per model under the model's name.
 
-Within-cell skill (PLAN step 8): a cell is one (species, person) that holds scored
+Within-cell skill: a cell is one (species, person) that holds scored
 recordings from at least 2 distinct leak groups. Inside each cell, both the truth and
 the prediction are centred on the cell's own means; within-cell MAE is the mean
 |centred prediction - centred truth| over those recordings, and the slope is the
@@ -144,7 +144,7 @@ def centred_errors(rows, model):
 
 
 def sign_flip(unit_sums):
-    """Exact one-sided sign-flip test of "below zero" on per-unit sums T_u (bug hunt B1).
+    """Exact one-sided sign-flip test of "below zero" on per-unit sums T_u.
     The statistic is T = sum of T_u, where T_u sums (|model error| - |comparator error|) over
     the unit's cell recordings, so T / N is the within-cell MAE difference. Every one of the
     2^U sign assignments is scored; p = share with T_flip <= T. Assumes the units are
