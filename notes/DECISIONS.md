@@ -104,6 +104,56 @@ and the same sign in a second population or seed (9 Dec).**
 - Why: species with 100+ training recordings score about 39 points higher than species with under 20.
 - Evidence and source list: experiments/sourcing.
 
+**D4. New audio comes from iNaturalist and BioAcoustica first (9 Dec).**
+- Survey: experiments/sourcing. iNaturalist research-grade sound observations hold about 13,600 recordings of our
+  species from about 3,500 observers new to us, mostly phones at 44.1 or 48 kHz, which is how 71% of val was
+  recorded. BioAcoustica holds about 1,100 usable museum tape recordings with a thermometer reading on most.
+- Given up for now: observation.org (84% no-derivatives licence, mostly mp3), InsectSet459 (a subset of the
+  iNaturalist material plus xeno-canto files that include 1,032 of our val and test recordings), and sources that
+  need an account, a key or a request form (xeno-canto's own API, Macaulay Library, Orthoptera Species File,
+  Borror Lab, DORSA while its hosts are down).
+- The unused xeno-canto rows in data/records.csv are a smaller gain than their count suggests: 4,215 usable, 92%
+  from two recordists already in train, 771 from a recordist new to the species.
+- Reopen if: a blocked source becomes reachable, or iNaturalist recordings turn out too noisy to help.
+
+**D5. Licences: CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA are used; no-derivatives and unlicensed media are
+not (9 Dec).**
+- Given up: about a fifth of iNaturalist's sound files and most of observation.org.
+- Consequence: the trained networks are for non-commercial use, and a release must carry attribution for every
+  source recording (each manifest keeps licence, rights holder and source URL per file).
+- Reopen if: the networks are ever meant for commercial use; they would need retraining without NC material.
+
+**D6. Lossy files (m4a, mp3) are accepted for the naming network from new sources (9 Dec).**
+- Earlier, mp3 was skipped because the encoder cuts the top band, which marks the recorder. Given up: that clean
+  cue for the new material. Why: three quarters of iNaturalist's files are lossy, and phone recordings are what
+  the network will meet in use. Guard: the cut-off is simulated on lossless training recordings too, so the
+  encoder band edge is not tied to a species. The temperature network's rule is unchanged for now.
+- Reopen if: naming accuracy on lossless val recordings falls when lossy data is added.
+
+**D7. The class list stays at the current 203 species while the data grows (9 Dec).**
+- Given up: 16 to 47 further species that would become trainable for naming without the temperature rule, and
+  iNaturalist's other Orthoptera.
+- Why: one change at a time; the measured weakness is recordist transfer on the species we already have.
+- Reopen when: the expanded-data networks are trained; out-of-list recordings are also the natural material for
+  rejecting unknown input.
+
+**D8. Temperature labels: drop labels that are not measurements; keep caged recordings; lamp-heated at reduced
+weight is tested, not assumed (9 Dec).**
+- Evidence: experiments/temp_labels. 50 train labels are not measurements (one recordist's "temperature unknown"
+  entries are only 15, 20 or 25 and sit 2.9 °C below his other labels for the same species). 396 are lamp-heated;
+  the data cannot show whether they are shifted. Caged recordings show no shift.
+- Given up: nothing measurable for the 50. For lamp-heated, dropping them would cut three grasshopper species by
+  half or more, so they are down-weighted in a test run and not removed.
+- The larger constraint is recordists: temperature training has 26, five of them holding 97%. New
+  thermometer-labelled recordings (BioAcoustica) matter more than cleaning.
+
+**D9. Sampling: tempered versions only (9 Dec).**
+- Evidence: experiments/diversity, experiments/temp_labels. Fully recordist-balanced draws repeat single
+  recordings 49 to 89 times per pass; fully temperature-balanced draws 39 times. The tempered versions (power 0.5)
+  stay at or under what stage 1 already does (14 times). Given up: the full-balance variants.
+- Background-noise mixing from our own low-song windows is not used yet: two recordists supply 85% of that pool
+  and about 18% of its windows still carry a steady song. Reopen once new recordists' recordings enlarge the pool.
+
 ## Documentation
 
 **P1. Docs are technical only (standing).** No clock times, compute hours, budgets or sign-off wording. Decisions
