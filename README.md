@@ -50,6 +50,8 @@ one split and one seed so far. Details: `notes/FLAGSHIP_V3_RESULTS.md`,
 
 ## Data
 
+The code is released under the MIT License (see `LICENSE`). The recordings are not part of it: each keeps its own licence, as below.
+
 Recordings and their temperature labels come from xeno-canto, accessed through GBIF:
 
 Vellinga W P, Planqué B, Vellinga W (2026). Xeno-canto - Orthoptera sounds from
