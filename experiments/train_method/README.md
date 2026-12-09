@@ -143,3 +143,22 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   Pass selection: in the 200-split cross-check, simulated early stopping was 1.2 points of recordist-balanced
   top-1 worse than the final pass (better in 41% of splits), and the best pass in hindsight 0.7 worse. Across the
   two species runs so far, stopping gained +1.5 (S1) and -1.2 (S3).
+- **T4 (joint from the start, passes 0,0,8, seed 1): done (9 Dec).**
+- **T4 screening read against T0, final passes, CPU (`screen_T4.json`, `select_T4.json`):**
+
+  | | T0 | T4 | T4 minus T0 (range) |
+  |---|---|---|---|
+  | Recordist-balanced MAE | 3.264 °C | 3.370 °C | +0.106 (-0.30 to +0.48) |
+  | Pooled MAE | 3.63 °C | 3.74 °C | +0.11 (-0.46 to +0.31) |
+  | Within-species slope | 0.19 | 0.24 | +0.04 (-0.03 to +0.11) |
+  | Species-balanced top-1 | 47.3% | 40.6% | -6.7 (-10.6 to +0.7) |
+  | Recordist-balanced MAE, true species fed in | | | -0.241 (-0.63 to +0.15) |
+
+  T4 is worse on the main measure, so **it does not go to confirmation.** Its best single pass came mid-run
+  (3.235 °C at pass 3 of 8), then it drifted up. In the 200-split cross-check, neither the best pass in hindsight
+  nor simulated early stopping beat the final pass (both about 0.03 °C worse).
+
+  Description, not a finding: with no species-only stage, T4 names 6.7 points worse, and its temperature error
+  follows the naming. Fed the true species, T4's temperature readout is 0.24 °C better than T0's (range includes
+  zero), and its within-species slope is a little steeper. So the joint-from-start network may learn the
+  temperature mapping as well or better, while losing on naming, which the temperature prediction goes through.
