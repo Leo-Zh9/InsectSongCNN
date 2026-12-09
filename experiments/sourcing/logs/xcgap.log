@@ -1,0 +1,52 @@
+{
+ "eco_listed_xc": 16386,
+ "with_an_id": 16386,
+ "highest_id_listed": 1063905,
+ "in_gbif_copy": 15959,
+ "not_in_gbif_copy": 427,
+ "share_missing": 0.026,
+ "missing_authors": 53,
+ "missing_by_names_already_in_gbif_copy": 20,
+ "missing_by_new_names": 407,
+ "new_names": 45,
+ "missing_licences": {
+  "CC-BY-NC-ND 4.0": 399,
+  "CC-BY-NC-SA 4.0": 28
+ },
+ "new_on_train_species": 369,
+ "train_species": 37,
+ "train_species_gaining_3plus_new_names": 3,
+ "new_on_species_under_50_train": 62,
+ "new_on_val_species": 320,
+ "new_licences": {
+  "CC-BY-NC-SA 4.0": 13,
+  "CC-BY-NC-ND 4.0": 356
+ },
+ "top_new_authors": [
+  [
+   "Albert Lastukhin",
+   264
+  ],
+  [
+   "Kaia Pieters",
+   7
+  ],
+  [
+   "Niels Jansen",
+   6
+  ],
+  [
+   "Sanneke de Neeling",
+   6
+  ],
+  [
+   "Lucía",
+   6
+  ],
+  [
+   "Douwe van der Wijk",
+   5
+  ]
+ ],
+ "gbif_statement": "the GBIF dataset description says it is a subset: only recordists who agreed to share metadata with GBIF are included"
+}

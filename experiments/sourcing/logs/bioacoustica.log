@@ -1,0 +1,231 @@
+{
+ "orthoptera_recordings": 3700,
+ "orthoptera_species": 1043,
+ "licences": {
+  "licenses/by/4.0/": 2075,
+  "licenses/by-sa/4.0/": 1388,
+  "none": 232,
+  "licenses/by-nc-sa/4.0/": 4,
+  "licenses/by-nc/4.0/": 1
+ },
+ "sample_rates": {
+  "44100": 2744,
+  "96000": 565,
+  "125000": 109,
+  "220500": 71,
+  "22050": 70,
+  "100000": 39,
+  "48000": 32,
+  "250000": 19
+ },
+ "formats": {
+  "audio/x-wav": 3664,
+  "audio/mpeg": 35,
+  "audio/ogg": 1
+ },
+ "authors": [
+  [
+   "W. J. Reynolds",
+   671
+  ],
+  [
+   "Natural History Museum, London",
+   422
+  ],
+  [
+   "Klaus-Gerhard Heller",
+   420
+  ],
+  [
+   "David R. Ragge",
+   393
+  ],
+  [
+   "",
+   315
+  ],
+  [
+   "Sigfrid Ingrisch",
+   279
+  ],
+  [
+   "Fer Willemse",
+   232
+  ],
+  [
+   "Sigfried Ingrisch",
+   190
+  ],
+  [
+   "Holger Braun",
+   120
+  ],
+  [
+   "Thomas J. Walker",
+   86
+  ],
+  [
+   "G. H. Schmidt",
+   63
+  ],
+  [
+   "Natural History Museum",
+   46
+  ]
+ ],
+ "gb_total": 127.1,
+ "by_held_recordist_name_or_surname": 682,
+ "held_names_hit": [
+  [
+   "Klaus-Gerhard Heller",
+   420
+  ],
+  [
+   "Fer Willemse",
+   232
+  ],
+  [
+   "Gellért Puskás",
+   21
+  ],
+  [
+   "klaus-Gerhard Heller",
+   8
+  ],
+  [
+   "KLaus-Gerhard Heller",
+   1
+  ]
+ ],
+ "on_train_species": 1424,
+ "train_species_covered": 181,
+ "on_val_species": 977,
+ "val_species_covered": 82,
+ "usable_on_train_species": 1090,
+ "usable_note": "wav, 44.1 kHz or more, 6 s or more, licence stated, author and rights holder not a val or test recordist (name key or surname)",
+ "usable_train_species": 136,
+ "usable_recordists": 34,
+ "usable_recordists_top": [
+  [
+   "W. J. Reynolds",
+   358
+  ],
+  [
+   "David R. Ragge",
+   255
+  ],
+  [
+   "Natural History Museum, London",
+   107
+  ],
+  [
+   "Sigfrid Ingrisch",
+   102
+  ],
+  [
+   "Sigfried Ingrisch",
+   71
+  ],
+  [
+   "",
+   49
+  ],
+  [
+   "G. H. Schmidt",
+   42
+  ],
+  [
+   "Natural History Museum",
+   22
+  ]
+ ],
+ "usable_on_species_under_20_train": 134,
+ "usable_on_species_under_50_train": 616,
+ "usable_on_species_1_2_train_recordists": 222,
+ "usable_gb": 46.5,
+ "usable_gb_first_60s": 9.9,
+ "temperature": {
+  "recordings_with_temperature_start": 1526,
+  "with_temperature_end_too": 1361,
+  "with_cage_or_substrate_note": 1281,
+  "cage_values": [
+   [
+    "",
+    245
+   ],
+   [
+    "Small recording cage",
+    241
+   ],
+   [
+    "On grass",
+    206
+   ],
+   [
+    "In cage",
+    155
+   ],
+   [
+    "Large recording cage",
+    92
+   ],
+   [
+    "small recording cage",
+    91
+   ],
+   [
+    "Recording cage",
+    71
+   ],
+   [
+    "On ground",
+    43
+   ]
+  ],
+  "usable_with_temperature": 1163,
+  "usable_species": 213,
+  "usable_recordists": [
+   [
+    "W. J. Reynolds",
+    625
+   ],
+   [
+    "David R. Ragge",
+    385
+   ],
+   [
+    "",
+    64
+   ],
+   [
+    "Natural History Museum, London",
+    50
+   ],
+   [
+    "David R. Ragge; W. J. Reynolds",
+    8
+   ],
+   [
+    "W. J. Reynolds; David R. Ragge",
+    8
+   ],
+   [
+    "W. J. Reynolds; L. M. Pitkin",
+    7
+   ],
+   [
+    "Edward Baker",
+    5
+   ]
+  ],
+  "range_c": [
+   11.0,
+   37.0
+  ],
+  "on_train_species": 688,
+  "train_species": 93,
+  "train_species_with_10plus_and_8c_spread": 15,
+  "species_outside_train_with_10plus_and_8c_spread": 4,
+  "whole_degree_share": 0.94
+ }
+}

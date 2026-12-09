@@ -1,0 +1,295 @@
+{
+ "totals_orthoptera": {
+  "all_sound_observations": 71063,
+  "research_grade": 27853,
+  "research_grade_cc_derivatives_allowed": 22805,
+  "research_grade_cc_without_nc": 4302,
+  "research_grade_no_derivatives": 204,
+  "needs_id": 42703,
+  "research_grade_all_rights_reserved": 4844
+ },
+ "species_on_inat_with_licensed_sound": 776,
+ "species_with_20plus_licensed": 123,
+ "species_with_20plus_licensed_not_in_train": 73,
+ "name_matching": "exact binomial match between iNaturalist taxon names and the GBIF names in records.csv",
+ "train203": {
+  "species": 203,
+  "species_on_inat": 132,
+  "species_with_10plus": 75,
+  "species_with_5plus_observers": 86,
+  "observations_licensed": 14150,
+  "observations_without_nc": 2745,
+  "species_observer_pairs": 6299
+ },
+ "val92": {
+  "species": 92,
+  "species_on_inat": 83,
+  "species_with_10plus": 58,
+  "species_with_5plus_observers": 66,
+  "observations_licensed": 13315,
+  "observations_without_nc": 2489,
+  "species_observer_pairs": 5907
+ },
+ "under_20_train_recordings": {
+  "species": 79,
+  "species_on_inat": 30,
+  "species_with_10plus": 9,
+  "species_with_5plus_observers": 12,
+  "observations_licensed": 3931,
+  "observations_without_nc": 524,
+  "species_observer_pairs": 2262
+ },
+ "under_50_train_recordings": {
+  "species": 149,
+  "species_on_inat": 81,
+  "species_with_10plus": 35,
+  "species_with_5plus_observers": 44,
+  "observations_licensed": 5419,
+  "observations_without_nc": 885,
+  "species_observer_pairs": 3033
+ },
+ "one_or_two_train_recordists": {
+  "species": 98,
+  "species_on_inat": 42,
+  "species_with_10plus": 12,
+  "species_with_5plus_observers": 18,
+  "observations_licensed": 4162,
+  "observations_without_nc": 559,
+  "species_observer_pairs": 2387
+ },
+ "train_species_absent_from_inat": [
+  "Acrometopa italica",
+  "Anadrymadusa ornatipennis",
+  "Ancistrura nigrovittata",
+  "Anonconotus alpinus",
+  "Anonconotus baracunensis",
+  "Antaxius difformis",
+  "Antaxius hispanicus",
+  "Antaxius kraussii",
+  "Antaxius pedestris",
+  "Antaxius spinibrachius",
+  "Baetica ustulata",
+  "Barbitistes ocskayi",
+  "Barbitistes yersini",
+  "Chorthippus nevadensis",
+  "Chorthippus rubratibialis",
+  "Conocephalus concolor",
+  "Dociostaurus jagoi",
+  "Ephippiger perforatus",
+  "Ephippigerida areolaria",
+  "Eupholidoptera megastyla",
+  "Gryllodinus kerkennensis",
+  "Homoeoxipha lycoides",
+  "Isophya rhodopensis",
+  "Isophya tosevski",
+  "Leptophyes albovittata",
+  "Leptophyes boscii",
+  "Leptophyes lisae",
+  "Lluciapomaresius stalii",
+  "Meconema meridionale",
+  "Metaplastes ornatus",
+  "Metaplastes pulchripennis",
+  "Modestana ebneri",
+  "Montana stricta",
+  "Odontura glabricauda",
+  "Odontura macphersoni",
+  "Omocestus panteli",
+  "Pachytrachis striolatus",
+  "Parasteropleurus martorellii",
+  "Parnassiana chelmos",
+  "Parnassiana coracis",
+  "Pholidoptera macedonica",
+  "Platycleis escalerai",
+  "Poecilimon affinis",
+  "Poecilimon amissus",
+  "Poecilimon chopardi",
+  "Poecilimon elegans",
+  "Poecilimon hamatus",
+  "Poecilimon jonicus",
+  "Poecilimon laevissimus",
+  "Poecilimon obesus",
+  "Poecilimon orbelicus",
+  "Poecilimon sanctipauli",
+  "Poecilimon schmidtii",
+  "Poecilimon superbus",
+  "Poecilimon thoracicus",
+  "Poecilimon zimmeri",
+  "Polionemobius taprobanense",
+  "Psorodonotus macedonicus",
+  "Pterolepis cordubensis",
+  "Pycnogaster inermis",
+  "Rhacocleis baccettii",
+  "Rhacocleis graeca",
+  "Roeseliana ambitiosa",
+  "Sorapagus catalaunicus",
+  "Stenobothrus fischeri",
+  "Steropleurus andalusius",
+  "Tessellana orina",
+  "Tettigonia hispanica",
+  "Tettigonia longispina",
+  "Uromenus brevicollis",
+  "Vichetia oblongicollis"
+ ],
+ "top_inat_species_outside_train": [
+  [
+   "Hapithus saltator",
+   596
+  ],
+  [
+   "Microcentrum rhombifolium",
+   492
+  ],
+  [
+   "Gryllus pennsylvanicus",
+   482
+  ],
+  [
+   "Neocurtilla hexadactyla",
+   388
+  ],
+  [
+   "Neoconocephalus ensiger",
+   320
+  ],
+  [
+   "Oecanthus fultoni",
+   305
+  ],
+  [
+   "Neoconocephalus nebrascensis",
+   248
+  ],
+  [
+   "Orchelimum nigripes",
+   198
+  ],
+  [
+   "Gryllus veletis",
+   194
+  ],
+  [
+   "Eunemobius carolinus",
+   167
+  ],
+  [
+   "Oecanthus rileyi",
+   152
+  ],
+  [
+   "Amblycorypha oblongifolia",
+   140
+  ],
+  [
+   "Paracyrtophyllus robustus",
+   120
+  ],
+  [
+   "Allonemobius allardi",
+   109
+  ],
+  [
+   "Neoconocephalus retusus",
+   103
+  ],
+  [
+   "Teleogryllus emma",
+   101
+  ],
+  [
+   "Microcentrum retinerve",
+   100
+  ],
+  [
+   "Allonemobius fasciatus",
+   92
+  ],
+  [
+   "Teleogryllus commodus",
+   84
+  ],
+  [
+   "Phyllopalpus pulchellus",
+   77
+  ],
+  [
+   "Gryllus rubens",
+   74
+  ],
+  [
+   "Xenogryllus marmoratus",
+   73
+  ],
+  [
+   "Scudderia septentrionalis",
+   72
+  ],
+  [
+   "Oecanthus niveus",
+   71
+  ],
+  [
+   "Gryllotalpa pluvialis",
+   71
+  ],
+  [
+   "Oecanthus quadripunctatus",
+   68
+  ],
+  [
+   "Oecanthus latipennis",
+   64
+  ],
+  [
+   "Oecanthus californicus",
+   64
+  ],
+  [
+   "Neoconocephalus exiliscanorus",
+   61
+  ],
+  [
+   "Truljalia hibinonis",
+   59
+  ],
+  [
+   "Neoxabea bipunctata",
+   56
+  ],
+  [
+   "Neoconocephalus triops",
+   53
+  ],
+  [
+   "Cyrtoxipha columbiana",
+   52
+  ],
+  [
+   "Anaxipha tinnulenta",
+   52
+  ],
+  [
+   "Gryllotalpa orientalis",
+   50
+  ],
+  [
+   "Orchelimum silvaticum",
+   48
+  ],
+  [
+   "Mecopoda niponensis",
+   47
+  ],
+  [
+   "Meloimorpha japonica",
+   47
+  ],
+  [
+   "Orchelimum pulchellum",
+   46
+  ],
+  [
+   "Amblycorypha rotundifolia",
+   44
+  ]
+ ]
+}
