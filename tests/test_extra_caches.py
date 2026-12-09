@@ -1,0 +1,560 @@
+"""Extra caches in the trainer (train_flagship --extra-cache, --exclude-ids; finetune_eco.Joint), the loader of
+such runs (score_split.load_net) and the dev scorer (model.score_dev), on small synthetic caches.
+
+Held rows: no ECO-test, dev or val row is ever drawn for training; no ECO row outside ECO-train reaches a
+prediction or a BatchNorm read; the dev scorer predicts iNaturalist dev recordings and nothing else."""
+import csv
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+from model import finetune_eco as fe  # noqa: E402
+from model import flagship as fl  # noqa: E402
+from model import score_dev as sd  # noqa: E402
+from model import score_split as ss  # noqa: E402
+from model import train_flagship as tf  # noqa: E402
+from model.train import species_table  # noqa: E402
+from test_finetune_eco import make_cache  # noqa: E402
+
+# recording -> (index part, song windows, species)
+V3 = {"XC1": ("train", 5, "a"), "XC5": ("train", 2, "a"), "XC2": ("train", 3, "b"), "XC3": ("train", 4, "c"),
+      "XC4": ("val", 2, "a")}
+ECO = {"ECO1": ("train", 4, "c"), "ECO2": ("train", 2, "c"), "ECO3": ("val", 3, "b")}
+# recording -> (index part, song windows, species, unit, lossless, temperature)
+INAT = {"IN1": ("train", 3, "a", "u1", 0, None), "IN2": ("train", 2, "b", "u2", 1, None),
+        "IN3": ("val", 2, "a", "u3", 0, None), "IN4": ("val", 1, "c", "u4", 1, None),
+        "IN5": ("val", 1, "a", "u3", 1, None), "IN6": ("val", 2, "b", "u5", 0, None)}
+BIO = {"BA1": ("train", 3, "a", "Rolfe", 1, 22.5), "BA2": ("train", 2, "b", "Rolfe", 1, None),
+       "BA3": ("train", 2, "c", "Rushmore", 0, 18.0)}
+HELD = {"XC4", "ECO3", "IN3", "IN4", "IN5", "IN6"}
+DEV = ["IN3", "IN4", "IN5", "IN6"]
+TRAIN_ALL = sorted(k for src in (V3, ECO, INAT, BIO) for k, v in src.items() if v[0] == "train")
+SPECIES = ["a", "b", "c"]
+
+
+def write_records(root, recs, columns=None, **override):
+    columns = columns or ["recording_id", "species", "unit", "part", "source", "lossless", "temperature_c"]
+    with open(root / "records.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=columns)
+        w.writeheader()
+        for k, (part, _, sp, unit, lossless, t) in recs.items():
+            row = {"recording_id": k, "species": sp, "unit": unit, "part": "train" if part == "train" else "dev",
+                   "source": "synthetic", "lossless": lossless, "temperature_c": "" if t is None else t,
+                   "eco_part": "train"}
+            row.update(override.get(k, {}))
+            w.writerow({c: row[c] for c in columns})
+
+
+def extra_cache(root, recs, seed, **kw):
+    make_cache(root, {k: v[:3] for k, v in recs.items()}, (50.0, 60.0), seed)
+    write_records(root, recs, **kw)
+    return root
+
+
+def records():
+    out = {}
+    for k, (part, _, sp) in {**V3, **ECO}.items():
+        out[k] = {"recording_id": k, "species": sp, "family": "F" if sp != "c" else "G", "person": "p" + k,
+                  "y": 20.0 + len(k) + int(k[-1])}
+        if k in ECO:
+            out[k]["eco_part"] = "train" if part == "train" else "test"
+    return out
+
+
+@pytest.fixture(scope="module")
+def caches(tmp_path_factory):
+    root = tmp_path_factory.mktemp("caches")
+    return {"v3": make_cache(root / "v3", V3, (5.0, 6.0), 0), "eco": make_cache(root / "eco", ECO, (5.0, 6.0), 1),
+            "inat": extra_cache(root / "inat", INAT, 2), "bio": extra_cache(root / "bio", BIO, 3), "root": root}
+
+
+def argv(c, out, task="naming", eco=True, extras=("inat", "bio"), more=()):
+    a = ["--cache", str(c["v3"]), "--task", task, "--passes", "1,1,1", "--batch-groups", "2", "--workers", "0",
+         "--device", "cpu", "--pretrained", "none", "--bn-windows", "8", "--out", str(out)]
+    if eco:
+        a += ["--eco-cache", str(c["eco"])]
+    for name in extras:
+        a += ["--extra-cache", f"{name}={c[name]}"]
+    return a + list(more)
+
+
+class Stop(Exception):
+    pass
+
+
+def loaders(args):
+    """Run the trainer up to each stage's first DataLoader: stage -> (dataset, sampler), and the run info."""
+    out, real = {}, tf.DataLoader
+    for stage in (1, 2, 3):
+        seen = {}
+
+        def loader(ds, batch_sampler=None, **kw):
+            seen.update(ds=ds, sampler=batch_sampler)
+            raise Stop
+
+        a = list(args)
+        a[a.index("--passes") + 1] = ",".join("1" if s == stage else "0" for s in (1, 2, 3))
+        tf.DataLoader = loader
+        try:
+            with pytest.raises(Stop):
+                tf.main(a, records=records())
+        finally:
+            tf.DataLoader = real
+        out[stage] = (seen["ds"], seen["sampler"])
+    info = json.loads((Path(args[args.index("--out") + 1]) / "run.json").read_text())
+    return out, info
+
+
+@pytest.fixture
+def fetched(monkeypatch):
+    """Every recording whose cache rows are read through Cache.raw_group while the test runs."""
+    seen = set()
+    real = fl.Cache.raw_group
+
+    def spy(self, rows):
+        seen.update(self.row_rec[r] for r in rows)
+        return real(self, rows)
+
+    monkeypatch.setattr(fl.Cache, "raw_group", spy)
+    return seen
+
+
+# ---------- the joint view and the cache contract ----------
+
+def test_view_rows_parts_and_names(caches):
+    a, b = fl.Cache(caches["v3"]), fl.Cache(caches["eco"])
+    j = fe.Joint(a, b, extras=[("inat", caches["inat"]), ("bio", caches["bio"])])
+    i, o = fl.Cache(caches["inat"]), fl.Cache(caches["bio"])
+    assert j.n == a.n + b.n + i.n + o.n
+    assert j.offset == {"eco": a.n, "inat": a.n + b.n, "bio": a.n + b.n + i.n}
+    assert j.recordings("train") == TRAIN_ALL
+    assert j.recordings("val") == ["XC4"] and j.recordings("eco_test") == ["ECO3"]
+    assert j.recordings("inat_dev") == DEV and j.recordings("bio_dev") == []
+    assert {j.cache_of[k] for k in ("XC1", "ECO1", "IN1", "BA1")} == {"v3", "eco", "inat", "bio"}
+    assert set(j.part.values()) == {"train", "val", "eco_test", "inat_dev"}
+    for cache, k in ((i, "IN3"), (o, "BA3")):
+        rows = j.rec_rows[k]
+        assert rows[0] == j.offset[j.cache_of[k]] + cache.rec_rows[k][0] and j.row_rec[rows[0]] == k
+        got, want = j.raw_group(rows), cache.raw_group(cache.rec_rows[k])
+        assert all(np.array_equal(x, y) for x, y in zip(got, want))
+        spec = fl.Groups(j)[(rows, 0, False)][0]
+        raw = want[0][:len(rows), :, :, fl.CENTRE:fl.CENTRE + fl.SPEC_CROP]
+        assert np.allclose(spec[:len(rows)].numpy(), (raw - 5.0) / 6.0, atol=1e-4)      # v3's statistics
+    assert j.extra_records["BA1"]["y"] == 22.5 and math.isnan(j.extra_records["BA2"]["y"])
+    assert j.extra_records["BA3"]["lossless"] is False and j.extra_records["IN3"]["person"] == "u3"
+
+
+def test_extras_leave_the_v3_and_eco_rows_as_they_were(caches):
+    a, b = fl.Cache(caches["v3"]), fl.Cache(caches["eco"])
+    old, new = fe.Joint(a, b), fe.Joint(a, b, extras=[("inat", caches["inat"]), ("bio", caches["bio"])])
+    assert old.offset == {"eco": a.n} and old.extra_records == {}
+    assert old.src[a.n:] == [(s + fe.SHARD_OFFSET, i) for s, i in b.src]
+    for k in old.part:
+        assert new.rec_rows[k] == old.rec_rows[k] and new.part[k] == old.part[k]
+    assert new.row_rec[:old.n] == old.row_rec and new.src[:old.n] == old.src
+    assert list(new.part)[:len(old.part)] == list(old.part)
+    only = fe.Joint(a, with_eco=False, extras=[("bio", caches["bio"])])
+    assert only.eco is None and only.offset == {"bio": a.n} and only.recordings("eco_test") == []
+
+
+def test_contract_refusals(caches, tmp_path):
+    v3 = fl.Cache(caches["v3"])
+
+    def refused(match, name="inat", recs=INAT, **kw):
+        root = extra_cache(tmp_path / f"c{len(list(tmp_path.iterdir()))}", recs, 5, **kw)
+        with pytest.raises(SystemExit, match=match):
+            fe.Joint(v3, with_eco=False, extras=[(name, root)])
+
+    cols = ["recording_id", "species", "unit", "part", "source", "lossless", "temperature_c"]
+    refused("eco_part", columns=cols + ["eco_part"])
+    refused("lacks the columns", columns=[c for c in cols if c != "unit"])
+    refused("only .* may hold a dev part", name="bio")                         # a dev row outside the inat cache
+    refused("disagree on the part", IN3={"part": "train"})                     # index says held, records say train
+    refused("disagree on the part", IN1={"part": "dev"})
+    refused("malformed", IN2={"lossless": "yes"})
+    refused("malformed", IN2={"part": "test"})
+    refused("temperature", IN2={"temperature_c": "warm"})
+    refused("different recordings", IN2={"recording_id": "IN9"})
+    refused("in both caches", recs={"XC1": ("train", 1, "a", "u", 1, None)})
+    for bad in ("eco", "v3", "Inat", "in-at", ""):
+        refused("extra cache name", name=bad)
+    with pytest.raises(SystemExit, match="extra cache name"):
+        fe.Joint(v3, with_eco=False, extras=[("inat", caches["inat"]), ("inat", caches["inat"])])
+    (tmp_path / "bare").mkdir()
+    make_cache(tmp_path / "bare", {"IN1": ("train", 1, "a")}, (5.0, 6.0), 0)
+    with pytest.raises(SystemExit, match="records.csv is missing"):
+        fe.Joint(v3, with_eco=False, extras=[("inat", tmp_path / "bare")])
+
+
+def test_exclusion_list_format(tmp_path):
+    p = tmp_path / "ids.txt"
+    p.write_text("# tier D\nXC5\n\n  BA1  \n")
+    assert fe.read_ids(p) == ["XC5", "BA1"]
+    for bad in ("XC5\nXC5\n", "XC5,BA1\n", "XC5 BA1\n"):
+        p.write_text(bad)
+        with pytest.raises(SystemExit):
+            fe.read_ids(p)
+
+
+# ---------- what a run draws from ----------
+
+def test_no_held_row_reaches_a_training_batch(caches, tmp_path, fetched):
+    got, info = loaders(argv(caches, tmp_path / "r", more=["--pass-batches", "150", "--no-val"]))
+    assert info["train_recordings"] == len(TRAIN_ALL) and info["settings"]["extra"] == ["inat", "bio"]
+    for stage, (ds, sampler) in got.items():
+        assert sampler.recs == TRAIN_ALL
+        view, drawn = ds.cache, set()
+        for n, batch in enumerate(sampler):
+            for item in batch:
+                rows, i = item[0], item[3]
+                owners = {view.row_rec[r] for r in rows}
+                assert owners == {sampler.recs[i]} and view.part[sampler.recs[i]] == "train"
+                drawn |= owners
+                if n < 10:
+                    ds[item]
+        assert drawn == set(TRAIN_ALL), stage              # every train recording is drawn, and nothing else
+    assert fetched and fetched <= set(TRAIN_ALL) and not fetched & HELD
+
+
+def test_prior_and_pass_length_come_from_exactly_the_training_rows(caches, tmp_path):
+    _, info = loaders(argv(caches, tmp_path / "r"))
+    # a: XC1 XC5 IN1 BA1; b: XC2 IN2 BA2; c: XC3 ECO1 ECO2 BA3; the dev, ECO-test and val rows count for nothing
+    assert np.allclose(info["prior"], np.array([4, 3, 4]) / 11)
+    windows = sum(v[1] for src in (V3, ECO, INAT, BIO) for v in src.values() if v[0] == "train")
+    assert info["train_windows"] == windows == 32
+    assert info["settings"]["pass_batches"] == math.ceil(windows / (fl.W * 2))
+    assert info["species"]["species"] == SPECIES and info["val_recordings"] == 1
+    assert info["train_ids_sha"] == fe.ids_sha(TRAIN_ALL) and info["left_out"] == {"no_temperature": 0, "lossy": 0}
+    assert set(info["extra_caches"]) == {"inat", "bio"}
+    assert {"inat_index_sha", "inat_records_sha", "bio_meta_sha"} <= set(info["fingerprints"])
+
+
+@pytest.mark.parametrize("task", ["both", "temperature"])
+def test_temperature_tasks_draw_only_labelled_lossless_extras(caches, tmp_path, task):
+    got, info = loaders(argv(caches, tmp_path / "r", task=task, eco=False))
+    want = ["BA1", "XC1", "XC2", "XC3", "XC5"]                  # BA2 has no temperature, BA3 is lossy, inat has none
+    assert all(sampler.recs == want for _, sampler in got.values())
+    assert info["train_recordings"] == 5 and info["left_out"] == {"no_temperature": 3, "lossy": 1}
+    assert np.allclose(info["prior"], np.array([3, 1, 1]) / 5)
+    assert info["train_windows"] == 17 and info["train_ids_sha"] == fe.ids_sha(want)
+    rec = records()
+    labels = [["BA1", 22.5, "a", "F"]] + [[k, rec[k]["y"], rec[k]["species"], rec[k]["family"]]
+                                          for k in ("XC1", "XC2", "XC3", "XC5", "XC4")]
+    assert info["fingerprints"]["labels_sha"] == tf._sha(json.dumps(labels).encode())   # BA1's own temperature
+
+
+def test_eco_stays_naming_only(caches, tmp_path):
+    for task in ("both", "temperature"):
+        with pytest.raises(SystemExit):
+            tf.main(argv(caches, tmp_path / task, task=task), records=records())
+
+
+def test_exclude_ids_removes_exactly_the_listed_recordings(caches, tmp_path):
+    ids = tmp_path / "ids.txt"
+    ids.write_text("# not measurements\nXC5\nBA1\nXC4\nZZ9\n")       # a val id and an unknown id change nothing
+    got, info = loaders(argv(caches, tmp_path / "r", more=["--exclude-ids", str(ids)]))
+    want = [k for k in TRAIN_ALL if k not in ("XC5", "BA1")]
+    assert all(sampler.recs == want for _, sampler in got.values())
+    assert info["excluded"]["removed"] == ["BA1", "XC5"] and info["excluded"]["listed"] == 4
+    assert info["train_recordings"] == len(TRAIN_ALL) - 2 and info["val_recordings"] == 1
+    assert np.allclose(info["prior"], np.array([2, 3, 4]) / 9)
+    assert info["train_windows"] == 32 - 2 - 3 and info["train_ids_sha"] == fe.ids_sha(want)
+    rec = records()
+    kept = [rec[k] for k in ("XC1", "XC2", "XC3")]                  # the species bases leave XC5's label out
+    assert info["species"]["base"] == species_table(kept, {r["recording_id"]: r["y"] for r in kept})["base"]
+    assert info["species"]["species"] == SPECIES and "exclude_sha" in info["settings"]
+
+
+def test_exclude_ids_on_the_plain_cache(caches, tmp_path):
+    ids = tmp_path / "ids.txt"
+    ids.write_text("XC5\n")
+    got, info = loaders(argv(caches, tmp_path / "r", task="both", eco=False, extras=(),
+                             more=["--exclude-ids", str(ids)]))
+    assert all(sampler.recs == ["XC1", "XC2", "XC3"] for _, sampler in got.values())
+    assert np.allclose(info["prior"], np.array([1, 1, 1]) / 3) and info["train_windows"] == 12
+    assert "extra_caches" not in info and "extra" not in info["settings"]
+
+
+def test_exclusion_refusals(caches, tmp_path):
+    ids = tmp_path / "ids.txt"
+    ids.write_text("XC2\n")                                         # fold-1 train's only recording of species b
+    with pytest.raises(SystemExit, match="empties"):
+        tf.main(argv(caches, tmp_path / "a", more=["--exclude-ids", str(ids)]), records=records())
+    ids.write_text("XC4\nZZ9\n")
+    with pytest.raises(SystemExit, match="names no training recording"):
+        tf.main(argv(caches, tmp_path / "b", more=["--exclude-ids", str(ids)]), records=records())
+
+
+def test_runs_without_the_new_options_keep_their_run_json_keys(caches, tmp_path):
+    _, info = loaders(argv(caches, tmp_path / "r", extras=()))
+    assert not {"extra_caches", "excluded", "train_ids_sha", "left_out"} & set(info)
+    assert not {"extra", "exclude_sha"} & set(info["settings"])
+    assert set(info["fingerprints"]) == {"code_sha", "meta_sha", "index_sha", "labels_sha", "eco_meta_sha",
+                                         "eco_index_sha"}
+
+
+def test_eco_row_outside_eco_train_is_refused_even_if_the_index_calls_it_train(caches, tmp_path):
+    rec = records()
+    rec["ECO1"]["eco_part"] = "test"
+    with pytest.raises(SystemExit, match="ECO1 .eco. is not a training recording"):
+        tf.main(argv(caches, tmp_path / "r"), records=rec)
+    with pytest.raises(SystemExit, match="not a training recording"):
+        fe.check_train(fe.Joint(caches["v3"], caches["eco"]), ["ECO3"], records())
+    with pytest.raises(SystemExit, match="not a training recording"):
+        fe.check_train(fe.Joint(caches["v3"], with_eco=False, extras=[("inat", caches["inat"])]), ["IN3"], rec)
+
+
+def test_species_outside_the_list_in_an_extra_cache_is_refused(caches, tmp_path):
+    odd = extra_cache(tmp_path / "odd", {"OD1": ("train", 1, "z", "u9", 1, None)}, 7)
+    a = argv(caches, tmp_path / "r", extras=()) + ["--extra-cache", f"odd={odd}"]
+    with pytest.raises(SystemExit, match="outside fold-1 train"):
+        tf.main(a, records=records())
+
+
+# ---------- trained runs: loading and the dev scorer ----------
+
+@pytest.fixture(scope="module")
+def runs(caches):
+    """x: naming on v3 + ECO + inat + bio, with the val read; c: the same without the extras."""
+    root, seen = caches["root"], {"predict": [], "rows": set()}
+    real_predict, real_raw = tf.predict, fl.Cache.raw_group
+
+    def predict(model, cache, recs, *a, **kw):
+        seen["predict"].append(list(recs))
+        return real_predict(model, cache, recs, *a, **kw)
+
+    def raw(self, rows):
+        seen["rows"].update(self.row_rec[r] for r in rows)
+        return real_raw(self, rows)
+
+    tf.predict, fl.Cache.raw_group = predict, raw
+    try:
+        assert tf.main(argv(caches, root / "x", more=["--pass-batches", "2"]), records=records()) == "done"
+    finally:
+        tf.predict, fl.Cache.raw_group = real_predict, real_raw
+    assert tf.main(argv(caches, root / "c", extras=(), more=["--pass-batches", "2", "--no-val"]),
+                   records=records()) == "done"
+    return {"x": root / "x", "c": root / "c", "seen": seen}
+
+
+def test_training_reads_train_and_val_rows_only(runs):
+    seen = runs["seen"]
+    assert seen["predict"] and all(recs == ["XC4"] for recs in seen["predict"])     # the val read: fold-1 val alone
+    assert seen["rows"] <= set(TRAIN_ALL) | {"XC4"} and not seen["rows"] & (HELD - {"XC4"})
+
+
+def test_load_net_rebuilds_the_run_and_reads_train_rows_only(runs, fetched):
+    net, info, joint, train = ss.load_net(runs["x"], "cpu")
+    assert train == TRAIN_ALL and list(joint.offset) == ["eco", "inat", "bio"]
+    assert np.allclose(net.log_prior.numpy(), np.log(np.array([4, 3, 4]) / 11), atol=1e-6)
+    assert fetched and fetched <= set(TRAIN_ALL)                                    # BatchNorm windows
+    scorer = ss.load_run(runs["x"], "cpu")
+    assert scorer.species == SPECIES and not scorer.training
+    assert fetched <= set(TRAIN_ALL)
+    _, _, joint_c, train_c = ss.load_net(runs["c"], "cpu")
+    assert train_c == [k for k in TRAIN_ALL if k[:2] in ("XC", "EC")] and list(joint_c.offset) == ["eco"]
+
+
+def test_load_net_refuses_a_changed_extra_cache(runs, caches):
+    path = caches["bio"] / "records.csv"
+    data = path.read_bytes()
+    try:
+        path.write_bytes(data.replace(b"Rushmore", b"Someone"))
+        with pytest.raises(SystemExit, match="bio_records_sha differs"):
+            ss.load_net(runs["x"], "cpu")
+    finally:
+        path.write_bytes(data)
+    info = json.loads((runs["x"] / "run.json").read_text())
+    info["excluded"] = {"removed": ["BA1"]}
+    copy = runs["x"].parent / "x_edited"
+    copy.mkdir(exist_ok=True)
+    (copy / "run.json").write_text(json.dumps(info))
+    if not (copy / "last.pt").exists():
+        (copy / "last.pt").symlink_to(runs["x"] / "last.pt")
+    with pytest.raises(SystemExit, match="no longer give the train list"):
+        ss.load_net(copy, "cpu")
+
+
+def dev_args(runs, caches, out, more=()):
+    return [f"c={runs['c']}", f"x={runs['x']}", "--dev-cache", str(caches["inat"]), "--prior", "c",
+            "--pair", "c,x", "--boot", "40", "--out", str(out), *more]
+
+
+def test_score_dev_reads_the_dev_part_and_nothing_else(runs, caches, tmp_path, monkeypatch, fetched):
+    calls, predicted = [], []
+    real_predict = tf.predict
+    monkeypatch.setattr(sd.baselines, "check_lock", lambda part: calls.append(part))
+    monkeypatch.setattr(tf, "predict", lambda m, c, recs, *a, **kw: predicted.append(list(recs))
+                        or real_predict(m, c, recs, *a, **kw))
+    res = sd.main(dev_args(runs, caches, tmp_path / "dev.json"))
+    assert calls and set(calls) == {"dev"}                              # baselines.check_lock was called
+    assert predicted == [DEV, DEV]                                      # one read per run, dev recordings only
+    assert fetched <= set(TRAIN_ALL) | set(DEV) and set(DEV) <= fetched
+    assert not fetched & {"ECO3", "XC4"}                                # no ECO-test row, no val row
+    assert res["n"] == {"recordings": 4, "units": 3, "species": 3, "all_recordings": 4, "lossless_recordings": 2,
+                        "lossy_recordings": 2, "all_units": 3, "lossless_units": 2, "lossy_units": 2}
+    assert set(res["reads"]) == {"own", "prior_of_c"}
+    for block in res["reads"].values():
+        assert set(block) == {"all", "lossless", "lossy", "lossy_minus_lossless"}
+        assert set(block["all"]) == {"c", "x", "delta"} and set(block["all"]["delta"]) == {"x - c"}
+        assert set(block["all"]["x"]) == set(sd.MEASURES)
+    saved = sd.load_preds(tmp_path / "dev.npz")
+    assert list(saved["ids"]) == DEV and saved["logits"]["x"].shape == (4, 3)
+    assert list(saved["unit"]) == ["u3", "u4", "u3", "u5"] and list(saved["lossless"]) == [False, True, True, False]
+    prior_c = np.log(np.array([2, 1, 3]) / 6)                           # the control's own train mix
+    assert np.allclose(saved["log_prior"]["c"], prior_c, atol=1e-6)
+    calls.clear()
+    again = sd.main(["--preds", str(tmp_path / "dev.npz"), "--prior", "c", "--pair", "c,x", "--boot", "40",
+                     "--out", str(tmp_path / "again.json")])
+    assert again["reads"] == res["reads"] and again["n"] == res["n"]
+    assert calls == ["dev"] and predicted == [DEV, DEV]                 # the lock again, and no new network read
+    with pytest.raises(SystemExit, match="holds a dev read already"):
+        sd.main(dev_args(runs, caches, tmp_path / "dev.json"))
+
+
+def test_score_dev_stops_at_the_lock_before_any_read(runs, caches, tmp_path, monkeypatch):
+    def locked(part):
+        raise SystemExit("refused: locked")
+
+    monkeypatch.setattr(sd.baselines, "check_lock", locked)
+    monkeypatch.setattr(ss, "load_net", lambda *a, **kw: pytest.fail("a network was loaded"))
+    with pytest.raises(SystemExit, match="locked"):
+        sd.main(dev_args(runs, caches, tmp_path / "dev.json"))
+    with pytest.raises(SystemExit, match="locked"):
+        sd.read_runs([("x", runs["x"])], caches["inat"])
+    assert not (tmp_path / "dev.npz").exists()
+
+
+def test_score_dev_refuses_a_cache_with_eco_part(runs, caches, tmp_path, monkeypatch):
+    cols = ["recording_id", "species", "unit", "part", "source", "lossless", "temperature_c", "eco_part"]
+    bad = extra_cache(tmp_path / "bad", INAT, 2, columns=cols)
+    monkeypatch.setattr(tf, "predict", lambda *a, **kw: pytest.fail("a prediction was made"))
+    with pytest.raises(SystemExit, match="eco_part"):
+        sd.main([f"c={runs['c']}", "--dev-cache", str(bad), "--out", str(tmp_path / "dev.json")])
+    with pytest.raises(SystemExit, match="eco_part"):
+        sd.dev_view(caches["v3"], bad)
+    assert not (tmp_path / "dev.npz").exists()
+
+
+def test_predict_dev_refuses_everything_but_inat_dev_recordings(caches, monkeypatch):
+    monkeypatch.setattr(tf, "predict", lambda *a, **kw: pytest.fail("a prediction was made"))
+    view = sd.dev_view(caches["v3"], caches["inat"])
+    assert sd.dev_recordings(view) == DEV
+    for recs in (["IN1"], ["XC4"], ["XC1"], DEV + ["IN2"], ["ECO3"]):
+        with pytest.raises(SystemExit, match="not iNaturalist dev recordings"):
+            sd.predict_dev(None, view, recs)
+    with_eco = fe.Joint(caches["v3"], caches["eco"], extras=[("inat", caches["inat"])])
+    for recs in (DEV, ["ECO3"], ["ECO1"]):
+        with pytest.raises(SystemExit, match="v3's cache and the inat cache only"):
+            sd.predict_dev(None, with_eco, recs)
+    with_bio = fe.Joint(caches["v3"], with_eco=False, extras=[("inat", caches["inat"]), ("bio", caches["bio"])])
+    with pytest.raises(SystemExit, match="v3's cache and the inat cache only"):
+        sd.predict_dev(None, with_bio, DEV)
+
+
+def test_score_dev_refuses_another_build_of_the_inat_cache(runs, caches, tmp_path, monkeypatch):
+    monkeypatch.setattr(tf, "predict", lambda *a, **kw: pytest.fail("a prediction was made"))
+    moved = dict(INAT, IN1=("val", 3, "a", "u1", 0, None))              # a recording x trained on, now called dev
+    other = extra_cache(tmp_path / "inat2", moved, 2)
+    with pytest.raises(SystemExit, match="trained on 1 dev recordings"):
+        sd.read_runs([("x", runs["x"])], other)
+    relinked = extra_cache(tmp_path / "inat3", INAT, 2, IN3={"unit": "u1"})
+    with pytest.raises(SystemExit, match="another build of the inat cache"):
+        sd.read_runs([("x", runs["x"])], relinked)
+    no_dev = extra_cache(tmp_path / "inat4", {k: v for k, v in INAT.items() if v[0] == "train"}, 2)
+    with pytest.raises(SystemExit, match="no dev recordings"):
+        sd.read_runs([("c", runs["c"])], no_dev)
+
+
+# ---------- the dev measures ----------
+
+def toy():
+    """8 dev recordings of 3 units; species a has 5 recordings from 3 units, b has 3 from 2."""
+    species = np.array(list("aaaaabbb"))
+    unit = np.array(["u1", "u1", "u1", "u2", "u3", "u1", "u2", "u2"])
+    lossless = np.array([1, 0, 0, 1, 1, 0, 1, 0], bool)
+    hit = {"m": np.array([1, 1, 0, 0, 1, 0, 1, 1], bool), "k": np.array([1, 0, 0, 1, 1, 1, 0, 0], bool)}
+    true = np.array([0 if s == "a" else 1 for s in species])
+    logits = {n: np.where(np.arange(2)[None, :] == np.where(h, true, 1 - true)[:, None], 2.0, 0.0).astype(np.float32)
+              for n, h in hit.items()}
+    return {"ids": np.array([f"r{i}" for i in range(8)]), "species": species, "unit": unit, "lossless": lossless,
+            "source": np.array(["s"] * 8), "species_list": np.array(["a", "b"]), "logits": logits,
+            "log_prior": {"m": np.zeros(2, np.float32), "k": np.zeros(2, np.float32)}}, hit
+
+
+def test_scored_species_rule():
+    p, _ = toy()
+    assert sd.scored_species(p["species"], p["unit"]) == ["a"]                     # b: 3 recordings, 2 units
+    assert sd.scored_species(p["species"], p["unit"], 3, 2) == ["a", "b"]
+    four_units = np.array(["u1", "u2", "u3", "u4", "u5", "u1", "u1", "u1"])
+    assert sd.scored_species(np.array(list("aaaabbbb")), four_units) == []         # 4 recordings each
+    two_units = np.array(["u1"] * 4 + ["u2"] + ["u3"] * 3)
+    assert sd.scored_species(np.array(list("aaaaabbb")), two_units) == []          # a: 5 recordings, 2 units
+
+
+def test_measures_by_hand():
+    p, hit = toy()
+    res = sd.reads(p, pairs=[("k", "m")], n=20)
+    m, k = res["reads"]["own"]["all"]["m"], res["reads"]["own"]["all"]["k"]
+    assert m["top1"]["value"] == 0.625 and k["top1"]["value"] == 0.5
+    # units: u1 holds r0 r1 r2 r5, u2 holds r3 r6 r7, u3 holds r4
+    assert m["recordist_top1"]["value"] == round((2 / 4 + 2 / 3 + 1) / 3, 4)
+    assert k["recordist_top1"]["value"] == round((2 / 4 + 1 / 3 + 1) / 3, 4)
+    assert m["species_top1"]["value"] == 0.6 and k["species_top1"]["value"] == 0.6    # species a alone: 3 of 5
+    assert res["species_scored"] == {"all": ["a"], "lossless": [], "lossy": []}
+    assert res["reads"]["own"]["all"]["delta"]["m - k"]["recordist_top1"]["value"] == round(1 / 9, 4)
+    lossless = res["reads"]["own"]["lossless"]["m"]                     # r0 r3 r4 r6: u1 1/1, u2 1/2, u3 1/1
+    assert lossless["recordist_top1"]["value"] == round(2.5 / 3, 4) and lossless["species_top1"]["value"] is None
+    lossy = res["reads"]["own"]["lossy"]                                # r1 r2 r5 r7: u1 r1 r2 r5, u2 r7
+    assert lossy["m"]["recordist_top1"]["value"] == round((1 / 3 + 1) / 2, 4)
+    gap = res["reads"]["own"]["lossy_minus_lossless"]["m - k"]["recordist_top1"]["value"]
+    want = ((1 / 3 + 1) / 2 - (1 / 3 + 0) / 2) - (2.5 / 3 - (1 + 1 / 2 + 1) / 3)
+    assert gap == round(want, 4)
+    assert res["n"]["units"] == 3 and res["n"]["lossless_recordings"] == 4 and res["boot"] == 20
+
+
+def test_bootstrap_is_paired_and_matches_a_plain_resample():
+    p, hit = toy()
+    n, seed = 60, 3
+    res = sd.reads(p, pairs=[("k", "m")], n=n, seed=seed)
+    units = sorted(set(p["unit"]))
+    rng = np.random.default_rng(seed)
+    draws = {"m": [], "k": [], "sp": []}
+    for _ in range(n):
+        picked = [units[i] for i in rng.integers(0, len(units), len(units))]
+        for name in ("m", "k"):
+            draws[name].append(np.mean([hit[name][p["unit"] == u].mean() for u in picked]))
+        ok = np.concatenate([hit["m"][(p["unit"] == u) & (p["species"] == "a")] for u in picked])
+        draws["sp"].append(ok.mean() if len(ok) else np.nan)
+    ci = lambda v: [round(float(np.nanpercentile(v, c)), 4) for c in (2.5, 97.5)]  # noqa: E731
+    own = res["reads"]["own"]["all"]
+    near = lambda a, b: a == pytest.approx(b, abs=2e-4)  # noqa: E731
+    assert near(own["m"]["recordist_top1"]["ci"], ci(draws["m"]))
+    assert near(own["delta"]["m - k"]["recordist_top1"]["ci"], ci(np.array(draws["m"]) - np.array(draws["k"])))
+    assert near(own["m"]["species_top1"]["ci"], ci(draws["sp"]))
+    two = sd.reads(p, pairs=[("k", "m"), ("m", "k")], n=n, seed=seed)["reads"]["own"]["all"]["mean_delta"]
+    assert two["recordist_top1"] == {"value": 0.0, "ci": [0.0, 0.0]}       # the two pairs cancel in every draw
+
+
+def test_prior_swap_changes_the_read_and_names_are_checked():
+    p, _ = toy()
+    p["log_prior"]["k"] = np.array([0.0, 5.0], np.float32)          # k's prior makes every recording read as b
+    res = sd.reads(p, priors=["k"], n=10)
+    assert set(res["reads"]) == {"own", "prior_of_k"}
+    assert res["reads"]["prior_of_k"]["all"]["m"]["top1"]["value"] == 0.375          # the 3 recordings of b
+    assert res["reads"]["own"]["all"]["m"]["top1"]["value"] == 0.625
+    assert res["reads"]["own"]["all"]["k"] == res["reads"]["prior_of_k"]["all"]["k"]
+    with pytest.raises(SystemExit):
+        sd.reads(p, priors=["z"], n=10)
+    with pytest.raises(SystemExit):
+        sd.reads(p, pairs=[("m", "z")], n=10)
+    logits = np.array([[1.0, 1.0], [0.0, 2.0]], np.float32)
+    assert list(sd.correct(logits, np.zeros(2), np.array([0, 0]))) == [True, False]  # a tie counts as correct
+    assert list(sd.correct(logits, np.array([3.0, 0.0]), np.array([0, 0]))) == [True, True]
