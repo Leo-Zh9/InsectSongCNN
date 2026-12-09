@@ -1,0 +1,73 @@
+one person: ['Clement Bruneau', 'Clément Bruneau']
+one person: ['Karol Walach', 'Karol Wałach']
+one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
+one person: ['Matthew', 'Matthew Calleja']
+one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
+one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
+leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
+{
+ "gate": {
+  "species_s0": {
+   "top1": 70.4,
+   "species_top1": 60.72,
+   "recordist_top1": 70.47,
+   "reference": [
+    70.4,
+    60.7,
+    70.5
+   ]
+  },
+  "S1": {
+   "top1": 70.65,
+   "species_top1": 59.37,
+   "recordist_top1": 71.86,
+   "reference": [
+    70.7,
+    59.4,
+    71.9
+   ]
+  },
+  "S3": {
+   "top1": 70.78,
+   "species_top1": 58.95,
+   "recordist_top1": 70.0,
+   "reference": [
+    70.8,
+    58.9,
+    70.0
+   ]
+  },
+  "v3_s0": {
+   "recordist_mae": 3.0589,
+   "reference": 3.059
+  },
+  "T0": {
+   "recordist_mae": 3.2644,
+   "reference": 3.264
+  },
+  "T1": {
+   "recordist_mae": 3.2719,
+   "reference": 3.272
+  },
+  "T5": {
+   "recordist_mae": 3.4015,
+   "reference": 3.402
+  },
+  "T4": {
+   "recordist_mae": 3.3703,
+   "reference": 3.37
+  },
+  "T3": {
+   "recordist_mae": 3.4785,
+   "reference": 3.478
+  },
+  "B1": {
+   "recordist_mae": 3.4108,
+   "reference": 3.411
+  }
+ },
+ "failures": []
+}
+all read (16 s)
+without Poveda read (26 s)
+written /Users/leozhang/chirp-thermometer/experiments/ensembles/results.json; gate passed
