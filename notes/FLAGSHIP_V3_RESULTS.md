@@ -37,7 +37,9 @@ rhythm-off).
 | Top-5 | 41% | **78.6%** [72.7, 86.2] | 79.0% | 65.6% |
 | Calibration error | | 0.05 (confidence 54% vs accuracy 55%) | | |
 
-Rhythm carries a third of the naming. Ultrasound adds nothing.
+With the rhythm branch switched off, this network loses a third of its naming. Switching ultrasound off changes
+nothing on this val set, where 71% of recordings are at 44.1 or 48 kHz (`experiments/cheap_reads/README.md`) and
+cannot fill the ultrasound channels. (Scope added 9 Dec 2026.)
 
 ### Temperature (mixed)
 
@@ -59,12 +61,17 @@ Without Poveda (351 recordings): 3.22 °C, a tie with v1 (3.26) and the probe (3
 
 ## What the diagnostics say
 
-1. **Naming is not what holds temperature back.** Feeding in the true species improves the error by only
-   0.17 °C (range includes zero). Even with perfect naming the network would score about 3.2 °C.
-2. **The reading of temperature within a species is the bottleneck.** The flagship hears temperature
+1. **Feeding this network the true species barely moves its temperature error.** The pooled error improves by
+   only 0.17 °C (range includes zero), to about 3.2 °C, and the recordist-balanced error does not improve (3.06
+   to 3.18). That is this network's readout with the true species fed in. It shows that naming mistakes are not
+   what limits this readout; it does not show what a network trained with better naming, or a reader trained on
+   other probabilities, would reach. (Corrected 9 Dec 2026: an earlier version said naming is not what holds
+   temperature back.)
+2. **This network reads temperature weakly within a species.** The flagship hears temperature
    within a species 2.4 times better than v1 (slope 0.23 vs 0.09), and this survives removing place, day
    and hour. But a slope of 0.23 means a recording 10 °C warmer moves the prediction by only 2.3 °C; the
-   rest is pulled toward each species' typical temperature.
+   rest is pulled toward each species' typical temperature. (Corrected 9 Dec 2026: an earlier version called
+   this the bottleneck; the weak slope is measured, what limits it is not.)
 3. **The network overfits its training recordings.** Train error fell to 0.89 °C (naming 95%) while val stayed
    at 3.4 °C: it fits train recordings far better than new ones; what it stores about them was not measured.
    Val naming peaked at 58% after the naming stage and slipped once temperature training began. (Corrected
@@ -93,5 +100,9 @@ The reading is weak and the naming is not, so:
 2. **Species templates (second).** Give each species a learned "song at its typical temperature" and read
    temperature from how far a recording's rhythm sits from that template. Only if warming and cooling helps
    but stalls.
-3. **Not worth doing now:** a bigger network (it already overfits), better naming for temperature's sake
-   (worth 0.17 °C at most), ultrasound work (worth nothing), gradient balancing methods.
+3. **Not chosen now:** a bigger network (reason given: it already overfits; no other network size was run),
+   better naming for temperature's sake (the true species moved this network's pooled error by 0.17 °C, range
+   includes zero), ultrasound work (switching it off changed nothing on this val set), gradient balancing
+   methods. These are reasons given at the time, not tests. The backbone itself, an ImageNet ResNet-18, has
+   never been varied, and no audio-pretrained backbone has been tried.
+   (Corrected 9 Dec 2026: an earlier version called these not worth doing.)

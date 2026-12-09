@@ -19,7 +19,7 @@ characteristics and species carry temperature. CPU only, existing cache, no GPU 
   (carrier, centroid, bandwidth, second harmonic) and amplitude (where a pulse peaks, level change in a chirp).
 - Code: `model/song_features.py`. Raw: `data/.cache/v3/song_eval.json`, predictions `song_cv_pred.npz`.
 
-## 1. More song characteristics add little beyond pulse rate
+## 1. The other hand-made measures add little beyond pulse rate
 
 | Model (true species given) | Mean error °C | Within-species slope |
 |---|---|---|
@@ -31,8 +31,8 @@ characteristics and species carry temperature. CPU only, existing cache, no GPU 
 | **M5 reference templates, species-specific changes per °C** | **4.37** | **0.07** |
 
 - M5 vs species average: -0.17 °C [-0.26, -0.04]. A real but small gain.
-- M5 vs pulse rate only: -0.07 °C [-0.17, +0.03]. **A tie.** Everything beyond pulse rate together is worth
-  under 0.1 °C here.
+- M5 vs pulse rate only: -0.07 °C [-0.17, +0.03]. **A tie.** The 24 other measures together are worth
+  under 0.1 °C in these models.
 - Settings picked on inner folds were stable (templates: shrinkage 1,000, inflation 4, in all five folds).
 
 ## 2. Which characteristics carry temperature
@@ -52,12 +52,13 @@ personal habits), with recordist-bootstrap ranges:
 | Chirp rate, pulse and chirp duration, pause, pulses per chirp, regularity, carrier | about 0 | include 0 |
 
 Dropping a whole group from M5: rhythm costs 0.10 °C (range excludes 0), spectrum 0.05 and amplitude 0.03
-(both exclude 0), timing and variability nothing. Pulse rate is the only characteristic of real size, and even
-it explains about 3% of the within-species variation.
+(both exclude 0), timing and variability nothing. Among these 25 hand-made measures, pulse rate has the largest
+correlation, and even it explains about 3% of the within-species variation in the label. This ranks the measures
+as computed here; it does not show that the rest of the song holds no temperature information.
 
 The physiology says pulse and chirp duration should shrink when warm. Here they show nothing, so either they
-don't track these labels or 5 s windows with one fixed threshold measure them poorly. This is the one
-characteristic where the measurement, not the song, may be the limit.
+don't track these labels or 5 s windows with one fixed threshold measure them poorly. This is the clearest
+case where the measurement may be at fault; the same is not excluded for the other measures.
 
 ## 3. Which species have enough reliable examples
 
@@ -66,9 +67,11 @@ characteristic where the measurement, not the song, may be the limit.
 - 18 gain more than 0.5 °C over their species average (M5), 2 lose more than 0.5 °C.
 - The gains are crickets and a few katydids: Pteronemobius heydenii 7.4 -> 5.0, Gryllus campestris 4.9 -> 4.0,
   Gryllus bimaculatus 4.7 -> 3.4 (pulse rate alone), Uromenus rugosicollis 5.3 -> 4.1.
-- Grasshoppers gain nothing.
+- Grasshoppers gain nothing from these measures.
 - Gain does not grow steadily with sample size (20-40 recordings: 0.14 °C; 40-80: 0.10; 80-160: 0.44; 160+: 0.17).
-  The limit is the species, not the count.
+  In these models the gain follows the family (table below) and not the recording count. No run varied the
+  count for a fixed species, so this does not show that more recordings would not help. (Corrected 9 Dec 2026:
+  an earlier version said the limit is the species, not the count.)
 
 | Family | Species average | Best | Slope |
 |---|---|---|---|
@@ -100,32 +103,42 @@ characteristic where the measurement, not the song, may be the limit.
 | Ingrisch | 791 | 81% | **-0.07** | too few |
 | Chobanov | 501 | 69% | **-0.03** | too few |
 
-  Two of the five big recordists' labels show no link to song at all.
-- **Removing them does not help.** Dropping the flagged recordings plus Ingrisch and Chobanov from fitting, then
-  predicting each reliable recordist held out, gave the same or worse error. For example, M5 on Odé went from
-  4.50 to 5.24 °C, because losing their species coverage costs more than their noise.
+  For two of the five big recordists, the labels show no correlation with the measured pulse rate.
+- **Removing them did not help these hand-feature models.** Dropping the flagged recordings plus Ingrisch and
+  Chobanov from fitting, then predicting each reliable recordist held out, gave the same or worse error. For
+  example, M5 on Odé went from 4.50 to 5.24 °C. A likely reason, not separated here, is that losing their species
+  coverage costs more than their noise: the drop removes two whole recordists along with the flagged labels, so
+  it does not test the flagged labels on their own. The network has never been trained without them.
 - **Recordist offsets are small.** For the same species at the same pulse rate, the main recordists' labels differ
-  by about ±1 °C. Allowing an offset per recordist cuts the remaining error only from 3.48 to 3.39 °C. Even with
-  species, pulse rate and recordist known, about 3.4 °C of scatter is left. These data cannot say how much of
-  that is the insect (individual, body vs air temperature) and how much is how the label was taken.
+  by about ±1 °C. Allowing an offset per recordist cuts the remaining error only from 3.48 to 3.39 °C. With
+  species, this pulse-rate measure and a recordist offset in the model, about 3.4 °C of error is left. This
+  analysis does not separate how much of that is the insect (individual, body vs air temperature), how the
+  label was taken, or what this pulse-rate measure misses.
 
 ## 5. The best case found
 
 Inside one careful recordist's crickets (Barataud, 550 recordings, leave-one-out per species), pulse rate gives
 **3.04 °C** mean error (median 2.3 °C) against 4.22 °C for the species average. Odé and Mroczko give 3.00 and 2.96.
-This is the closest any song characteristic came to 2 °C, and it needs crickets, one recordist's consistent
-labels, and the species known.
+This is the closest any of the measures tested here came to 2 °C, and it was reached only with crickets, one
+recordist's consistent labels, and the species known.
 
 ## What this means for the next step
 
 - **No convincing improvement and no clear new mechanism**, so, by the rule set beforehand, no GPU run follows. The
   multi-feature fingerprint and the reference templates tie pulse rate alone.
-- The temperature information this data holds sits almost entirely in pulse rate, and mostly in crickets.
-- Label problems are real (lamp-heated, "unknown", caged, two recordists unlinked to song), but cleaning them
-  did not help, and recordist offsets are small. Labels explain part of the gap, not most of it.
+- Among the 25 hand-made measures tested here, in train-only cross-validation (26 recordists, five of them
+  holding 97% of the recordings), the temperature signal found sits almost entirely in pulse rate, and mostly in
+  crickets. That describes these measures and models on this population. It does not show what the recordings
+  hold or what a network could read from them. (Corrected 9 Dec 2026: an earlier version said this is the
+  temperature information the data holds.)
+- Label problems are real (lamp-heated, "unknown", caged, two recordists whose labels do not correlate with
+  measured pulse rate), but dropping them did not help these hand-feature models, and fitted recordist offsets
+  are small. How much of the remaining error comes from the labels is not measured: about 3.4 °C is left
+  unattributed (section 4), and the effect of these labels on the network was not tested. (Corrected 9 Dec 2026:
+  an earlier version said labels explain part of the gap, not most of it.)
 - Under 2 °C is not declared impossible. Here it is approached only for crickets with one recordist's
   consistent labels. Options:
-  1. **Narrow the claim:** report temperature for the species where the song carries it (crickets, a few
+  1. **Narrow the claim:** report temperature for the species where a signal was found (crickets, a few
      katydids) and name species only for the rest.
   2. **Measure durations properly:** they are the physiology's other temperature signal. The envelope
      already has 0.5 ms steps, so step size is not the limit; 5 s windows and a single threshold may be.

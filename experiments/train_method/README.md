@@ -203,3 +203,15 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   adopted**. Both networks keep final-pass weights.
 - **Screening result so far:** no candidate (T1, T5, T4, T3, S1, S3) reaches the entry bar, so no confirmation pair
   is triggered. The current recipe stays for both networks.
+- **Investigation concluded (9 Dec).** The screening result stands: no candidate reached the entry bar, no
+  confirmation pair was run, and the current recipe is kept for both networks (species_s0 for naming, v3_s0 for
+  temperature). Every screening range on the main measure includes zero, so the alternatives are inconclusive, not shown worse: the
+  current recipe is kept because nothing beat it. Three planned or triggered runs were **not run** and are
+  recorded as untested, not rejected:
+  - S2 (reduce-on-plateau for naming). The conditional slot note in the S1 entry stays as written; S2 is not run.
+  - The learning-rate arm (S1 at 6.25 times the current rate). Its trigger fired, but the range test behind it
+    measures training stability, not generalisation.
+  - S4 (dropout 0.2, weight decay 0.05).
+
+  The species seed gap was to come from the confirmation pair, so it was not measured. Status of every question:
+  `notes/RESEARCH_QUESTIONS.md`.

@@ -40,7 +40,8 @@ The two steps have different causes:
 
 These are naming gains only. Feeding the naming-only network's species probabilities into the
 temperature reader above made the recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), so
-temperature stays with the network above and its own probabilities.
+temperature stays with the network above and its own probabilities. A reader trained on the naming-only
+network's probabilities has not been tested.
 
 What did not work:
 - Synthetic warming (speeding a song up as if it were warmer) taught the network to respond to the
@@ -55,7 +56,7 @@ one split; one seed per network, except a second temperature seed, which moved t
 error by 0.21 °C (3.26 against 3.06). (This corrects an earlier version, which said the network
 memorises and named one seed only.) Details: `notes/FLAGSHIP_V3_RESULTS.md`,
 `notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`. Every research question, with its
-status and evidence: `notes/RESEARCH_QUESTIONS.md`.
+status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and the trade-offs behind them: `notes/DECISIONS.md`.
 
 ## How it works
 
