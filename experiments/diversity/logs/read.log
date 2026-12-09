@@ -1,0 +1,24 @@
+one person: ['Matthew', 'Matthew Calleja']
+one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
+one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
+one person: ['Clement Bruneau', 'Clément Bruneau']
+one person: ['Karol Walach', 'Karol Wałach']
+one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
+leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
+wrote /Users/leozhang/chirp-thermometer/experiments/diversity/results.json and /Users/leozhang/chirp-thermometer/experiments/diversity/tables.md
+  D|pooled: {'value': 0.1337, 'ci': [-0.014, 0.3195]} {'label': 'description', 'failed': ['range includes zero']}
+  Q|pooled: {'value': 0.1569, 'ci': [-0.0053, 0.3269]} {'label': 'description', 'failed': ['range includes zero']}
+  D_species|pooled: {'value': 0.0226, 'ci': [-0.104, 0.2426]} {'label': 'description', 'failed': ['range includes zero']}
+  Q_species|pooled: {'value': 0.1197, 'ci': [-0.009, 0.281]} {'label': 'description', 'failed': ['range includes zero']}
+  eff_raw: {'value': 0.4581, 'ci': [0.2077, 0.6925]} {'label': 'finding', 'failed': []}
+  count_raw: {'value': 0.4697, 'ci': [0.1567, 0.775]} {'label': 'finding', 'failed': []}
+  rate_high_minus_low: {'value': 0.0383, 'ci': [-0.14, 0.2155]} {'label': 'description', 'failed': ['range includes zero', 'sign differs in the second network']}
+  full|x_n: {'value': 0.2874, 'ci': [0.06, 0.7472]} {'label': 'finding', 'failed': []}
+  full|x_eff: {'value': 0.048, 'ci': [-0.3425, 0.6667]} {'label': 'description', 'failed': ['range includes zero', 'sign differs without Poveda', 'sign differs in the second network']}
+  full|common: {'value': -0.1785, 'ci': [-0.6898, 0.3475]} {'label': 'description', 'failed': ['range includes zero']}
+  count_only|x_n: {'value': 0.2886, 'ci': [-0.014, 0.8216]} {'label': 'description', 'failed': ['range includes zero']}
+  eff_only|x_eff: {'value': 0.3807, 'ci': [-0.2382, 1.064]} {'label': 'description', 'failed': ['range includes zero']}
+  full_share|share: {'value': -0.3229, 'ci': [-2.4439, 0.8223]} {'label': 'description', 'failed': ['range includes zero']}
+  full_balanced|x_n: {'value': 0.4182, 'ci': [-0.1023, 0.9467]} {'label': 'description', 'failed': ['range includes zero']}
+  full_balanced|x_eff: {'value': 0.7644, 'ci': [-0.0415, 1.7553]} {'label': 'description', 'failed': ['range includes zero']}
+  full_balanced|common: {'value': 0.373, 'ci': [-0.6269, 1.5128]} {'label': 'description', 'failed': ['range includes zero', 'sign differs in the second network']}
