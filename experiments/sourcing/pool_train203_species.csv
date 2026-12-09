@@ -1,0 +1,204 @@
+species,family,train_recordings,train_recordists,addable_wav,addable_recordists,new_recordists,addable_from_new_recordists,recordists_after,addable_mp3,new_recordists_mp3_only,addable_no_temperature,addable_weather_service,addable_cc_by_nc,likely_native_rates,native_rate_unknown,in_val_species
+Acheta domesticus,Gryllidae,27,6,19,3,2,2,8,7,3,16,3,2,44100 Hz x18,1,True
+Acheta hispanicus,Gryllidae,10,1,0,0,0,0,1,1,1,0,0,0,,0,True
+Acrometopa italica,Tettigoniidae,19,2,3,1,0,0,2,0,0,1,2,0,44100 Hz x3,0,False
+Acrometopa macropoda,Tettigoniidae,7,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Acrometopa servillea,Tettigoniidae,7,2,5,1,0,0,2,0,0,1,4,0,44100 Hz x5,0,False
+Anadrymadusa ornatipennis,Tettigoniidae,6,2,9,1,0,0,2,0,0,1,8,0,44100 Hz x9,0,False
+Ancistrura nigrovittata,Tettigoniidae,15,2,1,1,0,0,2,0,0,0,1,0,44100 Hz x1,0,False
+Anonconotus alpinus,Tettigoniidae,15,2,0,0,0,0,2,0,0,0,0,0,,0,True
+Anonconotus baracunensis,Tettigoniidae,10,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Antaxius difformis,Tettigoniidae,20,2,16,2,1,13,3,0,0,13,3,13,192000 Hz x13; 44100 Hz x3,0,False
+Antaxius hispanicus,Tettigoniidae,32,3,8,2,0,0,3,0,0,7,1,7,192000 Hz x7; 256000 Hz x1,0,True
+Antaxius kraussii,Tettigoniidae,2,1,3,1,1,3,2,0,0,3,0,0,96000 Hz x2; 256000 Hz x1,0,False
+Antaxius pedestris,Tettigoniidae,49,2,13,2,2,13,4,0,0,11,2,11,192000 Hz x11; 44100 Hz x2,0,False
+Antaxius spinibrachius,Tettigoniidae,62,2,15,3,2,3,4,0,0,5,10,3,44100 Hz x9; 192000 Hz x2; 96000 Hz x2; 256000 Hz x1,1,False
+Arcyptera fusca,Acrididae,22,5,16,3,1,1,6,3,1,13,3,13,192000 Hz x11; 256000 Hz x2; 48000 Hz x1; 44100 Hz x1,1,False
+Baetica ustulata,Tettigoniidae,19,1,6,1,0,0,1,0,0,1,5,0,96000 Hz x6,0,False
+Barbitistes fischeri,Tettigoniidae,125,2,9,2,2,9,4,0,0,5,4,4,48000 Hz x4; 256000 Hz x4; 96000 Hz x1,0,False
+Barbitistes obtusus,Tettigoniidae,22,2,20,1,1,20,3,0,0,20,0,20,192000 Hz x19; 48000 Hz x1,0,False
+Barbitistes ocskayi,Tettigoniidae,15,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Barbitistes serricauda,Tettigoniidae,38,4,30,4,2,12,6,2,0,15,15,13,256000 Hz x15; 48000 Hz x9; 96000 Hz x2; 192000 Hz x2,1,False
+Barbitistes yersini,Tettigoniidae,28,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Bicolorana bicolor,Tettigoniidae,76,5,45,3,1,36,6,1,1,37,8,36,192000 Hz x36; 96000 Hz x5; 44100 Hz x4,0,True
+Bicolorana kraussi,Tettigoniidae,10,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Chorthippus apicalis,Acrididae,9,4,33,3,1,2,5,1,1,33,0,31,192000 Hz x27; 48000 Hz x2; 96000 Hz x2,2,True
+Chorthippus apricarius,Acrididae,34,7,30,4,2,2,9,2,0,30,0,18,44100 Hz x12; 192000 Hz x11; 48000 Hz x5,2,False
+Chorthippus biguttulus,Acrididae,225,7,120,6,3,7,10,4,1,71,49,33,44100 Hz x39; 256000 Hz x36; 192000 Hz x23; 96000 Hz x12,7,True
+Chorthippus binotatus,Acrididae,32,3,59,4,2,2,5,1,0,54,5,44,192000 Hz x36; 44100 Hz x10; 48000 Hz x6; 256000 Hz x5,2,True
+Chorthippus brunneus,Acrididae,97,6,76,9,5,9,11,5,4,62,14,41,192000 Hz x26; 44100 Hz x22; 256000 Hz x10; 48000 Hz x6,8,True
+Chorthippus dorsatus,Acrididae,22,6,30,4,1,1,7,3,1,27,3,25,192000 Hz x24; 44100 Hz x3; 96000 Hz x2,1,True
+Chorthippus jacobsi,Acrididae,42,5,43,3,1,1,6,0,0,37,6,34,192000 Hz x25; 48000 Hz x6; 256000 Hz x6; 96000 Hz x5,1,True
+Chorthippus mollis,Acrididae,175,6,63,5,1,1,7,6,3,53,10,10,44100 Hz x47; 192000 Hz x9; 48000 Hz x3; 256000 Hz x2,1,True
+Chorthippus nevadensis,Acrididae,14,1,0,0,0,0,1,0,0,0,0,0,,0,False
+Chorthippus rubratibialis,Acrididae,13,2,34,1,1,34,3,0,0,34,0,34,192000 Hz x34,0,False
+Chorthippus vagans,Acrididae,44,6,89,4,1,1,7,7,3,38,51,37,44100 Hz x40; 192000 Hz x30; 256000 Hz x8; 48000 Hz x6,1,True
+Chrysochraon dispar,Acrididae,26,5,29,4,2,3,7,4,1,28,1,16,192000 Hz x12; 44100 Hz x10; 48000 Hz x3; 96000 Hz x2,1,True
+Conocephalus concolor,Tettigoniidae,1,1,0,0,0,0,1,0,0,0,0,0,,0,False
+Conocephalus conocephalus,Tettigoniidae,38,2,0,0,0,0,2,0,0,0,0,0,,0,True
+Conocephalus dorsalis,Tettigoniidae,43,3,4,1,0,0,3,2,1,4,0,1,44100 Hz x4,0,True
+Conocephalus fuscus,Tettigoniidae,69,5,62,4,2,2,7,3,2,28,34,18,256000 Hz x39; 192000 Hz x17; 44100 Hz x5; 96000 Hz x1,0,True
+Ctenodecticus bolivari,Tettigoniidae,20,2,0,0,0,0,2,0,0,0,0,0,,0,True
+Cyrtaspis scutata,Tettigoniidae,70,2,60,2,1,1,3,0,0,0,59,1,96000 Hz x60,0,False
+Decticus albifrons,Tettigoniidae,110,4,45,7,5,6,9,4,3,29,16,29,192000 Hz x17; 256000 Hz x15; 48000 Hz x5; 44100 Hz x2,5,True
+Decticus verrucivorus,Tettigoniidae,110,7,51,4,1,1,8,4,2,42,9,35,192000 Hz x29; 256000 Hz x8; 44100 Hz x7; 48000 Hz x5,1,True
+Dociostaurus jagoi,Acrididae,8,2,7,1,0,0,2,0,0,0,7,0,256000 Hz x7,0,True
+Dociostaurus maroccanus,Acrididae,5,1,13,2,1,1,2,0,0,4,9,1,44100 Hz x10; 96000 Hz x2; 48000 Hz x1,0,False
+Ducetia japonica,Tettigoniidae,19,3,9,2,1,3,4,1,1,9,0,3,96000 Hz x6,3,True
+Ephippiger diurnus,Tettigoniidae,115,5,43,4,2,2,7,5,2,23,20,20,192000 Hz x17; 256000 Hz x15; 96000 Hz x7; 44100 Hz x2,2,False
+Ephippiger ephippiger,Tettigoniidae,23,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Ephippiger perforatus,Tettigoniidae,10,2,11,1,1,11,3,0,0,11,0,11,192000 Hz x11,0,False
+Ephippiger persicarius,Tettigoniidae,15,1,0,0,0,0,1,0,0,0,0,0,,0,True
+Ephippiger terrestris,Tettigoniidae,21,3,7,1,0,0,3,0,0,7,0,7,192000 Hz x6; 48000 Hz x1,0,False
+Ephippigerida areolaria,Tettigoniidae,10,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Euchorthippus declivus,Acrididae,25,5,18,4,2,3,7,1,1,18,0,15,192000 Hz x12; 44100 Hz x3,3,True
+Euchorthippus elegantulus,Acrididae,7,3,16,2,0,0,3,1,0,9,7,7,192000 Hz x7; 256000 Hz x7; 96000 Hz x2,0,True
+Eugryllodes escalerae,Gryllidae,31,3,16,2,1,3,4,0,0,3,13,3,256000 Hz x9; 96000 Hz x4,3,True
+Eugryllodes pipiens,Gryllidae,44,1,49,2,2,49,3,3,0,29,20,6,96000 Hz x41; 192000 Hz x5; 256000 Hz x2; 48000 Hz x1,0,True
+Eumodicogryllus bordigalensis,Gryllidae,68,3,90,8,6,9,9,8,5,34,56,29,44100 Hz x47; 192000 Hz x17; 96000 Hz x8; 256000 Hz x6,9,True
+Eumodicogryllus theryi,Gryllidae,14,2,10,1,0,0,2,0,0,5,5,0,256000 Hz x5; 96000 Hz x5,0,True
+Eupholidoptera chabrieri,Tettigoniidae,19,2,1,1,1,1,3,0,0,1,0,1,192000 Hz x1,0,True
+Eupholidoptera magnifica,Tettigoniidae,7,2,4,1,0,0,2,0,0,4,0,0,44100 Hz x4,0,False
+Eupholidoptera megastyla,Tettigoniidae,9,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Eupholidoptera schmidti,Tettigoniidae,58,3,1,1,0,0,3,2,2,1,0,0,96000 Hz x1,0,True
+Euthystira brachyptera,Acrididae,19,4,38,4,1,1,5,2,1,25,13,24,192000 Hz x22; 44100 Hz x9; 256000 Hz x4; 48000 Hz x1,1,True
+Gampsocleis abbreviata,Tettigoniidae,14,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Gampsocleis glabra,Tettigoniidae,57,3,10,1,0,0,3,1,1,10,0,0,44100 Hz x10,0,False
+Gomphocerippus rufus,Acrididae,31,3,51,4,2,19,5,1,0,41,10,19,44100 Hz x21; 192000 Hz x14; 96000 Hz x10; 256000 Hz x3,1,True
+Gomphocerus sibiricus,Acrididae,28,5,14,1,0,0,5,4,1,14,0,14,192000 Hz x14,0,True
+Gryllodes sigillatus,Gryllidae,9,3,17,6,4,8,7,1,0,17,0,8,96000 Hz x10; 44100 Hz x1,6,True
+Gryllodinus kerkennensis,Gryllidae,11,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Gryllotalpa africana,Gryllotalpidae,44,3,2,1,0,0,3,0,0,0,2,0,96000 Hz x2,0,True
+Gryllotalpa gryllotalpa,Gryllotalpidae,68,5,17,10,8,13,13,14,9,14,3,7,96000 Hz x9; 48000 Hz x1,7,True
+Gryllotalpa vineae,Gryllotalpidae,31,2,6,1,1,6,3,9,3,6,0,6,,6,True
+Gryllus assimilis,Gryllidae,21,3,2,2,0,0,3,0,0,2,0,2,96000 Hz x1; 44100 Hz x1,0,False
+Gryllus bimaculatus,Gryllidae,84,6,33,5,4,5,10,8,3,8,25,5,44100 Hz x18; 96000 Hz x10; 48000 Hz x2; 256000 Hz x2,1,True
+Gryllus campestris,Gryllidae,182,10,78,14,11,17,21,23,14,75,3,68,192000 Hz x44; 44100 Hz x8; 96000 Hz x6; 48000 Hz x3,16,True
+Homoeoxipha lycoides,Trigonidiidae,21,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Isophya kraussii,Tettigoniidae,22,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Isophya modestior,Tettigoniidae,77,3,0,0,0,0,3,0,0,0,0,0,,0,True
+Isophya pyrenaea,Tettigoniidae,50,3,6,1,0,0,3,1,0,6,0,6,48000 Hz x6,0,False
+Isophya rhodopensis,Tettigoniidae,42,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Isophya speciosa,Tettigoniidae,20,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Isophya tosevski,Tettigoniidae,8,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Leptophyes albovittata,Tettigoniidae,23,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Leptophyes boscii,Tettigoniidae,20,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Leptophyes laticauda,Tettigoniidae,20,5,91,3,1,1,6,27,0,76,15,76,192000 Hz x75; 44100 Hz x15,1,False
+Leptophyes lisae,Tettigoniidae,6,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Leptophyes punctatissima,Tettigoniidae,77,4,117,2,0,0,4,1,0,6,111,5,256000 Hz x92; 44100 Hz x14; 96000 Hz x7; 192000 Hz x3,0,True
+Lluciapomaresius asturiensis,Tettigoniidae,8,1,0,0,0,0,1,0,0,0,0,0,,0,False
+Lluciapomaresius stalii,Tettigoniidae,29,3,37,2,0,0,3,0,0,19,18,18,192000 Hz x18; 256000 Hz x15; 96000 Hz x4,0,True
+Loxoblemmus equestris,Gryllidae,13,2,33,2,1,30,3,0,0,33,0,33,48000 Hz x3,30,True
+Meconema meridionale,Tettigoniidae,13,4,3,1,0,0,4,1,0,3,0,0,44100 Hz x3,0,False
+Melanogryllus desertus,Gryllidae,67,3,11,2,0,0,3,1,0,5,6,5,44100 Hz x6; 192000 Hz x4; 48000 Hz x1,0,False
+Metaplastes ornatus,Tettigoniidae,37,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Metaplastes pulchripennis,Tettigoniidae,26,3,2,1,0,0,3,0,0,1,1,0,44100 Hz x2,0,False
+Metrioptera brachyptera,Tettigoniidae,61,3,16,3,2,2,5,1,0,4,12,1,256000 Hz x6; 44100 Hz x5; 96000 Hz x3; 384000 Hz x1,1,True
+Metrioptera saussuriana,Tettigoniidae,121,4,16,3,0,0,4,1,1,12,4,11,192000 Hz x11; 96000 Hz x3; 256000 Hz x2,0,True
+Modestana ebneri,Tettigoniidae,2,1,3,1,1,3,2,0,0,1,2,0,96000 Hz x3,0,False
+Montana stricta,Tettigoniidae,8,1,1,1,1,1,2,0,0,1,0,0,44100 Hz x1,0,False
+Myrmeleotettix maculatus,Acrididae,50,6,27,2,0,0,6,2,1,22,5,13,192000 Hz x13; 44100 Hz x9; 256000 Hz x4; 96000 Hz x1,0,True
+Natula averni,Trigonidiidae,53,2,8,2,1,4,3,1,1,4,4,4,192000 Hz x4; 44100 Hz x3; 256000 Hz x1,0,True
+Nemobius sylvestris,Trigonidiidae,53,5,34,6,4,6,9,5,4,19,15,9,256000 Hz x11; 44100 Hz x10; 192000 Hz x4; 96000 Hz x4,5,True
+Neocallicrania selligera,Tettigoniidae,18,3,2,2,2,2,5,0,0,2,0,2,192000 Hz x1,1,True
+Odontura glabricauda,Tettigoniidae,22,2,2,1,0,0,2,0,0,0,2,0,96000 Hz x2,0,False
+Odontura macphersoni,Tettigoniidae,12,3,12,2,0,0,3,0,0,6,6,3,256000 Hz x7; 44100 Hz x3; 192000 Hz x2,0,False
+Oecanthus dulcisonans,Gryllidae,55,4,11,2,1,5,5,5,4,4,5,5,44100 Hz x5; 192000 Hz x3; 96000 Hz x2; 256000 Hz x1,0,True
+Oecanthus euryelytra,Gryllidae,10,2,6,1,1,6,3,0,0,6,0,6,,6,False
+Oecanthus indicus,Gryllidae,13,2,12,1,0,0,2,0,0,12,0,0,96000 Hz x12,0,False
+Oecanthus pellucens,Gryllidae,95,8,54,7,4,4,12,12,7,23,31,20,44100 Hz x28; 192000 Hz x16; 256000 Hz x4; 48000 Hz x1,4,True
+Omocestus panteli,Acrididae,10,2,1,1,0,0,2,0,0,0,1,0,256000 Hz x1,0,True
+Omocestus raymondi,Acrididae,20,3,36,2,0,0,3,4,0,32,4,32,192000 Hz x24; 48000 Hz x8; 44100 Hz x3; 96000 Hz x1,0,False
+Omocestus rufipes,Acrididae,33,4,33,2,0,0,4,5,2,32,1,25,192000 Hz x15; 44100 Hz x7; 96000 Hz x6; 48000 Hz x4,0,True
+Omocestus viridulus,Acrididae,46,5,35,5,3,3,8,6,3,24,11,20,192000 Hz x15; 96000 Hz x7; 256000 Hz x6; 48000 Hz x3,1,True
+Pachytrachis gracilis,Tettigoniidae,51,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Pachytrachis striolatus,Tettigoniidae,14,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Parasteropleurus martorellii,Tettigoniidae,3,1,15,1,1,15,2,0,0,14,1,0,256000 Hz x13; 96000 Hz x2,0,False
+Parnassiana chelmos,Tettigoniidae,13,2,4,1,0,0,2,1,0,0,4,0,44100 Hz x4,0,False
+Parnassiana coracis,Tettigoniidae,12,2,1,1,0,0,2,0,0,1,0,0,96000 Hz x1,0,False
+Phaneroptera falcata,Tettigoniidae,77,5,10,3,2,2,7,2,1,6,4,2,44100 Hz x4; 256000 Hz x4; 96000 Hz x1,1,False
+Phaneroptera nana,Tettigoniidae,226,7,61,4,2,5,9,1,1,26,35,26,256000 Hz x25; 192000 Hz x21; 96000 Hz x8; 44100 Hz x2,5,True
+Pholidoptera aptera,Tettigoniidae,45,5,35,3,2,33,7,1,0,35,0,33,192000 Hz x31; 44100 Hz x2; 48000 Hz x1,1,False
+Pholidoptera fallax,Tettigoniidae,31,4,61,2,2,61,6,3,0,61,0,61,192000 Hz x60,1,False
+Pholidoptera femorata,Tettigoniidae,106,5,12,2,0,0,5,0,0,3,9,3,44100 Hz x9; 96000 Hz x2; 192000 Hz x1,0,True
+Pholidoptera frivaldszkyi,Tettigoniidae,5,2,3,1,0,0,2,0,0,0,3,0,44100 Hz x3,0,False
+Pholidoptera griseoaptera,Tettigoniidae,61,5,292,6,4,6,9,5,2,36,256,23,44100 Hz x229; 256000 Hz x38; 192000 Hz x16; 96000 Hz x2,6,False
+Pholidoptera littoralis,Tettigoniidae,62,4,2,1,0,0,4,0,0,0,2,0,44100 Hz x1; 96000 Hz x1,0,False
+Pholidoptera macedonica,Tettigoniidae,10,2,2,1,0,0,2,0,0,0,2,0,44100 Hz x2,0,False
+Platycleis affinis,Tettigoniidae,79,4,46,3,1,1,5,1,1,24,22,16,44100 Hz x14; 192000 Hz x13; 256000 Hz x12; 96000 Hz x4,0,True
+Platycleis albopunctata,Tettigoniidae,158,5,90,6,4,4,9,3,2,46,44,37,256000 Hz x40; 192000 Hz x26; 48000 Hz x9; 44100 Hz x7,2,True
+Platycleis escalerai,Tettigoniidae,8,2,7,1,0,0,2,0,0,1,6,0,44100 Hz x7,0,False
+Platycleis falx,Tettigoniidae,54,2,7,2,2,7,4,0,0,6,1,5,192000 Hz x5; 96000 Hz x2,0,True
+Platycleis grisea,Tettigoniidae,42,4,18,2,1,10,5,0,0,15,3,10,192000 Hz x10; 44100 Hz x7; 96000 Hz x1,0,True
+Platycleis intermedia,Tettigoniidae,65,3,38,2,1,6,4,4,1,9,29,6,44100 Hz x17; 256000 Hz x15; 48000 Hz x6,0,True
+Platycleis sabulosa,Tettigoniidae,62,2,20,1,0,0,2,0,0,8,12,0,256000 Hz x16; 44100 Hz x2; 96000 Hz x2,0,True
+Poecilimon affinis,Tettigoniidae,80,3,0,0,0,0,3,2,1,0,0,0,,0,False
+Poecilimon amissus,Tettigoniidae,19,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Poecilimon chopardi,Tettigoniidae,22,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Poecilimon elegans,Tettigoniidae,6,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Poecilimon hamatus,Tettigoniidae,19,2,7,1,0,0,2,0,0,1,6,0,44100 Hz x7,0,False
+Poecilimon jonicus,Tettigoniidae,65,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Poecilimon laevissimus,Tettigoniidae,9,1,0,0,0,0,1,0,0,0,0,0,,0,False
+Poecilimon obesus,Tettigoniidae,8,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Poecilimon orbelicus,Tettigoniidae,2,2,3,1,0,0,2,0,0,0,3,0,44100 Hz x3,0,False
+Poecilimon ornatus,Tettigoniidae,28,4,5,2,1,4,5,0,0,4,1,4,192000 Hz x4; 44100 Hz x1,0,True
+Poecilimon sanctipauli,Tettigoniidae,9,2,4,1,0,0,2,0,0,1,3,0,44100 Hz x4,0,False
+Poecilimon schmidtii,Tettigoniidae,6,2,1,1,0,0,2,0,0,0,1,0,96000 Hz x1,0,False
+Poecilimon superbus,Tettigoniidae,3,1,8,1,1,8,2,0,0,1,7,0,44100 Hz x8,0,True
+Poecilimon thoracicus,Tettigoniidae,6,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Poecilimon zimmeri,Tettigoniidae,14,1,0,0,0,0,1,0,0,0,0,0,,0,False
+Polionemobius taprobanense,Trigonidiidae,12,2,5,1,1,5,3,0,0,5,0,5,,5,True
+Polysarcus denticauda,Tettigoniidae,32,5,18,3,1,1,6,1,0,13,5,13,192000 Hz x12; 256000 Hz x3; 44100 Hz x2,1,False
+Polysarcus scutatus,Tettigoniidae,24,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Pseudochorthippus montanus,Acrididae,13,2,1,1,0,0,2,2,2,1,0,0,44100 Hz x1,0,False
+Pseudochorthippus parallelus,Acrididae,82,8,83,7,4,6,12,3,1,59,24,44,192000 Hz x33; 256000 Hz x18; 44100 Hz x14; 96000 Hz x8,4,True
+Psorodonotus macedonicus,Tettigoniidae,11,3,0,0,0,0,3,0,0,0,0,0,,0,False
+Pterolepis cordubensis,Tettigoniidae,29,2,0,0,0,0,2,0,0,0,0,0,,0,True
+Pterolepis pedata,Tettigoniidae,26,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Pterolepis spoliata,Tettigoniidae,52,2,10,1,0,0,2,0,0,1,9,0,96000 Hz x10,0,True
+Pteronemobius heydenii,Trigonidiidae,133,4,31,6,4,5,8,4,3,19,12,19,44100 Hz x12; 192000 Hz x11; 48000 Hz x3,5,True
+Pteronemobius lineolatus,Trigonidiidae,33,2,12,3,2,2,4,0,0,3,9,2,96000 Hz x10; 48000 Hz x1,1,True
+Pterophylla camellifolia,Tettigoniidae,19,1,1,1,1,1,2,3,3,1,0,1,,1,True
+Pycnogaster inermis,Tettigoniidae,5,1,5,1,0,0,1,0,0,1,4,0,96000 Hz x4; 256000 Hz x1,0,False
+Pycnogaster jugicola,Tettigoniidae,30,4,41,2,0,0,4,0,0,35,6,35,192000 Hz x35; 256000 Hz x5; 96000 Hz x1,0,False
+Rhacocleis annulata,Tettigoniidae,50,3,27,2,0,0,3,0,0,17,8,16,192000 Hz x14; 44100 Hz x9; 256000 Hz x2; 96000 Hz x2,0,True
+Rhacocleis baccettii,Tettigoniidae,32,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Rhacocleis germanica,Tettigoniidae,37,3,7,2,1,1,4,0,0,1,6,1,44100 Hz x4; 96000 Hz x2; 192000 Hz x1,0,False
+Rhacocleis graeca,Tettigoniidae,3,2,1,1,0,0,2,0,0,1,0,0,44100 Hz x1,0,False
+Rhacocleis maculipedes,Tettigoniidae,13,1,0,0,0,0,1,1,1,0,0,0,,0,False
+Roeseliana ambitiosa,Tettigoniidae,12,1,0,0,0,0,1,0,0,0,0,0,,0,False
+Roeseliana azami,Tettigoniidae,89,2,6,1,1,6,3,0,0,6,0,6,192000 Hz x6,0,True
+Roeseliana roeselii,Tettigoniidae,107,8,72,6,2,3,10,2,1,39,33,20,256000 Hz x28; 44100 Hz x17; 192000 Hz x14; 96000 Hz x7,2,True
+Ruspolia nitidula,Tettigoniidae,46,4,96,6,4,8,8,8,3,52,44,52,192000 Hz x40; 256000 Hz x34; 96000 Hz x15; 48000 Hz x1,6,True
+Saga hellenica,Tettigoniidae,88,2,0,0,0,0,2,0,0,0,0,0,,0,True
+Sardoplatycleis galvagnii,Tettigoniidae,4,1,0,0,0,0,1,1,1,0,0,0,,0,False
+Sepiana sepium,Tettigoniidae,64,4,60,4,2,2,6,1,0,54,6,51,192000 Hz x30; 96000 Hz x17; 44100 Hz x9; 48000 Hz x2,2,True
+Sorapagus catalaunicus,Tettigoniidae,22,3,71,3,2,64,5,0,0,64,7,64,192000 Hz x63; 96000 Hz x5; 256000 Hz x2,1,False
+Stauroderus scalaris,Acrididae,52,4,37,3,1,1,5,4,2,30,7,30,192000 Hz x26; 96000 Hz x4; 44100 Hz x3; 48000 Hz x3,1,True
+Stenobothrus fischeri,Acrididae,18,3,4,2,0,0,3,0,0,3,1,2,44100 Hz x2; 48000 Hz x2,0,False
+Stenobothrus lineatus,Acrididae,38,6,40,3,0,0,6,5,3,33,7,24,192000 Hz x19; 96000 Hz x11; 48000 Hz x5; 44100 Hz x3,0,True
+Stenobothrus nigromaculatus,Acrididae,30,5,10,2,0,0,5,3,0,7,3,6,256000 Hz x4; 48000 Hz x3; 192000 Hz x3,0,False
+Stenobothrus rubicundulus,Acrididae,33,2,17,2,1,10,3,0,0,10,7,10,192000 Hz x9; 44100 Hz x7; 48000 Hz x1,0,False
+Stenobothrus stigmaticus,Acrididae,24,5,24,3,1,1,6,1,0,22,2,10,44100 Hz x12; 192000 Hz x7; 48000 Hz x2; 256000 Hz x1,1,True
+Steropleurus andalusius,Tettigoniidae,26,2,27,1,0,0,2,0,0,4,23,0,96000 Hz x14; 256000 Hz x13,0,True
+Stethophyma grossum,Acrididae,6,3,10,4,2,3,5,1,0,7,3,5,256000 Hz x3; 192000 Hz x2; 44100 Hz x2,3,True
+Svercus palmetorum,Gryllidae,63,2,21,2,1,9,3,4,3,9,12,9,44100 Hz x11; 96000 Hz x1,9,True
+Tarbinskiellus portentosus,Gryllidae,11,2,0,0,0,0,2,1,1,0,0,0,,0,False
+Tartarogryllus tartarus,Gryllidae,12,3,9,1,0,0,3,0,0,1,8,0,44100 Hz x9,0,False
+Tessellana orina,Tettigoniidae,9,2,0,0,0,0,2,0,0,0,0,0,,0,False
+Tessellana tessellata,Tettigoniidae,47,4,53,3,1,1,5,0,0,15,38,13,256000 Hz x20; 44100 Hz x20; 192000 Hz x10; 48000 Hz x1,1,True
+Tettigonia cantans,Tettigoniidae,106,5,67,5,2,2,7,5,2,30,37,24,256000 Hz x37; 192000 Hz x21; 44100 Hz x3; 96000 Hz x3,2,True
+Tettigonia caudata,Tettigoniidae,29,5,5,3,1,1,6,0,0,2,3,1,44100 Hz x3; 96000 Hz x1; 48000 Hz x1,0,False
+Tettigonia hispanica,Tettigoniidae,23,3,13,2,1,6,4,1,0,8,5,7,192000 Hz x7; 256000 Hz x5; 96000 Hz x1,0,False
+Tettigonia longispina,Tettigoniidae,10,2,5,1,1,5,3,1,0,5,0,0,44100 Hz x5,0,False
+Tettigonia viridissima,Tettigoniidae,126,9,194,13,11,14,20,17,13,75,119,43,256000 Hz x107; 192000 Hz x26; 312500 Hz x21; 44100 Hz x19,13,True
+Thyreonotus bidens,Tettigoniidae,16,1,0,0,0,0,1,0,0,0,0,0,,0,True
+Thyreonotus corsicus,Tettigoniidae,48,3,24,2,1,16,4,0,0,16,8,16,192000 Hz x16; 96000 Hz x7; 256000 Hz x1,0,True
+Tylopsis lilifolia,Tettigoniidae,22,3,20,2,0,0,3,0,0,7,13,7,256000 Hz x8; 192000 Hz x7; 96000 Hz x5,0,True
+Uromenus brevicollis,Tettigoniidae,46,2,7,1,0,0,2,0,0,3,4,0,44100 Hz x6; 256000 Hz x1,0,False
+Uromenus rugosicollis,Tettigoniidae,113,3,46,3,1,1,4,4,1,40,6,40,192000 Hz x36; 96000 Hz x8; 48000 Hz x1,1,True
+Velarifictorus micado,Gryllidae,14,2,6,1,1,6,3,0,0,6,0,6,,6,True
+Vichetia oblongicollis,Tettigoniidae,15,2,3,1,0,0,2,0,0,1,2,0,44100 Hz x3,0,False
+Yersinella beybienkoi,Tettigoniidae,26,3,2,1,1,2,4,0,0,2,0,2,192000 Hz x2,0,False
+Yersinella raymondii,Tettigoniidae,35,5,4,1,0,0,5,0,0,0,4,0,44100 Hz x4,0,False
+Zeuneriana abbreviata,Tettigoniidae,22,2,50,3,2,24,4,0,0,24,26,24,192000 Hz x23; 256000 Hz x19; 96000 Hz x7,1,False

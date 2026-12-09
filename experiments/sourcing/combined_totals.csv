@@ -1,0 +1,6 @@
+subset,species,train_recordings,pool_addable_wav,species_pool_adds_a_new_recordist,inat_records,inat_lossless,species_inat_3plus_names,bioacoustica_usable,species_bioacoustica_any,observation_org_derivatives_allowed,species_3plus_new_recordists_any_source,species_no_new_recordist_any_source
+all 203,203,7766,4215,94,12938,2779,96,1090,136,556,124,34
+92 val species,92,5145,2950,62,12176,2511,71,796,73,507,79,4
+under 20 train recordings,79,838,398,21,3493,613,16,134,35,20,24,25
+under 50 train recordings,149,2985,1865,57,4834,1030,52,616,88,149,74,32
+1 or 2 train recordists,98,2112,620,30,3671,692,22,222,44,12,36,30

@@ -1,0 +1,7 @@
+subset,species,species_with_additions,species_gaining_new_recordist,species_gaining_2plus_new_recordists,train_recordings,addable_wav,addable_from_new_recordists,new_species_recordist_pairs,addable_mp3,median_train_recordists_now,median_recordists_after
+all,203,152,94,44,7766,4215,771,192,313,3,3
+under 20 train recordings,79,49,21,3,838,398,149,26,19,2,2
+under 50 train recordings,149,103,57,19,2985,1865,549,81,133,2,3
+100 or more train recordings,16,16,14,11,2238,998,77,51,83,5.0,8.0
+1 or 2 train recordists,98,58,30,7,2112,620,306,37,28,2.0,2.0
+4 or fewer train recordists,163,112,60,21,4749,2081,572,94,108,2,3

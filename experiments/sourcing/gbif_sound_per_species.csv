@@ -1,0 +1,686 @@
+datasetKey,dataset,species,sound_records,recordists,train_recordings,train_recordists,in_val_species
+20524cf7-66f8-49d2-a274-102e1090e502,Academy of Natural Sciences Entomology Collection,Gryllus bimaculatus,36,1,84,6,True
+20524cf7-66f8-49d2-a274-102e1090e502,Academy of Natural Sciences Entomology Collection,Gryllodes sigillatus,11,1,9,3,True
+20524cf7-66f8-49d2-a274-102e1090e502,Academy of Natural Sciences Entomology Collection,Acheta domesticus,8,1,27,6,True
+20524cf7-66f8-49d2-a274-102e1090e502,Academy of Natural Sciences Entomology Collection,Svercus palmetorum,3,1,63,2,True
+20524cf7-66f8-49d2-a274-102e1090e502,Academy of Natural Sciences Entomology Collection,Velarifictorus micado,1,1,14,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pterophylla camellifolia,2955,1806,19,1,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Oecanthus pellucens,1682,501,95,8,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllus campestris,1298,530,182,10,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tettigonia viridissima,920,309,126,9,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eumodicogryllus bordigalensis,524,157,68,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Roeseliana roeselii,494,134,107,8,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tettigonia cantans,473,160,106,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Velarifictorus micado,439,168,14,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus biguttulus,364,108,225,7,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pholidoptera griseoaptera,355,87,61,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Acheta domesticus,328,101,27,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllus bimaculatus,245,129,84,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllotalpa gryllotalpa,207,149,68,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pseudochorthippus parallelus,204,62,82,8,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ruspolia nitidula,196,108,46,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pteronemobius heydenii,196,78,133,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Nemobius sylvestris,190,79,53,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus brunneus,182,80,97,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Oecanthus dulcisonans,181,75,55,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllotalpa vineae,170,89,31,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Decticus albifrons,151,97,110,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Conocephalus fuscus,129,21,69,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllodes sigillatus,103,65,9,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus mollis,100,52,175,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Decticus verrucivorus,87,48,110,7,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Svercus palmetorum,78,36,63,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Omocestus viridulus,77,35,46,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus apricarius,69,30,34,7,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Bicolorana bicolor,65,34,76,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus dorsatus,63,32,22,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chrysochraon dispar,62,34,26,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pholidoptera aptera,59,29,45,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Leptophyes punctatissima,50,8,77,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Phaneroptera nana,46,28,226,7,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Natula averni,32,18,53,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Stenobothrus lineatus,30,15,38,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Metrioptera brachyptera,28,9,61,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tettigonia caudata,26,12,29,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Omocestus rufipes,25,18,33,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ephippiger diurnus,25,16,115,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllotalpa africana,24,16,44,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gryllus assimilis,23,15,21,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Stauroderus scalaris,23,18,52,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus vagans,22,18,44,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Platycleis grisea,22,12,42,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eupholidoptera schmidti,21,12,58,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Stethophyma grossum,21,16,6,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gomphocerippus rufus,21,11,31,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Uromenus rugosicollis,20,16,113,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Melanogryllus desertus,18,13,67,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Barbitistes serricauda,18,4,38,4,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ephippiger ephippiger,18,17,23,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gomphocerus sibiricus,18,13,28,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gampsocleis glabra,17,10,57,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Polysarcus denticauda,15,12,32,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Platycleis intermedia,15,9,65,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Platycleis sabulosa,15,11,62,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Oecanthus euryelytra,15,11,10,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Euchorthippus declivus,14,10,25,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Platycleis affinis,14,10,79,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Platycleis albopunctata,13,9,158,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Euthystira brachyptera,13,8,19,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eugryllodes pipiens,12,9,44,1,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pseudochorthippus montanus,11,11,13,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Loxoblemmus equestris,11,9,13,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Metrioptera saussuriana,10,8,121,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Phaneroptera falcata,10,9,77,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus apicalis,10,7,9,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Rhacocleis annulata,10,4,50,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pteronemobius lineolatus,9,8,33,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus jacobsi,9,7,42,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Arcyptera fusca,9,9,22,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Conocephalus dorsalis,9,3,43,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Cyrtaspis scutata,9,6,70,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tessellana tessellata,8,8,47,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ducetia japonica,8,6,19,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Barbitistes fischeri,8,4,125,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Thyreonotus corsicus,8,4,48,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tarbinskiellus portentosus,8,4,11,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Myrmeleotettix maculatus,7,6,50,6,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Sepiana sepium,7,6,64,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Omocestus raymondi,7,3,20,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eugryllodes escalerae,7,6,31,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Polionemobius taprobanense,7,6,12,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Poecilimon ornatus,7,5,28,4,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Yersinella raymondii,7,5,35,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Platycleis falx,6,4,54,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Leptophyes laticauda,5,4,20,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Uromenus brevicollis,5,2,46,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ephippiger terrestris,5,3,21,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Stenobothrus nigromaculatus,5,5,30,5,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Stenobothrus rubicundulus,5,5,33,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pholidoptera femorata,5,2,106,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eupholidoptera magnifica,4,3,7,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Conocephalus conocephalus,4,4,38,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eupholidoptera chabrieri,4,4,19,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Barbitistes obtusus,4,3,22,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Isophya modestior,3,2,77,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ctenodecticus bolivari,3,3,20,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Neocallicrania selligera,3,3,18,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Lluciapomaresius asturiensis,3,3,8,1,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Acheta hispanicus,3,1,10,1,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Zeuneriana abbreviata,3,2,22,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Thyreonotus bidens,3,3,16,1,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Isophya speciosa,3,1,20,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pholidoptera littoralis,3,3,62,4,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pholidoptera fallax,3,3,31,4,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Bicolorana kraussi,2,2,10,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pholidoptera frivaldszkyi,2,1,5,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pterolepis pedata,2,2,26,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Chorthippus binotatus,2,2,32,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pycnogaster jugicola,2,2,30,4,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Roeseliana azami,2,2,89,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Euchorthippus elegantulus,2,2,7,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Conocephalus concolor,2,1,1,1,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Isophya pyrenaea,2,2,50,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Eumodicogryllus theryi,2,2,14,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Gampsocleis abbreviata,2,2,14,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Stenobothrus stigmaticus,2,2,24,5,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Isophya kraussii,2,1,22,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Acrometopa servillea,2,2,7,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tylopsis lilifolia,1,1,22,3,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Yersinella beybienkoi,1,1,26,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Acrometopa macropoda,1,1,7,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pachytrachis gracilis,1,1,51,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Ephippiger persicarius,1,1,15,1,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Oecanthus indicus,1,1,13,2,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Tartarogryllus tartarus,1,1,12,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Rhacocleis germanica,1,1,37,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Sardoplatycleis galvagnii,1,1,4,1,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Rhacocleis maculipedes,1,1,13,1,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Polysarcus scutatus,1,1,24,3,False
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Saga hellenica,1,1,88,2,True
+50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,Pterolepis spoliata,1,1,52,2,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Myrmeleotettix maculatus,6,1,50,6,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Nemobius sylvestris,3,1,53,5,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Chorthippus biguttulus,3,1,225,7,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Chorthippus vagans,2,1,44,6,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Stethophyma grossum,2,1,6,3,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Conocephalus fuscus,1,1,69,5,True
+6454fdd4-b62f-11e2-afcb-00145eb45e9a,IBF Monitoring of Orthoptera,Roeseliana roeselii,1,1,107,8,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon affinis,34,1,80,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Tettigonia viridissima,19,3,126,9,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon ornatus,18,2,28,4,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ephippiger ephippiger,17,2,23,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Metaplastes ornatus,16,2,37,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon zimmeri,15,3,14,1,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ancistrura nigrovittata,14,2,15,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon jonicus,14,1,65,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera griseoaptera,13,2,61,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon sanctipauli,12,1,9,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Chorthippus dorsatus,11,2,22,6,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Decticus verrucivorus,11,2,110,7,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera fallax,11,2,31,4,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Rhacocleis germanica,11,3,37,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Isophya kraussii,11,3,22,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Eupholidoptera schmidti,10,2,58,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Polysarcus denticauda,10,1,32,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Eupholidoptera megastyla,9,2,9,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera macedonica,9,3,10,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Leptophyes punctatissima,9,2,77,4,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Parasteropleurus martorellii,9,2,3,1,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Isophya modestior,8,2,77,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Leptophyes albovittata,8,2,23,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon superbus,8,2,3,1,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Oecanthus pellucens,8,6,95,8,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Isophya tosevski,8,2,8,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Lluciapomaresius stalii,8,2,29,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gryllus campestris,8,5,182,10,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Leptophyes laticauda,8,3,20,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera aptera,8,2,45,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon thoracicus,7,3,6,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pseudochorthippus parallelus,7,1,82,8,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Barbitistes yersini,7,2,28,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Barbitistes ocskayi,7,2,15,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon chopardi,7,1,22,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Tettigonia cantans,7,2,106,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pseudochorthippus montanus,6,2,13,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Decticus albifrons,6,2,110,4,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon laevissimus,6,2,9,1,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Tylopsis lilifolia,6,2,22,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon hamatus,6,1,19,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ducetia japonica,5,1,19,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gryllodes sigillatus,5,2,9,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gryllus bimaculatus,5,3,84,6,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pachytrachis gracilis,5,2,51,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon obesus,5,1,8,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Yersinella raymondii,5,2,35,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera femorata,5,2,106,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gampsocleis abbreviata,5,2,14,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Acrometopa macropoda,5,1,7,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Phaneroptera nana,5,2,226,7,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Phaneroptera falcata,5,2,77,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Isophya speciosa,4,3,20,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Thyreonotus corsicus,4,3,48,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Barbitistes serricauda,4,2,38,4,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Oecanthus indicus,4,1,13,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Sorapagus catalaunicus,4,2,22,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon schmidtii,4,1,6,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Steropleurus andalusius,4,2,26,2,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Psorodonotus macedonicus,4,1,11,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Leptophyes lisae,4,1,6,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ephippigerida areolaria,4,1,10,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Eugryllodes pipiens,4,2,44,1,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pterolepis spoliata,4,1,52,2,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon orbelicus,4,2,2,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Saga hellenica,4,1,88,2,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Chrysochraon dispar,3,2,26,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera frivaldszkyi,3,2,5,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Lluciapomaresius asturiensis,3,1,8,1,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Metaplastes pulchripennis,3,1,26,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon elegans,3,1,6,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Tettigonia caudata,3,2,29,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Cyrtaspis scutata,3,2,70,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Nemobius sylvestris,3,2,53,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ephippiger perforatus,3,1,10,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Acheta domesticus,3,1,27,6,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Uromenus rugosicollis,3,1,113,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Isophya rhodopensis,3,1,42,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ruspolia nitidula,3,2,46,4,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pachytrachis striolatus,3,1,14,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Leptophyes boscii,3,1,20,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gomphocerippus rufus,3,1,31,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Poecilimon amissus,2,1,19,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Yersinella beybienkoi,2,2,26,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Rhacocleis graeca,2,1,3,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Myrmeleotettix maculatus,2,1,50,6,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Barbitistes fischeri,2,1,125,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Melanogryllus desertus,2,1,67,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ephippiger terrestris,2,1,21,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gampsocleis glabra,2,1,57,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Tettigonia hispanica,2,1,23,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Thyreonotus bidens,2,1,16,1,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Acrometopa servillea,2,1,7,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Pholidoptera littoralis,2,1,62,4,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Barbitistes obtusus,2,2,22,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Euchorthippus declivus,2,1,25,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gomphocerus sibiricus,2,1,28,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Homoeoxipha lycoides,1,1,21,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Arcyptera fusca,1,1,22,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Neocallicrania selligera,1,1,18,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Stenobothrus stigmaticus,1,1,24,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Stenobothrus fischeri,1,1,18,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Stauroderus scalaris,1,1,52,4,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Anonconotus baracunensis,1,1,10,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Anonconotus alpinus,1,1,15,2,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Baetica ustulata,1,1,19,1,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Acheta hispanicus,1,1,10,1,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Acrometopa italica,1,1,19,2,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Eugryllodes escalerae,1,1,31,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Eupholidoptera chabrieri,1,1,19,2,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gryllotalpa gryllotalpa,1,1,68,5,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Stenobothrus nigromaculatus,1,1,30,5,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Gryllotalpa vineae,1,1,31,2,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Isophya pyrenaea,1,1,50,3,False
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Ephippiger persicarius,1,1,15,1,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Euthystira brachyptera,1,1,19,4,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Stenobothrus lineatus,1,1,38,6,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Stethophyma grossum,1,1,6,3,True
+72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,Oecanthus dulcisonans,1,1,55,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Tettigonia viridissima,326,159,126,9,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Oecanthus pellucens,310,166,95,8,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus biguttulus,273,76,225,7,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gryllotalpa gryllotalpa,267,143,68,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gryllus campestris,235,101,182,10,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Acheta domesticus,192,120,27,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus brunneus,174,74,97,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pseudochorthippus parallelus,145,59,82,8,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chrysochraon dispar,133,48,26,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pholidoptera griseoaptera,121,51,61,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus mollis,116,55,175,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Roeseliana roeselii,111,57,107,8,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Tettigonia cantans,107,58,106,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Nemobius sylvestris,103,64,53,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus dorsatus,71,32,22,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Eumodicogryllus bordigalensis,69,42,68,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus apricarius,67,31,34,7,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Ruspolia nitidula,59,36,46,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Omocestus viridulus,49,33,46,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Myrmeleotettix maculatus,47,32,50,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Conocephalus fuscus,46,26,69,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pseudochorthippus montanus,37,18,13,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Stenobothrus lineatus,34,19,38,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Platycleis albopunctata,33,21,158,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus vagans,31,19,44,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Stethophyma grossum,29,20,6,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Decticus verrucivorus,24,19,110,7,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Omocestus rufipes,22,16,33,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Ephippiger diurnus,22,17,115,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Metrioptera brachyptera,21,15,61,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Phaneroptera nana,19,11,226,7,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Leptophyes punctatissima,18,14,77,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Conocephalus dorsalis,15,12,43,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gryllodes sigillatus,15,11,9,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gryllus bimaculatus,13,11,84,6,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Decticus albifrons,13,11,110,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gomphocerippus rufus,12,10,31,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Bicolorana bicolor,11,9,76,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Stauroderus scalaris,10,7,52,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Arcyptera fusca,9,9,22,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Eugryllodes pipiens,8,8,44,1,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Oecanthus dulcisonans,7,6,55,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pholidoptera aptera,7,5,45,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Stenobothrus stigmaticus,7,7,24,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gomphocerus sibiricus,6,5,28,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Thyreonotus corsicus,5,2,48,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pteronemobius heydenii,5,5,133,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pteronemobius lineolatus,5,5,33,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Uromenus rugosicollis,5,3,113,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Phaneroptera falcata,5,4,77,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Cyrtaspis scutata,5,5,70,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gampsocleis glabra,4,4,57,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pholidoptera littoralis,4,3,62,4,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Euthystira brachyptera,3,1,19,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Platycleis sabulosa,3,2,62,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Polysarcus denticauda,3,2,32,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Platycleis affinis,3,2,79,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Tettigonia caudata,2,2,29,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Eugryllodes escalerae,2,2,31,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Poecilimon affinis,2,1,80,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Eupholidoptera schmidti,2,2,58,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Barbitistes serricauda,2,2,38,4,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Stenobothrus rubicundulus,2,2,33,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Tessellana tessellata,2,1,47,4,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Sorapagus catalaunicus,2,1,22,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Tartarogryllus tartarus,2,1,12,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Natula averni,2,1,53,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gryllus assimilis,1,1,21,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Ephippigerida areolaria,1,1,10,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Antaxius pedestris,1,1,49,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Lluciapomaresius asturiensis,1,1,8,1,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Isophya kraussii,1,1,22,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Pholidoptera fallax,1,1,31,4,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Zeuneriana abbreviata,1,1,22,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Acheta hispanicus,1,1,10,1,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Svercus palmetorum,1,1,63,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Chorthippus jacobsi,1,1,42,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Ephippiger ephippiger,1,1,23,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Neocallicrania selligera,1,1,18,3,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gampsocleis abbreviata,1,1,14,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Ephippiger terrestris,1,1,21,3,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Platycleis falx,1,1,54,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Gryllotalpa vineae,1,1,31,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Barbitistes obtusus,1,1,22,2,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Roeseliana azami,1,1,89,2,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Euchorthippus declivus,1,1,25,5,True
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Leptophyes laticauda,1,1,20,5,False
+8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",Melanogryllus desertus,1,1,67,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus biguttulus,186,5,225,7,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus mollis,124,4,175,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus brunneus,75,3,97,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Isophya modestior,44,7,77,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon affinis,40,8,80,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Platycleis albopunctata,35,10,158,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pholidoptera aptera,30,10,45,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon ornatus,28,7,28,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Conocephalus fuscus,28,7,69,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ephippiger ephippiger,21,10,23,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tettigonia viridissima,20,7,126,9,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus dorsatus,19,3,22,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Bicolorana bicolor,19,6,76,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Isophya speciosa,18,5,20,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Isophya kraussii,17,8,22,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Metaplastes ornatus,17,3,37,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Decticus verrucivorus,16,7,110,7,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Metrioptera brachyptera,16,9,61,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Roeseliana roeselii,16,7,107,8,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Eupholidoptera schmidti,16,6,58,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Rhacocleis germanica,15,7,37,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Barbitistes yersini,15,6,28,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon zimmeri,15,5,14,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon jonicus,14,4,65,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Polysarcus denticauda,14,5,32,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ancistrura nigrovittata,14,5,15,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus rubratibialis,13,2,13,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Leptophyes laticauda,13,5,20,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pholidoptera fallax,13,5,31,4,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon thoracicus,13,7,6,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus vagans,12,3,44,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon superbus,12,4,3,1,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon sanctipauli,12,5,9,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tettigonia cantans,12,7,106,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Platycleis affinis,11,5,79,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ducetia japonica,11,4,19,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Barbitistes ocskayi,11,6,15,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pseudochorthippus parallelus,10,2,82,8,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Leptophyes punctatissima,10,6,77,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Modestana ebneri,10,6,2,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Platycleis intermedia,10,4,65,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pachytrachis gracilis,9,5,51,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pholidoptera macedonica,9,5,10,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Sepiana sepium,9,5,64,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tessellana tessellata,9,5,47,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon elegans,9,2,6,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Eupholidoptera megastyla,9,6,9,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Parasteropleurus martorellii,9,3,3,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Acrometopa macropoda,8,5,7,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Isophya tosevski,8,3,8,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Leptophyes albovittata,8,6,23,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Oecanthus pellucens,8,7,95,8,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Barbitistes fischeri,8,4,125,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gryllus campestris,8,4,182,10,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Lluciapomaresius stalii,8,2,29,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Psorodonotus macedonicus,7,4,11,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Yersinella raymondii,7,4,35,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon chopardi,7,3,22,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Barbitistes serricauda,7,6,38,4,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Baetica ustulata,7,5,19,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Decticus albifrons,6,4,110,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ephippiger perforatus,6,2,10,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gampsocleis abbreviata,6,4,14,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gomphocerippus rufus,6,2,31,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Oecanthus indicus,6,1,13,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pachytrachis striolatus,6,4,14,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pholidoptera femorata,6,4,106,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon hamatus,6,1,19,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon schmidtii,6,3,6,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pteronemobius heydenii,6,4,133,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Thyreonotus corsicus,6,4,48,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tylopsis lilifolia,6,4,22,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gomphocerus sibiricus,6,2,28,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Isophya pyrenaea,6,2,50,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Phaneroptera nana,6,5,226,7,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon laevissimus,6,4,9,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pseudochorthippus montanus,6,2,13,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus jacobsi,5,1,42,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chrysochraon dispar,5,3,26,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Conocephalus conocephalus,5,2,38,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gryllus bimaculatus,5,3,84,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Leptophyes boscii,5,4,20,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Metaplastes pulchripennis,5,4,26,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Myrmeleotettix maculatus,5,3,50,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Phaneroptera falcata,5,3,77,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Saga hellenica,5,4,88,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tettigonia caudata,5,4,29,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Yersinella beybienkoi,5,3,26,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stauroderus scalaris,5,2,52,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Arcyptera fusca,5,2,22,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gryllodes sigillatus,5,3,9,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon obesus,5,3,8,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ephippigerida areolaria,4,2,10,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Leptophyes lisae,4,1,6,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Vichetia oblongicollis,4,2,15,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Omocestus rufipes,4,2,33,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pholidoptera littoralis,4,2,62,4,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pholidoptera frivaldszkyi,4,4,5,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Platycleis sabulosa,4,3,62,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon orbelicus,4,4,2,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pycnogaster jugicola,4,2,30,4,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Omocestus viridulus,4,3,46,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Euthystira brachyptera,4,2,19,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Eugryllodes pipiens,4,2,44,1,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stenobothrus lineatus,4,3,38,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Antaxius hispanicus,4,1,32,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Antaxius spinibrachius,4,2,62,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tarbinskiellus portentosus,4,2,11,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Sorapagus catalaunicus,4,3,22,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Steropleurus andalusius,4,3,26,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Acheta domesticus,3,1,27,6,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Cyrtaspis scutata,3,2,70,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ephippiger terrestris,3,2,21,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Isophya rhodopensis,3,2,42,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Bicolorana kraussi,3,2,10,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Metrioptera saussuriana,3,2,121,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Nemobius sylvestris,3,2,53,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Omocestus panteli,3,1,10,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Platycleis falx,3,3,54,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tessellana orina,3,1,9,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Montana stricta,3,3,8,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pterolepis spoliata,3,1,52,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ruspolia nitidula,3,2,46,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Uromenus rugosicollis,3,1,113,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ephippiger diurnus,3,1,115,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gampsocleis glabra,3,2,57,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tettigonia hispanica,3,2,23,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Euchorthippus declivus,3,2,25,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stenobothrus rubicundulus,3,2,33,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stenobothrus stigmaticus,3,2,24,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Lluciapomaresius asturiensis,3,2,8,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Acrometopa servillea,2,1,7,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus apricarius,2,2,34,7,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Conocephalus dorsalis,2,2,43,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Roeseliana ambitiosa,2,2,12,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Poecilimon amissus,2,1,19,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Rhacocleis graeca,2,2,3,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Thyreonotus bidens,2,1,16,1,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stenobothrus nigromaculatus,2,2,30,5,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stenobothrus fischeri,2,2,18,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Stethophyma grossum,2,2,6,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Antaxius pedestris,2,2,49,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Antaxius kraussii,2,2,2,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Antaxius difformis,2,2,20,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Eumodicogryllus bordigalensis,2,2,68,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Melanogryllus desertus,2,1,67,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Acrometopa italica,1,1,19,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus apicalis,1,1,9,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Chorthippus binotatus,1,1,32,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Conocephalus concolor,1,1,1,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Polionemobius taprobanense,1,1,12,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Ephippiger persicarius,1,1,15,1,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gryllotalpa vineae,1,1,31,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Zeuneriana abbreviata,1,1,22,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Odontura macphersoni,1,1,12,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Oecanthus dulcisonans,1,1,55,4,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Omocestus raymondi,1,1,20,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Platycleis escalerai,1,1,8,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pteronemobius lineolatus,1,1,33,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Pycnogaster inermis,1,1,5,1,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Tettigonia longispina,1,1,10,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Gryllotalpa gryllotalpa,1,1,68,5,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Polysarcus scutatus,1,1,24,3,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Eupholidoptera chabrieri,1,1,19,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Eugryllodes escalerae,1,1,31,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Anadrymadusa ornatipennis,1,1,6,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Anonconotus baracunensis,1,1,10,2,False
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Neocallicrania selligera,1,1,18,3,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Anonconotus alpinus,1,1,15,2,True
+8ea44a78-c6af-11e2-9b88-00145eb45e9a,DORSA - German Orthoptera Collections,Acheta hispanicus,1,1,10,1,True
+9de3b887-5642-4483-a2c4-319786b3cde2,Système d'Information sur la Nature et les Paysages d'Ile de,Acheta domesticus,1,1,27,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chorthippus dorsatus,27,2,22,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chorthippus biguttulus,14,3,225,7,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chorthippus apricarius,10,3,34,7,False
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chrysochraon dispar,9,2,26,5,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chorthippus brunneus,8,4,97,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Tettigonia viridissima,6,2,126,9,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Oecanthus pellucens,4,2,95,8,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Acrometopa servillea,4,1,7,2,False
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Gryllus campestris,3,2,182,10,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Decticus verrucivorus,3,1,110,7,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Roeseliana roeselii,3,1,107,8,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Gryllus bimaculatus,3,1,84,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chorthippus mollis,3,2,175,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Nemobius sylvestris,3,1,53,5,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Gryllotalpa gryllotalpa,3,1,68,5,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Eumodicogryllus bordigalensis,3,1,68,3,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Pholidoptera griseoaptera,2,1,61,5,False
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Stethophyma grossum,2,1,6,3,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Chorthippus vagans,2,2,44,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Tettigonia caudata,2,1,29,5,False
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Pseudochorthippus parallelus,2,2,82,8,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Myrmeleotettix maculatus,2,2,50,6,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Tettigonia cantans,2,1,106,5,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Gryllotalpa vineae,2,1,31,2,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Omocestus viridulus,1,1,46,5,True
+b7ec1bf8-819b-11e2-bad2-00145eb45e9a,Animal Sound Archive,Conocephalus dorsalis,1,1,43,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Isophya modestior,36,1,77,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Isophya speciosa,14,1,20,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Poecilimon ornatus,9,1,28,4,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Barbitistes yersini,8,1,28,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Chorthippus dorsatus,7,1,22,6,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Isophya kraussii,6,1,22,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Eupholidoptera schmidti,6,1,58,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pholidoptera aptera,6,1,45,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Poecilimon affinis,6,1,80,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Isophya pyrenaea,5,1,50,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Poecilimon elegans,5,1,6,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Tettigonia cantans,5,1,106,5,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Leptophyes laticauda,5,1,20,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Barbitistes obtusus,4,1,22,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Rhacocleis germanica,4,1,37,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Gomphocerus sibiricus,4,1,28,5,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Poecilimon superbus,4,1,3,1,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Arcyptera fusca,4,1,22,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Ephippiger ephippiger,4,1,23,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Decticus verrucivorus,4,1,110,7,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pachytrachis gracilis,4,1,51,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stauroderus scalaris,4,1,52,4,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Poecilimon thoracicus,4,1,6,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Barbitistes ocskayi,4,1,15,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Ducetia japonica,3,1,19,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Barbitistes fischeri,3,1,125,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Polysarcus denticauda,3,1,32,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Barbitistes serricauda,3,1,38,4,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Euthystira brachyptera,3,1,19,4,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Ephippiger perforatus,3,1,10,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Yersinella beybienkoi,3,1,26,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pseudochorthippus parallelus,3,1,82,8,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Gomphocerippus rufus,3,1,31,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Myrmeleotettix maculatus,3,1,50,6,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pachytrachis striolatus,3,1,14,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stenobothrus lineatus,3,1,38,6,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Ephippiger diurnus,3,1,115,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Acrometopa macropoda,3,1,7,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Psorodonotus macedonicus,3,1,11,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stenobothrus rubicundulus,3,1,33,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Thyreonotus corsicus,2,1,48,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pholidoptera littoralis,2,1,62,4,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pholidoptera fallax,2,1,31,4,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Metaplastes pulchripennis,2,1,26,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Yersinella raymondii,2,1,35,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Leptophyes boscii,2,1,20,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pholidoptera griseoaptera,2,1,61,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stenobothrus stigmaticus,2,1,24,5,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Tettigonia caudata,2,1,29,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Chrysochraon dispar,2,1,26,5,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Polysarcus scutatus,1,1,24,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Ephippiger terrestris,1,1,21,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Euchorthippus declivus,1,1,25,5,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pholidoptera femorata,1,1,106,5,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Leptophyes punctatissima,1,1,77,4,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Phaneroptera nana,1,1,226,7,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stenobothrus fischeri,1,1,18,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Tettigonia hispanica,1,1,23,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Tettigonia viridissima,1,1,126,9,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Poecilimon schmidtii,1,1,6,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stenobothrus nigromaculatus,1,1,30,5,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Pholidoptera frivaldszkyi,1,1,5,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Tettigonia longispina,1,1,10,2,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Gampsocleis glabra,1,1,57,3,False
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Stethophyma grossum,1,1,6,3,True
+bc7c19ec-eefd-403b-931a-16a2ea1e71fc,ZFMK Sound Laboratory,Saga hellenica,1,1,88,2,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Myrmeleotettix maculatus,2,1,50,6,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Omocestus viridulus,2,1,46,5,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Conocephalus fuscus,1,1,69,5,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Pseudochorthippus montanus,1,1,13,2,False
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Bicolorana bicolor,1,1,76,5,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Tettigonia cantans,1,1,106,5,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Gryllotalpa gryllotalpa,1,1,68,5,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Tettigonia viridissima,1,1,126,9,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Chorthippus dorsatus,1,1,22,6,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Conocephalus dorsalis,1,1,43,3,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Euthystira brachyptera,1,1,19,4,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Stethophyma grossum,1,1,6,3,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Stenobothrus lineatus,1,1,38,6,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Decticus verrucivorus,1,1,110,7,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Pseudochorthippus parallelus,1,1,82,8,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Chorthippus biguttulus,1,1,225,7,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Chorthippus apricarius,1,1,34,7,False
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Metrioptera brachyptera,1,1,61,3,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Chorthippus brunneus,1,1,97,6,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Pholidoptera griseoaptera,1,1,61,5,False
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Roeseliana roeselii,1,1,107,8,True
+ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c,PlutoF platform reference-based occurrences,Chrysochraon dispar,1,1,26,5,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Tettigonia cantans,33,8,106,5,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Pholidoptera griseoaptera,14,1,61,5,False
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Tettigonia viridissima,10,1,126,9,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Decticus verrucivorus,9,2,110,7,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Chorthippus biguttulus,9,1,225,7,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Omocestus viridulus,7,1,46,5,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Metrioptera brachyptera,7,1,61,3,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Chorthippus brunneus,6,1,97,6,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Roeseliana roeselii,5,1,107,8,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Chrysochraon dispar,4,1,26,5,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Chorthippus apricarius,2,1,34,7,False
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Myrmeleotettix maculatus,2,1,50,6,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Chorthippus dorsatus,2,1,22,6,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Euthystira brachyptera,2,1,19,4,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Pseudochorthippus parallelus,1,1,82,8,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Conocephalus dorsalis,1,1,43,3,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Acheta domesticus,1,1,27,6,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Stenobothrus lineatus,1,1,38,6,True
+cb6e66f1-3056-404d-a341-bb856762c57c,My naturesounds - nature observations with sound recordings,Pseudochorthippus montanus,1,1,13,2,False
+d71b721d-6eb0-45d2-8794-7e6b5296ccbd,Système d'Information sur la Nature et les Paysages d'Ile de,Acheta domesticus,1,1,27,6,True
+d71b721d-6eb0-45d2-8794-7e6b5296ccbd,Système d'Information sur la Nature et les Paysages d'Ile de,Pteronemobius heydenii,1,1,133,4,True
+e9f5955b-0d3e-4560-b289-d1f26b3875be,Système d'Information sur la Nature et les Paysages d'Ile de,Gryllotalpa gryllotalpa,1,1,68,5,True
+f11db245-3f9f-4fc6-a0cc-12b4124d081b,"Borror Lab of Bioacoustics (BLB), Ohio State University",Pterophylla camellifolia,80,3,19,1,True
+f11db245-3f9f-4fc6-a0cc-12b4124d081b,"Borror Lab of Bioacoustics (BLB), Ohio State University",Acheta domesticus,9,3,27,6,True
+f11db245-3f9f-4fc6-a0cc-12b4124d081b,"Borror Lab of Bioacoustics (BLB), Ohio State University",Gryllodes sigillatus,2,1,9,3,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Roeseliana roeselii,7,2,107,8,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Chorthippus dorsatus,5,1,22,6,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Chorthippus biguttulus,4,1,225,7,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Chorthippus apricarius,4,1,34,7,False
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Metrioptera brachyptera,4,1,61,3,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Phaneroptera falcata,3,1,77,5,False
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Gryllotalpa gryllotalpa,2,2,68,5,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Omocestus viridulus,2,2,46,5,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Conocephalus fuscus,2,2,69,5,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Decticus verrucivorus,2,1,110,7,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Tettigonia cantans,2,2,106,5,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Pseudochorthippus parallelus,2,1,82,8,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Chrysochraon dispar,2,1,26,5,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Pseudochorthippus montanus,2,1,13,2,False
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Chorthippus mollis,1,1,175,6,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Chorthippus brunneus,1,1,97,6,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Conocephalus dorsalis,1,1,43,3,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Bicolorana bicolor,1,1,76,5,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Gomphocerippus rufus,1,1,31,3,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Stethophyma grossum,1,1,6,3,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Tettigonia viridissima,1,1,126,9,True
+f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e,Estonian Naturalists’ Society,Pholidoptera griseoaptera,1,1,61,5,False

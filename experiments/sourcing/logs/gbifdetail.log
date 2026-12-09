@@ -1,0 +1,625 @@
+{
+ "per_dataset_on_train_species": {
+  "Academy of Natural Sciences Entomology Collection": {
+   "datasetKey": "20524cf7-66f8-49d2-a274-102e1090e502",
+   "records": 4008,
+   "on_train_species": 59,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 59,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "non-commercial": 59
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 59,
+   "new_recordist_names": 1,
+   "train_species_with_new_recordists": 5,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 12,
+   "new_on_species_under_50_train": 20,
+   "new_on_val_species": 59,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 59
+  },
+  "iNaturalist Research-grade Observations": {
+   "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "records": 21798,
+   "on_train_species": 13639,
+   "by_held_recordist_name_or_surname": 196,
+   "after_name_rule": 13443,
+   "after_name_rule_lossless": 2919,
+   "after_name_rule_by_licence": {
+    "non-commercial": 10860,
+    "open": 2567,
+    "no derivatives": 16
+   },
+   "after_name_rule_lossless_by_licence": {
+    "open": 894,
+    "non-commercial": 2019,
+    "no derivatives": 6
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 12938,
+   "new_recordist_names": 3498,
+   "train_species_with_new_recordists": 130,
+   "train_species_gaining_3plus_new_recordists": 96,
+   "species_under_50_train_gaining_3plus": 52,
+   "species_1_2_recordists_gaining_3plus": 22,
+   "new_on_species_under_20_train": 3493,
+   "new_on_species_under_50_train": 4834,
+   "new_on_val_species": 12176,
+   "new_lossless_derivatives_allowed": 2773,
+   "new_lossless_open": 842,
+   "new_any_format_derivatives_allowed": 12922
+  },
+  "IBF Monitoring of Orthoptera": {
+   "datasetKey": "6454fdd4-b62f-11e2-afcb-00145eb45e9a",
+   "records": 18,
+   "on_train_species": 18,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 18,
+   "after_name_rule_lossless": 18,
+   "after_name_rule_by_licence": {
+    "open": 18
+   },
+   "after_name_rule_lossless_by_licence": {
+    "open": 18
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 18,
+   "new_recordist_names": 1,
+   "train_species_with_new_recordists": 7,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 2,
+   "new_on_species_under_50_train": 4,
+   "new_on_val_species": 18,
+   "new_lossless_derivatives_allowed": 18,
+   "new_lossless_open": 18,
+   "new_any_format_derivatives_allowed": 18
+  },
+  "ZFMK DORSA": {
+   "datasetKey": "72309d40-0c1f-47d6-8008-33e687b7df7a",
+   "records": 1634,
+   "on_train_species": 638,
+   "by_held_recordist_name_or_surname": 465,
+   "after_name_rule": 173,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "open": 173
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 28,
+   "new_recordist_names": 10,
+   "train_species_with_new_recordists": 25,
+   "train_species_gaining_3plus_new_recordists": 1,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 9,
+   "new_on_species_under_50_train": 19,
+   "new_on_val_species": 13,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 28
+  },
+  "NatureMapr": {
+   "datasetKey": "7ebef267-9d72-4c21-a276-cc84281a8590",
+   "records": 7,
+   "on_train_species": 0,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 0,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {},
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 0,
+   "new_recordist_names": 0,
+   "train_species_with_new_recordists": 0,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 0,
+   "new_on_species_under_50_train": 0,
+   "new_on_val_species": 0,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 0
+  },
+  "Observation.org, Nature data from around the World": {
+   "datasetKey": "8a863029-f435-446a-821e-275f4f641165",
+   "records": 3628,
+   "on_train_species": 3535,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 3535,
+   "after_name_rule_lossless": 800,
+   "after_name_rule_by_licence": {
+    "no derivatives": 2979,
+    "non-commercial": 531,
+    "open": 25
+   },
+   "after_name_rule_lossless_by_licence": {
+    "no derivatives": 683,
+    "non-commercial": 99,
+    "open": 18
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 3535,
+   "new_recordist_names": 602,
+   "train_species_with_new_recordists": 88,
+   "train_species_gaining_3plus_new_recordists": 52,
+   "species_under_50_train_gaining_3plus": 20,
+   "species_1_2_recordists_gaining_3plus": 4,
+   "new_on_species_under_20_train": 91,
+   "new_on_species_under_50_train": 850,
+   "new_on_val_species": 3226,
+   "new_lossless_derivatives_allowed": 117,
+   "new_lossless_open": 18,
+   "new_any_format_derivatives_allowed": 556
+  },
+  "DORSA - German Orthoptera Collections": {
+   "datasetKey": "8ea44a78-c6af-11e2-9b88-00145eb45e9a",
+   "records": 3367,
+   "on_train_species": 1565,
+   "by_held_recordist_name_or_surname": 112,
+   "after_name_rule": 1453,
+   "after_name_rule_lossless": 1453,
+   "after_name_rule_by_licence": {
+    "open": 1453
+   },
+   "after_name_rule_lossless_by_licence": {
+    "open": 1453
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 590,
+   "new_recordist_names": 53,
+   "train_species_with_new_recordists": 119,
+   "train_species_gaining_3plus_new_recordists": 44,
+   "species_under_50_train_gaining_3plus": 26,
+   "species_1_2_recordists_gaining_3plus": 15,
+   "new_on_species_under_20_train": 166,
+   "new_on_species_under_50_train": 345,
+   "new_on_val_species": 245,
+   "new_lossless_derivatives_allowed": 590,
+   "new_lossless_open": 590,
+   "new_any_format_derivatives_allowed": 590
+  },
+  "Colección de Sonidos Ambientales del Instituto de Investigación de Recursos Biológicos Alexander von Humboldt (IAvH-CSA)": {
+   "datasetKey": "94687f6b-6723-46a3-90d8-5a06b843291c",
+   "records": 124,
+   "on_train_species": 0,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 0,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {},
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 0,
+   "new_recordist_names": 0,
+   "train_species_with_new_recordists": 0,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 0,
+   "new_on_species_under_50_train": 0,
+   "new_on_val_species": 0,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 0
+  },
+  "Système d'Information sur la Nature et les Paysages d'Ile de France - Données du/de la naturaliste Houpert Sylvain provenant de la base de donnée du SINP Île-de-France CETTIA": {
+   "datasetKey": "9de3b887-5642-4483-a2c4-319786b3cde2",
+   "records": 1,
+   "on_train_species": 1,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 1,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "open": 1
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 1,
+   "new_recordist_names": 1,
+   "train_species_with_new_recordists": 1,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 0,
+   "new_on_species_under_50_train": 1,
+   "new_on_val_species": 1,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 1
+  },
+  "Animal Sound Archive": {
+   "datasetKey": "b7ec1bf8-819b-11e2-bad2-00145eb45e9a",
+   "records": 145,
+   "on_train_species": 124,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 124,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "non-commercial": 124
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 124,
+   "new_recordist_names": 5,
+   "train_species_with_new_recordists": 26,
+   "train_species_gaining_3plus_new_recordists": 3,
+   "species_under_50_train_gaining_3plus": 1,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 6,
+   "new_on_species_under_50_train": 60,
+   "new_on_val_species": 106,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 124
+  },
+  "ZFMK Sound Laboratory": {
+   "datasetKey": "bc7c19ec-eefd-403b-931a-16a2ea1e71fc",
+   "records": 1069,
+   "on_train_species": 246,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 246,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "open": 246
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 0,
+   "new_recordist_names": 0,
+   "train_species_with_new_recordists": 0,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 0,
+   "new_on_species_under_50_train": 0,
+   "new_on_val_species": 0,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 0
+  },
+  "PlutoF platform reference-based occurrences": {
+   "datasetKey": "ca9b1ee0-1302-43a7-b75c-fa46e1f7ab7c",
+   "records": 26,
+   "on_train_species": 24,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 24,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "non-commercial": 24
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 24,
+   "new_recordist_names": 1,
+   "train_species_with_new_recordists": 22,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 3,
+   "new_on_species_under_50_train": 10,
+   "new_on_val_species": 21,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 24
+  },
+  "My naturesounds - nature observations with sound recordings": {
+   "datasetKey": "cb6e66f1-3056-404d-a341-bb856762c57c",
+   "records": 144,
+   "on_train_species": 117,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 117,
+   "after_name_rule_lossless": 7,
+   "after_name_rule_by_licence": {
+    "non-commercial": 56,
+    "open": 61
+   },
+   "after_name_rule_lossless_by_licence": {
+    "non-commercial": 7
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 117,
+   "new_recordist_names": 10,
+   "train_species_with_new_recordists": 19,
+   "train_species_gaining_3plus_new_recordists": 1,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 3,
+   "new_on_species_under_50_train": 21,
+   "new_on_val_species": 100,
+   "new_lossless_derivatives_allowed": 7,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 117
+  },
+  "Système d'Information sur la Nature et les Paysages d'Ile de France - Données du naturaliste DEHALLEUX Axel provenant de la base de donnée du SINP Île-de-France CETTIA": {
+   "datasetKey": "d71b721d-6eb0-45d2-8794-7e6b5296ccbd",
+   "records": 2,
+   "on_train_species": 2,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 2,
+   "after_name_rule_lossless": 2,
+   "after_name_rule_by_licence": {
+    "open": 2
+   },
+   "after_name_rule_lossless_by_licence": {
+    "open": 2
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 2,
+   "new_recordist_names": 1,
+   "train_species_with_new_recordists": 2,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 0,
+   "new_on_species_under_50_train": 1,
+   "new_on_val_species": 2,
+   "new_lossless_derivatives_allowed": 2,
+   "new_lossless_open": 2,
+   "new_any_format_derivatives_allowed": 2
+  },
+  "Système d'Information sur la Nature et les Paysages d'Ile de France - Données de l'association RENARD provenant de la base de donnée du SINP Île-de-France CETTIA": {
+   "datasetKey": "e9f5955b-0d3e-4560-b289-d1f26b3875be",
+   "records": 1,
+   "on_train_species": 1,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 1,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "open": 1
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 1,
+   "new_recordist_names": 1,
+   "train_species_with_new_recordists": 1,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 0,
+   "new_on_species_under_50_train": 0,
+   "new_on_val_species": 1,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 1
+  },
+  "Borror Lab of Bioacoustics (BLB), Ohio State University": {
+   "datasetKey": "f11db245-3f9f-4fc6-a0cc-12b4124d081b",
+   "records": 1764,
+   "on_train_species": 91,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 91,
+   "after_name_rule_lossless": 0,
+   "after_name_rule_by_licence": {
+    "unclear or none": 91
+   },
+   "after_name_rule_lossless_by_licence": {},
+   "by_recordist_names_unknown_to_xeno_canto": 91,
+   "new_recordist_names": 5,
+   "train_species_with_new_recordists": 3,
+   "train_species_gaining_3plus_new_recordists": 2,
+   "species_under_50_train_gaining_3plus": 2,
+   "species_1_2_recordists_gaining_3plus": 1,
+   "new_on_species_under_20_train": 82,
+   "new_on_species_under_50_train": 91,
+   "new_on_val_species": 91,
+   "new_lossless_derivatives_allowed": 0,
+   "new_lossless_open": 0,
+   "new_any_format_derivatives_allowed": 0
+  },
+  "Estonian Naturalists’ Society": {
+   "datasetKey": "f1c4df18-12d6-40cb-ab51-5bb0d7f08d6e",
+   "records": 54,
+   "on_train_species": 51,
+   "by_held_recordist_name_or_surname": 0,
+   "after_name_rule": 51,
+   "after_name_rule_lossless": 34,
+   "after_name_rule_by_licence": {
+    "open": 13,
+    "non-commercial": 38
+   },
+   "after_name_rule_lossless_by_licence": {
+    "open": 3,
+    "non-commercial": 31
+   },
+   "by_recordist_names_unknown_to_xeno_canto": 51,
+   "new_recordist_names": 7,
+   "train_species_with_new_recordists": 22,
+   "train_species_gaining_3plus_new_recordists": 0,
+   "species_under_50_train_gaining_3plus": 0,
+   "species_1_2_recordists_gaining_3plus": 0,
+   "new_on_species_under_20_train": 3,
+   "new_on_species_under_50_train": 18,
+   "new_on_val_species": 41,
+   "new_lossless_derivatives_allowed": 34,
+   "new_lossless_open": 3,
+   "new_any_format_derivatives_allowed": 51
+  }
+ },
+ "temperature_notes": {
+  "Borror Lab of Bioacoustics": {
+   "with_temperature": 1441,
+   "species": 92,
+   "recordists": [
+    [
+     "Walker, T. J. (Thomas J.)",
+     985
+    ],
+    [
+     "Alexander, R. D. (Richard D.)",
+     417
+    ],
+    [
+     "Borror, D. J. (Donald J.)",
+     25
+    ],
+    [
+     "Colver, K. (Kevin)",
+     9
+    ]
+   ],
+   "range_c": [
+    0.0,
+    37.5
+   ],
+   "species_with_10plus_and_8c_spread": 19,
+   "recordings_in_those_species": 1199,
+   "of_those_in_train_species": 1,
+   "of_those_in_records_csv_species": 13,
+   "top_species": [
+    [
+     "Oecanthus nigricornis",
+     247,
+     21.5
+    ],
+    [
+     "Oecanthus quadripunctatus",
+     217,
+     34.5
+    ],
+    [
+     "Oecanthus argentinus",
+     217,
+     21.1
+    ],
+    [
+     "Oecanthus latipennis",
+     103,
+     27.0
+    ],
+    [
+     "Oecanthus fultoni",
+     76,
+     27.5
+    ],
+    [
+     "Pterophylla camellifolia",
+     67,
+     32.0
+    ],
+    [
+     "Oecanthus niveus",
+     42,
+     19.0
+    ],
+    [
+     "Oecanthus pini",
+     41,
+     20.0
+    ],
+    [
+     "Oecanthus celerinictus",
+     32,
+     17.0
+    ],
+    [
+     "Eunemobius carolinus",
+     27,
+     18.0
+    ],
+    [
+     "Gryllus fultoni",
+     26,
+     6.0
+    ],
+    [
+     "Oecanthus exclamationis",
+     23,
+     18.0
+    ]
+   ],
+   "records": 1764,
+   "files": "mp3 on osuc.osu.edu; the media rights line reads Copyright Borror Lab of Bioacoustics, Ohio State University 2018 (the GBIF record itself is CC0)",
+   "captive_share": 0.6,
+   "units_caveat": "values read as Celsius under an assumption about a unit mix-up in the export",
+   "years": {
+    "1956": 967,
+    "1955": 287,
+    "1954": 234,
+    "1957": 89,
+    "None": 71
+   }
+  },
+  "Academy of Natural Sciences (Otte tapes)": {
+   "with_temperature": 250,
+   "species": 80,
+   "recordists": [
+    [
+     "Dan Otte",
+     250
+    ]
+   ],
+   "range_c": [
+    15.6,
+    40.0
+   ],
+   "species_with_10plus_and_8c_spread": 2,
+   "recordings_in_those_species": 34,
+   "of_those_in_train_species": 0,
+   "of_those_in_records_csv_species": 0,
+   "top_species": [
+    [
+     "Trimerotropis pallidipennis",
+     18,
+     20.0
+    ],
+    [
+     "Arphia simplex",
+     16,
+     10.5
+    ],
+    [
+     "Cibolacris parviceps",
+     15,
+     6.7
+    ],
+    [
+     "Gryllus bimaculatus",
+     13,
+     6.7
+    ],
+    [
+     "Nudilla pacifica",
+     10,
+     6.1
+    ],
+    [
+     "Aeropedellus clavatus",
+     9,
+     7.8
+    ],
+    [
+     "Arphia granulata",
+     8,
+     2.2
+    ],
+    [
+     "Cordillacris occipitalis",
+     7,
+     4.5
+    ],
+    [
+     "Oecanthus comptulus",
+     6,
+     8.0
+    ],
+    [
+     "Zudella varians",
+     6,
+     7.2
+    ],
+    [
+     "Arphia xanthoptera",
+     6,
+     6.7
+    ],
+    [
+     "Gryllodes sigillatus",
+     5,
+     13.6
+    ]
+   ],
+   "records": 4008,
+   "with_temperature_any": 2034,
+   "with_temperature_and_species": 250,
+   "with_temperature_species_and_6s": 37,
+   "clip_seconds_median": 5.17,
+   "clips_6s_or_longer": 1429,
+   "files": "mp3 clips on ans-images.ansp.org, CC BY-NC; the temperature is the one spoken on the tape"
+  }
+ }
+}
