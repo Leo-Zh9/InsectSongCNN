@@ -1,0 +1,38 @@
+part A: cost of the approximation on ECO-train
+    part A panns_native_ce: pooled top-1 0.213
+    part A panns_ce: pooled top-1 0.195
+    part A r18mel_native_ce: pooled top-1 0.203
+    part A r18mel_ce: pooled top-1 0.201
+    part A r18v3_ce: pooled top-1 0.237
+    part A panns_native_bal: pooled top-1 0.211
+    part A panns_bal: pooled top-1 0.190
+    part A r18mel_native_bal: pooled top-1 0.195
+    part A r18mel_bal: pooled top-1 0.197
+    part A r18v3_bal: pooled top-1 0.229
+parts B and C: fit on fold-1 train, score fold-1 val and ECO-train
+  panns
+    l2 0.0001; cv species-balanced top-1 1e-06: 0.072, 1e-05: 0.074, 0.0001: 0.076, 0.001: 0.074, 0.01: 0.066, 0.1: 0.039
+    l2 0.01; cv species-balanced top-1 1e-06: 0.074, 1e-05: 0.076, 0.0001: 0.079, 0.001: 0.079, 0.01: 0.080, 0.1: 0.073
+  r18v3
+    l2 0.001; cv species-balanced top-1 1e-06: 0.111, 1e-05: 0.111, 0.0001: 0.111, 0.001: 0.111, 0.01: 0.095, 0.1: 0.050
+    l2 0.001; cv species-balanced top-1 1e-06: 0.116, 1e-05: 0.119, 0.0001: 0.121, 0.001: 0.126, 0.01: 0.124, 0.1: 0.097
+  r18mel
+    l2 0.001; cv species-balanced top-1 1e-06: 0.061, 1e-05: 0.063, 0.0001: 0.065, 0.001: 0.070, 0.01: 0.060, 0.1: 0.031
+    l2 0.01; cv species-balanced top-1 1e-06: 0.065, 1e-05: 0.067, 0.0001: 0.071, 0.001: 0.080, 0.01: 0.081, 0.1: 0.072
+  rand
+    l2 0.0001; cv species-balanced top-1 1e-06: 0.043, 1e-05: 0.043, 0.0001: 0.043, 0.001: 0.041, 0.01: 0.031, 0.1: 0.024
+    l2 1e-05; cv species-balanced top-1 1e-06: 0.042, 1e-05: 0.044, 0.0001: 0.044, 0.001: 0.041, 0.01: 0.035, 0.1: 0.030
+subsets: species above 14 kHz, native rate
+part D: fit on fold-1 train plus ECO-train, score fold-1 val
+  panns
+    l2 0.001; cv species-balanced top-1 1e-06: 0.085, 1e-05: 0.086, 0.0001: 0.086, 0.001: 0.087, 0.01: 0.074, 0.1: 0.042
+    l2 0.001; cv species-balanced top-1 1e-06: 0.086, 1e-05: 0.088, 0.0001: 0.091, 0.001: 0.093, 0.01: 0.087, 0.1: 0.073
+  r18v3
+    l2 0.001; cv species-balanced top-1 1e-06: 0.117, 1e-05: 0.119, 0.0001: 0.122, 0.001: 0.124, 0.01: 0.103, 0.1: 0.054
+    l2 0.001; cv species-balanced top-1 1e-06: 0.123, 1e-05: 0.127, 0.0001: 0.134, 0.001: 0.141, 0.01: 0.136, 0.1: 0.098
+  r18mel
+    l2 0.001; cv species-balanced top-1 1e-06: 0.076, 1e-05: 0.076, 0.0001: 0.079, 0.001: 0.083, 0.01: 0.071, 0.1: 0.039
+    l2 0.01; cv species-balanced top-1 1e-06: 0.077, 1e-05: 0.081, 0.0001: 0.085, 0.001: 0.094, 0.01: 0.096, 0.1: 0.081
+  rand
+    l2 1e-06; cv species-balanced top-1 1e-07: 0.049, 1e-06: 0.052, 1e-05: 0.052, 0.0001: 0.051, 0.001: 0.043, 0.01: 0.036, 0.1: 0.025
+    l2 1e-05; cv species-balanced top-1 1e-06: 0.053, 1e-05: 0.054, 0.0001: 0.052, 0.001: 0.048, 0.01: 0.039, 0.1: 0.031

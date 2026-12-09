@@ -1,0 +1,2 @@
+  fold1 v3-input ResNet-18: 50 recordings, 12 s on cpu
+  fold1 log-mel models: 50 recordings, 236 segments, forward 72 s (303 ms per segment), wall 75 s on cpu

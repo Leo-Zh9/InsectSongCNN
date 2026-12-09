@@ -1,0 +1,26 @@
+  fold1 v3 input: 1000/8388 recordings, 19 s
+  fold1 v3 input: 2000/8388 recordings, 37 s
+  fold1 v3 input: 3000/8388 recordings, 51 s
+  fold1 v3 input: 4000/8388 recordings, 68 s
+  fold1 v3 input: 5000/8388 recordings, 88 s
+  fold1 v3 input: 6000/8388 recordings, 104 s
+  fold1 v3 input: 7000/8388 recordings, 121 s
+  fold1 v3 input: 8000/8388 recordings, 139 s
+  fold1 v3-input ResNet-18: 8388 recordings, 145 s on mps
+  fold1: 500/8388 recordings, 1904 segments, 52 s
+  fold1: 1000/8388 recordings, 4272 segments, 107 s
+  fold1: 1500/8388 recordings, 6400 segments, 155 s
+  fold1: 2000/8388 recordings, 8464 segments, 203 s
+  fold1: 2500/8388 recordings, 9936 segments, 236 s
+  fold1: 3000/8388 recordings, 11584 segments, 274 s
+  fold1: 3500/8388 recordings, 13632 segments, 323 s
+  fold1: 4000/8388 recordings, 15552 segments, 369 s
+  fold1: 4500/8388 recordings, 17904 segments, 428 s
+  fold1: 5000/8388 recordings, 19680 segments, 470 s
+  fold1: 5500/8388 recordings, 21488 segments, 511 s
+  fold1: 6000/8388 recordings, 23232 segments, 551 s
+  fold1: 6500/8388 recordings, 25040 segments, 593 s
+  fold1: 7000/8388 recordings, 26880 segments, 635 s
+  fold1: 7500/8388 recordings, 28528 segments, 672 s
+  fold1: 8000/8388 recordings, 30528 segments, 719 s
+  fold1 log-mel models: 8388 recordings, 31801 segments, forward 717 s (23 ms per segment), wall 749 s on mps

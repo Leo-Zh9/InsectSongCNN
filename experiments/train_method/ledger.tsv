@@ -15,3 +15,5 @@ T4_screen_score	2026-12-09 10:53:22	2026-12-09 11:09:14	0.00	ok (cpu, 0.26 h wal
 T3	2026-12-09 10:52:34	2026-12-09 13:46:50	2.90	ok
 lr_range_long	2026-12-09 13:46:50	2026-12-09 14:00:27	0.23	ok
 T3_screen_score	2026-12-09 13:47:35	2026-12-09 14:03:09	0.00	ok (cpu, 0.26 h wall, no gpu)
+pretrained_probe_timing_50	2026-12-09 15:21:22	2026-12-09 15:21:22	0.00	ok (mps forward passes on 50 recordings, about 10 s; times approximate)
+pretrained_probe_embed	2026-12-09 15:25:08	2026-12-09 15:53:21	0.47	ok (mps, frozen forward passes only)
