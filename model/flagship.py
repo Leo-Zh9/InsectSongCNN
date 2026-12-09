@@ -41,10 +41,12 @@ import torch.nn.functional as F
 from torch import nn
 from torch.utils.data import DataLoader, Dataset, Sampler
 
+from model import paths
+
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / "data" / ".cache" / "v3"
+CACHE = paths.CACHE / "v3"
 DECODED = ROOT / "data" / "decoded.csv"
-PRETRAINED = ROOT / "data" / ".cache" / "pretrained" / "resnet18-f37072fd.pth"
+PRETRAINED = paths.CACHE / "pretrained" / "resnet18-f37072fd.pth"
 
 W = 4                                   # windows per group
 N_BINS, SPEC_T, ENV_T = 129, 430, 10_000

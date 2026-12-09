@@ -52,16 +52,16 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from model import baselines, metrics  # noqa: E402
+from model import baselines, metrics, paths  # noqa: E402
 from model import data as md  # noqa: E402
 
 SPLIT = "exp1_fold1"
 DATA = ROOT / "data"
-CACHE = DATA / ".cache" / "v3"
-CLIPS = DATA / ".cache" / "runs" / "exp1_fold1_A_s0" / "clips.csv"
-V1_PREDS = DATA / ".cache" / "references" / "v1_val_preds.csv"
-PROBE_PREDS = DATA / ".cache" / "dev_runs" / "v2_init" / "periodic_s0_val_preds.csv"
-BASE_PREDS = baselines.OUT / f"{SPLIT}_val_predictions.csv"
+CACHE = paths.CACHE / "v3"
+CLIPS = paths.CACHE / "runs" / "exp1_fold1_A_s0" / "clips.csv"
+V1_PREDS = paths.CACHE / "references" / "v1_val_preds.csv"
+PROBE_PREDS = paths.CACHE / "dev_runs" / "v2_init" / "periodic_s0_val_preds.csv"
+BASE_PREDS = paths.CACHE / "baselines" / f"{SPLIT}_val_predictions.csv"
 REFERENCES = ("v1", "probe", "B1", "B2")
 GROUP = 4
 WELL_MIN_OUTINGS = 4
