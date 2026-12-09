@@ -77,3 +77,28 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   final pass (picking the best pass in hindsight was 0.10 °C worse, early stopping 0.07 °C worse in the cross-check).
 - **T3's parent is T0's recipe (the current one)**, since T1 was not better. T3 is `--seed 1 --temp-w 0.5`. It runs after T4,
   followed by the longer learning-rate range test (3,000 batches).
+- **T5 (adaptive learning rate on T1's recipe, seed 1): done (9 Dec).** In the final stage the learning rate held at
+  its peak; the half-A rule cut it 0.3x after pass 7 of 10 and again after pass 9 (both cuts used).
+- **T5 screening read, CPU (`screen_T5.json`, `select_T5.json`, `select_T0_halfT5.json`, `select_T1_halfT5.json`).**
+  Recordist-balanced MAE:
+
+  | | Full val, final pass | T5 minus T0 (range) | Half B (T5 never watched it), final pass | Half B, pass picked on half A |
+  |---|---|---|---|---|
+  | T0 | 3.264 °C | | 3.118 °C | 3.263 °C |
+  | T1 | 3.272 °C | | 3.169 °C | 3.368 °C |
+  | T5 | 3.402 °C | +0.137 (-0.25 to +0.51) | 3.283 °C | 3.068 °C |
+
+  Pooled MAE went the other way (T5 3.52 against T0 3.63, -0.11, range -0.21 to +0.07), and species-balanced top-1
+  was flat (47.6% against 47.3%). On the main measure, at the final pass, T5 is worse than both T0 and T1, on the
+  full val and on the half it never watched. **It does not enter confirmation.**
+
+  Why: holding the learning rate at its peak gave the best single passes of any run so far (3.11 °C at pass 3 of
+  the last stage) but then drifted worse (3.40 °C by the end), and the half-A rule reacted too late to save it.
+  Unlike T0 and T1, T5 gains from stopping: in the 200-split cross-check, simulated early stopping scored 3.257 °C
+  against its final pass's 3.402 °C (better in 82% of splits), and on half B the pass picked on half A scored
+  3.068 °C. Even so, T5 with stopping (3.257 °C) only ties T0's final pass (3.264 °C), a gain of 0.007 °C, far
+  under the 0.05 °C entry bar and the 0.21 °C seed gap. Half B is small (30 recordists, 160 recordings), so its
+  numbers are points only.
+
+  A faster-reacting variant (cut on the first flat pass, or cut deeper) might keep the early gain. It is not in the
+  plan, so it is listed here as an open question and not run.
