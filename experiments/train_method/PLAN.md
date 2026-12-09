@@ -235,3 +235,7 @@ All are smoke-tested on CPU and land before T0. No run is ever resumed across a 
 
 Wording note (9 Dec): "memorisation" in this plan is replaced by "overfitting" (train fit far better than val;
 what is stored was not measured). No rule or run changed.
+
+Closing note (9 Dec 2026): the investigation is concluded. No candidate reached the entry bar, so no confirmation
+pair was run and the current recipe is kept for both networks. S2, the learning-rate arm and S4 were not run and
+are recorded as untested, not rejected (`README.md`, `notes/RESEARCH_QUESTIONS.md`).

@@ -46,7 +46,7 @@ The control (more training on the same data) gained nothing (-0.8 points), so th
 | Recordist-balanced | 3.06 | 3.20 | 3.11 | -0.09 [-0.39, +0.20] |
 | Within-species slope | 0.23 | 0.23 | 0.25 | +0.02 [-0.02, +0.09] |
 
-No change. ECO-test temperature is description only (too few labelled recordists for a verdict): Forstmeier
+No detectable change: every range includes zero. ECO-test temperature is description only (too few labelled recordists for a verdict): Forstmeier
 (234 recordings) 4.46 / 4.44 / 4.37 °C for v3 / ctrl / eco against 4.58 for the species-mean baseline;
 Burdzicki (28) 5.02 / 4.89 / 5.25 against 3.99.
 
@@ -54,8 +54,11 @@ Burdzicki (28) 5.02 / 4.89 / 5.25 against 3.99.
 
 - More recordists help naming, as the per-species table predicted: a large gain on the new recordists and a
   smaller one on xeno-canto, mostly for species-balanced accuracy (rarer species).
-- Temperature does not move with more naming data, consistent with the earlier finding that naming is not what
-  limits temperature.
+- Temperature did not move in this fine-tune (eco minus ctrl: pooled +0.01 [-0.19, +0.11], recordist-balanced
+  -0.09 [-0.39, +0.20]). That is inconclusive, not a demonstration that more data cannot help temperature: only
+  744 ECO-train recordings carry an air temperature. The earlier read this was compared with showed that the
+  true species fed into v3's reader moved its error little; a reader trained on better probabilities was not
+  tested. (Corrected 9 Dec 2026: an earlier version said naming is not what limits temperature.)
 - The split-network experiment (`experiments/split_networks/`) found a second, larger naming lever: removing the
   temperature loss from the shared network gave +10.6 points on fold-1 val. Whether the two gains add up was
   not tested here. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reached

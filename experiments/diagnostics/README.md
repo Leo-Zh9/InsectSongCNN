@@ -8,10 +8,12 @@ never read; fold-1 val is read only by the temperature probes, as described in i
 
 ## What the diagnostics are for
 
-d268027: naming accuracy does not limit temperature, and two networks (naming-only for names, v3 for
-temperature: 65.2%, 3.06 C) is the best measured system. The open design question is whether one partly shared
-network could match it, and where it would split. Steps 2-4 name a candidate split point or say "none
-indicated", with evidence for and against. There is no default. Step 5 lays out both designs side by side
+d268027: better species probabilities fed into v3's existing temperature reader did not help (a reader trained
+on them was not tested), and two networks (naming-only for names, v3 for temperature: 65.2%, 3.06 C) is the best
+measured system. (Corrected 9 Dec 2026: an earlier version said naming accuracy does not limit temperature.)
+The open design question is whether one partly shared network could match it, and where it would split.
+Steps 2-4 name a candidate split point or say "none indicated", with evidence for and against. There is no
+default. Step 5 lays out both designs side by side
 (evidence, unresolved points, cost: two full networks at inference vs one), and whether to train a partly
 shared candidate is decided at step 6.
 

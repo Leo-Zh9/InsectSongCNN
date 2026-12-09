@@ -177,7 +177,11 @@ What it says:
 - **Better species guesses do not make v3 a better thermometer.** Naming-only names 10.6 points more recordings
   correctly, yet fed into v3's reader the pooled error does not move and the recordist-balanced error gets worse.
   Even perfect species (true labels) lower the pooled error by only 0.17 C and not the recordist-balanced one.
-  v3's reader is tuned to its own probability distribution, and naming accuracy is not what limits temperature.
+  A candidate reason is that v3's reader is tuned to its own probability distribution. What was shown: better
+  species probabilities fed into v3's existing reader did not help (+0.31 C [+0.01, +0.67] recordist-balanced).
+  A reader trained on those probabilities was not tested, so this does not show that naming accuracy cannot
+  limit temperature. (Corrected 9 Dec 2026: an earlier version said naming accuracy is not what limits
+  temperature.)
 - **ECOSoundSet did not improve the temperature features**: its reader and v3's give the same error with the same
   species guesses.
 - Design consequence: a separate species specialist gives better species names, but its probabilities should not

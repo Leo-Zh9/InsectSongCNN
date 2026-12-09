@@ -41,7 +41,7 @@ Paired differences (range excludes zero marked *):
 
 Crickets did not gain more than grasshoppers; no family gained in slope.
 
-## Why: song rate carries little temperature in this data (train-only check)
+## A candidate reason: a measured pulse rate predicts little temperature on train (train-only check)
 
 Per species (at least 10 measured train recordings, 4 °C range), leave-one-out, predict temperature from the
 measured pulse rate alone vs from the species' mean temperature:
@@ -54,17 +54,26 @@ measured pulse rate alone vs from the species' mean temperature:
 | Grasshoppers | 3.05 | 3.03 | 0.01 |
 | All | 3.51 | 3.25 | |
 
-Chirp rate (slow) is weaker still (3.64 -> 3.53). Real recordings of one species vary in song speed far more
-for reasons other than air temperature (possible causes, not yet shown: individual, body vs air temperature, how the label was taken, measurement noise) than for
-air temperature. A full-size response to speed therefore adds noise as often as signal: the twins made the
-network respond, but the real readout gained nothing and cricket error rose. Caveat: this is the ceiling of a
-crude envelope-autocorrelation rate, not of the song itself.
+Chirp rate (slow) is weaker still (3.64 -> 3.53). In these train recordings the measured song speed of one
+species varies far more with things other than the air-temperature label (possible causes, not yet shown: individual, body vs air temperature, how the label was taken, measurement noise) than with
+the label. If that holds for the network's own reading of speed, a full-size response to speed adds noise as
+often as signal, which would fit the twin result: the twins made the network respond, but the real readout
+gained nothing and cricket error rose. That link was not tested. Caveat: these numbers are what a per-species
+fit on a crude envelope-autocorrelation rate reached on train. They are not a ceiling of the song, of the data,
+or of what a network could read. (Corrected 9 Dec 2026: an earlier version headed this section "song rate
+carries little temperature in this data" and gave it as the reason.)
 
 ## What this rules in and out
 
-- Out: stronger or more elaborate warming of the same kind. The network already responds at 0.73; the limit
-  is what speed tells about air temperature in real data, not the network's willingness to read it.
+- Out: stronger or more elaborate warming of the same kind. The network already responds at 0.73 and no real
+  metric moved (twins minus control: slope +0.001 [-0.07, +0.05]), so this run gives no reason to expect a gain
+  from a stronger response of the same kind. It does not measure how much speed tells about air temperature in
+  real data. (Corrected 9 Dec 2026: an earlier version said that was the limit.)
 - Out: the regularisation recipe (recordist draws + dropout + weight decay) as configured; it cost 0.29 °C.
 - In question: whether the labels themselves (air temperature typed by the recordist, method unknown, vs the insect's body temperature)
-  allow under 2 °C from song rate. Small crickets reach 2.95 °C from rate alone on train, the best case found.
-- Not concluded: under 2 °C is not declared impossible; this bounds rate-based reading with these labels.
+  allow under 2 °C from song rate. Small crickets reach 2.95 °C from the measured rate alone on train, the best
+  case found with this measure.
+- Not concluded: under 2 °C is not declared impossible. What was measured is one method (a per-species fit on an
+  envelope-autocorrelation pulse rate, train recordings, leave-one-out) and one training intervention (the
+  twins). Neither bounds rate-based reading in general, these labels, or what another model could reach.
+  (Corrected 9 Dec 2026: an earlier version said this bounds rate-based reading with these labels.)
