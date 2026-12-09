@@ -1,0 +1,683 @@
+rule,species,n,n_after,removed_share,range,range_after,spread_10_90,spread_10_90_after,recordists,recordists_after
+drop D,Acheta domesticus,24,23,0.042,22.0,22.0,17.7,17.8,3,3
+drop D,Chorthippus biguttulus,221,220,0.005,23.0,19.0,9.0,9.0,7,6
+drop D,Chorthippus binotatus,23,20,0.13,14.0,14.0,6.8,7.4,3,3
+drop D,Chorthippus jacobsi,37,35,0.054,13.0,13.0,8.8,9.2,5,5
+drop D,Chorthippus vagans,40,36,0.1,22.0,22.0,7.1,7.2,5,5
+drop D,Chrysochraon dispar,25,22,0.12,20.0,20.0,14.6,14.8,4,4
+drop D,Ephippiger terrestris,21,20,0.048,19.0,19.0,14.0,14.2,3,2
+drop D,Euchorthippus declivus,21,18,0.143,17.9,14.9,12.0,8.6,4,4
+drop D,Eumodicogryllus bordigalensis,68,67,0.015,23.0,23.0,17.8,17.8,3,3
+drop D,Gomphocerus sibiricus,26,24,0.077,16.0,16.0,10.0,10.8,4,4
+drop D,Gryllus campestris,178,175,0.017,30.2,30.2,14.6,15.2,7,7
+drop D,Lluciapomaresius stalii,25,23,0.08,10.0,10.0,5.6,5.8,3,2
+drop D,Metrioptera saussuriana,121,119,0.017,19.0,19.0,14.0,14.0,4,4
+drop D,Myrmeleotettix maculatus,43,41,0.047,16.0,16.0,7.6,8.0,5,5
+drop D,Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+drop D,Omocestus viridulus,45,44,0.022,19.8,19.8,14.0,14.2,5,5
+drop D,Pholidoptera griseoaptera,61,60,0.016,27.0,27.0,17.0,17.0,5,5
+drop D,Platycleis albopunctata,154,151,0.019,28.0,28.0,14.0,14.0,4,4
+drop D,Poecilimon zimmeri,13,12,0.077,11.5,11.5,10.0,10.6,1,1
+drop D,Polysarcus denticauda,32,31,0.031,12.0,12.0,11.9,12.0,5,5
+drop D,Pycnogaster jugicola,26,25,0.038,7.0,7.0,6.2,6.2,4,3
+drop D,Roeseliana roeselii,106,105,0.009,25.0,25.0,17.0,17.0,7,7
+drop D,Stauroderus scalaris,51,47,0.078,20.4,20.4,12.5,12.5,4,4
+drop D,Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+drop D,Tettigonia hispanica,20,19,0.05,12.0,12.0,10.2,10.4,3,2
+drop D,Tettigonia viridissima,125,121,0.032,31.4,31.4,16.0,15.0,9,9
+drop C,Barbitistes yersini,27,26,0.037,10.8,10.8,10.1,10.1,2,2
+drop C,Bicolorana kraussi,10,8,0.2,3.0,2.3,2.6,1.7,2,1
+drop C,Chorthippus apricarius,33,31,0.061,17.0,17.0,11.4,12.0,6,5
+drop C,Chorthippus biguttulus,221,117,0.471,23.0,23.0,9.0,9.0,7,7
+drop C,Chorthippus brunneus,96,38,0.604,15.0,15.0,7.5,12.3,6,6
+drop C,Chorthippus dorsatus,21,18,0.143,13.0,13.0,7.0,7.9,5,5
+drop C,Chorthippus mollis,169,51,0.698,22.0,22.0,4.9,13.0,5,5
+drop C,Chorthippus rubratibialis,13,1,0.923,2.0,0.0,0.9,0.0,2,1
+drop C,Chorthippus vagans,40,34,0.15,22.0,22.0,7.1,7.0,5,4
+drop C,Conocephalus dorsalis,43,37,0.14,14.0,14.0,9.0,8.0,3,3
+drop C,Conocephalus fuscus,69,65,0.058,19.0,19.0,11.9,12.4,5,5
+drop C,Decticus verrucivorus,109,102,0.064,20.3,20.3,11.0,11.0,6,6
+drop C,Ephippiger diurnus,115,108,0.061,24.0,24.0,10.2,11.0,5,5
+drop C,Ephippiger ephippiger,23,20,0.13,5.5,5.5,4.5,4.6,2,2
+drop C,Ephippiger terrestris,21,17,0.19,19.0,19.0,14.0,14.8,3,2
+drop C,Euthystira brachyptera,19,18,0.053,16.9,16.9,14.9,15.0,4,3
+drop C,Gomphocerippus rufus,25,22,0.12,9.0,9.0,2.8,3.3,2,1
+drop C,Gomphocerus sibiricus,26,25,0.038,16.0,16.0,10.0,10.4,4,4
+drop C,Metrioptera brachyptera,61,54,0.115,18.0,18.0,12.0,12.0,3,3
+drop C,Modestana ebneri,2,0,1.0,2.0,0.0,1.6,0.0,1,0
+drop C,Myrmeleotettix maculatus,43,42,0.023,16.0,16.0,7.6,7.8,5,5
+drop C,Pholidoptera littoralis,62,61,0.016,13.0,13.0,9.9,10.0,4,4
+drop C,Polysarcus denticauda,32,29,0.094,12.0,12.0,11.9,12.0,5,5
+drop C,Polysarcus scutatus,24,20,0.167,11.0,11.0,5.7,5.4,3,3
+drop C,Psorodonotus macedonicus,11,10,0.091,15.5,15.5,9.0,9.6,3,3
+drop C,Pycnogaster jugicola,26,23,0.115,7.0,6.2,6.2,6.2,4,3
+drop C,Roeseliana azami,89,79,0.112,16.0,16.0,10.2,10.2,2,1
+drop C,Roeseliana roeselii,106,99,0.066,25.0,25.0,17.0,17.0,7,6
+drop C,Stenobothrus fischeri,18,14,0.222,12.8,7.3,8.2,4.6,3,2
+drop C,Stenobothrus stigmaticus,22,20,0.091,12.0,12.0,5.9,6.2,5,4
+drop C,Tettigonia cantans,104,101,0.029,23.0,23.0,10.7,11.0,5,5
+drop C,Tettigonia viridissima,125,122,0.024,31.4,31.4,16.0,16.0,9,9
+drop C,Tylopsis lilifolia,22,19,0.136,27.0,27.0,20.3,21.6,3,3
+drop C and D,Acheta domesticus,24,23,0.042,22.0,22.0,17.7,17.8,3,3
+drop C and D,Barbitistes yersini,27,26,0.037,10.8,10.8,10.1,10.1,2,2
+drop C and D,Bicolorana kraussi,10,8,0.2,3.0,2.3,2.6,1.7,2,1
+drop C and D,Chorthippus apricarius,33,31,0.061,17.0,17.0,11.4,12.0,6,5
+drop C and D,Chorthippus biguttulus,221,116,0.475,23.0,19.0,9.0,9.0,7,6
+drop C and D,Chorthippus binotatus,23,20,0.13,14.0,14.0,6.8,7.4,3,3
+drop C and D,Chorthippus brunneus,96,38,0.604,15.0,15.0,7.5,12.3,6,6
+drop C and D,Chorthippus dorsatus,21,18,0.143,13.0,13.0,7.0,7.9,5,5
+drop C and D,Chorthippus jacobsi,37,35,0.054,13.0,13.0,8.8,9.2,5,5
+drop C and D,Chorthippus mollis,169,51,0.698,22.0,22.0,4.9,13.0,5,5
+drop C and D,Chorthippus rubratibialis,13,1,0.923,2.0,0.0,0.9,0.0,2,1
+drop C and D,Chorthippus vagans,40,30,0.25,22.0,22.0,7.1,7.1,5,4
+drop C and D,Chrysochraon dispar,25,22,0.12,20.0,20.0,14.6,14.8,4,4
+drop C and D,Conocephalus dorsalis,43,37,0.14,14.0,14.0,9.0,8.0,3,3
+drop C and D,Conocephalus fuscus,69,65,0.058,19.0,19.0,11.9,12.4,5,5
+drop C and D,Decticus verrucivorus,109,102,0.064,20.3,20.3,11.0,11.0,6,6
+drop C and D,Ephippiger diurnus,115,108,0.061,24.0,24.0,10.2,11.0,5,5
+drop C and D,Ephippiger ephippiger,23,20,0.13,5.5,5.5,4.5,4.6,2,2
+drop C and D,Ephippiger terrestris,21,16,0.238,19.0,19.0,14.0,15.0,3,1
+drop C and D,Euchorthippus declivus,21,18,0.143,17.9,14.9,12.0,8.6,4,4
+drop C and D,Eumodicogryllus bordigalensis,68,67,0.015,23.0,23.0,17.8,17.8,3,3
+drop C and D,Euthystira brachyptera,19,18,0.053,16.9,16.9,14.9,15.0,4,3
+drop C and D,Gomphocerippus rufus,25,22,0.12,9.0,9.0,2.8,3.3,2,1
+drop C and D,Gomphocerus sibiricus,26,23,0.115,16.0,16.0,10.0,11.2,4,4
+drop C and D,Gryllus campestris,178,175,0.017,30.2,30.2,14.6,15.2,7,7
+drop C and D,Lluciapomaresius stalii,25,23,0.08,10.0,10.0,5.6,5.8,3,2
+drop C and D,Metrioptera brachyptera,61,54,0.115,18.0,18.0,12.0,12.0,3,3
+drop C and D,Metrioptera saussuriana,121,119,0.017,19.0,19.0,14.0,14.0,4,4
+drop C and D,Modestana ebneri,2,0,1.0,2.0,0.0,1.6,0.0,1,0
+drop C and D,Myrmeleotettix maculatus,43,40,0.07,16.0,16.0,7.6,8.2,5,5
+drop C and D,Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+drop C and D,Omocestus viridulus,45,44,0.022,19.8,19.8,14.0,14.2,5,5
+drop C and D,Pholidoptera griseoaptera,61,60,0.016,27.0,27.0,17.0,17.0,5,5
+drop C and D,Pholidoptera littoralis,62,61,0.016,13.0,13.0,9.9,10.0,4,4
+drop C and D,Platycleis albopunctata,154,151,0.019,28.0,28.0,14.0,14.0,4,4
+drop C and D,Poecilimon zimmeri,13,12,0.077,11.5,11.5,10.0,10.6,1,1
+drop C and D,Polysarcus denticauda,32,28,0.125,12.0,12.0,11.9,12.0,5,5
+drop C and D,Polysarcus scutatus,24,20,0.167,11.0,11.0,5.7,5.4,3,3
+drop C and D,Psorodonotus macedonicus,11,10,0.091,15.5,15.5,9.0,9.6,3,3
+drop C and D,Pycnogaster jugicola,26,22,0.154,7.0,6.2,6.2,6.2,4,2
+drop C and D,Roeseliana azami,89,79,0.112,16.0,16.0,10.2,10.2,2,1
+drop C and D,Roeseliana roeselii,106,98,0.075,25.0,25.0,17.0,17.0,7,6
+drop C and D,Stauroderus scalaris,51,47,0.078,20.4,20.4,12.5,12.5,4,4
+drop C and D,Stenobothrus fischeri,18,14,0.222,12.8,7.3,8.2,4.6,3,2
+drop C and D,Stenobothrus stigmaticus,22,20,0.091,12.0,12.0,5.9,6.2,5,4
+drop C and D,Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+drop C and D,Tettigonia cantans,104,101,0.029,23.0,23.0,10.7,11.0,5,5
+drop C and D,Tettigonia hispanica,20,19,0.05,12.0,12.0,10.2,10.4,3,2
+drop C and D,Tettigonia viridissima,125,118,0.056,31.4,31.4,16.0,15.3,9,9
+drop C and D,Tylopsis lilifolia,22,19,0.136,27.0,27.0,20.3,21.6,3,3
+"drop B, C and D",Acheta domesticus,24,23,0.042,22.0,22.0,17.7,17.8,3,3
+"drop B, C and D",Acheta hispanicus,10,9,0.1,20.0,20.0,10.1,5.6,1,1
+"drop B, C and D",Acrometopa italica,19,10,0.474,8.0,5.0,5.2,2.3,2,2
+"drop B, C and D",Anadrymadusa ornatipennis,6,1,0.833,6.5,0.0,5.5,0.0,2,1
+"drop B, C and D",Ancistrura nigrovittata,15,5,0.667,8.4,8.4,4.2,7.0,2,2
+"drop B, C and D",Anonconotus alpinus,15,13,0.133,10.0,9.0,9.0,9.0,2,2
+"drop B, C and D",Anonconotus baracunensis,10,2,0.8,12.0,0.0,10.2,0.0,2,1
+"drop B, C and D",Antaxius difformis,20,12,0.4,11.0,7.0,7.0,2.0,2,2
+"drop B, C and D",Antaxius hispanicus,32,17,0.469,19.0,15.0,11.0,13.8,3,3
+"drop B, C and D",Antaxius pedestris,49,26,0.469,19.0,15.0,10.2,7.5,2,2
+"drop B, C and D",Antaxius spinibrachius,61,47,0.23,18.0,11.0,12.0,9.0,2,2
+"drop B, C and D",Barbitistes fischeri,125,94,0.248,18.0,18.0,9.6,8.7,2,2
+"drop B, C and D",Barbitistes obtusus,22,21,0.045,15.0,15.0,11.0,11.5,2,2
+"drop B, C and D",Barbitistes ocskayi,15,14,0.067,10.0,10.0,9.0,9.0,3,3
+"drop B, C and D",Barbitistes serricauda,38,32,0.158,27.0,22.0,16.0,16.0,4,4
+"drop B, C and D",Barbitistes yersini,27,24,0.111,10.8,10.8,10.1,10.2,2,2
+"drop B, C and D",Bicolorana bicolor,76,59,0.224,19.0,15.0,11.0,11.0,5,5
+"drop B, C and D",Bicolorana kraussi,10,8,0.2,3.0,2.3,2.6,1.7,2,1
+"drop B, C and D",Chorthippus apricarius,33,31,0.061,17.0,17.0,11.4,12.0,6,5
+"drop B, C and D",Chorthippus biguttulus,221,115,0.48,23.0,19.0,9.0,9.0,7,6
+"drop B, C and D",Chorthippus binotatus,23,20,0.13,14.0,14.0,6.8,7.4,3,3
+"drop B, C and D",Chorthippus brunneus,96,36,0.625,15.0,15.0,7.5,12.5,6,6
+"drop B, C and D",Chorthippus dorsatus,21,17,0.19,13.0,13.0,7.0,8.2,5,5
+"drop B, C and D",Chorthippus jacobsi,37,35,0.054,13.0,13.0,8.8,9.2,5,5
+"drop B, C and D",Chorthippus mollis,169,51,0.698,22.0,22.0,4.9,13.0,5,5
+"drop B, C and D",Chorthippus rubratibialis,13,1,0.923,2.0,0.0,0.9,0.0,2,1
+"drop B, C and D",Chorthippus vagans,40,28,0.3,22.0,22.0,7.1,7.3,5,4
+"drop B, C and D",Chrysochraon dispar,25,21,0.16,20.0,20.0,14.6,13.9,4,4
+"drop B, C and D",Conocephalus concolor,1,0,1.0,0.0,0.0,0.0,0.0,1,0
+"drop B, C and D",Conocephalus dorsalis,43,33,0.233,14.0,14.0,9.0,8.0,3,2
+"drop B, C and D",Conocephalus fuscus,69,65,0.058,19.0,19.0,11.9,12.4,5,5
+"drop B, C and D",Decticus albifrons,109,103,0.055,19.0,19.0,12.8,12.8,3,3
+"drop B, C and D",Decticus verrucivorus,109,86,0.211,20.3,20.3,11.0,11.0,6,6
+"drop B, C and D",Ephippiger diurnus,115,78,0.322,24.0,24.0,10.2,9.3,5,5
+"drop B, C and D",Ephippiger ephippiger,23,18,0.217,5.5,5.5,4.5,2.2,2,2
+"drop B, C and D",Ephippiger persicarius,15,0,1.0,19.0,0.0,15.2,0.0,1,0
+"drop B, C and D",Ephippiger terrestris,21,11,0.476,19.0,18.0,14.0,14.0,3,1
+"drop B, C and D",Euchorthippus declivus,21,18,0.143,17.9,14.9,12.0,8.6,4,4
+"drop B, C and D",Eugryllodes escalerae,30,26,0.133,10.0,6.0,6.0,6.0,2,2
+"drop B, C and D",Eugryllodes pipiens,44,32,0.273,16.0,15.0,7.7,6.8,1,1
+"drop B, C and D",Eumodicogryllus bordigalensis,68,66,0.029,23.0,23.0,17.8,17.8,3,3
+"drop B, C and D",Eumodicogryllus theryi,14,13,0.071,16.0,16.0,13.5,14.0,2,2
+"drop B, C and D",Eupholidoptera chabrieri,19,15,0.211,10.0,10.0,6.4,6.6,2,2
+"drop B, C and D",Eupholidoptera megastyla,9,7,0.222,4.0,4.0,4.0,4.0,2,2
+"drop B, C and D",Eupholidoptera schmidti,57,51,0.105,13.9,13.9,7.6,8.7,3,3
+"drop B, C and D",Euthystira brachyptera,19,18,0.053,16.9,16.9,14.9,15.0,4,3
+"drop B, C and D",Gampsocleis abbreviata,14,13,0.071,4.0,4.0,4.0,4.0,2,2
+"drop B, C and D",Gampsocleis glabra,57,40,0.298,20.0,12.0,10.8,10.5,3,3
+"drop B, C and D",Gomphocerippus rufus,25,22,0.12,9.0,9.0,2.8,3.3,2,1
+"drop B, C and D",Gomphocerus sibiricus,26,23,0.115,16.0,16.0,10.0,11.2,4,4
+"drop B, C and D",Gryllodinus kerkennensis,11,4,0.636,7.2,5.0,6.2,3.5,2,1
+"drop B, C and D",Gryllus bimaculatus,84,67,0.202,24.0,23.0,11.0,11.8,6,6
+"drop B, C and D",Gryllus campestris,178,173,0.028,30.2,30.2,14.6,15.6,7,7
+"drop B, C and D",Isophya modestior,77,59,0.234,11.5,9.5,7.4,4.2,3,2
+"drop B, C and D",Isophya pyrenaea,49,43,0.122,14.0,14.0,9.2,9.0,3,3
+"drop B, C and D",Isophya speciosa,20,19,0.05,6.5,4.0,2.2,2.2,2,2
+"drop B, C and D",Leptophyes albovittata,21,5,0.762,12.0,9.0,10.0,5.7,3,3
+"drop B, C and D",Leptophyes boscii,15,7,0.533,12.0,10.0,9.6,8.3,3,3
+"drop B, C and D",Leptophyes laticauda,20,19,0.05,11.0,11.0,8.1,8.2,5,5
+"drop B, C and D",Leptophyes punctatissima,73,63,0.137,33.0,33.0,19.0,19.8,4,4
+"drop B, C and D",Lluciapomaresius asturiensis,8,1,0.875,19.0,0.0,17.6,0.0,1,1
+"drop B, C and D",Lluciapomaresius stalii,25,21,0.16,10.0,9.0,5.6,3.0,3,2
+"drop B, C and D",Meconema meridionale,9,6,0.333,8.0,8.0,6.4,7.0,3,2
+"drop B, C and D",Melanogryllus desertus,67,62,0.075,22.0,17.0,13.4,13.0,3,3
+"drop B, C and D",Metaplastes pulchripennis,24,13,0.458,13.0,10.0,10.1,8.0,3,3
+"drop B, C and D",Metrioptera brachyptera,61,46,0.246,18.0,14.5,12.0,11.0,3,3
+"drop B, C and D",Metrioptera saussuriana,121,113,0.066,19.0,19.0,14.0,13.8,4,4
+"drop B, C and D",Modestana ebneri,2,0,1.0,2.0,0.0,1.6,0.0,1,0
+"drop B, C and D",Montana stricta,8,5,0.375,11.0,1.0,10.3,0.6,1,1
+"drop B, C and D",Myrmeleotettix maculatus,43,40,0.07,16.0,16.0,7.6,8.2,5,5
+"drop B, C and D",Nemobius sylvestris,51,50,0.02,23.0,23.0,11.0,11.2,4,4
+"drop B, C and D",Odontura glabricauda,22,17,0.227,12.0,10.0,9.0,9.0,2,2
+"drop B, C and D",Odontura macphersoni,12,9,0.25,8.0,4.0,2.0,2.4,3,3
+"drop B, C and D",Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+"drop B, C and D",Omocestus viridulus,45,40,0.111,19.8,18.7,14.0,14.0,5,5
+"drop B, C and D",Pachytrachis gracilis,50,43,0.14,14.2,13.1,9.1,8.3,3,3
+"drop B, C and D",Pachytrachis striolatus,14,5,0.643,15.0,7.0,13.4,4.6,2,2
+"drop B, C and D",Parasteropleurus martorellii,3,0,1.0,5.0,0.0,4.0,0.0,1,0
+"drop B, C and D",Parnassiana chelmos,13,11,0.154,14.0,14.0,5.6,6.0,2,2
+"drop B, C and D",Parnassiana coracis,12,9,0.25,5.1,5.1,0.8,1.3,2,2
+"drop B, C and D",Phaneroptera falcata,74,65,0.122,16.0,12.0,8.4,7.0,4,4
+"drop B, C and D",Phaneroptera nana,224,198,0.116,24.0,24.0,8.0,9.0,6,6
+"drop B, C and D",Pholidoptera aptera,45,34,0.244,16.0,12.0,9.6,7.4,5,5
+"drop B, C and D",Pholidoptera fallax,31,24,0.226,13.0,11.0,10.0,9.9,4,4
+"drop B, C and D",Pholidoptera femorata,106,71,0.33,24.9,21.9,16.4,12.0,5,5
+"drop B, C and D",Pholidoptera griseoaptera,61,60,0.016,27.0,27.0,17.0,17.0,5,5
+"drop B, C and D",Pholidoptera littoralis,62,50,0.194,13.0,13.0,9.9,8.1,4,4
+"drop B, C and D",Platycleis affinis,78,69,0.115,20.0,20.0,11.0,11.0,4,4
+"drop B, C and D",Platycleis albopunctata,154,133,0.136,28.0,28.0,14.0,14.0,4,4
+"drop B, C and D",Platycleis falx,54,31,0.426,17.0,13.0,11.4,9.0,2,2
+"drop B, C and D",Platycleis grisea,42,24,0.429,20.4,16.4,13.8,13.5,4,4
+"drop B, C and D",Platycleis intermedia,65,60,0.077,27.0,27.0,11.6,12.1,3,2
+"drop B, C and D",Platycleis sabulosa,62,58,0.065,21.0,21.0,11.0,11.0,2,2
+"drop B, C and D",Poecilimon affinis,78,76,0.026,21.4,21.4,9.5,9.8,3,3
+"drop B, C and D",Poecilimon amissus,18,10,0.444,10.5,4.0,8.3,4.0,2,2
+"drop B, C and D",Poecilimon hamatus,18,5,0.722,11.5,2.5,10.3,2.3,2,2
+"drop B, C and D",Poecilimon ornatus,22,16,0.273,15.0,13.8,10.4,10.5,4,4
+"drop B, C and D",Poecilimon zimmeri,13,6,0.538,11.5,4.5,10.0,4.5,1,1
+"drop B, C and D",Polysarcus denticauda,32,27,0.156,12.0,12.0,11.9,12.0,5,5
+"drop B, C and D",Polysarcus scutatus,24,15,0.375,11.0,11.0,5.7,4.0,3,3
+"drop B, C and D",Pseudochorthippus montanus,11,9,0.182,7.0,3.2,5.4,3.0,1,1
+"drop B, C and D",Pseudochorthippus parallelus,78,77,0.013,24.0,24.0,16.3,16.4,7,7
+"drop B, C and D",Psorodonotus macedonicus,11,10,0.091,15.5,15.5,9.0,9.6,3,3
+"drop B, C and D",Pterolepis cordubensis,28,16,0.429,18.0,5.0,13.0,4.5,2,2
+"drop B, C and D",Pterolepis pedata,26,25,0.038,20.0,14.0,12.0,12.0,2,2
+"drop B, C and D",Pterolepis spoliata,52,46,0.115,17.0,16.0,14.0,12.5,2,2
+"drop B, C and D",Pteronemobius lineolatus,33,31,0.061,18.0,18.0,10.0,10.0,2,2
+"drop B, C and D",Pycnogaster jugicola,26,22,0.154,7.0,6.2,6.2,6.2,4,2
+"drop B, C and D",Rhacocleis annulata,50,42,0.16,16.0,16.0,11.0,11.0,3,3
+"drop B, C and D",Rhacocleis baccettii,32,21,0.344,18.0,5.0,9.0,4.0,2,1
+"drop B, C and D",Rhacocleis germanica,35,20,0.429,23.7,14.7,14.5,11.8,3,3
+"drop B, C and D",Rhacocleis maculipedes,13,10,0.231,13.0,5.0,7.8,2.3,1,1
+"drop B, C and D",Roeseliana ambitiosa,11,4,0.636,10.0,10.0,3.0,7.0,1,1
+"drop B, C and D",Roeseliana azami,89,36,0.596,16.0,13.0,10.2,9.0,2,1
+"drop B, C and D",Roeseliana roeselii,106,97,0.085,25.0,25.0,17.0,17.0,7,6
+"drop B, C and D",Sepiana sepium,64,61,0.047,18.0,18.0,14.0,12.0,4,4
+"drop B, C and D",Sorapagus catalaunicus,22,17,0.227,20.0,20.0,17.7,18.0,3,3
+"drop B, C and D",Stauroderus scalaris,51,46,0.098,20.4,20.4,12.5,12.5,4,4
+"drop B, C and D",Stenobothrus fischeri,18,14,0.222,12.8,7.3,8.2,4.6,3,2
+"drop B, C and D",Stenobothrus stigmaticus,22,20,0.091,12.0,12.0,5.9,6.2,5,4
+"drop B, C and D",Steropleurus andalusius,26,19,0.269,27.0,23.0,20.0,10.3,2,2
+"drop B, C and D",Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+"drop B, C and D",Svercus palmetorum,63,61,0.032,18.0,18.0,12.8,13.0,2,2
+"drop B, C and D",Tettigonia cantans,104,76,0.269,23.0,21.0,10.7,9.5,5,5
+"drop B, C and D",Tettigonia caudata,29,13,0.552,15.0,9.0,8.9,6.9,5,5
+"drop B, C and D",Tettigonia hispanica,20,16,0.2,12.0,9.0,10.2,8.0,3,2
+"drop B, C and D",Tettigonia longispina,10,9,0.1,8.0,6.0,6.2,4.4,2,2
+"drop B, C and D",Tettigonia viridissima,125,115,0.08,31.4,31.4,16.0,15.6,9,9
+"drop B, C and D",Thyreonotus bidens,16,13,0.188,12.0,3.0,8.0,2.0,1,1
+"drop B, C and D",Thyreonotus corsicus,48,40,0.167,17.0,17.0,13.0,13.1,3,3
+"drop B, C and D",Tylopsis lilifolia,22,15,0.318,27.0,18.0,20.3,11.2,3,3
+"drop B, C and D",Uromenus brevicollis,46,22,0.522,20.0,18.0,13.0,13.3,2,2
+"drop B, C and D",Uromenus rugosicollis,113,107,0.053,27.0,27.0,19.8,20.0,3,3
+"drop B, C and D",Vichetia oblongicollis,15,11,0.267,10.4,10.4,3.8,3.9,2,2
+"drop B, C and D",Yersinella beybienkoi,26,14,0.462,15.0,13.0,13.5,11.7,3,3
+"drop B, C and D",Yersinella raymondii,35,30,0.143,17.0,16.0,12.2,13.2,5,5
+"drop C, D and sun stated",Acheta domesticus,24,23,0.042,22.0,22.0,17.7,17.8,3,3
+"drop C, D and sun stated",Arcyptera fusca,20,17,0.15,14.0,14.0,5.7,7.6,5,5
+"drop C, D and sun stated",Barbitistes yersini,27,25,0.074,10.8,10.8,10.1,10.2,2,2
+"drop C, D and sun stated",Bicolorana bicolor,76,67,0.118,19.0,19.0,11.0,10.8,5,5
+"drop C, D and sun stated",Bicolorana kraussi,10,8,0.2,3.0,2.3,2.6,1.7,2,1
+"drop C, D and sun stated",Chorthippus apricarius,33,30,0.091,17.0,17.0,11.4,12.1,6,5
+"drop C, D and sun stated",Chorthippus biguttulus,221,52,0.765,23.0,19.0,9.0,9.3,7,6
+"drop C, D and sun stated",Chorthippus binotatus,23,19,0.174,14.0,14.0,6.8,7.8,3,3
+"drop C, D and sun stated",Chorthippus brunneus,96,33,0.656,15.0,15.0,7.5,10.8,6,6
+"drop C, D and sun stated",Chorthippus dorsatus,21,18,0.143,13.0,13.0,7.0,7.9,5,5
+"drop C, D and sun stated",Chorthippus jacobsi,37,35,0.054,13.0,13.0,8.8,9.2,5,5
+"drop C, D and sun stated",Chorthippus mollis,169,33,0.805,22.0,22.0,4.9,9.8,5,5
+"drop C, D and sun stated",Chorthippus rubratibialis,13,1,0.923,2.0,0.0,0.9,0.0,2,1
+"drop C, D and sun stated",Chorthippus vagans,40,30,0.25,22.0,22.0,7.1,7.1,5,4
+"drop C, D and sun stated",Chrysochraon dispar,25,22,0.12,20.0,20.0,14.6,14.8,4,4
+"drop C, D and sun stated",Conocephalus dorsalis,43,36,0.163,14.0,12.0,9.0,8.0,3,3
+"drop C, D and sun stated",Conocephalus fuscus,69,63,0.087,19.0,19.0,11.9,11.8,5,5
+"drop C, D and sun stated",Decticus verrucivorus,109,101,0.073,20.3,20.3,11.0,11.0,6,5
+"drop C, D and sun stated",Ephippiger diurnus,115,105,0.087,24.0,24.0,10.2,11.0,5,5
+"drop C, D and sun stated",Ephippiger ephippiger,23,20,0.13,5.5,5.5,4.5,4.6,2,2
+"drop C, D and sun stated",Ephippiger terrestris,21,16,0.238,19.0,19.0,14.0,15.0,3,1
+"drop C, D and sun stated",Euchorthippus declivus,21,16,0.238,17.9,14.9,12.0,8.2,4,3
+"drop C, D and sun stated",Eumodicogryllus bordigalensis,68,67,0.015,23.0,23.0,17.8,17.8,3,3
+"drop C, D and sun stated",Euthystira brachyptera,19,18,0.053,16.9,16.9,14.9,15.0,4,3
+"drop C, D and sun stated",Gampsocleis glabra,57,50,0.123,20.0,20.0,10.8,11.1,3,3
+"drop C, D and sun stated",Gomphocerippus rufus,25,22,0.12,9.0,9.0,2.8,3.3,2,1
+"drop C, D and sun stated",Gomphocerus sibiricus,26,22,0.154,16.0,16.0,10.0,9.8,4,4
+"drop C, D and sun stated",Gryllus campestris,178,175,0.017,30.2,30.2,14.6,15.2,7,7
+"drop C, D and sun stated",Lluciapomaresius stalii,25,23,0.08,10.0,10.0,5.6,5.8,3,2
+"drop C, D and sun stated",Metrioptera brachyptera,61,54,0.115,18.0,18.0,12.0,12.0,3,3
+"drop C, D and sun stated",Metrioptera saussuriana,121,118,0.025,19.0,19.0,14.0,14.0,4,3
+"drop C, D and sun stated",Modestana ebneri,2,0,1.0,2.0,0.0,1.6,0.0,1,0
+"drop C, D and sun stated",Myrmeleotettix maculatus,43,37,0.14,16.0,16.0,7.6,6.4,5,4
+"drop C, D and sun stated",Nemobius sylvestris,51,48,0.059,23.0,23.0,11.0,11.6,4,4
+"drop C, D and sun stated",Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+"drop C, D and sun stated",Omocestus viridulus,45,44,0.022,19.8,19.8,14.0,14.2,5,5
+"drop C, D and sun stated",Pholidoptera aptera,45,43,0.044,16.0,16.0,9.6,9.8,5,5
+"drop C, D and sun stated",Pholidoptera femorata,106,105,0.009,24.9,24.9,16.4,16.4,5,5
+"drop C, D and sun stated",Pholidoptera griseoaptera,61,60,0.016,27.0,27.0,17.0,17.0,5,5
+"drop C, D and sun stated",Pholidoptera littoralis,62,61,0.016,13.0,13.0,9.9,10.0,4,4
+"drop C, D and sun stated",Platycleis albopunctata,154,151,0.019,28.0,28.0,14.0,14.0,4,4
+"drop C, D and sun stated",Poecilimon superbus,1,0,1.0,0.0,0.0,0.0,0.0,1,0
+"drop C, D and sun stated",Poecilimon zimmeri,13,12,0.077,11.5,11.5,10.0,10.6,1,1
+"drop C, D and sun stated",Polysarcus denticauda,32,26,0.188,12.0,12.0,11.9,12.0,5,5
+"drop C, D and sun stated",Polysarcus scutatus,24,20,0.167,11.0,11.0,5.7,5.4,3,3
+"drop C, D and sun stated",Pseudochorthippus parallelus,78,72,0.077,24.0,24.0,16.3,17.0,7,7
+"drop C, D and sun stated",Psorodonotus macedonicus,11,10,0.091,15.5,15.5,9.0,9.6,3,3
+"drop C, D and sun stated",Pteronemobius heydenii,132,130,0.015,26.0,26.0,18.2,18.2,3,3
+"drop C, D and sun stated",Pycnogaster jugicola,26,22,0.154,7.0,6.2,6.2,6.2,4,2
+"drop C, D and sun stated",Roeseliana azami,89,74,0.169,16.0,16.0,10.2,9.7,2,1
+"drop C, D and sun stated",Roeseliana roeselii,106,80,0.245,25.0,25.0,17.0,18.0,7,6
+"drop C, D and sun stated",Stauroderus scalaris,51,44,0.137,20.4,20.4,12.5,12.2,4,4
+"drop C, D and sun stated",Stenobothrus fischeri,18,14,0.222,12.8,7.3,8.2,4.6,3,2
+"drop C, D and sun stated",Stenobothrus lineatus,37,36,0.027,21.0,21.0,11.0,11.5,6,6
+"drop C, D and sun stated",Stenobothrus rubicundulus,33,32,0.03,10.4,10.4,8.3,8.4,2,2
+"drop C, D and sun stated",Stenobothrus stigmaticus,22,20,0.091,12.0,12.0,5.9,6.2,5,4
+"drop C, D and sun stated",Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+"drop C, D and sun stated",Tettigonia cantans,104,100,0.038,23.0,23.0,10.7,11.0,5,5
+"drop C, D and sun stated",Tettigonia caudata,29,28,0.034,15.0,15.0,8.9,8.9,5,5
+"drop C, D and sun stated",Tettigonia hispanica,20,19,0.05,12.0,12.0,10.2,10.4,3,2
+"drop C, D and sun stated",Tettigonia viridissima,125,118,0.056,31.4,31.4,16.0,15.3,9,9
+"drop C, D and sun stated",Tylopsis lilifolia,22,19,0.136,27.0,27.0,20.3,21.6,3,3
+"drop C, D and far from cell",Acheta domesticus,24,23,0.042,22.0,22.0,17.7,17.8,3,3
+"drop C, D and far from cell",Antaxius hispanicus,32,30,0.062,19.0,16.0,11.0,11.2,3,3
+"drop C, D and far from cell",Antaxius pedestris,49,43,0.122,19.0,16.0,10.2,10.8,2,2
+"drop C, D and far from cell",Barbitistes yersini,27,26,0.037,10.8,10.8,10.1,10.1,2,2
+"drop C, D and far from cell",Bicolorana kraussi,10,8,0.2,3.0,2.3,2.6,1.7,2,1
+"drop C, D and far from cell",Chorthippus apricarius,33,30,0.091,17.0,17.0,11.4,11.2,6,5
+"drop C, D and far from cell",Chorthippus biguttulus,221,116,0.475,23.0,19.0,9.0,9.0,7,6
+"drop C, D and far from cell",Chorthippus binotatus,23,20,0.13,14.0,14.0,6.8,7.4,3,3
+"drop C, D and far from cell",Chorthippus brunneus,96,38,0.604,15.0,15.0,7.5,12.3,6,6
+"drop C, D and far from cell",Chorthippus dorsatus,21,18,0.143,13.0,13.0,7.0,7.9,5,5
+"drop C, D and far from cell",Chorthippus jacobsi,37,33,0.108,13.0,13.0,8.8,7.8,5,5
+"drop C, D and far from cell",Chorthippus mollis,169,51,0.698,22.0,22.0,4.9,13.0,5,5
+"drop C, D and far from cell",Chorthippus rubratibialis,13,1,0.923,2.0,0.0,0.9,0.0,2,1
+"drop C, D and far from cell",Chorthippus vagans,40,30,0.25,22.0,22.0,7.1,7.1,5,4
+"drop C, D and far from cell",Chrysochraon dispar,25,21,0.16,20.0,16.0,14.6,14.0,4,4
+"drop C, D and far from cell",Conocephalus dorsalis,43,37,0.14,14.0,14.0,9.0,8.0,3,3
+"drop C, D and far from cell",Conocephalus fuscus,69,65,0.058,19.0,19.0,11.9,12.4,5,5
+"drop C, D and far from cell",Cyrtaspis scutata,70,69,0.014,28.0,26.5,15.1,13.4,2,2
+"drop C, D and far from cell",Decticus verrucivorus,109,102,0.064,20.3,20.3,11.0,11.0,6,6
+"drop C, D and far from cell",Ephippiger diurnus,115,108,0.061,24.0,24.0,10.2,11.0,5,5
+"drop C, D and far from cell",Ephippiger ephippiger,23,20,0.13,5.5,5.5,4.5,4.6,2,2
+"drop C, D and far from cell",Ephippiger terrestris,21,16,0.238,19.0,19.0,14.0,15.0,3,1
+"drop C, D and far from cell",Euchorthippus declivus,21,18,0.143,17.9,14.9,12.0,8.6,4,4
+"drop C, D and far from cell",Euchorthippus elegantulus,7,6,0.143,17.5,17.5,15.0,10.4,3,3
+"drop C, D and far from cell",Eumodicogryllus bordigalensis,68,67,0.015,23.0,23.0,17.8,17.8,3,3
+"drop C, D and far from cell",Euthystira brachyptera,19,17,0.105,16.9,16.9,14.9,15.1,4,3
+"drop C, D and far from cell",Gomphocerippus rufus,25,22,0.12,9.0,9.0,2.8,3.3,2,1
+"drop C, D and far from cell",Gomphocerus sibiricus,26,23,0.115,16.0,16.0,10.0,11.2,4,4
+"drop C, D and far from cell",Gryllus campestris,178,174,0.022,30.2,30.2,14.6,15.4,7,7
+"drop C, D and far from cell",Leptophyes punctatissima,73,72,0.014,33.0,33.0,19.0,19.0,4,4
+"drop C, D and far from cell",Lluciapomaresius asturiensis,8,6,0.25,19.0,13.0,17.6,9.0,1,1
+"drop C, D and far from cell",Lluciapomaresius stalii,25,23,0.08,10.0,10.0,5.6,5.8,3,2
+"drop C, D and far from cell",Melanogryllus desertus,67,64,0.045,22.0,22.0,13.4,13.7,3,3
+"drop C, D and far from cell",Metrioptera brachyptera,61,54,0.115,18.0,18.0,12.0,12.0,3,3
+"drop C, D and far from cell",Metrioptera saussuriana,121,119,0.017,19.0,19.0,14.0,14.0,4,4
+"drop C, D and far from cell",Modestana ebneri,2,0,1.0,2.0,0.0,1.6,0.0,1,0
+"drop C, D and far from cell",Myrmeleotettix maculatus,43,40,0.07,16.0,16.0,7.6,8.2,5,5
+"drop C, D and far from cell",Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+"drop C, D and far from cell",Omocestus rufipes,31,30,0.032,20.0,10.0,6.0,6.0,3,3
+"drop C, D and far from cell",Omocestus viridulus,45,44,0.022,19.8,19.8,14.0,14.2,5,5
+"drop C, D and far from cell",Parnassiana chelmos,13,12,0.077,14.0,14.0,5.6,5.8,2,2
+"drop C, D and far from cell",Parnassiana coracis,12,11,0.083,5.1,0.8,0.8,0.8,2,1
+"drop C, D and far from cell",Phaneroptera nana,224,220,0.018,24.0,21.0,8.0,8.0,6,6
+"drop C, D and far from cell",Pholidoptera griseoaptera,61,60,0.016,27.0,27.0,17.0,17.0,5,5
+"drop C, D and far from cell",Pholidoptera littoralis,62,61,0.016,13.0,13.0,9.9,10.0,4,4
+"drop C, D and far from cell",Platycleis albopunctata,154,150,0.026,28.0,28.0,14.0,14.0,4,4
+"drop C, D and far from cell",Poecilimon zimmeri,13,12,0.077,11.5,11.5,10.0,10.6,1,1
+"drop C, D and far from cell",Polysarcus denticauda,32,28,0.125,12.0,12.0,11.9,12.0,5,5
+"drop C, D and far from cell",Polysarcus scutatus,24,20,0.167,11.0,11.0,5.7,5.4,3,3
+"drop C, D and far from cell",Pseudochorthippus parallelus,78,77,0.013,24.0,22.5,16.3,16.3,7,7
+"drop C, D and far from cell",Psorodonotus macedonicus,11,10,0.091,15.5,15.5,9.0,9.6,3,3
+"drop C, D and far from cell",Pycnogaster jugicola,26,22,0.154,7.0,6.2,6.2,6.2,4,2
+"drop C, D and far from cell",Rhacocleis germanica,35,34,0.029,23.7,19.7,14.5,13.9,3,3
+"drop C, D and far from cell",Roeseliana azami,89,79,0.112,16.0,16.0,10.2,10.2,2,1
+"drop C, D and far from cell",Roeseliana roeselii,106,95,0.104,25.0,25.0,17.0,17.0,7,6
+"drop C, D and far from cell",Sorapagus catalaunicus,22,19,0.136,20.0,16.0,17.7,11.0,3,3
+"drop C, D and far from cell",Stauroderus scalaris,51,47,0.078,20.4,20.4,12.5,12.5,4,4
+"drop C, D and far from cell",Stenobothrus fischeri,18,14,0.222,12.8,7.3,8.2,4.6,3,2
+"drop C, D and far from cell",Stenobothrus stigmaticus,22,20,0.091,12.0,12.0,5.9,6.2,5,4
+"drop C, D and far from cell",Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+"drop C, D and far from cell",Tettigonia cantans,104,101,0.029,23.0,23.0,10.7,11.0,5,5
+"drop C, D and far from cell",Tettigonia hispanica,20,19,0.05,12.0,12.0,10.2,10.4,3,2
+"drop C, D and far from cell",Tettigonia viridissima,125,118,0.056,31.4,31.4,16.0,15.3,9,9
+"drop C, D and far from cell",Tylopsis lilifolia,22,14,0.364,27.0,16.0,20.3,10.0,3,3
+"drop C, D and far from cell",Uromenus brevicollis,46,45,0.022,20.0,20.0,13.0,12.6,2,2
+"drop C, D and far from cell",Yersinella beybienkoi,26,25,0.038,15.0,15.0,13.5,13.6,3,3
+"drop C, D and far from cell",Zeuneriana abbreviata,22,19,0.136,17.0,9.0,14.3,8.2,2,2
+drop multiples of 5,Acheta domesticus,24,12,0.5,22.0,20.0,17.7,19.7,3,3
+drop multiples of 5,Acheta hispanicus,10,8,0.2,20.0,20.0,10.1,11.6,1,1
+drop multiples of 5,Acrometopa italica,19,14,0.263,8.0,8.0,5.2,3.4,2,1
+drop multiples of 5,Acrometopa macropoda,7,6,0.143,6.5,6.5,4.5,4.9,2,2
+drop multiples of 5,Anadrymadusa ornatipennis,6,5,0.167,6.5,6.5,5.5,4.7,2,1
+drop multiples of 5,Ancistrura nigrovittata,15,11,0.267,8.4,6.4,4.2,1.0,2,1
+drop multiples of 5,Antaxius difformis,20,12,0.4,11.0,7.0,7.0,1.0,2,1
+drop multiples of 5,Antaxius hispanicus,32,25,0.219,19.0,19.0,11.0,12.2,3,3
+drop multiples of 5,Antaxius pedestris,49,45,0.082,19.0,19.0,10.2,10.0,2,2
+drop multiples of 5,Antaxius spinibrachius,61,48,0.213,18.0,18.0,12.0,9.0,2,2
+drop multiples of 5,Arcyptera fusca,20,14,0.3,14.0,12.5,5.7,5.8,5,4
+drop multiples of 5,Baetica ustulata,18,13,0.278,11.0,10.0,9.0,6.4,1,1
+drop multiples of 5,Barbitistes fischeri,125,107,0.144,18.0,17.0,9.6,9.0,2,2
+drop multiples of 5,Barbitistes obtusus,22,20,0.091,15.0,15.0,11.0,11.8,2,2
+drop multiples of 5,Barbitistes ocskayi,15,14,0.067,10.0,10.0,9.0,9.0,3,3
+drop multiples of 5,Barbitistes serricauda,38,31,0.184,27.0,27.0,16.0,13.0,4,4
+drop multiples of 5,Barbitistes yersini,27,21,0.222,10.8,10.8,10.1,10.3,2,2
+drop multiples of 5,Bicolorana bicolor,76,65,0.145,19.0,19.0,11.0,11.4,5,4
+drop multiples of 5,Chorthippus apicalis,9,5,0.444,12.0,8.0,12.0,7.2,4,2
+drop multiples of 5,Chorthippus apricarius,33,31,0.061,17.0,17.0,11.4,12.0,6,5
+drop multiples of 5,Chorthippus biguttulus,221,143,0.353,23.0,23.0,9.0,6.0,7,6
+drop multiples of 5,Chorthippus binotatus,23,12,0.478,14.0,10.0,6.8,7.0,3,3
+drop multiples of 5,Chorthippus brunneus,96,83,0.135,15.0,13.0,7.5,5.0,6,5
+drop multiples of 5,Chorthippus dorsatus,21,16,0.238,13.0,13.0,7.0,8.0,5,5
+drop multiples of 5,Chorthippus jacobsi,37,22,0.405,13.0,13.0,8.8,12.7,5,5
+drop multiples of 5,Chorthippus mollis,169,139,0.178,22.0,22.0,4.9,4.9,5,5
+drop multiples of 5,Chorthippus nevadensis,14,13,0.071,5.0,5.0,3.7,3.8,1,1
+drop multiples of 5,Chorthippus rubratibialis,13,4,0.692,2.0,2.0,0.9,1.6,2,2
+drop multiples of 5,Chorthippus vagans,40,20,0.5,22.0,15.0,7.1,5.4,5,4
+drop multiples of 5,Chrysochraon dispar,25,15,0.4,20.0,14.9,14.6,12.0,4,3
+drop multiples of 5,Conocephalus concolor,1,0,1.0,0.0,0.0,0.0,0.0,1,0
+drop multiples of 5,Conocephalus conocephalus,38,32,0.158,19.0,19.0,12.8,16.2,2,2
+drop multiples of 5,Conocephalus dorsalis,43,36,0.163,14.0,14.0,9.0,8.0,3,3
+drop multiples of 5,Conocephalus fuscus,69,55,0.203,19.0,18.0,11.9,12.2,5,4
+drop multiples of 5,Ctenodecticus bolivari,20,19,0.05,16.0,16.0,12.0,12.0,2,2
+drop multiples of 5,Cyrtaspis scutata,70,56,0.2,28.0,24.0,15.1,16.0,2,2
+drop multiples of 5,Decticus albifrons,109,101,0.073,19.0,19.0,12.8,13.0,3,3
+drop multiples of 5,Decticus verrucivorus,109,71,0.349,20.3,20.3,11.0,10.0,6,6
+drop multiples of 5,Dociostaurus jagoi,8,4,0.5,11.0,7.0,10.3,4.9,2,2
+drop multiples of 5,Dociostaurus maroccanus,5,2,0.6,3.0,1.0,2.6,0.8,1,1
+drop multiples of 5,Ephippiger diurnus,115,89,0.226,24.0,24.0,10.2,10.2,5,5
+drop multiples of 5,Ephippiger ephippiger,23,21,0.087,5.5,5.5,4.5,3.5,2,2
+drop multiples of 5,Ephippiger perforatus,10,4,0.6,5.0,1.0,3.2,0.7,2,1
+drop multiples of 5,Ephippiger persicarius,15,11,0.267,19.0,19.0,15.2,15.0,1,1
+drop multiples of 5,Ephippiger terrestris,21,16,0.238,19.0,19.0,14.0,12.0,3,2
+drop multiples of 5,Euchorthippus declivus,21,16,0.238,17.9,14.9,12.0,9.0,4,4
+drop multiples of 5,Euchorthippus elegantulus,7,3,0.571,17.5,17.5,15.0,14.0,3,2
+drop multiples of 5,Eugryllodes escalerae,30,16,0.467,10.0,4.0,6.0,2.0,2,1
+drop multiples of 5,Eugryllodes pipiens,44,41,0.068,16.0,15.0,7.7,7.0,1,1
+drop multiples of 5,Eumodicogryllus bordigalensis,68,41,0.397,23.0,22.0,17.8,16.8,3,3
+drop multiples of 5,Eumodicogryllus theryi,14,5,0.643,16.0,14.0,13.5,10.8,2,1
+drop multiples of 5,Eupholidoptera chabrieri,19,12,0.368,10.0,7.0,6.4,4.0,2,1
+drop multiples of 5,Eupholidoptera magnifica,7,4,0.429,4.0,4.0,2.8,2.8,2,2
+drop multiples of 5,Eupholidoptera megastyla,9,3,0.667,4.0,0.0,4.0,0.0,2,1
+drop multiples of 5,Eupholidoptera schmidti,57,52,0.088,13.9,13.9,7.6,8.5,3,3
+drop multiples of 5,Euthystira brachyptera,19,16,0.158,16.9,15.9,14.9,14.7,4,4
+drop multiples of 5,Gampsocleis abbreviata,14,10,0.286,4.0,2.0,4.0,2.0,2,1
+drop multiples of 5,Gampsocleis glabra,57,46,0.193,20.0,20.0,10.8,11.2,3,3
+drop multiples of 5,Gomphocerippus rufus,25,15,0.4,9.0,9.0,2.8,5.0,2,2
+drop multiples of 5,Gomphocerus sibiricus,26,17,0.346,16.0,14.0,10.0,9.5,4,4
+drop multiples of 5,Gryllodes sigillatus,9,8,0.111,12.8,12.8,5.8,6.2,3,3
+drop multiples of 5,Gryllodinus kerkennensis,11,9,0.182,7.2,6.2,6.2,6.2,2,2
+drop multiples of 5,Gryllotalpa africana,44,26,0.409,21.0,20.0,16.9,7.5,3,1
+drop multiples of 5,Gryllotalpa gryllotalpa,67,59,0.119,15.0,13.0,10.8,10.4,4,4
+drop multiples of 5,Gryllotalpa vineae,31,12,0.613,7.0,5.0,5.0,4.0,2,1
+drop multiples of 5,Gryllus assimilis,21,17,0.19,11.0,10.6,2.0,1.4,3,2
+drop multiples of 5,Gryllus bimaculatus,84,57,0.321,24.0,17.0,11.0,6.1,6,5
+drop multiples of 5,Gryllus campestris,178,137,0.23,30.2,30.2,14.6,15.4,7,7
+drop multiples of 5,Homoeoxipha lycoides,20,17,0.15,13.0,13.0,9.0,9.0,3,3
+drop multiples of 5,Isophya kraussii,21,14,0.333,7.5,7.5,4.0,2.0,3,3
+drop multiples of 5,Isophya modestior,77,66,0.143,11.5,11.5,7.4,8.0,3,3
+drop multiples of 5,Isophya pyrenaea,49,37,0.245,14.0,12.0,9.2,6.8,3,3
+drop multiples of 5,Isophya rhodopensis,41,36,0.122,9.0,9.0,7.0,7.0,2,2
+drop multiples of 5,Isophya speciosa,20,19,0.05,6.5,6.5,2.2,2.4,2,2
+drop multiples of 5,Isophya tosevski,8,7,0.125,3.0,1.5,0.9,0.6,2,2
+drop multiples of 5,Leptophyes albovittata,21,17,0.19,12.0,12.0,10.0,10.0,3,3
+drop multiples of 5,Leptophyes boscii,15,12,0.2,12.0,11.0,9.6,9.7,3,3
+drop multiples of 5,Leptophyes laticauda,20,16,0.2,11.0,11.0,8.1,7.5,5,5
+drop multiples of 5,Leptophyes punctatissima,73,55,0.247,33.0,33.0,19.0,20.0,4,4
+drop multiples of 5,Lluciapomaresius asturiensis,8,6,0.25,19.0,19.0,17.6,18.0,1,1
+drop multiples of 5,Lluciapomaresius stalii,25,21,0.16,10.0,6.0,5.6,5.0,3,2
+drop multiples of 5,Loxoblemmus equestris,12,9,0.25,10.0,4.0,7.6,0.8,2,1
+drop multiples of 5,Meconema meridionale,9,8,0.111,8.0,8.0,6.4,3.8,3,3
+drop multiples of 5,Melanogryllus desertus,67,45,0.328,22.0,21.0,13.4,14.0,3,3
+drop multiples of 5,Metaplastes pulchripennis,24,18,0.25,13.0,11.0,10.1,7.6,3,2
+drop multiples of 5,Metrioptera brachyptera,61,48,0.213,18.0,18.0,12.0,12.0,3,3
+drop multiples of 5,Metrioptera saussuriana,121,80,0.339,19.0,19.0,14.0,14.1,4,4
+drop multiples of 5,Modestana ebneri,2,1,0.5,2.0,0.0,1.6,0.0,1,1
+drop multiples of 5,Montana stricta,8,7,0.125,11.0,11.0,10.3,10.4,1,1
+drop multiples of 5,Myrmeleotettix maculatus,43,33,0.233,16.0,16.0,7.6,5.8,5,4
+drop multiples of 5,Natula averni,53,14,0.736,20.0,9.0,7.8,7.1,2,1
+drop multiples of 5,Nemobius sylvestris,51,39,0.235,23.0,23.0,11.0,13.0,4,3
+drop multiples of 5,Neocallicrania selligera,18,9,0.5,20.0,4.0,12.0,3.2,3,3
+drop multiples of 5,Odontura glabricauda,22,13,0.409,12.0,11.0,9.0,6.8,2,1
+drop multiples of 5,Odontura macphersoni,12,6,0.5,8.0,8.0,2.0,4.5,3,1
+drop multiples of 5,Oecanthus dulcisonans,55,35,0.364,16.0,14.5,10.3,9.0,4,4
+drop multiples of 5,Oecanthus euryelytra,9,7,0.222,16.0,15.0,12.0,11.4,2,1
+drop multiples of 5,Oecanthus pellucens,90,70,0.222,22.0,22.0,11.0,11.0,5,5
+drop multiples of 5,Omocestus panteli,10,0,1.0,10.0,0.0,10.0,0.0,2,0
+drop multiples of 5,Omocestus raymondi,16,12,0.25,20.0,20.0,19.0,18.0,3,3
+drop multiples of 5,Omocestus rufipes,31,25,0.194,20.0,8.0,6.0,5.7,3,3
+drop multiples of 5,Omocestus viridulus,45,38,0.156,19.8,17.8,14.0,13.4,5,4
+drop multiples of 5,Pachytrachis gracilis,50,48,0.04,14.2,13.2,9.1,9.0,3,3
+drop multiples of 5,Pachytrachis striolatus,14,9,0.357,15.0,15.0,13.4,14.2,2,2
+drop multiples of 5,Parnassiana chelmos,13,9,0.308,14.0,12.0,5.6,7.2,2,1
+drop multiples of 5,Parnassiana coracis,12,9,0.25,5.1,5.1,0.8,1.3,2,2
+drop multiples of 5,Phaneroptera falcata,74,40,0.459,16.0,16.0,8.4,7.0,4,3
+drop multiples of 5,Phaneroptera nana,224,131,0.415,24.0,23.0,8.0,11.0,6,6
+drop multiples of 5,Pholidoptera aptera,45,38,0.156,16.0,16.0,9.6,7.9,5,4
+drop multiples of 5,Pholidoptera fallax,31,20,0.355,13.0,11.0,10.0,10.1,4,3
+drop multiples of 5,Pholidoptera femorata,106,83,0.217,24.9,24.9,16.4,15.4,5,5
+drop multiples of 5,Pholidoptera griseoaptera,61,45,0.262,27.0,20.0,17.0,17.6,5,5
+drop multiples of 5,Pholidoptera littoralis,62,50,0.194,13.0,12.0,9.9,8.1,4,4
+drop multiples of 5,Pholidoptera macedonica,10,4,0.6,7.1,0.7,2.6,0.7,2,1
+drop multiples of 5,Platycleis affinis,78,58,0.256,20.0,20.0,11.0,11.3,4,4
+drop multiples of 5,Platycleis albopunctata,154,113,0.266,28.0,28.0,14.0,14.4,4,3
+drop multiples of 5,Platycleis escalerai,8,3,0.625,15.0,0.0,9.8,0.0,2,1
+drop multiples of 5,Platycleis falx,54,43,0.204,17.0,17.0,11.4,11.0,2,2
+drop multiples of 5,Platycleis grisea,42,35,0.167,20.4,20.4,13.8,14.0,4,3
+drop multiples of 5,Platycleis intermedia,65,44,0.323,27.0,25.0,11.6,12.0,3,3
+drop multiples of 5,Platycleis sabulosa,62,43,0.306,21.0,18.0,11.0,11.4,2,1
+drop multiples of 5,Poecilimon affinis,78,70,0.103,21.4,21.4,9.5,9.3,3,3
+drop multiples of 5,Poecilimon amissus,18,16,0.111,10.5,10.5,8.3,7.8,2,2
+drop multiples of 5,Poecilimon elegans,6,4,0.333,0.5,0.0,0.5,0.0,2,2
+drop multiples of 5,Poecilimon hamatus,18,10,0.444,11.5,6.0,10.3,4.9,2,1
+drop multiples of 5,Poecilimon jonicus,65,60,0.077,18.6,18.6,14.1,14.9,2,2
+drop multiples of 5,Poecilimon orbelicus,2,1,0.5,3.0,0.0,2.4,0.0,2,1
+drop multiples of 5,Poecilimon ornatus,22,21,0.045,15.0,15.0,10.4,10.5,4,4
+drop multiples of 5,Poecilimon sanctipauli,9,8,0.111,2.5,2.5,2.5,2.5,2,1
+drop multiples of 5,Poecilimon schmidtii,6,2,0.667,6.0,0.0,6.0,0.0,2,1
+drop multiples of 5,Poecilimon zimmeri,13,12,0.077,11.5,11.5,10.0,10.6,1,1
+drop multiples of 5,Polionemobius taprobanense,11,10,0.091,12.0,11.0,11.0,11.0,2,1
+drop multiples of 5,Polysarcus denticauda,32,29,0.094,12.0,12.0,11.9,12.0,5,5
+drop multiples of 5,Polysarcus scutatus,24,23,0.042,11.0,11.0,5.7,5.8,3,3
+drop multiples of 5,Pseudochorthippus montanus,11,9,0.182,7.0,7.0,5.4,5.7,1,1
+drop multiples of 5,Pseudochorthippus parallelus,78,57,0.269,24.0,22.5,16.3,17.2,7,6
+drop multiples of 5,Psorodonotus macedonicus,11,9,0.182,15.5,15.5,9.0,10.3,3,3
+drop multiples of 5,Pterolepis cordubensis,28,22,0.214,18.0,14.0,13.0,12.7,2,2
+drop multiples of 5,Pterolepis pedata,26,24,0.077,20.0,20.0,12.0,12.0,2,2
+drop multiples of 5,Pterolepis spoliata,52,45,0.135,17.0,17.0,14.0,14.0,2,2
+drop multiples of 5,Pteronemobius heydenii,132,106,0.197,26.0,25.0,18.2,18.2,3,3
+drop multiples of 5,Pteronemobius lineolatus,33,19,0.424,18.0,18.0,10.0,17.2,2,1
+drop multiples of 5,Pterophylla camellifolia,19,15,0.211,10.2,10.2,7.6,8.5,1,1
+drop multiples of 5,Pycnogaster jugicola,26,19,0.269,7.0,7.0,6.2,6.4,4,3
+drop multiples of 5,Rhacocleis annulata,50,37,0.26,16.0,15.0,11.0,9.0,3,3
+drop multiples of 5,Rhacocleis baccettii,32,25,0.219,18.0,17.0,9.0,9.2,2,2
+drop multiples of 5,Rhacocleis germanica,35,26,0.257,23.7,23.7,14.5,16.2,3,2
+drop multiples of 5,Rhacocleis graeca,3,2,0.333,4.0,0.0,3.2,0.0,2,1
+drop multiples of 5,Rhacocleis maculipedes,13,11,0.154,13.0,13.0,7.8,8.0,1,1
+drop multiples of 5,Roeseliana azami,89,71,0.202,16.0,16.0,10.2,10.0,2,2
+drop multiples of 5,Roeseliana roeselii,106,85,0.198,25.0,25.0,17.0,17.0,7,6
+drop multiples of 5,Ruspolia nitidula,46,36,0.217,20.0,20.0,12.0,11.5,4,4
+drop multiples of 5,Saga hellenica,88,49,0.443,14.7,14.7,9.2,11.5,2,2
+drop multiples of 5,Sepiana sepium,64,46,0.281,18.0,18.0,14.0,14.0,4,4
+drop multiples of 5,Sorapagus catalaunicus,22,17,0.227,20.0,20.0,17.7,15.8,3,3
+drop multiples of 5,Stauroderus scalaris,51,31,0.392,20.4,20.4,12.5,13.5,4,4
+drop multiples of 5,Stenobothrus fischeri,18,12,0.333,12.8,12.8,8.2,8.7,3,3
+drop multiples of 5,Stenobothrus lineatus,37,30,0.189,21.0,21.0,11.0,12.1,6,5
+drop multiples of 5,Stenobothrus nigromaculatus,28,20,0.286,11.6,11.6,8.3,7.2,4,4
+drop multiples of 5,Stenobothrus rubicundulus,33,31,0.061,10.4,9.8,8.3,8.1,2,2
+drop multiples of 5,Stenobothrus stigmaticus,22,20,0.091,12.0,10.0,5.9,5.0,5,4
+drop multiples of 5,Steropleurus andalusius,26,22,0.154,27.0,27.0,20.0,20.4,2,2
+drop multiples of 5,Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+drop multiples of 5,Svercus palmetorum,63,35,0.444,18.0,17.0,12.8,15.0,2,2
+drop multiples of 5,Tarbinskiellus portentosus,11,7,0.364,22.0,21.0,18.0,18.6,2,2
+drop multiples of 5,Tartarogryllus tartarus,12,4,0.667,19.5,11.5,18.6,11.5,3,2
+drop multiples of 5,Tessellana orina,9,7,0.222,10.6,10.6,5.5,4.2,2,2
+drop multiples of 5,Tessellana tessellata,47,38,0.191,22.0,22.0,16.4,16.6,4,4
+drop multiples of 5,Tettigonia cantans,104,87,0.163,23.0,21.0,10.7,10.4,5,4
+drop multiples of 5,Tettigonia caudata,29,18,0.379,15.0,15.0,8.9,9.2,5,4
+drop multiples of 5,Tettigonia hispanica,20,18,0.1,12.0,12.0,10.2,10.6,3,2
+drop multiples of 5,Tettigonia longispina,10,8,0.2,8.0,8.0,6.2,6.6,2,2
+drop multiples of 5,Tettigonia viridissima,125,97,0.224,31.4,31.4,16.0,14.7,9,8
+drop multiples of 5,Thyreonotus bidens,16,11,0.312,12.0,12.0,8.0,10.0,1,1
+drop multiples of 5,Thyreonotus corsicus,48,42,0.125,17.0,17.0,13.0,10.0,3,3
+drop multiples of 5,Tylopsis lilifolia,22,16,0.273,27.0,27.0,20.3,21.5,3,3
+drop multiples of 5,Uromenus brevicollis,46,31,0.326,20.0,20.0,13.0,13.0,2,2
+drop multiples of 5,Uromenus rugosicollis,113,84,0.257,27.0,27.0,19.8,14.7,3,3
+drop multiples of 5,Velarifictorus micado,13,11,0.154,15.0,15.0,9.6,10.0,2,2
+drop multiples of 5,Vichetia oblongicollis,15,14,0.067,10.4,8.4,3.8,3.8,2,2
+drop multiples of 5,Yersinella beybienkoi,26,17,0.346,15.0,11.0,13.5,8.6,3,3
+drop multiples of 5,Yersinella raymondii,35,21,0.4,17.0,17.0,12.2,12.0,5,3
+drop multiples of 5,Zeuneriana abbreviata,22,20,0.091,17.0,16.0,14.3,8.8,2,2
+drop one-value sessions over 3 h,Ancistrura nigrovittata,15,9,0.4,8.4,8.4,4.2,5.7,2,2
+drop one-value sessions over 3 h,Anonconotus alpinus,15,12,0.2,10.0,10.0,9.0,9.0,2,2
+drop one-value sessions over 3 h,Antaxius spinibrachius,61,44,0.279,18.0,18.0,12.0,10.4,2,2
+drop one-value sessions over 3 h,Chorthippus binotatus,23,16,0.304,14.0,14.0,6.8,9.0,3,3
+drop one-value sessions over 3 h,Chorthippus jacobsi,37,35,0.054,13.0,13.0,8.8,9.2,5,5
+drop one-value sessions over 3 h,Chorthippus mollis,169,168,0.006,22.0,22.0,4.9,4.9,5,5
+drop one-value sessions over 3 h,Chorthippus vagans,40,35,0.125,22.0,22.0,7.1,7.3,5,5
+drop one-value sessions over 3 h,Chrysochraon dispar,25,22,0.12,20.0,20.0,14.6,14.8,4,4
+drop one-value sessions over 3 h,Conocephalus fuscus,69,65,0.058,19.0,19.0,11.9,12.4,5,5
+drop one-value sessions over 3 h,Decticus albifrons,109,108,0.009,19.0,19.0,12.8,12.9,3,3
+drop one-value sessions over 3 h,Ephippiger terrestris,21,20,0.048,19.0,19.0,14.0,14.2,3,3
+drop one-value sessions over 3 h,Euchorthippus declivus,21,18,0.143,17.9,14.9,12.0,8.6,4,4
+drop one-value sessions over 3 h,Eugryllodes escalerae,30,29,0.033,10.0,10.0,6.0,6.0,2,2
+drop one-value sessions over 3 h,Gampsocleis glabra,57,55,0.035,20.0,20.0,10.8,11.2,3,3
+drop one-value sessions over 3 h,Gryllus bimaculatus,84,81,0.036,24.0,19.0,11.0,11.0,6,6
+drop one-value sessions over 3 h,Isophya kraussii,21,13,0.381,7.5,7.5,4.0,3.6,3,3
+drop one-value sessions over 3 h,Isophya rhodopensis,41,40,0.024,9.0,9.0,7.0,7.0,2,2
+drop one-value sessions over 3 h,Leptophyes albovittata,21,20,0.048,12.0,12.0,10.0,10.0,3,3
+drop one-value sessions over 3 h,Lluciapomaresius stalii,25,23,0.08,10.0,10.0,5.6,5.8,3,2
+drop one-value sessions over 3 h,Metaplastes pulchripennis,24,19,0.208,13.0,13.0,10.1,11.4,3,3
+drop one-value sessions over 3 h,Metrioptera saussuriana,121,114,0.058,19.0,19.0,14.0,14.0,4,4
+drop one-value sessions over 3 h,Myrmeleotettix maculatus,43,41,0.047,16.0,16.0,7.6,8.0,5,5
+drop one-value sessions over 3 h,Natula averni,53,50,0.057,20.0,20.0,7.8,8.1,2,2
+drop one-value sessions over 3 h,Nemobius sylvestris,51,49,0.039,23.0,23.0,11.0,11.4,4,3
+drop one-value sessions over 3 h,Neocallicrania selligera,18,9,0.5,20.0,20.0,12.0,13.6,3,3
+drop one-value sessions over 3 h,Odontura macphersoni,12,11,0.083,8.0,8.0,2.0,2.0,3,2
+drop one-value sessions over 3 h,Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+drop one-value sessions over 3 h,Pachytrachis gracilis,50,49,0.02,14.2,14.2,9.1,9.2,3,3
+drop one-value sessions over 3 h,Phaneroptera falcata,74,70,0.054,16.0,16.0,8.4,9.0,4,4
+drop one-value sessions over 3 h,Phaneroptera nana,224,167,0.254,24.0,24.0,8.0,10.8,6,6
+drop one-value sessions over 3 h,Pholidoptera aptera,45,42,0.067,16.0,15.0,9.6,7.8,5,5
+drop one-value sessions over 3 h,Platycleis affinis,78,76,0.026,20.0,20.0,11.0,11.0,4,4
+drop one-value sessions over 3 h,Platycleis albopunctata,154,150,0.026,28.0,28.0,14.0,14.0,4,4
+drop one-value sessions over 3 h,Platycleis escalerai,8,6,0.25,15.0,15.0,9.8,11.2,2,2
+drop one-value sessions over 3 h,Platycleis intermedia,65,64,0.015,27.0,27.0,11.6,11.7,3,3
+drop one-value sessions over 3 h,Platycleis sabulosa,62,60,0.032,21.0,21.0,11.0,11.0,2,2
+drop one-value sessions over 3 h,Poecilimon affinis,78,76,0.026,21.4,21.4,9.5,9.8,3,3
+drop one-value sessions over 3 h,Poecilimon orbelicus,2,1,0.5,3.0,0.0,2.4,0.0,2,1
+drop one-value sessions over 3 h,Poecilimon ornatus,22,21,0.045,15.0,15.0,10.4,10.5,4,4
+drop one-value sessions over 3 h,Pseudochorthippus parallelus,78,77,0.013,24.0,24.0,16.3,16.4,7,7
+drop one-value sessions over 3 h,Pterolepis spoliata,52,51,0.019,17.0,17.0,14.0,14.0,2,2
+drop one-value sessions over 3 h,Pteronemobius heydenii,132,126,0.045,26.0,26.0,18.2,18.2,3,3
+drop one-value sessions over 3 h,Pteronemobius lineolatus,33,32,0.03,18.0,18.0,10.0,10.0,2,2
+drop one-value sessions over 3 h,Pycnogaster jugicola,26,22,0.154,7.0,7.0,6.2,6.2,4,3
+drop one-value sessions over 3 h,Rhacocleis germanica,35,34,0.029,23.7,23.7,14.5,14.5,3,3
+drop one-value sessions over 3 h,Roeseliana roeselii,106,105,0.009,25.0,25.0,17.0,17.0,7,7
+drop one-value sessions over 3 h,Sepiana sepium,64,62,0.031,18.0,18.0,14.0,14.0,4,4
+drop one-value sessions over 3 h,Stauroderus scalaris,51,47,0.078,20.4,20.4,12.5,12.5,4,4
+drop one-value sessions over 3 h,Stenobothrus rubicundulus,33,31,0.061,10.4,9.8,8.3,8.1,2,2
+drop one-value sessions over 3 h,Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+drop one-value sessions over 3 h,Svercus palmetorum,63,61,0.032,18.0,18.0,12.8,13.0,2,2
+drop one-value sessions over 3 h,Tartarogryllus tartarus,12,11,0.083,19.5,19.5,18.6,19.5,3,3
+drop one-value sessions over 3 h,Tessellana tessellata,47,46,0.021,22.0,22.0,16.4,16.5,4,4
+drop one-value sessions over 3 h,Tettigonia hispanica,20,19,0.05,12.0,12.0,10.2,10.4,3,2
+drop one-value sessions over 3 h,Tettigonia viridissima,125,124,0.008,31.4,31.4,16.0,16.0,9,9
+drop one-value sessions over 3 h,Thyreonotus bidens,16,15,0.062,12.0,12.0,8.0,8.4,1,1
+drop one-value sessions over 3 h,Thyreonotus corsicus,48,44,0.083,17.0,17.0,13.0,13.0,3,3
+drop one-value sessions over 3 h,Uromenus rugosicollis,113,112,0.009,27.0,27.0,19.8,19.9,3,3
+"earlier lamp, caged, unknown rules",Ancistrura nigrovittata,15,5,0.667,8.4,8.4,4.2,7.0,2,2
+"earlier lamp, caged, unknown rules",Barbitistes ocskayi,15,14,0.067,10.0,10.0,9.0,9.0,3,3
+"earlier lamp, caged, unknown rules",Barbitistes yersini,27,26,0.037,10.8,10.8,10.1,10.1,2,2
+"earlier lamp, caged, unknown rules",Bicolorana kraussi,10,8,0.2,3.0,2.3,2.6,1.7,2,1
+"earlier lamp, caged, unknown rules",Chorthippus apricarius,33,31,0.061,17.0,17.0,11.4,12.0,6,5
+"earlier lamp, caged, unknown rules",Chorthippus biguttulus,221,116,0.475,23.0,23.0,9.0,9.0,7,7
+"earlier lamp, caged, unknown rules",Chorthippus binotatus,23,20,0.13,14.0,14.0,6.8,7.4,3,3
+"earlier lamp, caged, unknown rules",Chorthippus brunneus,96,37,0.615,15.0,15.0,7.5,12.4,6,6
+"earlier lamp, caged, unknown rules",Chorthippus dorsatus,21,17,0.19,13.0,13.0,7.0,8.2,5,5
+"earlier lamp, caged, unknown rules",Chorthippus jacobsi,37,35,0.054,13.0,13.0,8.8,9.2,5,5
+"earlier lamp, caged, unknown rules",Chorthippus mollis,169,51,0.698,22.0,22.0,4.9,13.0,5,5
+"earlier lamp, caged, unknown rules",Chorthippus rubratibialis,13,1,0.923,2.0,0.0,0.9,0.0,2,1
+"earlier lamp, caged, unknown rules",Chorthippus vagans,40,28,0.3,22.0,22.0,7.1,7.3,5,4
+"earlier lamp, caged, unknown rules",Chrysochraon dispar,25,21,0.16,20.0,20.0,14.6,13.9,4,4
+"earlier lamp, caged, unknown rules",Conocephalus dorsalis,43,35,0.186,14.0,14.0,9.0,8.0,3,3
+"earlier lamp, caged, unknown rules",Conocephalus fuscus,69,65,0.058,19.0,19.0,11.9,12.4,5,5
+"earlier lamp, caged, unknown rules",Decticus verrucivorus,109,100,0.083,20.3,20.3,11.0,11.0,6,6
+"earlier lamp, caged, unknown rules",Ephippiger diurnus,115,105,0.087,24.0,24.0,10.2,11.0,5,5
+"earlier lamp, caged, unknown rules",Ephippiger ephippiger,23,18,0.217,5.5,5.5,4.5,2.2,2,2
+"earlier lamp, caged, unknown rules",Ephippiger terrestris,21,16,0.238,19.0,19.0,14.0,15.0,3,1
+"earlier lamp, caged, unknown rules",Euchorthippus declivus,21,18,0.143,17.9,14.9,12.0,8.6,4,4
+"earlier lamp, caged, unknown rules",Eumodicogryllus bordigalensis,68,67,0.015,23.0,23.0,17.8,17.8,3,3
+"earlier lamp, caged, unknown rules",Eupholidoptera megastyla,9,7,0.222,4.0,4.0,4.0,4.0,2,2
+"earlier lamp, caged, unknown rules",Eupholidoptera schmidti,57,51,0.105,13.9,13.9,7.6,8.7,3,3
+"earlier lamp, caged, unknown rules",Euthystira brachyptera,19,18,0.053,16.9,16.9,14.9,15.0,4,3
+"earlier lamp, caged, unknown rules",Gampsocleis abbreviata,14,13,0.071,4.0,4.0,4.0,4.0,2,2
+"earlier lamp, caged, unknown rules",Gampsocleis glabra,57,53,0.07,20.0,19.0,10.8,10.8,3,3
+"earlier lamp, caged, unknown rules",Gomphocerippus rufus,25,22,0.12,9.0,9.0,2.8,3.3,2,1
+"earlier lamp, caged, unknown rules",Gomphocerus sibiricus,26,25,0.038,16.0,16.0,10.0,10.4,4,4
+"earlier lamp, caged, unknown rules",Gryllodinus kerkennensis,11,4,0.636,7.2,5.0,6.2,3.5,2,1
+"earlier lamp, caged, unknown rules",Gryllus campestris,178,175,0.017,30.2,30.2,14.6,15.2,7,7
+"earlier lamp, caged, unknown rules",Isophya modestior,77,63,0.182,11.5,11.5,7.4,8.0,3,3
+"earlier lamp, caged, unknown rules",Leptophyes punctatissima,73,71,0.027,33.0,33.0,19.0,19.0,4,4
+"earlier lamp, caged, unknown rules",Lluciapomaresius stalii,25,23,0.08,10.0,10.0,5.6,5.8,3,2
+"earlier lamp, caged, unknown rules",Metrioptera brachyptera,61,53,0.131,18.0,18.0,12.0,12.0,3,3
+"earlier lamp, caged, unknown rules",Metrioptera saussuriana,121,119,0.017,19.0,19.0,14.0,14.0,4,4
+"earlier lamp, caged, unknown rules",Modestana ebneri,2,0,1.0,2.0,0.0,1.6,0.0,1,0
+"earlier lamp, caged, unknown rules",Myrmeleotettix maculatus,43,40,0.07,16.0,16.0,7.6,8.2,5,5
+"earlier lamp, caged, unknown rules",Nemobius sylvestris,51,50,0.02,23.0,23.0,11.0,11.2,4,4
+"earlier lamp, caged, unknown rules",Omocestus raymondi,16,15,0.062,20.0,20.0,19.0,19.0,3,3
+"earlier lamp, caged, unknown rules",Omocestus viridulus,45,44,0.022,19.8,19.8,14.0,14.2,5,5
+"earlier lamp, caged, unknown rules",Parnassiana chelmos,13,11,0.154,14.0,14.0,5.6,6.0,2,2
+"earlier lamp, caged, unknown rules",Phaneroptera falcata,74,69,0.068,16.0,16.0,8.4,9.0,4,4
+"earlier lamp, caged, unknown rules",Phaneroptera nana,224,221,0.013,24.0,24.0,8.0,8.0,6,6
+"earlier lamp, caged, unknown rules",Pholidoptera aptera,45,42,0.067,16.0,16.0,9.6,9.9,5,5
+"earlier lamp, caged, unknown rules",Pholidoptera littoralis,62,60,0.032,13.0,13.0,9.9,10.0,4,4
+"earlier lamp, caged, unknown rules",Platycleis albopunctata,154,145,0.058,28.0,28.0,14.0,14.0,4,4
+"earlier lamp, caged, unknown rules",Platycleis grisea,42,41,0.024,20.4,20.4,13.8,13.8,4,4
+"earlier lamp, caged, unknown rules",Platycleis intermedia,65,64,0.015,27.0,27.0,11.6,11.7,3,2
+"earlier lamp, caged, unknown rules",Poecilimon affinis,78,76,0.026,21.4,21.4,9.5,9.8,3,3
+"earlier lamp, caged, unknown rules",Poecilimon ornatus,22,21,0.045,15.0,13.8,10.4,10.5,4,4
+"earlier lamp, caged, unknown rules",Poecilimon zimmeri,13,7,0.462,11.5,5.5,10.0,4.9,1,1
+"earlier lamp, caged, unknown rules",Polysarcus denticauda,32,28,0.125,12.0,12.0,11.9,12.0,5,5
+"earlier lamp, caged, unknown rules",Polysarcus scutatus,24,18,0.25,11.0,11.0,5.7,5.0,3,3
+"earlier lamp, caged, unknown rules",Pseudochorthippus montanus,11,10,0.091,7.0,7.0,5.4,3.6,1,1
+"earlier lamp, caged, unknown rules",Psorodonotus macedonicus,11,10,0.091,15.5,15.5,9.0,9.6,3,3
+"earlier lamp, caged, unknown rules",Pycnogaster jugicola,26,22,0.154,7.0,6.2,6.2,6.2,4,2
+"earlier lamp, caged, unknown rules",Roeseliana ambitiosa,11,10,0.091,10.0,10.0,3.0,3.7,1,1
+"earlier lamp, caged, unknown rules",Roeseliana azami,89,88,0.011,16.0,16.0,10.2,10.3,2,1
+"earlier lamp, caged, unknown rules",Roeseliana roeselii,106,99,0.066,25.0,25.0,17.0,17.0,7,6
+"earlier lamp, caged, unknown rules",Stauroderus scalaris,51,47,0.078,20.4,20.4,12.5,12.5,4,4
+"earlier lamp, caged, unknown rules",Stenobothrus fischeri,18,14,0.222,12.8,7.3,8.2,4.6,3,2
+"earlier lamp, caged, unknown rules",Stenobothrus stigmaticus,22,20,0.091,12.0,12.0,5.9,6.2,5,4
+"earlier lamp, caged, unknown rules",Stethophyma grossum,5,4,0.2,4.5,2.5,3.6,1.9,2,2
+"earlier lamp, caged, unknown rules",Tettigonia hispanica,20,19,0.05,12.0,12.0,10.2,10.4,3,2
+"earlier lamp, caged, unknown rules",Tettigonia viridissima,125,118,0.056,31.4,31.4,16.0,15.3,9,9
+"earlier lamp, caged, unknown rules",Vichetia oblongicollis,15,11,0.267,10.4,10.4,3.8,3.9,2,2
