@@ -1,0 +1,9 @@
+  eco v3 input: 1000/2913 recordings, 13 s
+  eco v3 input: 2000/2913 recordings, 30 s
+  eco v3-input ResNet-18: 2913 recordings, 45 s on mps
+  eco: 500/2913 recordings, 1312 segments, 99 s
+  eco: 1000/2913 recordings, 3056 segments, 227 s
+  eco: 1500/2913 recordings, 4720 segments, 351 s
+  eco: 2000/2913 recordings, 6832 segments, 515 s
+  eco: 2500/2913 recordings, 8752 segments, 663 s
+  eco log-mel models: 2913 recordings, 9894 segments, forward 722 s (73 ms per segment), wall 748 s on mps

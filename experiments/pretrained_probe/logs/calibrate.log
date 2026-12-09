@@ -1,0 +1,2 @@
+level offset +40.03 dB from 300 ECO-train recordings; residual rms 9.46 dB
+approximated log-mel on fold-1 train: mean -54.49 dB, std 17.23 dB

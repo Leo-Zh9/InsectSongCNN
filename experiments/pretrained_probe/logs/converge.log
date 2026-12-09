@@ -1,0 +1,3 @@
+  panns_ce: {'top1': 0.252, 'species_top1': 0.148, 'recordist_top1': 0.291} -> {'top1': 0.249, 'species_top1': 0.145, 'recordist_top1': 0.291} after 4000 more iterations
+  rand_ce: {'top1': 0.15, 'species_top1': 0.087, 'recordist_top1': 0.147} -> {'top1': 0.159, 'species_top1': 0.09, 'recordist_top1': 0.147} after 4000 more iterations
+  rand_bal: {'top1': 0.147, 'species_top1': 0.081, 'recordist_top1': 0.132} -> {'top1': 0.161, 'species_top1': 0.103, 'recordist_top1': 0.154} after 4000 more iterations
