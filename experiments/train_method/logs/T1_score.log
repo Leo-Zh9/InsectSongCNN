@@ -1,0 +1,12 @@
+start 2026-12-09 00:06:44
+one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
+one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
+one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
+one person: ['Clement Bruneau', 'Clément Bruneau']
+one person: ['Karol Walach', 'Karol Wałach']
+one person: ['Matthew', 'Matthew Calleja']
+leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
+T0 read
+T1 read
+written experiments/train_method/screen_T1.json
+end 2026-12-09 00:22:58 exit 0
