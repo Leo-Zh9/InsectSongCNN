@@ -29,6 +29,16 @@ restarts, EMA, seed): naming = CE only in every stage; temperature = the stage-2
 (L1(T(p_true)) + 0.5 L1(adj) + 1e-3 penalty, no CE) in every stage. For the split-network experiment.
 --eco-cache (naming only) adds ECO-train to the train part (finetune_eco.Joint; ECO-test stays out): species list,
 families and bases from fold-1 train alone, so the run names v3's species; the prior covers the combined train.
+--extra-cache NAME=PATH (repeatable, any task) adds the train part of an extra cache the same way (the contract
+is in model.finetune_eco's docstring). Only the part "train" is drawn: ECO-test and the dev part of the cache
+named inat never are. A naming run draws every train recording of an extra cache; a run that trains the
+temperature head (task both or temperature) draws only its lossless recordings with a temperature, so every
+drawn recording has a label and the losses are unchanged. Species list, families and bases still come from
+fold-1 train alone.
+--exclude-ids FILE (one recording id per line) drops the listed recordings from training: they are not drawn,
+and the prior, the pass length, the BatchNorm windows and the species bases are computed without them. The
+species list is fold-1 train's own; a list that would empty a species stops the run. Val is not touched.
+The prior and the pass length are always computed from exactly the recordings the run draws from.
 
 Options for the training-method investigation (experiments/train_method; all off by default, so a run with none
 of them trains exactly as before: same learning rate at every step, same draws, same losses):
@@ -361,6 +371,9 @@ def parse(argv=None):
     ap.add_argument("--task", choices=TASKS, default="both", help="switch one task's loss off (see the docstring)")
     ap.add_argument("--eco-cache", default=None,
                     help="naming task only: also train on this ECOSoundSet cache's train part (finetune_eco.Joint)")
+    ap.add_argument("--extra-cache", action="append", default=[], metavar="NAME=PATH",
+                    help="also train on this extra cache's train part (repeatable; see the docstring)")
+    ap.add_argument("--exclude-ids", default=None, help="file of recording ids left out of training, one per line")
     ap.add_argument("--schedule", choices=SCHEDULES, default="stages", help="see the docstring")
     ap.add_argument("--draws-all-tempered", action="store_true", help="species-tempered draws in every stage")
     ap.add_argument("--lr-scale", type=float, default=1.0, help="both parameter groups' learning rates times X")
@@ -373,6 +386,9 @@ def parse(argv=None):
         ap.error("--task runs take no twins")
     if a.eco_cache and a.task != "naming":
         ap.error("--eco-cache is for --task naming only (most ECO recordings have no temperature)")
+    if any("=" not in x or not all(x.split("=", 1)) for x in a.extra_cache):
+        ap.error("--extra-cache takes NAME=PATH")
+    a.extra_cache = [tuple(x.split("=", 1)) for x in a.extra_cache]
     a.passes = tuple(int(x) for x in a.passes.split(","))
     if len(a.passes) != 3:
         ap.error("--passes takes three numbers")
@@ -397,24 +413,45 @@ def main(argv=None, records=None):
         if a.eco_cache:
             from model.finetune_eco import eco_records
             records.update(eco_records())
-    v3_train = cache.recordings("train")
-    if a.eco_cache:                         # v3's cache + ECO-train as one; ECO-test stays out ("eco_test")
-        from model.finetune_eco import Joint
-        cache = Joint(cache, a.eco_cache)
-    train_recs, val_recs = cache.recordings("train"), cache.recordings("val")
+    from model import finetune_eco as fe    # imported here: finetune_eco imports this module
+    v3_train, v3_val = cache.recordings("train"), cache.recordings("val")
+    if a.eco_cache or a.extra_cache:        # v3's cache, ECO-train and the extras' train parts as one view; the
+        # held parts (ECO-test as "eco_test", the inat dev part as "inat_dev") are in the view and never drawn
+        cache = fe.Joint(cache, a.eco_cache, with_eco=bool(a.eco_cache), extras=a.extra_cache)
+        records = {**records, **cache.extra_records}
+    excluded = fe.read_ids(a.exclude_ids) if a.exclude_ids else []
+    train_recs, left = fe.train_recordings(cache, a.task, excluded)
+    val_recs = cache.recordings("val")
+    fe.check_train(cache, train_recs, records)
+    if val_recs != v3_val:
+        raise SystemExit("the val part must be fold-1 val alone")
+    if excluded:
+        print(f"exclusion list: {len(excluded)} ids, {len(left['excluded'])} left out of training", flush=True)
+        if not left["excluded"]:
+            raise SystemExit(f"{a.exclude_ids} names no training recording")
     y = {k: float(records[k]["y"]) for k in train_recs + val_recs}
     # species list, families and bases from fold-1 train only, so an ECO run names exactly v3's species
-    table = species_table([records[k] for k in v3_train], {k: y[k] for k in v3_train})
+    table = species_table([records[k] for k in v3_train], {k: float(records[k]["y"]) for k in v3_train})
     species = table["species"]
+    if left["excluded"]:                    # bases without the excluded labels; the species list must survive
+        kept = [k for k in v3_train if k not in set(left["excluded"])]
+        table = species_table([records[k] for k in kept], {k: y[k] for k in kept})
+        if table["species"] != species:
+            raise SystemExit(f"the exclusion list empties {sorted(set(species) - set(table['species']))[:5]}")
     sp_i = {s: i for i, s in enumerate(species)}
     missing = sorted({records[k]["species"] for k in train_recs} - set(sp_i))
     if missing:
         raise SystemExit(f"train species outside fold-1 train's list: {missing[:5]}")
+    family = {s: table["families"][f] for s, f in zip(species, table["fam_of_species"])}
+    for k in getattr(cache, "extra_records", {}):       # an extra cache's records carry no family column
+        records[k].setdefault("family", family.get(records[k]["species"], ""))
     counts = np.bincount([sp_i[records[k]["species"]] for k in train_recs], minlength=len(species))
     prior = (counts / counts.sum()).tolist()
     rec_sp = torch.tensor([sp_i[records[k]["species"]] for k in train_recs])
     rec_y = torch.tensor([y[k] for k in train_recs], dtype=torch.float32)
-    n_train_windows = cache.windows("train")
+    if a.task != "naming" and not torch.isfinite(rec_y).all():
+        raise SystemExit("a training recording has no temperature; this task needs one for every draw")
+    n_train_windows = sum(len(cache.rec_rows[k]) for k in train_recs)
     nb = a.pass_batches or math.ceil(n_train_windows / (W * a.batch_groups))
 
     dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
@@ -448,6 +485,10 @@ def main(argv=None, records=None):
         settings["task"] = a.task
     if a.eco_cache:
         settings["eco"] = True
+    if a.extra_cache:
+        settings["extra"] = [name for name, _ in a.extra_cache]
+    if a.exclude_ids:
+        settings["exclude_sha"] = _sha("\n".join(sorted(excluded)).encode())
     fp = {"code_sha": code_sha(), "meta_sha": _sha((cache.root / "meta.json").read_bytes()),
           "index_sha": _sha((cache.root / "index.csv").read_bytes()),
           "labels_sha": _sha(json.dumps([[k, y[k], records[k]["species"], records[k]["family"]]
@@ -460,6 +501,15 @@ def main(argv=None, records=None):
         info["eco_cache"] = str(Path(a.eco_cache).resolve())
         fp["eco_meta_sha"] = _sha((Path(a.eco_cache) / "meta.json").read_bytes())
         fp["eco_index_sha"] = _sha((Path(a.eco_cache) / "index.csv").read_bytes())
+    if a.extra_cache:                       # score_split.load_net rebuilds the view from these paths, in this order
+        info["extra_caches"] = {name: str(Path(root).resolve()) for name, root in a.extra_cache}
+        fp.update(fe.extra_fingerprints(a.extra_cache))
+    if a.exclude_ids:
+        info["excluded"] = {"file": str(Path(a.exclude_ids).resolve()), "listed": len(excluded),
+                            "removed": left["excluded"]}
+    if a.extra_cache or a.exclude_ids:      # load_net checks its rebuilt train list against this
+        info["train_ids_sha"] = fe.ids_sha(train_recs)
+        info["left_out"] = {k: left[k] for k in ("no_temperature", "lossy")}
     state = {"stage": 1, "pass": 0, "batch": 0, "acc": None, "stage_l1": {}, "status": None}
     if a.lr_plateau:
         state["plateau"] = {"hist": [], "best": None, "bad": 0, "cuts": 0}
