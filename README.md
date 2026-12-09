@@ -1,16 +1,52 @@
 # chirp-thermometer
 
-Can a model hear the air temperature in an insect's song?
+Can a neural network hear the air temperature in an insect's song?
 
-Crickets and katydids chirp faster when it is warm, a pattern first written down
-as Dolbear's law in 1897. This project tests whether a neural network can estimate
-air temperature from recordings of singing insects, using 13,594 xeno-canto
-recordings of 207 Orthoptera species whose recordists logged the temperature.
+Crickets and katydids chirp faster when it is warm, a pattern first written down as Dolbear's law
+in 1897. This project trains a network on 13,594 xeno-canto recordings of 207 Orthoptera species
+whose recordists logged the air temperature, and tests it only on recordists it has never heard,
+against a chirp-rate formula and a control for place, date and time of day.
 
-The main question is how far the skill carries: to recordists the model has never
-heard, to species it has never heard, and to whole insect families held out from
-training. Simple baselines (each species' average temperature, and a chirp-rate
-formula) set the bar a model has to beat.
+## Results so far
+
+Validation, fold 1: 794 recordings of 91 species from 59 recordists, none of them in training.
+The test set is still locked. Ranges are 95% recordist-bootstrap intervals.
+
+| | Chirp-rate formula | Network |
+|---|---|---|
+| Mean error | 3.35 °C | 3.38 °C [2.96, 3.58] |
+| Mean error, each recordist weighted equally | 3.48 °C | 3.06 °C [2.50, 3.70] |
+| Within-species slope (1 would be perfect) | 0.10 | 0.23 [0.11, 0.29] |
+| Correlation after removing place, date and hour | 0.10 | 0.30 [0.17, 0.41] |
+
+The network ties the formula on mean error, but it follows temperature changes within a species
+better, and that holds after the place, date and hour control. It names the species correctly
+54.7% of the time (top-5: 78.6%); a separate naming-only network reaches 65.2%.
+
+What did not work:
+- Synthetic warming (speeding a song up as if it were warmer) taught the network to respond to the
+  sped-up copies (0.73 of the expected size, against 0.09 before), but it did not help on real recordings.
+- Stronger regularisation made the mean error worse by 0.29 °C.
+- The network memorises: 0.89 °C on its training recordings against 3.4 °C on new recordists.
+- Adding 25 song measures beyond pulse rate barely helped a simpler model.
+
+Limits: the labels are air temperatures typed in by recordists, not the insect's own temperature;
+one split and one seed so far. Details: `notes/FLAGSHIP_V3_RESULTS.md`,
+`notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`.
+
+## How it works
+
+1. `data/fetch_records.py` and `data/create_splits.py` list the recordings and split them so that a
+   recordist (and every copy of a recording) falls on one side only.
+2. `data/prepare_data.py` turns the first 60 s of each recording into 5 s spectrograms and loudness traces
+   (details below).
+3. `model/flagship.py` is the main network: a ResNet-18 (pretrained on images) reads the spectrograms,
+   a rhythm branch measures pulse and chirp timing, a small transformer combines up to four windows, and
+   temperature is read through the predicted species.
+4. `model/score_flagship.py` scores it beside the baselines in `model/baselines.py`.
+
+`model/cnn.py`, `model/train.py` and `model/evaluate.py` are the earlier versions. `notes/` and
+`experiments/` hold the research log: plans fixed before each run, logs and raw scores.
 
 ## Data
 
@@ -45,3 +81,23 @@ reveals the recorder. Each recording is decoded twice in one pass:
 - At its native rate (up to 384 kHz) it gives eight octave-band power traces from 1 to 192 kHz at 2 kHz, so pulses above 22 kHz survive, plus a 1 kHz band profile. Bands a recording cannot have are stored as NaN.
 - A window counts as song when its loudest bin above 2 kHz rises at least 13 dB over the background at the 99th percentile (`data/song_rule.py`). In the 200-recording pilot, 27 recordings had their main song above 22 kHz, 16.6% after family weighting; 24 of them still show song below it.
 - `data/decoded.csv` keeps the SHA-256 of both decoded signals, so a file changed upstream is caught on any later download. All settings are in `config.json`.
+
+## Reproduce
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the repository root.
+
+    python3 data/fetch_records.py            # list recordings and labels
+    python3 data/create_splits.py            # fixed splits
+    uv run python data/prepare_data.py --w 256 --h 64
+    uv run --offline python -m model.cache_v3
+    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0
+    uv run --offline python -m model.score_flagship --run data/.cache/flagship/v3_s0
+    uv run --with pytest pytest tests        # tests run on synthetic data
+
+The full preparation keeps about 95 GB of spectrograms; training took about 2.5 h on one GPU.
+
+## How this was built
+
+I chose the question and approved each experiment before it ran. Most of the code was written with
+Claude Code, and the experiment plans were drafted and reviewed with AI assistants (Claude and
+ChatGPT); the commit history records this.
