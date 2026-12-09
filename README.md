@@ -96,7 +96,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the reposito
     uv run --offline python -m model.score_flagship --run data/.cache/flagship/v3_s0
     uv run --with pytest pytest tests        # tests run on synthetic data
 
-The full preparation keeps about 95 GB of spectrograms; training took about 2.5 h on one GPU.
+The full preparation keeps about 95 GB of spectrograms.
 
 ## How this was built
 
