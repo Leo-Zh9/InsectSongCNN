@@ -126,3 +126,20 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   the 3-pass mean still rose 1.4 points over the last 3 passes. The last three single passes are flat (71.5% each),
   so that rise is the mean catching up, not new gain. **The slot goes to S2 (reduce-on-plateau for naming)**, the
   trigger that fired first. Conditionals run only after confirmations.
+- **S3 (species-tempered draws in every pass, on S1's schedule, seed 0): done (9 Dec).**
+- **S3 screening read against species_s0, final passes, CPU (`screen_S3.json`, `select_S3.json`):**
+
+  | | species_s0 | S1 | S3 | S3 minus species_s0 (range) |
+  |---|---|---|---|---|
+  | Species-balanced top-1 | 60.7% | 59.4% | 58.9% | -1.8 (-3.2 to +1.7) |
+  | Pooled top-1 | 70.4% | 70.7% | 70.8% | +0.4 (-3.9 to +1.9) |
+  | Recordist-balanced top-1 | 70.5% | 71.9% | 70.0% | -0.5 (-7.6 to +6.6) |
+
+  On the main measure S3 is 1.8 points lower than species_s0 and 0.5 lower than its parent S1, so **it does not
+  go to confirmation.** Species-balanced draws were meant to lift the species-balanced score; at the final pass
+  they did not. Its species-balanced curve peaked at the start of the last third (62.1% at pass 9, a single read)
+  and drifted down to 58.9% as the learning rate fell.
+
+  Pass selection: in the 200-split cross-check, simulated early stopping was 1.2 points of recordist-balanced
+  top-1 worse than the final pass (better in 41% of splits), and the best pass in hindsight 0.7 worse. Across the
+  two species runs so far, stopping gained +1.5 (S1) and -1.2 (S3).
