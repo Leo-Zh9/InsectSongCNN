@@ -34,12 +34,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(DATA))
 sys.path.insert(0, str(ROOT))
-from model import metrics  # noqa: E402
+from model import metrics, paths  # noqa: E402
 
 LOCK = DATA / "TEST_LOCK"
 SPLITS = DATA / "splits"
 SCORED = SPLITS / "scored"
-SPECTRO = DATA / "spectrograms"
+SPECTRO = paths.SPECTRO
 OUT = DATA / ".cache" / "baselines"
 
 ENV_SR = 2_000

@@ -29,9 +29,11 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset, Sampler
 
+from model import paths
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-SPECTRO = DATA / "spectrograms"
+SPECTRO = paths.SPECTRO
 SPLITS = DATA / "splits"
 ENV_FLOOR_DB = -100.0
 OCT_BANDS_USED = (1, 2, 3)          # 2-4, 4-8, 8-16 kHz: present at every native rate seen

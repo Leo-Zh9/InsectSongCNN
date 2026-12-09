@@ -29,12 +29,13 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
+from model import paths
 from model import train_flagship as tf
 from model.flagship import CACHE, W, Cache, Flagship, GroupBatches, TrainGroups, available, cosine_factor
 
 ROOT = Path(__file__).resolve().parents[1]
-V3 = ROOT / "data" / ".cache" / "flagship" / "v3_s0" / "last.pt"
-ECO = ROOT / "data" / ".cache" / "eco"
+V3 = paths.CACHE / "flagship" / "v3_s0" / "last.pt"
+ECO = paths.CACHE / "eco"
 ECO_CACHE = ECO / "v3"
 ECO_RECORDS = ECO / "records.csv"
 PASSES = 3
@@ -179,7 +180,7 @@ def main(argv=None, records=None):
     a = parse(argv)
     if a.device != "cpu":
         wait_for_gpu()
-    out = Path(a.out)
+    out = paths.refuse_foreign_output(a.out)
     if (out / "last.pt").exists():
         raise SystemExit(f"{out} already has a run")
     out.mkdir(parents=True, exist_ok=True)

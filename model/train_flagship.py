@@ -85,7 +85,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from model import metrics
+from model import metrics, paths
 from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches, TrainGroups, _loader, bn_groups,
                             cosine_factor, recompute_bn,
                             eval_groups, group_rows, n_params)
@@ -385,7 +385,7 @@ def parse(argv=None):
 
 def main(argv=None, records=None):
     a = parse(argv)
-    out = Path(a.out)
+    out = paths.refuse_foreign_output(a.out)
     out.mkdir(parents=True, exist_ok=True)
     resuming = a.resume and (out / "ckpt.pt").exists()
     if (out / "ckpt.pt").exists() and not a.resume:
