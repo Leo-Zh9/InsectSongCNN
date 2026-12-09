@@ -1,2 +1,4 @@
 job	start	end	gpu_hours	status
 lr_range	2026-12-08 18:59:40	2026-12-08 19:02:24	0.05	ok
+T0	2026-12-08 19:02:24	2026-12-08 21:52:57	2.84	ok
+T0_seedgap_score	2026-12-08 21:53:46	2026-12-08 22:08:50	0.00	ok (cpu, 0.25 h wall, no gpu)
