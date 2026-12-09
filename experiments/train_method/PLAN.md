@@ -33,7 +33,7 @@ Everything here comes from the history.jsonl files on CPU. The per-pass val read
 | v3_s0, naming | 51.0% | 57.8% (pass 3) | No smoothing picks pass 3; 3-pass smoothing picks the first joint pass (56.7%). Either way, v3's naming peaks before temperature training starts. |
 
 What this means:
-1. **Temperature:** the val optimum tends to come right after the temperature loss starts, followed by memorisation. In v3 alone, the third stage climbed back as the cosine LR fell from about 5e-4 to 1e-5 (3.54 to 3.38). So a falling learning rate helped there, and the evidence on adaptive LR for temperature is mixed, not against.
+1. **Temperature:** the val optimum tends to come right after the temperature loss starts, followed by overfitting. In v3 alone, the third stage climbed back as the cosine LR fell from about 5e-4 to 1e-5 (3.54 to 3.38). So a falling learning rate helped there, and the evidence on adaptive LR for temperature is mixed, not against.
 2. **Naming:** picking a pass gains at most 0.4 points under the current recipe. Any rule must not stop at a restart dip; S1 removes that dip.
 3. **Longer training:** no evidence yet. Naming was flat for its last three passes. The combined-data species run has no val curve, so S1 is the first to show one.
 
@@ -108,9 +108,9 @@ Scoring is on CPU from the saved predictions. Prior gains are estimates, not pro
 | 4 | **S3**, tempered sampling | species-tempered draws in all 18 passes, on S1's schedule | the primary metric is species-balanced, but 14 of 18 passes now draw recording-uniform, which favours common species | 2 to 5 points species-balanced; may cost pooled |
 | 5 | **T1**, drop stage 2 | `--passes 4,0,10`, seed 1 | stage 2 raised val error by 0.23 °C and cut v3's naming 5 points | 0 to 0.2 °C |
 | 6 | **S4**, regularisation | dropout 0.2 and weight decay 0.05, on S1's schedule | 99.7% train vs 65.5% val; earlier evidence inconclusive (53.5% and 58.1% vs 56.8%) | 0 to 3 points |
-| 7 | **T3**, temperature-loss weight | temperature terms at half weight, on the better of A and T1 at screening, seed 1 | the diagnostics found the temperature task pushing 2.4 to 6.4 times harder than naming in shared layers, and memorisation starts at once | 0 to 0.15 °C |
+| 7 | **T3**, temperature-loss weight | temperature terms at half weight, on the better of A and T1 at screening, seed 1 | the diagnostics found the temperature task pushing 2.4 to 6.4 times harder than naming in shared layers, and overfitting starts at once | 0 to 0.15 °C |
 | 8 | **S1**, continuous cosine | one warmup and one cosine over 18 passes; draws as now | removes the restart dip (2.1 points, six passes to recover); parent of S3 and S4 | 0 to 1 point |
-| 9 | **T4**, joint from initialisation | `--passes 0,0,8`, seed 1; species and temperature losses from pass 0 | reconsidered as asked: species supervision is present from the start, and with stopping the optimum may come before memorisation. Prior is mixed, because v3's naming fell once temperature started. | -0.2 to +0.2 °C |
+| 9 | **T4**, joint from initialisation | `--passes 0,0,8`, seed 1; species and temperature losses from pass 0 | reconsidered as asked: species supervision is present from the start, and with stopping the optimum may come before overfitting. Prior is mixed, because v3's naming fell once temperature started. | -0.2 to +0.2 °C |
 
 T3 was a conditional in v2, but its trigger would fire on every replayed run, so it is committed. Its parent is fixed at screening as the better of A and T1, so it may start after T1. T4 runs 8 joint passes rather than 10: the stopping rule picks its pass, and every replayed optimum came within the first joint pass.
 
@@ -232,3 +232,6 @@ All are smoke-tested on CPU and land before T0. No run is ever resumed across a 
 - **T5 is compared with T1 as well as T0.** T1 and T5 differ only in the learning-rate policy, so T5 vs T1 is the clean adaptive-vs-cosine comparison.
 - **T5 is also scored on half B alone,** the half of val its scheduler never watched. T0 and T1 are scored on the same half B for a like-for-like comparison.
 - **Variability is task-specific.** The temperature seed gap comes from T0 vs v3_s0. The species seed gap comes from the species confirmation baseline (current recipe, seed 1) vs species_s0 (seed 0), both at the final pass. One network's gap never sets the other's confidence.
+
+Wording note (9 Dec): "memorisation" in this plan is replaced by "overfitting" (train fit far better than val;
+what is stored was not measured). No rule or run changed.

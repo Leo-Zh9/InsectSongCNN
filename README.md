@@ -20,19 +20,42 @@ The test set is still locked. Ranges are 95% recordist-bootstrap intervals.
 | Correlation after removing place, date and hour | 0.10 | 0.30 [0.17, 0.41] |
 
 The network ties the formula on mean error, but it follows temperature changes within a species
-better, and that holds after the place, date and hour control. It names the species correctly
-54.7% of the time (top-5: 78.6%); a separate naming-only network reaches 65.2%.
+better, and that holds after the place, date and hour control.
+
+Naming the species, same val set (one seed per network):
+
+| | Network above (both jobs) | Naming-only network | Naming-only, plus ECOSoundSet train |
+|---|---|---|---|
+| Top-1 | 54.7% | 65.2% | **70.4%** |
+| Species-balanced top-1 | 44.4% | 55.7% | **60.7%** |
+| Top-5 | 78.6% | 83.5% | 84.3% |
+
+The two steps have different causes:
+- 54.7% to 65.2% (+10.6 points, range +4.8 to +12.4) is separating the networks: same fold-1 data,
+  draws, schedule and seed; only the temperature loss is off (`experiments/split_networks/`).
+- 65.2% to 70.4% (+5.2 points, range +2.2 to +7.8) is adding ECOSoundSet train recordings to the
+  naming-only network. That change also brought 35% more steps per pass, a species prior from the
+  combined set and BatchNorm statistics from the combined mix, so the data's own share is not separated
+  (`experiments/species_specialist/`).
+
+These are naming gains only. Feeding the naming-only network's species probabilities into the
+temperature reader above made the recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), so
+temperature stays with the network above and its own probabilities.
 
 What did not work:
 - Synthetic warming (speeding a song up as if it were warmer) taught the network to respond to the
   sped-up copies (0.73 of the expected size, against 0.09 before), but it did not help on real recordings.
 - Stronger regularisation made the mean error worse by 0.29 °C.
-- The network memorises: 0.89 °C on its training recordings against 3.4 °C on new recordists.
+- The network overfits: 0.89 °C on its training recordings against 3.4 °C on new recordists. It fits
+  its training recordings far better than new ones; what it stores about them is not measured.
 - Adding 25 song measures beyond pulse rate barely helped a simpler model.
 
 Limits: the labels are air temperatures typed in by recordists, not the insect's own temperature;
-one split and one seed so far. Details: `notes/FLAGSHIP_V3_RESULTS.md`,
-`notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`.
+one split; one seed per network, except a second temperature seed, which moved the recordist-balanced
+error by 0.21 °C (3.26 against 3.06). (This corrects an earlier version, which said the network
+memorises and named one seed only.) Details: `notes/FLAGSHIP_V3_RESULTS.md`,
+`notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`. Every research question, with its
+status and evidence: `notes/RESEARCH_QUESTIONS.md`.
 
 ## How it works
 

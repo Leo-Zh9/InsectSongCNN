@@ -57,5 +57,8 @@ Burdzicki (28) 5.02 / 4.89 / 5.25 against 3.99.
 - Temperature does not move with more naming data, consistent with the earlier finding that naming is not what
   limits temperature.
 - The split-network experiment (`experiments/split_networks/`) found a second, larger naming lever: removing the
-  temperature loss from the shared network gave +10.6 points on fold-1 val. The two levers are independent
-  (data vs architecture) and could be combined in the next design.
+  temperature loss from the shared network gave +10.6 points on fold-1 val. Whether the two gains add up was
+  not tested here. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reached
+  70.4% on fold-1 val, +5.2 points over naming-only alone; that step also brought more steps per pass, a
+  combined prior and BatchNorm on the combined mix, with one seed each. (Corrected: an earlier version called
+  the two levers independent.)

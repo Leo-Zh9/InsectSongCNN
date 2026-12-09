@@ -4,7 +4,8 @@ Chosen 8 Dec 2026 (option (c) of the diagnostics step-5 proposal, after `experim
 `experiments/diagnostics/`). The design going forward is two independent paths:
 - **species** from a naming-only network (this run, if it passes the rule below; otherwise `naming_s0`);
 - **temperature** from v3, unchanged, with its own internal species probabilities. The species network's
-  probabilities are not fed into v3's temperature reader (that made temperature worse: 3.37 vs 3.06 C).
+  probabilities are not fed into v3's temperature reader (naming_s0's probabilities there made the
+  recordist-balanced error worse: 3.37 vs 3.06 C, +0.31, range +0.01 to +0.67, `experiments/split_networks/`).
 
 ## Run (fixed before it starts)
 
@@ -62,6 +63,13 @@ Fold-1 val, 794 recordings, 59 recordists, 91 species; 95% recordist-bootstrap r
   differed by up to 4.6 points (ctrl_s0 vs warm_s0, stage 1). So "ahead by about 5" is suggestive, not shown
   beyond training noise.
 - Calibration is unchanged (expected calibration error 0.063 vs 0.060).
+- What the +5.2 is: adding ECO-train to the naming-only network, together with what came with it (2,247
+  batches per pass instead of 1,669, a species prior over the combined train, BatchNorm statistics recomputed on
+  the combined mix at scoring, and no val reads, which changes dropout noise). These were not separated. The
+  earlier step, v3 to naming_s0 (54.7% to 65.2%), is separating the networks on the same data.
+- A naming gain only. naming_s0's probabilities fed into v3's temperature reader made the recordist-balanced
+  error worse (+0.31 C, range +0.01 to +0.67); species_s0's were not tried there. Temperature stays with v3 and
+  its own probabilities.
 
 **ECO-test, description only (development evidence; no rule uses it).** 491 recordings, 12 recordists
 (eco_test_description.json, from eco_test_read.py run at the repo root). species_s0 trained on ECO-train and naming_s0 did not, so this credits that

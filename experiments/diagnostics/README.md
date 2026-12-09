@@ -125,7 +125,8 @@ Reading rule. "No gap" only when the whole range of the difference lies within t
   gradients if species name none; the conservative end; stem, sound pools and transformer layer 1 have no probe
   point of their own): naming_s0 vs v3 no gap -> naming-trained early layers hold the temperature
   information: evidence for that split. Gap -> evidence against. Unresolved -> step 5 says so.
-- Temperature at h: no gap -> the frozen listener failed from memorisation, not missing information; step 5
+- Temperature at h: no gap -> the frozen listener failed from overfitting to its train recordings, not missing
+  information (wording corrected from "memorisation"; the rule is unchanged); step 5
   adds "naming trunk + readout fitted on held-out recordings with that trunk's own probabilities" and must say
   where those recordings come from. Gap or unresolved -> not added.
 - Gradients and species probes naming different split points: both are reported, neither wins.
@@ -302,8 +303,10 @@ shown to be equal within the 2-point margin, so no shared early part is confirme
 range was named). v3 h 3.25 C, naming-only h 3.36 C, species mean alone 3.41 C. Difference +0.10 [-0.11, +0.31]:
 **unresolved, so the held-out readout candidate is not added.** Description only: a readout fitted on recordings
 the network never saw reads naming-only's features at 3.36 C, far better than the frozen listener's 4.17 C, which
-points at memorisation (not missing information) as the main cause of that failure; but the two numbers come
-from different methods and are not a paired comparison.
+points at overfitting to the train recordings (not missing information) as the main cause of that failure; but
+the two numbers come from different methods and are not a paired comparison. (Corrected: an earlier version said
+memorisation; the network fits its train recordings far better than new ones, and what it stores was not
+measured.)
 
 ### Item 4a. Calibration
 

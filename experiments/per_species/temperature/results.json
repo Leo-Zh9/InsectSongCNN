@@ -1,0 +1,8194 @@
+{
+ "info": {
+  "n_val": 794,
+  "n_train": 7594,
+  "b1_is_train_species_mean_max_diff": 0.0,
+  "val_species_without_train": 0,
+  "boot": 2000,
+  "populations": {
+   "all": {
+    "recordings": 794,
+    "recordists": 59,
+    "species": 91
+   },
+   "without Poveda": {
+    "recordings": 351,
+    "recordists": 58,
+    "species": 76
+   }
+  },
+  "species_only_poveda": 15,
+  "seconds": 11
+ },
+ "overall": {
+  "all": {
+   "B1 pooled_mae": {
+    "value": 3.728,
+    "ci": [
+     3.063,
+     4.364
+    ]
+   },
+   "B1 recordist_mae": {
+    "value": 3.411,
+    "ci": [
+     2.77,
+     4.141
+    ]
+   },
+   "B1 species_mae": {
+    "value": 3.728,
+    "ci": [
+     3.292,
+     4.347
+    ]
+   },
+   "B1 within_species_slope": {
+    "value": 0.0,
+    "ci": [
+     -0.0,
+     0.0
+    ]
+   },
+   "v3 pooled_mae": {
+    "value": 3.383,
+    "ci": [
+     2.946,
+     3.589
+    ]
+   },
+   "v3 recordist_mae": {
+    "value": 3.059,
+    "ci": [
+     2.503,
+     3.707
+    ]
+   },
+   "v3 species_mae": {
+    "value": 3.602,
+    "ci": [
+     3.095,
+     4.053
+    ]
+   },
+   "v3 within_species_slope": {
+    "value": 0.225,
+    "ci": [
+     0.114,
+     0.286
+    ]
+   },
+   "v3_true pooled_mae": {
+    "value": 3.216,
+    "ci": [
+     2.937,
+     3.559
+    ]
+   },
+   "v3_true recordist_mae": {
+    "value": 3.179,
+    "ci": [
+     2.671,
+     3.75
+    ]
+   },
+   "v3_true species_mae": {
+    "value": 3.475,
+    "ci": [
+     3.116,
+     3.981
+    ]
+   },
+   "v3_true within_species_slope": {
+    "value": 0.245,
+    "ci": [
+     0.095,
+     0.33
+    ]
+   },
+   "T0 pooled_mae": {
+    "value": 3.632,
+    "ci": [
+     3.178,
+     4.001
+    ]
+   },
+   "T0 recordist_mae": {
+    "value": 3.264,
+    "ci": [
+     2.66,
+     3.954
+    ]
+   },
+   "T0 species_mae": {
+    "value": 3.659,
+    "ci": [
+     3.233,
+     4.196
+    ]
+   },
+   "T0 within_species_slope": {
+    "value": 0.19,
+    "ci": [
+     0.07,
+     0.267
+    ]
+   },
+   "v3 - B1 recordist_mae": {
+    "value": -0.352,
+    "ci": [
+     -0.903,
+     0.193
+    ]
+   },
+   "T0 - B1 recordist_mae": {
+    "value": -0.146,
+    "ci": [
+     -0.728,
+     0.403
+    ]
+   }
+  },
+  "without Poveda": {
+   "B1 pooled_mae": {
+    "value": 3.707,
+    "ci": [
+     2.779,
+     4.514
+    ]
+   },
+   "B1 recordist_mae": {
+    "value": 3.405,
+    "ci": [
+     2.774,
+     4.137
+    ]
+   },
+   "B1 species_mae": {
+    "value": 3.781,
+    "ci": [
+     3.255,
+     4.483
+    ]
+   },
+   "B1 within_species_slope": {
+    "value": 0.0,
+    "ci": [
+     -0.0,
+     0.0
+    ]
+   },
+   "v3 pooled_mae": {
+    "value": 3.224,
+    "ci": [
+     2.836,
+     3.642
+    ]
+   },
+   "v3 recordist_mae": {
+    "value": 3.051,
+    "ci": [
+     2.476,
+     3.695
+    ]
+   },
+   "v3 species_mae": {
+    "value": 3.454,
+    "ci": [
+     2.923,
+     4.076
+    ]
+   },
+   "v3 within_species_slope": {
+    "value": 0.198,
+    "ci": [
+     0.086,
+     0.288
+    ]
+   },
+   "v3_true pooled_mae": {
+    "value": 3.201,
+    "ci": [
+     2.842,
+     3.695
+    ]
+   },
+   "v3_true recordist_mae": {
+    "value": 3.178,
+    "ci": [
+     2.663,
+     3.749
+    ]
+   },
+   "v3_true species_mae": {
+    "value": 3.528,
+    "ci": [
+     3.002,
+     4.127
+    ]
+   },
+   "v3_true within_species_slope": {
+    "value": 0.193,
+    "ci": [
+     0.072,
+     0.329
+    ]
+   },
+   "T0 pooled_mae": {
+    "value": 3.598,
+    "ci": [
+     3.005,
+     4.16
+    ]
+   },
+   "T0 recordist_mae": {
+    "value": 3.258,
+    "ci": [
+     2.645,
+     3.944
+    ]
+   },
+   "T0 species_mae": {
+    "value": 3.543,
+    "ci": [
+     3.076,
+     4.257
+    ]
+   },
+   "T0 within_species_slope": {
+    "value": 0.147,
+    "ci": [
+     0.045,
+     0.298
+    ]
+   },
+   "v3 - B1 recordist_mae": {
+    "value": -0.354,
+    "ci": [
+     -0.854,
+     0.184
+    ]
+   },
+   "T0 - B1 recordist_mae": {
+    "value": -0.147,
+    "ci": [
+     -0.713,
+     0.392
+    ]
+   }
+  }
+ },
+ "gate": {
+  "anchors": {
+   "v3 recordist_mae": 3.06,
+   "v3 pooled_mae": 3.38,
+   "T0 recordist_mae": 3.26,
+   "B1 recordist_mae": 3.41
+  },
+  "got": {
+   "v3 recordist_mae": 3.059,
+   "v3 pooled_mae": 3.383,
+   "T0 recordist_mae": 3.264,
+   "B1 recordist_mae": 3.411
+  },
+  "passed": true,
+  "misses": {}
+ },
+ "species": {
+  "all": {
+   "Acheta domesticus": {
+    "n": 8,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 4.963,
+    "train_n": 24,
+    "train_outings": 9,
+    "train_spread": 17.7,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.509,
+     "ci": [
+      2.083,
+      6.651
+     ]
+    },
+    "v3 mae": {
+     "value": 4.551,
+     "ci": [
+      3.775,
+      4.81
+     ]
+    },
+    "T0 mae": {
+     "value": 4.857,
+     "ci": [
+      3.55,
+      5.293
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.958,
+     "ci": [
+      -1.842,
+      1.692
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.652,
+     "ci": [
+      -1.358,
+      1.467
+     ]
+    }
+   },
+   "Acheta hispanicus": {
+    "n": 11,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 5.0,
+    "train_n": 10,
+    "train_outings": 6,
+    "train_spread": 10.1,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.982,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.128,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.786,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 2.146,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 2.805,
+     "ci": null
+    }
+   },
+   "Anonconotus alpinus": {
+    "n": 4,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 15,
+    "train_outings": 7,
+    "train_spread": 9.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.8,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.454,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.957,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.346,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.843,
+     "ci": null
+    }
+   },
+   "Antaxius hispanicus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 32,
+    "train_outings": 14,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.594,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.887,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.34,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.707,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -5.254,
+     "ci": null
+    }
+   },
+   "Bicolorana bicolor": {
+    "n": 9,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 76,
+    "train_outings": 35,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 2.946,
+     "ci": [
+      1.514,
+      9.514
+     ]
+    },
+    "v3 mae": {
+     "value": 5.087,
+     "ci": [
+      1.149,
+      12.518
+     ]
+    },
+    "T0 mae": {
+     "value": 4.37,
+     "ci": [
+      3.698,
+      9.061
+     ]
+    },
+    "v3 - B1": {
+     "value": 2.141,
+     "ci": [
+      -0.365,
+      3.004
+     ]
+    },
+    "v3 slope": {
+     "value": -0.274,
+     "ci": [
+      -0.92,
+      -0.228
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.424,
+     "ci": [
+      -0.454,
+      2.871
+     ]
+    },
+    "T0 slope": {
+     "value": -0.006,
+     "ci": [
+      -0.681,
+      0.171
+     ]
+    }
+   },
+   "Chorthippus apicalis": {
+    "n": 15,
+    "recordists": 2,
+    "poveda_share": 0.933,
+    "val_range": 13.0,
+    "train_n": 9,
+    "train_outings": 6,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.556,
+     "ci": [
+      0.667,
+      3.762
+     ]
+    },
+    "v3 mae": {
+     "value": 5.144,
+     "ci": [
+      0.055,
+      5.508
+     ]
+    },
+    "T0 mae": {
+     "value": 5.407,
+     "ci": [
+      0.503,
+      5.757
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.589,
+     "ci": [
+      -0.612,
+      1.746
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.851,
+     "ci": [
+      -0.164,
+      1.995
+     ]
+    }
+   },
+   "Chorthippus biguttulus": {
+    "n": 23,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 221,
+    "train_outings": 81,
+    "train_spread": 9.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 1.843,
+     "ci": [
+      0.419,
+      5.797
+     ]
+    },
+    "v3 mae": {
+     "value": 2.934,
+     "ci": [
+      2.241,
+      3.596
+     ]
+    },
+    "T0 mae": {
+     "value": 3.256,
+     "ci": [
+      1.862,
+      4.6
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.091,
+     "ci": [
+      -2.517,
+      1.822
+     ]
+    },
+    "v3 slope": {
+     "value": -0.236,
+     "ci": [
+      -0.269,
+      2.095
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.413,
+     "ci": [
+      -1.992,
+      1.692
+     ]
+    },
+    "T0 slope": {
+     "value": -0.215,
+     "ci": [
+      -0.261,
+      2.127
+     ]
+    }
+   },
+   "Chorthippus binotatus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 23,
+    "train_outings": 12,
+    "train_spread": 6.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.783,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 7.699,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 7.843,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 5.916,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 6.06,
+     "ci": null
+    }
+   },
+   "Chorthippus brunneus": {
+    "n": 7,
+    "recordists": 6,
+    "poveda_share": 0.0,
+    "val_range": 11.3,
+    "train_n": 96,
+    "train_outings": 53,
+    "train_spread": 7.5,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.769,
+     "ci": [
+      1.433,
+      4.296
+     ]
+    },
+    "v3 mae": {
+     "value": 3.363,
+     "ci": [
+      1.873,
+      5.061
+     ]
+    },
+    "T0 mae": {
+     "value": 3.178,
+     "ci": [
+      1.613,
+      5.148
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.594,
+     "ci": [
+      -0.102,
+      1.516
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.409,
+     "ci": [
+      -0.025,
+      0.932
+     ]
+    }
+   },
+   "Chorthippus dorsatus": {
+    "n": 22,
+    "recordists": 4,
+    "poveda_share": 0.727,
+    "val_range": 18.0,
+    "train_n": 21,
+    "train_outings": 16,
+    "train_spread": 7.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 5.387,
+     "ci": [
+      2.5,
+      8.031
+     ]
+    },
+    "v3 mae": {
+     "value": 5.649,
+     "ci": [
+      3.103,
+      6.87
+     ]
+    },
+    "T0 mae": {
+     "value": 5.429,
+     "ci": [
+      3.112,
+      7.909
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.262,
+     "ci": [
+      -1.16,
+      0.611
+     ]
+    },
+    "v3 slope": {
+     "value": -0.102,
+     "ci": [
+      -0.241,
+      0.15
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.042,
+     "ci": [
+      -0.102,
+      0.612
+     ]
+    },
+    "T0 slope": {
+     "value": -0.088,
+     "ci": [
+      -0.381,
+      0.02
+     ]
+    }
+   },
+   "Chorthippus jacobsi": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 2.0,
+    "train_n": 37,
+    "train_outings": 17,
+    "train_spread": 8.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.022,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.837,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 7.66,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.815,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.639,
+     "ci": null
+    }
+   },
+   "Chorthippus mollis": {
+    "n": 5,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 1.0,
+    "train_n": 169,
+    "train_outings": 72,
+    "train_spread": 4.92,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.567,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.771,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.198,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.205,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.632,
+     "ci": null
+    }
+   },
+   "Chorthippus vagans": {
+    "n": 25,
+    "recordists": 3,
+    "poveda_share": 0.92,
+    "val_range": 4.0,
+    "train_n": 40,
+    "train_outings": 26,
+    "train_spread": 7.05,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 2.1,
+     "ci": [
+      2.01,
+      4.14
+     ]
+    },
+    "v3 mae": {
+     "value": 3.579,
+     "ci": [
+      3.487,
+      5.236
+     ]
+    },
+    "T0 mae": {
+     "value": 3.312,
+     "ci": [
+      2.696,
+      5.045
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.479,
+     "ci": [
+      1.096,
+      1.909
+     ]
+    },
+    "v3 slope": {
+     "value": 0.437,
+     "ci": [
+      0.406,
+      0.483
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.212,
+     "ci": [
+      0.556,
+      1.254
+     ]
+    },
+    "T0 slope": {
+     "value": 0.007,
+     "ci": [
+      -0.174,
+      0.02
+     ]
+    }
+   },
+   "Chrysochraon dispar": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 25,
+    "train_outings": 13,
+    "train_spread": 14.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.364,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 5.925,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.869,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 3.561,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.505,
+     "ci": null
+    }
+   },
+   "Conocephalus conocephalus": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.0,
+    "train_n": 38,
+    "train_outings": 14,
+    "train_spread": 12.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.447,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.852,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.965,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.596,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -4.482,
+     "ci": null
+    }
+   },
+   "Conocephalus dorsalis": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 43,
+    "train_outings": 19,
+    "train_spread": 9.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 9.605,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.91,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.74,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.695,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -6.864,
+     "ci": null
+    }
+   },
+   "Conocephalus fuscus": {
+    "n": 11,
+    "recordists": 4,
+    "poveda_share": 0.636,
+    "val_range": 14.0,
+    "train_n": 69,
+    "train_outings": 39,
+    "train_spread": 11.86,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.987,
+     "ci": [
+      1.651,
+      7.0
+     ]
+    },
+    "v3 mae": {
+     "value": 7.749,
+     "ci": [
+      3.91,
+      8.971
+     ]
+    },
+    "T0 mae": {
+     "value": 7.377,
+     "ci": [
+      3.661,
+      9.219
+     ]
+    },
+    "v3 - B1": {
+     "value": 2.762,
+     "ci": [
+      -2.494,
+      4.11
+     ]
+    },
+    "v3 slope": {
+     "value": -0.274,
+     "ci": [
+      -1.988,
+      2.495
+     ]
+    },
+    "T0 - B1": {
+     "value": 2.39,
+     "ci": [
+      -3.339,
+      3.663
+     ]
+    },
+    "T0 slope": {
+     "value": -0.211,
+     "ci": [
+      -1.64,
+      3.921
+     ]
+    }
+   },
+   "Ctenodecticus bolivari": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 20,
+    "train_outings": 7,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.105,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.885,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.605,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 3.385,
+     "ci": null
+    }
+   },
+   "Decticus albifrons": {
+    "n": 10,
+    "recordists": 4,
+    "poveda_share": 0.5,
+    "val_range": 8.0,
+    "train_n": 109,
+    "train_outings": 38,
+    "train_spread": 12.84,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.202,
+     "ci": [
+      2.719,
+      5.902
+     ]
+    },
+    "v3 mae": {
+     "value": 1.98,
+     "ci": [
+      0.594,
+      2.494
+     ]
+    },
+    "T0 mae": {
+     "value": 2.623,
+     "ci": [
+      1.495,
+      3.153
+     ]
+    },
+    "v3 - B1": {
+     "value": -2.222,
+     "ci": [
+      -3.839,
+      -1.144
+     ]
+    },
+    "v3 slope": {
+     "value": 0.354,
+     "ci": [
+      -0.356,
+      0.862
+     ]
+    },
+    "T0 - B1": {
+     "value": -1.579,
+     "ci": [
+      -3.874,
+      -0.295
+     ]
+    },
+    "T0 slope": {
+     "value": 0.359,
+     "ci": [
+      -0.674,
+      1.523
+     ]
+    }
+   },
+   "Decticus verrucivorus": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 109,
+    "train_outings": 49,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.449,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.13,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.449,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.13,
+     "ci": null
+    }
+   },
+   "Dociostaurus jagoi": {
+    "n": 27,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 5.0,
+    "train_n": 8,
+    "train_outings": 4,
+    "train_spread": 10.3,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.801,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.379,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.349,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.422,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.452,
+     "ci": null
+    }
+   },
+   "Ducetia japonica": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 18,
+    "train_outings": 11,
+    "train_spread": 7.3,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.944,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.909,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.853,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.035,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.091,
+     "ci": null
+    }
+   },
+   "Ephippiger persicarius": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 15,
+    "train_outings": 14,
+    "train_spread": 15.2,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 7.933,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.03,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.126,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -5.903,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -5.808,
+     "ci": null
+    }
+   },
+   "Euchorthippus declivus": {
+    "n": 5,
+    "recordists": 4,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 21,
+    "train_outings": 14,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.779,
+     "ci": [
+      1.368,
+      4.895
+     ]
+    },
+    "v3 mae": {
+     "value": 2.816,
+     "ci": [
+      1.625,
+      4.212
+     ]
+    },
+    "T0 mae": {
+     "value": 3.886,
+     "ci": [
+      2.221,
+      6.382
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.037,
+     "ci": [
+      -1.926,
+      1.345
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.107,
+     "ci": [
+      0.632,
+      1.896
+     ]
+    }
+   },
+   "Euchorthippus elegantulus": {
+    "n": 29,
+    "recordists": 2,
+    "poveda_share": 0.966,
+    "val_range": 6.0,
+    "train_n": 7,
+    "train_outings": 5,
+    "train_spread": 15.04,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.733,
+     "ci": [
+      3.621,
+      6.871
+     ]
+    },
+    "v3 mae": {
+     "value": 4.237,
+     "ci": [
+      1.026,
+      4.352
+     ]
+    },
+    "T0 mae": {
+     "value": 4.279,
+     "ci": [
+      4.274,
+      4.28
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.504,
+     "ci": [
+      -5.846,
+      0.731
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.546,
+     "ci": [
+      -2.598,
+      0.658
+     ]
+    }
+   },
+   "Eugryllodes escalerae": {
+    "n": 28,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 6.0,
+    "train_n": 30,
+    "train_outings": 12,
+    "train_spread": 6.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.327,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.695,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.909,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.632,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.582,
+     "ci": null
+    }
+   },
+   "Eugryllodes pipiens": {
+    "n": 18,
+    "recordists": 2,
+    "poveda_share": 0.944,
+    "val_range": 10.0,
+    "train_n": 44,
+    "train_outings": 16,
+    "train_spread": 7.7,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.682,
+     "ci": [
+      1.5,
+      4.773
+     ]
+    },
+    "v3 mae": {
+     "value": 2.222,
+     "ci": [
+      1.718,
+      2.252
+     ]
+    },
+    "T0 mae": {
+     "value": 2.309,
+     "ci": [
+      2.299,
+      2.48
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.54,
+     "ci": [
+      -3.055,
+      0.752
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.627,
+     "ci": [
+      -2.293,
+      0.799
+     ]
+    }
+   },
+   "Eumodicogryllus bordigalensis": {
+    "n": 23,
+    "recordists": 7,
+    "poveda_share": 0.696,
+    "val_range": 13.0,
+    "train_n": 68,
+    "train_outings": 42,
+    "train_spread": 17.8,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.884,
+     "ci": [
+      1.413,
+      4.404
+     ]
+    },
+    "v3 mae": {
+     "value": 3.677,
+     "ci": [
+      1.336,
+      4.154
+     ]
+    },
+    "T0 mae": {
+     "value": 4.146,
+     "ci": [
+      2.189,
+      4.549
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.206,
+     "ci": [
+      -1.335,
+      0.785
+     ]
+    },
+    "v3 slope": {
+     "value": -0.071,
+     "ci": [
+      -0.487,
+      0.612
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.262,
+     "ci": [
+      0.071,
+      0.953
+     ]
+    },
+    "T0 slope": {
+     "value": -0.19,
+     "ci": [
+      -0.384,
+      0.593
+     ]
+    }
+   },
+   "Eumodicogryllus theryi": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 0.0,
+    "train_n": 14,
+    "train_outings": 6,
+    "train_spread": 13.5,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.714,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.513,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.288,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.201,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.574,
+     "ci": null
+    }
+   },
+   "Eupholidoptera chabrieri": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 19,
+    "train_outings": 12,
+    "train_spread": 6.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 7.105,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.077,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.066,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.028,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -4.04,
+     "ci": null
+    }
+   },
+   "Eupholidoptera schmidti": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 57,
+    "train_outings": 15,
+    "train_spread": 7.62,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.726,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.26,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.086,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.467,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.359,
+     "ci": null
+    }
+   },
+   "Euthystira brachyptera": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 19,
+    "train_outings": 12,
+    "train_spread": 14.9,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.426,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 9.309,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 8.757,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 4.883,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 4.331,
+     "ci": null
+    }
+   },
+   "Gomphocerippus rufus": {
+    "n": 6,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 6.0,
+    "train_n": 25,
+    "train_outings": 11,
+    "train_spread": 2.84,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.0,
+     "ci": [
+      1.428,
+      3.144
+     ]
+    },
+    "v3 mae": {
+     "value": 1.961,
+     "ci": [
+      1.883,
+      2.115
+     ]
+    },
+    "T0 mae": {
+     "value": 2.732,
+     "ci": [
+      2.584,
+      2.806
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.039,
+     "ci": [
+      -1.029,
+      0.455
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.732,
+     "ci": [
+      -0.56,
+      1.378
+     ]
+    }
+   },
+   "Gomphocerus sibiricus": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 26,
+    "train_outings": 15,
+    "train_spread": 10.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 7.472,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.313,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 2.972,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.813,
+     "ci": null
+    }
+   },
+   "Gryllodes sigillatus": {
+    "n": 11,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.115,
+    "train_n": 9,
+    "train_outings": 6,
+    "train_spread": 5.76,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.038,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.952,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.249,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.086,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.789,
+     "ci": null
+    }
+   },
+   "Gryllotalpa africana": {
+    "n": 4,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 12.0,
+    "train_n": 44,
+    "train_outings": 11,
+    "train_spread": 16.9,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.25,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.322,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.49,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.928,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.76,
+     "ci": null
+    }
+   },
+   "Gryllotalpa gryllotalpa": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.0,
+    "train_n": 67,
+    "train_outings": 25,
+    "train_spread": 10.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.366,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.418,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.334,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.053,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.968,
+     "ci": null
+    }
+   },
+   "Gryllotalpa vineae": {
+    "n": 5,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 0.0,
+    "train_n": 31,
+    "train_outings": 9,
+    "train_spread": 5.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.484,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 5.624,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 6.29,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 3.14,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 3.806,
+     "ci": null
+    }
+   },
+   "Gryllus bimaculatus": {
+    "n": 30,
+    "recordists": 6,
+    "poveda_share": 0.733,
+    "val_range": 14.268,
+    "train_n": 84,
+    "train_outings": 50,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.034,
+     "ci": [
+      3.189,
+      8.487
+     ]
+    },
+    "v3 mae": {
+     "value": 2.419,
+     "ci": [
+      1.48,
+      5.066
+     ]
+    },
+    "T0 mae": {
+     "value": 2.747,
+     "ci": [
+      2.078,
+      6.206
+     ]
+    },
+    "v3 - B1": {
+     "value": -1.615,
+     "ci": [
+      -4.155,
+      -0.924
+     ]
+    },
+    "v3 slope": {
+     "value": 0.303,
+     "ci": [
+      -0.166,
+      0.656
+     ]
+    },
+    "T0 - B1": {
+     "value": -1.287,
+     "ci": [
+      -3.108,
+      -0.25
+     ]
+    },
+    "T0 slope": {
+     "value": 0.329,
+     "ci": [
+      -0.166,
+      0.62
+     ]
+    }
+   },
+   "Gryllus campestris": {
+    "n": 21,
+    "recordists": 8,
+    "poveda_share": 0.333,
+    "val_range": 11.0,
+    "train_n": 178,
+    "train_outings": 81,
+    "train_spread": 14.6,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 1.732,
+     "ci": [
+      0.986,
+      3.718
+     ]
+    },
+    "v3 mae": {
+     "value": 3.666,
+     "ci": [
+      2.8,
+      4.672
+     ]
+    },
+    "T0 mae": {
+     "value": 3.589,
+     "ci": [
+      2.765,
+      4.834
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.934,
+     "ci": [
+      -0.008,
+      2.93
+     ]
+    },
+    "v3 slope": {
+     "value": -0.173,
+     "ci": [
+      -0.851,
+      0.476
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.857,
+     "ci": [
+      0.1,
+      2.779
+     ]
+    },
+    "T0 slope": {
+     "value": -0.211,
+     "ci": [
+      -1.021,
+      0.341
+     ]
+    }
+   },
+   "Isophya modestior": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 77,
+    "train_outings": 34,
+    "train_spread": 7.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.188,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.505,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.268,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.317,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 2.08,
+     "ci": null
+    }
+   },
+   "Leptophyes punctatissima": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 73,
+    "train_outings": 26,
+    "train_spread": 19.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.758,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.746,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.09,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.988,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.668,
+     "ci": null
+    }
+   },
+   "Loxoblemmus equestris": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 12,
+    "train_outings": 8,
+    "train_spread": 7.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.187,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.737,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.813,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.263,
+     "ci": null
+    }
+   },
+   "Metrioptera brachyptera": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 16.0,
+    "train_n": 61,
+    "train_outings": 28,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 9.414,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 8.214,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.414,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.214,
+     "ci": null
+    }
+   },
+   "Metrioptera saussuriana": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 121,
+    "train_outings": 28,
+    "train_spread": 14.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.562,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.792,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.564,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.23,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.998,
+     "ci": null
+    }
+   },
+   "Myrmeleotettix maculatus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 43,
+    "train_outings": 22,
+    "train_spread": 7.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.053,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.029,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.372,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.976,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.318,
+     "ci": null
+    }
+   },
+   "Natula averni": {
+    "n": 13,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 1.0,
+    "train_n": 53,
+    "train_outings": 22,
+    "train_spread": 7.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 9.495,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.349,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.578,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.146,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -4.917,
+     "ci": null
+    }
+   },
+   "Nemobius sylvestris": {
+    "n": 5,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 3.0,
+    "train_n": 51,
+    "train_outings": 26,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.739,
+     "ci": [
+      1.139,
+      3.139
+     ]
+    },
+    "v3 mae": {
+     "value": 2.343,
+     "ci": [
+      1.19,
+      2.675
+     ]
+    },
+    "T0 mae": {
+     "value": 3.363,
+     "ci": [
+      1.906,
+      4.132
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.396,
+     "ci": [
+      -1.95,
+      1.361
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.624,
+     "ci": [
+      -0.626,
+      0.993
+     ]
+    }
+   },
+   "Neocallicrania selligera": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 11.0,
+    "train_n": 18,
+    "train_outings": 8,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.278,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.78,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.192,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.497,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -3.086,
+     "ci": null
+    }
+   },
+   "Oecanthus dulcisonans": {
+    "n": 20,
+    "recordists": 3,
+    "poveda_share": 0.55,
+    "val_range": 11.0,
+    "train_n": 55,
+    "train_outings": 34,
+    "train_spread": 10.32,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.486,
+     "ci": [
+      3.146,
+      4.86
+     ]
+    },
+    "v3 mae": {
+     "value": 1.602,
+     "ci": [
+      1.348,
+      3.535
+     ]
+    },
+    "T0 mae": {
+     "value": 2.23,
+     "ci": [
+      1.795,
+      3.167
+     ]
+    },
+    "v3 - B1": {
+     "value": -1.884,
+     "ci": [
+      -2.105,
+      -1.325
+     ]
+    },
+    "v3 slope": {
+     "value": 0.654,
+     "ci": [
+      -1.422,
+      0.743
+     ]
+    },
+    "T0 - B1": {
+     "value": -1.256,
+     "ci": [
+      -1.693,
+      -0.5
+     ]
+    },
+    "T0 slope": {
+     "value": 0.589,
+     "ci": [
+      -0.895,
+      0.641
+     ]
+    }
+   },
+   "Oecanthus pellucens": {
+    "n": 37,
+    "recordists": 11,
+    "poveda_share": 0.378,
+    "val_range": 21.0,
+    "train_n": 90,
+    "train_outings": 58,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.139,
+     "ci": [
+      1.803,
+      4.387
+     ]
+    },
+    "v3 mae": {
+     "value": 2.551,
+     "ci": [
+      1.42,
+      3.227
+     ]
+    },
+    "T0 mae": {
+     "value": 2.648,
+     "ci": [
+      1.15,
+      3.51
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.588,
+     "ci": [
+      -2.12,
+      1.275
+     ]
+    },
+    "v3 slope": {
+     "value": 0.68,
+     "ci": [
+      0.51,
+      1.279
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.491,
+     "ci": [
+      -2.082,
+      1.511
+     ]
+    },
+    "T0 slope": {
+     "value": 0.658,
+     "ci": [
+      0.428,
+      1.215
+     ]
+    }
+   },
+   "Omocestus panteli": {
+    "n": 6,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 5.0,
+    "train_n": 10,
+    "train_outings": 6,
+    "train_spread": 10.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.429,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.897,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 2.929,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.397,
+     "ci": null
+    }
+   },
+   "Omocestus rufipes": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 1.0,
+    "train_n": 31,
+    "train_outings": 16,
+    "train_spread": 6.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.032,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.466,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.788,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.434,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.755,
+     "ci": null
+    }
+   },
+   "Omocestus viridulus": {
+    "n": 3,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 45,
+    "train_outings": 20,
+    "train_spread": 14.02,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.956,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.475,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.638,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.48,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.683,
+     "ci": null
+    }
+   },
+   "Phaneroptera nana": {
+    "n": 12,
+    "recordists": 6,
+    "poveda_share": 0.0,
+    "val_range": 17.0,
+    "train_n": 224,
+    "train_outings": 101,
+    "train_spread": 8.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.158,
+     "ci": [
+      3.126,
+      5.52
+     ]
+    },
+    "v3 mae": {
+     "value": 3.484,
+     "ci": [
+      2.075,
+      5.882
+     ]
+    },
+    "T0 mae": {
+     "value": 3.787,
+     "ci": [
+      2.664,
+      6.084
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.674,
+     "ci": [
+      -2.281,
+      1.928
+     ]
+    },
+    "v3 slope": {
+     "value": 0.233,
+     "ci": [
+      -0.17,
+      0.463
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.371,
+     "ci": [
+      -1.865,
+      2.793
+     ]
+    },
+    "T0 slope": {
+     "value": 0.251,
+     "ci": [
+      -0.407,
+      0.544
+     ]
+    }
+   },
+   "Pholidoptera femorata": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 106,
+    "train_outings": 52,
+    "train_spread": 16.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.51,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.911,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.189,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.6,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.321,
+     "ci": null
+    }
+   },
+   "Platycleis affinis": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 78,
+    "train_outings": 47,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.165,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.788,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.335,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -2.712,
+     "ci": null
+    }
+   },
+   "Platycleis albopunctata": {
+    "n": 11,
+    "recordists": 4,
+    "poveda_share": 0.091,
+    "val_range": 19.0,
+    "train_n": 154,
+    "train_outings": 89,
+    "train_spread": 14.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.395,
+     "ci": [
+      2.038,
+      9.5
+     ]
+    },
+    "v3 mae": {
+     "value": 3.55,
+     "ci": [
+      1.618,
+      9.768
+     ]
+    },
+    "T0 mae": {
+     "value": 3.563,
+     "ci": [
+      1.215,
+      10.035
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.156,
+     "ci": [
+      -4.382,
+      1.164
+     ]
+    },
+    "v3 slope": {
+     "value": 0.113,
+     "ci": [
+      -0.876,
+      0.757
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.168,
+     "ci": [
+      -4.785,
+      1.269
+     ]
+    },
+    "T0 slope": {
+     "value": 0.224,
+     "ci": [
+      -1.011,
+      0.971
+     ]
+    }
+   },
+   "Platycleis falx": {
+    "n": 8,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 4.0,
+    "train_n": 54,
+    "train_outings": 33,
+    "train_spread": 11.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.426,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.383,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.073,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.043,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.647,
+     "ci": null
+    }
+   },
+   "Platycleis grisea": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 42,
+    "train_outings": 24,
+    "train_spread": 13.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.536,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.008,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.936,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.528,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.6,
+     "ci": null
+    }
+   },
+   "Platycleis intermedia": {
+    "n": 34,
+    "recordists": 4,
+    "poveda_share": 0.676,
+    "val_range": 24.0,
+    "train_n": 65,
+    "train_outings": 43,
+    "train_spread": 11.6,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.584,
+     "ci": [
+      4.062,
+      8.738
+     ]
+    },
+    "v3 mae": {
+     "value": 2.966,
+     "ci": [
+      2.545,
+      5.271
+     ]
+    },
+    "T0 mae": {
+     "value": 2.638,
+     "ci": [
+      1.987,
+      4.843
+     ]
+    },
+    "v3 - B1": {
+     "value": -1.618,
+     "ci": [
+      -3.468,
+      -1.298
+     ]
+    },
+    "v3 slope": {
+     "value": 0.374,
+     "ci": [
+      -0.337,
+      0.389
+     ]
+    },
+    "T0 - B1": {
+     "value": -1.946,
+     "ci": [
+      -3.896,
+      -1.478
+     ]
+    },
+    "T0 slope": {
+     "value": 0.408,
+     "ci": [
+      -1.549,
+      0.411
+     ]
+    }
+   },
+   "Platycleis sabulosa": {
+    "n": 23,
+    "recordists": 3,
+    "poveda_share": 0.913,
+    "val_range": 10.0,
+    "train_n": 62,
+    "train_outings": 32,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.297,
+     "ci": [
+      1.065,
+      3.415
+     ]
+    },
+    "v3 mae": {
+     "value": 2.513,
+     "ci": [
+      2.385,
+      4.344
+     ]
+    },
+    "T0 mae": {
+     "value": 2.482,
+     "ci": [
+      2.114,
+      2.892
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.785,
+     "ci": [
+      -1.029,
+      2.296
+     ]
+    },
+    "v3 slope": {
+     "value": 0.446,
+     "ci": [
+      -2.852,
+      0.471
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.815,
+     "ci": [
+      -0.951,
+      1.827
+     ]
+    },
+    "T0 slope": {
+     "value": 0.395,
+     "ci": [
+      -1.503,
+      0.405
+     ]
+    }
+   },
+   "Poecilimon ornatus": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 1.0,
+    "train_n": 22,
+    "train_outings": 13,
+    "train_spread": 10.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.009,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.857,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.255,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.848,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.246,
+     "ci": null
+    }
+   },
+   "Poecilimon superbus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 1,
+    "train_outings": 1,
+    "train_spread": 0.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.041,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.272,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.041,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.272,
+     "ci": null
+    }
+   },
+   "Polionemobius taprobanense": {
+    "n": 26,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.016,
+    "train_n": 11,
+    "train_outings": 8,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.16,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.171,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.188,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.989,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.028,
+     "ci": null
+    }
+   },
+   "Pseudochorthippus parallelus": {
+    "n": 14,
+    "recordists": 7,
+    "poveda_share": 0.0,
+    "val_range": 20.0,
+    "train_n": 78,
+    "train_outings": 43,
+    "train_spread": 16.33,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.492,
+     "ci": [
+      2.235,
+      6.571
+     ]
+    },
+    "v3 mae": {
+     "value": 2.958,
+     "ci": [
+      1.566,
+      5.325
+     ]
+    },
+    "T0 mae": {
+     "value": 2.606,
+     "ci": [
+      1.721,
+      4.564
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.534,
+     "ci": [
+      -1.862,
+      0.366
+     ]
+    },
+    "v3 slope": {
+     "value": 0.253,
+     "ci": [
+      -0.076,
+      1.395
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.886,
+     "ci": [
+      -2.147,
+      -0.128
+     ]
+    },
+    "T0 slope": {
+     "value": 0.493,
+     "ci": [
+      0.159,
+      1.623
+     ]
+    }
+   },
+   "Pterolepis cordubensis": {
+    "n": 4,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 0.0,
+    "train_n": 28,
+    "train_outings": 16,
+    "train_spread": 13.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.643,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.118,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.792,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 2.475,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.149,
+     "ci": null
+    }
+   },
+   "Pterolepis spoliata": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 0.0,
+    "train_n": 52,
+    "train_outings": 21,
+    "train_spread": 14.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.077,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.611,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.478,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.466,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.599,
+     "ci": null
+    }
+   },
+   "Pteronemobius heydenii": {
+    "n": 13,
+    "recordists": 4,
+    "poveda_share": 0.615,
+    "val_range": 17.0,
+    "train_n": 132,
+    "train_outings": 45,
+    "train_spread": 18.2,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.096,
+     "ci": [
+      2.372,
+      4.862
+     ]
+    },
+    "v3 mae": {
+     "value": 3.576,
+     "ci": [
+      2.206,
+      4.321
+     ]
+    },
+    "T0 mae": {
+     "value": 3.769,
+     "ci": [
+      2.786,
+      5.195
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.519,
+     "ci": [
+      -1.234,
+      -0.109
+     ]
+    },
+    "v3 slope": {
+     "value": 0.313,
+     "ci": [
+      -1.189,
+      1.92
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.326,
+     "ci": [
+      -1.032,
+      1.951
+     ]
+    },
+    "T0 slope": {
+     "value": 0.321,
+     "ci": [
+      -2.995,
+      1.622
+     ]
+    }
+   },
+   "Pteronemobius lineolatus": {
+    "n": 16,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 6.0,
+    "train_n": 33,
+    "train_outings": 9,
+    "train_spread": 10.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.178,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.841,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.749,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.337,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.429,
+     "ci": null
+    }
+   },
+   "Pterophylla camellifolia": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 19,
+    "train_outings": 11,
+    "train_spread": 7.644,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.466,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.969,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.112,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.497,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -3.354,
+     "ci": null
+    }
+   },
+   "Rhacocleis annulata": {
+    "n": 4,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 50,
+    "train_outings": 26,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.656,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.87,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.741,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -7.786,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -6.915,
+     "ci": null
+    }
+   },
+   "Roeseliana azami": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 89,
+    "train_outings": 44,
+    "train_spread": 10.2,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.944,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.211,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.485,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.732,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.541,
+     "ci": null
+    }
+   },
+   "Roeseliana roeselii": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 106,
+    "train_outings": 55,
+    "train_spread": 17.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.901,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.418,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.229,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.517,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.328,
+     "ci": null
+    }
+   },
+   "Ruspolia nitidula": {
+    "n": 12,
+    "recordists": 7,
+    "poveda_share": 0.25,
+    "val_range": 9.0,
+    "train_n": 46,
+    "train_outings": 35,
+    "train_spread": 12.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.083,
+     "ci": [
+      2.143,
+      4.111
+     ]
+    },
+    "v3 mae": {
+     "value": 2.41,
+     "ci": [
+      1.33,
+      3.334
+     ]
+    },
+    "T0 mae": {
+     "value": 2.418,
+     "ci": [
+      1.07,
+      3.692
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.673,
+     "ci": [
+      -2.342,
+      0.79
+     ]
+    },
+    "v3 slope": {
+     "value": 0.304,
+     "ci": [
+      -0.13,
+      0.492
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.665,
+     "ci": [
+      -2.445,
+      0.775
+     ]
+    },
+    "T0 slope": {
+     "value": 0.408,
+     "ci": [
+      0.096,
+      0.866
+     ]
+    }
+   },
+   "Saga hellenica": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 88,
+    "train_outings": 11,
+    "train_spread": 9.19,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.918,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 10.086,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 9.765,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 9.168,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 8.847,
+     "ci": null
+    }
+   },
+   "Sepiana sepium": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 64,
+    "train_outings": 37,
+    "train_spread": 14.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.809,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.154,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.841,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.655,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.032,
+     "ci": null
+    }
+   },
+   "Stauroderus scalaris": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 4.0,
+    "train_n": 51,
+    "train_outings": 24,
+    "train_spread": 12.5,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.23,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.812,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.77,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.188,
+     "ci": null
+    }
+   },
+   "Stenobothrus lineatus": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 10.0,
+    "train_n": 37,
+    "train_outings": 22,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.765,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.075,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.584,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.31,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.819,
+     "ci": null
+    }
+   },
+   "Stenobothrus stigmaticus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 22,
+    "train_outings": 9,
+    "train_spread": 5.9,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.123,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.052,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 6.886,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.929,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.763,
+     "ci": null
+    }
+   },
+   "Steropleurus andalusius": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 0.0,
+    "train_n": 26,
+    "train_outings": 13,
+    "train_spread": 20.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.892,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.711,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.47,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.819,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.578,
+     "ci": null
+    }
+   },
+   "Stethophyma grossum": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 5.0,
+    "train_n": 5,
+    "train_outings": 3,
+    "train_spread": 3.58,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.05,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.274,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.778,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.224,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.728,
+     "ci": null
+    }
+   },
+   "Svercus palmetorum": {
+    "n": 27,
+    "recordists": 2,
+    "poveda_share": 0.852,
+    "val_range": 14.0,
+    "train_n": 63,
+    "train_outings": 24,
+    "train_spread": 12.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.488,
+     "ci": [
+      2.108,
+      4.902
+     ]
+    },
+    "v3 mae": {
+     "value": 3.087,
+     "ci": [
+      3.056,
+      3.27
+     ]
+    },
+    "T0 mae": {
+     "value": 3.188,
+     "ci": [
+      2.949,
+      3.23
+     ]
+    },
+    "v3 - B1": {
+     "value": -1.4,
+     "ci": [
+      -1.846,
+      1.162
+     ]
+    },
+    "T0 - B1": {
+     "value": -1.3,
+     "ci": [
+      -1.672,
+      0.841
+     ]
+    }
+   },
+   "Tessellana tessellata": {
+    "n": 10,
+    "recordists": 2,
+    "poveda_share": 0.6,
+    "val_range": 2.0,
+    "train_n": 47,
+    "train_outings": 37,
+    "train_spread": 16.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.179,
+     "ci": [
+      3.045,
+      3.379
+     ]
+    },
+    "v3 mae": {
+     "value": 4.525,
+     "ci": [
+      3.313,
+      5.333
+     ]
+    },
+    "T0 mae": {
+     "value": 5.358,
+     "ci": [
+      4.71,
+      6.33
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.346,
+     "ci": [
+      -0.065,
+      2.287
+     ]
+    },
+    "T0 - B1": {
+     "value": 2.179,
+     "ci": [
+      1.664,
+      2.951
+     ]
+    }
+   },
+   "Tettigonia cantans": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 10.0,
+    "train_n": 104,
+    "train_outings": 50,
+    "train_spread": 10.7,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.577,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.088,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.548,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.489,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -3.029,
+     "ci": null
+    }
+   },
+   "Tettigonia viridissima": {
+    "n": 31,
+    "recordists": 10,
+    "poveda_share": 0.677,
+    "val_range": 19.0,
+    "train_n": 125,
+    "train_outings": 71,
+    "train_spread": 16.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.717,
+     "ci": [
+      2.988,
+      6.892
+     ]
+    },
+    "v3 mae": {
+     "value": 3.045,
+     "ci": [
+      2.436,
+      5.505
+     ]
+    },
+    "T0 mae": {
+     "value": 3.695,
+     "ci": [
+      2.863,
+      7.477
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.671,
+     "ci": [
+      -2.151,
+      -0.324
+     ]
+    },
+    "v3 slope": {
+     "value": 0.337,
+     "ci": [
+      0.172,
+      0.505
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.022,
+     "ci": [
+      -1.359,
+      0.827
+     ]
+    },
+    "T0 slope": {
+     "value": 0.228,
+     "ci": [
+      -0.026,
+      0.486
+     ]
+    }
+   },
+   "Thyreonotus bidens": {
+    "n": 14,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 17.0,
+    "train_n": 16,
+    "train_outings": 7,
+    "train_spread": 8.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.821,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.596,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.374,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.775,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.552,
+     "ci": null
+    }
+   },
+   "Thyreonotus corsicus": {
+    "n": 11,
+    "recordists": 1,
+    "poveda_share": 1.0,
+    "val_range": 11.0,
+    "train_n": 48,
+    "train_outings": 27,
+    "train_spread": 13.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.996,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 5.364,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 6.204,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.368,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.207,
+     "ci": null
+    }
+   },
+   "Tylopsis lilifolia": {
+    "n": 5,
+    "recordists": 2,
+    "poveda_share": 0.8,
+    "val_range": 2.0,
+    "train_n": 22,
+    "train_outings": 17,
+    "train_spread": 20.3,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.377,
+     "ci": [
+      3.777,
+      5.777
+     ]
+    },
+    "v3 mae": {
+     "value": 4.541,
+     "ci": [
+      3.6,
+      4.777
+     ]
+    },
+    "T0 mae": {
+     "value": 4.755,
+     "ci": [
+      2.797,
+      5.245
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.836,
+     "ci": [
+      -1.001,
+      -0.177
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.622,
+     "ci": [
+      -0.98,
+      -0.532
+     ]
+    }
+   },
+   "Uromenus rugosicollis": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 113,
+    "train_outings": 44,
+    "train_spread": 19.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.492,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.314,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 8.005,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.178,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.487,
+     "ci": null
+    }
+   },
+   "Velarifictorus micado": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 5.0,
+    "train_n": 13,
+    "train_outings": 10,
+    "train_spread": 9.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.333,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.897,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.555,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.563,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.221,
+     "ci": null
+    }
+   }
+  },
+  "without Poveda": {
+   "Acheta domesticus": {
+    "n": 8,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 4.963,
+    "train_n": 24,
+    "train_outings": 9,
+    "train_spread": 17.7,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.509,
+     "ci": [
+      2.083,
+      6.651
+     ]
+    },
+    "v3 mae": {
+     "value": 4.551,
+     "ci": [
+      3.775,
+      4.81
+     ]
+    },
+    "T0 mae": {
+     "value": 4.857,
+     "ci": [
+      3.55,
+      5.293
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.958,
+     "ci": [
+      -1.842,
+      1.692
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.652,
+     "ci": [
+      -1.358,
+      1.467
+     ]
+    }
+   },
+   "Anonconotus alpinus": {
+    "n": 4,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 15,
+    "train_outings": 7,
+    "train_spread": 9.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.8,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.454,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.957,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.346,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.843,
+     "ci": null
+    }
+   },
+   "Antaxius hispanicus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 32,
+    "train_outings": 14,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.594,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.887,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.34,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.707,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -5.254,
+     "ci": null
+    }
+   },
+   "Bicolorana bicolor": {
+    "n": 9,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 76,
+    "train_outings": 35,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 2.946,
+     "ci": [
+      1.514,
+      9.514
+     ]
+    },
+    "v3 mae": {
+     "value": 5.087,
+     "ci": [
+      1.149,
+      12.518
+     ]
+    },
+    "T0 mae": {
+     "value": 4.37,
+     "ci": [
+      3.698,
+      9.061
+     ]
+    },
+    "v3 - B1": {
+     "value": 2.141,
+     "ci": [
+      -0.365,
+      3.004
+     ]
+    },
+    "v3 slope": {
+     "value": -0.274,
+     "ci": [
+      -0.92,
+      -0.228
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.424,
+     "ci": [
+      -0.454,
+      2.871
+     ]
+    },
+    "T0 slope": {
+     "value": -0.006,
+     "ci": [
+      -0.681,
+      0.171
+     ]
+    }
+   },
+   "Chorthippus apicalis": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 9,
+    "train_outings": 6,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.667,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.055,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.503,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.612,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.164,
+     "ci": null
+    }
+   },
+   "Chorthippus biguttulus": {
+    "n": 23,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 221,
+    "train_outings": 81,
+    "train_spread": 9.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 1.843,
+     "ci": [
+      0.419,
+      5.797
+     ]
+    },
+    "v3 mae": {
+     "value": 2.934,
+     "ci": [
+      2.241,
+      3.596
+     ]
+    },
+    "T0 mae": {
+     "value": 3.256,
+     "ci": [
+      1.862,
+      4.6
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.091,
+     "ci": [
+      -2.517,
+      1.822
+     ]
+    },
+    "v3 slope": {
+     "value": -0.236,
+     "ci": [
+      -0.269,
+      2.095
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.413,
+     "ci": [
+      -1.992,
+      1.692
+     ]
+    },
+    "T0 slope": {
+     "value": -0.215,
+     "ci": [
+      -0.261,
+      2.127
+     ]
+    }
+   },
+   "Chorthippus binotatus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 23,
+    "train_outings": 12,
+    "train_spread": 6.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.783,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 7.699,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 7.843,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 5.916,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 6.06,
+     "ci": null
+    }
+   },
+   "Chorthippus brunneus": {
+    "n": 7,
+    "recordists": 6,
+    "poveda_share": 0.0,
+    "val_range": 11.3,
+    "train_n": 96,
+    "train_outings": 53,
+    "train_spread": 7.5,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.769,
+     "ci": [
+      1.433,
+      4.296
+     ]
+    },
+    "v3 mae": {
+     "value": 3.363,
+     "ci": [
+      1.873,
+      5.061
+     ]
+    },
+    "T0 mae": {
+     "value": 3.178,
+     "ci": [
+      1.613,
+      5.148
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.594,
+     "ci": [
+      -0.102,
+      1.516
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.409,
+     "ci": [
+      -0.025,
+      0.932
+     ]
+    }
+   },
+   "Chorthippus dorsatus": {
+    "n": 6,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 17.0,
+    "train_n": 21,
+    "train_outings": 16,
+    "train_spread": 7.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.5,
+     "ci": [
+      2.405,
+      8.5
+     ]
+    },
+    "v3 mae": {
+     "value": 5.829,
+     "ci": [
+      3.002,
+      7.193
+     ]
+    },
+    "T0 mae": {
+     "value": 6.584,
+     "ci": [
+      2.982,
+      8.32
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.671,
+     "ci": [
+      -1.307,
+      0.609
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.084,
+     "ci": [
+      -0.18,
+      0.837
+     ]
+    }
+   },
+   "Chorthippus jacobsi": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 2.0,
+    "train_n": 37,
+    "train_outings": 17,
+    "train_spread": 8.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.022,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.837,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 7.66,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.815,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.639,
+     "ci": null
+    }
+   },
+   "Chorthippus mollis": {
+    "n": 5,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 1.0,
+    "train_n": 169,
+    "train_outings": 72,
+    "train_spread": 4.92,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.567,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.771,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.198,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.205,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.632,
+     "ci": null
+    }
+   },
+   "Chorthippus vagans": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 2.0,
+    "train_n": 40,
+    "train_outings": 26,
+    "train_spread": 7.05,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.14,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.642,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.871,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.502,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.731,
+     "ci": null
+    }
+   },
+   "Chrysochraon dispar": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 25,
+    "train_outings": 13,
+    "train_spread": 14.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.364,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 5.925,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.869,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 3.561,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.505,
+     "ci": null
+    }
+   },
+   "Conocephalus conocephalus": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.0,
+    "train_n": 38,
+    "train_outings": 14,
+    "train_spread": 12.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.447,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.852,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.965,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.596,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -4.482,
+     "ci": null
+    }
+   },
+   "Conocephalus dorsalis": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 43,
+    "train_outings": 19,
+    "train_spread": 9.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 9.605,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.91,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.74,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.695,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -6.864,
+     "ci": null
+    }
+   },
+   "Conocephalus fuscus": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 69,
+    "train_outings": 39,
+    "train_spread": 11.86,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.825,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 5.09,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.689,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.265,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.136,
+     "ci": null
+    }
+   },
+   "Ctenodecticus bolivari": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 20,
+    "train_outings": 7,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.105,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.885,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.605,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 3.385,
+     "ci": null
+    }
+   },
+   "Decticus albifrons": {
+    "n": 5,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 8.0,
+    "train_n": 109,
+    "train_outings": 38,
+    "train_spread": 12.84,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.027,
+     "ci": [
+      1.622,
+      6.378
+     ]
+    },
+    "v3 mae": {
+     "value": 1.868,
+     "ci": [
+      0.005,
+      2.717
+     ]
+    },
+    "T0 mae": {
+     "value": 2.104,
+     "ci": [
+      0.829,
+      3.208
+     ]
+    },
+    "v3 - B1": {
+     "value": -3.159,
+     "ci": [
+      -4.373,
+      -0.439
+     ]
+    },
+    "T0 - B1": {
+     "value": -2.923,
+     "ci": [
+      -4.217,
+      -0.793
+     ]
+    }
+   },
+   "Decticus verrucivorus": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 109,
+    "train_outings": 49,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.449,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.13,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.449,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.13,
+     "ci": null
+    }
+   },
+   "Ducetia japonica": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 18,
+    "train_outings": 11,
+    "train_spread": 7.3,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.944,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.909,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.853,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.035,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.091,
+     "ci": null
+    }
+   },
+   "Ephippiger persicarius": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 15,
+    "train_outings": 14,
+    "train_spread": 15.2,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 7.933,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.03,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.126,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -5.903,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -5.808,
+     "ci": null
+    }
+   },
+   "Euchorthippus declivus": {
+    "n": 5,
+    "recordists": 4,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 21,
+    "train_outings": 14,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.779,
+     "ci": [
+      1.368,
+      4.895
+     ]
+    },
+    "v3 mae": {
+     "value": 2.816,
+     "ci": [
+      1.625,
+      4.212
+     ]
+    },
+    "T0 mae": {
+     "value": 3.886,
+     "ci": [
+      2.221,
+      6.382
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.037,
+     "ci": [
+      -1.926,
+      1.345
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.107,
+     "ci": [
+      0.632,
+      1.896
+     ]
+    }
+   },
+   "Euchorthippus elegantulus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 7,
+    "train_outings": 5,
+    "train_spread": 15.04,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.871,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.026,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 4.274,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -5.846,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -2.598,
+     "ci": null
+    }
+   },
+   "Eugryllodes pipiens": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 44,
+    "train_outings": 16,
+    "train_spread": 7.7,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.773,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.718,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.48,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.055,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -2.293,
+     "ci": null
+    }
+   },
+   "Eumodicogryllus bordigalensis": {
+    "n": 7,
+    "recordists": 6,
+    "poveda_share": 0.0,
+    "val_range": 10.0,
+    "train_n": 68,
+    "train_outings": 42,
+    "train_spread": 17.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.672,
+     "ci": [
+      1.127,
+      4.301
+     ]
+    },
+    "v3 mae": {
+     "value": 2.449,
+     "ci": [
+      0.781,
+      3.87
+     ]
+    },
+    "T0 mae": {
+     "value": 3.182,
+     "ci": [
+      1.776,
+      4.327
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.223,
+     "ci": [
+      -2.026,
+      1.084
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.51,
+     "ci": [
+      -0.053,
+      1.136
+     ]
+    }
+   },
+   "Eupholidoptera chabrieri": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 19,
+    "train_outings": 12,
+    "train_spread": 6.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 7.105,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.077,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.066,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.028,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -4.04,
+     "ci": null
+    }
+   },
+   "Eupholidoptera schmidti": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 57,
+    "train_outings": 15,
+    "train_spread": 7.62,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.726,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.26,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.086,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.467,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.359,
+     "ci": null
+    }
+   },
+   "Euthystira brachyptera": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 19,
+    "train_outings": 12,
+    "train_spread": 14.9,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.426,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 9.309,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 8.757,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 4.883,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 4.331,
+     "ci": null
+    }
+   },
+   "Gomphocerippus rufus": {
+    "n": 6,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 6.0,
+    "train_n": 25,
+    "train_outings": 11,
+    "train_spread": 2.84,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.0,
+     "ci": [
+      1.428,
+      3.144
+     ]
+    },
+    "v3 mae": {
+     "value": 1.961,
+     "ci": [
+      1.883,
+      2.115
+     ]
+    },
+    "T0 mae": {
+     "value": 2.732,
+     "ci": [
+      2.584,
+      2.806
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.039,
+     "ci": [
+      -1.029,
+      0.455
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.732,
+     "ci": [
+      -0.56,
+      1.378
+     ]
+    }
+   },
+   "Gomphocerus sibiricus": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 26,
+    "train_outings": 15,
+    "train_spread": 10.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 7.472,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.313,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 2.972,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.813,
+     "ci": null
+    }
+   },
+   "Gryllodes sigillatus": {
+    "n": 11,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.115,
+    "train_n": 9,
+    "train_outings": 6,
+    "train_spread": 5.76,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.038,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.952,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.249,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.086,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.789,
+     "ci": null
+    }
+   },
+   "Gryllotalpa gryllotalpa": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.0,
+    "train_n": 67,
+    "train_outings": 25,
+    "train_spread": 10.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.366,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.418,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.334,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.053,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.968,
+     "ci": null
+    }
+   },
+   "Gryllus bimaculatus": {
+    "n": 8,
+    "recordists": 5,
+    "poveda_share": 0.0,
+    "val_range": 14.268,
+    "train_n": 84,
+    "train_outings": 50,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 5.902,
+     "ci": [
+      2.745,
+      9.792
+     ]
+    },
+    "v3 mae": {
+     "value": 3.246,
+     "ci": [
+      1.027,
+      6.008
+     ]
+    },
+    "T0 mae": {
+     "value": 4.228,
+     "ci": [
+      1.758,
+      7.201
+     ]
+    },
+    "v3 - B1": {
+     "value": -2.656,
+     "ci": [
+      -4.553,
+      -0.285
+     ]
+    },
+    "v3 slope": {
+     "value": 0.191,
+     "ci": [
+      -0.261,
+      0.803
+     ]
+    },
+    "T0 - B1": {
+     "value": -1.674,
+     "ci": [
+      -3.457,
+      0.481
+     ]
+    },
+    "T0 slope": {
+     "value": 0.067,
+     "ci": [
+      -0.359,
+      0.75
+     ]
+    }
+   },
+   "Gryllus campestris": {
+    "n": 14,
+    "recordists": 7,
+    "poveda_share": 0.0,
+    "val_range": 11.0,
+    "train_n": 178,
+    "train_outings": 81,
+    "train_spread": 14.6,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 2.327,
+     "ci": [
+      1.431,
+      4.567
+     ]
+    },
+    "v3 mae": {
+     "value": 3.55,
+     "ci": [
+      2.475,
+      5.317
+     ]
+    },
+    "T0 mae": {
+     "value": 3.641,
+     "ci": [
+      2.48,
+      5.55
+     ]
+    },
+    "v3 - B1": {
+     "value": 1.223,
+     "ci": [
+      -0.387,
+      2.379
+     ]
+    },
+    "v3 slope": {
+     "value": -0.131,
+     "ci": [
+      -0.906,
+      0.751
+     ]
+    },
+    "T0 - B1": {
+     "value": 1.314,
+     "ci": [
+      -0.261,
+      2.601
+     ]
+    },
+    "T0 slope": {
+     "value": -0.212,
+     "ci": [
+      -1.354,
+      0.592
+     ]
+    }
+   },
+   "Isophya modestior": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 77,
+    "train_outings": 34,
+    "train_spread": 7.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.188,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.505,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.268,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.317,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 2.08,
+     "ci": null
+    }
+   },
+   "Leptophyes punctatissima": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 73,
+    "train_outings": 26,
+    "train_spread": 19.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.758,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.746,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.09,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.988,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.668,
+     "ci": null
+    }
+   },
+   "Loxoblemmus equestris": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 12,
+    "train_outings": 8,
+    "train_spread": 7.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.187,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.737,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.813,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.263,
+     "ci": null
+    }
+   },
+   "Metrioptera brachyptera": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 16.0,
+    "train_n": 61,
+    "train_outings": 28,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 9.414,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 8.214,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.414,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.214,
+     "ci": null
+    }
+   },
+   "Metrioptera saussuriana": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 121,
+    "train_outings": 28,
+    "train_spread": 14.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.562,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.792,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 0.564,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.23,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.998,
+     "ci": null
+    }
+   },
+   "Myrmeleotettix maculatus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 43,
+    "train_outings": 22,
+    "train_spread": 7.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.053,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.029,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.372,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.976,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.318,
+     "ci": null
+    }
+   },
+   "Nemobius sylvestris": {
+    "n": 5,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 3.0,
+    "train_n": 51,
+    "train_outings": 26,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.739,
+     "ci": [
+      1.139,
+      3.139
+     ]
+    },
+    "v3 mae": {
+     "value": 2.343,
+     "ci": [
+      1.19,
+      2.675
+     ]
+    },
+    "T0 mae": {
+     "value": 3.363,
+     "ci": [
+      1.906,
+      4.132
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.396,
+     "ci": [
+      -1.95,
+      1.361
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.624,
+     "ci": [
+      -0.626,
+      0.993
+     ]
+    }
+   },
+   "Neocallicrania selligera": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 11.0,
+    "train_n": 18,
+    "train_outings": 8,
+    "train_spread": 12.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.278,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.78,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.192,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.497,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -3.086,
+     "ci": null
+    }
+   },
+   "Oecanthus dulcisonans": {
+    "n": 9,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 4.0,
+    "train_n": 55,
+    "train_outings": 34,
+    "train_spread": 10.32,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.527,
+     "ci": [
+      3.146,
+      4.86
+     ]
+    },
+    "v3 mae": {
+     "value": 1.913,
+     "ci": [
+      1.45,
+      3.535
+     ]
+    },
+    "T0 mae": {
+     "value": 2.761,
+     "ci": [
+      2.645,
+      3.167
+     ]
+    },
+    "v3 - B1": {
+     "value": -1.613,
+     "ci": [
+      -1.696,
+      -1.325
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.766,
+     "ci": [
+      -1.693,
+      -0.5
+     ]
+    }
+   },
+   "Oecanthus pellucens": {
+    "n": 23,
+    "recordists": 10,
+    "poveda_share": 0.0,
+    "val_range": 13.0,
+    "train_n": 90,
+    "train_outings": 58,
+    "train_spread": 11.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 2.166,
+     "ci": [
+      1.697,
+      3.417
+     ]
+    },
+    "v3 mae": {
+     "value": 2.657,
+     "ci": [
+      1.196,
+      3.355
+     ]
+    },
+    "T0 mae": {
+     "value": 2.738,
+     "ci": [
+      0.829,
+      3.702
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.491,
+     "ci": [
+      -1.47,
+      1.437
+     ]
+    },
+    "v3 slope": {
+     "value": 0.974,
+     "ci": [
+      0.426,
+      1.418
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.572,
+     "ci": [
+      -1.711,
+      1.731
+     ]
+    },
+    "T0 slope": {
+     "value": 0.849,
+     "ci": [
+      0.26,
+      1.389
+     ]
+    }
+   },
+   "Omocestus rufipes": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 1.0,
+    "train_n": 31,
+    "train_outings": 16,
+    "train_spread": 6.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.032,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.466,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.788,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.434,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.755,
+     "ci": null
+    }
+   },
+   "Omocestus viridulus": {
+    "n": 3,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 45,
+    "train_outings": 20,
+    "train_spread": 14.02,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.956,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.475,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.638,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.48,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.683,
+     "ci": null
+    }
+   },
+   "Phaneroptera nana": {
+    "n": 12,
+    "recordists": 6,
+    "poveda_share": 0.0,
+    "val_range": 17.0,
+    "train_n": 224,
+    "train_outings": 101,
+    "train_spread": 8.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 4.158,
+     "ci": [
+      3.126,
+      5.52
+     ]
+    },
+    "v3 mae": {
+     "value": 3.484,
+     "ci": [
+      2.075,
+      5.882
+     ]
+    },
+    "T0 mae": {
+     "value": 3.787,
+     "ci": [
+      2.664,
+      6.084
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.674,
+     "ci": [
+      -2.281,
+      1.928
+     ]
+    },
+    "v3 slope": {
+     "value": 0.233,
+     "ci": [
+      -0.17,
+      0.463
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.371,
+     "ci": [
+      -1.865,
+      2.793
+     ]
+    },
+    "T0 slope": {
+     "value": 0.251,
+     "ci": [
+      -0.407,
+      0.544
+     ]
+    }
+   },
+   "Pholidoptera femorata": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 106,
+    "train_outings": 52,
+    "train_spread": 16.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.51,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.911,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.189,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.6,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.321,
+     "ci": null
+    }
+   },
+   "Platycleis affinis": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 78,
+    "train_outings": 47,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.5,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.165,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.788,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.335,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -2.712,
+     "ci": null
+    }
+   },
+   "Platycleis albopunctata": {
+    "n": 10,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 19.0,
+    "train_n": 154,
+    "train_outings": 89,
+    "train_spread": 14.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.356,
+     "ci": [
+      1.82,
+      10.781
+     ]
+    },
+    "v3 mae": {
+     "value": 3.89,
+     "ci": [
+      2.856,
+      12.972
+     ]
+    },
+    "T0 mae": {
+     "value": 3.815,
+     "ci": [
+      1.388,
+      13.032
+     ]
+    },
+    "v3 - B1": {
+     "value": 0.534,
+     "ci": [
+      -5.141,
+      2.191
+     ]
+    },
+    "v3 slope": {
+     "value": 0.043,
+     "ci": [
+      -0.395,
+      0.31
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.459,
+     "ci": [
+      -6.832,
+      2.252
+     ]
+    },
+    "T0 slope": {
+     "value": 0.142,
+     "ci": [
+      -0.194,
+      0.486
+     ]
+    }
+   },
+   "Platycleis grisea": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 42,
+    "train_outings": 24,
+    "train_spread": 13.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 4.536,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.008,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.936,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.528,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -1.6,
+     "ci": null
+    }
+   },
+   "Platycleis intermedia": {
+    "n": 11,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 14.0,
+    "train_n": 65,
+    "train_outings": 43,
+    "train_spread": 11.6,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 5.648,
+     "ci": [
+      3.738,
+      11.238
+     ]
+    },
+    "v3 mae": {
+     "value": 3.329,
+     "ci": [
+      2.091,
+      6.861
+     ]
+    },
+    "T0 mae": {
+     "value": 2.732,
+     "ci": [
+      1.94,
+      6.085
+     ]
+    },
+    "v3 - B1": {
+     "value": -2.318,
+     "ci": [
+      -4.378,
+      -1.648
+     ]
+    },
+    "v3 slope": {
+     "value": 0.336,
+     "ci": [
+      -0.431,
+      0.336
+     ]
+    },
+    "T0 - B1": {
+     "value": -2.916,
+     "ci": [
+      -5.153,
+      -1.381
+     ]
+    },
+    "T0 slope": {
+     "value": 0.272,
+     "ci": [
+      -2.068,
+      0.33
+     ]
+    }
+   },
+   "Platycleis sabulosa": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 2.0,
+    "train_n": 62,
+    "train_outings": 32,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.065,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.852,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.503,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.787,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.438,
+     "ci": null
+    }
+   },
+   "Poecilimon ornatus": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 1.0,
+    "train_n": 22,
+    "train_outings": 13,
+    "train_spread": 10.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.009,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.857,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.255,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.848,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.246,
+     "ci": null
+    }
+   },
+   "Poecilimon superbus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 1,
+    "train_outings": 1,
+    "train_spread": 0.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.041,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.272,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.041,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.272,
+     "ci": null
+    }
+   },
+   "Polionemobius taprobanense": {
+    "n": 26,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 3.016,
+    "train_n": 11,
+    "train_outings": 8,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.16,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.171,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.188,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -1.989,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.028,
+     "ci": null
+    }
+   },
+   "Pseudochorthippus parallelus": {
+    "n": 14,
+    "recordists": 7,
+    "poveda_share": 0.0,
+    "val_range": 20.0,
+    "train_n": 78,
+    "train_outings": 43,
+    "train_spread": 16.33,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 3.492,
+     "ci": [
+      2.235,
+      6.571
+     ]
+    },
+    "v3 mae": {
+     "value": 2.958,
+     "ci": [
+      1.566,
+      5.325
+     ]
+    },
+    "T0 mae": {
+     "value": 2.606,
+     "ci": [
+      1.721,
+      4.564
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.534,
+     "ci": [
+      -1.862,
+      0.366
+     ]
+    },
+    "v3 slope": {
+     "value": 0.253,
+     "ci": [
+      -0.076,
+      1.395
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.886,
+     "ci": [
+      -2.147,
+      -0.128
+     ]
+    },
+    "T0 slope": {
+     "value": 0.493,
+     "ci": [
+      0.159,
+      1.623
+     ]
+    }
+   },
+   "Pteronemobius heydenii": {
+    "n": 5,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 132,
+    "train_outings": 45,
+    "train_spread": 18.2,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.746,
+     "ci": [
+      2.243,
+      4.243
+     ]
+    },
+    "v3 mae": {
+     "value": 2.24,
+     "ci": [
+      2.154,
+      2.377
+     ]
+    },
+    "T0 mae": {
+     "value": 3.743,
+     "ci": [
+      2.691,
+      7.572
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.505,
+     "ci": [
+      -2.089,
+      -0.019
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.997,
+     "ci": [
+      -0.066,
+      3.328
+     ]
+    }
+   },
+   "Pterophylla camellifolia": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 19,
+    "train_outings": 11,
+    "train_spread": 7.644,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.466,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.969,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.112,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.497,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -3.354,
+     "ci": null
+    }
+   },
+   "Rhacocleis annulata": {
+    "n": 4,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 7.0,
+    "train_n": 50,
+    "train_outings": 26,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.656,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.87,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.741,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -7.786,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -6.915,
+     "ci": null
+    }
+   },
+   "Roeseliana azami": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 89,
+    "train_outings": 44,
+    "train_spread": 10.2,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.944,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 0.211,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.485,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.732,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.541,
+     "ci": null
+    }
+   },
+   "Roeseliana roeselii": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 106,
+    "train_outings": 55,
+    "train_spread": 17.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.901,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.418,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.229,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.517,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.328,
+     "ci": null
+    }
+   },
+   "Ruspolia nitidula": {
+    "n": 9,
+    "recordists": 6,
+    "poveda_share": 0.0,
+    "val_range": 9.0,
+    "train_n": 46,
+    "train_outings": 35,
+    "train_spread": 12.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 2.889,
+     "ci": [
+      1.667,
+      4.167
+     ]
+    },
+    "v3 mae": {
+     "value": 2.837,
+     "ci": [
+      1.59,
+      3.537
+     ]
+    },
+    "T0 mae": {
+     "value": 2.908,
+     "ci": [
+      1.153,
+      3.922
+     ]
+    },
+    "v3 - B1": {
+     "value": -0.052,
+     "ci": [
+      -1.981,
+      1.282
+     ]
+    },
+    "v3 slope": {
+     "value": 0.212,
+     "ci": [
+      -0.416,
+      0.455
+     ]
+    },
+    "T0 - B1": {
+     "value": 0.019,
+     "ci": [
+      -2.103,
+      1.037
+     ]
+    },
+    "T0 slope": {
+     "value": 0.309,
+     "ci": [
+      0.014,
+      0.888
+     ]
+    }
+   },
+   "Saga hellenica": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 88,
+    "train_outings": 11,
+    "train_spread": 9.19,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 0.918,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 10.086,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 9.765,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 9.168,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 8.847,
+     "ci": null
+    }
+   },
+   "Sepiana sepium": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 64,
+    "train_outings": 37,
+    "train_spread": 14.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 1.809,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.154,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.841,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.655,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.032,
+     "ci": null
+    }
+   },
+   "Stauroderus scalaris": {
+    "n": 2,
+    "recordists": 2,
+    "poveda_share": 0.0,
+    "val_range": 4.0,
+    "train_n": 51,
+    "train_outings": 24,
+    "train_spread": 12.5,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.0,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 1.23,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 1.812,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.77,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.188,
+     "ci": null
+    }
+   },
+   "Stenobothrus lineatus": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 10.0,
+    "train_n": 37,
+    "train_outings": 22,
+    "train_spread": 11.0,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.765,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 4.075,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 5.584,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.31,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.819,
+     "ci": null
+    }
+   },
+   "Stenobothrus stigmaticus": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 22,
+    "train_outings": 9,
+    "train_spread": 5.9,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 5.123,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.052,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 6.886,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.929,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.763,
+     "ci": null
+    }
+   },
+   "Stethophyma grossum": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 5.0,
+    "train_n": 5,
+    "train_outings": 3,
+    "train_spread": 3.58,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.05,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.274,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.778,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.224,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.728,
+     "ci": null
+    }
+   },
+   "Svercus palmetorum": {
+    "n": 4,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 4.0,
+    "train_n": 63,
+    "train_outings": 24,
+    "train_spread": 12.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.108,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.27,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.949,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 1.162,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 0.841,
+     "ci": null
+    }
+   },
+   "Tessellana tessellata": {
+    "n": 4,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 47,
+    "train_outings": 37,
+    "train_spread": 16.4,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.379,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.313,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 6.33,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.065,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 2.951,
+     "ci": null
+    }
+   },
+   "Tettigonia cantans": {
+    "n": 4,
+    "recordists": 3,
+    "poveda_share": 0.0,
+    "val_range": 10.0,
+    "train_n": 104,
+    "train_outings": 50,
+    "train_spread": 10.7,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 6.577,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.088,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.548,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -3.489,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -3.029,
+     "ci": null
+    }
+   },
+   "Tettigonia viridissima": {
+    "n": 10,
+    "recordists": 9,
+    "poveda_share": 0.0,
+    "val_range": 19.0,
+    "train_n": 125,
+    "train_outings": 71,
+    "train_spread": 16.0,
+    "slope_eligible": true,
+    "B1 mae": {
+     "value": 5.427,
+     "ci": [
+      3.298,
+      7.454
+     ]
+    },
+    "v3 mae": {
+     "value": 4.095,
+     "ci": [
+      2.247,
+      5.977
+     ]
+    },
+    "T0 mae": {
+     "value": 5.235,
+     "ci": [
+      2.682,
+      8.152
+     ]
+    },
+    "v3 - B1": {
+     "value": -1.332,
+     "ci": [
+      -2.636,
+      -0.171
+     ]
+    },
+    "v3 slope": {
+     "value": 0.313,
+     "ci": [
+      0.069,
+      0.552
+     ]
+    },
+    "T0 - B1": {
+     "value": -0.192,
+     "ci": [
+      -1.838,
+      1.196
+     ]
+    },
+    "T0 slope": {
+     "value": 0.114,
+     "ci": [
+      -0.128,
+      0.555
+     ]
+    }
+   },
+   "Tylopsis lilifolia": {
+    "n": 1,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 22,
+    "train_outings": 17,
+    "train_spread": 20.3,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 3.777,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 3.6,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 2.797,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -0.177,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.98,
+     "ci": null
+    }
+   },
+   "Uromenus rugosicollis": {
+    "n": 2,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 0.0,
+    "train_n": 113,
+    "train_outings": 44,
+    "train_spread": 19.8,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 8.492,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 6.314,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 8.005,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": -2.178,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": -0.487,
+     "ci": null
+    }
+   },
+   "Velarifictorus micado": {
+    "n": 3,
+    "recordists": 1,
+    "poveda_share": 0.0,
+    "val_range": 5.0,
+    "train_n": 13,
+    "train_outings": 10,
+    "train_spread": 9.6,
+    "slope_eligible": false,
+    "B1 mae": {
+     "value": 2.333,
+     "ci": null
+    },
+    "v3 mae": {
+     "value": 2.897,
+     "ci": null
+    },
+    "T0 mae": {
+     "value": 3.555,
+     "ci": null
+    },
+    "v3 - B1": {
+     "value": 0.563,
+     "ci": null
+    },
+    "T0 - B1": {
+     "value": 1.221,
+     "ci": null
+    }
+   }
+  }
+ },
+ "slopes": {
+  "all": {
+   "eligible": 19,
+   "sign_agrees_across_seeds": 19,
+   "positive_both": 13,
+   "range_above_zero": {
+    "v3": 3,
+    "T0": 3
+   },
+   "range_below_zero": {
+    "v3": 1,
+    "T0": 0
+   }
+  },
+  "without Poveda": {
+   "eligible": 11,
+   "sign_agrees_across_seeds": 11,
+   "positive_both": 8,
+   "range_above_zero": {
+    "v3": 2,
+    "T0": 3
+   },
+   "range_below_zero": {
+    "v3": 1,
+    "T0": 0
+   }
+  }
+ },
+ "skill": {
+  "all": {
+   "species_with_range": 30,
+   "v3 better than B1 (range below 0)": 7,
+   "v3 worse than B1 (range above 0)": 1,
+   "T0 better than B1 (range below 0)": 6,
+   "T0 worse than B1 (range above 0)": 5,
+   "sign of (model - B1) agrees across seeds": 27
+  },
+  "without Poveda": {
+   "species_with_range": 21,
+   "v3 better than B1 (range below 0)": 6,
+   "v3 worse than B1 (range above 0)": 0,
+   "T0 better than B1 (range below 0)": 4,
+   "T0 worse than B1 (range above 0)": 1,
+   "sign of (model - B1) agrees across seeds": 15
+  }
+ },
+ "coverage": {
+  "all": {
+   "counts": {
+    "inside": 584,
+    "outside": 210,
+    "recordists inside": 52,
+    "recordists outside": 22,
+    "outside by up to 2 C": 120,
+    "outside by 2-4 C": 51,
+    "outside by over 4 C": 39,
+    "spread tertile 1": {
+     "recordings": 217,
+     "species": 30
+    },
+    "outings tertile 1": {
+     "recordings": 231,
+     "species": 29
+    },
+    "spread tertile 2": {
+     "recordings": 327,
+     "species": 30
+    },
+    "outings tertile 2": {
+     "recordings": 178,
+     "species": 30
+    },
+    "spread tertile 3": {
+     "recordings": 250,
+     "species": 31
+    },
+    "outings tertile 3": {
+     "recordings": 385,
+     "species": 32
+    }
+   },
+   "spread_tertile_cuts_c": [
+    10.0,
+    12.5
+   ],
+   "outing_tertile_cuts": [
+    13.0,
+    28.0
+   ],
+   "values": {
+    "v3 inside": {
+     "value": 0.087,
+     "ci": [
+      -0.456,
+      0.672
+     ]
+    },
+    "v3 outside": {
+     "value": -2.296,
+     "ci": [
+      -3.092,
+      -1.544
+     ]
+    },
+    "v3 outside - inside": {
+     "value": -2.383,
+     "ci": [
+      -3.346,
+      -1.479
+     ]
+    },
+    "v3 outside by up to 2 C": {
+     "value": -2.234,
+     "ci": [
+      -3.172,
+      -1.295
+     ]
+    },
+    "v3 outside by 2-4 C": {
+     "value": -1.196,
+     "ci": [
+      -3.65,
+      1.004
+     ]
+    },
+    "v3 outside by over 4 C": {
+     "value": -2.96,
+     "ci": [
+      -3.974,
+      -1.881
+     ]
+    },
+    "v3 outings tertile 1": {
+     "value": -0.011,
+     "ci": [
+      -1.63,
+      1.898
+     ]
+    },
+    "v3 outings tertile 2": {
+     "value": -0.317,
+     "ci": [
+      -0.971,
+      0.314
+     ]
+    },
+    "v3 outings tertile 3": {
+     "value": -0.501,
+     "ci": [
+      -1.168,
+      0.094
+     ]
+    },
+    "T0 inside": {
+     "value": 0.248,
+     "ci": [
+      -0.297,
+      0.805
+     ]
+    },
+    "T0 outside": {
+     "value": -2.054,
+     "ci": [
+      -3.15,
+      -0.928
+     ]
+    },
+    "T0 outside - inside": {
+     "value": -2.302,
+     "ci": [
+      -3.605,
+      -1.048
+     ]
+    },
+    "T0 outside by up to 2 C": {
+     "value": -1.499,
+     "ci": [
+      -2.672,
+      -0.344
+     ]
+    },
+    "T0 outside by 2-4 C": {
+     "value": -0.901,
+     "ci": [
+      -3.944,
+      1.888
+     ]
+    },
+    "T0 outside by over 4 C": {
+     "value": -4.129,
+     "ci": [
+      -5.41,
+      -2.765
+     ]
+    },
+    "T0 outings tertile 1": {
+     "value": 0.69,
+     "ci": [
+      -1.03,
+      2.619
+     ]
+    },
+    "T0 outings tertile 2": {
+     "value": -0.12,
+     "ci": [
+      -1.007,
+      0.676
+     ]
+    },
+    "T0 outings tertile 3": {
+     "value": -0.332,
+     "ci": [
+      -1.018,
+      0.29
+     ]
+    },
+    "v3_true inside": {
+     "value": 0.346,
+     "ci": [
+      -0.113,
+      0.786
+     ]
+    },
+    "v3_true outside": {
+     "value": -2.354,
+     "ci": [
+      -3.257,
+      -1.491
+     ]
+    },
+    "v3_true outside - inside": {
+     "value": -2.7,
+     "ci": [
+      -3.649,
+      -1.817
+     ]
+    },
+    "v3_true outside by up to 2 C": {
+     "value": -2.35,
+     "ci": [
+      -3.405,
+      -1.37
+     ]
+    },
+    "v3_true outside by 2-4 C": {
+     "value": -0.791,
+     "ci": [
+      -3.074,
+      1.359
+     ]
+    },
+    "v3_true outside by over 4 C": {
+     "value": -2.031,
+     "ci": [
+      -3.417,
+      -0.612
+     ]
+    },
+    "v3_true outings tertile 1": {
+     "value": 0.119,
+     "ci": [
+      -1.144,
+      1.264
+     ]
+    },
+    "v3_true outings tertile 2": {
+     "value": -0.274,
+     "ci": [
+      -0.919,
+      0.382
+     ]
+    },
+    "v3_true outings tertile 3": {
+     "value": -0.339,
+     "ci": [
+      -1.025,
+      0.295
+     ]
+    },
+    "v3 shuffled inside": {
+     "value": 0.634,
+     "ci": [
+      0.124,
+      1.195
+     ]
+    },
+    "v3 shuffled outside": {
+     "value": -1.082,
+     "ci": [
+      -1.736,
+      -0.476
+     ]
+    },
+    "v3 shuffled outside - inside": {
+     "value": -1.716,
+     "ci": [
+      -2.577,
+      -0.877
+     ]
+    },
+    "v3 shuffled outside by up to 2 C": {
+     "value": -0.909,
+     "ci": [
+      -1.56,
+      -0.328
+     ]
+    },
+    "v3 shuffled outside by 2-4 C": {
+     "value": -0.488,
+     "ci": [
+      -2.327,
+      0.895
+     ]
+    },
+    "v3 shuffled outside by over 4 C": {
+     "value": -2.848,
+     "ci": [
+      -3.659,
+      -2.056
+     ]
+    },
+    "v3 shuffled outings tertile 1": {
+     "value": 0.561,
+     "ci": [
+      -1.163,
+      2.458
+     ]
+    },
+    "v3 shuffled outings tertile 2": {
+     "value": -0.178,
+     "ci": [
+      -0.702,
+      0.325
+     ]
+    },
+    "v3 shuffled outings tertile 3": {
+     "value": 0.264,
+     "ci": [
+      -0.229,
+      0.758
+     ]
+    },
+    "v3 excess inside": {
+     "value": -0.547,
+     "ci": [
+      -1.013,
+      -0.09
+     ]
+    },
+    "v3 excess outside": {
+     "value": -1.214,
+     "ci": [
+      -1.962,
+      -0.541
+     ]
+    },
+    "v3 excess outside - inside": {
+     "value": -0.667,
+     "ci": [
+      -1.529,
+      0.193
+     ]
+    },
+    "v3 excess outside by up to 2 C": {
+     "value": -1.325,
+     "ci": [
+      -2.234,
+      -0.434
+     ]
+    },
+    "v3 excess outside by 2-4 C": {
+     "value": -0.707,
+     "ci": [
+      -2.585,
+      0.678
+     ]
+    },
+    "v3 excess outside by over 4 C": {
+     "value": -0.112,
+     "ci": [
+      -1.004,
+      0.862
+     ]
+    },
+    "v3 excess outings tertile 1": {
+     "value": -0.572,
+     "ci": [
+      -1.885,
+      0.469
+     ]
+    },
+    "v3 excess outings tertile 2": {
+     "value": -0.14,
+     "ci": [
+      -0.482,
+      0.18
+     ]
+    },
+    "v3 excess outings tertile 3": {
+     "value": -0.765,
+     "ci": [
+      -1.293,
+      -0.249
+     ]
+    },
+    "T0 shuffled inside": {
+     "value": 0.732,
+     "ci": [
+      0.24,
+      1.216
+     ]
+    },
+    "T0 shuffled outside": {
+     "value": -0.999,
+     "ci": [
+      -1.783,
+      -0.277
+     ]
+    },
+    "T0 shuffled outside - inside": {
+     "value": -1.731,
+     "ci": [
+      -2.665,
+      -0.814
+     ]
+    },
+    "T0 shuffled outside by up to 2 C": {
+     "value": -0.758,
+     "ci": [
+      -1.488,
+      -0.076
+     ]
+    },
+    "T0 shuffled outside by 2-4 C": {
+     "value": -0.253,
+     "ci": [
+      -1.913,
+      0.981
+     ]
+    },
+    "T0 shuffled outside by over 4 C": {
+     "value": -3.416,
+     "ci": [
+      -4.772,
+      -2.112
+     ]
+    },
+    "T0 shuffled outings tertile 1": {
+     "value": 0.39,
+     "ci": [
+      -1.396,
+      2.199
+     ]
+    },
+    "T0 shuffled outings tertile 2": {
+     "value": -0.168,
+     "ci": [
+      -0.938,
+      0.506
+     ]
+    },
+    "T0 shuffled outings tertile 3": {
+     "value": 0.469,
+     "ci": [
+      0.052,
+      0.903
+     ]
+    },
+    "T0 excess inside": {
+     "value": -0.484,
+     "ci": [
+      -0.894,
+      -0.037
+     ]
+    },
+    "T0 excess outside": {
+     "value": -1.055,
+     "ci": [
+      -1.937,
+      -0.214
+     ]
+    },
+    "T0 excess outside - inside": {
+     "value": -0.571,
+     "ci": [
+      -1.548,
+      0.399
+     ]
+    },
+    "T0 excess outside by up to 2 C": {
+     "value": -0.741,
+     "ci": [
+      -1.783,
+      0.269
+     ]
+    },
+    "T0 excess outside by 2-4 C": {
+     "value": -0.648,
+     "ci": [
+      -3.488,
+      1.574
+     ]
+    },
+    "T0 excess outside by over 4 C": {
+     "value": -0.713,
+     "ci": [
+      -1.673,
+      0.106
+     ]
+    },
+    "T0 excess outings tertile 1": {
+     "value": 0.3,
+     "ci": [
+      -0.779,
+      1.377
+     ]
+    },
+    "T0 excess outings tertile 2": {
+     "value": 0.048,
+     "ci": [
+      -0.232,
+      0.372
+     ]
+    },
+    "T0 excess outings tertile 3": {
+     "value": -0.801,
+     "ci": [
+      -1.311,
+      -0.282
+     ]
+    },
+    "v3_true shuffled inside": {
+     "value": 0.65,
+     "ci": [
+      0.276,
+      1.01
+     ]
+    },
+    "v3_true shuffled outside": {
+     "value": -0.912,
+     "ci": [
+      -1.55,
+      -0.254
+     ]
+    },
+    "v3_true shuffled outside - inside": {
+     "value": -1.562,
+     "ci": [
+      -2.3,
+      -0.829
+     ]
+    },
+    "v3_true shuffled outside by up to 2 C": {
+     "value": -0.788,
+     "ci": [
+      -1.446,
+      -0.203
+     ]
+    },
+    "v3_true shuffled outside by 2-4 C": {
+     "value": -0.338,
+     "ci": [
+      -1.83,
+      0.928
+     ]
+    },
+    "v3_true shuffled outside by over 4 C": {
+     "value": -2.067,
+     "ci": [
+      -3.064,
+      -0.951
+     ]
+    },
+    "v3_true shuffled outings tertile 1": {
+     "value": 0.217,
+     "ci": [
+      -0.881,
+      1.179
+     ]
+    },
+    "v3_true shuffled outings tertile 2": {
+     "value": -0.045,
+     "ci": [
+      -0.641,
+      0.545
+     ]
+    },
+    "v3_true shuffled outings tertile 3": {
+     "value": 0.384,
+     "ci": [
+      -0.057,
+      0.829
+     ]
+    },
+    "v3_true excess inside": {
+     "value": -0.304,
+     "ci": [
+      -0.746,
+      0.132
+     ]
+    },
+    "v3_true excess outside": {
+     "value": -1.442,
+     "ci": [
+      -2.289,
+      -0.672
+     ]
+    },
+    "v3_true excess outside - inside": {
+     "value": -1.138,
+     "ci": [
+      -2.105,
+      -0.277
+     ]
+    },
+    "v3_true excess outside by up to 2 C": {
+     "value": -1.562,
+     "ci": [
+      -2.561,
+      -0.639
+     ]
+    },
+    "v3_true excess outside by 2-4 C": {
+     "value": -0.453,
+     "ci": [
+      -2.138,
+      0.833
+     ]
+    },
+    "v3_true excess outside by over 4 C": {
+     "value": 0.036,
+     "ci": [
+      -0.927,
+      0.987
+     ]
+    },
+    "v3_true excess outings tertile 1": {
+     "value": -0.099,
+     "ci": [
+      -0.825,
+      0.534
+     ]
+    },
+    "v3_true excess outings tertile 2": {
+     "value": -0.229,
+     "ci": [
+      -0.6,
+      0.117
+     ]
+    },
+    "v3_true excess outings tertile 3": {
+     "value": -0.723,
+     "ci": [
+      -1.309,
+      -0.162
+     ]
+    },
+    "v3 slope spread tertile 1": {
+     "value": 0.081,
+     "ci": [
+      -0.022,
+      0.333
+     ]
+    },
+    "v3 slope spread tertile 2": {
+     "value": 0.314,
+     "ci": [
+      0.099,
+      0.45
+     ]
+    },
+    "v3 slope spread tertile 3": {
+     "value": 0.215,
+     "ci": [
+      0.088,
+      0.339
+     ]
+    },
+    "v3 slope spread top - bottom": {
+     "value": 0.134,
+     "ci": [
+      -0.151,
+      0.308
+     ]
+    },
+    "T0 slope spread tertile 1": {
+     "value": 0.048,
+     "ci": [
+      -0.115,
+      0.292
+     ]
+    },
+    "T0 slope spread tertile 2": {
+     "value": 0.278,
+     "ci": [
+      0.064,
+      0.422
+     ]
+    },
+    "T0 slope spread tertile 3": {
+     "value": 0.178,
+     "ci": [
+      0.072,
+      0.315
+     ]
+    },
+    "T0 slope spread top - bottom": {
+     "value": 0.13,
+     "ci": [
+      -0.127,
+      0.358
+     ]
+    },
+    "v3_true slope spread tertile 1": {
+     "value": 0.071,
+     "ci": [
+      -0.026,
+      0.352
+     ]
+    },
+    "v3_true slope spread tertile 2": {
+     "value": 0.324,
+     "ci": [
+      0.048,
+      0.412
+     ]
+    },
+    "v3_true slope spread tertile 3": {
+     "value": 0.263,
+     "ci": [
+      0.122,
+      0.38
+     ]
+    },
+    "v3_true slope spread top - bottom": {
+     "value": 0.192,
+     "ci": [
+      -0.115,
+      0.318
+     ]
+    }
+   }
+  },
+  "without Poveda": {
+   "counts": {
+    "inside": 250,
+    "outside": 101,
+    "recordists inside": 51,
+    "recordists outside": 21,
+    "outside by up to 2 C": 53,
+    "outside by 2-4 C": 33,
+    "outside by over 4 C": 15,
+    "spread tertile 1": {
+     "recordings": 98,
+     "species": 25
+    },
+    "outings tertile 1": {
+     "recordings": 80,
+     "species": 22
+    },
+    "spread tertile 2": {
+     "recordings": 127,
+     "species": 20
+    },
+    "outings tertile 2": {
+     "recordings": 74,
+     "species": 28
+    },
+    "spread tertile 3": {
+     "recordings": 126,
+     "species": 31
+    },
+    "outings tertile 3": {
+     "recordings": 197,
+     "species": 26
+    }
+   },
+   "spread_tertile_cuts_c": [
+    9.6,
+    12.0
+   ],
+   "outing_tertile_cuts": [
+    14.0,
+    35.0
+   ],
+   "values": {
+    "v3 inside": {
+     "value": 0.081,
+     "ci": [
+      -0.428,
+      0.637
+     ]
+    },
+    "v3 outside": {
+     "value": -2.304,
+     "ci": [
+      -3.155,
+      -1.439
+     ]
+    },
+    "v3 outside - inside": {
+     "value": -2.385,
+     "ci": [
+      -3.33,
+      -1.403
+     ]
+    },
+    "v3 outside by up to 2 C": {
+     "value": -2.274,
+     "ci": [
+      -3.245,
+      -1.243
+     ]
+    },
+    "v3 outside by 2-4 C": {
+     "value": -1.13,
+     "ci": [
+      -3.967,
+      1.294
+     ]
+    },
+    "v3 outside by over 4 C": {
+     "value": -2.761,
+     "ci": [
+      -3.822,
+      -1.685
+     ]
+    },
+    "v3 outings tertile 1": {
+     "value": 0.088,
+     "ci": [
+      -1.58,
+      1.845
+     ]
+    },
+    "v3 outings tertile 2": {
+     "value": -0.333,
+     "ci": [
+      -0.994,
+      0.298
+     ]
+    },
+    "v3 outings tertile 3": {
+     "value": -0.549,
+     "ci": [
+      -1.179,
+      0.088
+     ]
+    },
+    "T0 inside": {
+     "value": 0.241,
+     "ci": [
+      -0.288,
+      0.782
+     ]
+    },
+    "T0 outside": {
+     "value": -2.046,
+     "ci": [
+      -3.231,
+      -0.826
+     ]
+    },
+    "T0 outside - inside": {
+     "value": -2.288,
+     "ci": [
+      -3.6,
+      -0.954
+     ]
+    },
+    "T0 outside by up to 2 C": {
+     "value": -1.51,
+     "ci": [
+      -2.708,
+      -0.274
+     ]
+    },
+    "T0 outside by 2-4 C": {
+     "value": -0.8,
+     "ci": [
+      -4.287,
+      2.187
+     ]
+    },
+    "T0 outside by over 4 C": {
+     "value": -3.976,
+     "ci": [
+      -5.545,
+      -2.35
+     ]
+    },
+    "T0 outings tertile 1": {
+     "value": 0.667,
+     "ci": [
+      -0.937,
+      2.47
+     ]
+    },
+    "T0 outings tertile 2": {
+     "value": -0.067,
+     "ci": [
+      -0.982,
+      0.682
+     ]
+    },
+    "T0 outings tertile 3": {
+     "value": -0.409,
+     "ci": [
+      -1.061,
+      0.242
+     ]
+    },
+    "v3_true inside": {
+     "value": 0.356,
+     "ci": [
+      -0.091,
+      0.808
+     ]
+    },
+    "v3_true outside": {
+     "value": -2.389,
+     "ci": [
+      -3.345,
+      -1.419
+     ]
+    },
+    "v3_true outside - inside": {
+     "value": -2.745,
+     "ci": [
+      -3.788,
+      -1.734
+     ]
+    },
+    "v3_true outside by up to 2 C": {
+     "value": -2.404,
+     "ci": [
+      -3.497,
+      -1.296
+     ]
+    },
+    "v3_true outside by 2-4 C": {
+     "value": -0.784,
+     "ci": [
+      -3.34,
+      1.756
+     ]
+    },
+    "v3_true outside by over 4 C": {
+     "value": -1.885,
+     "ci": [
+      -3.502,
+      -0.216
+     ]
+    },
+    "v3_true outings tertile 1": {
+     "value": 0.109,
+     "ci": [
+      -1.108,
+      1.223
+     ]
+    },
+    "v3_true outings tertile 2": {
+     "value": -0.159,
+     "ci": [
+      -0.892,
+      0.566
+     ]
+    },
+    "v3_true outings tertile 3": {
+     "value": -0.398,
+     "ci": [
+      -1.068,
+      0.246
+     ]
+    },
+    "v3 shuffled inside": {
+     "value": 0.543,
+     "ci": [
+      0.071,
+      1.046
+     ]
+    },
+    "v3 shuffled outside": {
+     "value": -1.182,
+     "ci": [
+      -1.953,
+      -0.47
+     ]
+    },
+    "v3 shuffled outside - inside": {
+     "value": -1.726,
+     "ci": [
+      -2.694,
+      -0.846
+     ]
+    },
+    "v3 shuffled outside by up to 2 C": {
+     "value": -1.133,
+     "ci": [
+      -1.95,
+      -0.399
+     ]
+    },
+    "v3 shuffled outside by 2-4 C": {
+     "value": -0.454,
+     "ci": [
+      -2.542,
+      1.093
+     ]
+    },
+    "v3 shuffled outside by over 4 C": {
+     "value": -2.816,
+     "ci": [
+      -3.86,
+      -1.767
+     ]
+    },
+    "v3 shuffled outings tertile 1": {
+     "value": 0.106,
+     "ci": [
+      -1.453,
+      1.837
+     ]
+    },
+    "v3 shuffled outings tertile 2": {
+     "value": -0.201,
+     "ci": [
+      -0.809,
+      0.357
+     ]
+    },
+    "v3 shuffled outings tertile 3": {
+     "value": 0.214,
+     "ci": [
+      -0.323,
+      0.756
+     ]
+    },
+    "v3 excess inside": {
+     "value": -0.462,
+     "ci": [
+      -0.845,
+      -0.057
+     ]
+    },
+    "v3 excess outside": {
+     "value": -1.121,
+     "ci": [
+      -1.872,
+      -0.347
+     ]
+    },
+    "v3 excess outside - inside": {
+     "value": -0.659,
+     "ci": [
+      -1.494,
+      0.228
+     ]
+    },
+    "v3 excess outside by up to 2 C": {
+     "value": -1.14,
+     "ci": [
+      -2.083,
+      -0.138
+     ]
+    },
+    "v3 excess outside by 2-4 C": {
+     "value": -0.676,
+     "ci": [
+      -2.75,
+      0.811
+     ]
+    },
+    "v3 excess outside by over 4 C": {
+     "value": 0.056,
+     "ci": [
+      -0.973,
+      1.054
+     ]
+    },
+    "v3 excess outings tertile 1": {
+     "value": -0.018,
+     "ci": [
+      -0.688,
+      0.532
+     ]
+    },
+    "v3 excess outings tertile 2": {
+     "value": -0.132,
+     "ci": [
+      -0.432,
+      0.147
+     ]
+    },
+    "v3 excess outings tertile 3": {
+     "value": -0.763,
+     "ci": [
+      -1.255,
+      -0.243
+     ]
+    },
+    "T0 shuffled inside": {
+     "value": 0.561,
+     "ci": [
+      0.084,
+      1.084
+     ]
+    },
+    "T0 shuffled outside": {
+     "value": -0.981,
+     "ci": [
+      -1.822,
+      -0.18
+     ]
+    },
+    "T0 shuffled outside - inside": {
+     "value": -1.542,
+     "ci": [
+      -2.542,
+      -0.579
+     ]
+    },
+    "T0 shuffled outside by up to 2 C": {
+     "value": -0.756,
+     "ci": [
+      -1.48,
+      -0.01
+     ]
+    },
+    "T0 shuffled outside by 2-4 C": {
+     "value": -0.122,
+     "ci": [
+      -2.027,
+      1.148
+     ]
+    },
+    "T0 shuffled outside by over 4 C": {
+     "value": -3.387,
+     "ci": [
+      -5.006,
+      -2.087
+     ]
+    },
+    "T0 shuffled outings tertile 1": {
+     "value": 0.363,
+     "ci": [
+      -0.937,
+      1.906
+     ]
+    },
+    "T0 shuffled outings tertile 2": {
+     "value": -0.294,
+     "ci": [
+      -1.128,
+      0.39
+     ]
+    },
+    "T0 shuffled outings tertile 3": {
+     "value": 0.289,
+     "ci": [
+      -0.201,
+      0.792
+     ]
+    },
+    "T0 excess inside": {
+     "value": -0.32,
+     "ci": [
+      -0.728,
+      0.085
+     ]
+    },
+    "T0 excess outside": {
+     "value": -1.065,
+     "ci": [
+      -1.911,
+      -0.185
+     ]
+    },
+    "T0 excess outside - inside": {
+     "value": -0.745,
+     "ci": [
+      -1.722,
+      0.201
+     ]
+    },
+    "T0 excess outside by up to 2 C": {
+     "value": -0.754,
+     "ci": [
+      -1.793,
+      0.309
+     ]
+    },
+    "T0 excess outside by 2-4 C": {
+     "value": -0.678,
+     "ci": [
+      -3.744,
+      1.733
+     ]
+    },
+    "T0 excess outside by over 4 C": {
+     "value": -0.59,
+     "ci": [
+      -1.741,
+      0.331
+     ]
+    },
+    "T0 excess outings tertile 1": {
+     "value": 0.304,
+     "ci": [
+      -0.278,
+      1.214
+     ]
+    },
+    "T0 excess outings tertile 2": {
+     "value": 0.228,
+     "ci": [
+      -0.019,
+      0.527
+     ]
+    },
+    "T0 excess outings tertile 3": {
+     "value": -0.698,
+     "ci": [
+      -1.199,
+      -0.156
+     ]
+    },
+    "v3_true shuffled inside": {
+     "value": 0.699,
+     "ci": [
+      0.353,
+      1.057
+     ]
+    },
+    "v3_true shuffled outside": {
+     "value": -1.014,
+     "ci": [
+      -1.734,
+      -0.296
+     ]
+    },
+    "v3_true shuffled outside - inside": {
+     "value": -1.714,
+     "ci": [
+      -2.522,
+      -0.917
+     ]
+    },
+    "v3_true shuffled outside by up to 2 C": {
+     "value": -0.994,
+     "ci": [
+      -1.801,
+      -0.245
+     ]
+    },
+    "v3_true shuffled outside by 2-4 C": {
+     "value": -0.366,
+     "ci": [
+      -2.017,
+      1.049
+     ]
+    },
+    "v3_true shuffled outside by over 4 C": {
+     "value": -2.072,
+     "ci": [
+      -3.379,
+      -0.574
+     ]
+    },
+    "v3_true shuffled outings tertile 1": {
+     "value": 0.238,
+     "ci": [
+      -1.028,
+      1.308
+     ]
+    },
+    "v3_true shuffled outings tertile 2": {
+     "value": -0.141,
+     "ci": [
+      -0.857,
+      0.489
+     ]
+    },
+    "v3_true shuffled outings tertile 3": {
+     "value": 0.349,
+     "ci": [
+      -0.118,
+      0.809
+     ]
+    },
+    "v3_true excess inside": {
+     "value": -0.343,
+     "ci": [
+      -0.734,
+      0.061
+     ]
+    },
+    "v3_true excess outside": {
+     "value": -1.374,
+     "ci": [
+      -2.221,
+      -0.513
+     ]
+    },
+    "v3_true excess outside - inside": {
+     "value": -1.031,
+     "ci": [
+      -1.912,
+      -0.115
+     ]
+    },
+    "v3_true excess outside by up to 2 C": {
+     "value": -1.411,
+     "ci": [
+      -2.395,
+      -0.408
+     ]
+    },
+    "v3_true excess outside by 2-4 C": {
+     "value": -0.418,
+     "ci": [
+      -2.357,
+      0.954
+     ]
+    },
+    "v3_true excess outside by over 4 C": {
+     "value": 0.188,
+     "ci": [
+      -0.88,
+      1.19
+     ]
+    },
+    "v3_true excess outings tertile 1": {
+     "value": -0.129,
+     "ci": [
+      -0.821,
+      0.352
+     ]
+    },
+    "v3_true excess outings tertile 2": {
+     "value": -0.018,
+     "ci": [
+      -0.348,
+      0.298
+     ]
+    },
+    "v3_true excess outings tertile 3": {
+     "value": -0.747,
+     "ci": [
+      -1.286,
+      -0.17
+     ]
+    },
+    "v3 slope spread tertile 1": {
+     "value": 0.039,
+     "ci": [
+      -0.065,
+      0.357
+     ]
+    },
+    "v3 slope spread tertile 2": {
+     "value": 0.3,
+     "ci": [
+      0.024,
+      0.577
+     ]
+    },
+    "v3 slope spread tertile 3": {
+     "value": 0.24,
+     "ci": [
+      0.03,
+      0.334
+     ]
+    },
+    "v3 slope spread top - bottom": {
+     "value": 0.201,
+     "ci": [
+      -0.24,
+      0.338
+     ]
+    },
+    "T0 slope spread tertile 1": {
+     "value": -0.013,
+     "ci": [
+      -0.182,
+      0.383
+     ]
+    },
+    "T0 slope spread tertile 2": {
+     "value": 0.242,
+     "ci": [
+      -0.052,
+      0.547
+     ]
+    },
+    "T0 slope spread tertile 3": {
+     "value": 0.196,
+     "ci": [
+      0.035,
+      0.317
+     ]
+    },
+    "T0 slope spread top - bottom": {
+     "value": 0.209,
+     "ci": [
+      -0.228,
+      0.413
+     ]
+    },
+    "v3_true slope spread tertile 1": {
+     "value": 0.062,
+     "ci": [
+      -0.04,
+      0.434
+     ]
+    },
+    "v3_true slope spread tertile 2": {
+     "value": 0.218,
+     "ci": [
+      -0.056,
+      0.487
+     ]
+    },
+    "v3_true slope spread tertile 3": {
+     "value": 0.274,
+     "ci": [
+      0.075,
+      0.376
+     ]
+    },
+    "v3_true slope spread top - bottom": {
+     "value": 0.212,
+     "ci": [
+      -0.265,
+      0.312
+     ]
+    }
+   }
+  }
+ },
+ "species_mean_share": {
+  "all": {
+   "v3 r2 with species mean": {
+    "value": 0.234,
+    "ci": [
+     0.097,
+     0.313
+    ]
+   },
+   "v3 sd prediction": {
+    "value": 3.07,
+    "ci": [
+     2.794,
+     3.668
+    ]
+   },
+   "v3 sd around species mean": {
+    "value": 3.287,
+    "ci": [
+     3.027,
+     3.564
+    ]
+   },
+   "v3 sd of species mean": {
+    "value": 3.379,
+    "ci": [
+     2.691,
+     3.609
+    ]
+   },
+   "v3 slope on species mean": {
+    "value": 0.439,
+    "ci": [
+     0.349,
+     0.677
+    ]
+   },
+   "T0 r2 with species mean": {
+    "value": 0.264,
+    "ci": [
+     0.162,
+     0.336
+    ]
+   },
+   "T0 sd prediction": {
+    "value": 3.158,
+    "ci": [
+     2.959,
+     3.696
+    ]
+   },
+   "T0 sd around species mean": {
+    "value": 3.258,
+    "ci": [
+     2.966,
+     3.566
+    ]
+   },
+   "T0 sd of species mean": {
+    "value": 3.434,
+    "ci": [
+     2.766,
+     3.643
+    ]
+   },
+   "T0 slope on species mean": {
+    "value": 0.473,
+    "ci": [
+     0.414,
+     0.678
+    ]
+   },
+   "v3_true r2 with species mean": {
+    "value": 0.471,
+    "ci": [
+     0.194,
+     0.578
+    ]
+   },
+   "v3_true sd prediction": {
+    "value": 3.816,
+    "ci": [
+     3.433,
+     4.119
+    ]
+   },
+   "v3_true sd around species mean": {
+    "value": 2.98,
+    "ci": [
+     2.772,
+     3.387
+    ]
+   },
+   "v3_true sd of species mean": {
+    "value": 3.708,
+    "ci": [
+     2.361,
+     4.15
+    ]
+   },
+   "v3_true slope on species mean": {
+    "value": 0.707,
+    "ci": [
+     0.591,
+     1.018
+    ]
+   },
+   "truth sd around B1": {
+    "value": 4.65,
+    "ci": [
+     3.987,
+     5.017
+    ]
+   },
+   "named correctly share": {
+    "v3": 0.547,
+    "T0": 0.545
+   }
+  },
+  "without Poveda": {
+   "v3 r2 with species mean": {
+    "value": 0.205,
+    "ci": [
+     0.073,
+     0.362
+    ]
+   },
+   "v3 sd prediction": {
+    "value": 3.419,
+    "ci": [
+     2.886,
+     3.806
+    ]
+   },
+   "v3 sd around species mean": {
+    "value": 3.347,
+    "ci": [
+     2.86,
+     3.62
+    ]
+   },
+   "v3 sd of species mean": {
+    "value": 2.928,
+    "ci": [
+     2.59,
+     3.29
+    ]
+   },
+   "v3 slope on species mean": {
+    "value": 0.529,
+    "ci": [
+     0.292,
+     0.745
+    ]
+   },
+   "T0 r2 with species mean": {
+    "value": 0.25,
+    "ci": [
+     0.13,
+     0.369
+    ]
+   },
+   "T0 sd prediction": {
+    "value": 3.441,
+    "ci": [
+     3.025,
+     3.806
+    ]
+   },
+   "T0 sd around species mean": {
+    "value": 3.26,
+    "ci": [
+     2.865,
+     3.661
+    ]
+   },
+   "T0 sd of species mean": {
+    "value": 3.039,
+    "ci": [
+     2.652,
+     3.431
+    ]
+   },
+   "T0 slope on species mean": {
+    "value": 0.566,
+    "ci": [
+     0.394,
+     0.716
+    ]
+   },
+   "v3_true r2 with species mean": {
+    "value": 0.304,
+    "ci": [
+     0.153,
+     0.523
+    ]
+   },
+   "v3_true sd prediction": {
+    "value": 3.805,
+    "ci": [
+     3.32,
+     4.254
+    ]
+   },
+   "v3_true sd around species mean": {
+    "value": 3.218,
+    "ci": [
+     2.731,
+     3.44
+    ]
+   },
+   "v3_true sd of species mean": {
+    "value": 2.636,
+    "ci": [
+     2.265,
+     3.151
+    ]
+   },
+   "v3_true slope on species mean": {
+    "value": 0.796,
+    "ci": [
+     0.528,
+     1.098
+    ]
+   },
+   "truth sd around B1": {
+    "value": 4.602,
+    "ci": [
+     3.786,
+     5.127
+    ]
+   },
+   "named correctly share": {
+    "v3": 0.573,
+    "T0": 0.519
+   }
+  }
+ },
+ "labels": {
+  "coverage outside - inside": {
+   "conditions": {
+    "range excludes zero": true,
+    "same sign without Poveda": true,
+    "same sign for the second seed": true
+   },
+   "label": "finding"
+  },
+  "coverage outside - inside, excess over shuffle": {
+   "conditions": {
+    "range excludes zero": false,
+    "same sign without Poveda": true,
+    "same sign for the second seed": true
+   },
+   "label": "description"
+  }
+ }
+}

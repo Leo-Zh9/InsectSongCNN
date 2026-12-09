@@ -1,0 +1,9 @@
+one person: ['Karol Walach', 'Karol Wałach']
+one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
+one person: ['Matthew', 'Matthew Calleja']
+one person: ['Clement Bruneau', 'Clément Bruneau']
+one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
+one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
+leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
+{"anchors": {"v3 recordist_mae": 3.06, "v3 pooled_mae": 3.38, "T0 recordist_mae": 3.26, "B1 recordist_mae": 3.41}, "got": {"v3 recordist_mae": 3.059, "v3 pooled_mae": 3.383, "T0 recordist_mae": 3.264, "B1 recordist_mae": 3.411}, "passed": true, "misses": {}}
+written /Users/leozhang/chirp-thermometer/experiments/per_species/temperature/results.json (11 s)
