@@ -1,4 +1,4 @@
-# Flagship CNN v3: design (7 Dec, for Leo's one approval; revised after one review)
+# Flagship CNN v3: design (7 Dec 2026, revised after review)
 
 Goal: from audio alone, name the species (soft: a probability for every trained species) and predict air
 temperature through that naming. Research target under 2 °C MAE, not promised. Test stays locked.

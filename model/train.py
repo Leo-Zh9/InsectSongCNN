@@ -1,11 +1,11 @@
-"""Step 9: train one model on one split file. Train and val only; this script never scores test.
+"""Train one model on one split file. Train and val only; this script never scores test.
 
     uv run python model/train.py --split exp1_fold1 --model A --seed 0
     uv run python model/train.py --split exp1_fold1 --model A --seed 0 --shuffle-labels
     uv run python model/train.py --split exp1_fold1 --model A --seed 0 --rerun          # after a failed run
     uv run python model/train.py --split exp1_fold1 --model B --max-batches 50 --epochs 1 --out /tmp/smoke
 
-Models (PLAN step 9 and "V1 additions"):
+Models:
 - A: ChirpCNN on spectrograms, L1 loss.
 - B: ChirpCNN on spectrograms; each batch of 32 is 16 balanced draws plus 8 pairs from one
   (species, recordist) cell and different leak groups; loss = L1 on all 32 + lam x L1 of
@@ -16,7 +16,7 @@ Models (PLAN step 9 and "V1 additions"):
 - S: SpeciesRhythmCNN (species-aware CNN v2), same init options. Loss = L1 + CE_W x species cross-entropy +
   PEN x head penalty (species slope adjustments to zero, baselines to train means shrunk SHRINK recordings
   toward the family mean). Species and families are the sorted train ones, saved in run.json.
-- Claim 2c controls (--control bg | matched, model A only): A trained on the recordings with
+- Background controls for evaluate.py's claim 2c (--control bg | matched, model A only): A trained on the recordings with
   both song and low-song windows, k matched windows each, low-song (bg) or song (matched);
   early stopping on the val recordings with both kinds, matched the same way.
 All: Adam from lr 3e-4 with cosine decay to 1e-5 over the epoch cap (set once per epoch, from the
@@ -26,7 +26,7 @@ species-balanced recording-level MAE. A recording's prediction is the mean over 
 windows. --shuffle-labels permutes temperatures across train recordings (seed 0); val keeps
 true labels.
 
-Safeguards (step 10 plan, P1 and P2):
+Safeguards:
 - A non-finite batch loss or val metric stops the run at once (status "diverged"); an
   epoch-mean train loss above 1.5 times the lowest earlier epoch mean stops it too
   ("unstable"). Single batches are never compared. The checkpoints keep the last good epoch;
@@ -283,7 +283,7 @@ def parse(argv=None):
     ap.add_argument("--shuffle-labels", action="store_true")
     ap.add_argument("--rerun", action="store_true", help="the one rerun after a diverged or unstable run")
     ap.add_argument("--control", choices=("bg", "matched"), default=None,
-                    help="claim 2c: train on matched low-song (bg) or song (matched) windows; model A only")
+                    help="background control (claim 2c): train on matched low-song (bg) or song (matched) windows; model A only")
     ap.add_argument("--clips", default=str(ROOT / "data" / "clips.csv"))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--epochs", type=int, default=None, help="default: the config's epoch cap")

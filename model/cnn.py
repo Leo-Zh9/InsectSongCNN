@@ -1,4 +1,4 @@
-"""Step 9 networks.
+"""First- and second-round networks: ChirpCNN (models A, B), EnvCNN (C) and the CNN v2 rhythm models.
 
 ChirpCNN (models A and B): 4 blocks of [conv 3x3, batch norm, ReLU, max pool 2x2] with
 16, 32, 64 and 128 channels, then global average pooling and one linear output.
@@ -8,7 +8,7 @@ RhythmCNN (CNN v2): ChirpCNN's listener with RhythmHead, which reads repeats up 
 SpeciesRhythmCNN (species-aware CNN v2): the same listener; names the species, takes K rhythm readings and
 reads them with species-specific slopes that lean on the family's.
 
-EnvCNN (model C, "V1 additions"): the same shape in 1D, 4 blocks of [conv k=9, batch norm,
+EnvCNN (model C, envelope input): the same shape in 1D, 4 blocks of [conv k=9, batch norm,
 ReLU, max pool 4], global average pooling, one linear output. Input is 4 x 10,000: the
 envelope and the 2-4, 4-8 and 8-16 kHz octave traces at 2 kHz, in dB, standardised.
 """

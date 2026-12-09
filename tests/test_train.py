@@ -1,4 +1,4 @@
-"""Step 9: window index, inputs, recording-balanced and pair sampling, losses, labels."""
+"""Training: window index, inputs, recording-balanced and pair sampling, losses, labels."""
 import csv
 import json
 import sys
@@ -22,7 +22,7 @@ def rec(k, y, species="A", person="p", group="g"):
 
 
 def write_scored(splits, name="toy", drop=()):
-    """The step 7.8 scored list beside a split file: its val and test rows, less `drop`."""
+    """The scored list beside a split file: its val and test rows, less `drop`."""
     rows = [r for r in csv.DictReader(open(splits / f"{name}.csv"))
             if r["split"] in ("val", "test") and r["recording_id"] not in drop]
     (splits / "scored").mkdir(exist_ok=True)
@@ -143,7 +143,7 @@ def test_env_db_floor():
 
 
 def test_missing_band_reads_as_the_floor_not_nan(fake):
-    """Bug hunt A2: a 15.6 kHz recording has no 8-16 kHz band (stored NaN, band 3, used by C)."""
+    """Regression check: a 15.6 kHz recording has no 8-16 kHz band (stored NaN, band 3, used by C)."""
     spectro, clips, records = fake
     oenv = np.load(spectro / "oenv_00000.npy")
     oenv[1, 3] = np.nan
@@ -299,7 +299,7 @@ def test_rhythm_head_sees_a_period_far_beyond_the_listener():
     assert ac[19] > ac[18] and ac[19] > ac[20]
 
 
-# ---------- safeguards (step 10 plan, P1 and P2) ----------
+# ---------- safeguards ----------
 
 @pytest.fixture
 def runset(tmp_path, monkeypatch):
@@ -527,7 +527,7 @@ def test_best_pt_keeps_the_best_epoch_when_val_worsens(runset, monkeypatch):
 
 
 def test_resume_refuses_a_different_max_batches(runset):
-    """Bug hunt A3: a run resumed with --max-batches must not end on capped epochs."""
+    """Regression check: a run resumed with --max-batches must not end on capped epochs."""
     train, out = runset
     train("--epochs", "1")
     with pytest.raises(SystemExit, match="max_batches"):
@@ -535,7 +535,7 @@ def test_resume_refuses_a_different_max_batches(runset):
 
 
 def test_formal_start_refuses_a_different_data_snapshot(runset, monkeypatch):
-    """Bug hunt A4: refuse at the start, not after hours of training."""
+    """Regression check: refuse at the start, not after hours of training."""
     train, out = runset
     assert train() == "done"
     monkeypatch.setattr(tr, "records_sha", lambda records: "other snapshot")
@@ -544,7 +544,7 @@ def test_formal_start_refuses_a_different_data_snapshot(runset, monkeypatch):
 
 
 def test_fresh_start_clears_what_a_failed_start_left(runset):
-    """Bug hunt A5: a stale norm.npz (say NaN) or clips snapshot is not reused."""
+    """Regression check: a stale norm.npz (say NaN) or clips snapshot is not reused."""
     train, out = runset
     run = out / "toy_A_s0"
     run.mkdir(parents=True)
@@ -556,7 +556,7 @@ def test_fresh_start_clears_what_a_failed_start_left(runset):
 
 
 def test_smoke_settings_are_refused_in_the_formal_folder(runset, monkeypatch):
-    """Bug hunt A6."""
+    """Smoke-test settings are refused in the formal output folder."""
     train, out = runset
     monkeypatch.setattr(tr, "OUT", out)
     with pytest.raises(SystemExit, match="refused in"):
@@ -633,7 +633,7 @@ def test_config_sha_ignores_the_budget(tmp_path):
     assert tr.config_sha(tmp_path / "a.json") != tr.config_sha(tmp_path / "b.json")
 
 
-# ---------- claim 2c controls (step 10 plan, P3) ----------
+# ---------- background controls (claim 2c) ----------
 
 @pytest.fixture
 def mixed(tmp_path, monkeypatch):

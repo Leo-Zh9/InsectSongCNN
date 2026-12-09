@@ -4,7 +4,7 @@ Reads the eligible rows of data/records.csv and writes one file per variant to
 data/splits/, each with columns recording_id,split (train, val, test, dropped)
 and drop_reason (filled only for dropped rows).
 
-Bug hunt of 2 Dec (group B), applied in one regeneration; the first splits are kept in
+Corrections from a 2 Dec code review, applied in one regeneration; the first splits are kept in
 data/splits_v1/ and every change is listed in data/splits/CHANGES.csv:
 - B2: a recording with no location joins that person's recordings of the same date.
 - B3: native rates under 44.1 kHz (decoded.csv) and confirmed heterodyne, time-expanded
@@ -188,7 +188,7 @@ def xc_number(rid):
 
 
 def exclusions(rows):
-    """recording_id -> reason, for recordings left out of every split (bug hunt B3, B4)."""
+    """recording_id -> reason, for recordings left out of every split."""
     by_id = {r["recording_id"]: r for r in rows}
     out = {}
     if DECODED.exists():

@@ -1,6 +1,6 @@
-"""Representation checks before step 6 (Leo's 30 Nov notes on rhythm inputs and storage).
+"""Representation checks before the full data preparation: which rhythm inputs to store, and how.
 
-The step 7 run is the only pass over the audio, so this settles what extra it stores:
+The full preparation run is the only pass over the audio, so this settles what extra it stores:
 octave-band power envelopes from native-rate audio, a per-recording 1 kHz band profile,
 and 8-bit spectrograms. It uses only the 200 pilot recordings (never test scoring) and
 never reads a temperature. Run from the repo root, in this order:
@@ -43,7 +43,7 @@ SOURCE_CHANGED = {"XC866913"}
 U8_LO, U8_STEP = -100.0, 0.5           # uint8 v means U8_LO + U8_STEP * v dB: -100 to +27.5
 
 
-# ---------- production path (what step 6 would add) ----------
+# ---------- production path (what prepare_data.py adds) ----------
 
 def decode_dual(url):
     """One ffmpeg per URL: mono at 44.1 kHz exactly as prepare_data.decode, plus mono at the

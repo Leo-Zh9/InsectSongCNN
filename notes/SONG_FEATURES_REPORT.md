@@ -1,6 +1,6 @@
 # What in the song carries temperature? CPU investigation (7 Dec 2026)
 
-Asked by GPT after the warming-twin result: fingerprint the songs, try species reference templates and
+Follow-up to the warming-twin result: fingerprint the songs, try species reference templates and
 multi-feature regression with the true species supplied, audit where the labels come from, and find which
 characteristics and species carry temperature. CPU only, existing cache, no GPU run.
 
@@ -118,20 +118,20 @@ labels, and the species known.
 
 ## What this means for the next step
 
-- **No convincing improvement and no clear new mechanism**, so by GPT's rule no GPU run follows. The
+- **No convincing improvement and no clear new mechanism**, so, by the rule set beforehand, no GPU run follows. The
   multi-feature fingerprint and the reference templates tie pulse rate alone.
 - The temperature information this data holds sits almost entirely in pulse rate, and mostly in crickets.
 - Label problems are real (lamp-heated, "unknown", caged, two recordists unlinked to song), but cleaning them
   did not help, and recordist offsets are small. Labels explain part of the gap, not most of it.
 - Under 2 °C is not declared impossible. Here it is approached only for crickets with one recordist's
-  consistent labels. Options for GPT and Leo to choose between:
+  consistent labels. Options:
   1. **Narrow the claim:** report temperature for the species where the song carries it (crickets, a few
      katydids) and name species only for the rest.
   2. **Measure durations properly:** they are the physiology's other temperature signal. The envelope
      already has 0.5 ms steps, so step size is not the limit; 5 s windows and a single threshold may be.
      Raw audio is not on disk (only the 95 GB of spectrograms), so working from full-rate audio would need
-     re-downloading, which needs Leo's yes.
+     re-downloading.
   3. **Better-labelled data:** recordings with a stated thermometer reading at the insect. This would need a
-     download, which needs Leo's yes.
+     download.
 - These train cross-validation numbers are not directly comparable with v3's val numbers (different population,
   harder held-out recordists). v3 remains the best network.

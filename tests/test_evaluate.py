@@ -1,4 +1,4 @@
-"""Step 10: stretches, populations, run resolution, fingerprints and claim logic."""
+"""Evaluation: stretches, populations, run resolution, fingerprints and claim logic."""
 import csv
 import json
 import math
@@ -49,7 +49,7 @@ def test_time_stretch_speeds_pulses_by_f_and_shortens_the_input(rate):
 
 
 def test_reference_gets_the_same_smoothing_as_every_factor():
-    """Bug hunt A1: f = 1.0 must not be smoothed less than a one-frame change."""
+    """Regression check: f = 1.0 must not be smoothed less than a one-frame change."""
     x = np.random.default_rng(1).normal(size=(129, 3442)).astype(np.float32)
     rough = lambda y: float(np.abs(np.diff(y, axis=1)).mean())   # noqa: E731
     ref, near = st.time(x, 1.0), st.time(x, 3442 / 3441)
@@ -222,7 +222,7 @@ def test_one_unit_of_cells_decides_nothing():
     assert ev.claim2a(t, "A") == "not established"
 
 
-# ---------- bug hunt 2 Dec, A7 to A12 ----------
+# ---------- regression checks from the 2 Dec review ----------
 
 def test_report_refuses_live_data_that_differ_from_the_runs(monkeypatch):
     """A7."""
@@ -326,7 +326,7 @@ def test_main_table_cis_and_practical_size():
     assert ev.size({"value": -0.1, "ci": [-0.2, 0.05]}, 4.0)["size_note"] == "not detectable"
 
 
-# ---------- bug hunt B1: few-unit decisions ----------
+# ---------- few-unit decisions ----------
 
 def cell_rows(n_units, skill, seed):
     """n_units recordists, one 6-session cell each; M tracks truth by `skill`, B1 does not."""

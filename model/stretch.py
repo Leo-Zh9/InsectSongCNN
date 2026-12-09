@@ -1,4 +1,4 @@
-"""Step 10 stretches for claim 2b, applied to stored inputs (audio is not kept).
+"""Time and pitch stretches for evaluate.py's claim 2b, applied to stored inputs (audio is not kept).
 
 Inputs are the background-subtracted values before standardisation: a spectrogram is
 F x T dB (frequency bins x frames), an envelope input is 4 x 10,000 dB traces.
@@ -9,7 +9,7 @@ padding); the other axis is untouched, so no frequency bin moves. f = 1.1 gives 
 input (T / 1.1 frames) whose pulses come 1.1 times as often per frame. Every factor, f = 1.0
 included, goes through the same low-pass, so the processed f = 1.0 input differs from the
 others only by the rate change (a resize that lines up with the input frames would smooth
-less; the bug hunt of 2 Dec measured that). CUTOFF = 0.4 sits below every output Nyquist
+less; a check on 2 Dec measured that). CUTOFF = 0.4 sits below every output Nyquist
 for 0.8 <= f <= 1.25, so nothing aliases.
 
 freq(x, f): the pitch check. The frequency axis is resampled the same way to round(F f),

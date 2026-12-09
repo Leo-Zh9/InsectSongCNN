@@ -1,6 +1,6 @@
 """Flagship CNN v3: one network that names the species and reads temperature through that naming.
 
-Design: research_notes FLAGSHIP_V3.md with the accepted amendments in the v3 build spec and GPT's second review.
+Design notes: notes/FLAGSHIP_V3.md. Results: notes/FLAGSHIP_V3_RESULTS.md.
 
 Input is a group of up to W = 4 consecutive song windows of one recording (a mask marks the real ones; `cont`
 marks a window whose audio directly follows the previous window's, i.e. the next stored window of the recording).

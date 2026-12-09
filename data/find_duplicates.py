@@ -1,4 +1,4 @@
-"""Find recordings that hold the same audio under different XC numbers (bug hunt B4).
+"""Find recordings that hold the same audio under different XC numbers.
 
 Audio is not kept, so the check runs on what is stored:
 - identical: the same sha256_44k in decoded.csv (the first 60 s at 44.1 kHz, sample for sample);

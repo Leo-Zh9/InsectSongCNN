@@ -1,8 +1,8 @@
-"""Step 10: evaluation, built to research_notes STEP10_PLAN.md (approved by Leo 2 Dec).
+"""Evaluation of the first-round models, following the plan fixed on 2 Dec before any scoring.
 
     uv run python model/evaluate.py predict --run data/.cache/runs/exp1_fold1_A_s0 --eval val [--stretch gate|full] [--probe] [--checkpoint last|best]
     uv run python model/evaluate.py report --eval val [--runs DIR] [--smoke]
-    uv run python model/evaluate.py lists          # at 7.8: both-lists and the judged families
+    uv run python model/evaluate.py lists          # build the "both" lists and the judged families
 
 predict scores one run's windows under every needed condition and writes <run>/pred_<eval>.csv,
 from last.pt (the last pass) unless --checkpoint best is given.
@@ -10,12 +10,12 @@ report joins those with baselines.py's predictions and writes data/.cache/eval/<
 tables.json, claims.json, exploratory.json and within_species.csv. --eval test is refused
 while data/TEST_LOCK exists.
 
-Populations: test and val = the rows marked test and val in the step 7.8 scored list of each
+Populations: test and val = the rows marked test and val in the scored list of each
 file, with a song window (as baselines.py and training). Every main table scores every model on exactly the
 same recordings. The background controls and the inference-only probe are scored only on
 the recordings with both song and low-song windows ("both").
 
-Claims (PLAN step 0, judged as written):
+Claims (fixed before scoring, judged as written):
 - claim 1: paired pooled MAE, A minus B3, CI entirely below 0;
 - claim 2a: paired within-cell MAE, A minus B1 and A minus B3, both CIs below 0;
 - claim 2b: time stretch, per judged family, mean shift monotone over 0.9 to 1.1 in the
@@ -68,7 +68,7 @@ def exp_of(name):
 
 
 def units(name):
-    """(pooled unit, within-cell unit), as in step 8."""
+    """(pooled unit, within-cell unit), as in baselines.py."""
     return ("person", "person") if exp_of(name) == "exp1" else ("group", "cell")
 
 
@@ -103,7 +103,7 @@ def resolve(manifest, base, smoke=False):
 
 
 def expected_runs(name):
-    """Run name stem -> table column, for one file (the step 9 matrix)."""
+    """Run name stem -> table column, for one file (the training run matrix)."""
     out = {f"{name}_A_s0": "A_s0"}
     if name in CONTROL_FILES:
         out.update({f"{name}_A_s{s}": f"A_s{s}" for s in (1, 2)})
@@ -272,7 +272,7 @@ def rec_errors(rows, m):
 
 
 def decide(rows, comparator, model, unit, delta):
-    """Bug hunt B1, frozen before unlock: under SIGN_FLIP_MAX_UNITS units the exact sign-flip
+    """Added after the 2 Dec code review, frozen before unlock: under SIGN_FLIP_MAX_UNITS units the exact sign-flip
     test decides whether the within-cell ΔMAE (model - comparator) is below zero; at or above
     it, the bootstrap CI does. The CI is always reported."""
     d = dict(delta)
@@ -370,7 +370,7 @@ def verdict_2c(m_vs_b1, m_vs_bg, cell_units=MIN_CELL_UNITS):
 
 
 def claim2(s2a, s2b, s2c, judged):
-    """PLAN step 0: an inconclusive 2c, or no judged family, leaves claim 2 "not established"
+    """Plan rule: an inconclusive 2c, or no judged family, leaves claim 2 "not established"
     on that file, neither passed nor failed, whatever 2a and 2b say."""
     if s2c.startswith("inconclusive") or not judged:
         return "not established"
@@ -852,7 +852,7 @@ def practical_size(records):
             "n_cells": len(spreads)}
 
 
-# ---------- lists (step 7.8) ----------
+# ---------- evaluation lists ----------
 
 def write_lists():
     """Label-free: the both-lists of the 3 control files and the judged families (B2 CI from
