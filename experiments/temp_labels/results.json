@@ -1,0 +1,6880 @@
+{
+ "population": {
+  "train": 7594,
+  "val": 794,
+  "train_recordists": 26,
+  "val_recordists": 59,
+  "train_species": 203
+ },
+ "legacy": {
+  "lamp": {
+   "train": 402,
+   "expected": 402,
+   "val": 0,
+   "val_recordists": {},
+   "by_recordist": {
+    "S. Ingrisch": 350,
+    "Baudewijn Odé": 52
+   },
+   "by_species": {
+    "Chorthippus mollis": 118,
+    "Chorthippus biguttulus": 105,
+    "Chorthippus brunneus": 58,
+    "Chorthippus rubratibialis": 12,
+    "Ephippiger diurnus": 10,
+    "Metrioptera brachyptera": 8,
+    "Decticus verrucivorus": 7,
+    "Platycleis albopunctata": 6,
+    "Conocephalus dorsalis": 6,
+    "Roeseliana roeselii": 6,
+    "Chorthippus vagans": 6,
+    "Phaneroptera falcata": 5,
+    "Chorthippus dorsatus": 4,
+    "Conocephalus fuscus": 4,
+    "Stenobothrus fischeri": 4,
+    "Polysarcus scutatus": 4,
+    "Ephippiger terrestris": 4,
+    "Tettigonia viridissima": 3,
+    "Ephippiger ephippiger": 3,
+    "Pycnogaster jugicola": 3,
+    "Gomphocerippus rufus": 3,
+    "Polysarcus denticauda": 3,
+    "Pholidoptera littoralis": 2,
+    "Chorthippus apricarius": 2,
+    "Modestana ebneri": 2,
+    "Stenobothrus stigmaticus": 2,
+    "Bicolorana kraussi": 2,
+    "Nemobius sylvestris": 1,
+    "Chrysochraon dispar": 1,
+    "Barbitistes yersini": 1,
+    "Pseudochorthippus montanus": 1,
+    "Platycleis grisea": 1,
+    "Euthystira brachyptera": 1,
+    "Psorodonotus macedonicus": 1,
+    "Myrmeleotettix maculatus": 1,
+    "Roeseliana azami": 1,
+    "Gomphocerus sibiricus": 1
+   },
+   "by_tier": {
+    "C": 379,
+    "B": 23
+   }
+  },
+  "caged": {
+   "train": 81,
+   "expected": 81,
+   "val": 7,
+   "val_recordists": {
+    "Filippo Maria Buzzetti": 6,
+    "Francisco Rivas Fuenzalida": 1
+   },
+   "by_recordist": {
+    "Dragan Chobanov": 67,
+    "Baudewijn Odé": 14
+   },
+   "by_species": {
+    "Isophya modestior": 14,
+    "Ancistrura nigrovittata": 10,
+    "Gryllodinus kerkennensis": 7,
+    "Eupholidoptera schmidti": 6,
+    "Poecilimon zimmeri": 6,
+    "Gampsocleis glabra": 4,
+    "Vichetia oblongicollis": 4,
+    "Phaneroptera nana": 3,
+    "Pholidoptera aptera": 3,
+    "Chorthippus vagans": 2,
+    "Decticus verrucivorus": 2,
+    "Leptophyes punctatissima": 2,
+    "Ephippiger ephippiger": 2,
+    "Eupholidoptera megastyla": 2,
+    "Poecilimon affinis": 2,
+    "Conocephalus dorsalis": 2,
+    "Parnassiana chelmos": 2,
+    "Polysarcus scutatus": 2,
+    "Barbitistes ocskayi": 1,
+    "Platycleis intermedia": 1,
+    "Roeseliana ambitiosa": 1,
+    "Chorthippus brunneus": 1,
+    "Gampsocleis abbreviata": 1,
+    "Poecilimon ornatus": 1
+   },
+   "by_tier": {
+    "B": 81
+   }
+  },
+  "unknown": {
+   "train": 44,
+   "expected": 44,
+   "val": 0,
+   "val_recordists": {},
+   "by_recordist": {
+    "Cedric Mroczko": 44
+   },
+   "by_species": {
+    "Chorthippus vagans": 4,
+    "Tettigonia viridissima": 4,
+    "Stauroderus scalaris": 4,
+    "Chorthippus binotatus": 3,
+    "Platycleis albopunctata": 3,
+    "Gryllus campestris": 3,
+    "Euchorthippus declivus": 3,
+    "Chrysochraon dispar": 3,
+    "Chorthippus jacobsi": 2,
+    "Myrmeleotettix maculatus": 2,
+    "Lluciapomaresius stalii": 2,
+    "Metrioptera saussuriana": 2,
+    "Omocestus raymondi": 1,
+    "Pycnogaster jugicola": 1,
+    "Tettigonia hispanica": 1,
+    "Eumodicogryllus bordigalensis": 1,
+    "Ephippiger terrestris": 1,
+    "Polysarcus denticauda": 1,
+    "Omocestus viridulus": 1,
+    "Roeseliana roeselii": 1,
+    "Stethophyma grossum": 1
+   },
+   "by_tier": {
+    "D": 44
+   }
+  },
+  "overlap": {
+   "lamp & caged": 0,
+   "lamp & unknown": 0,
+   "caged & unknown": 0,
+   "all three": 0
+  },
+  "any": 527
+ },
+ "tiers": {
+  "rules": {
+   "D": [
+    "unknown",
+    "estimated",
+    "bound",
+    "weather_report"
+   ],
+   "C": [
+    "heat",
+    "cooled",
+    "held_in_sun"
+   ],
+   "B": [
+    "held",
+    "capt_tag",
+    "reared",
+    "lamp_absent"
+   ]
+  },
+  "train": {
+   "A": 6232,
+   "B": 916,
+   "C": 396,
+   "D": 50
+  },
+  "train_signals": {
+   "capt_tag": 742,
+   "heat": 382,
+   "sun": 179,
+   "held": 158,
+   "reared": 44,
+   "unknown": 44,
+   "shade": 37,
+   "lamp_absent": 23,
+   "held_in_sun": 9,
+   "cooled": 5,
+   "bound": 4,
+   "method": 2,
+   "weather_report": 1,
+   "estimated": 1
+  },
+  "train_by_recordist": {
+   "B": {
+    "Julien Barataud": 733,
+    "Dragan Chobanov": 105,
+    "Baudewijn Odé": 75,
+    "S. Ingrisch": 2,
+    "Rob Felix": 1
+   },
+   "C": {
+    "S. Ingrisch": 348,
+    "Baudewijn Odé": 39,
+    "Julien Barataud": 9
+   },
+   "D": {
+    "Cedric Mroczko": 44,
+    "Baudewijn Odé": 4,
+    "Johannes Worona": 1,
+    "Dragan Chobanov": 1
+   }
+  },
+  "val": {
+   "A": 785,
+   "B": 8,
+   "C": 0,
+   "D": 1
+  },
+  "val_signals": {
+   "sun": 36,
+   "held": 7,
+   "reared": 1,
+   "method": 1,
+   "estimated": 1
+  },
+  "val_by_recordist": {
+   "B": {
+    "Filippo Maria Buzzetti": 7,
+    "Francisco Rivas Fuenzalida": 1
+   },
+   "C": {},
+   "D": {
+    "David Bennett": 1
+   }
+  },
+  "train_by_species": {
+   "B": {
+    "Roeseliana azami": 43,
+    "Pholidoptera femorata": 35,
+    "Barbitistes fischeri": 31,
+    "Ephippiger diurnus": 30,
+    "Phaneroptera nana": 26,
+    "Tettigonia cantans": 25,
+    "Uromenus brevicollis": 24,
+    "Antaxius pedestris": 23,
+    "Platycleis falx": 23,
+    "Platycleis albopunctata": 18,
+    "Platycleis grisea": 18,
+    "Isophya modestior": 18,
+    "Gryllus bimaculatus": 17,
+    "Gampsocleis glabra": 17,
+    "Bicolorana bicolor": 17,
+    "Decticus verrucivorus": 16,
+    "Leptophyes albovittata": 16,
+    "Tettigonia caudata": 16,
+    "Antaxius hispanicus": 15,
+    "Ephippiger persicarius": 15,
+    "Rhacocleis germanica": 15,
+    "Antaxius spinibrachius": 14,
+    "Poecilimon hamatus": 13,
+    "Eugryllodes pipiens": 12,
+    "Pterolepis cordubensis": 12,
+    "Yersinella beybienkoi": 12,
+    "Rhacocleis baccettii": 11,
+    "Pholidoptera littoralis": 11,
+    "Pholidoptera aptera": 11,
+    "Metaplastes pulchripennis": 11,
+    "Leptophyes punctatissima": 10,
+    "Ancistrura nigrovittata": 10,
+    "Platycleis affinis": 9,
+    "Phaneroptera falcata": 9,
+    "Acrometopa italica": 9,
+    "Pachytrachis striolatus": 9,
+    "Metrioptera brachyptera": 8,
+    "Poecilimon amissus": 8,
+    "Anonconotus baracunensis": 8,
+    "Antaxius difformis": 8,
+    "Leptophyes boscii": 8,
+    "Rhacocleis annulata": 8,
+    "Thyreonotus corsicus": 8,
+    "Steropleurus andalusius": 7,
+    "Pholidoptera fallax": 7,
+    "Gryllodinus kerkennensis": 7,
+    "Roeseliana ambitiosa": 7,
+    "Lluciapomaresius asturiensis": 7,
+    "Pachytrachis gracilis": 7,
+    "Barbitistes serricauda": 6,
+    "Eupholidoptera schmidti": 6,
+    "Poecilimon ornatus": 6,
+    "Poecilimon zimmeri": 6,
+    "Decticus albifrons": 6,
+    "Isophya pyrenaea": 6,
+    "Metrioptera saussuriana": 6,
+    "Pterolepis spoliata": 6,
+    "Uromenus rugosicollis": 6,
+    "Yersinella raymondii": 5,
+    "Platycleis intermedia": 5,
+    "Anadrymadusa ornatipennis": 5,
+    "Polysarcus scutatus": 5,
+    "Ephippiger terrestris": 5,
+    "Melanogryllus desertus": 5,
+    "Odontura glabricauda": 5,
+    "Sorapagus catalaunicus": 5,
+    "Eugryllodes escalerae": 4,
+    "Tylopsis lilifolia": 4,
+    "Omocestus viridulus": 4,
+    "Conocephalus dorsalis": 4,
+    "Vichetia oblongicollis": 4,
+    "Eupholidoptera chabrieri": 4,
+    "Platycleis sabulosa": 4,
+    "Parasteropleurus martorellii": 3,
+    "Rhacocleis maculipedes": 3,
+    "Parnassiana coracis": 3,
+    "Tettigonia viridissima": 3,
+    "Meconema meridionale": 3,
+    "Montana stricta": 3,
+    "Odontura macphersoni": 3,
+    "Sepiana sepium": 3,
+    "Thyreonotus bidens": 3,
+    "Tettigonia hispanica": 3,
+    "Lluciapomaresius stalii": 2,
+    "Gryllus campestris": 2,
+    "Chorthippus vagans": 2,
+    "Chorthippus brunneus": 2,
+    "Svercus palmetorum": 2,
+    "Barbitistes yersini": 2,
+    "Pseudochorthippus montanus": 2,
+    "Ephippiger ephippiger": 2,
+    "Eupholidoptera megastyla": 2,
+    "Poecilimon affinis": 2,
+    "Parnassiana chelmos": 2,
+    "Anonconotus alpinus": 2,
+    "Pteronemobius lineolatus": 2,
+    "Conocephalus concolor": 1,
+    "Pterolepis pedata": 1,
+    "Tettigonia longispina": 1,
+    "Chorthippus dorsatus": 1,
+    "Pseudochorthippus parallelus": 1,
+    "Nemobius sylvestris": 1,
+    "Stauroderus scalaris": 1,
+    "Roeseliana roeselii": 1,
+    "Chrysochraon dispar": 1,
+    "Eumodicogryllus bordigalensis": 1,
+    "Barbitistes ocskayi": 1,
+    "Chorthippus biguttulus": 1,
+    "Isophya speciosa": 1,
+    "Gampsocleis abbreviata": 1,
+    "Acheta hispanicus": 1,
+    "Barbitistes obtusus": 1,
+    "Eumodicogryllus theryi": 1,
+    "Leptophyes laticauda": 1,
+    "Polysarcus denticauda": 1
+   },
+   "C": {
+    "Chorthippus mollis": 118,
+    "Chorthippus biguttulus": 104,
+    "Chorthippus brunneus": 58,
+    "Chorthippus rubratibialis": 12,
+    "Roeseliana azami": 10,
+    "Metrioptera brachyptera": 7,
+    "Roeseliana roeselii": 7,
+    "Ephippiger diurnus": 7,
+    "Decticus verrucivorus": 7,
+    "Conocephalus dorsalis": 6,
+    "Chorthippus vagans": 6,
+    "Conocephalus fuscus": 4,
+    "Stenobothrus fischeri": 4,
+    "Polysarcus scutatus": 4,
+    "Ephippiger terrestris": 4,
+    "Tylopsis lilifolia": 3,
+    "Tettigonia viridissima": 3,
+    "Tettigonia cantans": 3,
+    "Ephippiger ephippiger": 3,
+    "Pycnogaster jugicola": 3,
+    "Gomphocerippus rufus": 3,
+    "Chorthippus dorsatus": 3,
+    "Polysarcus denticauda": 3,
+    "Chorthippus apricarius": 2,
+    "Modestana ebneri": 2,
+    "Stenobothrus stigmaticus": 2,
+    "Bicolorana kraussi": 2,
+    "Pholidoptera littoralis": 1,
+    "Barbitistes yersini": 1,
+    "Euthystira brachyptera": 1,
+    "Psorodonotus macedonicus": 1,
+    "Myrmeleotettix maculatus": 1,
+    "Gomphocerus sibiricus": 1
+   },
+   "D": {
+    "Chorthippus vagans": 4,
+    "Tettigonia viridissima": 4,
+    "Stauroderus scalaris": 4,
+    "Chorthippus binotatus": 3,
+    "Platycleis albopunctata": 3,
+    "Gryllus campestris": 3,
+    "Euchorthippus declivus": 3,
+    "Chrysochraon dispar": 3,
+    "Gomphocerus sibiricus": 2,
+    "Chorthippus jacobsi": 2,
+    "Myrmeleotettix maculatus": 2,
+    "Lluciapomaresius stalii": 2,
+    "Metrioptera saussuriana": 2,
+    "Chorthippus biguttulus": 1,
+    "Pholidoptera griseoaptera": 1,
+    "Acheta domesticus": 1,
+    "Omocestus raymondi": 1,
+    "Pycnogaster jugicola": 1,
+    "Tettigonia hispanica": 1,
+    "Eumodicogryllus bordigalensis": 1,
+    "Ephippiger terrestris": 1,
+    "Polysarcus denticauda": 1,
+    "Omocestus viridulus": 1,
+    "Roeseliana roeselii": 1,
+    "Stethophyma grossum": 1,
+    "Poecilimon zimmeri": 1
+   }
+  },
+  "train_reasons": {
+   "B: capt_tag": 733,
+   "B: held": 118,
+   "B: reared": 38,
+   "B: held+lamp_absent": 16,
+   "B: lamp_absent": 7,
+   "B: held+reared": 4,
+   "C: heat": 382,
+   "C: held_in_sun": 9,
+   "C: cooled": 5,
+   "D: unknown": 44,
+   "D: bound": 4,
+   "D: weather_report": 1,
+   "D: estimated": 1
+  },
+  "examples": {
+   "A": [
+    "XC968473 (Julien Barataud, 21 °C): nocturnal song, original filename: P-falx-laticauda-n21_Lespignan-34_2021-06-29_23_10_35_M00026, observationlink: https://www.faune-france.org/index.p",
+    "XC825649 (Cedric Mroczko, 24 °C): Same individual as XC825648. High-pass filtered. f3 + so.2 stereo (em258) + 2x vxlr pro",
+    "XC854023 (Baudewijn Odé, 30 °C): ",
+    "XC912646 (Rob Felix, 17 °C): Singing from ground level in Clematis",
+    "XC907761 (Dragan Chobanov, 23 °C): Original filename: 210817_140_mono1.wav, male duets with Parnassiana [coracis[ (Vardhousia)",
+    "XC865361 (S. Ingrisch, 23 °C): Filename: 1378.wav;  tape: S-MES90;  tape no.: KW42:22.00-27.00;  filter: microphone filter below 100 Hz.;",
+    "XC984074 (Ray Tsu 诸仁, 7 °C): ",
+    "XC957423 (David Martinez Viejo, 19 °C): LOOP project (IPE-CSIC) PI: Gurutzeta Guillera"
+   ],
+   "B": [
+    "XC967686 (Julien Barataud, 17 °C): nocturnal song, original filename: L-boscii-n17_capt-Lenzima-IT_2021-08-05_22_17_05_M00010++, observationlink: https://www.ornitho.it/index.php?m_id=5",
+    "XC907394 (Dragan Chobanov, 25 °C): Original filename: 170623_162_mono1.wav, 2 males in the cage",
+    "XC752042 (Baudewijn Odé, 18 °C): 18°C, animal in cage on camping elsewhere",
+    "XC907665 (Dragan Chobanov, 18 °C): Original filename: 200813_092_mono1.wav, collected as nymph from mesophytic scrub. Male calling, shortened file",
+    "XC751673 (Baudewijn Odé, 20.7 °C): mic-att, h.pass, 1m bakje z. lamp, avond, 30cm, 20,7°C, setting:3",
+    "XC752099 (Baudewijn Odé, 20.5 °C): m,roep, geen lamp, 20,5°C, setting:2,5",
+    "XC864868 (S. Ingrisch, 27.5 °C): Filename: 0278.wav; light: 60 W bulb but sitting remote from it; recorder: SonyWM-D3; microphone: AKG D202; tape: BASF CM2; tape no.: YU4/89:045-103; ",
+    "XC907382 (Dragan Chobanov, 21.8 °C): Original filename: 170611_145_mono1.wav, collected as nymphs, male calling (possible calling of Metaplastes Ornatus in the same cage)"
+   ],
+   "C": [
+    "XC865758 (S. Ingrisch, 22 °C): Filename: 2187.wav;  light: 60 W bulb for heat;  tape: Sony DT-60;  tape no.: D12:13.05-15.00.;",
+    "XC752384 (Baudewijn Odé, 21 °C): m,roep, warmer door lamp, meer aaneengesloten zang, 21°C, setting:7",
+    "XC969199 (Julien Barataud, 24 °C): diurnal song in the sun, original filename: R-azami-azami-ds24_capt-Aix-13_2023-06-17_10_49_16_M00011++, observationlink: https://www.faune-france.org",
+    "XC751675 (Baudewijn Odé, 21.5 °C): 1m, roep, 10cm, geen direct licht,met ijsblok, 21,5°C, setting:5",
+    "XC751939 (Baudewijn Odé, 18 °C): m,ind.1,roep, ijsblok op kooitje, bandstoring?, 18°C, setting:2,5",
+    "XC752095 (Baudewijn Odé, 26 °C): m,ind.1,roep, 10cm, in bak+lamp, 26°C, setting:3"
+   ],
+   "D": [
+    "XC779460 (Cedric Mroczko, 25 °C): Temperature unknown. High-pass filtered. me66",
+    "XC907760 (Dragan Chobanov, 20 °C): Original filename: 210817_137_mono1.wav, 23:00-03:00h, T=20 dropping to 15C. (male sings from 00h to at least 03h) - record oversampled!, shortened fi",
+    "XC1185840 (Johannes Worona, 14 °C): Bow-winged grasshopper (*Chorthippus biguttulus*): Calls start at 00:05..  .  Suburban environment with gardens neighboring an agricultural area. Anth",
+    "XC751467 (Baudewijn Odé, 20 °C): 2m, alterneren in kooitje, temp. wsch. 20°C, setting:2,5",
+    "XC751820 (Baudewijn Odé, 25 °C): Calling song, specimen BO, collected as nymf, >25°C",
+    "XC752077 (Baudewijn Odé, 30 °C): >30°C"
+   ]
+  },
+  "text_temperature": {
+   "train": {
+    "with_text": 4061,
+    "agrees": 4057,
+    "disagrees": [
+     "XC751674 (Baudewijn Odé, 24.6 °C): 1m, roep, 10cm, geen direct licht, 24,4°C, setting:5",
+     "XC969443 (Julien Barataud, 32 °C): diurnal song in the sun, original filename: R-roeselii-ds31_Thuir-66_2022-06-15_13_32_14_M00013+, observationlink: https://www.faune-france.org/index.",
+     "XC969444 (Julien Barataud, 32 °C): diurnal song in the sun, original filename: R-roeselii-ds31_Thuir-66_2022-06-15_13_36_08_M00014+, observationlink: https://www.faune-france.org/index.",
+     "XC969445 (Julien Barataud, 32 °C): diurnal song in the sun, original filename: R-roeselii-ds31_Thuir-66_2022-06-15_13_42_44_M00015++, observationlink: https://www.faune-france.org/index"
+    ],
+    "agrees_by_recordist": {
+     "Julien Barataud": 3128,
+     "Baudewijn Odé": 925,
+     "Vladimír Nemček": 3,
+     "Johannes Worona": 1
+    }
+   },
+   "val": {
+    "with_text": 12,
+    "agrees": 3,
+    "disagrees": [
+     "XC836219 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836221 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836223 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836224 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836227 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836564 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836566 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836568 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from ",
+     "XC836570 (Frank Holzapfel, 21 °C): Clearing close to edge of mixed forest. At the end of a very warm day (up to 27°C). Sunset 1830. No clouds. All 9 recordings of this evening are from "
+    ],
+    "agrees_by_recordist": {
+     "Jorge Valella": 1,
+     "Pablo Valverde": 1,
+     "David Bennett": 1
+    }
+   }
+  },
+  "sun_stated": {
+   "train": {
+    "n": 179,
+    "by_recordist": {
+     "S. Ingrisch": 112,
+     "Julien Barataud": 34,
+     "Baudewijn Odé": 33
+    },
+    "by_tier": {
+     "A": 170,
+     "C": 9
+    }
+   },
+   "val": {
+    "n": 36,
+    "by_recordist": {
+     "Frank Holzapfel": 33,
+     "Milan van Hirtum": 1,
+     "Marcus Held": 1,
+     "David Bennett": 1
+    },
+    "by_tier": {
+     "A": 36
+    }
+   }
+  },
+  "method_stated": {
+   "train": [
+    "XC751560 (Baudewijn Odé, 7.8 °C): 1m, temp. op 1,50m(niet in boom), 7,8°C, setting:10",
+    "XC751561 (Baudewijn Odé, 7.8 °C): 1m,temp.op 1,50m(niet in boom),opn.n.10>8,bijgel., 7,8°C, setting:8"
+   ],
+   "val": [
+    "XC1180473 (Francisco Rivas Fuenzalida, 21 °C): Calling under litter by the road in Shifosi Village, Yanqing, Beijing. Temperature taken with Garmin Tempe."
+   ]
+  }
+ },
+ "signals": {
+  "train": {
+   "n": 7594,
+   "recordists": 26,
+   "rounding": {
+    "whole_degree_share": 0.8432973400052673,
+    "multiple_of_5_share": 0.24611535422702133,
+    "multiple_of_5_share_of_whole": 0.2918488444722049,
+    "half_share": 0.05109296813273637,
+    "classes": {
+     "whole": 4535,
+     "mult5": 1869,
+     "decimal": 802,
+     "half": 388
+    }
+   },
+   "sessions": {
+    "with_3plus": 854,
+    "one_value": 296,
+    "recordings_in_3plus": 6401,
+    "recordings_in_one_value": 1378,
+    "spanning_3h": 355,
+    "spanning_3h_one_value": 35,
+    "recordings_spanning_3h_one_value": 217
+   },
+   "same_hour_pairs": {
+    "pairs": 9602,
+    "identical_share": 0.6755884190793585,
+    "mean_abs_diff": 0.5680066652780671,
+    "differ": 3115,
+    "differ_2C_or_more": 1116,
+    "differ_5C_or_more": 178,
+    "recordings_in_a_5C_pair": 128
+   },
+   "plausibility": {
+    "extreme": 7,
+    "far": 49,
+    "far_warm": 15,
+    "far_cool": 34,
+    "with_reference_cell": 3010,
+    "far_by_tier": {
+     "A": 35,
+     "B": 13,
+     "C": 1
+    },
+    "far_by_recordist": {
+     "Julien Barataud": 29,
+     "Cedric Mroczko": 11,
+     "Baudewijn Odé": 7,
+     "Dragan Chobanov": 2
+    },
+    "extreme_rows": [
+     "XC1095496 (Julien Barataud, 42 °C): diurnal song, original file name: E-elegantulus-d42\\_Cullar-",
+     "XC846517 (Baudewijn Odé, 3.5 °C): ",
+     "XC846518 (Baudewijn Odé, 3.5 °C): ",
+     "XC849587 (Baudewijn Odé, 3.5 °C): ",
+     "XC967044 (Julien Barataud, 2 °C): nocturnal song, original filename: C-scutata-n02_Bazas-33_20",
+     "XC967727 (Julien Barataud, 4 °C): nocturnal song, original filename: L-punctatissima-n04_Visse",
+     "XC981465 (Ray Tsu 诸仁, 3 °C): "
+    ]
+   },
+   "one_value_whole_output_5plus": {},
+   "one_value_half_output_10plus": {}
+  },
+  "val": {
+   "n": 794,
+   "recordists": 59,
+   "rounding": {
+    "whole_degree_share": 0.9319899244332494,
+    "multiple_of_5_share": 0.25566750629722923,
+    "multiple_of_5_share_of_whole": 0.2743243243243243,
+    "half_share": 0.006297229219143577,
+    "classes": {
+     "mult5": 203,
+     "whole": 537,
+     "decimal": 49,
+     "half": 5
+    }
+   },
+   "sessions": {
+    "with_3plus": 71,
+    "one_value": 28,
+    "recordings_in_3plus": 633,
+    "recordings_in_one_value": 203,
+    "spanning_3h": 7,
+    "spanning_3h_one_value": 0,
+    "recordings_spanning_3h_one_value": 0
+   },
+   "same_hour_pairs": {
+    "pairs": 488,
+    "identical_share": 0.7991803278688525,
+    "mean_abs_diff": 0.08606967213114765,
+    "differ": 98,
+    "differ_2C_or_more": 4,
+    "differ_5C_or_more": 1,
+    "recordings_in_a_5C_pair": 2
+   },
+   "plausibility": {
+    "extreme": 0,
+    "far": 0,
+    "far_warm": 0,
+    "far_cool": 0,
+    "with_reference_cell": 154,
+    "far_by_tier": {},
+    "far_by_recordist": {},
+    "extreme_rows": []
+   },
+   "one_value_whole_output_5plus": {
+    "Angelos Bintirinis": 5
+   },
+   "one_value_half_output_10plus": {}
+  }
+ },
+ "song_eval_gate": {
+  "integer_share": {
+   "earlier": 0.843,
+   "this_read": 0.843
+  },
+  "multiple_of_5_share": {
+   "earlier": 0.246,
+   "this_read": 0.246
+  },
+  "same_hour_pairs": {
+   "earlier": 9602,
+   "this_read": 9602
+  },
+  "same_hour_identical_share": {
+   "earlier": 0.676,
+   "this_read": 0.676
+  },
+  "same_hour_mean_abs_diff": {
+   "earlier": 0.57,
+   "this_read": 0.568
+  }
+ },
+ "train_residuals": {
+  "min_other_recordings": 3,
+  "with_residual": 6727,
+  "groups": {
+   "tier A": {
+    "recordings": 6232,
+    "n": 5609,
+    "mean": 0.18,
+    "median": 0.31,
+    "sd": 5.77,
+    "mean_abs": 4.54,
+    "p10": -7.26,
+    "p90": 7.59,
+    "per_species_mean": {
+     "species": 174,
+     "value": 0.342,
+     "ci": [
+      -0.056,
+      0.751
+     ]
+    }
+   },
+   "tier B": {
+    "recordings": 916,
+    "n": 696,
+    "mean": -3.03,
+    "median": -2.54,
+    "sd": 5.9,
+    "mean_abs": 5.26,
+    "p10": -11.06,
+    "p90": 4.12,
+    "per_species_mean": {
+     "species": 91,
+     "value": -2.312,
+     "ci": [
+      -3.227,
+      -1.357
+     ]
+    }
+   },
+   "tier C": {
+    "recordings": 396,
+    "n": 373,
+    "mean": -1.05,
+    "median": -1.68,
+    "sd": 2.55,
+    "mean_abs": 2.36,
+    "p10": -3.68,
+    "p90": 3.23,
+    "per_species_mean": {
+     "species": 31,
+     "value": -0.143,
+     "ci": [
+      -1.09,
+      0.753
+     ]
+    }
+   },
+   "tier D": {
+    "recordings": 50,
+    "n": 49,
+    "mean": -2.5,
+    "median": -1.51,
+    "sd": 4.34,
+    "mean_abs": 3.81,
+    "p10": -8.09,
+    "p90": 2.59,
+    "per_species_mean": {
+     "species": 25,
+     "value": -1.695,
+     "ci": [
+      -3.293,
+      -0.105
+     ]
+    }
+   },
+   "heat (bulb or lamp)": {
+    "recordings": 382,
+    "n": 368,
+    "mean": -1.01,
+    "median": -1.68,
+    "sd": 2.54,
+    "mean_abs": 2.34,
+    "p10": -3.68,
+    "p90": 3.24,
+    "per_species_mean": {
+     "species": 30,
+     "value": 0.0,
+     "ci": [
+      -0.942,
+      0.936
+     ]
+    }
+   },
+   "cooled": {
+    "recordings": 5,
+    "n": 5,
+    "mean": -3.85,
+    "median": -2.79,
+    "sd": 1.97,
+    "mean_abs": 3.85,
+    "p10": -6.05,
+    "p90": -2.38,
+    "per_species_mean": {
+     "species": 2,
+     "value": -3.837,
+     "ci": [
+      -3.88,
+      -3.794
+     ]
+    }
+   },
+   "unknown": {
+    "recordings": 44,
+    "n": 44,
+    "mean": -2.83,
+    "median": -1.51,
+    "sd": 4.01,
+    "mean_abs": 3.7,
+    "p10": -8.09,
+    "p90": 1.88,
+    "per_species_mean": {
+     "species": 21,
+     "value": -1.998,
+     "ci": [
+      -3.512,
+      -0.449
+     ]
+    }
+   },
+   "held, caged words": {
+    "recordings": 138,
+    "n": 127,
+    "mean": 0.41,
+    "median": 0.53,
+    "sd": 4.36,
+    "mean_abs": 3.25,
+    "p10": -5.57,
+    "p90": 5.17,
+    "per_species_mean": {
+     "species": 42,
+     "value": 0.544,
+     "ci": [
+      -0.783,
+      1.976
+     ]
+    }
+   },
+   "capt tag": {
+    "recordings": 733,
+    "n": 549,
+    "mean": -3.95,
+    "median": -3.75,
+    "sd": 5.94,
+    "mean_abs": 5.81,
+    "p10": -11.73,
+    "p90": 3.7,
+    "per_species_mean": {
+     "species": 64,
+     "value": -3.979,
+     "ci": [
+      -5.054,
+      -2.964
+     ]
+    }
+   },
+   "reared": {
+    "recordings": 42,
+    "n": 16,
+    "mean": 0.1,
+    "median": 1.37,
+    "sd": 3.77,
+    "mean_abs": 3.2,
+    "p10": -4.94,
+    "p90": 3.8,
+    "per_species_mean": {
+     "species": 5,
+     "value": -0.039,
+     "ci": [
+      -2.632,
+      2.582
+     ]
+    }
+   },
+   "sun stated": {
+    "recordings": 179,
+    "n": 164,
+    "mean": -2.17,
+    "median": -2.88,
+    "sd": 4.45,
+    "mean_abs": 4.09,
+    "p10": -6.77,
+    "p90": 2.64,
+    "per_species_mean": {
+     "species": 29,
+     "value": -2.183,
+     "ci": [
+      -3.301,
+      -1.098
+     ]
+    }
+   },
+   "shade stated": {
+    "recordings": 37,
+    "n": 27,
+    "mean": -0.66,
+    "median": -0.77,
+    "sd": 3.91,
+    "mean_abs": 3.11,
+    "p10": -4.08,
+    "p90": 5.25,
+    "per_species_mean": {
+     "species": 12,
+     "value": -0.166,
+     "ci": [
+      -2.371,
+      2.008
+     ]
+    }
+   },
+   "multiple of 5": {
+    "recordings": 1869,
+    "n": 1699,
+    "mean": -0.17,
+    "median": 0.2,
+    "sd": 5.26,
+    "mean_abs": 4.01,
+    "p10": -7.17,
+    "p90": 6.43,
+    "per_species_mean": {
+     "species": 152,
+     "value": -0.136,
+     "ci": [
+      -0.598,
+      0.392
+     ]
+    }
+   },
+   "other whole": {
+    "recordings": 4535,
+    "n": 3972,
+    "mean": -1.21,
+    "median": -1.26,
+    "sd": 5.61,
+    "mean_abs": 4.54,
+    "p10": -8.52,
+    "p90": 5.88,
+    "per_species_mean": {
+     "species": 159,
+     "value": -1.072,
+     "ci": [
+      -1.611,
+      -0.514
+     ]
+    }
+   },
+   "half or decimal": {
+    "recordings": 1190,
+    "n": 1056,
+    "mean": 3.31,
+    "median": 2.94,
+    "sd": 5.51,
+    "mean_abs": 5.09,
+    "p10": -3.27,
+    "p90": 11.0,
+    "per_species_mean": {
+     "species": 102,
+     "value": 1.696,
+     "ci": [
+      0.795,
+      2.583
+     ]
+    }
+   },
+   "one-value session": {
+    "recordings": 1378,
+    "n": 1264,
+    "mean": -1.26,
+    "median": -0.84,
+    "sd": 5.2,
+    "mean_abs": 3.94,
+    "p10": -7.83,
+    "p90": 4.4,
+    "per_species_mean": {
+     "species": 125,
+     "value": -1.379,
+     "ci": [
+      -2.094,
+      -0.67
+     ]
+    }
+   },
+   "varied session": {
+    "recordings": 5023,
+    "n": 4421,
+    "mean": 0.31,
+    "median": 0.31,
+    "sd": 5.88,
+    "mean_abs": 4.69,
+    "p10": -7.38,
+    "p90": 7.85,
+    "per_species_mean": {
+     "species": 152,
+     "value": 0.09,
+     "ci": [
+      -0.419,
+      0.619
+     ]
+    }
+   },
+   "far from cell": {
+    "recordings": 49,
+    "n": 41,
+    "mean": -4.66,
+    "median": -6.9,
+    "sd": 11.56,
+    "mean_abs": 11.27,
+    "p10": -18.33,
+    "p90": 11.0,
+    "per_species_mean": {
+     "species": 23,
+     "value": -3.642,
+     "ci": [
+      -8.189,
+      0.949
+     ]
+    }
+   }
+  },
+  "within_recordist": {
+   "Ingrisch: bulb minus no bulb": {
+    "flagged": 348,
+    "unflagged": 443,
+    "species_with_both": 5,
+    "flagged_recordings_in_those": 286,
+    "mean_label_difference": 1.124,
+    "ci_over_species": [
+     -0.136,
+     2.478
+    ],
+    "flagged_label_mean": 24.884,
+    "unflagged_label_mean": 23.907
+   },
+   "Odé: lamp or warmed minus other": {
+    "flagged": 34,
+    "unflagged": 2190,
+    "species_with_both": 7,
+    "flagged_recordings_in_those": 32,
+    "mean_label_difference": -0.565,
+    "ci_over_species": [
+     -3.755,
+     2.724
+    ],
+    "flagged_label_mean": 23.329,
+    "unflagged_label_mean": 26.021
+   },
+   "Mroczko: unknown minus other": {
+    "flagged": 44,
+    "unflagged": 661,
+    "species_with_both": 11,
+    "flagged_recordings_in_those": 33,
+    "mean_label_difference": -2.892,
+    "ci_over_species": [
+     -5.898,
+     -0.412
+    ],
+    "flagged_label_mean": 22.159,
+    "unflagged_label_mean": 22.56
+   },
+   "Chobanov: caged words minus other": {
+    "flagged": 67,
+    "unflagged": 434,
+    "species_with_both": 10,
+    "flagged_recordings_in_those": 41,
+    "mean_label_difference": 0.308,
+    "ci_over_species": [
+     -2.119,
+     2.192
+    ],
+    "flagged_label_mean": 24.419,
+    "unflagged_label_mean": 24.117
+   },
+   "Barataud: capt tag minus other": {
+    "flagged": 742,
+    "unflagged": 2395,
+    "species_with_both": 64,
+    "flagged_recordings_in_those": 651,
+    "mean_label_difference": -1.875,
+    "ci_over_species": [
+     -2.873,
+     -0.902
+    ],
+    "flagged_label_mean": 20.321,
+    "unflagged_label_mean": 21.742
+   },
+   "Ingrisch: sunshine minus no light note": {
+    "flagged": 112,
+    "unflagged": 317,
+    "species_with_both": 2,
+    "flagged_recordings_in_those": 66,
+    "mean_label_difference": -4.852,
+    "ci_over_species": null,
+    "flagged_label_mean": 22.304,
+    "unflagged_label_mean": 24.438
+   }
+  }
+ },
+ "song_rate_check": {
+  "available": true,
+  "rows_with_rate": 6351,
+  "rows_with_reference": 4199,
+  "median_reference_slope_per_C": 0.005,
+  "Ingrisch bulb": {
+   "flagged_with_reference": 317,
+   "unflagged_with_reference": 286,
+   "flagged_mean_log_residual": -0.067,
+   "unflagged_mean_log_residual": -0.025,
+   "species_with_both": 4,
+   "flagged_minus_unflagged_per_species": -0.041,
+   "ci_over_species": [
+    -0.142,
+    0.041
+   ]
+  },
+  "Odé lamp or warmed": {
+   "flagged_with_reference": 30,
+   "unflagged_with_reference": 1188,
+   "flagged_mean_log_residual": 0.032,
+   "unflagged_mean_log_residual": -0.006,
+   "species_with_both": 6,
+   "flagged_minus_unflagged_per_species": -0.005,
+   "ci_over_species": [
+    -0.182,
+    0.166
+   ]
+  },
+  "Mroczko unknown": {
+   "flagged_with_reference": 36,
+   "unflagged_with_reference": 530,
+   "flagged_mean_log_residual": 0.033,
+   "unflagged_mean_log_residual": -0.018,
+   "species_with_both": 10,
+   "flagged_minus_unflagged_per_species": 0.079,
+   "ci_over_species": [
+    -0.001,
+    0.168
+   ]
+  },
+  "Ingrisch sunshine": {
+   "flagged_with_reference": 107,
+   "unflagged_with_reference": 179,
+   "flagged_mean_log_residual": -0.083,
+   "unflagged_mean_log_residual": 0.01,
+   "species_with_both": 3,
+   "flagged_minus_unflagged_per_species": 0.164,
+   "ci_over_species": [
+    0.004,
+    0.413
+   ]
+  }
+ },
+ "val_evidence": {
+  "classes": {
+   "rounding": {
+    "mult5": 203,
+    "whole": 537,
+    "decimal": 49,
+    "half": 5
+   },
+   "session": {
+    "": 161,
+    "one_value": 203,
+    "varied": 430
+   },
+   "tier": {
+    "A": 785,
+    "B": 8,
+    "D": 1
+   },
+   "sun_stated": 36,
+   "text_agrees": 3,
+   "far": 0
+  },
+  "contrasts": {
+   "multiple of 5 minus other labels": {
+    "all": {
+     "n_a": 203,
+     "n_b": 591,
+     "recordists_a": 25,
+     "recordists_b": 47,
+     "recordists_both": 13,
+     "v3 a": {
+      "value": 2.641,
+      "ci": [
+       1.965,
+       3.399
+      ]
+     },
+     "v3 b": {
+      "value": 3.344,
+      "ci": [
+       2.654,
+       4.13
+      ]
+     },
+     "v3 a - b": {
+      "value": -0.703,
+      "ci": [
+       -1.771,
+       0.359
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": -0.837,
+      "ci": [
+       -2.471,
+       0.579
+      ]
+     },
+     "T0 a": {
+      "value": 2.962,
+      "ci": [
+       2.184,
+       3.793
+      ]
+     },
+     "T0 b": {
+      "value": 3.532,
+      "ci": [
+       2.85,
+       4.33
+      ]
+     },
+     "T0 a - b": {
+      "value": -0.571,
+      "ci": [
+       -1.745,
+       0.562
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": -0.204,
+      "ci": [
+       -1.554,
+       1.181
+      ]
+     },
+     "B1 a": {
+      "value": 3.083,
+      "ci": [
+       2.254,
+       3.971
+      ]
+     },
+     "B1 b": {
+      "value": 3.595,
+      "ci": [
+       2.918,
+       4.438
+      ]
+     },
+     "B1 a - b": {
+      "value": -0.512,
+      "ci": [
+       -1.615,
+       0.617
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -0.292,
+      "ci": [
+       -1.538,
+       1.257
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -0.442,
+      "ci": [
+       -1.299,
+       0.302
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.251,
+      "ci": [
+       -0.84,
+       0.357
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -0.192,
+      "ci": [
+       -1.157,
+       0.801
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -0.545,
+      "ci": [
+       -1.737,
+       0.643
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -0.122,
+      "ci": [
+       -1.037,
+       0.67
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.063,
+      "ci": [
+       -0.682,
+       0.55
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -0.059,
+      "ci": [
+       -1.098,
+       1.035
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 0.089,
+      "ci": [
+       -1.436,
+       1.733
+      ]
+     }
+    },
+    "without Poveda": {
+     "n_a": 92,
+     "n_b": 259,
+     "recordists_a": 24,
+     "recordists_b": 46,
+     "recordists_both": 12,
+     "v3 a": {
+      "value": 2.596,
+      "ci": [
+       1.896,
+       3.389
+      ]
+     },
+     "v3 b": {
+      "value": 3.342,
+      "ci": [
+       2.665,
+       4.11
+      ]
+     },
+     "v3 a - b": {
+      "value": -0.746,
+      "ci": [
+       -1.814,
+       0.336
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": -0.931,
+      "ci": [
+       -2.689,
+       0.647
+      ]
+     },
+     "T0 a": {
+      "value": 2.921,
+      "ci": [
+       2.102,
+       3.816
+      ]
+     },
+     "T0 b": {
+      "value": 3.532,
+      "ci": [
+       2.828,
+       4.358
+      ]
+     },
+     "T0 a - b": {
+      "value": -0.61,
+      "ci": [
+       -1.777,
+       0.572
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": -0.251,
+      "ci": [
+       -1.73,
+       1.375
+      ]
+     },
+     "B1 a": {
+      "value": 3.081,
+      "ci": [
+       2.259,
+       4.02
+      ]
+     },
+     "B1 b": {
+      "value": 3.587,
+      "ci": [
+       2.899,
+       4.442
+      ]
+     },
+     "B1 a - b": {
+      "value": -0.506,
+      "ci": [
+       -1.647,
+       0.666
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -0.25,
+      "ci": [
+       -1.599,
+       1.49
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -0.485,
+      "ci": [
+       -1.312,
+       0.292
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.245,
+      "ci": [
+       -0.834,
+       0.373
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -0.24,
+      "ci": [
+       -1.206,
+       0.748
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -0.681,
+      "ci": [
+       -1.945,
+       0.712
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -0.16,
+      "ci": [
+       -1.047,
+       0.654
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.056,
+      "ci": [
+       -0.659,
+       0.565
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -0.104,
+      "ci": [
+       -1.223,
+       0.994
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": -0.001,
+      "ci": [
+       -1.571,
+       1.862
+      ]
+     }
+    },
+    "verdict_balanced": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_vs_B1_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": false
+    }
+   },
+   "whole degree minus half or decimal": {
+    "all": {
+     "n_a": 740,
+     "n_b": 54,
+     "recordists_a": 56,
+     "recordists_b": 7,
+     "recordists_both": 4,
+     "v3 a": {
+      "value": 3.106,
+      "ci": [
+       2.517,
+       3.791
+      ]
+     },
+     "v3 b": {
+      "value": 3.054,
+      "ci": [
+       1.622,
+       4.853
+      ]
+     },
+     "v3 a - b": {
+      "value": 0.053,
+      "ci": [
+       -1.81,
+       1.613
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": 0.304,
+      "ci": [
+       -3.091,
+       3.543
+      ]
+     },
+     "T0 a": {
+      "value": 3.279,
+      "ci": [
+       2.653,
+       3.998
+      ]
+     },
+     "T0 b": {
+      "value": 2.959,
+      "ci": [
+       2.133,
+       3.783
+      ]
+     },
+     "T0 a - b": {
+      "value": 0.32,
+      "ci": [
+       -0.719,
+       1.442
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 0.648,
+      "ci": [
+       -0.124,
+       1.186
+      ]
+     },
+     "B1 a": {
+      "value": 3.427,
+      "ci": [
+       2.761,
+       4.2
+      ]
+     },
+     "B1 b": {
+      "value": 2.824,
+      "ci": [
+       0.499,
+       6.096
+      ]
+     },
+     "B1 a - b": {
+      "value": 0.602,
+      "ci": [
+       -2.655,
+       2.982
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": 0.32,
+      "ci": [
+       -7.592,
+       3.604
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -0.32,
+      "ci": [
+       -0.895,
+       0.275
+      ]
+     },
+     "v3 - B1 b": {
+      "value": 0.229,
+      "ci": [
+       -1.454,
+       1.855
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -0.549,
+      "ci": [
+       -2.353,
+       1.291
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -0.015,
+      "ci": [
+       -4.086,
+       4.501
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -0.147,
+      "ci": [
+       -0.761,
+       0.426
+      ]
+     },
+     "T0 - B1 b": {
+      "value": 0.135,
+      "ci": [
+       -2.948,
+       2.132
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -0.282,
+      "ci": [
+       -2.465,
+       2.901
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 0.329,
+      "ci": [
+       -3.439,
+       8.696
+      ]
+     }
+    },
+    "without Poveda": {
+     "n_a": 300,
+     "n_b": 51,
+     "recordists_a": 55,
+     "recordists_b": 6,
+     "recordists_both": 3,
+     "v3 a": {
+      "value": 3.099,
+      "ci": [
+       2.495,
+       3.766
+      ]
+     },
+     "v3 b": {
+      "value": 2.898,
+      "ci": [
+       1.305,
+       4.806
+      ]
+     },
+     "v3 a - b": {
+      "value": 0.201,
+      "ci": [
+       -1.99,
+       1.925
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": 0.567,
+      "ci": [
+       -3.091,
+       3.543
+      ]
+     },
+     "T0 a": {
+      "value": 3.272,
+      "ci": [
+       2.627,
+       3.98
+      ]
+     },
+     "T0 b": {
+      "value": 3.039,
+      "ci": [
+       2.078,
+       3.998
+      ]
+     },
+     "T0 a - b": {
+      "value": 0.233,
+      "ci": [
+       -0.976,
+       1.429
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 0.469,
+      "ci": [
+       -0.124,
+       1.104
+      ]
+     },
+     "B1 a": {
+      "value": 3.42,
+      "ci": [
+       2.772,
+       4.178
+      ]
+     },
+     "B1 b": {
+      "value": 3.267,
+      "ci": [
+       0.53,
+       6.439
+      ]
+     },
+     "B1 a - b": {
+      "value": 0.153,
+      "ci": [
+       -3.089,
+       2.887
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -0.775,
+      "ci": [
+       -7.592,
+       3.315
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -0.321,
+      "ci": [
+       -0.849,
+       0.247
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.37,
+      "ci": [
+       -1.743,
+       0.863
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": 0.048,
+      "ci": [
+       -1.382,
+       1.502
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": 1.342,
+      "ci": [
+       -2.067,
+       4.501
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -0.148,
+      "ci": [
+       -0.734,
+       0.419
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.229,
+      "ci": [
+       -3.335,
+       2.148
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": 0.08,
+      "ci": [
+       -2.484,
+       3.278
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 1.244,
+      "ci": [
+       -3.439,
+       8.696
+      ]
+     }
+    },
+    "verdict_balanced": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_vs_B1_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": false,
+     "same_sign_second": false
+    }
+   },
+   "one-value session minus varied session": {
+    "all": {
+     "n_a": 203,
+     "n_b": 430,
+     "recordists_a": 8,
+     "recordists_b": 7,
+     "recordists_both": 5,
+     "v3 a": {
+      "value": 4.054,
+      "ci": [
+       2.54,
+       6.08
+      ]
+     },
+     "v3 b": {
+      "value": 3.169,
+      "ci": [
+       2.38,
+       3.915
+      ]
+     },
+     "v3 a - b": {
+      "value": 0.886,
+      "ci": [
+       -0.836,
+       3.018
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": 0.563,
+      "ci": [
+       -1.001,
+       2.593
+      ]
+     },
+     "T0 a": {
+      "value": 4.574,
+      "ci": [
+       2.357,
+       7.658
+      ]
+     },
+     "T0 b": {
+      "value": 3.576,
+      "ci": [
+       2.767,
+       4.411
+      ]
+     },
+     "T0 a - b": {
+      "value": 0.998,
+      "ci": [
+       -1.384,
+       4.084
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 0.614,
+      "ci": [
+       -1.048,
+       3.032
+      ]
+     },
+     "B1 a": {
+      "value": 4.78,
+      "ci": [
+       3.088,
+       6.793
+      ]
+     },
+     "B1 b": {
+      "value": 3.387,
+      "ci": [
+       2.167,
+       4.555
+      ]
+     },
+     "B1 a - b": {
+      "value": 1.393,
+      "ci": [
+       -0.644,
+       3.811
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": 0.7,
+      "ci": [
+       -1.554,
+       3.084
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -0.726,
+      "ci": [
+       -1.952,
+       0.387
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.218,
+      "ci": [
+       -1.443,
+       1.167
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -0.507,
+      "ci": [
+       -2.077,
+       0.751
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -0.137,
+      "ci": [
+       -1.442,
+       1.245
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -0.206,
+      "ci": [
+       -1.769,
+       1.418
+      ]
+     },
+     "T0 - B1 b": {
+      "value": 0.189,
+      "ci": [
+       -0.741,
+       1.342
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -0.395,
+      "ci": [
+       -2.195,
+       1.139
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": -0.086,
+      "ci": [
+       -1.404,
+       0.926
+      ]
+     }
+    },
+    "without Poveda": {
+     "n_a": 106,
+     "n_b": 90,
+     "recordists_a": 7,
+     "recordists_b": 6,
+     "recordists_both": 4,
+     "v3 a": {
+      "value": 3.951,
+      "ci": [
+       2.307,
+       6.08
+      ]
+     },
+     "v3 b": {
+      "value": 3.177,
+      "ci": [
+       2.267,
+       4.009
+      ]
+     },
+     "v3 a - b": {
+      "value": 0.773,
+      "ci": [
+       -0.962,
+       3.016
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": 0.287,
+      "ci": [
+       -1.19,
+       3.52
+      ]
+     },
+     "T0 a": {
+      "value": 4.56,
+      "ci": [
+       2.072,
+       7.815
+      ]
+     },
+     "T0 b": {
+      "value": 3.616,
+      "ci": [
+       2.663,
+       4.511
+      ]
+     },
+     "T0 a - b": {
+      "value": 0.945,
+      "ci": [
+       -1.678,
+       4.186
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 0.434,
+      "ci": [
+       -1.214,
+       4.447
+      ]
+     },
+     "B1 a": {
+      "value": 4.876,
+      "ci": [
+       2.992,
+       7.071
+      ]
+     },
+     "B1 b": {
+      "value": 3.342,
+      "ci": [
+       1.814,
+       4.858
+      ]
+     },
+     "B1 a - b": {
+      "value": 1.534,
+      "ci": [
+       -0.821,
+       4.122
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": 0.762,
+      "ci": [
+       -2.182,
+       4.4
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -0.926,
+      "ci": [
+       -2.243,
+       0.362
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.165,
+      "ci": [
+       -1.571,
+       1.594
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -0.761,
+      "ci": [
+       -2.533,
+       0.678
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -0.475,
+      "ci": [
+       -2.031,
+       1.276
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -0.316,
+      "ci": [
+       -2.134,
+       1.525
+      ]
+     },
+     "T0 - B1 b": {
+      "value": 0.274,
+      "ci": [
+       -0.826,
+       1.676
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -0.59,
+      "ci": [
+       -2.617,
+       1.241
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": -0.328,
+      "ci": [
+       -2.372,
+       0.969
+      ]
+     }
+    },
+    "verdict_balanced": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_vs_B1_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    }
+   },
+   "tier B, C or D minus tier A": {
+    "all": {
+     "n_a": 9,
+     "n_b": 785,
+     "recordists_a": 3,
+     "recordists_b": 59,
+     "recordists_both": 3,
+     "v3 a": {
+      "value": 2.586,
+      "ci": [
+       1.408,
+       3.85
+      ]
+     },
+     "v3 b": {
+      "value": 3.069,
+      "ci": [
+       2.51,
+       3.717
+      ]
+     },
+     "v3 a - b": {
+      "value": -0.483,
+      "ci": [
+       -1.86,
+       1.009
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": -1.033,
+      "ci": [
+       -2.133,
+       0.501
+      ]
+     },
+     "T0 a": {
+      "value": 3.473,
+      "ci": [
+       1.906,
+       6.164
+      ]
+     },
+     "T0 b": {
+      "value": 3.269,
+      "ci": [
+       2.664,
+       3.95
+      ]
+     },
+     "T0 a - b": {
+      "value": 0.204,
+      "ci": [
+       -1.682,
+       3.136
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 0.013,
+      "ci": [
+       -1.906,
+       3.507
+      ]
+     },
+     "B1 a": {
+      "value": 2.576,
+      "ci": [
+       1.139,
+       3.589
+      ]
+     },
+     "B1 b": {
+      "value": 3.429,
+      "ci": [
+       2.782,
+       4.164
+      ]
+     },
+     "B1 a - b": {
+      "value": -0.853,
+      "ci": [
+       -2.472,
+       0.461
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -1.26,
+      "ci": [
+       -2.844,
+       -0.199
+      ]
+     },
+     "v3 - B1 a": {
+      "value": 0.01,
+      "ci": [
+       -2.181,
+       1.361
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.36,
+      "ci": [
+       -0.906,
+       0.185
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": 0.369,
+      "ci": [
+       -1.937,
+       1.973
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": 0.226,
+      "ci": [
+       -1.933,
+       1.376
+      ]
+     },
+     "T0 - B1 a": {
+      "value": 0.897,
+      "ci": [
+       -1.239,
+       3.164
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.16,
+      "ci": [
+       -0.735,
+       0.381
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": 1.057,
+      "ci": [
+       -1.24,
+       3.476
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 1.273,
+      "ci": [
+       -1.362,
+       4.242
+      ]
+     }
+    },
+    "without Poveda": {
+     "n_a": 9,
+     "n_b": 342,
+     "recordists_a": 3,
+     "recordists_b": 58,
+     "recordists_both": 3,
+     "v3 a": {
+      "value": 2.586,
+      "ci": [
+       1.408,
+       3.85
+      ]
+     },
+     "v3 b": {
+      "value": 3.062,
+      "ci": [
+       2.491,
+       3.701
+      ]
+     },
+     "v3 a - b": {
+      "value": -0.476,
+      "ci": [
+       -1.858,
+       1.006
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": -1.033,
+      "ci": [
+       -2.133,
+       0.501
+      ]
+     },
+     "T0 a": {
+      "value": 3.473,
+      "ci": [
+       1.906,
+       6.164
+      ]
+     },
+     "T0 b": {
+      "value": 3.262,
+      "ci": [
+       2.648,
+       3.942
+      ]
+     },
+     "T0 a - b": {
+      "value": 0.211,
+      "ci": [
+       -1.699,
+       3.116
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 0.013,
+      "ci": [
+       -1.906,
+       3.507
+      ]
+     },
+     "B1 a": {
+      "value": 2.576,
+      "ci": [
+       1.139,
+       3.589
+      ]
+     },
+     "B1 b": {
+      "value": 3.424,
+      "ci": [
+       2.799,
+       4.153
+      ]
+     },
+     "B1 a - b": {
+      "value": -0.847,
+      "ci": [
+       -2.459,
+       0.402
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -1.26,
+      "ci": [
+       -2.844,
+       -0.199
+      ]
+     },
+     "v3 - B1 a": {
+      "value": 0.01,
+      "ci": [
+       -2.181,
+       1.361
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.362,
+      "ci": [
+       -0.857,
+       0.173
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": 0.371,
+      "ci": [
+       -1.939,
+       1.939
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": 0.226,
+      "ci": [
+       -1.933,
+       1.376
+      ]
+     },
+     "T0 - B1 a": {
+      "value": 0.897,
+      "ci": [
+       -1.239,
+       3.164
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.161,
+      "ci": [
+       -0.721,
+       0.376
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": 1.058,
+      "ci": [
+       -1.279,
+       3.507
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 1.273,
+      "ci": [
+       -1.362,
+       4.242
+      ]
+     }
+    },
+    "verdict_balanced": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": false
+    },
+    "verdict_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": false
+    },
+    "verdict_vs_B1_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    }
+   },
+   "sun stated minus not stated": {
+    "all": {
+     "n_a": 36,
+     "n_b": 758,
+     "recordists_a": 4,
+     "recordists_b": 59,
+     "recordists_both": 4,
+     "v3 a": {
+      "value": 2.725,
+      "ci": [
+       1.846,
+       3.28
+      ]
+     },
+     "v3 b": {
+      "value": 3.074,
+      "ci": [
+       2.511,
+       3.728
+      ]
+     },
+     "v3 a - b": {
+      "value": -0.348,
+      "ci": [
+       -1.254,
+       0.477
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": -0.757,
+      "ci": [
+       -2.45,
+       1.331
+      ]
+     },
+     "T0 a": {
+      "value": 2.7,
+      "ci": [
+       1.624,
+       3.806
+      ]
+     },
+     "T0 b": {
+      "value": 3.285,
+      "ci": [
+       2.675,
+       3.963
+      ]
+     },
+     "T0 a - b": {
+      "value": -0.586,
+      "ci": [
+       -1.675,
+       0.533
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": -1.034,
+      "ci": [
+       -2.329,
+       1.62
+      ]
+     },
+     "B1 a": {
+      "value": 2.553,
+      "ci": [
+       0.509,
+       5.797
+      ]
+     },
+     "B1 b": {
+      "value": 3.43,
+      "ci": [
+       2.785,
+       4.192
+      ]
+     },
+     "B1 a - b": {
+      "value": -0.877,
+      "ci": [
+       -2.84,
+       1.935
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -1.145,
+      "ci": [
+       -3.789,
+       2.635
+      ]
+     },
+     "v3 - B1 a": {
+      "value": 0.173,
+      "ci": [
+       -2.517,
+       1.336
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.356,
+      "ci": [
+       -0.907,
+       0.191
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": 0.529,
+      "ci": [
+       -1.776,
+       1.905
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": 0.388,
+      "ci": [
+       -1.304,
+       1.369
+      ]
+     },
+     "T0 - B1 a": {
+      "value": 0.147,
+      "ci": [
+       -1.992,
+       1.115
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.145,
+      "ci": [
+       -0.721,
+       0.401
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": 0.292,
+      "ci": [
+       -1.511,
+       1.478
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 0.111,
+      "ci": [
+       -1.015,
+       1.461
+      ]
+     }
+    },
+    "without Poveda": {
+     "n_a": 36,
+     "n_b": 315,
+     "recordists_a": 4,
+     "recordists_b": 58,
+     "recordists_both": 4,
+     "v3 a": {
+      "value": 2.725,
+      "ci": [
+       1.846,
+       3.28
+      ]
+     },
+     "v3 b": {
+      "value": 3.066,
+      "ci": [
+       2.492,
+       3.712
+      ]
+     },
+     "v3 a - b": {
+      "value": -0.341,
+      "ci": [
+       -1.299,
+       0.487
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": -0.757,
+      "ci": [
+       -2.45,
+       1.331
+      ]
+     },
+     "T0 a": {
+      "value": 2.7,
+      "ci": [
+       1.624,
+       3.806
+      ]
+     },
+     "T0 b": {
+      "value": 3.279,
+      "ci": [
+       2.661,
+       3.954
+      ]
+     },
+     "T0 a - b": {
+      "value": -0.579,
+      "ci": [
+       -1.748,
+       0.522
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": -1.034,
+      "ci": [
+       -2.329,
+       1.62
+      ]
+     },
+     "B1 a": {
+      "value": 2.553,
+      "ci": [
+       0.509,
+       5.797
+      ]
+     },
+     "B1 b": {
+      "value": 3.425,
+      "ci": [
+       2.802,
+       4.153
+      ]
+     },
+     "B1 a - b": {
+      "value": -0.872,
+      "ci": [
+       -2.896,
+       1.889
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": -1.145,
+      "ci": [
+       -3.789,
+       2.635
+      ]
+     },
+     "v3 - B1 a": {
+      "value": 0.173,
+      "ci": [
+       -2.517,
+       1.336
+      ]
+     },
+     "v3 - B1 b": {
+      "value": -0.358,
+      "ci": [
+       -0.855,
+       0.173
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": 0.531,
+      "ci": [
+       -1.76,
+       1.88
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": 0.388,
+      "ci": [
+       -1.304,
+       1.366
+      ]
+     },
+     "T0 - B1 a": {
+      "value": 0.147,
+      "ci": [
+       -1.992,
+       1.115
+      ]
+     },
+     "T0 - B1 b": {
+      "value": -0.146,
+      "ci": [
+       -0.705,
+       0.384
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": 0.293,
+      "ci": [
+       -1.465,
+       1.491
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": 0.111,
+      "ci": [
+       -1.015,
+       1.461
+      ]
+     }
+    },
+    "verdict_balanced": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    },
+    "verdict_vs_B1_within_recordist": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    }
+   },
+   "temperature in the text minus none": {
+    "n_a": 3,
+    "n_b": 791,
+    "skipped": "fewer than 5 recordings"
+   },
+   "far from cell minus not far": {
+    "n_a": 0,
+    "n_b": 794,
+    "skipped": "fewer than 5 recordings"
+   }
+  }
+ },
+ "exclusion_cost": {
+  "drop D": {
+   "removed": 50,
+   "removed_share": 0.0066,
+   "removed_by_recordist": {
+    "Cedric Mroczko": 44,
+    "Baudewijn Odé": 4,
+    "Johannes Worona": 1,
+    "Dragan Chobanov": 1
+   },
+   "species_touched": 26,
+   "species_emptied": [],
+   "species_falling_under_10": [],
+   "species_losing_half_recordings": [],
+   "species_losing_half_range": [],
+   "species_losing_quarter_range": 1,
+   "species_losing_a_recordist": 5,
+   "mean_range_loss_touched": 0.35
+  },
+  "drop C": {
+   "removed": 396,
+   "removed_share": 0.0521,
+   "removed_by_recordist": {
+    "S. Ingrisch": 348,
+    "Baudewijn Odé": 39,
+    "Julien Barataud": 9
+   },
+   "species_touched": 33,
+   "species_emptied": [
+    "Modestana ebneri"
+   ],
+   "species_falling_under_10": [
+    "Bicolorana kraussi (10 to 8)",
+    "Chorthippus rubratibialis (13 to 1)"
+   ],
+   "species_losing_half_recordings": [
+    "Chorthippus brunneus (96 to 38)",
+    "Chorthippus mollis (169 to 51)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Modestana ebneri (2 to 0)"
+   ],
+   "species_losing_half_range": [
+    "Chorthippus rubratibialis (2.0 to 0.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)"
+   ],
+   "species_losing_quarter_range": 3,
+   "species_losing_a_recordist": 13,
+   "mean_range_loss_touched": 0.33
+  },
+  "drop C and D": {
+   "removed": 446,
+   "removed_share": 0.0587,
+   "removed_by_recordist": {
+    "S. Ingrisch": 348,
+    "Cedric Mroczko": 44,
+    "Baudewijn Odé": 43,
+    "Julien Barataud": 9,
+    "Johannes Worona": 1,
+    "Dragan Chobanov": 1
+   },
+   "species_touched": 50,
+   "species_emptied": [
+    "Modestana ebneri"
+   ],
+   "species_falling_under_10": [
+    "Bicolorana kraussi (10 to 8)",
+    "Chorthippus rubratibialis (13 to 1)"
+   ],
+   "species_losing_half_recordings": [
+    "Chorthippus brunneus (96 to 38)",
+    "Chorthippus mollis (169 to 51)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Modestana ebneri (2 to 0)"
+   ],
+   "species_losing_half_range": [
+    "Chorthippus rubratibialis (2.0 to 0.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)"
+   ],
+   "species_losing_quarter_range": 4,
+   "species_losing_a_recordist": 16,
+   "mean_range_loss_touched": 0.4
+  },
+  "drop B, C and D": {
+   "removed": 1362,
+   "removed_share": 0.1794,
+   "removed_by_recordist": {
+    "Julien Barataud": 742,
+    "S. Ingrisch": 350,
+    "Baudewijn Odé": 118,
+    "Dragan Chobanov": 106,
+    "Cedric Mroczko": 44,
+    "Johannes Worona": 1,
+    "Rob Felix": 1
+   },
+   "species_touched": 136,
+   "species_emptied": [
+    "Conocephalus concolor",
+    "Ephippiger persicarius",
+    "Modestana ebneri",
+    "Parasteropleurus martorellii"
+   ],
+   "species_falling_under_10": [
+    "Acheta hispanicus (10 to 9)",
+    "Ancistrura nigrovittata (15 to 5)",
+    "Anonconotus baracunensis (10 to 2)",
+    "Bicolorana kraussi (10 to 8)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Ephippiger persicarius (15 to 0)",
+    "Gryllodinus kerkennensis (11 to 4)",
+    "Leptophyes albovittata (21 to 5)",
+    "Leptophyes boscii (15 to 7)",
+    "Odontura macphersoni (12 to 9)",
+    "Pachytrachis striolatus (14 to 5)",
+    "Parnassiana coracis (12 to 9)",
+    "Poecilimon hamatus (18 to 5)",
+    "Poecilimon zimmeri (13 to 6)",
+    "Pseudochorthippus montanus (11 to 9)",
+    "Roeseliana ambitiosa (11 to 4)",
+    "Tettigonia longispina (10 to 9)"
+   ],
+   "species_losing_half_recordings": [
+    "Anadrymadusa ornatipennis (6 to 1)",
+    "Ancistrura nigrovittata (15 to 5)",
+    "Anonconotus baracunensis (10 to 2)",
+    "Chorthippus brunneus (96 to 36)",
+    "Chorthippus mollis (169 to 51)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Conocephalus concolor (1 to 0)",
+    "Ephippiger persicarius (15 to 0)",
+    "Gryllodinus kerkennensis (11 to 4)",
+    "Leptophyes albovittata (21 to 5)",
+    "Leptophyes boscii (15 to 7)",
+    "Lluciapomaresius asturiensis (8 to 1)",
+    "Modestana ebneri (2 to 0)",
+    "Pachytrachis striolatus (14 to 5)",
+    "Parasteropleurus martorellii (3 to 0)",
+    "Poecilimon hamatus (18 to 5)",
+    "Poecilimon zimmeri (13 to 6)",
+    "Roeseliana ambitiosa (11 to 4)",
+    "Roeseliana azami (89 to 36)",
+    "Tettigonia caudata (29 to 13)",
+    "Uromenus brevicollis (46 to 22)"
+   ],
+   "species_losing_half_range": [
+    "Anadrymadusa ornatipennis (6.5 to 0.0 °C)",
+    "Anonconotus baracunensis (12.0 to 0.0 °C)",
+    "Chorthippus rubratibialis (2.0 to 0.0 °C)",
+    "Ephippiger persicarius (19.0 to 0.0 °C)",
+    "Lluciapomaresius asturiensis (19.0 to 0.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)",
+    "Montana stricta (11.0 to 1.0 °C)",
+    "Pachytrachis striolatus (15.0 to 7.0 °C)",
+    "Parasteropleurus martorellii (5.0 to 0.0 °C)",
+    "Poecilimon amissus (10.5 to 4.0 °C)",
+    "Poecilimon hamatus (11.5 to 2.5 °C)",
+    "Poecilimon zimmeri (11.5 to 4.5 °C)",
+    "Pseudochorthippus montanus (7.0 to 3.2 °C)",
+    "Pterolepis cordubensis (18.0 to 5.0 °C)",
+    "Rhacocleis baccettii (18.0 to 5.0 °C)",
+    "Rhacocleis maculipedes (13.0 to 5.0 °C)",
+    "Thyreonotus bidens (12.0 to 3.0 °C)"
+   ],
+   "species_losing_quarter_range": 31,
+   "species_losing_a_recordist": 27,
+   "mean_range_loss_touched": 2.36
+  },
+  "drop C, D and sun stated": {
+   "removed": 616,
+   "removed_share": 0.0811,
+   "removed_by_recordist": {
+    "S. Ingrisch": 460,
+    "Baudewijn Odé": 76,
+    "Cedric Mroczko": 44,
+    "Julien Barataud": 34,
+    "Johannes Worona": 1,
+    "Dragan Chobanov": 1
+   },
+   "species_touched": 62,
+   "species_emptied": [
+    "Modestana ebneri",
+    "Poecilimon superbus"
+   ],
+   "species_falling_under_10": [
+    "Bicolorana kraussi (10 to 8)",
+    "Chorthippus rubratibialis (13 to 1)"
+   ],
+   "species_losing_half_recordings": [
+    "Chorthippus biguttulus (221 to 52)",
+    "Chorthippus brunneus (96 to 33)",
+    "Chorthippus mollis (169 to 33)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Modestana ebneri (2 to 0)",
+    "Poecilimon superbus (1 to 0)"
+   ],
+   "species_losing_half_range": [
+    "Chorthippus rubratibialis (2.0 to 0.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)"
+   ],
+   "species_losing_quarter_range": 4,
+   "species_losing_a_recordist": 21,
+   "mean_range_loss_touched": 0.35
+  },
+  "drop C, D and far from cell": {
+   "removed": 494,
+   "removed_share": 0.0651,
+   "removed_by_recordist": {
+    "S. Ingrisch": 348,
+    "Cedric Mroczko": 55,
+    "Baudewijn Odé": 49,
+    "Julien Barataud": 38,
+    "Dragan Chobanov": 3,
+    "Johannes Worona": 1
+   },
+   "species_touched": 67,
+   "species_emptied": [
+    "Modestana ebneri"
+   ],
+   "species_falling_under_10": [
+    "Bicolorana kraussi (10 to 8)",
+    "Chorthippus rubratibialis (13 to 1)"
+   ],
+   "species_losing_half_recordings": [
+    "Chorthippus brunneus (96 to 38)",
+    "Chorthippus mollis (169 to 51)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Modestana ebneri (2 to 0)"
+   ],
+   "species_losing_half_range": [
+    "Chorthippus rubratibialis (2.0 to 0.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)",
+    "Parnassiana coracis (5.1 to 0.8 °C)"
+   ],
+   "species_losing_quarter_range": 9,
+   "species_losing_a_recordist": 17,
+   "mean_range_loss_touched": 1.24
+  },
+  "drop multiples of 5": {
+   "removed": 1869,
+   "removed_share": 0.2461,
+   "removed_by_recordist": {
+    "Baudewijn Odé": 729,
+    "Julien Barataud": 636,
+    "Cedric Mroczko": 212,
+    "S. Ingrisch": 163,
+    "Dragan Chobanov": 57,
+    "David Martinez Viejo": 34,
+    "Ray Tsu 诸仁": 5,
+    "Daniel Parker": 4,
+    "Vincent Pourchaire": 4,
+    "Howon Rhee": 4,
+    "小菜鸟": 4,
+    "Gilles San Martin": 4,
+    "Vladimír Nemček": 3,
+    "Rob Felix": 2,
+    "Lars Lachmann": 1,
+    "Nelson Conceição": 1,
+    "Walter Wallner": 1,
+    "Clement Bruneau": 1,
+    "Simon Elliott": 1,
+    "Tomás Gris": 1,
+    "Ruud Maarschall": 1,
+    "Karim Haddad": 1
+   },
+   "species_touched": 183,
+   "species_emptied": [
+    "Conocephalus concolor",
+    "Omocestus panteli"
+   ],
+   "species_falling_under_10": [
+    "Acheta hispanicus (10 to 8)",
+    "Chorthippus rubratibialis (13 to 4)",
+    "Ephippiger perforatus (10 to 4)",
+    "Eumodicogryllus theryi (14 to 5)",
+    "Gryllodinus kerkennensis (11 to 9)",
+    "Loxoblemmus equestris (12 to 9)",
+    "Neocallicrania selligera (18 to 9)",
+    "Odontura macphersoni (12 to 6)",
+    "Omocestus panteli (10 to 0)",
+    "Pachytrachis striolatus (14 to 9)",
+    "Parnassiana chelmos (13 to 9)",
+    "Parnassiana coracis (12 to 9)",
+    "Pholidoptera macedonica (10 to 4)",
+    "Pseudochorthippus montanus (11 to 9)",
+    "Psorodonotus macedonicus (11 to 9)",
+    "Tarbinskiellus portentosus (11 to 7)",
+    "Tartarogryllus tartarus (12 to 4)",
+    "Tettigonia longispina (10 to 8)"
+   ],
+   "species_losing_half_recordings": [
+    "Acheta domesticus (24 to 12)",
+    "Chorthippus rubratibialis (13 to 4)",
+    "Chorthippus vagans (40 to 20)",
+    "Conocephalus concolor (1 to 0)",
+    "Dociostaurus jagoi (8 to 4)",
+    "Dociostaurus maroccanus (5 to 2)",
+    "Ephippiger perforatus (10 to 4)",
+    "Euchorthippus elegantulus (7 to 3)",
+    "Eumodicogryllus theryi (14 to 5)",
+    "Eupholidoptera megastyla (9 to 3)",
+    "Gryllotalpa vineae (31 to 12)",
+    "Modestana ebneri (2 to 1)",
+    "Natula averni (53 to 14)",
+    "Neocallicrania selligera (18 to 9)",
+    "Odontura macphersoni (12 to 6)",
+    "Omocestus panteli (10 to 0)",
+    "Pholidoptera macedonica (10 to 4)",
+    "Platycleis escalerai (8 to 3)",
+    "Poecilimon orbelicus (2 to 1)",
+    "Poecilimon schmidtii (6 to 2)",
+    "Tartarogryllus tartarus (12 to 4)"
+   ],
+   "species_losing_half_range": [
+    "Dociostaurus maroccanus (3.0 to 1.0 °C)",
+    "Ephippiger perforatus (5.0 to 1.0 °C)",
+    "Eugryllodes escalerae (10.0 to 4.0 °C)",
+    "Eupholidoptera megastyla (4.0 to 0.0 °C)",
+    "Loxoblemmus equestris (10.0 to 4.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)",
+    "Natula averni (20.0 to 9.0 °C)",
+    "Neocallicrania selligera (20.0 to 4.0 °C)",
+    "Omocestus panteli (10.0 to 0.0 °C)",
+    "Omocestus rufipes (20.0 to 8.0 °C)",
+    "Pholidoptera macedonica (7.1 to 0.7 °C)",
+    "Platycleis escalerai (15.0 to 0.0 °C)",
+    "Poecilimon elegans (0.5 to 0.0 °C)",
+    "Poecilimon orbelicus (3.0 to 0.0 °C)",
+    "Poecilimon schmidtii (6.0 to 0.0 °C)",
+    "Rhacocleis graeca (4.0 to 0.0 °C)"
+   ],
+   "species_losing_quarter_range": 33,
+   "species_losing_a_recordist": 65,
+   "mean_range_loss_touched": 1.39
+  },
+  "drop one-value sessions over 3 h": {
+   "removed": 217,
+   "removed_share": 0.0286,
+   "removed_by_recordist": {
+    "Baudewijn Odé": 150,
+    "Cedric Mroczko": 36,
+    "Julien Barataud": 18,
+    "Dragan Chobanov": 10,
+    "David Martinez Viejo": 3
+   },
+   "species_touched": 58,
+   "species_emptied": [],
+   "species_falling_under_10": [
+    "Ancistrura nigrovittata (15 to 9)",
+    "Neocallicrania selligera (18 to 9)"
+   ],
+   "species_losing_half_recordings": [
+    "Neocallicrania selligera (18 to 9)",
+    "Poecilimon orbelicus (2 to 1)"
+   ],
+   "species_losing_half_range": [
+    "Poecilimon orbelicus (3.0 to 0.0 °C)"
+   ],
+   "species_losing_quarter_range": 2,
+   "species_losing_a_recordist": 6,
+   "mean_range_loss_touched": 0.25
+  },
+  "earlier lamp, caged, unknown rules": {
+   "removed": 527,
+   "removed_share": 0.0694,
+   "removed_by_recordist": {
+    "S. Ingrisch": 350,
+    "Dragan Chobanov": 67,
+    "Baudewijn Odé": 66,
+    "Cedric Mroczko": 44
+   },
+   "species_touched": 67,
+   "species_emptied": [
+    "Modestana ebneri"
+   ],
+   "species_falling_under_10": [
+    "Ancistrura nigrovittata (15 to 5)",
+    "Bicolorana kraussi (10 to 8)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Gryllodinus kerkennensis (11 to 4)",
+    "Poecilimon zimmeri (13 to 7)"
+   ],
+   "species_losing_half_recordings": [
+    "Ancistrura nigrovittata (15 to 5)",
+    "Chorthippus brunneus (96 to 37)",
+    "Chorthippus mollis (169 to 51)",
+    "Chorthippus rubratibialis (13 to 1)",
+    "Gryllodinus kerkennensis (11 to 4)",
+    "Modestana ebneri (2 to 0)"
+   ],
+   "species_losing_half_range": [
+    "Chorthippus rubratibialis (2.0 to 0.0 °C)",
+    "Modestana ebneri (2.0 to 0.0 °C)",
+    "Poecilimon zimmeri (11.5 to 5.5 °C)"
+   ],
+   "species_losing_quarter_range": 6,
+   "species_losing_a_recordist": 17,
+   "mean_range_loss_touched": 0.39
+  }
+ },
+ "sampling": {
+  "bin_width_C": 2.0,
+  "species": 203,
+  "recordings": 7594,
+  "draws_per_pass": 13352,
+  "schemes": {
+   "uniform": {
+    "ess": 7594.0,
+    "ess_share": 1.0,
+    "max_ratio": 1.0,
+    "max_expected_draws_per_pass": 1.8,
+    "recordings_at_5x_or_more": 0,
+    "recordings_at_10x_or_more": 0,
+    "recordings_under_half": 0,
+    "draw_mass_top_1pct_recordings": 0.01,
+    "species_ess_ratio": {
+     "n": 203,
+     "mean": 1.0,
+     "median": 1.0,
+     "sd": 0.0,
+     "mean_abs": 1.0,
+     "p10": 1.0,
+     "p90": 1.0
+    },
+    "species_ess_ratio_under_half": 0,
+    "species_max_ratio": {
+     "n": 203,
+     "mean": 1.0,
+     "median": 1.0,
+     "sd": 0.0,
+     "mean_abs": 1.0,
+     "p10": 1.0,
+     "p90": 1.0
+    },
+    "mass_one_recording_bins": 0.042,
+    "mass_one_recordist_bins": 0.381,
+    "mass_one_session_bins": 0.128,
+    "mass_tier": {
+     "A": 0.8206,
+     "B": 0.1206,
+     "C": 0.0521,
+     "D": 0.0066
+    },
+    "mass_heat": 0.0503,
+    "mass_far_from_cell": 0.0065,
+    "pooled": {
+     "mean": 23.38,
+     "sd": 5.65,
+     "p05": 14.0,
+     "p25": 20.0,
+     "p50": 24.0,
+     "p75": 27.0,
+     "p95": 33.0,
+     "under_14": 0.045,
+     "14_to_30": 0.819,
+     "30_or_over": 0.136,
+     "abs_distance_from_species_median": 3.44
+    },
+    "pooled_hist": {
+     "0": 0.0,
+     "2": 0.0007,
+     "4": 0.0003,
+     "6": 0.0032,
+     "8": 0.0049,
+     "10": 0.0116,
+     "12": 0.0244,
+     "14": 0.0419,
+     "16": 0.0604,
+     "18": 0.0773,
+     "20": 0.1344,
+     "22": 0.1409,
+     "24": 0.1742,
+     "26": 0.1061,
+     "28": 0.0839,
+     "30": 0.0618,
+     "32": 0.0352,
+     "34": 0.0253,
+     "36": 0.009,
+     "38": 0.0038,
+     "40": 0.0008,
+     "42": 0.0001,
+     "44": 0.0,
+     "46": 0.0,
+     "48": 0.0,
+     "50": 0.0
+    }
+   },
+   "tempered": {
+    "ess": 6411.0,
+    "ess_share": 0.844,
+    "max_ratio": 5.4,
+    "max_expected_draws_per_pass": 9.5,
+    "recordings_at_5x_or_more": 3,
+    "recordings_at_10x_or_more": 0,
+    "recordings_under_half": 0,
+    "draw_mass_top_1pct_recordings": 0.031,
+    "species_ess_ratio": {
+     "n": 203,
+     "mean": 0.89,
+     "median": 0.89,
+     "sd": 0.07,
+     "mean_abs": 0.89,
+     "p10": 0.8,
+     "p90": 0.97
+    },
+    "species_ess_ratio_under_half": 0,
+    "species_max_ratio": {
+     "n": 203,
+     "mean": 2.05,
+     "median": 1.94,
+     "sd": 0.73,
+     "mean_abs": 2.05,
+     "p10": 1.24,
+     "p90": 2.89
+    },
+    "mass_one_recording_bins": 0.088,
+    "mass_one_recordist_bins": 0.452,
+    "mass_one_session_bins": 0.19,
+    "mass_tier": {
+     "A": 0.8129,
+     "B": 0.1358,
+     "C": 0.0451,
+     "D": 0.0062
+    },
+    "mass_heat": 0.0431,
+    "mass_far_from_cell": 0.0089,
+    "pooled": {
+     "mean": 23.32,
+     "sd": 6.21,
+     "p05": 13.0,
+     "p25": 19.0,
+     "p50": 23.8,
+     "p75": 27.5,
+     "p95": 34.0,
+     "under_14": 0.061,
+     "14_to_30": 0.78,
+     "30_or_over": 0.159,
+     "abs_distance_from_species_median": 4.2
+    },
+    "pooled_hist": {
+     "0": 0.0,
+     "2": 0.001,
+     "4": 0.0005,
+     "6": 0.0053,
+     "8": 0.0084,
+     "10": 0.0165,
+     "12": 0.0293,
+     "14": 0.0494,
+     "16": 0.0679,
+     "18": 0.0833,
+     "20": 0.1165,
+     "22": 0.1238,
+     "24": 0.1468,
+     "26": 0.1059,
+     "28": 0.0866,
+     "30": 0.066,
+     "32": 0.0412,
+     "34": 0.0297,
+     "36": 0.0132,
+     "38": 0.007,
+     "40": 0.0013,
+     "42": 0.0002,
+     "44": 0.0,
+     "46": 0.0,
+     "48": 0.0,
+     "50": 0.0
+    }
+   },
+   "balanced": {
+    "ess": 3367.4,
+    "ess_share": 0.443,
+    "max_ratio": 22.1,
+    "max_expected_draws_per_pass": 38.9,
+    "recordings_at_5x_or_more": 116,
+    "recordings_at_10x_or_more": 11,
+    "recordings_under_half": 2207,
+    "draw_mass_top_1pct_recordings": 0.08,
+    "species_ess_ratio": {
+     "n": 203,
+     "mean": 0.63,
+     "median": 0.61,
+     "sd": 0.19,
+     "mean_abs": 0.63,
+     "p10": 0.4,
+     "p90": 0.89
+    },
+    "species_ess_ratio_under_half": 58,
+    "species_max_ratio": {
+     "n": 203,
+     "mean": 4.0,
+     "median": 3.33,
+     "sd": 2.86,
+     "mean_abs": 4.0,
+     "p10": 1.5,
+     "p90": 6.47
+    },
+    "mass_one_recording_bins": 0.172,
+    "mass_one_recordist_bins": 0.553,
+    "mass_one_session_bins": 0.29,
+    "mass_tier": {
+     "A": 0.8039,
+     "B": 0.1547,
+     "C": 0.034,
+     "D": 0.0074
+    },
+    "mass_heat": 0.0317,
+    "mass_far_from_cell": 0.0121,
+    "pooled": {
+     "mean": 23.29,
+     "sd": 6.94,
+     "p05": 12.0,
+     "p25": 18.0,
+     "p50": 23.6,
+     "p75": 28.0,
+     "p95": 34.9,
+     "under_14": 0.085,
+     "14_to_30": 0.721,
+     "30_or_over": 0.194,
+     "abs_distance_from_species_median": 5.17
+    },
+    "pooled_hist": {
+     "0": 0.0,
+     "2": 0.0012,
+     "4": 0.0007,
+     "6": 0.0081,
+     "8": 0.0144,
+     "10": 0.0244,
+     "12": 0.0363,
+     "14": 0.0577,
+     "16": 0.0742,
+     "18": 0.0872,
+     "20": 0.0973,
+     "22": 0.1007,
+     "24": 0.1164,
+     "26": 0.1009,
+     "28": 0.0862,
+     "30": 0.0712,
+     "32": 0.0516,
+     "34": 0.0357,
+     "36": 0.0205,
+     "38": 0.0129,
+     "40": 0.0022,
+     "42": 0.0002,
+     "44": 0.0,
+     "46": 0.0,
+     "48": 0.0,
+     "50": 0.0
+    }
+   }
+  },
+  "histograms": {
+   "occupied_bins": {
+    "1": 5,
+    "2": 13,
+    "3": 17,
+    "4": 20,
+    "5": 29,
+    "6": 20,
+    "7": 15,
+    "8": 20,
+    "9": 13,
+    "10": 15,
+    "11": 19,
+    "12": 5,
+    "13": 7,
+    "14": 4,
+    "15": 1
+   },
+   "species_under_3_bins": 18,
+   "recordings_in_species_under_3_bins": 101,
+   "median_occupied_bins": 6.0,
+   "median_range_C": 15.0,
+   "modal_share": {
+    "n": 203,
+    "mean": 0.39,
+    "median": 0.35,
+    "sd": 0.18,
+    "mean_abs": 0.39,
+    "p10": 0.2,
+    "p90": 0.62
+   },
+   "modal_share_recording_weighted": 0.309,
+   "bins_total": 1390,
+   "bins_one_recording": 317,
+   "bins_one_recordist": 894,
+   "bins_one_session": 525,
+   "mean_top_recordist_share_per_bin": 0.897,
+   "mean_top_session_share_per_bin": 0.715
+  },
+  "within_species_variance_between_recordists": 0.204,
+  "val_relation": {
+   "val_species_without_train": 0,
+   "val_recordings_without_train_species": 0,
+   "by_distance_from_train_median": {
+    "under 2 °C": {
+     "n": 229,
+     "recordists": 32,
+     "v3": {
+      "value": 1.546,
+      "ci": [
+       1.167,
+       1.915
+      ]
+     },
+     "T0": {
+      "value": 1.933,
+      "ci": [
+       1.512,
+       2.368
+      ]
+     },
+     "B1": {
+      "value": 1.104,
+      "ci": [
+       0.865,
+       1.359
+      ]
+     },
+     "v3 - B1": {
+      "value": 0.442,
+      "ci": [
+       0.014,
+       0.868
+      ]
+     },
+     "T0 - B1": {
+      "value": 0.829,
+      "ci": [
+       0.441,
+       1.292
+      ]
+     },
+     "v3 pull": {
+      "value": -0.134,
+      "ci": [
+       -0.63,
+       0.391
+      ]
+     },
+     "T0 pull": {
+      "value": -0.016,
+      "ci": [
+       -0.672,
+       0.6
+      ]
+     },
+     "distance": {
+      "value": 0.738,
+      "ci": [
+       0.587,
+       0.89
+      ]
+     },
+     "v3 pull share": {
+      "value": -0.685,
+      "ci": [
+       -1.699,
+       0.052
+      ]
+     },
+     "T0 pull share": {
+      "value": -0.695,
+      "ci": [
+       -1.735,
+       0.412
+      ]
+     }
+    },
+    "2 to 4 °C": {
+     "n": 229,
+     "recordists": 29,
+     "v3": {
+      "value": 3.296,
+      "ci": [
+       2.752,
+       4.003
+      ]
+     },
+     "T0": {
+      "value": 3.325,
+      "ci": [
+       2.55,
+       4.141
+      ]
+     },
+     "B1": {
+      "value": 2.554,
+      "ci": [
+       2.247,
+       2.872
+      ]
+     },
+     "v3 - B1": {
+      "value": 0.741,
+      "ci": [
+       0.111,
+       1.534
+      ]
+     },
+     "T0 - B1": {
+      "value": 0.771,
+      "ci": [
+       0.083,
+       1.538
+      ]
+     },
+     "v3 pull": {
+      "value": 2.411,
+      "ci": [
+       1.49,
+       3.41
+      ]
+     },
+     "T0 pull": {
+      "value": 2.482,
+      "ci": [
+       1.456,
+       3.565
+      ]
+     },
+     "distance": {
+      "value": 2.629,
+      "ci": [
+       2.429,
+       2.822
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.759,
+      "ci": [
+       0.532,
+       0.957
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.903,
+      "ci": [
+       0.693,
+       1.241
+      ]
+     }
+    },
+    "4 to 6 °C": {
+     "n": 180,
+     "recordists": 24,
+     "v3": {
+      "value": 2.933,
+      "ci": [
+       2.206,
+       3.809
+      ]
+     },
+     "T0": {
+      "value": 3.294,
+      "ci": [
+       2.622,
+       4.055
+      ]
+     },
+     "B1": {
+      "value": 4.495,
+      "ci": [
+       4.163,
+       4.814
+      ]
+     },
+     "v3 - B1": {
+      "value": -1.562,
+      "ci": [
+       -2.319,
+       -0.652
+      ]
+     },
+     "T0 - B1": {
+      "value": -1.201,
+      "ci": [
+       -1.891,
+       -0.391
+      ]
+     },
+     "v3 pull": {
+      "value": 2.027,
+      "ci": [
+       0.916,
+       3.118
+      ]
+     },
+     "T0 pull": {
+      "value": 2.349,
+      "ci": [
+       1.239,
+       3.409
+      ]
+     },
+     "distance": {
+      "value": 4.708,
+      "ci": [
+       4.51,
+       4.908
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.412,
+      "ci": [
+       0.343,
+       0.551
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.437,
+      "ci": [
+       0.363,
+       0.631
+      ]
+     }
+    },
+    "6 °C or more": {
+     "n": 156,
+     "recordists": 21,
+     "v3": {
+      "value": 5.651,
+      "ci": [
+       4.586,
+       6.766
+      ]
+     },
+     "T0": {
+      "value": 5.5,
+      "ci": [
+       4.332,
+       6.748
+      ]
+     },
+     "B1": {
+      "value": 8.124,
+      "ci": [
+       7.229,
+       9.235
+      ]
+     },
+     "v3 - B1": {
+      "value": -2.473,
+      "ci": [
+       -3.328,
+       -1.618
+      ]
+     },
+     "T0 - B1": {
+      "value": -2.624,
+      "ci": [
+       -3.8,
+       -1.402
+      ]
+     },
+     "v3 pull": {
+      "value": 5.585,
+      "ci": [
+       4.539,
+       6.714
+      ]
+     },
+     "T0 pull": {
+      "value": 5.4,
+      "ci": [
+       4.239,
+       6.657
+      ]
+     },
+     "distance": {
+      "value": 8.545,
+      "ci": [
+       7.79,
+       9.425
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.616,
+      "ci": [
+       0.56,
+       0.722
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.62,
+      "ci": [
+       0.547,
+       0.764
+      ]
+     }
+    }
+   },
+   "by_balanced_draw_factor": {
+    "bin drawn less (factor under 1)": {
+     "n": 391,
+     "recordists": 43,
+     "v3": {
+      "value": 2.105,
+      "ci": [
+       1.672,
+       2.6
+      ]
+     },
+     "T0": {
+      "value": 2.263,
+      "ci": [
+       1.793,
+       2.759
+      ]
+     },
+     "B1": {
+      "value": 1.984,
+      "ci": [
+       1.621,
+       2.371
+      ]
+     },
+     "v3 - B1": {
+      "value": 0.121,
+      "ci": [
+       -0.319,
+       0.528
+      ]
+     },
+     "T0 - B1": {
+      "value": 0.279,
+      "ci": [
+       -0.179,
+       0.713
+      ]
+     },
+     "v3 pull": {
+      "value": 0.73,
+      "ci": [
+       0.065,
+       1.394
+      ]
+     },
+     "T0 pull": {
+      "value": 0.717,
+      "ci": [
+       0.001,
+       1.436
+      ]
+     },
+     "distance": {
+      "value": 1.804,
+      "ci": [
+       1.415,
+       2.233
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.433,
+      "ci": [
+       -0.087,
+       0.619
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.481,
+      "ci": [
+       -0.056,
+       0.656
+      ]
+     }
+    },
+    "factor 1 to 2": {
+     "n": 159,
+     "recordists": 26,
+     "v3": {
+      "value": 3.494,
+      "ci": [
+       2.749,
+       4.341
+      ]
+     },
+     "T0": {
+      "value": 3.924,
+      "ci": [
+       3.111,
+       4.788
+      ]
+     },
+     "B1": {
+      "value": 4.202,
+      "ci": [
+       3.364,
+       5.082
+      ]
+     },
+     "v3 - B1": {
+      "value": -0.709,
+      "ci": [
+       -1.797,
+       0.446
+      ]
+     },
+     "T0 - B1": {
+      "value": -0.279,
+      "ci": [
+       -1.429,
+       0.854
+      ]
+     },
+     "v3 pull": {
+      "value": 2.724,
+      "ci": [
+       1.61,
+       3.835
+      ]
+     },
+     "T0 pull": {
+      "value": 3.008,
+      "ci": [
+       1.747,
+       4.289
+      ]
+     },
+     "distance": {
+      "value": 4.521,
+      "ci": [
+       3.718,
+       5.426
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.456,
+      "ci": [
+       0.371,
+       0.728
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.441,
+      "ci": [
+       0.319,
+       0.816
+      ]
+     }
+    },
+    "factor 2 or more": {
+     "n": 129,
+     "recordists": 20,
+     "v3": {
+      "value": 3.865,
+      "ci": [
+       2.907,
+       4.926
+      ]
+     },
+     "T0": {
+      "value": 4.24,
+      "ci": [
+       3.229,
+       5.434
+      ]
+     },
+     "B1": {
+      "value": 5.346,
+      "ci": [
+       4.335,
+       6.396
+      ]
+     },
+     "v3 - B1": {
+      "value": -1.481,
+      "ci": [
+       -2.394,
+       -0.446
+      ]
+     },
+     "T0 - B1": {
+      "value": -1.106,
+      "ci": [
+       -2.045,
+       -0.135
+      ]
+     },
+     "v3 pull": {
+      "value": 3.249,
+      "ci": [
+       2.006,
+       4.587
+      ]
+     },
+     "T0 pull": {
+      "value": 3.772,
+      "ci": [
+       2.46,
+       5.145
+      ]
+     },
+     "distance": {
+      "value": 5.482,
+      "ci": [
+       4.586,
+       6.503
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.61,
+      "ci": [
+       0.456,
+       0.755
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.774,
+      "ci": [
+       0.568,
+       1.041
+      ]
+     }
+    },
+    "no train recording in the bin": {
+     "n": 115,
+     "recordists": 9,
+     "v3": {
+      "value": 6.895,
+      "ci": [
+       4.573,
+       9.539
+      ]
+     },
+     "T0": {
+      "value": 5.81,
+      "ci": [
+       3.697,
+       8.108
+      ]
+     },
+     "B1": {
+      "value": 8.5,
+      "ci": [
+       6.183,
+       11.19
+      ]
+     },
+     "v3 - B1": {
+      "value": -1.605,
+      "ci": [
+       -2.85,
+       -0.116
+      ]
+     },
+     "T0 - B1": {
+      "value": -2.689,
+      "ci": [
+       -4.424,
+       -0.839
+      ]
+     },
+     "v3 pull": {
+      "value": 6.682,
+      "ci": [
+       4.225,
+       9.441
+      ]
+     },
+     "T0 pull": {
+      "value": 5.449,
+      "ci": [
+       3.104,
+       7.991
+      ]
+     },
+     "distance": {
+      "value": 8.658,
+      "ci": [
+       6.765,
+       10.739
+      ]
+     },
+     "v3 pull share": {
+      "value": 0.589,
+      "ci": [
+       0.502,
+       1.055
+      ]
+     },
+     "T0 pull share": {
+      "value": 0.56,
+      "ci": [
+       0.416,
+       0.914
+      ]
+     }
+    }
+   },
+   "upweighted minus downweighted bins": {
+    "all": {
+     "n_a": 244,
+     "n_b": 391,
+     "recordists_a": 23,
+     "recordists_b": 43,
+     "recordists_both": 15,
+     "v3 a": {
+      "value": 4.754,
+      "ci": [
+       3.545,
+       6.128
+      ]
+     },
+     "v3 b": {
+      "value": 2.105,
+      "ci": [
+       1.672,
+       2.6
+      ]
+     },
+     "v3 a - b": {
+      "value": 2.649,
+      "ci": [
+       1.412,
+       3.933
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": 2.305,
+      "ci": [
+       1.177,
+       3.399
+      ]
+     },
+     "T0 a": {
+      "value": 4.727,
+      "ci": [
+       3.628,
+       6.028
+      ]
+     },
+     "T0 b": {
+      "value": 2.263,
+      "ci": [
+       1.793,
+       2.759
+      ]
+     },
+     "T0 a - b": {
+      "value": 2.464,
+      "ci": [
+       1.274,
+       3.842
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 1.283,
+      "ci": [
+       -0.007,
+       2.545
+      ]
+     },
+     "B1 a": {
+      "value": 6.263,
+      "ci": [
+       4.864,
+       7.847
+      ]
+     },
+     "B1 b": {
+      "value": 1.984,
+      "ci": [
+       1.621,
+       2.371
+      ]
+     },
+     "B1 a - b": {
+      "value": 4.279,
+      "ci": [
+       2.864,
+       5.799
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": 4.125,
+      "ci": [
+       2.514,
+       5.649
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -1.509,
+      "ci": [
+       -2.356,
+       -0.564
+      ]
+     },
+     "v3 - B1 b": {
+      "value": 0.121,
+      "ci": [
+       -0.319,
+       0.528
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -1.629,
+      "ci": [
+       -2.574,
+       -0.594
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -1.82,
+      "ci": [
+       -3.1,
+       -0.412
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -1.537,
+      "ci": [
+       -2.499,
+       -0.5
+      ]
+     },
+     "T0 - B1 b": {
+      "value": 0.279,
+      "ci": [
+       -0.179,
+       0.713
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -1.815,
+      "ci": [
+       -2.933,
+       -0.624
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": -2.843,
+      "ci": [
+       -4.241,
+       -1.49
+      ]
+     }
+    },
+    "without Poveda": {
+     "n_a": 101,
+     "n_b": 183,
+     "recordists_a": 22,
+     "recordists_b": 42,
+     "recordists_both": 14,
+     "v3 a": {
+      "value": 4.784,
+      "ci": [
+       3.499,
+       6.188
+      ]
+     },
+     "v3 b": {
+      "value": 2.081,
+      "ci": [
+       1.644,
+       2.575
+      ]
+     },
+     "v3 a - b": {
+      "value": 2.703,
+      "ci": [
+       1.382,
+       4.059
+      ]
+     },
+     "v3 a - b within recordist": {
+      "value": 2.399,
+      "ci": [
+       1.208,
+       3.558
+      ]
+     },
+     "T0 a": {
+      "value": 4.76,
+      "ci": [
+       3.541,
+       6.127
+      ]
+     },
+     "T0 b": {
+      "value": 2.237,
+      "ci": [
+       1.761,
+       2.76
+      ]
+     },
+     "T0 a - b": {
+      "value": 2.522,
+      "ci": [
+       1.236,
+       3.907
+      ]
+     },
+     "T0 a - b within recordist": {
+      "value": 1.327,
+      "ci": [
+       0.0,
+       2.606
+      ]
+     },
+     "B1 a": {
+      "value": 6.318,
+      "ci": [
+       4.896,
+       7.837
+      ]
+     },
+     "B1 b": {
+      "value": 1.972,
+      "ci": [
+       1.605,
+       2.345
+      ]
+     },
+     "B1 a - b": {
+      "value": 4.345,
+      "ci": [
+       2.867,
+       5.878
+      ]
+     },
+     "B1 a - b within recordist": {
+      "value": 4.236,
+      "ci": [
+       2.552,
+       5.931
+      ]
+     },
+     "v3 - B1 a": {
+      "value": -1.534,
+      "ci": [
+       -2.431,
+       -0.552
+      ]
+     },
+     "v3 - B1 b": {
+      "value": 0.109,
+      "ci": [
+       -0.326,
+       0.541
+      ]
+     },
+     "v3 - B1 a - b": {
+      "value": -1.643,
+      "ci": [
+       -2.658,
+       -0.556
+      ]
+     },
+     "v3 - B1 a - b within recordist": {
+      "value": -1.837,
+      "ci": [
+       -3.243,
+       -0.333
+      ]
+     },
+     "T0 - B1 a": {
+      "value": -1.558,
+      "ci": [
+       -2.586,
+       -0.49
+      ]
+     },
+     "T0 - B1 b": {
+      "value": 0.265,
+      "ci": [
+       -0.196,
+       0.705
+      ]
+     },
+     "T0 - B1 a - b": {
+      "value": -1.823,
+      "ci": [
+       -2.988,
+       -0.57
+      ]
+     },
+     "T0 - B1 a - b within recordist": {
+      "value": -2.909,
+      "ci": [
+       -4.309,
+       -1.41
+      ]
+     }
+    },
+    "verdict_vs_B1": {
+     "label": "finding",
+     "range_excludes_zero": true,
+     "same_sign_without_poveda": true,
+     "same_sign_second": true
+    }
+   },
+   "slope_by_train_evenness": {
+    "cuts_ess_ratio": [
+     0.477,
+     0.62
+    ],
+    "n": {
+     "uneven": 312,
+     "middle": 235,
+     "even": 247
+    },
+    "all": {
+     "v3 uneven": {
+      "value": 0.231,
+      "ci": [
+       0.026,
+       0.345
+      ]
+     },
+     "v3 middle": {
+      "value": 0.26,
+      "ci": [
+       0.142,
+       0.503
+      ]
+     },
+     "v3 even": {
+      "value": 0.132,
+      "ci": [
+       -0.231,
+       0.398
+      ]
+     },
+     "v3 even - uneven": {
+      "value": -0.099,
+      "ci": [
+       -0.436,
+       0.311
+      ]
+     },
+     "T0 uneven": {
+      "value": 0.213,
+      "ci": [
+       -0.017,
+       0.368
+      ]
+     },
+     "T0 middle": {
+      "value": 0.247,
+      "ci": [
+       0.156,
+       0.482
+      ]
+     },
+     "T0 even": {
+      "value": 0.0,
+      "ci": [
+       -0.301,
+       0.198
+      ]
+     },
+     "T0 even - uneven": {
+      "value": -0.213,
+      "ci": [
+       -0.528,
+       0.166
+      ]
+     }
+    },
+    "without Poveda": {
+     "v3 uneven": {
+      "value": 0.115,
+      "ci": [
+       -0.004,
+       0.276
+      ]
+     },
+     "v3 middle": {
+      "value": 0.32,
+      "ci": [
+       0.095,
+       0.583
+      ]
+     },
+     "v3 even": {
+      "value": 0.294,
+      "ci": [
+       -0.376,
+       0.477
+      ]
+     },
+     "v3 even - uneven": {
+      "value": 0.178,
+      "ci": [
+       -0.596,
+       0.393
+      ]
+     },
+     "T0 uneven": {
+      "value": 0.067,
+      "ci": [
+       -0.047,
+       0.298
+      ]
+     },
+     "T0 middle": {
+      "value": 0.294,
+      "ci": [
+       0.128,
+       0.563
+      ]
+     },
+     "T0 even": {
+      "value": 0.114,
+      "ci": [
+       -0.494,
+       0.266
+      ]
+     },
+     "T0 even - uneven": {
+      "value": 0.047,
+      "ci": [
+       -0.699,
+       0.218
+      ]
+     }
+    },
+    "verdict": {
+     "label": "description",
+     "range_excludes_zero": false,
+     "same_sign_without_poveda": false,
+     "same_sign_second": true
+    }
+   }
+  }
+ },
+ "t4": {
+  "gate": {
+   "T0": {
+    "screen": 3.264,
+    "this_read": 3.264
+   },
+   "T4": {
+    "screen": 3.37,
+    "this_read": 3.37
+   },
+   "T0_true": {
+    "screen": 3.464,
+    "this_read": 3.464
+   },
+   "T4_true": {
+    "screen": 3.223,
+    "this_read": 3.223
+   }
+  },
+  "pass_gap_C": {
+   "T0": 1.9073486328125e-05,
+   "T4": 2.09808349609375e-05
+  },
+  "overall": {
+   "all": {
+    "B1 recordist mae": {
+     "value": 3.411,
+     "ci": [
+      2.77,
+      4.141
+     ]
+    },
+    "B1 pooled mae": {
+     "value": 3.728,
+     "ci": [
+      3.063,
+      4.364
+     ]
+    },
+    "B1 species mae": {
+     "value": 3.728,
+     "ci": [
+      3.292,
+      4.347
+     ]
+    },
+    "v3 recordist mae": {
+     "value": 3.059,
+     "ci": [
+      2.503,
+      3.707
+     ]
+    },
+    "v3 pooled mae": {
+     "value": 3.383,
+     "ci": [
+      2.946,
+      3.589
+     ]
+    },
+    "v3 species mae": {
+     "value": 3.602,
+     "ci": [
+      3.095,
+      4.053
+     ]
+    },
+    "v3 slope": {
+     "value": 0.225,
+     "ci": [
+      0.114,
+      0.286
+     ]
+    },
+    "T0 recordist mae": {
+     "value": 3.264,
+     "ci": [
+      2.66,
+      3.954
+     ]
+    },
+    "T0 pooled mae": {
+     "value": 3.632,
+     "ci": [
+      3.178,
+      4.001
+     ]
+    },
+    "T0 species mae": {
+     "value": 3.659,
+     "ci": [
+      3.233,
+      4.196
+     ]
+    },
+    "T0 slope": {
+     "value": 0.19,
+     "ci": [
+      0.07,
+      0.267
+     ]
+    },
+    "T4 recordist mae": {
+     "value": 3.37,
+     "ci": [
+      2.785,
+      4.024
+     ]
+    },
+    "T4 pooled mae": {
+     "value": 3.743,
+     "ci": [
+      3.064,
+      3.96
+     ]
+    },
+    "T4 species mae": {
+     "value": 3.794,
+     "ci": [
+      3.269,
+      4.129
+     ]
+    },
+    "T4 slope": {
+     "value": 0.235,
+     "ci": [
+      0.111,
+      0.309
+     ]
+    },
+    "v3_true recordist mae": {
+     "value": 3.179,
+     "ci": [
+      2.671,
+      3.75
+     ]
+    },
+    "v3_true pooled mae": {
+     "value": 3.216,
+     "ci": [
+      2.937,
+      3.559
+     ]
+    },
+    "v3_true species mae": {
+     "value": 3.475,
+     "ci": [
+      3.116,
+      3.981
+     ]
+    },
+    "v3_true slope": {
+     "value": 0.245,
+     "ci": [
+      0.095,
+      0.33
+     ]
+    },
+    "T0_true recordist mae": {
+     "value": 3.464,
+     "ci": [
+      2.909,
+      4.077
+     ]
+    },
+    "T0_true pooled mae": {
+     "value": 3.313,
+     "ci": [
+      3.105,
+      3.897
+     ]
+    },
+    "T0_true species mae": {
+     "value": 3.592,
+     "ci": [
+      3.259,
+      4.139
+     ]
+    },
+    "T0_true slope": {
+     "value": 0.239,
+     "ci": [
+      0.091,
+      0.325
+     ]
+    },
+    "T4_true recordist mae": {
+     "value": 3.223,
+     "ci": [
+      2.653,
+      3.784
+     ]
+    },
+    "T4_true pooled mae": {
+     "value": 3.45,
+     "ci": [
+      3.006,
+      3.693
+     ]
+    },
+    "T4_true species mae": {
+     "value": 3.713,
+     "ci": [
+      3.315,
+      4.008
+     ]
+    },
+    "T4_true slope": {
+     "value": 0.258,
+     "ci": [
+      0.122,
+      0.358
+     ]
+    },
+    "T4_true - T0_true recordist mae": {
+     "value": -0.241,
+     "ci": [
+      -0.647,
+      0.137
+     ]
+    },
+    "T4_true - T0_true pooled mae": {
+     "value": 0.136,
+     "ci": [
+      -0.356,
+      0.3
+     ]
+    },
+    "T4_true - T0_true species mae": {
+     "value": 0.121,
+     "ci": [
+      -0.299,
+      0.257
+     ]
+    },
+    "T4_true - T0_true slope": {
+     "value": 0.019,
+     "ci": [
+      -0.026,
+      0.129
+     ]
+    },
+    "T4_true - v3_true recordist mae": {
+     "value": 0.043,
+     "ci": [
+      -0.349,
+      0.398
+     ]
+    },
+    "T4_true - v3_true pooled mae": {
+     "value": 0.234,
+     "ci": [
+      -0.056,
+      0.318
+     ]
+    },
+    "T4_true - v3_true species mae": {
+     "value": 0.238,
+     "ci": [
+      -0.201,
+      0.42
+     ]
+    },
+    "T4_true - v3_true slope": {
+     "value": 0.013,
+     "ci": [
+      -0.038,
+      0.084
+     ]
+    },
+    "T4 - T0 recordist mae": {
+     "value": 0.106,
+     "ci": [
+      -0.275,
+      0.496
+     ]
+    },
+    "T4 - T0 pooled mae": {
+     "value": 0.111,
+     "ci": [
+      -0.459,
+      0.309
+     ]
+    },
+    "T4 - T0 species mae": {
+     "value": 0.136,
+     "ci": [
+      -0.276,
+      0.311
+     ]
+    },
+    "T4 - T0 slope": {
+     "value": 0.044,
+     "ci": [
+      -0.034,
+      0.112
+     ]
+    },
+    "T4 - v3 recordist mae": {
+     "value": 0.311,
+     "ci": [
+      0.031,
+      0.599
+     ]
+    },
+    "T4 - v3 pooled mae": {
+     "value": 0.36,
+     "ci": [
+      0.016,
+      0.472
+     ]
+    },
+    "T4 - v3 species mae": {
+     "value": 0.193,
+     "ci": [
+      -0.125,
+      0.412
+     ]
+    },
+    "T4 - v3 slope": {
+     "value": 0.009,
+     "ci": [
+      -0.048,
+      0.076
+     ]
+    },
+    "T0_true - T0 recordist mae": {
+     "value": 0.2,
+     "ci": [
+      -0.188,
+      0.625
+     ]
+    },
+    "T0_true - T0 pooled mae": {
+     "value": -0.319,
+     "ci": [
+      -0.456,
+      0.115
+     ]
+    },
+    "T0_true - T0 species mae": {
+     "value": -0.066,
+     "ci": [
+      -0.314,
+      0.355
+     ]
+    },
+    "T0_true - T0 slope": {
+     "value": 0.049,
+     "ci": [
+      -0.018,
+      0.077
+     ]
+    },
+    "T4_true - T4 recordist mae": {
+     "value": -0.148,
+     "ci": [
+      -0.483,
+      0.134
+     ]
+    },
+    "T4_true - T4 pooled mae": {
+     "value": -0.293,
+     "ci": [
+      -0.44,
+      0.06
+     ]
+    },
+    "T4_true - T4 species mae": {
+     "value": -0.081,
+     "ci": [
+      -0.357,
+      0.292
+     ]
+    },
+    "T4_true - T4 slope": {
+     "value": 0.023,
+     "ci": [
+      -0.011,
+      0.081
+     ]
+    },
+    "v3_true - v3 recordist mae": {
+     "value": 0.12,
+     "ci": [
+      -0.248,
+      0.515
+     ]
+    },
+    "v3_true - v3 pooled mae": {
+     "value": -0.167,
+     "ci": [
+      -0.256,
+      0.121
+     ]
+    },
+    "v3_true - v3 species mae": {
+     "value": -0.126,
+     "ci": [
+      -0.288,
+      0.27
+     ]
+    },
+    "v3_true - v3 slope": {
+     "value": 0.019,
+     "ci": [
+      -0.042,
+      0.068
+     ]
+    },
+    "T0_true - v3_true recordist mae": {
+     "value": 0.285,
+     "ci": [
+      0.02,
+      0.582
+     ]
+    },
+    "T0_true - v3_true pooled mae": {
+     "value": 0.098,
+     "ci": [
+      -0.035,
+      0.469
+     ]
+    },
+    "T0_true - v3_true species mae": {
+     "value": 0.117,
+     "ci": [
+      0.005,
+      0.341
+     ]
+    },
+    "T0_true - v3_true slope": {
+     "value": -0.005,
+     "ci": [
+      -0.081,
+      0.049
+     ]
+    }
+   },
+   "without Poveda": {
+    "B1 recordist mae": {
+     "value": 3.405,
+     "ci": [
+      2.774,
+      4.137
+     ]
+    },
+    "B1 pooled mae": {
+     "value": 3.707,
+     "ci": [
+      2.779,
+      4.514
+     ]
+    },
+    "B1 species mae": {
+     "value": 3.781,
+     "ci": [
+      3.255,
+      4.483
+     ]
+    },
+    "v3 recordist mae": {
+     "value": 3.051,
+     "ci": [
+      2.476,
+      3.695
+     ]
+    },
+    "v3 pooled mae": {
+     "value": 3.224,
+     "ci": [
+      2.836,
+      3.642
+     ]
+    },
+    "v3 species mae": {
+     "value": 3.454,
+     "ci": [
+      2.923,
+      4.076
+     ]
+    },
+    "v3 slope": {
+     "value": 0.198,
+     "ci": [
+      0.086,
+      0.288
+     ]
+    },
+    "T0 recordist mae": {
+     "value": 3.258,
+     "ci": [
+      2.645,
+      3.944
+     ]
+    },
+    "T0 pooled mae": {
+     "value": 3.598,
+     "ci": [
+      3.005,
+      4.16
+     ]
+    },
+    "T0 species mae": {
+     "value": 3.543,
+     "ci": [
+      3.076,
+      4.257
+     ]
+    },
+    "T0 slope": {
+     "value": 0.147,
+     "ci": [
+      0.045,
+      0.298
+     ]
+    },
+    "T4 recordist mae": {
+     "value": 3.359,
+     "ci": [
+      2.779,
+      4.032
+     ]
+    },
+    "T4 pooled mae": {
+     "value": 3.394,
+     "ci": [
+      2.904,
+      3.829
+     ]
+    },
+    "T4 species mae": {
+     "value": 3.575,
+     "ci": [
+      3.15,
+      4.051
+     ]
+    },
+    "T4 slope": {
+     "value": 0.199,
+     "ci": [
+      0.08,
+      0.329
+     ]
+    },
+    "v3_true recordist mae": {
+     "value": 3.178,
+     "ci": [
+      2.663,
+      3.749
+     ]
+    },
+    "v3_true pooled mae": {
+     "value": 3.201,
+     "ci": [
+      2.842,
+      3.695
+     ]
+    },
+    "v3_true species mae": {
+     "value": 3.528,
+     "ci": [
+      3.002,
+      4.127
+     ]
+    },
+    "v3_true slope": {
+     "value": 0.193,
+     "ci": [
+      0.072,
+      0.329
+     ]
+    },
+    "T0_true recordist mae": {
+     "value": 3.47,
+     "ci": [
+      2.916,
+      4.123
+     ]
+    },
+    "T0_true pooled mae": {
+     "value": 3.515,
+     "ci": [
+      3.043,
+      4.025
+     ]
+    },
+    "T0_true species mae": {
+     "value": 3.682,
+     "ci": [
+      3.203,
+      4.268
+     ]
+    },
+    "T0_true slope": {
+     "value": 0.16,
+     "ci": [
+      0.064,
+      0.327
+     ]
+    },
+    "T4_true recordist mae": {
+     "value": 3.217,
+     "ci": [
+      2.668,
+      3.803
+     ]
+    },
+    "T4_true pooled mae": {
+     "value": 3.357,
+     "ci": [
+      2.873,
+      3.802
+     ]
+    },
+    "T4_true species mae": {
+     "value": 3.659,
+     "ci": [
+      3.163,
+      4.073
+     ]
+    },
+    "T4_true slope": {
+     "value": 0.226,
+     "ci": [
+      0.093,
+      0.39
+     ]
+    },
+    "T4_true - T0_true recordist mae": {
+     "value": -0.252,
+     "ci": [
+      -0.671,
+      0.134
+     ]
+    },
+    "T4_true - T0_true pooled mae": {
+     "value": -0.158,
+     "ci": [
+      -0.416,
+      0.096
+     ]
+    },
+    "T4_true - T0_true species mae": {
+     "value": -0.023,
+     "ci": [
+      -0.37,
+      0.129
+     ]
+    },
+    "T4_true - T0_true slope": {
+     "value": 0.066,
+     "ci": [
+      -0.039,
+      0.17
+     ]
+    },
+    "T4_true - v3_true recordist mae": {
+     "value": 0.039,
+     "ci": [
+      -0.365,
+      0.417
+     ]
+    },
+    "T4_true - v3_true pooled mae": {
+     "value": 0.155,
+     "ci": [
+      -0.139,
+      0.337
+     ]
+    },
+    "T4_true - v3_true species mae": {
+     "value": 0.131,
+     "ci": [
+      -0.303,
+      0.379
+     ]
+    },
+    "T4_true - v3_true slope": {
+     "value": 0.033,
+     "ci": [
+      -0.038,
+      0.113
+     ]
+    },
+    "T4 - T0 recordist mae": {
+     "value": 0.102,
+     "ci": [
+      -0.306,
+      0.484
+     ]
+    },
+    "T4 - T0 pooled mae": {
+     "value": -0.205,
+     "ci": [
+      -0.549,
+      0.186
+     ]
+    },
+    "T4 - T0 species mae": {
+     "value": 0.032,
+     "ci": [
+      -0.381,
+      0.273
+     ]
+    },
+    "T4 - T0 slope": {
+     "value": 0.052,
+     "ci": [
+      -0.07,
+      0.15
+     ]
+    },
+    "T4 - v3 recordist mae": {
+     "value": 0.308,
+     "ci": [
+      0.026,
+      0.598
+     ]
+    },
+    "T4 - v3 pooled mae": {
+     "value": 0.17,
+     "ci": [
+      -0.054,
+      0.35
+     ]
+    },
+    "T4 - v3 species mae": {
+     "value": 0.122,
+     "ci": [
+      -0.205,
+      0.438
+     ]
+    },
+    "T4 - v3 slope": {
+     "value": 0.002,
+     "ci": [
+      -0.072,
+      0.105
+     ]
+    },
+    "T0_true - T0 recordist mae": {
+     "value": 0.212,
+     "ci": [
+      -0.196,
+      0.622
+     ]
+    },
+    "T0_true - T0 pooled mae": {
+     "value": -0.084,
+     "ci": [
+      -0.375,
+      0.162
+     ]
+    },
+    "T0_true - T0 species mae": {
+     "value": 0.139,
+     "ci": [
+      -0.178,
+      0.422
+     ]
+    },
+    "T0_true - T0 slope": {
+     "value": 0.012,
+     "ci": [
+      -0.034,
+      0.08
+     ]
+    },
+    "T4_true - T4 recordist mae": {
+     "value": -0.142,
+     "ci": [
+      -0.473,
+      0.143
+     ]
+    },
+    "T4_true - T4 pooled mae": {
+     "value": -0.037,
+     "ci": [
+      -0.214,
+      0.084
+     ]
+    },
+    "T4_true - T4 species mae": {
+     "value": 0.084,
+     "ci": [
+      -0.249,
+      0.346
+     ]
+    },
+    "T4_true - T4 slope": {
+     "value": 0.026,
+     "ci": [
+      -0.023,
+      0.098
+     ]
+    },
+    "v3_true - v3 recordist mae": {
+     "value": 0.127,
+     "ci": [
+      -0.23,
+      0.481
+     ]
+    },
+    "v3_true - v3 pooled mae": {
+     "value": -0.023,
+     "ci": [
+      -0.199,
+      0.166
+     ]
+    },
+    "v3_true - v3 species mae": {
+     "value": 0.075,
+     "ci": [
+      -0.147,
+      0.321
+     ]
+    },
+    "v3_true - v3 slope": {
+     "value": -0.005,
+     "ci": [
+      -0.054,
+      0.082
+     ]
+    },
+    "T0_true - v3_true recordist mae": {
+     "value": 0.291,
+     "ci": [
+      0.018,
+      0.579
+     ]
+    },
+    "T0_true - v3_true pooled mae": {
+     "value": 0.313,
+     "ci": [
+      0.062,
+      0.528
+     ]
+    },
+    "T0_true - v3_true species mae": {
+     "value": 0.154,
+     "ci": [
+      -0.01,
+      0.401
+     ]
+    },
+    "T0_true - v3_true slope": {
+     "value": -0.033,
+     "ci": [
+      -0.111,
+      0.068
+     ]
+    }
+   }
+  },
+  "verdicts": {
+   "recordist mae": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": false
+   },
+   "pooled mae": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": false,
+    "same_sign_second": true
+   },
+   "species mae": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": false,
+    "same_sign_second": true
+   },
+   "slope": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   }
+  },
+  "recordists": {
+   "n": 59,
+   "T4_better": 29,
+   "T4_worse": 30,
+   "T4_better_vs_v3": 30,
+   "balanced_difference": -0.241,
+   "poveda": {
+    "recordist": "Poveda",
+    "n": 443,
+    "species": 36,
+    "T0_true_mae": 3.15,
+    "T4_true_mae": 3.52,
+    "T4_true_minus_T0_true": 0.369,
+    "T4_true_minus_v3_true": 0.297,
+    "T4_named": 0.54,
+    "T0_named": 0.57
+   },
+   "small_recordists_under_5": {
+    "n": 46,
+    "mean_difference": -0.337,
+    "share_of_balanced_difference": 1.09
+   },
+   "recordists_5_or_more": {
+    "n": 13,
+    "mean_difference": 0.097
+   },
+   "top5_share_of_balanced_difference": 1.42,
+   "leave_one_out_range": [
+    -0.289,
+    -0.153
+   ],
+   "sign_test_two_sided_p": 1.0
+  },
+  "by_naming": {
+   "T0 named, T4 named": {
+    "n": 354,
+    "recordists": 38,
+    "without_poveda_n": 151,
+    "T4_true - T0_true": {
+     "value": -0.226,
+     "ci": [
+      -1.085,
+      0.429
+     ]
+    },
+    "T4 - T0": {
+     "value": -0.01,
+     "ci": [
+      -0.637,
+      0.501
+     ]
+    },
+    "T0_true": {
+     "value": 3.252,
+     "ci": [
+      2.604,
+      3.999
+     ]
+    },
+    "T4_true": {
+     "value": 3.026,
+     "ci": [
+      2.433,
+      3.593
+     ]
+    },
+    "pooled T4_true - T0_true": {
+     "value": 0.286,
+     "ci": [
+      -0.366,
+      0.45
+     ]
+    }
+   },
+   "T0 named, T4 missed": {
+    "n": 79,
+    "recordists": 19,
+    "without_poveda_n": 31,
+    "T4_true - T0_true": {
+     "value": -0.298,
+     "ci": [
+      -1.044,
+      0.395
+     ]
+    },
+    "T4 - T0": {
+     "value": -0.002,
+     "ci": [
+      -0.812,
+      0.769
+     ]
+    },
+    "T0_true": {
+     "value": 3.831,
+     "ci": [
+      2.918,
+      4.916
+     ]
+    },
+    "T4_true": {
+     "value": 3.532,
+     "ci": [
+      2.567,
+      4.633
+     ]
+    },
+    "pooled T4_true - T0_true": {
+     "value": 0.047,
+     "ci": [
+      -0.76,
+      0.282
+     ]
+    }
+   },
+   "T0 missed, T4 named": {
+    "n": 66,
+    "recordists": 13,
+    "without_poveda_n": 31,
+    "T4_true - T0_true": {
+     "value": -0.419,
+     "ci": [
+      -1.28,
+      0.142
+     ]
+    },
+    "T4 - T0": {
+     "value": -0.32,
+     "ci": [
+      -0.874,
+      0.19
+     ]
+    },
+    "T0_true": {
+     "value": 2.15,
+     "ci": [
+      1.54,
+      2.817
+     ]
+    },
+    "T4_true": {
+     "value": 1.73,
+     "ci": [
+      1.31,
+      2.197
+     ]
+    },
+    "pooled T4_true - T0_true": {
+     "value": 0.049,
+     "ci": [
+      -0.636,
+      0.236
+     ]
+    }
+   },
+   "T0 missed, T4 missed": {
+    "n": 295,
+    "recordists": 27,
+    "without_poveda_n": 138,
+    "T4_true - T0_true": {
+     "value": -0.343,
+     "ci": [
+      -0.871,
+      0.21
+     ]
+    },
+    "T4 - T0": {
+     "value": -0.363,
+     "ci": [
+      -1.041,
+      0.323
+     ]
+    },
+    "T0_true": {
+     "value": 4.353,
+     "ci": [
+      3.419,
+      5.444
+     ]
+    },
+    "T4_true": {
+     "value": 4.01,
+     "ci": [
+      2.99,
+      5.185
+     ]
+    },
+    "pooled T4_true - T0_true": {
+     "value": 0.001,
+     "ci": [
+      -0.473,
+      0.183
+     ]
+    }
+   }
+  },
+  "species": {
+   "n": 91,
+   "T4_better": 50,
+   "T4_worse": 41,
+   "with_range": 30,
+   "range_below_zero": [
+    "Decticus albifrons",
+    "Chorthippus brunneus",
+    "Eugryllodes pipiens",
+    "Conocephalus fuscus",
+    "Gomphocerippus rufus"
+   ],
+   "range_above_zero": [
+    "Chorthippus apicalis",
+    "Tylopsis lilifolia",
+    "Chorthippus dorsatus",
+    "Chorthippus vagans",
+    "Svercus palmetorum"
+   ],
+   "same_sign_vs_v3": 61,
+   "pooled_sum": 108.1,
+   "sum_of_gains": -212.4,
+   "sum_of_losses": 320.6,
+   "top5_gain_share_of_gains": 0.34
+  },
+  "decomposition": {
+   "T0_true": {
+    "species_offset_mae": 2.036,
+    "centred_mae": 2.402,
+    "recordist_balanced_centred_mae": 2.906,
+    "bias": -0.769,
+    "recordist_balanced_bias": -0.15
+   },
+   "T4_true": {
+    "species_offset_mae": 2.248,
+    "centred_mae": 2.401,
+    "recordist_balanced_centred_mae": 2.93,
+    "bias": -0.659,
+    "recordist_balanced_bias": -0.002
+   },
+   "v3_true": {
+    "species_offset_mae": 2.018,
+    "centred_mae": 2.288,
+    "recordist_balanced_centred_mae": 2.853,
+    "bias": -0.424,
+    "recordist_balanced_bias": 0.346
+   },
+   "T0": {
+    "species_offset_mae": 2.313,
+    "centred_mae": 2.596,
+    "recordist_balanced_centred_mae": 2.942,
+    "bias": -1.164,
+    "recordist_balanced_bias": -0.294
+   },
+   "T4": {
+    "species_offset_mae": 2.542,
+    "centred_mae": 2.513,
+    "recordist_balanced_centred_mae": 2.947,
+    "bias": -1.242,
+    "recordist_balanced_bias": 0.008
+   },
+   "v3": {
+    "species_offset_mae": 2.204,
+    "centred_mae": 2.373,
+    "recordist_balanced_centred_mae": 2.802,
+    "bias": -0.963,
+    "recordist_balanced_bias": 0.07
+   }
+  }
+ },
+ "confidence": {
+  "edges": [
+   0.0,
+   0.3,
+   0.5,
+   0.7,
+   0.9,
+   1.0
+  ],
+  "split": 0.5,
+  "v3": {
+   "bins": {
+    "0 to 0.3": {
+     "n": 211,
+     "recordists": 25,
+     "named": 0.175,
+     "pooled_mae": 3.72,
+     "mae": {
+      "value": 4.535,
+      "ci": [
+       3.43,
+       5.86
+      ]
+     },
+     "mae true species": {
+      "value": 4.118,
+      "ci": [
+       3.083,
+       5.348
+      ]
+     },
+     "B1 mae": {
+      "value": 4.638,
+      "ci": [
+       3.419,
+       6.045
+      ]
+     },
+     "mae - B1": {
+      "value": -0.103,
+      "ci": [
+       -1.094,
+       0.881
+      ]
+     },
+     "mae - mae true species": {
+      "value": 0.417,
+      "ci": [
+       -0.448,
+       1.166
+      ]
+     }
+    },
+    "0.3 to 0.5": {
+     "n": 191,
+     "recordists": 24,
+     "named": 0.461,
+     "pooled_mae": 3.21,
+     "mae": {
+      "value": 3.005,
+      "ci": [
+       2.131,
+       4.047
+      ]
+     },
+     "mae true species": {
+      "value": 3.298,
+      "ci": [
+       2.553,
+       4.089
+      ]
+     },
+     "B1 mae": {
+      "value": 3.656,
+      "ci": [
+       2.575,
+       4.766
+      ]
+     },
+     "mae - B1": {
+      "value": -0.651,
+      "ci": [
+       -1.688,
+       0.617
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.293,
+      "ci": [
+       -1.011,
+       0.531
+      ]
+     }
+    },
+    "0.5 to 0.7": {
+     "n": 125,
+     "recordists": 19,
+     "named": 0.64,
+     "pooled_mae": 3.28,
+     "mae": {
+      "value": 3.193,
+      "ci": [
+       2.244,
+       4.223
+      ]
+     },
+     "mae true species": {
+      "value": 3.555,
+      "ci": [
+       2.488,
+       4.708
+      ]
+     },
+     "B1 mae": {
+      "value": 3.309,
+      "ci": [
+       2.157,
+       4.559
+      ]
+     },
+     "mae - B1": {
+      "value": -0.116,
+      "ci": [
+       -0.747,
+       0.559
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.362,
+      "ci": [
+       -0.708,
+       -0.035
+      ]
+     }
+    },
+    "0.7 to 0.9": {
+     "n": 130,
+     "recordists": 25,
+     "named": 0.746,
+     "pooled_mae": 3.06,
+     "mae": {
+      "value": 2.871,
+      "ci": [
+       2.308,
+       3.47
+      ]
+     },
+     "mae true species": {
+      "value": 2.881,
+      "ci": [
+       2.335,
+       3.484
+      ]
+     },
+     "B1 mae": {
+      "value": 3.209,
+      "ci": [
+       2.553,
+       3.924
+      ]
+     },
+     "mae - B1": {
+      "value": -0.339,
+      "ci": [
+       -1.16,
+       0.445
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.01,
+      "ci": [
+       -0.225,
+       0.219
+      ]
+     }
+    },
+    "0.9 to 1": {
+     "n": 137,
+     "recordists": 21,
+     "named": 0.964,
+     "pooled_mae": 3.49,
+     "mae": {
+      "value": 2.446,
+      "ci": [
+       1.742,
+       3.222
+      ]
+     },
+     "mae true species": {
+      "value": 2.501,
+      "ci": [
+       1.801,
+       3.257
+      ]
+     },
+     "B1 mae": {
+      "value": 3.489,
+      "ci": [
+       2.54,
+       4.503
+      ]
+     },
+     "mae - B1": {
+      "value": -1.043,
+      "ci": [
+       -1.866,
+       -0.334
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.056,
+      "ci": [
+       -0.124,
+       -0.007
+      ]
+     }
+    }
+   },
+   "mean_confidence": 0.539
+  },
+  "T0": {
+   "bins": {
+    "0 to 0.3": {
+     "n": 224,
+     "recordists": 26,
+     "named": 0.223,
+     "pooled_mae": 4.03,
+     "mae": {
+      "value": 4.165,
+      "ci": [
+       2.964,
+       5.491
+      ]
+     },
+     "mae true species": {
+      "value": 3.988,
+      "ci": [
+       2.955,
+       5.178
+      ]
+     },
+     "B1 mae": {
+      "value": 4.554,
+      "ci": [
+       3.27,
+       5.988
+      ]
+     },
+     "mae - B1": {
+      "value": -0.388,
+      "ci": [
+       -1.578,
+       0.746
+      ]
+     },
+     "mae - mae true species": {
+      "value": 0.178,
+      "ci": [
+       -0.625,
+       1.013
+      ]
+     }
+    },
+    "0.3 to 0.5": {
+     "n": 154,
+     "recordists": 20,
+     "named": 0.377,
+     "pooled_mae": 3.79,
+     "mae": {
+      "value": 3.749,
+      "ci": [
+       2.827,
+       4.684
+      ]
+     },
+     "mae true species": {
+      "value": 3.764,
+      "ci": [
+       2.915,
+       4.652
+      ]
+     },
+     "B1 mae": {
+      "value": 3.383,
+      "ci": [
+       2.565,
+       4.235
+      ]
+     },
+     "mae - B1": {
+      "value": 0.366,
+      "ci": [
+       -0.437,
+       1.09
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.016,
+      "ci": [
+       -0.79,
+       0.58
+      ]
+     }
+    },
+    "0.5 to 0.7": {
+     "n": 141,
+     "recordists": 22,
+     "named": 0.645,
+     "pooled_mae": 3.11,
+     "mae": {
+      "value": 3.069,
+      "ci": [
+       2.384,
+       3.754
+      ]
+     },
+     "mae true species": {
+      "value": 3.583,
+      "ci": [
+       2.991,
+       4.211
+      ]
+     },
+     "B1 mae": {
+      "value": 3.504,
+      "ci": [
+       2.803,
+       4.292
+      ]
+     },
+     "mae - B1": {
+      "value": -0.436,
+      "ci": [
+       -1.129,
+       0.239
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.515,
+      "ci": [
+       -0.986,
+       -0.041
+      ]
+     }
+    },
+    "0.7 to 0.9": {
+     "n": 149,
+     "recordists": 28,
+     "named": 0.779,
+     "pooled_mae": 3.27,
+     "mae": {
+      "value": 2.439,
+      "ci": [
+       1.775,
+       3.215
+      ]
+     },
+     "mae true species": {
+      "value": 2.522,
+      "ci": [
+       1.831,
+       3.349
+      ]
+     },
+     "B1 mae": {
+      "value": 2.9,
+      "ci": [
+       2.154,
+       3.762
+      ]
+     },
+     "mae - B1": {
+      "value": -0.461,
+      "ci": [
+       -1.091,
+       0.17
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.083,
+      "ci": [
+       -0.228,
+       0.045
+      ]
+     }
+    },
+    "0.9 to 1": {
+     "n": 126,
+     "recordists": 16,
+     "named": 0.937,
+     "pooled_mae": 3.75,
+     "mae": {
+      "value": 3.343,
+      "ci": [
+       2.501,
+       4.392
+      ]
+     },
+     "mae true species": {
+      "value": 3.389,
+      "ci": [
+       2.513,
+       4.492
+      ]
+     },
+     "B1 mae": {
+      "value": 3.756,
+      "ci": [
+       2.574,
+       5.068
+      ]
+     },
+     "mae - B1": {
+      "value": -0.412,
+      "ci": [
+       -1.471,
+       0.498
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.046,
+      "ci": [
+       -0.214,
+       0.084
+      ]
+     }
+    }
+   },
+   "mean_confidence": 0.541
+  },
+  "T4": {
+   "bins": {
+    "0 to 0.3": {
+     "n": 205,
+     "recordists": 26,
+     "named": 0.229,
+     "pooled_mae": 4.02,
+     "mae": {
+      "value": 3.68,
+      "ci": [
+       2.85,
+       4.593
+      ]
+     },
+     "mae true species": {
+      "value": 3.419,
+      "ci": [
+       2.631,
+       4.245
+      ]
+     },
+     "B1 mae": {
+      "value": 4.059,
+      "ci": [
+       3.159,
+       5.044
+      ]
+     },
+     "mae - B1": {
+      "value": -0.379,
+      "ci": [
+       -1.251,
+       0.514
+      ]
+     },
+     "mae - mae true species": {
+      "value": 0.261,
+      "ci": [
+       -0.26,
+       0.828
+      ]
+     }
+    },
+    "0.3 to 0.5": {
+     "n": 201,
+     "recordists": 25,
+     "named": 0.363,
+     "pooled_mae": 3.47,
+     "mae": {
+      "value": 3.8,
+      "ci": [
+       2.618,
+       5.276
+      ]
+     },
+     "mae true species": {
+      "value": 3.485,
+      "ci": [
+       2.61,
+       4.513
+      ]
+     },
+     "B1 mae": {
+      "value": 4.089,
+      "ci": [
+       3.025,
+       5.456
+      ]
+     },
+     "mae - B1": {
+      "value": -0.288,
+      "ci": [
+       -1.354,
+       1.171
+      ]
+     },
+     "mae - mae true species": {
+      "value": 0.315,
+      "ci": [
+       -0.353,
+       1.243
+      ]
+     }
+    },
+    "0.5 to 0.7": {
+     "n": 161,
+     "recordists": 23,
+     "named": 0.602,
+     "pooled_mae": 3.91,
+     "mae": {
+      "value": 3.928,
+      "ci": [
+       2.995,
+       4.929
+      ]
+     },
+     "mae true species": {
+      "value": 3.988,
+      "ci": [
+       2.917,
+       5.1
+      ]
+     },
+     "B1 mae": {
+      "value": 3.143,
+      "ci": [
+       2.114,
+       4.224
+      ]
+     },
+     "mae - B1": {
+      "value": 0.785,
+      "ci": [
+       -0.195,
+       1.835
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.059,
+      "ci": [
+       -0.364,
+       0.247
+      ]
+     }
+    },
+    "0.7 to 0.9": {
+     "n": 137,
+     "recordists": 20,
+     "named": 0.861,
+     "pooled_mae": 3.76,
+     "mae": {
+      "value": 3.074,
+      "ci": [
+       2.391,
+       3.857
+      ]
+     },
+     "mae true species": {
+      "value": 2.963,
+      "ci": [
+       2.224,
+       3.756
+      ]
+     },
+     "B1 mae": {
+      "value": 3.345,
+      "ci": [
+       2.538,
+       4.142
+      ]
+     },
+     "mae - B1": {
+      "value": -0.272,
+      "ci": [
+       -1.014,
+       0.49
+      ]
+     },
+     "mae - mae true species": {
+      "value": 0.111,
+      "ci": [
+       -0.132,
+       0.413
+      ]
+     }
+    },
+    "0.9 to 1": {
+     "n": 90,
+     "recordists": 13,
+     "named": 0.944,
+     "pooled_mae": 3.4,
+     "mae": {
+      "value": 2.71,
+      "ci": [
+       2.044,
+       3.394
+      ]
+     },
+     "mae true species": {
+      "value": 2.775,
+      "ci": [
+       2.1,
+       3.461
+      ]
+     },
+     "B1 mae": {
+      "value": 3.813,
+      "ci": [
+       2.566,
+       5.323
+      ]
+     },
+     "mae - B1": {
+      "value": -1.104,
+      "ci": [
+       -2.414,
+       0.164
+      ]
+     },
+     "mae - mae true species": {
+      "value": -0.065,
+      "ci": [
+       -0.143,
+       -0.001
+      ]
+     }
+    }
+   },
+   "mean_confidence": 0.521
+  },
+  "v3 low minus high": {
+   "all": {
+    "n_a": 402,
+    "n_b": 392,
+    "recordists_a": 38,
+    "recordists_b": 39,
+    "recordists_both": 18,
+    "v3 a": {
+     "value": 3.613,
+     "ci": [
+      2.745,
+      4.575
+     ]
+    },
+    "v3 b": {
+     "value": 2.696,
+     "ci": [
+      2.173,
+      3.218
+     ]
+    },
+    "v3 a - b": {
+     "value": 0.918,
+     "ci": [
+      -0.053,
+      1.967
+     ]
+    },
+    "v3 a - b within recordist": {
+     "value": 0.461,
+     "ci": [
+      -0.614,
+      1.705
+     ]
+    },
+    "v3 - B1 a": {
+     "value": -0.397,
+     "ci": [
+      -1.077,
+      0.363
+     ]
+    },
+    "v3 - B1 b": {
+     "value": -0.325,
+     "ci": [
+      -0.848,
+      0.187
+     ]
+    },
+    "v3 - B1 a - b": {
+     "value": -0.072,
+     "ci": [
+      -0.913,
+      0.849
+     ]
+    },
+    "v3 - B1 a - b within recordist": {
+     "value": 0.141,
+     "ci": [
+      -0.769,
+      1.067
+     ]
+    },
+    "v3 - true species a": {
+     "value": -0.014,
+     "ci": [
+      -0.625,
+      0.58
+     ]
+    },
+    "v3 - true species b": {
+     "value": -0.211,
+     "ci": [
+      -0.369,
+      -0.068
+     ]
+    },
+    "v3 - true species a - b": {
+     "value": 0.197,
+     "ci": [
+      -0.444,
+      0.837
+     ]
+    },
+    "v3 - true species a - b within recordist": {
+     "value": 0.294,
+     "ci": [
+      -0.277,
+      0.912
+     ]
+    }
+   },
+   "without Poveda": {
+    "n_a": 164,
+    "n_b": 187,
+    "recordists_a": 37,
+    "recordists_b": 38,
+    "recordists_both": 17,
+    "v3 a": {
+     "value": 3.617,
+     "ci": [
+      2.748,
+      4.617
+     ]
+    },
+    "v3 b": {
+     "value": 2.673,
+     "ci": [
+      2.156,
+      3.2
+     ]
+    },
+    "v3 a - b": {
+     "value": 0.944,
+     "ci": [
+      0.006,
+      2.075
+     ]
+    },
+    "v3 a - b within recordist": {
+     "value": 0.493,
+     "ci": [
+      -0.76,
+      1.787
+     ]
+    },
+    "v3 - B1 a": {
+     "value": -0.405,
+     "ci": [
+      -1.109,
+      0.322
+     ]
+    },
+    "v3 - B1 b": {
+     "value": -0.323,
+     "ci": [
+      -0.841,
+      0.202
+     ]
+    },
+    "v3 - B1 a - b": {
+     "value": -0.082,
+     "ci": [
+      -0.99,
+      0.787
+     ]
+    },
+    "v3 - B1 a - b within recordist": {
+     "value": 0.132,
+     "ci": [
+      -0.868,
+      1.096
+     ]
+    },
+    "v3 - true species a": {
+     "value": -0.028,
+     "ci": [
+      -0.631,
+      0.551
+     ]
+    },
+    "v3 - true species b": {
+     "value": -0.218,
+     "ci": [
+      -0.39,
+      -0.075
+     ]
+    },
+    "v3 - true species a - b": {
+     "value": 0.19,
+     "ci": [
+      -0.438,
+      0.829
+     ]
+    },
+    "v3 - true species a - b within recordist": {
+     "value": 0.287,
+     "ci": [
+      -0.386,
+      0.961
+     ]
+    }
+   }
+  },
+  "T0 low minus high": {
+   "all": {
+    "n_a": 378,
+    "n_b": 416,
+    "recordists_a": 35,
+    "recordists_b": 41,
+    "recordists_both": 17,
+    "T0 a": {
+     "value": 3.833,
+     "ci": [
+      2.88,
+      4.927
+     ]
+    },
+    "T0 b": {
+     "value": 2.784,
+     "ci": [
+      2.287,
+      3.307
+     ]
+    },
+    "T0 a - b": {
+     "value": 1.049,
+     "ci": [
+      0.079,
+      2.174
+     ]
+    },
+    "T0 a - b within recordist": {
+     "value": 0.781,
+     "ci": [
+      -0.079,
+      1.694
+     ]
+    },
+    "T0 - B1 a": {
+     "value": -0.038,
+     "ci": [
+      -0.917,
+      0.803
+     ]
+    },
+    "T0 - B1 b": {
+     "value": -0.214,
+     "ci": [
+      -0.668,
+      0.247
+     ]
+    },
+    "T0 - B1 a - b": {
+     "value": 0.177,
+     "ci": [
+      -0.796,
+      1.086
+     ]
+    },
+    "T0 - B1 a - b within recordist": {
+     "value": 0.216,
+     "ci": [
+      -0.514,
+      0.861
+     ]
+    },
+    "T0 - true species a": {
+     "value": 0.02,
+     "ci": [
+      -0.682,
+      0.693
+     ]
+    },
+    "T0 - true species b": {
+     "value": -0.256,
+     "ci": [
+      -0.504,
+      -0.031
+     ]
+    },
+    "T0 - true species a - b": {
+     "value": 0.276,
+     "ci": [
+      -0.456,
+      1.033
+     ]
+    },
+    "T0 - true species a - b within recordist": {
+     "value": 0.508,
+     "ci": [
+      -0.14,
+      1.293
+     ]
+    }
+   },
+   "without Poveda": {
+    "n_a": 167,
+    "n_b": 184,
+    "recordists_a": 34,
+    "recordists_b": 40,
+    "recordists_both": 16,
+    "T0 a": {
+     "value": 3.837,
+     "ci": [
+      2.887,
+      4.931
+     ]
+    },
+    "T0 b": {
+     "value": 2.763,
+     "ci": [
+      2.296,
+      3.3
+     ]
+    },
+    "T0 a - b": {
+     "value": 1.074,
+     "ci": [
+      0.054,
+      2.205
+     ]
+    },
+    "T0 a - b within recordist": {
+     "value": 0.825,
+     "ci": [
+      -0.169,
+      1.793
+     ]
+    },
+    "T0 - B1 a": {
+     "value": -0.033,
+     "ci": [
+      -0.861,
+      0.816
+     ]
+    },
+    "T0 - B1 b": {
+     "value": -0.22,
+     "ci": [
+      -0.705,
+      0.264
+     ]
+    },
+    "T0 - B1 a - b": {
+     "value": 0.187,
+     "ci": [
+      -0.773,
+      1.134
+     ]
+    },
+    "T0 - B1 a - b within recordist": {
+     "value": 0.241,
+     "ci": [
+      -0.567,
+      0.961
+     ]
+    },
+    "T0 - true species a": {
+     "value": -0.002,
+     "ci": [
+      -0.697,
+      0.661
+     ]
+    },
+    "T0 - true species b": {
+     "value": -0.269,
+     "ci": [
+      -0.526,
+      -0.027
+     ]
+    },
+    "T0 - true species a - b": {
+     "value": 0.267,
+     "ci": [
+      -0.526,
+      0.99
+     ]
+    },
+    "T0 - true species a - b within recordist": {
+     "value": 0.508,
+     "ci": [
+      -0.168,
+      1.276
+     ]
+    }
+   }
+  },
+  "T4 low minus high": {
+   "all": {
+    "n_a": 406,
+    "n_b": 388,
+    "recordists_a": 38,
+    "recordists_b": 37,
+    "recordists_both": 16,
+    "T4 a": {
+     "value": 3.491,
+     "ci": [
+      2.733,
+      4.418
+     ]
+    },
+    "T4 b": {
+     "value": 3.191,
+     "ci": [
+      2.618,
+      3.78
+     ]
+    },
+    "T4 a - b": {
+     "value": 0.3,
+     "ci": [
+      -0.623,
+      1.306
+     ]
+    },
+    "T4 a - b within recordist": {
+     "value": -0.319,
+     "ci": [
+      -1.212,
+      0.449
+     ]
+    },
+    "T4 - B1 a": {
+     "value": -0.568,
+     "ci": [
+      -1.324,
+      0.282
+     ]
+    },
+    "T4 - B1 b": {
+     "value": 0.265,
+     "ci": [
+      -0.404,
+      0.984
+     ]
+    },
+    "T4 - B1 a - b": {
+     "value": -0.833,
+     "ci": [
+      -1.917,
+      0.206
+     ]
+    },
+    "T4 - B1 a - b within recordist": {
+     "value": -0.371,
+     "ci": [
+      -1.893,
+      0.973
+     ]
+    },
+    "T4 - true species a": {
+     "value": 0.258,
+     "ci": [
+      -0.142,
+      0.759
+     ]
+    },
+    "T4 - true species b": {
+     "value": -0.011,
+     "ci": [
+      -0.222,
+      0.229
+     ]
+    },
+    "T4 - true species a - b": {
+     "value": 0.269,
+     "ci": [
+      -0.188,
+      0.809
+     ]
+    },
+    "T4 - true species a - b within recordist": {
+     "value": -0.03,
+     "ci": [
+      -0.368,
+      0.281
+     ]
+    }
+   },
+   "without Poveda": {
+    "n_a": 170,
+    "n_b": 181,
+    "recordists_a": 37,
+    "recordists_b": 36,
+    "recordists_both": 15,
+    "T4 a": {
+     "value": 3.482,
+     "ci": [
+      2.689,
+      4.406
+     ]
+    },
+    "T4 b": {
+     "value": 3.161,
+     "ci": [
+      2.593,
+      3.782
+     ]
+    },
+    "T4 a - b": {
+     "value": 0.321,
+     "ci": [
+      -0.642,
+      1.361
+     ]
+    },
+    "T4 a - b within recordist": {
+     "value": -0.31,
+     "ci": [
+      -1.19,
+      0.518
+     ]
+    },
+    "T4 - B1 a": {
+     "value": -0.589,
+     "ci": [
+      -1.367,
+      0.282
+     ]
+    },
+    "T4 - B1 b": {
+     "value": 0.263,
+     "ci": [
+      -0.442,
+      0.999
+     ]
+    },
+    "T4 - B1 a - b": {
+     "value": -0.851,
+     "ci": [
+      -1.948,
+      0.197
+     ]
+    },
+    "T4 - B1 a - b within recordist": {
+     "value": -0.385,
+     "ci": [
+      -2.056,
+      1.088
+     ]
+    },
+    "T4 - true species a": {
+     "value": 0.247,
+     "ci": [
+      -0.169,
+      0.733
+     ]
+    },
+    "T4 - true species b": {
+     "value": -0.02,
+     "ci": [
+      -0.231,
+      0.225
+     ]
+    },
+    "T4 - true species a - b": {
+     "value": 0.266,
+     "ci": [
+      -0.206,
+      0.801
+     ]
+    },
+    "T4 - true species a - b within recordist": {
+     "value": -0.058,
+     "ci": [
+      -0.415,
+      0.276
+     ]
+    }
+   }
+  },
+  "verdicts": {
+   "v3 first: error, a - b": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "v3 first: error, a - b within recordist": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "v3 first: error - B1, a - b": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": false
+   },
+   "v3 first: error - B1, a - b within recordist": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "v3 first: error - true species, a - b": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "v3 first: error - true species, a - b within recordist": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "T0 first: error, a - b": {
+    "label": "finding",
+    "range_excludes_zero": true,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "T0 first: error, a - b within recordist": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "T0 first: error - B1, a - b": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": false
+   },
+   "T0 first: error - B1, a - b within recordist": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "T0 first: error - true species, a - b": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   },
+   "T0 first: error - true species, a - b within recordist": {
+    "label": "description",
+    "range_excludes_zero": false,
+    "same_sign_without_poveda": true,
+    "same_sign_second": true
+   }
+  }
+ }
+}
