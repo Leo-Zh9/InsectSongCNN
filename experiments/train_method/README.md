@@ -36,3 +36,11 @@ Run folders: data/.cache/flagship/tm_<job>. GPU time per job: ledger.tsv (all GP
 
 ## Progress
 
+- **8 Dec 19:00, learning-rate range test: no answer.** 500 batches with the learning rate ramped 0.01x to 100x
+  of the current (1e-5 to 1e-1 for the non-ResNet group). The smoothed loss stayed at chance level (about 5.4,
+  the log of the number of species) the whole way and only drifted up to 1.09x its minimum at the top: the network
+  learns too little in 500 batches from its start for a rise to show, so no edge was found. The rule for the
+  learning-rate arm needs an edge, so it is not triggered by this. A longer test (about 3,000 batches, 0.3 GPU h)
+  is queued after the screening chain, since the learning-rate arm comes after confirmations anyway.
+  0.05 GPU h.
+- **8 Dec 19:02:** T0 started.
