@@ -102,3 +102,27 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
 
   A faster-reacting variant (cut on the first flat pass, or cut deeper) might keep the early gain. It is not in the
   plan, so it is listed here as an open question and not run.
+- **S1 (one continuous cosine, species network, seed 0): done (9 Dec).**
+- **S1 screening read against species_s0, final passes, CPU (`screen_S1.json`, `select_S1.json`):**
+
+  | | species_s0 | S1 | S1 minus species_s0 (range) |
+  |---|---|---|---|
+  | Species-balanced top-1 | 60.7% | 59.4% | -1.3 (-3.4 to +3.7) |
+  | Pooled top-1 | 70.4% | 70.7% | +0.3 (-3.0 to +2.1) |
+  | Recordist-balanced top-1 | 70.5% | 71.9% | +1.4 (-6.2 to +8.7) |
+
+  On the main measure S1 is 1.3 points lower, short of the 1-point gain needed to enter confirmation, so **it does
+  not go to confirmation.** The continuous schedule has no restart dip, but its val curve dips in the middle instead
+  (recordist-balanced top-1 on half A fell from 72.6% at pass 6 to 64.7% at pass 10, while the learning rate was
+  still high) and recovers as it falls.
+
+  Pass selection: in the 200-split cross-check, simulated early stopping beat the final pass by 1.5 points of
+  recordist-balanced top-1 (better in 65% of splits); picking the best pass in hindsight gained 0.1. This is the
+  first species run with a val curve. Adoption needs a mean gain of 1 point across three or more new runs, so it
+  waits for S3 and S4.
+
+  The one conditional species slot is decided by S1's half-A curve (recordist-balanced top-1, 3-pass mean). Both
+  triggers fire: the curve stopped gaining before pass 12 (passes 8 to 10, -1.7 to -2.3 points over 3 passes), and
+  the 3-pass mean still rose 1.4 points over the last 3 passes. The last three single passes are flat (71.5% each),
+  so that rise is the mean catching up, not new gain. **The slot goes to S2 (reduce-on-plateau for naming)**, the
+  trigger that fired first. Conditionals run only after confirmations.
