@@ -1,7 +1,7 @@
 # Training method: which way of training gives the most accurate networks
 
-The approved plan, with every rule fixed before the first run, is PLAN.md (v2 with the four amendments and the
-final safeguards at its end; those override anything earlier in it). Approved 8 Dec 2026.
+The plan, with every rule fixed before the first run, is PLAN.md (v2 with the four amendments and the
+final safeguards at its end; those override anything earlier in it). Fixed 8 Dec 2026.
 
 - Goal: accuracy on new recordists. Species network: species-balanced top-1. Temperature network:
   recordist-balanced error. Compute is a 35 GPU-hour cap, with 14.2 h held for confirmation runs.

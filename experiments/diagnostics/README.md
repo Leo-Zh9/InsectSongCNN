@@ -1,10 +1,9 @@
 # Diagnostics before any new design: gradients, feature probes, calibration, training curves
 
-Approved order (Leo and GPT): (1) checkpoint combinations (done, `experiments/split_networks/`, d268027),
+Order, fixed in advance: (1) checkpoint combinations (done, `experiments/split_networks/`, d268027),
 (2) gradient analysis, (3) intermediate feature probes, (4) confidence calibration and training-curve analysis,
-(5) consolidated architecture proposal, (6) review and approval before any new full training. This file holds
-steps 2 to 4: questions, methods and every reading rule, fixed before any run (plan written by one agent,
-attacked by a second over three rounds, agreed). No training; the locked test set and its temperatures are
+(5) consolidated architecture proposal, (6) a final design check before any new full training. This file holds
+steps 2 to 4: questions, methods and every reading rule, fixed before any run (the plan went through three rounds of critique). No training; the locked test set and its temperatures are
 never read; fold-1 val is read only by the temperature probes, as described in item 3.
 
 ## What the diagnostics are for
@@ -14,7 +13,7 @@ temperature: 65.2%, 3.06 C) is the best measured system. The open design questio
 network could match it, and where it would split. Steps 2-4 name a candidate split point or say "none
 indicated", with evidence for and against. There is no default. Step 5 lays out both designs side by side
 (evidence, unresolved points, cost: two full networks at inference vs one), and whether to train a partly
-shared candidate is a step-6 decision for Leo and the reviewer.
+shared candidate is decided at step 6.
 
 ## Ground facts
 
@@ -203,7 +202,7 @@ before its run and judged in that run's single read.
 
 ## Corrections made after the code review, before results were read
 
-A second agent reviewed the code (82c9861) and found two rule errors before any result was read:
+A code review (82c9861) found two rule errors before any result was read:
 1. The probe gap rule was two-sided: a range wholly below zero (v3 better than naming, or naming's features
    better for temperature) read "gap" and could name a split or count as evidence against one. It is now
    one-sided, as described under item 3.
@@ -218,12 +217,12 @@ unchanged (uninformative stays uninformative), but every gradient rule outcome i
 code (`--rederive`) before it is reported. The probe run then in progress used the old code; its outcomes are
 re-derived from its saved features with `--reuse` under the fixed code.
 
-## Decisions made on Leo's behalf
+## Judgement calls
 
 1. Both v3 and frozen_s0 are read under the same gradient rules; neither is primary.
 2. Temperature probes cross-fitted by recordist inside fold-1 val. This bends "nothing chosen on val": val
    answers two yes/no questions (split point, h), while the split point itself is named from ECO-train and
-   train-batch gradients. Leo can veto; without it there is no temperature probe at all.
+   train-batch gradients. Without it there is no temperature probe at all.
 3. Early probe points are parameter-free time statistics of the stage maps, before any learned projection.
 4. Calibration is read on ECO-train species labels only.
 

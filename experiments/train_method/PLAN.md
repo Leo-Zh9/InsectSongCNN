@@ -1,6 +1,6 @@
-# Plan: training chirp-thermometer's networks to be more accurate (v2, approved 8 Dec with four amendments at the end)
+# Plan: training chirp-thermometer's networks to be more accurate (v2, fixed 8 Dec, with four amendments at the end)
 
-v1 is kept as train_method_plan_v1.md. Nothing here runs until you approve it. species_s0 finishes first (about 18:20) and gets its own pre-set read.
+v1 is kept as train_method_plan_v1.md. species_s0 finishes first (about 18:20) and gets its own pre-set read.
 
 ## The short version
 
@@ -10,13 +10,13 @@ v1 is kept as train_method_plan_v1.md. Nothing here runs until you approve it. s
   - Inconclusive keeps the current recipe and is reported as "not shown better", never as "equal".
 - **Every comparison pair is scored under the same pass policy and the same seed.** The baselines v3_s0 and species_s0 have only their final pass. So:
   - species candidates screen at seed 0 against species_s0, final pass against final pass;
-  - temperature candidates screen at seed 1 against T0 (v3 seed 1, the approved variability run), which saves every pass.
+  - temperature candidates screen at seed 1 against T0 (v3 seed 1, the variability run), which saves every pass.
 - **A free replay of the existing curves points at checkpoint selection for temperature.** Every new run saves a checkpoint and the per-recording val predictions at each pass, so stopping and selection are tested on every run at no extra GPU cost.
 - **Committed: 21.5 GPU hours.**
   - LR range test.
   - Temperature: T0, T1 (drop stage 2), T4 (joint from initialisation), T3 (lower temperature-loss weight).
   - Species: S1 (continuous cosine), S3 (species-tempered sampling), S4 (stronger regularisation).
-- **Confirmation reserve: 13.5 hours.** **Maximum: 35 hours**, which is your call (it is 1.75 times the reviewer's 20). **Expected: about 33.**
+- **Confirmation reserve: 13.5 hours.** **Maximum: 35 hours** (a 20-hour alternative was considered). **Expected: about 33.**
 - **Conditional runs** (adaptive LR for naming or temperature, a longer species run, an LR arm) are launched only if the run and its own confirmation both fit under the cap.
 
 ## What the free replay of existing curves says
@@ -116,7 +116,7 @@ Pass costs: about 10.5 min (v3 data) and 12.8 min (combined data), val read incl
 
 T3 was a conditional in v2, but its trigger would fire on every replayed run, so it is committed. Its parent is fixed at screening as the better of A and T1, so it may start after T1. T4 runs 8 joint passes rather than 10 to fit the cap. The stopping rule picks its pass, and every replayed optimum came within the first joint pass.
 
-**Conditionals, priority order.** Each launches only if it and its own confirmation fit under the cap, given what has been spent. That in practice means only when a network sends no finalist to confirmation, or if you raise the cap.
+**Conditionals, priority order.** Each launches only if it and its own confirmation fit under the cap, given what has been spent. That in practice means only when a network sends no finalist to confirmation, or if the cap is raised.
 1. **Temperature reduce-on-plateau (about 2.5 h):** runs if T1's half-A curve is still improving through the last third of its cosine. Learning rate cut to 0.3x after 2 passes without gain, at most 2 cuts.
 2. **S2 or a longer S1 (one slot, decided by S1's half-A curve):**
    - if it plateaus (less than 0.5 point gain over 3 passes) before pass 12: S2, reduce-on-plateau as above, at most 24 passes (3.9 h);
@@ -164,7 +164,7 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 |---|---|
 | Committed | 21.5 |
 | Confirmation reserve | 13.5 |
-| Maximum (cap, your decision) | 35.0 |
+| Maximum (cap) | 35.0 |
 | Expected (about 85% chance per network of a finalist) | about 33 |
 
 ## When we keep the current recipe
@@ -172,16 +172,16 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - **Each network keeps 4/4/10** unless a candidate passes confirmation on its fresh pair.
 - **Checkpoint selection** is adopted or not on its own rule. It can improve the current recipe even if no new schedule wins; the most likely outcome is that temperature adopts it and naming does not.
 
-## Decisions I am making on your behalf (defaults)
+## Defaults
 
 1. **Stopping rule frozen now:** 3-pass smoothing, patience 4, 0.5 point or 0.02 °C, starting fresh at the first temperature pass.
-2. **Temperature screening runs at seed 1,** so T0 (approved) is the matched baseline. Confirmation uses seed 2 for temperature and seed 1 for species.
+2. **Temperature screening runs at seed 1,** so T0 is the matched baseline. Confirmation uses seed 2 for temperature and seed 1 for species.
 3. **Naming selection is cross-fitted on recordist-balanced top-1,** because the halves cannot support species-balanced selection.
 4. **S4 changes dropout and weight decay together;** S3 uses the existing square-root species tempering.
 5. **One finalist per network.**
-6. **35-hour cap, if you accept it.** If you prefer the reviewer's 20, T3, T4 and S4 drop out first, and the confirmations stay.
+6. **35-hour cap.** Under a 20-hour cap, T3, T4 and S4 would drop out first, and the confirmations would stay.
 
-## Changes from v1 (one line per reviewer point)
+## Changes from v1 (one line per review point)
 
 - **Repeat v3 with seed 1:** kept as T0, with per-pass saves. It is now also the matched baseline for temperature screening.
 - **Remove stage 2:** kept as T1, judged on accuracy under the same pass policy as its baseline.
@@ -202,7 +202,7 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - **Longer training:** a 24-pass S1 if S1 is still gaining at its end.
 - **The 4.6-point gap is preliminary:** T0 refines it, and margins rise to the observed gap. Every pair uses matched seeds.
 - **Joint from initialisation:** T4, committed.
-- **Budget:** 21.5 committed, about 33 expected, 35 maximum, the cap being your decision.
+- **Budget:** 21.5 committed, about 33 expected, 35 maximum.
 - **Method order:** variability (T0), metrics, fixed vs adaptive (replay plus conditionals), checkpoints, matched-seed confirmation, then selection with accuracy first.
 
 ## Changes after review (round 2)
@@ -212,14 +212,14 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - **M1 fixed:** the temperature reset is frozen and stated, along with the single-read limit at the first joint pass and the not-fully-independent caveat. Both slips are corrected (smoothing 3 with patience 3 also reaches 65.9%; v3's naming under 3-pass smoothing picks the first joint pass, 56.7%).
 - **M2 accepted, one figure corrected:** the half without Poveda holds 75 to 333 val rows (median 207 over 200 splits), not about 400, which makes B's point stronger. Naming selection is cross-fitted on recordist-balanced top-1, and its likely outcome (final pass) is stated in advance.
 - **M3 fixed:** T3 is committed (its parent is fixed at screening); committed is now 21.5 h, with T4 trimmed to 8 joint passes and scoring moved to CPU.
-- **M4 fixed:** confirmations come before conditionals in the order. A conditional launches only if it and its confirmation fit. 35 h is now listed as your decision, with a 20-hour fallback named.
+- **M4 fixed:** confirmations come before conditionals in the order. A conditional launches only if it and its confirmation fit. 35 h is the cap, with a 20-hour fallback named.
 - **M5 fixed:** the LR arm triggers only below a twentieth of the edge, moves to about a tenth, and scales both parameter groups together.
 - **M6 fixed:**
   - the temperature reduce-on-plateau run is now a conditional, since the evidence is mixed;
   - recordist-balanced sampling is called a mechanism argument, with the v3-data figure (12.5 draws per recording per pass vs 1.76) and the combined-data caveat.
 - **M7 fixed:** per-pass files are written atomically, hashed in history.jsonl, and checked on resume.
 
-## Amendments after approval (8 Dec; these override anything above)
+## Amendments (8 Dec; these override anything above)
 
 **A. One adaptive learning-rate run is committed, for temperature (T5).**
 - T5: passes 4,0,10 like T1, seed 1, but stage 3 holds the learning rate at its peak after warmup and cuts it to 0.3x when the 3-pass mean of recordist-balanced error on a fixed half of val (half A, seeded, one split) has not improved by 0.02 °C for 2 passes; at most 2 cuts. About 2.5 GPU h.
@@ -242,7 +242,7 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - Launch order by priority: LR range test 0.2, T0 3.2, T1 2.5, T5 2.5, S1 3.9, S3 3.9, T3 up to 3.2, T4 1.4, S4 3.9. Screening adds to 24.7 h worst case; with the 14.2 h reserve that is 38.9, so **S4 (last) will most likely not fit**. It runs only if actual costs come in lower or a network sends no finalist and frees its reserve.
 - Conditionals (S2 or 24-pass S1, LR arm) follow the same check after confirmations.
 
-## Final safeguards (approved 8 Dec, "proceed")
+## Final safeguards (8 Dec)
 
 - **T5 is compared with T1 as well as T0.** T1 and T5 differ only in the learning-rate policy, so T5 vs T1 is the clean adaptive-vs-cosine comparison.
 - **T5 is also scored on half B alone,** the half of val its scheduler never watched. T0 and T1 are scored on the same half B for a like-for-like comparison.

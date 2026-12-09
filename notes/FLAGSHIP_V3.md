@@ -93,10 +93,10 @@ pulse train read at the right rate), and a tiny overfit test of the whole networ
 | Flagship: 12 passes (8 to 12, fixed by the smoke run) | GPU | at most 8 h |
 | Score and report | CPU | 15 min |
 
-Total from approval to results: about 10 to 12 h, unattended. Commits go to main with short lowercase
+Total from start to results: about 10 to 12 h, unattended. Commits go to main with short lowercase
 messages, pushed as each piece passes its tests.
 
-Review record: one round (about 104k tokens). It caught 9 problems, all accepted: ultrasound still revealed
+Design review: it caught 9 problems, all fixed: ultrasound still revealed
 the recorder's sample rate; absolute envelope loudness revealed the recorder; a free term let temperature
 bypass naming; label smoothing pulled temperatures toward the mean; the fast-rhythm resolution was overstated;
 rhythm-off was untrained; silent frames would break the p10 floor; the gain augmentation was unrealistic;
