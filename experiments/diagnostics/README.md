@@ -36,7 +36,7 @@ embed: it is read on its own, as a separate step-5 line ("share the rhythm branc
 A split point is always reported as a range: after the last clean component, at or before the first
 conflicting (or gap) one. An unresolved component between them widens the range; it is never resolved by choice.
 
-## Item 2. Gradient conflict (`model/diag_gradients.py`, GPU about 12 min)
+## Item 2. Gradient conflict (`model/diag_gradients.py`, GPU)
 
 Question: per shared component, do the species and temperature gradients cooperate or conflict, and does the
 pattern along the depth chain point to a split?
@@ -92,7 +92,7 @@ above leaves a case open:
 - The range is written as the last shared component, from `lo` to `hi` along the chain (-1: nothing shared).
 - `--rederive gradients.json` re-applies these rules to the saved per-component statistics on CPU.
 
-## Item 3. Intermediate feature probes (`model/diag_probes.py`, GPU about 16 min, CPU about 25 min)
+## Item 3. Intermediate feature probes (`model/diag_probes.py`, GPU and CPU)
 
 Question: where does v3 lose species information relative to the naming-only network, and do the
 naming-trained features at the candidate split hold the temperature information as well as v3's?
@@ -228,7 +228,7 @@ re-derived from its saved features with `--reuse` under the fixed code.
 
 ## Left out, and why
 
-- Re-running stage 1 for a real stage-1-end checkpoint: about 40 min of training, outside "no training".
+- Re-running stage 1 for a real stage-1-end checkpoint: it would need training, outside "no training".
 - Draw-mode gradient side read: a share difference of 0.15 is under 2 SE over 10 components, so likely noise;
   naming_s0 already answers the draw switch alone.
 - temp_s0 probes and a raw-y temperature target: no reading rule leads to an action.

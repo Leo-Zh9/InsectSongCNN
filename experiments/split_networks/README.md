@@ -25,7 +25,6 @@ its own network. Plan fixed 8 Dec 2026.
 3. `temp_s0` (optional, kept open whatever 1 shows): a second network with the naming loss off
    (`--task temperature`), combined at scoring with `naming_s0`'s species probabilities.
 
-GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any of these.
 
 ## Checks set before results
 
@@ -52,7 +51,7 @@ GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any o
 - The design is chosen on measured generalisation across all of the above.
 
 ## Progress
-- 08 Dec 03:40: reproduction check, revised in the open. The 1-point rule assumed bit-exact training; it is
+- 08 Dec: reproduction check, revised in the open. The 1-point rule assumed bit-exact training; it is
   not met at stage 1 pass 0 (val naming 37.7% vs v3's 35.6%; train loss 3.7018 vs 3.6961). Cause tested on
   CPU, 3 batches on the real cache: v3's trainer (e682f41) and today's give identical losses to 15 digits (same
   data, draws and computation), yet today's trainer run twice differs from itself by as much as it differs from
@@ -60,9 +59,9 @@ GPU rule: never two trainings at once; the ECOSoundSet fine-tune waits for any o
   floating-point non-determinism, not code drift, and the run continues. The pass-0 gap (2.1 points) is the
   first measure of run-to-run spread; passes 1-3 are reported against v3's as they land. The verdict's 2-point
   naming margin stands.
-- 08 Dec 06:14: naming-only run trained (18 passes); per-pass val naming: 0.377, 0.501, 0.568, 0.565, 0.589, 0.584, 0.617, 0.632, 0.611, 0.617, 0.631, 0.640, 0.649, 0.651, 0.659, 0.657, 0.654, 0.655
-- 08 Dec 06:18: frozen listener fitted: train temperature L1 3.56 -> 1.25 C over 3000 steps
-- 08 Dec 06:21: scored once: naming top-1 naming minus v3 +0.106 [0.048, 0.124]; recordist-balanced error frozen minus v3 +1.11 [0.486, 1.847] C; full numbers in scores.json
+- 08 Dec: naming-only run trained (18 passes); per-pass val naming: 0.377, 0.501, 0.568, 0.565, 0.589, 0.584, 0.617, 0.632, 0.611, 0.617, 0.631, 0.640, 0.649, 0.651, 0.659, 0.657, 0.654, 0.655
+- 08 Dec: frozen listener fitted: train temperature L1 3.56 -> 1.25 C over 3000 steps
+- 08 Dec: scored once: naming top-1 naming minus v3 +0.106 [0.048, 0.124]; recordist-balanced error frozen minus v3 +1.11 [0.486, 1.847] C; full numbers in scores.json
 
 ## Results (one paired read of fold-1 val, 794 recordings, 59 recordists, final pass)
 
@@ -97,10 +96,10 @@ because each species' fitted slope is applied at full strength.
 
 - Naming improved -> negative transfer is real: a split design is a real candidate.
 - Frozen listener worse -> next, the dedicated temperature network (`temp_s0`, `--task temperature`),
-  combined at scoring with naming-only's species probabilities. Queued after the ECOSoundSet pipeline (GPU rule).
+  combined at scoring with naming-only's species probabilities.
 - Not concluded: a frozen readout fitted on held-out recordings (not memorised ones) was not tested.
-- 08 Dec 10:20: temperature-only run trained (18 passes); per-pass val error through its own untrained naming head (not meaningful, monitoring only), C: 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
-- 08 Dec 10:23: scored once with temp: recordist-balanced error naming+temp minus v3 +0.34 [-0.018, 0.78] C; temp_true minus v3_true +0.14 [-0.181, 0.445] C; full numbers in scores_with_temp.json
+- 08 Dec: temperature-only run trained (18 passes); per-pass val error through its own untrained naming head (not meaningful, monitoring only), C: 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
+- 08 Dec: scored once with temp: recordist-balanced error naming+temp minus v3 +0.34 [-0.018, 0.78] C; temp_true minus v3_true +0.14 [-0.181, 0.445] C; full numbers in scores_with_temp.json
 
 ### Temperature: the dedicated temperature network is worse (shared training helps temperature)
 

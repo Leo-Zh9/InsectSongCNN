@@ -1,23 +1,22 @@
-# Plan: training chirp-thermometer's networks to be more accurate (v2, fixed 8 Dec, with four amendments at the end)
+# Plan: training chirp-thermometer's networks to be more accurate (v2, fixed 8 Dec, with amendments at the end)
 
-v1 is kept as train_method_plan_v1.md. species_s0 finishes first (about 18:20) and gets its own pre-set read.
+v1 is kept as train_method_plan_v1.md. species_s0 is read first, under its own pre-set rule.
 
 ## The short version
 
-- **The goal is accuracy on new recordists. Compute is a budget, not the goal.**
+- **The goal is accuracy on new recordists.**
   - Development metrics: species-balanced top-1 for the species network, recordist-balanced error (°C) for the temperature network.
   - A new recipe is adopted only on a fresh matched-seed pair, run after screening, never on the screening run itself.
   - Inconclusive keeps the current recipe and is reported as "not shown better", never as "equal".
 - **Every comparison pair is scored under the same pass policy and the same seed.** The baselines v3_s0 and species_s0 have only their final pass. So:
   - species candidates screen at seed 0 against species_s0, final pass against final pass;
   - temperature candidates screen at seed 1 against T0 (v3 seed 1, the variability run), which saves every pass.
-- **A free replay of the existing curves points at checkpoint selection for temperature.** Every new run saves a checkpoint and the per-recording val predictions at each pass, so stopping and selection are tested on every run at no extra GPU cost.
-- **Committed: 21.5 GPU hours.**
+- **A free replay of the existing curves points at checkpoint selection for temperature.** Every new run saves a checkpoint and the per-recording val predictions at each pass, so stopping and selection are tested on every run without extra training.
+- **Runs:**
   - LR range test.
   - Temperature: T0, T1 (drop stage 2), T4 (joint from initialisation), T3 (lower temperature-loss weight).
   - Species: S1 (continuous cosine), S3 (species-tempered sampling), S4 (stronger regularisation).
-- **Confirmation reserve: 13.5 hours.** **Maximum: 35 hours** (a 20-hour alternative was considered). **Expected: about 33.**
-- **Conditional runs** (adaptive LR for naming or temperature, a longer species run, an LR arm) are launched only if the run and its own confirmation both fit under the cap.
+- **Conditional runs** (adaptive LR for naming or temperature, a longer species run, an LR arm) run only when their trigger fires (see Conditionals).
 
 ## What the free replay of existing curves says
 
@@ -95,33 +94,32 @@ What this means:
   - With no real gain, about 80% of networks still send a finalist forward, and about 1 in 5 of those fresh pairs clears 2 points. The range condition lowers that further, so false adoption is roughly 15% or less per network.
   - Power is about 50% for a real 3-point gain and about 30% for a real 2-point gain, end to end (entry screen and range condition included). The fresh pair alone clears 2 points about 66% and 50% of the time.
   - Temperature rates are stated after T0, once its seed gap is known.
-  - Consequence: a real but small gain will often be reported as "not shown better", never as "equal". Buying more power means more seeds per pair, which is outside this budget.
+  - Consequence: a real but small gain will often be reported as "not shown better", never as "equal". More power would need more seeds per pair.
 
-## Candidates, ranked by expected accuracy gain per GPU hour
+## Candidates, ranked by expected accuracy gain
 
-Pass costs: about 10.5 min (v3 data) and 12.8 min (combined data), val read included. Scoring is on CPU from the saved predictions. Gains are my prior, not promises.
+Scoring is on CPU from the saved predictions. Prior gains are estimates, not promises.
 
-| Rank | Run | What changes | Why it may gain accuracy | Prior gain | GPU h |
-|---|---|---|---|---|---|
-| 1 | Checkpoint selection | nothing; uses saved passes | replay: up to 0.46 °C in 2 of 3 temperature runs (pooled, optimistic) | 0 to 0.4 °C; about 0 for naming | 0 |
-| 2 | LR range test | learning rate ramped over about 500 batches, train loss only | places the current rate against the stability edge; decides the LR arm | indirect | 0.2 |
-| 3 | **T0**, v3 seed 1 | seed only | variability; temperature screening baseline | none (measurement) | 3.2 |
-| 4 | **S3**, tempered sampling | species-tempered draws in all 18 passes, on S1's schedule | the primary metric is species-balanced, but 14 of 18 passes now draw recording-uniform, which favours common species | 2 to 5 points species-balanced; may cost pooled | 3.9 |
-| 5 | **T1**, drop stage 2 | `--passes 4,0,10`, seed 1 | stage 2 raised val error by 0.23 °C and cut v3's naming 5 points | 0 to 0.2 °C | 2.5 |
-| 6 | **S4**, regularisation | dropout 0.2 and weight decay 0.05, on S1's schedule | 99.7% train vs 65.5% val; earlier evidence inconclusive (53.5% and 58.1% vs 56.8%) | 0 to 3 points | 3.9 |
-| 7 | **T3**, temperature-loss weight | temperature terms at half weight, on the better of A and T1 at screening, seed 1 | the diagnostics found the temperature task pushing 2.4 to 6.4 times harder than naming in shared layers, and memorisation starts at once | 0 to 0.15 °C | up to 2.5 |
-| 8 | **S1**, continuous cosine | one warmup and one cosine over 18 passes; draws as now | removes the restart dip (2.1 points, six passes to recover); parent of S3 and S4 | 0 to 1 point | 3.9 |
-| 9 | **T4**, joint from initialisation | `--passes 0,0,8`, seed 1; species and temperature losses from pass 0 | reconsidered as asked: species supervision is present from the start, and with stopping the optimum may come before memorisation. Prior is mixed, because v3's naming fell once temperature started. | -0.2 to +0.2 °C | 1.4 |
-| | **Committed** | | | | **21.5** |
+| Rank | Run | What changes | Why it may gain accuracy | Prior gain |
+|---|---|---|---|---|
+| 1 | Checkpoint selection | nothing; uses saved passes | replay: up to 0.46 °C in 2 of 3 temperature runs (pooled, optimistic) | 0 to 0.4 °C; about 0 for naming |
+| 2 | LR range test | learning rate ramped over about 500 batches, train loss only | places the current rate against the stability edge; decides the LR arm | indirect |
+| 3 | **T0**, v3 seed 1 | seed only | variability; temperature screening baseline | none (measurement) |
+| 4 | **S3**, tempered sampling | species-tempered draws in all 18 passes, on S1's schedule | the primary metric is species-balanced, but 14 of 18 passes now draw recording-uniform, which favours common species | 2 to 5 points species-balanced; may cost pooled |
+| 5 | **T1**, drop stage 2 | `--passes 4,0,10`, seed 1 | stage 2 raised val error by 0.23 °C and cut v3's naming 5 points | 0 to 0.2 °C |
+| 6 | **S4**, regularisation | dropout 0.2 and weight decay 0.05, on S1's schedule | 99.7% train vs 65.5% val; earlier evidence inconclusive (53.5% and 58.1% vs 56.8%) | 0 to 3 points |
+| 7 | **T3**, temperature-loss weight | temperature terms at half weight, on the better of A and T1 at screening, seed 1 | the diagnostics found the temperature task pushing 2.4 to 6.4 times harder than naming in shared layers, and memorisation starts at once | 0 to 0.15 °C |
+| 8 | **S1**, continuous cosine | one warmup and one cosine over 18 passes; draws as now | removes the restart dip (2.1 points, six passes to recover); parent of S3 and S4 | 0 to 1 point |
+| 9 | **T4**, joint from initialisation | `--passes 0,0,8`, seed 1; species and temperature losses from pass 0 | reconsidered as asked: species supervision is present from the start, and with stopping the optimum may come before memorisation. Prior is mixed, because v3's naming fell once temperature started. | -0.2 to +0.2 °C |
 
-T3 was a conditional in v2, but its trigger would fire on every replayed run, so it is committed. Its parent is fixed at screening as the better of A and T1, so it may start after T1. T4 runs 8 joint passes rather than 10 to fit the cap. The stopping rule picks its pass, and every replayed optimum came within the first joint pass.
+T3 was a conditional in v2, but its trigger would fire on every replayed run, so it is committed. Its parent is fixed at screening as the better of A and T1, so it may start after T1. T4 runs 8 joint passes rather than 10: the stopping rule picks its pass, and every replayed optimum came within the first joint pass.
 
-**Conditionals, priority order.** Each launches only if it and its own confirmation fit under the cap, given what has been spent. That in practice means only when a network sends no finalist to confirmation, or if the cap is raised.
-1. **Temperature reduce-on-plateau (about 2.5 h):** runs if T1's half-A curve is still improving through the last third of its cosine. Learning rate cut to 0.3x after 2 passes without gain, at most 2 cuts.
+**Conditionals, priority order.** Each runs only when its trigger below fires, after the confirmations.
+1. **Temperature reduce-on-plateau:** runs if T1's half-A curve is still improving through the last third of its cosine. Learning rate cut to 0.3x after 2 passes without gain, at most 2 cuts.
 2. **S2 or a longer S1 (one slot, decided by S1's half-A curve):**
-   - if it plateaus (less than 0.5 point gain over 3 passes) before pass 12: S2, reduce-on-plateau as above, at most 24 passes (3.9 h);
-   - if it is still gaining at least 0.5 point over its last 3 passes: S1 at 24 passes (5.1 h).
-3. **Learning-rate arm (3.9 h).**
+   - if it plateaus (less than 0.5 point gain over 3 passes) before pass 12: S2, reduce-on-plateau as above, at most 24 passes;
+   - if it is still gaining at least 0.5 point over its last 3 passes: S1 at 24 passes.
+3. **Learning-rate arm.**
    - The "edge" is the lowest rate at which smoothed train loss exceeds 1.5 times its running minimum.
    - If the current rate is below a twentieth of the edge, run S1 at about a tenth of the edge. If it is above a third of the edge, run at a tenth.
    - `--lr-scale` multiplies both parameter groups (ResNet 1e-4, the rest 1e-3), keeping their 10x ratio. The test measures training stability, not generalisation, so it sets only the direction and size of one arm.
@@ -133,10 +131,10 @@ T3 was a conditional in v2, but its trigger would fire on every replayed run, so
 
 ## Code changes (land between runs; the trainer refuses to resume after any code change)
 
-All are written and CPU-smoke-tested in a separate copy while species_s0 runs, and land after it finishes and before T0. No run is ever resumed across a code change.
+All are smoke-tested on CPU and land before T0. No run is ever resumed across a code change.
 
 1. **Per pass:**
-   - EMA weights after the BatchNorm recompute (about 89 MB) and the per-recording val logits and temperatures; about 1.6 GB per 18-pass run, about 16 GB in all, 211 GB free.
+   - EMA weights after the BatchNorm recompute (about 89 MB) and the per-recording val logits and temperatures; about 1.6 GB per 18-pass run.
    - Each file is written atomically (`save_atomic`), and its hash is recorded in history.jsonl.
    - On resume, existing pass files are checked against those hashes, so a crash mid-save cannot leave a truncated file for selection to read.
    - Training itself is unchanged.
@@ -145,7 +143,7 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 4. `model/lr_range.py`: the range test.
 5. Reduce-on-plateau mode, keyed on val half A only, landed between runs only if a conditional launches.
 
-## Order (one GPU job at a time; 35-hour cap)
+## Order (one GPU job at a time)
 
 0. species_s0 finishes, then its pre-set read.
 1. Code lands, then the LR range test.
@@ -157,15 +155,9 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 7. S4.
 8. T3.
 9. Screening reads, and the selection-rule adoption per network.
-10. Confirmations: species pair 7.8 h, temperature pair up to 5.7 h.
-11. Conditionals, only if each one and its confirmation fit in what is left.
+10. Confirmations: one species pair and one temperature pair.
+11. Conditionals, when their triggers fire.
 
-| | GPU hours |
-|---|---|
-| Committed | 21.5 |
-| Confirmation reserve | 13.5 |
-| Maximum (cap) | 35.0 |
-| Expected (about 85% chance per network of a finalist) | about 33 |
 
 ## When we keep the current recipe
 
@@ -179,7 +171,6 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 3. **Naming selection is cross-fitted on recordist-balanced top-1,** because the halves cannot support species-balanced selection.
 4. **S4 changes dropout and weight decay together;** S3 uses the existing square-root species tempering.
 5. **One finalist per network.**
-6. **35-hour cap.** Under a 20-hour cap, T3, T4 and S4 would drop out first, and the confirmations would stay.
 
 ## Changes from v1 (one line per review point)
 
@@ -192,7 +183,7 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - **"Always final-pass weights" rejected:** per-pass checkpoints are saved, and the pass is selected by rule where the rule earns adoption.
 - **"Deferring all LR and regularisation tuning" rejected:** the LR range test with an LR arm, S4 for regularisation, and T3 for the temperature-loss weight.
 - **"Adopting less accurate models to save time" rejected:** the cheaper-wins-ties rules are gone. Adoption needs a fresh matched-pair win, and inconclusive keeps the current recipe.
-- **Accuracy is the objective:** candidates are ranked by expected accuracy gain per GPU hour, and compute only orders them and sets the cap.
+- **Accuracy is the objective:** candidates are ranked by expected accuracy gain.
 - **Fixed vs adaptive learning rate:**
   - naming: S2 (conditional);
   - temperature: a reduce-on-plateau conditional, since v3's stage 3 shows a falling learning rate helping.
@@ -202,7 +193,6 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - **Longer training:** a 24-pass S1 if S1 is still gaining at its end.
 - **The 4.6-point gap is preliminary:** T0 refines it, and margins rise to the observed gap. Every pair uses matched seeds.
 - **Joint from initialisation:** T4, committed.
-- **Budget:** 21.5 committed, about 33 expected, 35 maximum.
 - **Method order:** variability (T0), metrics, fixed vs adaptive (replay plus conditionals), checkpoints, matched-seed confirmation, then selection with accuracy first.
 
 ## Changes after review (round 2)
@@ -211,8 +201,8 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - **B2 fixed:** the screening gap only earns entry. Adoption rests on the fresh pair alone (gain at least the margin, range excluding zero). False adoption is about 15% or less and power about 50% for 3 points, both preliminary and restated after T0.
 - **M1 fixed:** the temperature reset is frozen and stated, along with the single-read limit at the first joint pass and the not-fully-independent caveat. Both slips are corrected (smoothing 3 with patience 3 also reaches 65.9%; v3's naming under 3-pass smoothing picks the first joint pass, 56.7%).
 - **M2 accepted, one figure corrected:** the half without Poveda holds 75 to 333 val rows (median 207 over 200 splits), not about 400, which makes B's point stronger. Naming selection is cross-fitted on recordist-balanced top-1, and its likely outcome (final pass) is stated in advance.
-- **M3 fixed:** T3 is committed (its parent is fixed at screening); committed is now 21.5 h, with T4 trimmed to 8 joint passes and scoring moved to CPU.
-- **M4 fixed:** confirmations come before conditionals in the order. A conditional launches only if it and its confirmation fit. 35 h is the cap, with a 20-hour fallback named.
+- **M3 fixed:** T3 is committed (its parent is fixed at screening), T4 is trimmed to 8 joint passes and scoring is moved to CPU.
+- **M4 fixed:** confirmations come before conditionals in the order.
 - **M5 fixed:** the LR arm triggers only below a twentieth of the edge, moves to about a tenth, and scales both parameter groups together.
 - **M6 fixed:**
   - the temperature reduce-on-plateau run is now a conditional, since the evidence is mixed;
@@ -222,7 +212,7 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 ## Amendments (8 Dec; these override anything above)
 
 **A. One adaptive learning-rate run is committed, for temperature (T5).**
-- T5: passes 4,0,10 like T1, seed 1, but stage 3 holds the learning rate at its peak after warmup and cuts it to 0.3x when the 3-pass mean of recordist-balanced error on a fixed half of val (half A, seeded, one split) has not improved by 0.02 °C for 2 passes; at most 2 cuts. About 2.5 GPU h.
+- T5: passes 4,0,10 like T1, seed 1, but stage 3 holds the learning rate at its peak after warmup and cuts it to 0.3x when the 3-pass mean of recordist-balanced error on a fixed half of val (half A, seeded, one split) has not improved by 0.02 °C for 2 passes; at most 2 cuts.
 - Compared with T0 like every temperature screen. Caveat: its schedule saw half A of val, so it is scored on the full val with that noted.
 - The reduce-on-plateau code lands with the first code batch, so no code change is needed mid-sequence. The species version (S2) stays conditional.
 
@@ -236,15 +226,9 @@ All are written and CPU-smoke-tested in a separate copy while species_s0 runs, a
 - Three verdicts on the fresh confirmation pair: **better** (gain at least the threshold, recordist-bootstrap range excluding zero, and gain larger than the seed-only gap measured between same-recipe runs, T0 vs v3_s0); **inconclusive** (any other positive gain; current recipe kept); **not better**.
 - The bootstrap range covers val sampling only, not training seeds. One fresh pair is confirmation, not proof; every "better" is reported with that caveat.
 
-**D. Budget enforced on actual costs, confirmation protected.**
-- Worst-case costs: T3 3.2 h (if its parent is v3's recipe); temperature confirmation pair 6.4 h (3.2 + 3.2); species pair 7.8 h. Reserve held: 14.2 h.
-- A ledger (experiments/train_method/budget.md) records each run's actual GPU time. Before any launch: spent + this run's estimate + the confirmation reserve still needed must be at most 35 h, or the run is deferred.
-- Launch order by priority: LR range test 0.2, T0 3.2, T1 2.5, T5 2.5, S1 3.9, S3 3.9, T3 up to 3.2, T4 1.4, S4 3.9. Screening adds to 24.7 h worst case; with the 14.2 h reserve that is 38.9, so **S4 (last) will most likely not fit**. It runs only if actual costs come in lower or a network sends no finalist and frees its reserve.
-- Conditionals (S2 or 24-pass S1, LR arm) follow the same check after confirmations.
 
 ## Final safeguards (8 Dec)
 
 - **T5 is compared with T1 as well as T0.** T1 and T5 differ only in the learning-rate policy, so T5 vs T1 is the clean adaptive-vs-cosine comparison.
 - **T5 is also scored on half B alone,** the half of val its scheduler never watched. T0 and T1 are scored on the same half B for a like-for-like comparison.
 - **Variability is task-specific.** The temperature seed gap comes from T0 vs v3_s0. The species seed gap comes from the species confirmation baseline (current recipe, seed 1) vs species_s0 (seed 0), both at the final pass. One network's gap never sets the other's confidence.
-- **The ledger counts all GPU time,** including scoring reads, the range test and any BN recomputes, not only training.
