@@ -13,7 +13,7 @@ things change at that moment, so the slide alone does not say which one caused i
 The two earlier test runs (ctrl_s0, warm_s0) drop 8 to 10 points exactly at that switch.
 
 The aim is wider than "does temperature training hurt naming": it is whether either job would do better with
-its own network. Approved 8 Dec 2026 (GPT + Leo), after review by a second agent.
+its own network. Plan fixed 8 Dec 2026.
 
 ## Runs (fold-1, seed 0, same cache, sampler, 4/4/10 schedule and restarts as v3; lengths fixed in advance)
 
@@ -134,7 +134,7 @@ The interference runs one way:
 So neither "fully shared" (v3) nor "fully independent" wins both jobs. Best measured system: species from a
 naming-only network (65.2%), temperature from the shared network v3 (3.38 °C / 3.06 recordist-balanced).
 
-Recommended next design, to be planned and approved before any run:
+Recommended next design, to be planned and fixed before any run:
 1. Naming network: naming-only training on v3's data plus ECOSoundSet (the two naming levers, +10.6 points
    from separation and +9 points on new recordists from the data, are independent).
 2. Temperature: keep v3-style shared training (naming as a helper task), optionally with the naming loss
@@ -145,7 +145,7 @@ Recommended next design, to be planned and approved before any run:
 
 ## Checkpoint combinations (8 Dec 2026, inference only)
 
-Approved by Leo and GPT after the consolidated answer: before any new design, see how the existing networks
+Next, before any new design: see how the existing networks
 cooperate without changing a weight. One paired read of fold-1 val (`scores_combos.json`, `logs/4_combos.log`).
 "X+Y" = species probabilities of X fed into Y's own temperature reader (Y's features, readings and slopes). The
 ECOSoundSet run is loaded as `model/score_eco.py` loads it (`score_split.load_run`). Check before reading: every

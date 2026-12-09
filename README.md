@@ -100,6 +100,6 @@ The full preparation keeps about 95 GB of spectrograms; training took about 2.5 
 
 ## How this was built
 
-I chose the question and approved each experiment before it ran. Most of the code was written with
+I chose the question and directed the experiments. Most of the code was written with
 Claude Code, and the experiment plans were drafted and reviewed with AI assistants (Claude and
 ChatGPT); the commit history records this.

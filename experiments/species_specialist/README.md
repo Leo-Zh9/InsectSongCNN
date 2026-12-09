@@ -1,6 +1,6 @@
 # Species specialist: naming-only network on fold-1 train plus ECOSoundSet-train
 
-Approved 8 Dec 2026 (Leo + GPT, option (c) of the step-5 proposal, after `experiments/split_networks/` and
+Chosen 8 Dec 2026 (option (c) of the diagnostics step-5 proposal, after `experiments/split_networks/` and
 `experiments/diagnostics/`). The design going forward is two independent paths:
 - **species** from a naming-only network (this run, if it passes the rule below; otherwise `naming_s0`);
 - **temperature** from v3, unchanged, with its own internal species probabilities. The species network's
