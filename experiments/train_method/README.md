@@ -162,3 +162,44 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   follows the naming. Fed the true species, T4's temperature readout is 0.24 °C better than T0's (range includes
   zero), and its within-species slope is a little steeper. So the joint-from-start network may learn the
   temperature mapping as well or better, while losing on naming, which the temperature prediction goes through.
+- **T3 (temperature loss at half weight, T0's recipe, seed 1): done (9 Dec).**
+- **T3 screening read against T0, final passes, CPU (`screen_T3.json`, `select_T3.json`):**
+
+  | | T0 | T3 | T3 minus T0 (range) |
+  |---|---|---|---|
+  | Recordist-balanced MAE | 3.264 °C | 3.478 °C | +0.214 (-0.05 to +0.50) |
+  | Pooled MAE | 3.63 °C | 3.51 °C | -0.13 (-0.23 to +0.25) |
+  | Within-species slope | 0.19 | 0.19 | +0.00 (-0.05 to +0.03) |
+  | Species-balanced top-1 | 47.3% | 51.5% | +4.1 (+0.5 to +7.4) |
+
+  On the main measure, at the final pass, T3 is worse, so **it does not go to confirmation.** It has the best
+  single pass of any temperature run (3.094 °C at pass 2 of the last stage) and then drifts up to 3.48 °C. In the
+  200-split cross-check, simulated early stopping scored 3.242 °C, 0.24 °C better than its own final pass (better in
+  96% of splits). That only ties T0's final pass (0.02 °C better, under the 0.05 °C entry bar).
+
+  Description, not a finding: halving the temperature loss lets the joint network name better (+4.1 points
+  species-balanced, range excluding zero, one seed). That fits the diagnostics' read that the temperature loss
+  pushes hard on the shared layers. The deployed naming comes from the separate species network, so this does not
+  change it.
+- **Longer learning-rate range test (3,000 batches, species network): done (9 Dec, `lr_range_long.json`).** The
+  edge (smoothed train loss 1.5 times its running minimum) is at 62.5 times the current rates (the rest 6.3e-2, the
+  ResNet 6.3e-3); the current rate is 1.6% of the edge. That is below a twentieth, so **the learning-rate arm's
+  trigger fires:** S1 at about a tenth of the edge (`--lr-scale 6.25`, both groups, 10x ratio kept).
+- **Checkpoint selection, adoption read across all new runs (cross-fitted live stop minus final pass):**
+
+  | Network | Run | Gain | Better in |
+  |---|---|---|---|
+  | temperature | T0 | -0.060 °C | 33% |
+  | temperature | T1 | -0.067 °C | 28% |
+  | temperature | T5 | +0.144 °C | 82% |
+  | temperature | T4 | -0.027 °C | 52% |
+  | temperature | T3 | +0.236 °C | 96% |
+  | species | S1 | +1.5 points | 65% |
+  | species | S3 | -1.2 points | 41% |
+
+  Temperature: positive in 2 of 5 runs, mean +0.045 °C, so **not adopted** (needs most runs positive and a mean of
+  at least 0.05 °C). Stopping helps the runs that overfit late in the final stage (T5 held its learning rate high;
+  T3 weighted temperature less) and costs the rest. Species: one gain, one loss, mean +0.15 points, **not
+  adopted**. Both networks keep final-pass weights.
+- **Screening result so far:** no candidate (T1, T5, T4, T3, S1, S3) reaches the entry bar, so no confirmation pair
+  is triggered. The current recipe stays for both networks.
