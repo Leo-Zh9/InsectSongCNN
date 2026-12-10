@@ -35,7 +35,8 @@ species from other sources, each source in its own cache folder. The contract of
     part           train or dev; must agree with index.csv (train with "train", dev with "val")
     source         where the recording came from (free text, kept for reports)
     lossless       1 for a lossless file (wav, flac), 0 for a lossy one (mp3, m4a)
-    temperature_c  optional column; the air temperature in degrees C, or blank
+    temperature_c  optional column; the air temperature in degrees C, from 0 to 50, or blank (any other value
+                   stops the run)
   A records file with an eco_part column is refused: an ECOSoundSet cache is never an extra cache.
 - No recording id of the fold-1 split file (train, val, test or dropped) and no ECOSoundSet recording id may
   appear in an extra cache: such a folder is refused whole (reserved_ids).
@@ -83,6 +84,7 @@ EXTRA_NAME = re.compile(r"[a-z][a-z0-9_]*$")
 RESERVED_NAMES = ("v3", "eco")
 DEV_CACHES = ("inat",)         # the only extra cache that may hold a dev part
 TEMPERATURE_TASKS = ("both", "temperature")
+TEMPERATURE_C = (0.0, 50.0)    # an extra cache's air temperature outside this range is refused as implausible
 
 
 def extra_records(root, name):
@@ -106,7 +108,10 @@ def extra_records(root, name):
             try:
                 y = float(t) if t else float("nan")
             except ValueError:
-                raise SystemExit(f"extra cache {name}: {k} has the temperature {t!r}")
+                y = None
+            if y is None or (t and not TEMPERATURE_C[0] <= y <= TEMPERATURE_C[1]):
+                raise SystemExit(f"extra cache {name}: {k} has the temperature {t!r}; an air temperature is a "
+                                 f"number from {TEMPERATURE_C[0]:g} to {TEMPERATURE_C[1]:g} C, or blank")
             if k in out or not k or not r["species"] or not r["unit"] or r["part"] not in ("train", "dev") \
                     or r["lossless"] not in ("0", "1"):
                 raise SystemExit(f"extra cache {name}: the records row of {k!r} is repeated or malformed")
