@@ -785,9 +785,15 @@ class Scorer(nn.Module):
 
 def load_for_scoring(path, device, cache=None, workers=0):
     """last.pt -> Scorer in eval mode: EMA weights, BatchNorm statistics recomputed on the run's 2,000 seeded
-    train windows (centre crop). The cache must be the one the run trained on (meta.json and index.csv sha)."""
+    train windows (centre crop). The cache must be the one the run trained on (meta.json and index.csv sha).
+    For runs that trained on this one cache's train part only: a run with an ECOSoundSet cache, extra caches or
+    an exclusion list drew from another train mix and is refused here (score_split.load_run loads it)."""
     ck = torch.load(path, map_location="cpu", weights_only=False)
     info = ck["info"]
+    other = sorted({"eco_cache", "extra_caches", "excluded"} & set(info))
+    if other:
+        raise SystemExit(f"refused: {path} trained on its own train mix ({', '.join(other)}); load it with "
+                         "model.score_split.load_run")
     cache = cache if isinstance(cache, Cache) else Cache(cache or info.get("cache", CACHE))
     for name, key in (("meta.json", "meta_sha"), ("index.csv", "index_sha")):
         if hashlib.sha256((cache.root / name).read_bytes()).hexdigest() != info["fingerprints"][key]:

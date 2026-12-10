@@ -637,3 +637,25 @@ def test_load_net_refuses_a_run_without_a_fingerprint(runs, key):
             ss.load_net(runs["x"], "cpu")
     finally:
         p.write_bytes(data)
+
+
+def test_load_for_scoring_refuses_runs_that_need_their_own_train_mix(runs, caches, tmp_path, fetched):
+    """flagship.load_for_scoring recomputes BatchNorm on the plain cache's train part: wrong for a run with an
+    ECOSoundSet cache, extra caches or an exclusion list, which score_split.load_run loads."""
+    ids = tmp_path / "ids.txt"
+    ids.write_text("XC5\n")
+    plain = argv(caches, tmp_path / "e", task="both", eco=False, extras=(), more=["--pass-batches", "2", "--no-val"])
+    assert tf.main(plain + ["--exclude-ids", str(ids)], records=records()) == "done"
+    fetched.clear()
+    for folder in (runs["x"], runs["c"], tmp_path / "e"):
+        with pytest.raises(SystemExit, match="score_split.load_run"):
+            fl.load_for_scoring(folder / "last.pt", "cpu")
+        with pytest.raises(SystemExit, match="score_split.load_run"):
+            fl.load_for_scoring(folder / "last.pt", "cpu", cache=fl.Cache(caches["v3"]))
+    assert not fetched                                  # refused before any BatchNorm read
+    assert ss.load_run(tmp_path / "e", "cpu").species == SPECIES
+    assert fetched and fetched <= {"XC1", "XC2", "XC3"} # the excluded XC5 is not in the run's train mix
+    assert tf.main([a if a != str(tmp_path / "e") else str(tmp_path / "p") for a in plain],
+                   records=records()) == "done"
+    assert fl.load_for_scoring(tmp_path / "p" / "last.pt", "cpu").species == SPECIES   # a plain run still loads
+
