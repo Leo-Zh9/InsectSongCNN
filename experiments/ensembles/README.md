@@ -1,5 +1,12 @@
 # Equal-weight ensembles of networks already trained (fold-1 val)
 
+This file reports whether averaging networks we already have beats the best single network on fold-1 val, and
+then whether the expanded-data naming gain holds when both sides are two-seed ensembles. For temperature, no
+ensemble beats v3_s0. For naming, only the three-network ensemble's pooled top-1 clears zero (+2.1 [0.2, 3.7]).
+The two-seed average of the expanded-data networks does not become the current naming model (D40).
+
+## Averaging networks already trained
+
 Question: does averaging networks we already have beat the best single network on fold-1 val? No training, no
 inference: every number comes from saved val predictions, on CPU.
 
@@ -10,7 +17,7 @@ Code: `model/ensemble_read.py`. Results: `results.json` (every value with its ra
 Poveda). Log: `logs/read.log`. Ensemble predictions, in the pass-file format: `data/.cache/analysis/ensembles/`
 (git-ignored).
 
-## Method (fixed before the read)
+### Method (fixed before the evaluation)
 
 - Population: the scorer's fold-1 val (794 recordings, 59 recordists), checked against `score_flagship.populations`
   and the records; every member file is aligned by recording id and its labels checked against the records.
@@ -18,17 +25,19 @@ Poveda). Log: `logs/read.log`. Ensemble predictions, in the pass-file format: `d
   ensemble is the plain mean of its members' probabilities. Each member keeps its own prior.
 - Temperature: a member's per-recording T as saved (mean over the recording's groups of 4 of the temperature read
   through its own posterior, as the scorer forms it). The ensemble is the plain mean of T.
-- Members were not chosen on val: species_s0, S1 and S3 are the naming networks that exist; T0, T1, T3, T4, T5 are
-  the seed-1 runs that exist; v3_s0 is the seed-0 network. Pass averaging takes the last 4 saved passes of a run
-  (p14 to p17), with equal weights.
+- Members were not chosen on val. species_s0, S1 and S3 are the naming networks that exist; T0, T1, T3, T4, T5
+  are the seed-1 runs that exist; v3_s0 is the seed-0 network. Pass averaging takes the last 4 saved passes of a
+  run (p14 to p17), with equal weights.
 - Metrics and ranges are the scorers' own: `score_split.naming_metrics`, `metrics.mae`, `metrics.balanced_mae`,
   `metrics.within_species_slope`, and `score_flagship.boot_table` (2,000 recordist draws, seed 0, one set of draws
   for every column, so differences are paired). Ranges are 95% percentile ranges.
-- Label rule: a difference whose range includes zero is **description**. A difference is a **finding** only when
-  its range excludes zero and the point difference has the same sign without Poveda (the recordist with 443 of the
-  794 val rows). A range that excludes zero in the bad direction is marked **worse**.
+- Label rule:
+  - A difference whose range includes zero is **description**.
+  - A difference is a **finding** only when its range excludes zero and the point difference has the same sign
+    without Poveda (the recordist with 443 of the 794 val rows).
+  - A range that excludes zero in the bad direction is marked **worse**.
 
-## Gate: passed
+### Gate: passed
 
 Every single network reproduced its reference from the saved predictions (naming to 0.1 point, temperature to the
 third decimal):
@@ -41,10 +50,10 @@ third decimal):
 | temperature recordist MAE, °C: v3_s0, T0, T1, T5, T4, T3, B1 | 3.059, 3.264, 3.272, 3.402, 3.370, 3.478, 3.411 | same |
 
 One correction to the brief: T1 and T5 have 14 passes (schedule 4, 0, 10), so their final pass is p13, not p17.
-The read takes each run's last pass from its history.jsonl (sha256 checked), and the gate confirms those files give
-the reference numbers.
+The evaluation takes each run's last pass from its history.jsonl (sha256 checked), and the gate confirms those
+files give the reference numbers.
 
-## Naming (top-1, points; difference against species_s0)
+### Naming (top-1, points; difference against species_s0)
 
 | column | pooled | species-balanced | recordist-balanced |
 |---|---|---|---|
@@ -65,11 +74,11 @@ the reference numbers.
 | S1, last 4 passes | +0.1 [-3.3, 2.6] description | -0.9 [-3.2, 4.0] description | +1.4 [-6.1, 8.7] description | - / 0 / + |
 | S3, last 4 passes | +0.1 [-5.5, 1.9] description | -2.8 [-4.2, 0.6] description | -0.8 [-7.9, 6.3] description | - / - / - |
 
-Read: both network ensembles sit above species_s0 on all three measures, all val and without Poveda. Only the
+Result: both network ensembles sit above species_s0 on all three measures, on all val and without Poveda. Only the
 three-network ensemble's pooled top-1 clears zero, and only just (lower end 0.2 point). Pass averaging does nothing
 for naming.
 
-## Temperature (°C; recordist-balanced MAE is primary)
+### Temperature (°C; recordist-balanced MAE is primary)
 
 | column | recordist MAE | pooled MAE | within-species slope |
 |---|---|---|---|
@@ -95,32 +104,35 @@ Differences (column minus reference; negative MAE is better, positive slope is b
 | all six - T0 | -0.127 [-0.390, 0.120] description | **-0.220 [-0.375, -0.155] finding** | +0.029 [-0.008, 0.067] | - / - / + |
 | T0 last 4 - T0 | -0.016 [-0.071, 0.035] description | -0.002 [-0.060, 0.017] description | +0.001 [-0.005, 0.016] | - / - / + |
 
-The single seed-1 runs against v3_s0 and T0 are in `results.json` for reference (T3, T4 and T5 are worse than
-v3_s0 on recordist MAE with ranges clear of zero; none differs clearly from T0 there).
+The single seed-1 runs against v3_s0 and T0 are in `results.json` for reference. T3, T4 and T5 are worse than
+v3_s0 on recordist MAE with ranges clear of zero; none differs clearly from T0 there.
 
-Read: no ensemble beats v3_s0. Averaging the five seed-1 runs improves on T0 (the best seed-1 run) by 0.08 °C
-recordist-balanced (range includes zero) and by 0.17 °C pooled (range clear of zero, same sign without Poveda),
-but stays 0.12 °C behind v3_s0. Adding v3_s0 to them dilutes it: the six-way average is still 0.08 °C behind v3_s0
-alone. Averaging T0's last 4 passes moves it by 0.016 °C, inside noise.
+Result: no ensemble beats v3_s0.
+- Averaging the five seed-1 runs improves on T0 (the best seed-1 run) by 0.08 °C recordist-balanced (range
+  includes zero) and by 0.17 °C pooled (range clear of zero, same sign without Poveda). It still stays 0.12 °C
+  behind v3_s0.
+- Adding v3_s0 to them dilutes it: the six-way average is still 0.08 °C behind v3_s0 alone.
+- Averaging T0's last 4 passes moves it by 0.016 °C, inside noise.
 
-## Caveats
+### Caveats
 
-- Members were picked because they exist, not on val, but the brief that named them was written after the single
-  networks' val numbers were known. The ensembles are equal-weight; no weight or member was tuned on val.
-- Many contrasts: the ensembles alone carry 18 naming and 18 temperature differences (results.json holds 51
-  temperature differences with the single runs). One naming range and two pooled-MAE ranges clear zero in the good
-  direction; with this many reads, a lower end of 0.2 point is weak evidence.
-- Naming members are not independent seeds: species_s0, S1 and S3 are all seed 0, on the same data, and differ in
-  schedule and draw settings only. The seed-1 temperature runs are mixed recipes (T3 half temperature weight, T4 a
-  shorter schedule, T1 and T5 no stage 2, T5 a plateau scheduler), not seed copies of one recipe.
-- Pooled-MAE ranges are lopsided: Poveda holds 56% of rows, so each draw's pooled value mostly reflects how many
-  times Poveda was drawn. Recordist-balanced MAE is the primary measure for this reason.
-- The naming ensemble averages recording-level probabilities (from each member's mean logits), not per-group
-  probabilities; that is how the scorer ranks a single network.
-- Cost: an ensemble costs N times the inference (3x for species_s0 + S1 + S3, 5x and 6x for the temperature
-  ensembles); pass averaging costs 4x at inference unless the 4 checkpoints' weights were averaged into one network,
-  which was not tested here.
-- One fold, development data only. The locked test set was not read and ECO-test was not scored.
+- **Member choice:** members were picked because they exist, not on val. But the brief that named them was
+  written after the single networks' val numbers were known. The ensembles are equal-weight, and no weight or
+  member was tuned on val.
+- **Many contrasts:** the ensembles alone carry 18 naming and 18 temperature differences (results.json holds 51
+  temperature differences with the single runs). One naming range and two pooled-MAE ranges clear zero in the
+  good direction. With this many comparisons, a lower end of 0.2 point is weak evidence.
+- **Members are not independent seeds.** species_s0, S1 and S3 are all seed 0, on the same data, and differ in
+  schedule and draw settings only. The seed-1 temperature runs are mixed recipes, not seed copies of one recipe:
+  T3 has half temperature weight, T4 a shorter schedule, T1 and T5 no stage 2, and T5 a plateau scheduler.
+- **Pooled-MAE ranges are lopsided.** Poveda holds 56% of rows, so each draw's pooled value mostly reflects how
+  many times Poveda was drawn. Recordist-balanced MAE is the primary measure for this reason.
+- **Averaging level:** the naming ensemble averages recording-level probabilities (from each member's mean
+  logits), not per-group probabilities. That is how the scorer ranks a single network.
+- **Cost:** an ensemble costs N times the inference (3x for species_s0 + S1 + S3, 5x and 6x for the temperature
+  ensembles). Pass averaging costs 4x at inference unless the 4 checkpoints' weights were averaged into one
+  network, which was not tested here.
+- **Scope:** one fold, development data only. The locked test set was not read and ECO-test was not scored.
 
 ## Matched two-seed ensembles: original data against expanded data
 
@@ -133,60 +145,68 @@ Here each side averages two seeds of one recipe.
     uv run --offline --with pytest pytest tests/test_ensemble_pair.py
 
 Code: `model/ensemble_pair.py`. Results: `pair_results.json`, which also records each member's input file, seed
-and number of train recordings. The read above (`model/ensemble_read.py`, `results.json`) is not changed by it.
+and number of train recordings. The evaluation above (`model/ensemble_read.py`, `results.json`) is not changed by
+it.
 
-Members (member i of A and member i of B share a seed):
+### Members
+
+Member i of A and member i of B share a seed.
 
 | ensemble | training data | seed 0 | seed 1 |
 |---|---|---|---|
 | A | original | species_s0 | xd_C1 |
 | B | expanded | xd_N1 | xd_N1b |
 
-xd_C1, xd_N1 and xd_N1b are read at their final pass, the last line of each run's history.jsonl. species_s0 has no
-saved passes: its val predictions are `data/.cache/analysis/naming/species_s0_val.npz`, as in the read above, and
-its seed comes from its run.json.
+xd_C1, xd_N1 and xd_N1b are evaluated at their final pass, the last line of each run's history.jsonl.
+species_s0 has no saved passes. Its val predictions are `data/.cache/analysis/naming/species_s0_val.npz`, as in
+the evaluation above, and its seed comes from its run.json.
 
 The members and the contrast were fixed before the expanded-data networks' final numbers existed.
 
-Method: as the read above. A member's species probabilities are softmax(mean logits + log prior) per recording,
-with its own prior; an ensemble is the plain mean of its two members' probabilities, aligned by recording id.
-Metrics are `score_split.naming_metrics` (pooled, species-balanced and recordist-balanced top-1, and top-5);
-ranges are `score_flagship.boot_table` (2,000 recordist draws, seed 0, one set of draws for every column, so
-differences are paired). Every table is read on all val and on val without Poveda. The label rule is the one
-above.
+### Method
+
+Same as above. A member's species probabilities are softmax(mean logits + log prior) per recording, with its own
+prior. An ensemble is the plain mean of its two members' probabilities, aligned by recording id. Metrics are
+`score_split.naming_metrics` (pooled, species-balanced and recordist-balanced top-1, and top-5). Ranges are
+`score_flagship.boot_table` (2,000 recordist draws, seed 0, one set of draws for every column, so differences
+are paired). Every table covers all val and val without Poveda. The label rule is the one above.
 
 Columns: the four members, A, B, and mean_A and mean_B (the mean of the two members' metrics, which is not a
 network).
 
 Differences:
 
-- **B - A on species-balanced top-1, all val: the primary contrast.** Its sign without Poveda is read beside it.
+- **B - A on species-balanced top-1, all val: the primary contrast.** Its sign without Poveda is reported beside
+  it.
 - xd_N1 - species_s0 and xd_N1b - xd_C1: each matched seed alone.
 - mean_B - mean_A: the mean single-network difference, to set beside B - A.
 - **Each ensemble against each of its own members**: A - species_s0, A - xd_C1, B - xd_N1, B - xd_N1b. These are
-  the differences the rule for the naming model of record is read on (notes/DECISIONS.md R10): the ensemble of the
+  the differences the rule for the current naming model is judged on (notes/DECISIONS.md R10): the ensemble of the
   selected condition against its seed-0 member (2.0 points or more of species-balanced top-1, a range excluding
   zero, the same sign without Poveda) and against its seed-1 member (a positive difference).
-- A - mean_A and B - mean_B: what averaging two seeds adds on average. A description only; R10 is not read from
+- A - mean_A and B - mean_B: what averaging two seeds adds on average. A description only; R10 is not judged from
   these columns.
 
-Checks before any number, or the read stops:
+### Checks before any number, or the evaluation stops
 
-- all four members hold the same val recordings (each once), labels and species list, with finite logits;
-- member i of A and member i of B carry the same `settings.seed` in their run.json (`--allow-seed-mismatch` reads
-  anyway and records the mismatch; it is for trial runs with other members, not for this read);
-- gate: each run has every pass its settings give, and its final pass file reproduces the val_top1 of its last
-  history.jsonl line (the trainer's number, the argmax of the mean logits without the prior); species_s0
+- All four members hold the same val recordings (each once), labels and species list, with finite logits.
+- Member i of A and member i of B carry the same `settings.seed` in their run.json. `--allow-seed-mismatch`
+  evaluates anyway and records the mismatch; it is for trial runs with other members, not for this evaluation.
+- Gate: each run has every pass its settings give, and its final pass file reproduces the val_top1 of its last
+  history.jsonl line (the trainer's number, the argmax of the mean logits without the prior). species_s0
   reproduces 70.4 / 60.7 / 70.5. A failed gate leaves `pair_results.json` as it was and writes what failed to
   `pair_results.failed.json`.
 
-Per source: the val records carry no source or origin column (all 794 val recordings come from xeno-canto), so no
-per-source table is read. The code reads one when such a column exists (ranges from 30 recordings per source).
+### Per-source and iNaturalist dev part
 
-iNaturalist dev part: `model.score_dev` saves each run's per-recording logits and log prior in the .npz beside its
-`--out`. With that file the same columns and differences are read there, with score_dev's measures
-(recordist-balanced, species-balanced and pooled top-1, on all, lossless and lossy files) and its bootstrap over
-observer units, under the members' own priors and with species_s0's prior on every member:
+**Per source:** the val records carry no source or origin column (all 794 val recordings come from xeno-canto),
+so no per-source table is made. The code makes one when such a column exists (ranges from 30 recordings per
+source).
+
+**iNaturalist dev part:** `model.score_dev` saves each run's per-recording logits and log prior in the .npz
+beside its `--out`. With that file the same columns and differences are computed there, with score_dev's
+measures (recordist-balanced, species-balanced and pooled top-1, on all, lossless and lossy files) and its
+bootstrap over observer units, under the members' own priors and with species_s0's prior on every member:
 
     nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
         --out experiments/ensembles/pair_results.json --dev-preds experiments/expand_data/dev_scores.npz \
@@ -194,15 +214,17 @@ observer units, under the members' own priors and with species_s0's prior on eve
         --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt
 
 `--dev-a` and `--dev-b` give the members' names as they were passed to `model.score_dev`, in the order of `--a`
-and `--b`. The two reads are tied to the same networks: each dev member must carry its val member's species list
-and log prior, and, when score_dev's .json beside the .npz names the run folders, the folder of that val member.
-The prior separates the two training-data conditions; the folder separates the two seeds of one condition.
-`--dev-prior` is needed with `--dev-preds`. The dev file is checked before the val bootstrap starts. No top-5 is
-read on the dev part, since score_dev has none.
+and `--b`. The val and dev results are tied to the same networks: each dev member must carry its val member's
+species list and log prior, and, when score_dev's .json beside the .npz names the run folders, the folder of
+that val member. The prior separates the two training-data conditions; the folder separates the two seeds of
+one condition. `--dev-prior` is needed with `--dev-preds`. The dev file is checked before the val bootstrap
+starts. No top-5 is computed on the dev part, since score_dev has none.
 
-Results (`pair_results.json`; the gate passed and the seeds matched). Top-1 and top-5 in %.
+### Results
 
-All val (794 recordings, 59 recordists):
+Source: `pair_results.json`. The gate passed and the seeds matched. Top-1 and top-5 are in %.
+
+**All val** (794 recordings, 59 recordists):
 
 | column | pooled | species-balanced | recordist-balanced | top-5 |
 |---|---|---|---|---|
@@ -213,7 +235,7 @@ All val (794 recordings, 59 recordists):
 | A | 72.3 | 64.4 | 72.4 | 86.8 |
 | B | 75.6 | 67.0 | 76.5 | 90.1 |
 
-Without Poveda (351 recordings, 58 recordists):
+**Without Poveda** (351 recordings, 58 recordists):
 
 | column | pooled | species-balanced | recordist-balanced | top-5 |
 |---|---|---|---|---|
@@ -224,8 +246,8 @@ Without Poveda (351 recordings, 58 recordists):
 | A | 73.5 | 60.6 | 72.4 | 85.2 |
 | B | 73.5 | 62.8 | 76.5 | 86.6 |
 
-Differences on all val (points, with ranges and the label of the rule above; the signs without Poveda are in the
-order pooled / species-balanced / recordist-balanced / top-5):
+**Differences on all val** (points, with ranges and the label of the rule above; the signs without Poveda are in
+the order pooled / species-balanced / recordist-balanced / top-5):
 
 | difference | pooled | species-balanced | recordist-balanced | top-5 | without Poveda (signs) |
 |---|---|---|---|---|---|
@@ -240,7 +262,7 @@ order pooled / species-balanced / recordist-balanced / top-5):
 | A - mean_A | **+2.1 [1.2, 4.5] finding** | **+3.8 [1.3, 5.0] finding** | +1.2 [-2.8, 5.0] description | **+1.6 [0.5, 3.7] finding** | + / + / + / + |
 | B - mean_B | +2.2 [0.0, 3.3] description | +2.9 [-0.5, 3.8] description | -0.3 [-2.9, 2.2] description | **+2.0 [0.8, 2.5] finding** | + / + / - / + |
 
-The same differences without Poveda (points, with ranges):
+**The same differences without Poveda** (points, with ranges):
 
 | difference | pooled | species-balanced | recordist-balanced | top-5 |
 |---|---|---|---|---|
@@ -255,10 +277,10 @@ The same differences without Poveda (points, with ranges):
 | A - mean_A | +3.3 [1.2, 4.9] | +3.7 [0.7, 5.5] | +1.2 [-2.9, 5.3] | +2.1 [0.2, 4.1] |
 | B - mean_B | +1.7 [-0.5, 3.7] | +1.7 [-1.3, 3.4] | -0.3 [-3.0, 2.2] | +1.6 [0.5, 2.6] |
 
-No per-source table: `pair_results.json` records the per-source read as not made, because the val records carry no
+No per-source table: `pair_results.json` records the per-source comparison as not made, because the val records carry no
 source or origin column (all 794 val recordings come from xeno-canto).
 
-iNaturalist dev part, recordist-balanced top-1 with species_s0's prior on every member (422 recordings from 203
+**iNaturalist dev part**, recordist-balanced top-1 with species_s0's prior on every member (422 recordings from 203
 observer units after the exclusion list; ranges from the bootstrap over units):
 
 | column or difference | all files (422 recordings, 203 units) | lossless (141 recordings, 58 units) | lossy (281 recordings, 159 units) |
@@ -274,16 +296,24 @@ observer units after the exclusion list; ranges from the bootstrap over units):
 Under the members' own priors B - A is +30.5 [24.5, 36.8] on all files, +18.5 [9.4, 28.2] on the lossless files and
 +34.2 [27.1, 41.7] on the lossy files.
 
-Read: B is above A on all four measures on all val, and no B - A range excludes zero. The primary contrast, B - A on
-species-balanced top-1, is +2.7 points (range -2.1 to +7.1) and +2.2 without Poveda: description. mean_B - mean_A is
-the d of the data rule (DECISIONS E5): +3.6 species-balanced with a lower end of +0.1, which sits on the bar (D40).
-On the iNaturalist dev part B - A is +31.2 recordist-balanced (range +25.4 to +37.4) and +18.5 on the lossless files
-(range +9.4 to +28.2). That is a gain on a source the members of A never trained on, and the dev set enters the data
-decision, so it is development evidence and not a clean test (R10).
+### What the results say
 
-R10 outcome (notes/DECISIONS.md): the two-seed average does not become the naming model of record. The bar is 2.0
-points or more of species-balanced top-1 against the seed-0 member with a range excluding zero, the same sign
-without Poveda, and a positive difference against the seed-1 member, read on the condition the data rule selected
-(the expanded data, so B). B - xd_N1 is +3.5 with a range of -1.7 to +4.1, which includes zero; B - xd_N1b is +2.4
-(range -0.8 to +4.4). The bar is not met, so xd_N1 alone is the naming network (D40). The control average would have
-met the bar against species_s0 (+3.6, range +0.8 to +6.4); that condition was not selected.
+- **Val:** B is above A on all four measures on all val, and no B - A range excludes zero. The primary contrast,
+  B - A on species-balanced top-1, is +2.7 points (range -2.1 to +7.1) and +2.2 without Poveda: description.
+- **Data rule:** mean_B - mean_A is the d of the data rule (DECISIONS E5). It is +3.6 species-balanced with a
+  lower end of +0.1, which sits on the bar (D40).
+- **iNaturalist dev part:** B - A is +31.2 recordist-balanced (range +25.4 to +37.4) and +18.5 on the lossless
+  files (range +9.4 to +28.2). That is a gain on a source the members of A never trained on. The dev set enters
+  the data decision, so it is development evidence and not a clean test (R10).
+
+### R10 outcome (notes/DECISIONS.md)
+
+The two-seed average does not become the current naming model. The bar has three parts, judged on the condition
+the data rule selected (the expanded data, so B):
+- 2.0 points or more of species-balanced top-1 against the seed-0 member, with a range excluding zero;
+- the same sign without Poveda;
+- a positive difference against the seed-1 member.
+
+B - xd_N1 is +3.5 with a range of -1.7 to +4.1, which includes zero. B - xd_N1b is +2.4 (range -0.8 to +4.4).
+The bar is not met, so xd_N1 alone is the naming network (D40). The control average would have met the bar
+against species_s0 (+3.6, range +0.8 to +6.4); that condition was not selected.

@@ -1,5 +1,12 @@
 # Spoken announcements: the speech flag, the tape spans and the window drop lists
 
+This file describes how spoken announcements were found and kept out of the BioAcoustica data. A speech flag per
+5 s window is precise on the museum tapes (31 of 31 speech windows flagged on the test half, no false flag) but
+not on iNaturalist (precision 0.04), so the drop list is used for BioAcoustica only. Moving each tape's 60 s span
+cut the first-song-window speech count in the 30-tape check from 20 to 2.
+
+## Why it was needed
+
 Most BioAcoustica tapes of the Natural History Museum Sound Archive open with a spoken announcement of the
 species, the place and the thermometer reading. `data/prepare_data.py` reads the first 60 s of a recording, so
 the first version of the BioAcoustica shards was largely speech: in a check of the first song window of 30
@@ -212,13 +219,13 @@ gain 3,259, 71 tapes lose 158).
 Thirty-six tapes had a song window in the first version and have none now; 19 of them had a song window
 that was not flagged. Those 36 tapes had 313 song windows before: 251 are flagged, and the other 62 were
 looked at as images (0 to 2.5 kHz) and hold steady noise with no speech: a silent gap after the
-announcement, then noise that sets in and stays. These 62 windows read 13.1 to 36.9 dB of `excess_p99_db`
-in the first version (median 22.0); the 59 of them inside the chosen span read 7.5 to 12.7 dB now, nearly
+announcement, then noise that sets in and stays. These 62 windows measured 13.1 to 36.9 dB of `excess_p99_db`
+in the first version (median 22.0); the 59 of them inside the chosen span measured 7.5 to 12.7 dB now, nearly
 the same value in every window of a tape, which is what steady noise gives against its own background. In
 the first version the recording's background came mostly from the announcement, which has a lower noise
 level than the field recording after it, so the field noise alone passed the song rule's 13 dB.
 The count of song windows in the first version was inflated by this as well as by the speech itself. Over
-all moved tapes the same window reads a median of 2.2 dB less than before (90th percentile 14.1 dB).
+all moved tapes the same window measures a median of 2.2 dB less than before (90th percentile 14.1 dB).
 
 Whether these 36 tapes hold a quiet song under the noise was not examined; the song rule sees none in the
 span. Seven of the 19 are *Leptophyes* tapes (*L. albovittata* 3, *L. punctatissima* 2, *L. boscii* 2),
@@ -269,7 +276,7 @@ the last spoken word at the very start of the window and are not flagged: about 
   3,057 windows of 300 tapes checked, with no change of the rule's result.
 
 A recording with no song window left is written to `used.csv` as `no usable window` and uses none of the
-cap. `used.csv` has the column `dropped_windows`, and `detail` reads `rule_failed=N` where N song windows
+cap. `used.csv` has the column `dropped_windows`, and `detail` says `rule_failed=N` where N song windows
 fail the rule against the unflagged background. Every row of the list, flag 1 or 0, that names a prepared
 recording must name one of its stored windows; a row that does not is what a list on the tape's clock looks
 like, and the build stops on it unless `--allow-unmatched-drops` is given.
@@ -292,7 +299,7 @@ The BioAcoustica cache as built (frozen selection, 1,024 tapes, no cap):
 
 In the tapes where 25 to 50 % of the stored windows are flagged, the unflagged background above 2 kHz is a
 median of 7.9 dB higher than the one over all windows. The 84 and the 65, and the zeros beside them, were
-read back from each cache's arrays (the raw pooled window minus what the cache stored) and from the shards.
+checked against each cache's arrays (the raw pooled window minus what the cache stored) and from the shards.
 
 - BioAcoustica: the list is used. 137 species are in the cache.
 - iNaturalist: do not use the list. Its precision there is 0.04, so it would remove 2,133 song windows, nearly
