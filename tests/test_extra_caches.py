@@ -558,3 +558,41 @@ def test_prior_swap_changes_the_read_and_names_are_checked():
     logits = np.array([[1.0, 1.0], [0.0, 2.0]], np.float32)
     assert list(sd.correct(logits, np.zeros(2), np.array([0, 0]))) == [True, False]  # a tie counts as correct
     assert list(sd.correct(logits, np.array([3.0, 0.0]), np.array([0, 0]))) == [True, True]
+
+
+# ---------- ids that belong to fold-1 or ECOSoundSet ----------
+
+def fold1_ids(split):
+    """The first id of the real fold-1 split file with this split value (ids only; no label is read)."""
+    with open(ROOT / "data" / "splits" / "exp1_fold1.csv", newline="") as f:
+        return next(r["recording_id"] for r in csv.DictReader(f) if r["split"] == split)
+
+
+@pytest.mark.parametrize("split", ["test", "val", "dropped", "train"])
+def test_a_fold1_id_in_an_extra_cache_is_refused(caches, tmp_path, split):
+    k = fold1_ids(split)
+    root = extra_cache(tmp_path / "xc", {k: ("train", 2, "a", "Someone", 1, None)}, 9)
+    with pytest.raises(SystemExit, match=f"refused: extra cache xc .*{k}"):
+        fe.Joint(caches["v3"], with_eco=False, extras=[("xc", root)])
+    with pytest.raises(SystemExit, match="refused: extra cache xc"):
+        tf.main(argv(caches, tmp_path / "r", eco=False, extras=()) + ["--extra-cache", f"xc={root}"],
+                records=records())
+    assert not (tmp_path / "r" / "run.json").exists()
+
+
+def test_an_ecosoundset_id_in_an_extra_cache_is_refused(caches, tmp_path, monkeypatch):
+    eco = tmp_path / "eco_records.csv"
+    eco.write_text("recording_id,eco_part\nECO9,test\nECO8,train\n")
+    monkeypatch.setattr(fe, "ECO_RECORDS", eco)
+    for k in ("ECO9", "ECO8"):                                      # no ECO cache in the view to collide with
+        root = extra_cache(tmp_path / k, {k: ("train", 2, "a", "Someone", 1, None)}, 9)
+        with pytest.raises(SystemExit, match=f"refused: extra cache xc .*{k}"):
+            fe.Joint(caches["v3"], with_eco=False, extras=[("xc", root)])
+    fe.Joint(caches["v3"], with_eco=False, extras=[("bio", caches["bio"])])
+
+
+def test_an_extra_record_never_replaces_a_record_the_trainer_already_has(caches, tmp_path):
+    rec = records()
+    rec["BA1"] = dict(rec["XC1"], recording_id="BA1")
+    with pytest.raises(SystemExit, match="refused: .*BA1"):
+        tf.main(argv(caches, tmp_path / "r"), records=rec)
