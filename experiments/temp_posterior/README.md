@@ -1,26 +1,28 @@
-# v3_s0's temperature readings mixed through other networks' species posteriors (fold-1 val)
+# v3_s0's temperature predictions mixed through other networks' species posteriors (fold-1 val)
 
-Nothing trained, no test label read (data/TEST_LOCK in place; every script
+Nothing trained, no test label used (data/TEST_LOCK in place; every script
 calls baselines.check_lock("val") and reads val rows only). CPU only.
 
 ## Answer
 
-No. With xd_N1's posterior in place of its own, v3_s0's recordist-balanced MAE is 3.134 against 3.059:
-+0.075 (-0.175 to +0.373). The bar is not met. The point difference is on the worse side for both naming seeds, for both
-temperature networks, with and without Poveda, at both posterior levels; every range includes zero.
+Question: does a better species posterior from a naming network improve the temperature network's error?
+
+**No.** With xd_N1's posterior in place of its own, v3_s0's recordist-balanced MAE is 3.134 against 3.059:
++0.075 (-0.175 to +0.373). The bar is not met. The point difference is on the worse side for both naming seeds, for
+both temperature networks, with and without Poveda, at both posterior levels, and every range includes zero.
 
 ## Choices fixed before any number (written before the first forward pass)
 
-- Level. v3_s0's own read forms the posterior per group of 4 consecutive song windows (softmax of the group's
-  logits + log prior; `flagship.Scorer.forward`), reads T per group and averages T over the recording's groups
+- Level. v3_s0 forms the posterior per group of 4 consecutive song windows (softmax of the group's
+  logits + log prior; `flagship.Scorer.forward`), predicts T per group and averages T over the recording's groups
   (`score_flagship.predict`). Naming is scored per recording (argmax of the mean logits + log prior). All seven
-  networks are the same architecture read on the same 1,609 groups of the 794 recordings, so the level does not
+  networks are the same architecture, run on the same 1,609 groups of the 794 recordings, so the level does not
   differ between networks. Primary = group level (what v3_s0 uses, and what `score_split.combo` does). Recording
   level (softmax of the recording's mean logits + log prior, one posterior for all its groups) is reported beside
   it with its own recording-level reference.
-- mix(own,N1) is the plain mean of the reader's own posterior and xd_N1's, equal weights. Not the product: each
+- mix(own,N1) is the plain mean of the temperature network's own posterior and xd_N1's, equal weights. Not the product: each
   posterior already holds its own log prior, so a product counts a prior twice and needs a choice of which to
-  remove. T is linear in p, so the mean equals the average of the two temperature reads.
+  remove. T is linear in p, so the mean equals the average of the two temperature predictions.
 - N1+N1b is the plain mean of the two probability vectors, as experiments/ensembles does.
 - Each network keeps its own log prior. No temperature scaling, weights or thresholds.
 
@@ -35,7 +37,7 @@ The MAE and naming values are in `results.json`; the two maximum gaps (1.4e-05, 
 | v3_s0 pooled / species-balanced / within-species slope | 3.383 / 3.602 / 0.225 | 3.383 / 3.602 / 0.225 |
 | v3_s0, true species | 3.179 | 3.179 |
 | tm_T0, own posterior | 3.264 | 3.264; per-recording T equals the trainer's saved final pass to 1.4e-05 |
-| naming_s0's posterior into v3_s0's readings (the project's saved combo) | 3.369, +0.310 (+0.009 to +0.669) | scores_combos.json 3.369, +0.310 (+0.009 to +0.669) |
+| naming_s0's posterior into v3_s0's predictions (the project's saved combo) | 3.369, +0.310 (+0.009 to +0.669) | scores_combos.json 3.369, +0.310 (+0.009 to +0.669) |
 | T rebuilt from saved group logits and readings against the scorer's own T | max gap 1.9e-05 | |
 | Naming, pooled / species-balanced / recordist-balanced / top-5 | xd_N1 73.2 / 63.6 / 78.8 / 87.9; species_s0 70.4 / 60.7 / 70.5 / 84.3; xd_C1 69.9 / 60.4 / 72.0 / 86.0; naming_s0 65.2 / 55.7 / 67.9 / 83.5; xd_N1b species-balanced 64.6 | the same (D40, E3, split_networks) |
 
@@ -47,13 +49,13 @@ The MAE and naming values are in `results.json`; the two maximum gaps (1.4e-05, 
 | Range excludes zero | no | no |
 | Same sign without Poveda | same sign, the wrong one: +0.078 (-0.168 to +0.408) | +0.049 (-0.202 to +0.383) |
 | Same sign with xd_N1b's posterior | same sign, the wrong one: +0.073 (-0.193 to +0.372) | +0.057 (-0.215 to +0.363) |
-| Same sign on tm_T0's readings | same sign, the wrong one: +0.110 (-0.089 to +0.325) | +0.101 (-0.101 to +0.313) |
+| Same sign on tm_T0's predictions | same sign, the wrong one: +0.110 (-0.089 to +0.325) | +0.101 (-0.101 to +0.313) |
 | Bar met | no | no |
 
 The four signs agree with each other, all positive (worse). The bar asks for a fall, so conditions 3 and 4 are not
 met as a gain.
 
-## v3_s0's readings, group-level posteriors (primary)
+## v3_s0's predictions, group-level posteriors (primary)
 
 | Posterior | Recordist-balanced MAE | Difference to own (range) | Without Poveda | Difference (range) | Pooled | Difference | Species-balanced | Difference | Within-species slope | Difference |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -68,7 +70,7 @@ met as a gain.
 | extra: naming_s0 (fold-1 data only; pipeline gate) | 3.369 | +0.310 (+0.009 to +0.669) | 3.368 | +0.317 (+0.020 to +0.687) | 3.406 | +0.024 (-0.074 to +0.358) | 3.529 | -0.073 (-0.145 to +0.206) | 0.207 | -0.018 (-0.097 to +0.003) |
 | extra: the other temperature network's | 3.040 | -0.019 (-0.161 to +0.148) | 3.032 | -0.019 (-0.164 to +0.169) | 3.433 | +0.050 (-0.035 to +0.291) | 3.532 | -0.070 (-0.126 to +0.098) | 0.230 | +0.004 (-0.016 to +0.031) |
 
-## tm_T0's readings, group-level posteriors
+## tm_T0's predictions, group-level posteriors
 
 | Posterior | Recordist-balanced MAE | Difference to own (range) | Without Poveda | Difference (range) | Pooled | Difference | Species-balanced | Difference | Within-species slope | Difference |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -83,7 +85,7 @@ met as a gain.
 | extra: naming_s0 (fold-1 data only; pipeline gate) | 3.578 | +0.314 (+0.020 to +0.669) | 3.579 | +0.322 (+0.027 to +0.676) | 3.538 | -0.094 (-0.147 to +0.083) | 3.583 | -0.075 (-0.163 to +0.112) | 0.184 | -0.006 (-0.111 to +0.019) |
 | extra: the other temperature network's | 3.273 | +0.009 (-0.161 to +0.168) | 3.268 | +0.010 (-0.167 to +0.167) | 3.496 | -0.136 (-0.347 to -0.040) | 3.640 | -0.018 (-0.156 to +0.037) | 0.187 | -0.003 (-0.045 to +0.012) |
 
-## v3_s0's readings, recording-level posteriors
+## v3_s0's predictions, recording-level posteriors
 
 | Posterior | Recordist-balanced MAE | Difference to own (range) | Without Poveda | Difference (range) | Pooled | Difference | Species-balanced | Difference | Within-species slope | Difference |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -101,7 +103,7 @@ met as a gain.
 Recording-level own posterior minus group-level own posterior: +0.035 (+0.004 to +0.073). The level
 itself costs v3_s0 a little; this is why the recording-level differences are about 0.03 smaller.
 
-## tm_T0's readings, recording-level posteriors
+## tm_T0's predictions, recording-level posteriors
 
 | Posterior | Recordist-balanced MAE | Difference to own (range) | Without Poveda | Difference (range) | Pooled | Difference | Species-balanced | Difference | Within-species slope | Difference |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -139,7 +141,7 @@ Pooled, species-balanced and slope levels and paired differences without Poveda,
 
 ## Where the change sits (description; xd_N1's posterior minus own, group level)
 
-v3_s0's readings:
+v3_s0's predictions:
 
 | Cell | Recordings | Recordists | Pooled mean change | Recordist-balanced inside the cell, own to other | Part of the difference |
 |---|---|---|---|---|---|
@@ -160,7 +162,7 @@ v3_s0's readings:
 | 21 to 30 | 497 | 42 | -0.047 | 2.342 to 2.523 | +0.087 |
 | 30 and over | 110 | 14 | +0.052 | 4.952 to 5.046 | +0.028 |
 
-tm_T0's readings:
+tm_T0's predictions:
 
 | Cell | Recordings | Recordists | Pooled mean change | Recordist-balanced inside the cell, own to other | Part of the difference |
 |---|---|---|---|---|---|
@@ -181,7 +183,7 @@ tm_T0's readings:
 | 21 to 30 | 497 | 42 | -0.192 | 2.502 to 2.636 | +0.077 |
 | 30 and over | 110 | 14 | -0.290 | 5.615 to 5.646 | +0.016 |
 
-v3_s0's readings, the true species minus own (cells split by v3_s0's and xd_N1's top species):
+v3_s0's predictions, the true species minus own (cells split by v3_s0's and xd_N1's top species):
 
 | Cell | Recordings | Recordists | Pooled mean change | Recordist-balanced inside the cell, own to other | Part of the difference |
 |---|---|---|---|---|---|
@@ -231,7 +233,7 @@ tm_T0 readings, xd_N1b posterior minus own: total +0.120 over 59 recordists; 26 
   own top-1 wrong and xd_N1b right: n=183; Poveda n=106 mean change -0.705; others n=77 mean change -0.407; one-recording recordists among them n=6 mean change +0.585
 ```
 
-Reading of these tables:
+What these tables show:
 - The change sits where the two networks name different species (333 recordings, +0.096 of +0.075); where they
   agree it is -0.021.
 - Where xd_N1 corrects v3_s0's name (184 recordings) the pooled error falls by 0.42, most of it in Poveda's
@@ -241,20 +243,20 @@ Reading of these tables:
 - One-recording recordists carry +0.043, recordists with five or more (not Poveda) +0.035, Poveda -0.002 of the
   +0.075. One one-recording recordist carries +0.102; without that recording the total is -0.028, without the two
   largest -0.082. The 28 one-recording changes have mean +0.091, standard error 0.29, median -0.163. On tm_T0's
-  readings no single recordist decides the sign (+0.067 without the largest).
+  predictions no single recordist decides the sign (+0.067 without the largest).
 - By true temperature: 21 to 30 +0.087, 30 and over +0.028, 15 to 21 -0.034, under 15 -0.006. The same shape, much
   stronger, with the true species given: 21 to 30 +0.245, 15 to 21 -0.097.
-- The posterior moves single reads a lot (mean |change| 0.85 degC per recording, printed by `analyze.py`) and the
+- The posterior moves single predictions a lot (mean |change| 0.85 degC per recording, printed by `analyze.py`) and the
   changes cancel.
 
 ## The true species is not an upper bound on the main measure
 
-With the true species given, v3_s0 reads 3.179 recordist-balanced, +0.120 (-0.247 to +0.472) against its own posterior,
+With the true species given, v3_s0 scores 3.179 recordist-balanced, +0.120 (-0.247 to +0.472) against its own posterior,
 and tm_T0 3.464, +0.200 (-0.211 to +0.598). Pooled it is better: -0.167 (-0.253 to +0.124) and -0.319 (-0.458 to
-+0.119). A one-hot posterior applies each species' slope at full strength: the spread of the read rises from 3.69 to
++0.119). A one-hot posterior applies each species' slope at full strength: the spread of the prediction rises from 3.69 to
 4.61 degC and its slope on the true temperature from 0.425 to 0.600 (both printed by `analyze.py`), which helps outside
 21 to 30 degC and costs inside it, where most recordists' recordings are. The hedged posterior works as shrinkage, so a
-sharper and more accurate posterior has nothing to give on recordist-balanced error with these readings. On pooled error
+sharper and more accurate posterior has nothing to give on recordist-balanced error with these predictions. On pooled error
 the room is 0.17 degC for v3_s0 and xd_N1's posterior takes 0.03 of it.
 
 ## What makes the swap fair or unfair
@@ -263,10 +265,10 @@ the room is 0.17 degC for v3_s0 and xd_N1's posterior takes 0.03 of it.
   groups for every network (asserted). Prior: each posterior holds its own log prior once (the scorer's logits
   already include it; nothing is added again; the naming numbers reproduce). The three priors differ because the
   train mixes differ (fold-1; fold-1 + ECOSoundSet; expanded).
-- It is a plug-in test only. v3_s0's readings, bases and slopes were trained with its own posterior in the loss
+- It is a plug-in test only. v3_s0's predictions, bases and slopes were trained with its own posterior in the loss
   (stage 3: L1 of T through the predicted posterior), never with a naming network's. "A reader trained on the
   naming network's probabilities" (README, N2's reopen clause) is still untested.
-- xd_N1 became the naming network of record on a fold-1 val reading (D40), so val slightly favours it.
+- xd_N1 became the current naming network based on a fold-1 val comparison (D40), so val slightly favours it.
 - The difference rests on few recordings (above). The ranges are about 0.5 degC wide; a true effect of 0.10 either
   way cannot be told from zero here.
 - Not monotone in naming accuracy: naming_s0 (65.2 top-1) +0.310, species_s0 (70.4) +0.003, xd_C1 (69.9) +0.046,

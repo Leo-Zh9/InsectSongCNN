@@ -1,8 +1,9 @@
 # Flagship CNN v3: design and results
 
-One read of fold-1 val (794 recordings, 91 species, 59 recordists), last pass, recording level. Test stayed
-locked. Every number has a recordist-bootstrap 95% range; a difference counts only if its range excludes zero.
-Raw scores: `data/.cache/flagship/v3_s0/score.json`. Design reasons: below.
+The main network, scored once on fold-1 validation (794 recordings, 91 species, 59 recordists) at the last pass,
+recording level. The test set stayed locked. Every number has a 95% recordist-bootstrap range, and a difference
+counts only if its range excludes zero. Raw scores: `data/.cache/flagship/v3_s0/score.json`. The reasons behind
+each design choice are at the end.
 
 ## Final architecture
 
@@ -59,21 +60,20 @@ Differences whose range excludes zero:
 - vs the probe: partial correlation +0.10. Error is a tie.
 - Rhythm off costs 0.23 °C pooled and 0.32 °C recordist-balanced.
 
-Without Poveda (351 recordings): 3.22 °C, a tie with v1 (3.26) and the probe (3.21).
+Without the largest validation recordist (351 recordings left): 3.22 °C, a tie with v1 (3.26) and the probe (3.21).
 
 ## What the diagnostics say
 
 1. **Feeding this network the true species barely moves its temperature error.** The pooled error improves by
    only 0.17 °C (range includes zero), to about 3.2 °C, and the recordist-balanced error does not improve (3.06
-   to 3.18). That is this network's readout with the true species fed in. It shows that naming mistakes are not
-   what limits this readout; it does not show what a network trained with better naming, or a reader trained on
-   other probabilities, would reach.
+   to 3.18). So naming mistakes aren't what limits this network's temperature. A network trained with better
+   naming, or a reader trained on other probabilities, could still do differently.
 2. **This network reads temperature weakly within a species.** The flagship hears temperature
    within a species 2.4 times better than v1 (slope 0.23 vs 0.09), and this survives removing place, day
    and hour. But a slope of 0.23 means a recording 10 °C warmer moves the prediction by only 2.3 °C; the
-   rest is pulled toward each species' typical temperature. The weak slope is measured; what limits it is not.
+   rest is pulled toward each species' typical temperature. What limits the slope hasn't been measured.
 3. **The network overfits its training recordings.** Train error fell to 0.89 °C (naming 95%) while val stayed
-   at 3.4 °C: it fits train recordings far better than new ones; what it stores about them was not measured.
+   at 3.4 °C.
    Val naming peaked at 58% after the naming stage and slipped once temperature training began.
 4. **Recorder confounding is lower, not higher.** Recordist-balanced error improved most, and dropping
    ultrasound changes nothing (0.00 °C), so the recorder-rate shortcut was closed.
@@ -87,8 +87,8 @@ Without Poveda (351 recordings): 3.22 °C, a tie with v1 (3.26) and the probe (3
   excluded), not the insect's body temperature (shade, sun, microhabitat).
 - One split. A second seed of the same recipe (T0) scored 3.26 °C recordist-balanced against 3.06 (seed gap
   0.21 °C, `experiments/train_method/seed_gap_temp.json`). Ranges are wide (about 1 °C on pooled error).
-- With the true species fed in, this trained network reads 3.2 °C. That bounds this network under that
-  intervention, not the data or every model; the under-2 °C target stays open.
+- With the true species fed in, this network reaches 3.2 °C. That's a limit of this network, not of the data;
+  the under-2 °C target stays open.
 
 ## What followed
 
@@ -98,8 +98,8 @@ training runs; a frozen-feature probe of an AudioSet backbone is in `experiments
 
 ## Design reasons
 
-The design fixed before training. Where it differs from "Final architecture" above (one spectrogram channel,
-K = 4 readings, 12 passes, no transformer over windows), the final architecture is what ran.
+These were decided before training. Where the original plan differs from "Final architecture" above (one
+spectrogram channel, K = 4 readings, 12 passes, no transformer over windows), the final architecture is what ran.
 
 - Background: a per-recording p10 floor replaces the median. Continuous singers' song sits 9.9 dB above the
   median background but 27.3 dB above a p10 floor (continuous Acrididae 5.8 vs 19.4 dB). The song detector keeps
@@ -125,7 +125,7 @@ K = 4 readings, 12 passes, no transformer over windows), the final architecture 
 
 Code fixes before any training: evaluate.py builds any model from run.json and scores last.pt only; test
 temperatures are blanked in every loader while data/TEST_LOCK exists; B3's broken partial-correlation control is
-replaced by the kNN place/day/hour control; the instability check reads the temperature loss alone; the species
+replaced by the kNN place/day/hour control; the instability check uses the temperature loss alone; the species
 list is saved with every checkpoint and checked on load. Unit tests cover the cache, each branch (shapes, a
-hand-checked autocorrelation, a synthetic pulse train read at the right rate), and a tiny overfit test of the
+hand-checked autocorrelation, a synthetic pulse train recovered at the right rate), and a tiny overfit test of the
 whole network.

@@ -1,8 +1,13 @@
 # Audio sourcing survey: what exists, how much, under what licence
 
+Question: where could we get more training audio, especially from recordists the project has never heard? Short
+answer: the unused xeno-canto rows add many wav recordings, but most are by recordists already in train.
+iNaturalist is the largest pool of new recordists, and BioAcoustica is the best new temperature source. The weakest
+species stay weak whichever source is used.
+
 Metadata only. No audio was downloaded (file links were checked with HEAD requests). Everything is measured
 against fold 1 (`data/splits/exp1_fold1.csv`): 7,766 train recordings of 203 species by 32 recordists, and 108
-recordists held in val or test. Locked-test temperatures were not read.
+recordists held out in val or test. Locked-test temperatures were not read.
 
 Script: `data/source_survey.py` (subcommands `pool`, `gbif`, `gbifdetail`, `inat`, `insectset`, `ecoonline`,
 `xcgap`, `bioacoustica`, `write`). All numbers below are in `results.json`; per-species tables are the `.csv`
@@ -35,9 +40,9 @@ Funnel for the 203 train species (`pool_train203_species.csv`, `pool_addable_ids
 | Not in a leak group with a val or test recording (`create_splits.leak_groups` on the union) | 4,528 |
 | wav | **4,215** (mp3: 313 more) |
 
-- 3,755 rows are under 6 s (2nd-largest train recordist 2,792; largest held recordist 514). 1,733 of them are
+- 3,755 rows are under 6 s (2nd-largest train recordist 2,792; largest held-out recordist 514). 1,733 of them are
   5 s long.
-- Rows by held recordists, before the other filters: six held recordists hold 564 (the largest held recordist),
+- Rows by held-out recordists, before the other filters: six held-out recordists hold 564 (the largest held-out recordist),
   508, 193, 98, 71 and 65.
 - Of the 4,215: 2nd-largest train recordist 2,225, 4th-largest 1,655, 3rd-largest 76, then 58 smaller recordists. 45
   of the 61 recordists are not in train at all, but they hold few recordings.
@@ -61,12 +66,12 @@ Download estimate, streaming the first 60 s as `prepare_data.py` does: 172,551 s
 are listed with a rate by ECOSoundSet): 192 kHz 730, 256 kHz 669, 44.1 kHz 584, 96 kHz 405, 384 kHz 301; none under
 44.1 kHz. The mp3 option is under 0.5 GB.
 
-The pool is clean for fold 1 only. Counting the same 4,215 against other folds' held recordists leaves 4,191
+The pool is clean for fold 1 only. Counting the same 4,215 against other folds' held-out recordists leaves 4,191
 (fold 2), 1,964 (fold 3), 4,123 (fold 4), 2,530 (fold 5), because the 2nd- and 4th-largest fold-1 train
 recordists are test recordists there.
 
 Species outside the 203 that naming could take on without the temperature rule (`pool_new_species.csv`, wav,
-6 s or more, held recordists removed): **16 species** at 20 recordings and 3 recordists (542 recordings), 24 at
+6 s or more, held-out recordists removed): **16 species** at 20 recordings and 3 recordists (542 recordings), 24 at
 10 and 3. Counting val and test recordists too, xeno-canto holds 47 such species (1,929 recordings).
 
 ## Part 2: other sources
@@ -75,11 +80,11 @@ Species outside the 203 that naming could take on without the temperature rule (
 |---|---|---|---|---|---|---|---|---|---|
 | xeno-canto, GBIF copy | 37,137, unchanged since the fetch (published 11 Nov 2026) | all | wav 36,062, mp3 1,075 | both | recordist-entered, air | CC BY-SA, BY-NC-SA mostly | per-file URLs, alive | is our data | none |
 | xeno-canto, not on GBIF | GBIF copy is a subset (recordists must opt in). Of 16,386 xeno-canto recordings ECOSoundSet lists, 427 (2.6%) are missing, 399 of them NC-ND | 369 on 37 train species, 45 new names (one recordist 264) | wav | both | as xeno-canto | NC-ND mostly | API v3 | low | API key |
-| iNaturalist | 71,063 sound observations; 27,853 research grade; 22,805 with a licence that allows derivatives (4,302 without NC); 4,844 all rights reserved; 204 ND. GBIF lists 21,798 | 13,639 on 134 train species (84 val species); 12,938 by 3,498 names new to us | m4a 53%, wav 26%, mp3 21% of files; 44.1 kHz 58%, 48 kHz 33%, 7% under 44.1 kHz | field, phones | none (about 150 observations carry a temperature field) | CC BY-NC 81%, CC BY 15%, CC0 3% | per-file URLs via GBIF or API, alive | 196 records under a held recordist's name; logins hide others | none |
+| iNaturalist | 71,063 sound observations; 27,853 research grade; 22,805 with a licence that allows derivatives (4,302 without NC); 4,844 all rights reserved; 204 ND. GBIF lists 21,798 | 13,639 on 134 train species (84 val species); 12,938 by 3,498 names new to us | m4a 53%, wav 26%, mp3 21% of files; 44.1 kHz 58%, 48 kHz 33%, 7% under 44.1 kHz | field, phones | none (about 150 observations carry a temperature field) | CC BY-NC 81%, CC BY 15%, CC0 3% | per-file URLs via GBIF or API, alive | 196 records under a held-out recordist's name; logins hide others | none |
 | observation.org | 3,628 on GBIF | 3,535 on 88 train species (58 val), 602 users | mp3 2,947, wav 870 | field, phones | none | **NC-ND 3,206**, NC 396, NC-SA 184, SA 21 | per-file URLs, alive | user ids only | licence |
-| BioAcoustica | 3,700 recordings, 1,043 species, 127 GB | 1,424 on 181 train species (82 val); 1,090 usable on 136 | wav, 44.1 kHz (2,744), 96 kHz (565) | cage and field, tape | **start temperature on 1,526**, end on 1,361, cage or substrate noted | CC BY 2,075, CC BY-SA 1,388, none 232 | per-file URLs on files.audioblast.org, alive; tables on GitHub | largest held recordist 429 (test); 3rd-largest train recordist 469, probably repeating that recordist's xeno-canto uploads | none |
-| DORSA (SysTax) | 3,367 records, 12,004 wav | 1,565 on 170 train species; 590 by 53 new names | wav | lab and field | not in GBIF | CC BY (record) | hosts down | largest held recordist 614, 3rd-largest train recordist 1,277, a museum collector | host down |
-| ZFMK DORSA, ZFMK Sound Laboratory | 1,634 + 1,069 | 638 + 246 | mp3 | lab and field | 66 "estimated" notes | CC BY-SA | links 404 | largest held recordist 1,139; 3rd-largest train recordist 1,167 | links dead |
+| BioAcoustica | 3,700 recordings, 1,043 species, 127 GB | 1,424 on 181 train species (82 val); 1,090 usable on 136 | wav, 44.1 kHz (2,744), 96 kHz (565) | cage and field, tape | **start temperature on 1,526**, end on 1,361, cage or substrate noted | CC BY 2,075, CC BY-SA 1,388, none 232 | per-file URLs on files.audioblast.org, alive; tables on GitHub | largest held-out recordist 429 (test); 3rd-largest train recordist 469, probably repeating that recordist's xeno-canto uploads | none |
+| DORSA (SysTax) | 3,367 records, 12,004 wav | 1,565 on 170 train species; 590 by 53 new names | wav | lab and field | not in GBIF | CC BY (record) | hosts down | largest held-out recordist 614, 3rd-largest train recordist 1,277, a museum collector | host down |
+| ZFMK DORSA, ZFMK Sound Laboratory | 1,634 + 1,069 | 638 + 246 | mp3 | lab and field | 66 "estimated" notes | CC BY-SA | links 404 | largest held-out recordist 1,139; 3rd-largest train recordist 1,167 | links dead |
 | Borror Lab (Ohio State) | 1,764 | 91 on 3 train species | mp3 | 60% captive | **1,441 with a temperature**, 92 species, 19 species with 10+ recordings over 8 C (1,199 recordings, mostly Oecanthus); units scrambled in the export | "Copyright Borror Lab" on media | host does not resolve | none (two research series, 1954 to 1957) | host, rights |
 | ANSP (Otte tapes) | 4,008 clips, median 5.2 s | 59 on 5 train species | mp3 | field | spoken on tape for 2,034 clips; 250 named to species, 37 of those 6 s or longer | CC BY-NC | per-file URLs, alive | none | clip length |
 | Tierstimmenarchiv | 145 on GBIF | 124 on 26 train species | mp3 "short" versions | field | none | CC BY-NC-SA | new host timed out | none | host |
@@ -87,7 +92,7 @@ Species outside the 203 that naming could take on without the temperature rule (
 | InsectSet459 (Zenodo 18554693) | 14,221 Orthoptera files, 310 species: xeno-canto 7,228, iNaturalist 6,985 | iNaturalist part: 4,947 on 100 train species, 1,411 contributors | wav 8,825, mp3 5,396 | field | 4,908, all copied from xeno-canto | record CC BY 4.0, but 52% of Orthoptera files are NC by their own licence column | 3 zips, 83.7 GB | **1,032 of its xeno-canto files are our val or test**; 2,363 are our train | none |
 | InsectSet66 / 47 (Zenodo 8252141), InsectSet32 (7072196) | 2,887 files / 335 files, cut and resampled to 44.1 kHz mono | subset of the above plus the 2nd-largest train recordist's private files | wav | field | none | CC BY 4.0 | zips, 5.2 GB / 0.3 GB | edited copies of xeno-canto files: fingerprint check will not match | none |
 | ECOSoundSet list of other platforms | 28,658 links: xeno-canto 16,386, iNaturalist 9,251, observation.org 2,469, MKB 270, MinIO 222, SNSB 18 | gives sample rate and licence per file | | | none | per file | links | | MKB links expired |
-| Orthoptera Species File | about 2,050 sounds; audioBlast lists 202 | not counted | mp3 119, wav 83 | lab and field | in the title of 116 of the 202 | none stated on 198 | TaxonWorks | 3rd-largest train recordist, largest held recordist | API token |
+| Orthoptera Species File | about 2,050 sounds; audioBlast lists 202 | not counted | mp3 119, wav 83 | lab and field | in the title of 116 of the 202 | none stated on 198 | TaxonWorks | 3rd-largest train recordist, largest held-out recordist | API token |
 | SINA | 265 wav of 203 North American species | 11 files on 5 train species; 57 species are in `records.csv` | wav, about 1.7 MB each | lab and field | not verified | CC BY-NC 3.0 | per-file URLs, alive | none | site unreachable from the survey host |
 | Macaulay Library | not counted (search is behind a bot check) | | | | | request only, no self-service download | ticket | | account, request |
 | Field cricket set (Zenodo 20596912) | 138 recordings, 48 marked males, one species not ours | 0 | wav, 782 MB | field | 24.3 to 32.7 C, to 0.1 C | CC BY 4.0 | one zip | none | none |
@@ -110,7 +115,7 @@ Notes:
   Conocephalus discolor), so the counts on our species are a lower bound. The two tape collectors and the
   museum do not appear among xeno-canto recordists.
 - Borror temperatures: 1,248 of the 1,260 values marked °F lie between 10 and 35, and 141 of the 250 marked °C
-  lie below 5. The counts above read them as Celsius under that assumption; it needs a check against the Borror
+  lie below 5. The counts above treat them as Celsius under that assumption; it needs a check against the Borror
   catalogue.
 
 ## Part 3: inputs for a choice
@@ -131,11 +136,11 @@ Notes:
 |---|---|---|---|---|---|---|
 | 1 | iNaturalist | 12,938 records, 3,498 new names, 96 species with 3+ | new fetch list from GBIF; roughly 10 GB (files are short); iNaturalist asks for throttled media downloads | 81% NC; 16 ND to drop | drop records whose name matches a val or test recordist (196); names are often logins, so also fingerprint against val and test audio; one observer can be many records: cap per observer and group by observer for any internal split | none |
 | 2 | xeno-canto pool (Part 1) | 4,215 wav, 771 from new recordists, 94 species gain one | existing pipeline; 82 GB streamed | as in the current set; 53 NC-ND | already applied: recordist rule, leak groups; after decoding rerun `find_duplicates.py` over old and new | none |
-| 3 | BioAcoustica | 1,090 usable on 136 species, about 30 recordists (the two tape collectors 358 and 255) | new fetch list; 10 GB for the first 60 s (47 GB whole) | CC BY, CC BY-SA | drop the largest held recordist by name; the 3rd-largest train recordist's files (173) likely repeat train audio: fingerprint, keep one | none |
+| 3 | BioAcoustica | 1,090 usable on 136 species, about 30 recordists (the two tape collectors 358 and 255) | new fetch list; 10 GB for the first 60 s (47 GB whole) | CC BY, CC BY-SA | drop the largest held-out recordist by name; the 3rd-largest train recordist's files (173) likely repeat train audio: fingerprint, keep one | none |
 | 4 | observation.org | 3,535 records, 602 users; 556 allow derivatives; 800 wav | per-file | 84% NC-ND | user ids cannot be matched to names: fingerprint | licence |
-| 5 | InsectSet459 | the iNaturalist part is a filtered subset of rank 1 (6,985 files) | 83.7 GB in three zips | mixed per file | drop every file whose name holds an XC id in val or test (1,032) and every held recordist | none |
+| 5 | InsectSet459 | the iNaturalist part is a filtered subset of rank 1 (6,985 files) | 83.7 GB in three zips | mixed per file | drop every file whose name holds an XC id in val or test (1,032) and every held-out recordist | none |
 | 6 | xeno-canto beyond GBIF | at least 369 records, 45 names | API | NC-ND mostly | as Part 1 | API key |
-| 7 | DORSA | 590 records by 53 new names on 119 species, wav | unknown | CC BY | drop the largest held recordist; fingerprint the 3rd-largest train recordist | hosts down |
+| 7 | DORSA | 590 records by 53 new names on 119 species, wav | unknown | CC BY | drop the largest held-out recordist; fingerprint the 3rd-largest train recordist | hosts down |
 | 8 | PlutoF, Estonian, SNSB, Tierstimmenarchiv | about 330 | per-file | mixed | name rule | host for TSA |
 
 ### Temperature network, by expected value
@@ -158,10 +163,10 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
 
 - **Every source:** drop a recording whose recordist matches a fold-1 val or test recordist after
   `create_splits.name_key` (joint credits split, Poveda as one); drop every xeno-canto id present in val or test.
-- **Sources where names are logins or ids (iNaturalist, observation.org):** the name rule cannot see a held
+- **Sources where names are logins or ids (iNaturalist, observation.org):** the name rule cannot see a held-out
   recordist who posts under a login. `find_duplicates.py` matches identical samples or truncated copies only; a
   re-encoded copy (m4a, mp3, resampled) is not caught. A tolerant fingerprint is needed before these are trusted.
-- **Sources that re-publish xeno-canto recordists (BioAcoustica, DORSA, OSF, InsectSet):** the largest held
+- **Sources that re-publish xeno-canto recordists (BioAcoustica, DORSA, OSF, InsectSet):** the largest held-out
   recordist is a test recordist; the 2nd-, 3rd- and 5th-largest train recordists' files may be the same audio
   as train rows.
 - **Other folds:** the Part 1 pool is clean for fold 1 only.
@@ -179,7 +184,7 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
 4. **Share-alike.** CC BY-SA is the largest licence in the current train set and in BioAcoustica.
 5. **Recordings under 6 s.** 3,755 rows of train species were dropped for length; 1,733 are 5 s long.
 6. **Class balance.** iNaturalist would add 2,860 records to one species that has 19 in train.
-7. **Fer Willemse** (232 BioAcoustica recordings) was dropped by the surname rule because a held recordist
+7. **Fer Willemse** (232 BioAcoustica recordings) was dropped by the surname rule because a held-out recordist
    shares the surname; they are different people.
 8. **New species.** 16 xeno-canto species and 73 iNaturalist species outside the 203 pass a 20-recording bar.
 
@@ -187,7 +192,7 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
 
 - **xeno-canto beyond GBIF:** the API v3 needs a key (expected gain about 3% more recordings, mostly NC-ND).
 - **xeno-canto web pages:** a proof-of-work visitor check answers scripted requests, so the site's own totals
-  were not read; file links under `/sounds/uploaded/` answer normally.
+  were not used; file links under `/sounds/uploaded/` answer normally.
 - **Macaulay Library:** sign-in plus a media request; requests over 40,000 assets or 100 species are usually
   refused.
 - **Borror Lab:** the mp3 host named in GBIF (`osuc.osu.edu`) does not resolve; files and terms need a request.

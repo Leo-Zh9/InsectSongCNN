@@ -1,11 +1,15 @@
 # Can other datasets fix chirp's data problem? Metadata-only check
 
+Question: can other public datasets give us new recordists and better temperature labels? Short answer: for
+temperature, yes but only just: the species bar is met exactly, thanks to one source (ECOSoundSet). For naming,
+no: the bar is missed by a clear margin.
+
 Before more training, check whether other datasets add the variety (new recordists) and
 better temperature labels that our own data lacks. Only metadata was downloaded (about 18 MB).
-No audio, no training. Our test temperatures were not read; only recording ids, recordist names, species and
+No audio, no training. We did not look at our test temperatures; only recording ids, recordist names, species and
 dates of our records were compared.
 
-Files: `notes/dataset_feasibility.py` (the counting script; it reads the downloaded metadata from the folder in
+Files: `notes/dataset_feasibility.py` (the counting script; it loads the downloaded metadata from the folder in
 CHIRP_EXTERNAL, default `external/`).
 
 ## Decision rules (fixed before looking)
@@ -60,7 +64,7 @@ and only as unproven "new people".
 1.9 °C within one cricket (median). Good for one question: how much of song variation is the individual
 rather than temperature. 782 MB of audio.
 
-**Gryllus rubens** (Dryad): Dryad refused automated downloads (403), so only the study description was read.
+**Gryllus rubens** (Dryad): Dryad refused automated downloads (403), so only the study description could be checked.
 It varies rearing temperature (cool vs warm), not air temperature at recording, so it fails the cricket bar.
 
 **SINA** and **Rothamsted**: not checked. orthsoc.org was not reachable from the survey host, and data.rothamsted.ac.uk
@@ -78,7 +82,7 @@ beetle wingbeats.
   error holds up on someone else's labels, without retraining.
 - Naming will gain little from it: only 23 of the 108 weak species get 2 or more new people. (Overturned in practice:
   adding ECO-train gave +9.2 points ECO-test naming in the fine-tune and +5.2 fold-1 val in species_s0, the
-  latter with more steps per pass and a combined prior bundled in; `experiments/eco_finetune/`,
+  latter with more steps per pass and a combined prior also changed; `experiments/eco_finetune/`,
   `experiments/species_specialist/`.)
 - Weather-matched labels, individual recognition, soundscapes and behaviour were not needed by the rules and
   were not pursued.
