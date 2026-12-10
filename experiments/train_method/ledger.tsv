@@ -20,3 +20,4 @@ pretrained_probe_embed	2026-12-09 15:25:08	2026-12-09 15:53:21	0.47	ok (mps, fro
 xd_C1	2026-12-09 17:26:19	2026-12-09 21:22:26	3.94	ok
 xd_TB_stopped	2026-12-09 21:43:10	2026-12-09 22:11:45	0.48	stopped after 2 passes (cache rebuilt: backgrounds had been taken over dropped speech windows)
 perf_profile	2026-12-09 21:28:00	2026-12-09 21:36:40	0.13	ok (three short smoke runs to time a training step, about 8 min on mps; times approximate)
+xd_TB	2026-12-09 22:12:04	2026-12-10 00:57:17	2.75	ok
