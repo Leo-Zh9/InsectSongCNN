@@ -1,0 +1,10 @@
+one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
+one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
+one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
+one person: ['Karol Walach', 'Karol Wałach']
+one person: ['Clement Bruneau', 'Clément Bruneau']
+one person: ['Matthew', 'Matthew Calleja']
+leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
+species_s0 read
+C1 read
+written experiments/expand_data/seed_gap_naming.json
