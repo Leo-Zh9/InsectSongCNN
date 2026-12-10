@@ -729,3 +729,39 @@ def test_a_temperature_run_stops_when_an_extra_cache_gives_it_nothing(caches, tm
     assert info["extra_counts"] == {"inat": {"used": 2, "no_temperature": 0, "lossy": 0, "excluded": 0},
                                     "bio": {"used": 3, "no_temperature": 0, "lossy": 0, "excluded": 0}}
     assert "extra_counts" not in loaders(argv(caches, tmp_path / "p", extras=()))[1]
+
+
+# ---------- what is checked when a view is built ----------
+
+def test_cache_arrays_are_checked_against_the_index_when_the_view_is_built(caches, tmp_path, fetched):
+    import shutil
+    v3 = fl.Cache(caches["v3"])
+    short = extra_cache(tmp_path / "short", BIO, 3)
+    np.save(short / "spec.npy", np.load(short / "spec.npy")[:4])            # 7 index rows, 4 stored
+    with pytest.raises(SystemExit, match="cache bio: spec.npy"):
+        fe.Joint(v3, with_eco=False, extras=[("bio", short)])
+    with pytest.raises(SystemExit, match="cache bio: spec.npy"):
+        tf.main(argv(dict(caches, bio=short), tmp_path / "r", eco=False, extras=("bio",)), records=records())
+    assert not (tmp_path / "r" / "run.json").exists()
+    narrow = extra_cache(tmp_path / "narrow", BIO, 3)
+    np.save(narrow / "env.npy", np.load(narrow / "env.npy")[:, :, :100])
+    with pytest.raises(SystemExit, match="cache bio: env.npy"):
+        fe.Joint(v3, with_eco=False, extras=[("bio", narrow)])
+    for name in ("eco", "v3"):                                              # the other caches of a view too
+        copy = shutil.copytree(caches[name], tmp_path / name)
+        np.save(copy / "env.npy", np.load(copy / "env.npy")[:-1])
+        with pytest.raises(SystemExit, match=f"cache {name}: env.npy"):
+            fe.Joint(copy if name == "v3" else v3, copy if name == "eco" else caches["eco"])
+    gap = extra_cache(tmp_path / "gap", BIO, 3)
+    index = (gap / "index.csv").read_text().splitlines()
+    (gap / "index.csv").write_text("\n".join(index[:-1] + [index[-1].replace("6,BA3", "5,BA3", 1)]) + "\n")
+    with pytest.raises(SystemExit, match="cache bio: index.csv"):
+        fe.Joint(v3, with_eco=False, extras=[("bio", gap)])
+    assert not fetched
+
+
+def test_every_extra_row_must_name_a_listed_species(caches, tmp_path):
+    odd = extra_cache(tmp_path / "inat", INAT, 2, IN4={"species": "z"})     # a dev row: never drawn, still checked
+    with pytest.raises(SystemExit, match=r"extra cache rows name species outside fold-1 train's list: \['z'\]"):
+        tf.main(argv(dict(caches, inat=odd), tmp_path / "r"), records=records())
+    assert not (tmp_path / "r" / "run.json").exists()
