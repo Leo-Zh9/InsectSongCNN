@@ -1,0 +1,18 @@
+{
+ "threshold": 0.0817,
+ "neighbour_threshold": 0.03045,
+ "band_hz": [
+  300,
+  1000
+ ],
+ "strict": [
+  0.7,
+  3
+ ],
+ "loose": [
+  0.5,
+  2
+ ],
+ "gate_db": 6.0,
+ "chosen_on": "fit half of the BioAcoustica labels"
+}

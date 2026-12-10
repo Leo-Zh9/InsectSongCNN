@@ -1,0 +1,365 @@
+{
+ "rule": {
+  "threshold": 0.0817,
+  "neighbour_threshold": 0.03045,
+  "band_hz": [
+   300,
+   1000
+  ],
+  "strict": [
+   0.7,
+   3
+  ],
+  "loose": [
+   0.5,
+   2
+  ],
+  "gate_db": 6.0,
+  "chosen_on": "fit half of the BioAcoustica labels"
+ },
+ "fit": {
+  "nhm": {
+   "n": 116,
+   "speech": 33,
+   "flagged": 33,
+   "tp": 33,
+   "fp": 0,
+   "fn": 0,
+   "tn": 83,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "ba_other": {
+   "n": 37,
+   "speech": 0,
+   "flagged": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 37,
+   "precision": null,
+   "recall": null
+  },
+  "inat": {
+   "n": 27,
+   "speech": 0,
+   "flagged": 3,
+   "tp": 0,
+   "fp": 3,
+   "fn": 0,
+   "tn": 24,
+   "precision": 0.0,
+   "recall": null
+  },
+  "bioacoustica": {
+   "n": 153,
+   "speech": 33,
+   "flagged": 33,
+   "tp": 33,
+   "fp": 0,
+   "fn": 0,
+   "tn": 120,
+   "precision": 1.0,
+   "recall": 1.0
+  }
+ },
+ "test": {
+  "nhm": {
+   "n": 117,
+   "speech": 31,
+   "flagged": 31,
+   "tp": 31,
+   "fp": 0,
+   "fn": 0,
+   "tn": 86,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "ba_other": {
+   "n": 20,
+   "speech": 0,
+   "flagged": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 20,
+   "precision": null,
+   "recall": null
+  },
+  "inat": {
+   "n": 27,
+   "speech": 0,
+   "flagged": 2,
+   "tp": 0,
+   "fp": 2,
+   "fn": 0,
+   "tn": 25,
+   "precision": 0.0,
+   "recall": null
+  },
+  "bioacoustica": {
+   "n": 137,
+   "speech": 31,
+   "flagged": 31,
+   "tp": 31,
+   "fp": 0,
+   "fn": 0,
+   "tn": 106,
+   "precision": 1.0,
+   "recall": 1.0
+  }
+ },
+ "errors": [
+  {
+   "group": "inat",
+   "recording_id": "INAT82946757_253086",
+   "start_s": 20,
+   "label": "none",
+   "note": "",
+   "score": 0.0577,
+   "loose": 0.1314,
+   "near": 0.0962,
+   "half": "fit"
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT234911242_1157790",
+   "start_s": 0,
+   "label": "none",
+   "note": "bird or animal call with harmonics",
+   "score": 0.0865,
+   "loose": 0.1699,
+   "near": 0.0,
+   "half": "test"
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT171591989_762424",
+   "start_s": 0,
+   "label": "none",
+   "note": "steady harmonic tone",
+   "score": 0.2083,
+   "loose": 0.2532,
+   "near": 0.0,
+   "half": "test"
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT187807561_831777",
+   "start_s": 0,
+   "label": "none",
+   "note": "low tonal line near 650 Hz",
+   "score": 0.2244,
+   "loose": 0.2468,
+   "near": 0.109,
+   "half": "fit"
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT267603008_1353749",
+   "start_s": 15,
+   "label": "none",
+   "note": "bird or animal call with harmonics",
+   "score": 0.3397,
+   "loose": 0.4487,
+   "near": 0.3558,
+   "half": "fit"
+  }
+ ],
+ "unsure": [
+  {
+   "group": "inat",
+   "recording_id": "INAT109589833_379400",
+   "start_s": 10,
+   "label": "unsure",
+   "note": "distant voices or vehicle, cannot tell",
+   "score": 0.0096,
+   "loose": 0.1955,
+   "near": 0.0096,
+   "half": "fit",
+   "flag": 0
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT232862758_1148437",
+   "start_s": 5,
+   "label": "unsure",
+   "note": "tail of a harmonic sound at the window start",
+   "score": 0.0,
+   "loose": 0.0096,
+   "near": 0.0096,
+   "half": "test",
+   "flag": 0
+  },
+  {
+   "group": "nhm",
+   "recording_id": "BA9887",
+   "start_s": 70,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.0,
+   "loose": 0.0,
+   "near": 0.0,
+   "half": "fit",
+   "flag": 0
+  },
+  {
+   "group": "nhm",
+   "recording_id": "BA10725",
+   "start_s": 370,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.0256,
+   "loose": 0.0641,
+   "near": 0.0,
+   "half": "test",
+   "flag": 0
+  },
+  {
+   "group": "nhm",
+   "recording_id": "BA9349",
+   "start_s": 50,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.109,
+   "loose": 0.1635,
+   "near": 0.0449,
+   "half": "fit",
+   "flag": 1
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT395100754_2136877",
+   "start_s": 50,
+   "label": "unsure",
+   "note": "broadband blocks, song or distorted speech",
+   "score": 0.0192,
+   "loose": 0.1923,
+   "near": 0.0513,
+   "half": "fit",
+   "flag": 0
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT312249650_1628666",
+   "start_s": 0,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.0,
+   "loose": 0.0128,
+   "near": 0.0,
+   "half": "fit",
+   "flag": 0
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT239646201_1192550",
+   "start_s": 15,
+   "label": "unsure",
+   "note": "steady harmonic tone or held vowel",
+   "score": 0.2212,
+   "loose": 0.266,
+   "near": 0.2981,
+   "half": "test",
+   "flag": 1
+  },
+  {
+   "group": "inat",
+   "recording_id": "INAT188421938_834748",
+   "start_s": 5,
+   "label": "unsure",
+   "note": "broadband blocks, song or distorted speech",
+   "score": 0.0,
+   "loose": 0.0737,
+   "near": 0.0,
+   "half": "test",
+   "flag": 0
+  },
+  {
+   "group": "nhm",
+   "recording_id": "BA9349",
+   "start_s": 100,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.4295,
+   "loose": 0.4583,
+   "near": 0.3301,
+   "half": "fit",
+   "flag": 1
+  },
+  {
+   "group": "ba_other",
+   "recording_id": "BA51846",
+   "start_s": 5,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.0,
+   "loose": 0.0449,
+   "near": 0.0,
+   "half": "test",
+   "flag": 0
+  },
+  {
+   "group": "nhm",
+   "recording_id": "BA9596",
+   "start_s": 95,
+   "label": "unsure",
+   "note": "one harmonic call, voice or bird",
+   "score": 0.0417,
+   "loose": 0.0577,
+   "near": 0.0,
+   "half": "fit",
+   "flag": 0
+  }
+ ],
+ "flagged_sample": {
+  "ba_late_flagged": {
+   "n": 36,
+   "speech": 6,
+   "unsure": 4,
+   "still_flagged": 36,
+   "precision": 0.188,
+   "notes": {
+    "steady harmonic tone": 9,
+    "bird or animal call with harmonics": 8,
+    "": 6,
+    "one harmonic call, voice or bird": 4,
+    "insect pulses": 2,
+    "low thumps or wind": 1
+   }
+  },
+  "ba_span_flagged": {
+   "n": 48,
+   "speech": 42,
+   "unsure": 2,
+   "still_flagged": 48,
+   "precision": 0.913,
+   "notes": {
+    "bird or animal call with harmonics": 2,
+    "": 1,
+    "one harmonic call, voice or bird": 1,
+    "pulse train with energy under 1 kHz": 1,
+    "faint voices or other sounds, cannot tell": 1
+   }
+  },
+  "inat_flagged": {
+   "n": 60,
+   "speech": 2,
+   "unsure": 8,
+   "still_flagged": 60,
+   "precision": 0.038,
+   "notes": {
+    "bird or animal call with harmonics": 15,
+    "": 12,
+    "steady harmonic tone": 10,
+    "low thumps or wind": 7,
+    "one harmonic call, voice or bird": 4,
+    "faint voices or other sounds, cannot tell": 4,
+    "hum lines": 3,
+    "insect pulses": 1,
+    "codec artefact": 1,
+    "music": 1
+   }
+  }
+ }
+}

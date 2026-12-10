@@ -1,0 +1,501 @@
+group,recording_id,start_s,label,note,stage,sheet,tile
+ba_other,BA51063,0,none,low thumps or wind,1,1,1
+nhm,BA10944,125,none,,1,1,2
+nhm,BA9925,325,none,,1,1,3
+ba_other,BA51894,15,none,,1,1,4
+ba_other,BA51068,0,none,,1,1,5
+nhm,BA10904,45,none,,1,1,6
+nhm,BA10318,50,none,,1,1,7
+nhm,BA9921,20,speech,,1,1,8
+inat,INAT82946757_253086,20,none,,1,1,9
+inat,INAT109589833_379400,10,unsure,"distant voices or vehicle, cannot tell",1,1,10
+nhm,BA9765,15,speech,,1,1,11
+ba_other,BA51064,0,none,,1,1,12
+nhm,BA9898,50,none,,1,1,13
+nhm,BA9596,35,speech,speech in the first 2 s only,1,1,14
+nhm,BA9738,0,speech,,1,1,15
+inat,INAT232862758_1148437,5,unsure,tail of a harmonic sound at the window start,1,1,16
+nhm,BA9792,115,none,,1,1,17
+nhm,BA13657,205,none,,1,1,18
+nhm,BA9658,15,speech,,1,1,19
+nhm,BA9196,60,none,,1,1,20
+nhm,BA11025,560,none,,1,1,21
+nhm,BA10316,45,none,,1,1,22
+nhm,BA9313,15,speech,,1,1,23
+ba_other,BA51068,5,none,,1,1,24
+nhm,BA9596,45,none,,1,2,1
+nhm,BA9313,60,none,,1,2,2
+nhm,BA9898,550,none,,1,2,3
+nhm,BA9033,65,none,,1,2,4
+inat,INAT304336490_1595749,15,none,,1,2,5
+inat,INAT60125862_137226,30,none,,1,2,6
+nhm,BA9225,15,none,,1,2,7
+nhm,BA9887,70,unsure,"one harmonic call, voice or bird",1,2,8
+nhm,BA11025,210,none,,1,2,9
+ba_other,BA51304,0,none,,1,2,10
+nhm,BA9890,20,speech,,1,2,11
+ba_other,BA51060,0,none,,1,2,12
+nhm,BA15470,30,none,,1,2,13
+nhm,BA9225,65,none,,1,2,14
+nhm,BA10743,20,speech,,1,2,15
+nhm,BA9890,135,none,bird or animal call with harmonics,1,2,16
+nhm,BA9887,25,speech,,1,2,17
+nhm,BA10725,370,unsure,"one harmonic call, voice or bird",1,2,18
+nhm,BA9349,50,unsure,"one harmonic call, voice or bird",1,2,19
+nhm,BA11143,0,speech,,1,2,20
+nhm,BA9233,120,none,,1,2,21
+nhm,BA9225,10,none,,1,2,22
+nhm,BA9765,80,none,,1,2,23
+nhm,BA9468,40,none,,1,2,24
+inat,INAT90458461_289234,25,none,low thumps or wind,1,3,1
+nhm,BA10233,95,none,,1,3,2
+nhm,BA10725,435,none,,1,3,3
+ba_other,BA51893,20,none,,1,3,4
+nhm,BA11143,10,speech,,1,3,5
+ba_other,BA51229,10,none,,1,3,6
+nhm,BA9941,65,none,,1,3,7
+nhm,BA9806,110,none,,1,3,8
+inat,INAT395100754_2136877,50,unsure,"broadband blocks, song or distorted speech",1,3,9
+ba_other,BA51850,40,none,,1,3,10
+nhm,BA9547,285,none,low thumps or wind,1,3,11
+inat,INAT312249650_1628666,0,unsure,"one harmonic call, voice or bird",1,3,12
+nhm,BA9835,45,speech,speech in the first 2 s only,1,3,13
+nhm,BA9196,0,speech,,1,3,14
+nhm,BA9113,85,none,,1,3,15
+ba_other,BA51894,10,none,,1,3,16
+ba_other,BA50889,10,none,,1,3,17
+inat,INAT225453876_1110873,0,none,,1,3,18
+inat,INAT138362616_548024,0,none,low thumps or wind,1,3,19
+nhm,BA11136,80,none,,1,3,20
+nhm,BA10312,25,speech,,1,3,21
+nhm,BA9890,40,none,,1,3,22
+inat,INAT239646201_1192550,15,unsure,steady harmonic tone or held vowel,1,3,23
+nhm,BA9313,10,speech,,1,3,24
+ba_other,BA51850,35,none,,1,4,1
+nhm,BA11036,20,none,,1,4,2
+nhm,BA9901,75,none,,1,4,3
+nhm,BA10725,5,speech,,1,4,4
+nhm,BA9024,295,none,,1,4,5
+ba_other,BA51307,10,none,,1,4,6
+nhm,BA11037,20,none,,1,4,7
+nhm,BA11025,55,none,,1,4,8
+nhm,BA13711,10,speech,,1,4,9
+ba_other,BA52294,20,none,,1,4,10
+nhm,BA9468,20,none,,1,4,11
+nhm,BA9499,10,speech,,1,4,12
+nhm,BA9233,50,none,,1,4,13
+nhm,BA9033,125,none,,1,4,14
+nhm,BA9901,20,speech,,1,4,15
+nhm,BA9033,35,none,,1,4,16
+nhm,BA9941,75,none,,1,4,17
+ba_other,BA16921,40,none,,1,4,18
+nhm,BA9499,210,none,,1,4,19
+inat,INAT177734815_789866,10,none,,1,4,20
+inat,INAT382082965_2075102,0,none,,1,4,21
+nhm,BA9925,25,speech,,1,4,22
+nhm,BA9294,40,none,,1,4,23
+ba_other,BA16851,25,none,,1,4,24
+nhm,BA10316,280,none,,1,5,1
+ba_other,BA51314,10,none,,1,5,2
+nhm,BA10245,165,none,,1,5,3
+nhm,BA12729,95,none,,1,5,4
+ba_other,BA50800,5,none,hum lines,1,5,5
+nhm,BA9890,225,none,,1,5,6
+nhm,BA9887,60,none,,1,5,7
+nhm,BA9113,100,none,,1,5,8
+ba_other,BA50833,45,none,,1,5,9
+nhm,BA10312,65,none,,1,5,10
+inat,INAT294851817_1552898,0,none,,1,5,11
+nhm,BA10743,280,none,,1,5,12
+ba_other,BA51234,0,none,,1,5,13
+nhm,BA9898,55,none,,1,5,14
+nhm,BA9072,30,speech,,1,5,15
+nhm,BA10245,420,none,,1,5,16
+nhm,BA9499,125,none,,1,5,17
+inat,INAT235479178_1160212,0,none,,1,5,18
+inat,INAT411420377_2212402,0,none,,1,5,19
+inat,INAT382151786_2075381,0,none,,1,5,20
+nhm,BA10318,100,none,,1,5,21
+nhm,BA13657,295,none,pulse train under 300 Hz,1,5,22
+nhm,BA9765,10,speech,,1,5,23
+inat,INAT127568026_505805,0,none,,1,5,24
+ba_other,BA52133,5,none,,1,6,1
+nhm,BA9132,55,none,,1,6,2
+nhm,BA9184,200,none,,1,6,3
+inat,INAT314318146_1638419,5,none,,1,6,4
+ba_other,BA51290,0,none,,1,6,5
+nhm,BA13657,0,speech,,1,6,6
+ba_other,BA51846,20,none,pulse train under 300 Hz,1,6,7
+nhm,BA9930,30,none,,1,6,8
+nhm,BA9294,90,none,,1,6,9
+nhm,BA11037,5,speech,,1,6,10
+inat,INAT236239504_1165242,0,none,,1,6,11
+inat,INAT234911242_1157790,0,none,bird or animal call with harmonics,1,6,12
+inat,INAT188421938_834748,5,unsure,"broadband blocks, song or distorted speech",1,6,13
+nhm,BA9806,50,none,,1,6,14
+nhm,BA10743,50,none,,1,6,15
+nhm,BA11292,20,speech,,1,6,16
+ba_other,BA16658,30,none,,1,6,17
+nhm,BA10312,60,none,,1,6,18
+nhm,BA15470,50,none,,1,6,19
+inat,INAT368961483_2005368,5,none,low thumps or wind,1,6,20
+nhm,BA9596,110,none,low thumps or wind,1,6,21
+nhm,BA10233,60,none,,1,6,22
+nhm,BA9593,25,speech,,1,6,23
+ba_other,BA52133,0,none,,1,6,24
+ba_other,BA50833,25,none,,1,7,1
+nhm,BA13711,0,none,,1,7,2
+ba_other,BA52251,15,none,low thumps or wind,1,7,3
+ba_other,BA51013,0,none,,1,7,4
+nhm,BA9132,25,speech,,1,7,5
+nhm,BA9077,50,none,,1,7,6
+nhm,BA9113,5,speech,,1,7,7
+nhm,BA11037,60,none,,1,7,8
+ba_other,BA51077,0,none,,1,7,9
+nhm,BA9941,5,speech,,1,7,10
+ba_other,BA51229,0,none,,1,7,11
+inat,INAT278921003_1444067,10,none,bird or animal call with harmonics,1,7,12
+nhm,BA9901,65,none,,1,7,13
+ba_other,BA51304,5,none,,1,7,14
+nhm,BA9930,55,none,,1,7,15
+inat,INAT131412190_522828,0,none,,1,7,16
+nhm,BA9225,85,none,,1,7,17
+inat,INAT327422015_1643471,15,none,,1,7,18
+nhm,BA9806,0,speech,,1,7,19
+nhm,BA10743,335,none,,1,7,20
+ba_other,BA52129,0,none,pulse train under 300 Hz,1,7,21
+nhm,BA9921,30,speech,,1,7,22
+nhm,BA9196,70,none,,1,7,23
+nhm,BA10725,45,none,,1,7,24
+nhm,BA10727,75,none,,1,8,1
+nhm,BA9024,25,speech,,1,8,2
+nhm,BA9303,155,none,,1,8,3
+inat,INAT235408163_1159930,5,none,,1,8,4
+nhm,BA9260,115,none,,1,8,5
+ba_other,BA16658,15,none,,1,8,6
+inat,INAT309553862_1617463,0,none,,1,8,7
+inat,INAT365482097_1981219,0,none,,1,8,8
+nhm,BA9925,95,none,,1,8,9
+nhm,BA9658,150,none,,1,8,10
+nhm,BA9024,70,none,,1,8,11
+ba_other,BA50872,20,none,,1,8,12
+inat,INAT179620298_797535,35,none,,1,8,13
+nhm,BA15470,60,none,,1,8,14
+nhm,BA9072,220,none,short low tonal dashes,1,8,15
+nhm,BA9593,15,speech,,1,8,16
+nhm,BA9921,45,none,,1,8,17
+nhm,BA9792,40,none,,1,8,18
+nhm,BA9349,100,unsure,"one harmonic call, voice or bird",1,8,19
+ba_other,BA50889,15,none,,1,8,20
+nhm,BA9468,60,none,,1,8,21
+nhm,BA11136,20,speech,,1,8,22
+inat,INAT371242825_2019382,5,none,,1,8,23
+ba_other,BA50872,45,none,,1,8,24
+nhm,BA15582,15,speech,,1,9,1
+nhm,BA9547,225,none,,1,9,2
+nhm,BA9349,155,none,bird or animal call with harmonics,1,9,3
+inat,INAT391776510_2121601,10,none,,1,9,4
+nhm,BA9077,300,none,,1,9,5
+nhm,BA9792,65,none,,1,9,6
+nhm,BA9658,45,none,low thumps or wind,1,9,7
+nhm,BA11100,5,none,,1,9,8
+nhm,BA11100,0,none,,1,9,9
+nhm,BA10904,60,none,,1,9,10
+ba_other,BA51060,5,none,,1,9,11
+nhm,BA10727,55,none,,1,9,12
+inat,INAT171591989_762424,0,none,steady harmonic tone,1,9,13
+inat,INAT181980299_807301,0,none,,1,9,14
+nhm,BA10727,20,speech,,1,9,15
+inat,INAT187807561_831777,0,none,low tonal line near 650 Hz,1,9,16
+nhm,BA9260,30,speech,,1,9,17
+nhm,BA10318,70,none,,1,9,18
+inat,INAT243208529_1207557,0,none,bird or animal call with harmonics,1,9,19
+nhm,BA9738,55,none,,1,9,20
+inat,INAT150851937_613004,5,none,,1,9,21
+nhm,BA9835,30,speech,,1,9,22
+nhm,BA9072,50,none,,1,9,23
+nhm,BA11025,45,none,,1,9,24
+nhm,BA9925,5,speech,,1,10,1
+nhm,BA9349,25,speech,,1,10,2
+nhm,BA15470,260,none,,1,10,3
+nhm,BA13657,55,none,,1,10,4
+inat,INAT284755940_1489573,20,none,,1,10,5
+ba_other,BA52129,5,none,pulse train under 300 Hz,1,10,6
+nhm,BA9835,905,none,,1,10,7
+nhm,BA11036,10,none,,1,10,8
+ba_other,BA51846,5,unsure,"one harmonic call, voice or bird",1,10,9
+nhm,BA9716,0,speech,,1,10,10
+nhm,BA11036,15,none,,1,10,11
+nhm,BA10175,40,speech,,1,10,12
+nhm,BA9716,90,none,,1,10,13
+nhm,BA11143,130,none,,1,10,14
+nhm,BA9184,110,none,,1,10,15
+nhm,BA9716,160,none,,1,10,16
+nhm,BA15582,40,none,low-pitched pulse groups,1,10,17
+nhm,BA9148,20,none,,1,10,18
+nhm,BA10944,110,none,,1,10,19
+nhm,BA9738,165,none,,1,10,20
+nhm,BA9716,5,speech,,1,10,21
+inat,INAT299085723_1573733,0,none,,1,10,22
+nhm,BA9233,20,none,,1,10,23
+nhm,BA9738,60,none,,1,10,24
+nhm,BA9303,35,none,,1,11,1
+nhm,BA9898,190,none,,1,11,2
+ba_other,BA52251,0,none,,1,11,3
+nhm,BA9184,0,speech,,1,11,4
+nhm,BA9930,475,none,,1,11,5
+ba_other,BA50871,20,none,,1,11,6
+nhm,BA10175,95,none,,1,11,7
+nhm,BA9077,100,none,,1,11,8
+nhm,BA11136,210,none,,1,11,9
+nhm,BA9835,595,none,,1,11,10
+inat,INAT310852996_1622524,0,none,,1,11,11
+nhm,BA11143,140,none,,1,11,12
+inat,INAT240780435_1197333,5,none,,1,11,13
+nhm,BA9294,255,none,,1,11,14
+inat,INAT49759681_107947,15,none,,1,11,15
+nhm,BA9887,55,none,bird or animal call with harmonics,1,11,16
+inat,INAT92116156_295219,0,none,bird or animal call with harmonics,1,11,17
+ba_other,BA51893,0,none,,1,11,18
+nhm,BA10175,10,speech,,1,11,19
+nhm,BA10175,65,none,,1,11,20
+nhm,BA15582,105,none,low-pitched pulse groups,1,11,21
+nhm,BA10318,20,none,,1,11,22
+nhm,BA11037,65,none,,1,11,23
+nhm,BA9593,120,none,,1,11,24
+inat,INAT297946915_1568563,5,none,,1,12,1
+nhm,BA9184,55,none,,1,12,2
+nhm,BA9303,105,none,,1,12,3
+nhm,BA8979,210,none,,1,12,4
+nhm,BA9593,70,none,,1,12,5
+inat,INAT323546801_1679983,5,none,,1,12,6
+nhm,BA13711,85,none,,1,12,7
+nhm,BA9547,15,speech,,1,12,8
+inat,INAT138658186_549136,0,none,low thumps or wind,1,12,9
+inat,INAT132895766_528525,0,none,,1,12,10
+nhm,BA9547,30,speech,,1,12,11
+nhm,BA13711,230,none,,1,12,12
+nhm,BA12729,60,none,,1,12,13
+ba_other,BA52190,5,none,,1,12,14
+nhm,BA9148,65,none,,1,12,15
+nhm,BA9077,5,none,,1,12,16
+inat,INAT290455175_1528746,0,none,short low tonal dashes,1,12,17
+inat,INAT310361362_1620514,0,none,,1,12,18
+nhm,BA10312,30,speech,,1,12,19
+nhm,BA9072,240,none,,1,12,20
+ba_other,BA51234,10,none,,1,12,21
+nhm,BA11136,50,none,,1,12,22
+nhm,BA9806,165,none,,1,12,23
+nhm,BA9260,125,none,,1,12,24
+nhm,BA8979,15,speech,,1,13,1
+inat,INAT267603008_1353749,15,none,bird or animal call with harmonics,1,13,2
+inat,INAT139754241_553460,0,none,,1,13,3
+ba_other,BA51314,30,none,,1,13,4
+nhm,BA9765,450,none,,1,13,5
+nhm,BA11036,0,speech,,1,13,6
+nhm,BA10233,35,speech,,1,13,7
+nhm,BA11292,90,none,,1,13,8
+ba_other,BA52190,0,none,,1,13,9
+inat,INAT252043793_1252687,0,none,low thumps or wind,1,13,10
+nhm,BA10904,0,none,,1,13,11
+nhm,BA9233,115,none,,1,13,12
+nhm,BA10944,55,none,,1,13,13
+nhm,BA9941,35,none,,1,13,14
+ba_other,BA51063,5,none,low thumps or wind,1,13,15
+nhm,BA9921,15,speech,,1,13,16
+inat,INAT96560694_310968,0,none,,1,13,17
+inat,INAT184155387_816075,10,none,,1,13,18
+nhm,BA8979,200,none,,1,13,19
+nhm,BA9148,5,none,,1,13,20
+nhm,BA12729,50,none,,1,13,21
+nhm,BA10316,0,speech,,1,13,22
+nhm,BA9499,5,speech,,1,13,23
+nhm,BA9260,50,none,,1,13,24
+nhm,BA9132,265,none,,1,14,1
+nhm,BA9148,70,none,,1,14,2
+inat,INAT168289794_744296,5,none,,1,14,3
+nhm,BA11292,65,none,,1,14,4
+nhm,BA9930,110,none,,1,14,5
+nhm,BA10245,55,none,,1,14,6
+nhm,BA9901,5,speech,,1,14,7
+ba_other,BA52294,10,none,,1,14,8
+nhm,BA9113,55,none,,1,14,9
+nhm,BA12729,10,speech,,1,14,10
+nhm,BA9294,30,speech,speech in the first 2 s only,1,14,11
+ba_other,BA50800,20,none,hum lines,1,14,12
+ba_other,BA16845,30,none,,1,14,13
+nhm,BA10245,35,speech,speech in the first 2 s only,1,14,14
+nhm,BA10727,170,none,,1,14,15
+nhm,BA9792,0,speech,,1,14,16
+nhm,BA9596,95,unsure,"one harmonic call, voice or bird",1,14,17
+nhm,BA9196,45,none,,1,14,18
+inat,INAT134299853_532963,0,none,,1,14,19
+inat,INAT241126249_1198624,0,none,,1,14,20
+nhm,BA9303,25,speech,,1,14,21
+ba_other,BA16921,0,none,,1,14,22
+nhm,BA10904,65,none,,1,14,23
+inat,INAT163154098_708390,15,none,bird or animal call with harmonics,1,14,24
+ba_other,BA51064,5,none,,1,15,1
+nhm,BA10316,90,none,,1,15,2
+nhm,BA9313,80,none,,1,15,3
+nhm,BA9033,30,none,,1,15,4
+nhm,BA15582,145,none,low-pitched pulse groups,1,15,5
+inat,INAT153420087_631654,5,none,bird or animal call with harmonics,1,15,6
+ba_other,BA51307,40,none,,1,15,7
+nhm,BA9658,115,none,low thumps or wind,1,15,8
+ba_other,BA16851,35,none,,1,15,9
+nhm,BA8979,45,speech,,1,15,10
+ba_other,BA51013,65,none,pulse train under 300 Hz,1,15,11
+ba_other,BA50871,10,none,,1,15,12
+nhm,BA11292,40,none,,1,15,13
+ba_other,BA16845,25,none,,1,15,14
+nhm,BA9024,5,speech,,1,15,15
+nhm,BA10233,40,speech,speech under 0.5 s,1,15,16
+inat,INAT188689315_835864,5,none,,1,15,17
+nhm,BA10944,35,speech,,1,15,18
+nhm,BA9132,110,none,,1,15,19
+nhm,BA9468,65,none,,1,15,20
+ba_late_flagged,BA15586,70,none,low thumps or wind,2,1,1
+inat_flagged,INAT366087445_1985714,0,unsure,"one harmonic call, voice or bird",2,1,2
+ba_late_flagged,BA9835,395,speech,,2,1,3
+ba_late_flagged,BA9363,215,none,steady harmonic tone,2,1,4
+inat_flagged,INAT231270496_1141707,10,none,bird or animal call with harmonics,2,1,5
+ba_late_flagged,BA9568,125,none,steady harmonic tone,2,1,6
+ba_late_flagged,BA9349,95,none,bird or animal call with harmonics,2,1,7
+inat_flagged,INAT308272253_1612362,15,none,,2,1,8
+inat_flagged,INAT239130991_1190638,35,none,hum lines,2,1,9
+inat_flagged,INAT328717767_1704940,35,none,low thumps or wind,2,1,10
+inat_flagged,INAT125612627_495911,0,none,low thumps or wind,2,1,11
+ba_late_flagged,BA9832,60,speech,,2,1,12
+ba_late_flagged,BA9894,75,none,steady harmonic tone,2,1,13
+inat_flagged,INAT239268794_1190669,0,none,steady harmonic tone,2,1,14
+inat_flagged,INAT255069136_1267126,0,none,steady harmonic tone,2,1,15
+inat_flagged,INAT100673991_326318,5,unsure,"faint voices or other sounds, cannot tell",2,1,16
+inat_flagged,INAT398511261_2151575,10,none,hum lines,2,1,17
+inat_flagged,INAT302455786_1587584,0,none,steady harmonic tone,2,1,18
+inat_flagged,INAT387380036_2099577,25,none,bird or animal call with harmonics,2,1,19
+inat_flagged,INAT385754531_2091467,20,none,bird or animal call with harmonics,2,1,20
+ba_late_flagged,BA9349,165,none,,2,1,21
+inat_flagged,INAT121997907_473174,0,unsure,"one harmonic call, voice or bird",2,1,22
+ba_late_flagged,BA9835,215,speech,,2,1,23
+inat_flagged,INAT391746860_2121482,0,speech,,2,1,24
+inat_flagged,INAT405333907_2182176,0,none,,2,2,1
+inat_flagged,INAT50957723_111936,15,none,insect pulses,2,2,2
+ba_late_flagged,BA15470,255,none,steady harmonic tone,2,2,3
+ba_late_flagged,BA10709,70,none,bird or animal call with harmonics,2,2,4
+inat_flagged,INAT388256549_2104304,15,none,bird or animal call with harmonics,2,2,5
+ba_late_flagged,BA9780,125,none,bird or animal call with harmonics,2,2,6
+inat_flagged,INAT237559805_1183575,10,none,bird or animal call with harmonics,2,2,7
+inat_flagged,INAT376720651_2049709,30,none,,2,2,8
+inat_flagged,INAT390994886_2117838,10,none,steady harmonic tone,2,2,9
+inat_flagged,INAT123064518_479891,15,none,steady harmonic tone,2,2,10
+inat_flagged,INAT368977555_2005499,55,none,,2,2,11
+inat_flagged,INAT314061914_1637065,20,none,hum lines,2,2,12
+ba_late_flagged,BA10942,220,none,bird or animal call with harmonics,2,2,13
+ba_late_flagged,BA9390,230,none,steady harmonic tone,2,2,14
+inat_flagged,INAT87979968_279688,0,none,bird or animal call with harmonics,2,2,15
+inat_flagged,INAT244274497_1213115,15,none,steady harmonic tone,2,2,16
+inat_flagged,INAT125759022_496655,15,unsure,"faint voices or other sounds, cannot tell",2,2,17
+ba_late_flagged,BA13714,125,none,steady harmonic tone,2,2,18
+ba_late_flagged,BA10094,70,none,steady harmonic tone,2,2,19
+inat_flagged,INAT304871292_1598138,5,none,,2,2,20
+ba_late_flagged,BA10216,75,none,,2,2,21
+ba_late_flagged,BA9890,150,none,steady harmonic tone,2,2,22
+inat_flagged,INAT90426457_289141,30,none,,2,2,23
+inat_flagged,INAT242546623_1204437,0,none,codec artefact,2,2,24
+inat_flagged,INAT291595759_1535702,0,none,steady harmonic tone,2,3,1
+inat_flagged,INAT92115916_295220,5,speech,,2,3,2
+ba_late_flagged,BA9481,215,unsure,"one harmonic call, voice or bird",2,3,3
+ba_late_flagged,BA9484,100,unsure,"one harmonic call, voice or bird",2,3,4
+inat_flagged,INAT173383834_771298,5,unsure,"faint voices or other sounds, cannot tell",2,3,5
+ba_late_flagged,BA13714,130,unsure,"one harmonic call, voice or bird",2,3,6
+ba_late_flagged,BA9835,390,speech,,2,3,7
+inat_flagged,INAT172503850_766967,0,none,bird or animal call with harmonics,2,3,8
+inat_flagged,INAT382460840_2076605,5,none,bird or animal call with harmonics,2,3,9
+ba_late_flagged,BA9535,240,none,,2,3,10
+ba_late_flagged,BA10912,100,unsure,"one harmonic call, voice or bird",2,3,11
+inat_flagged,INAT397173775_2146132,15,none,bird or animal call with harmonics,2,3,12
+inat_flagged,INAT240948639_1198041,15,none,bird or animal call with harmonics,2,3,13
+ba_late_flagged,BA9047,85,speech,,2,3,14
+inat_flagged,INAT299435604_1575186,30,unsure,"faint voices or other sounds, cannot tell",2,3,15
+inat_flagged,INAT135899309_539037,0,none,,2,3,16
+inat_flagged,INAT227666155_1123472,10,none,,2,3,17
+inat_flagged,INAT281722831_1467425,5,none,steady harmonic tone,2,3,18
+inat_flagged,INAT83115077_254104,10,unsure,"one harmonic call, voice or bird",2,3,19
+inat_flagged,INAT170978482_759299,0,none,low thumps or wind,2,3,20
+inat_flagged,INAT87890599_279130,0,none,music,2,3,21
+inat_flagged,INAT336014233_1749618,20,none,steady harmonic tone,2,3,22
+inat_flagged,INAT125019558_492585,0,none,steady harmonic tone,2,3,23
+inat_flagged,INAT111376907_392684,10,unsure,"one harmonic call, voice or bird",2,3,24
+ba_late_flagged,BA11056,160,none,,2,4,1
+inat_flagged,INAT123996305_485929,0,none,low thumps or wind,2,4,2
+inat_flagged,INAT394237206_2133037,10,none,bird or animal call with harmonics,2,4,3
+inat_flagged,INAT178824940_794392,5,none,bird or animal call with harmonics,2,4,4
+ba_late_flagged,BA15572,170,none,,2,4,5
+inat_flagged,INAT357282236_1918300,15,none,bird or animal call with harmonics,2,4,6
+inat_flagged,INAT180415187_800860,30,none,low thumps or wind,2,4,7
+ba_late_flagged,BA15470,240,none,steady harmonic tone,2,4,8
+ba_late_flagged,BA9835,805,none,insect pulses,2,4,9
+ba_late_flagged,BA10332,95,none,,2,4,10
+ba_late_flagged,BA9765,270,none,insect pulses,2,4,11
+inat_flagged,INAT183353895_812822,0,none,,2,4,12
+inat_flagged,INAT91735035_293849,5,none,bird or animal call with harmonics,2,4,13
+inat_flagged,INAT62830665_143345,10,none,,2,4,14
+inat_flagged,INAT92879133_298668,20,none,bird or animal call with harmonics,2,4,15
+ba_late_flagged,BA9780,140,none,bird or animal call with harmonics,2,4,16
+inat_flagged,INAT126516928_500641,15,none,low thumps or wind,2,4,17
+ba_late_flagged,BA11141,135,speech,,2,4,18
+inat_flagged,INAT238965796_1189923,10,none,low thumps or wind,2,4,19
+ba_late_flagged,BA9678,310,none,bird or animal call with harmonics,2,4,20
+ba_late_flagged,BA9315,445,none,bird or animal call with harmonics,2,4,21
+inat_flagged,INAT232284440_1146456,10,none,,2,4,22
+ba_late_flagged,BA9537,150,none,bird or animal call with harmonics,2,4,23
+inat_flagged,INAT368977555_2005499,10,none,,2,4,24
+ba_span_flagged,BA10188,0,speech,,3,1,1
+ba_span_flagged,BA10330,35,none,,3,1,2
+ba_span_flagged,BA10315,10,speech,,3,1,3
+ba_span_flagged,BA9313,30,speech,,3,1,4
+ba_span_flagged,BA10941,20,speech,,3,1,5
+ba_span_flagged,BA51799,10,none,bird or animal call with harmonics,3,1,6
+ba_span_flagged,BA15363,5,speech,,3,1,7
+ba_span_flagged,BA9921,20,speech,,3,1,8
+ba_span_flagged,BA11112,20,speech,,3,1,9
+ba_span_flagged,BA9921,25,speech,,3,1,10
+ba_span_flagged,BA10160,0,speech,,3,1,11
+ba_span_flagged,BA9871,30,speech,,3,1,12
+ba_span_flagged,BA10828,5,speech,,3,1,13
+ba_span_flagged,BA9508,5,speech,,3,1,14
+ba_span_flagged,BA9976,10,speech,,3,1,15
+ba_span_flagged,BA9353,40,unsure,"one harmonic call, voice or bird",3,1,16
+ba_span_flagged,BA9679,10,speech,,3,1,17
+ba_span_flagged,BA9340,25,speech,,3,1,18
+ba_span_flagged,BA9774,25,speech,,3,1,19
+ba_span_flagged,BA9555,35,speech,,3,1,20
+ba_span_flagged,BA9600,35,speech,,3,1,21
+ba_span_flagged,BA15479,30,speech,,3,1,22
+ba_span_flagged,BA10092,10,speech,,3,1,23
+ba_span_flagged,BA9321,30,speech,,3,1,24
+ba_span_flagged,BA9567,30,speech,,3,2,1
+ba_span_flagged,BA52192,5,none,pulse train with energy under 1 kHz,3,2,2
+ba_span_flagged,BA9352,25,speech,,3,2,3
+ba_span_flagged,BA9388,30,speech,,3,2,4
+ba_span_flagged,BA9734,15,speech,,3,2,5
+ba_span_flagged,BA10848,10,speech,,3,2,6
+ba_span_flagged,BA9811,25,speech,,3,2,7
+ba_span_flagged,BA10947,30,speech,,3,2,8
+ba_span_flagged,BA15124,10,speech,,3,2,9
+ba_span_flagged,BA13713,25,speech,,3,2,10
+ba_span_flagged,BA10069,0,speech,,3,2,11
+ba_span_flagged,BA10943,40,unsure,"faint voices or other sounds, cannot tell",3,2,12
+ba_span_flagged,BA9062,35,speech,,3,2,13
+ba_span_flagged,BA10943,25,speech,,3,2,14
+ba_span_flagged,BA10732,20,speech,,3,2,15
+ba_span_flagged,BA9679,15,speech,,3,2,16
+ba_span_flagged,BA9313,25,speech,,3,2,17
+ba_span_flagged,BA9706,0,speech,,3,2,18
+ba_span_flagged,BA10951,20,speech,,3,2,19
+ba_span_flagged,BA9562,0,none,bird or animal call with harmonics,3,2,20
+ba_span_flagged,BA9383,35,speech,,3,2,21
+ba_span_flagged,BA9734,10,speech,,3,2,22
+ba_span_flagged,BA9887,25,speech,,3,2,23
+ba_span_flagged,BA9275,25,speech,,3,2,24
