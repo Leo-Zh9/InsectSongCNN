@@ -1,20 +1,20 @@
-# chirp-thermometer
+# Insect song AI: species and temperature
 
-**Can a neural network hear the air temperature in an insect's song?**
+**Deep learning that listens to a cricket, katydid or grasshopper and predicts two things: which species is
+singing, and how warm the air is.**
 
-Crickets and katydids chirp faster when it's warm, a pattern first written down as Dolbear's law in 1897.
-This project trains ResNet-18 networks on 13,594 xeno-canto recordings of 207 Orthoptera species whose
-recordists logged the air temperature. Every network is tested only on recordists it has never heard, and
-temperature predictions are compared against a chirp-rate formula and against a control for place, date and
-time of day.
+Insects like crickets chirp faster when it's warm, a pattern first written down as Dolbear's law in 1897. This
+project trains ResNet-18 networks on 13,594 xeno-canto recordings of 207 Orthoptera species whose recordists
+logged the air temperature. Every network is tested only on recordists it has never heard. Temperature
+predictions are compared against a chirp-rate formula and against a control for place, date and time of day.
 
 ## At a glance
 
+- **Species:** a naming network identifies 91 species from unseen recordists with 73.2% top-1
+  accuracy (63.6% species-balanced), up from 54.7% when one network did both jobs.
 - **Temperature:** the network ties the chirp-rate formula on mean error (3.38 °C vs 3.35 °C), but it tracks
   temperature changes *within* a species about twice as well (slope 0.23 vs 0.10), and that signal survives
   removing place, date and hour (partial correlation 0.30 vs 0.10).
-- **Species:** a separate naming network identifies 91 species from unseen recordists with 73.2% top-1
-  accuracy (63.6% species-balanced), up from 54.7% for the combined network.
 - **What didn't help temperature:** synthetic warming, stronger regularisation, feeding in better species
   predictions, and museum recordings with thermometer labels.
 - **Status:** validation results on one split. The test sets are still locked and haven't been read.
@@ -25,6 +25,8 @@ All numbers are on fold-1 validation: 794 recordings of 91 species from 59 recor
 training. Ranges are 95% intervals from a bootstrap over recordists.
 
 ### Temperature
+
+The temperature network is a single network that names the species and reads temperature through that species.
 
 | | Chirp-rate formula | Network |
 |---|---|---|
@@ -47,7 +49,13 @@ just guessing temperature from where and when a recording was made.
 | Recordist-balanced top-1 | 55.2% | 67.9% | 70.5% | 78.8% |
 | Top-5 | 78.6% | 83.5% | 84.3% | 87.9% |
 
-The last column is the current naming network. Each step has a different cause:
+Going from one network doing both jobs to a dedicated naming network with more data raised top-1 from 54.7% to
+73.2%. The last column is the current naming network.
+
+<details>
+<summary>Where each step of the gain comes from</summary>
+
+
 
 1. **54.7% → 65.2%** (+10.6 points, range +4.8 to +12.4): splitting naming into its own network. Same data,
    sampling, schedule and seed; only the temperature loss is turned off (`experiments/split_networks/`).
@@ -70,6 +78,8 @@ trained (`notes/DECISIONS.md`, R13). A survey of other archives for the thin cla
 recordings) found too little to justify retraining: 143 fetchable recordings by new recordists under a licence
 that allows derivatives, across 24 thin classes, with one class reaching 20 recordings
 (`experiments/sourcing/thin_class_survey.md`, D4).
+
+</details>
 
 ### Does better naming help temperature?
 
@@ -147,6 +157,9 @@ The full preparation keeps about 95 GB of spectrograms.
 
 ## Data processing
 
+<details>
+<summary>How recordings become spectrograms</summary>
+
 `data/prepare_data.py` streams the first 60 s of each WAV recording once and keeps no audio. The 197 MP3s among
 the eligible recordings are dropped, because MP3 encoders cut the top band in a way that reveals the recorder.
 Each recording is decoded twice in one pass:
@@ -161,11 +174,16 @@ Each recording is decoded twice in one pass:
 - `data/decoded.csv` keeps the SHA-256 of both decoded signals, so a file that changes upstream is caught on any
   later download. All settings are in `config.json`.
 
+</details>
+
 ## Data and licences
 
 The code is released under the MIT License (see `LICENSE`). The recordings aren't part of it: each keeps its
 own licence, as below, and none are redistributed in this repository. Because part of the audio is licensed
 CC BY-NC or CC BY-NC-SA, the data and the networks trained on it are for non-commercial use only.
+
+<details>
+<summary>Sources, citations and licence counts</summary>
 
 **xeno-canto** (recordings and temperature labels), accessed through GBIF:
 
@@ -209,3 +227,5 @@ Every CC BY-family licence among them is version 4.0. `experiments/expand_data/a
 added recordings with their licence, the credit their source publishes and a link to the recording or
 observation (`data/make_attribution.py` rebuilds it). The original xeno-canto recordings are credited per
 recording in `data/records.csv` (recordist and licence), and ECOSoundSet through the citation above.
+
+</details>

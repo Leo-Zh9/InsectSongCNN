@@ -3,12 +3,16 @@
 Metadata only. No audio was downloaded. Only public endpoints were read, without keys or tokens, and requests
 carried species or group names only.
 
+Question: can other public sound archives supply enough recordings by new recordists for the thin classes? Short
+answer: no. The bar is not met under any way of counting, and the best case we could actually fetch reaches only one
+class.
+
 ## Bottom line
 
-**The floor is not reached, under any reading.** The floor is 20 thin classes at 20 or more recordings by names
+**The floor is not reached under any way of counting.** The floor is 20 thin classes at 20 or more recordings by names
 new to the project, 10 of them from 3 or more names.
 
-| Reading | New-name recordings on thin classes | Thin classes with any | at 10+ | at 20+ | of those, 3+ names |
+| Counting rule | New-name recordings on thin classes | Thin classes with any | at 10+ | at 20+ | of those, 3+ names |
 |---|---|---|---|---|---|
 | Fetchable at the survey, licence allows derivatives | 143 | 24 | 5 | **1** | 1 |
 | Everything listed with a usable licence (includes catalogue rows with no file link) | 285 | 28 | 7 | **4** | 4 |
@@ -60,14 +64,15 @@ does not hold. Counts are of thin classes (149) only.
 - Thin classes: they are taken exactly as `experiments/next_runs/B/b2_sources.py` takes them: the class list
   of the xd_N1 val pass and `common.train_counts()` under 100 (149 of 203; 46 are val species).
 - New names: the `known` rule of `data/source_survey.py` (`gbifdetail`), whose output `b2_sources.py` and
-  `b7_dorsa_upper.py` read: a credit is known when one of its `create_splits.name_key` keys, or a surname of one of
-  its people, is held. Three changes, all stated because they move counts: (a) the held set is every name now in the
-  project, not only `data/records.csv`: xeno-canto rows of every split, ECOSoundSet, the BioAcoustica listing, and
-  display names and logins of every class row of the iNaturalist listing (train, dev, held, screened out); iNaturalist
-  accounts add full names and logins but no surnames; (b) a credit that names nobody is not new; (c) "Surname, Given"
-  is read as a surname too. Effect on earlier figures: DORSA 422 to 343, ZFMK DORSA 19 to 5, PlutoF and Estonian 46 to
-  0, Tierstimmenarchiv files 47 to 24. Platform user ids (observation.org) always count as new, as before. Every
-  credit holding Poveda is held.
+  `b7_dorsa_upper.py` use. A credit is known when one of its `create_splits.name_key` keys, or a surname of one of
+  its people, is already in the project's set of names. Three changes move the counts, so they are stated here.
+  (a) The set of known names is every name now in the project, not only `data/records.csv`: xeno-canto rows of every
+  split, ECOSoundSet, the BioAcoustica listing, and display names and logins of every class row of the iNaturalist
+  listing (train, dev, held-out, screened out). iNaturalist accounts add full names and logins but no surnames.
+  (b) A credit that names nobody is not new. (c) "Surname, Given" is also treated as a surname. Effect on earlier
+  figures: DORSA 422 to 343, ZFMK DORSA 19 to 5, PlutoF and Estonian 46 to 0, Tierstimmenarchiv files 47 to 24.
+  Platform user ids (observation.org) always count as new, as before. Every credit that includes Poveda counts as
+  known.
 - Species: class names matched exactly, otherwise through the GBIF backbone (D25): 1,011 iNaturalist taxon names
   and the audioBlast names were matched; GBIF records by species key.
 - A class reaches 20 "from 3 or more names" when its new-name recordings carry 3 or more distinct name keys.
@@ -93,6 +98,6 @@ does not hold. Counts are of thin classes (149) only.
 - FonoZoo, MNHN, British Library, Freesound, Macaulay: current holdings and terms. The GBIF copies of FonoZoo
   (registered 2012) and Macaulay (220,286 records) may be far from complete.
 - Macaulay counts: behind a bot check, not read.
-- Zenodo (blocked): the read rests on DataCite and on the cached queries of the previous survey.
+- Zenodo (blocked): the counts rest on DataCite and on the cached queries of the previous survey.
 - Length and sample rate of the 65 new iNaturalist files.
 - Synonyms on Commons, Dryad and Figshare: searched by class name only, so those counts are lower bounds.

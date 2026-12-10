@@ -1,21 +1,26 @@
 # Per-species temperature on fold-1 val (description of development data)
 
+Question: where does the temperature network beat a species-mean baseline, and does it follow temperature within
+a species? Short answer: the network has a lower recordist-balanced MAE than that baseline, though the range of the gap
+includes zero, and its within-species slope is above zero. Per species the picture is mixed: the network is clearly
+better than the baseline in a handful of species and clearly worse in one.
+
 Code: `model/per_species_temp.py` (`predict`, then `read`); tests: `tests/test_per_species_temp.py`.
 Numbers: `results.json`. Logs: `logs/`. Nothing here selects a network, pass, threshold or setting.
 
 ## Inputs
 
-- Seed 0: v3_s0, read on the CPU through the scorer's own path (`score_split.load_run`, `score_flagship.predict`,
+- Seed 0: v3_s0, run on the CPU through the scorer's own path (`score_split.load_run`, `score_flagship.predict`,
   groups of 4 windows, recording mean), full network and with the true species fed in. Saved in the pass-file
   format to `data/.cache/analysis/temp/v3_s0_val.npz` (git-ignored).
 - Seed 1: tm_T0's final pass, `passes/p17_val.npz` (no inference).
 - B1: species mean of fold-1 train (`data/.cache/baselines/exp1_fold1_val_predictions.csv`). It equals the
-  species mean of the scorer's train population exactly (largest difference 0.0), so the coverage read below
+  species mean of the scorer's train population exactly (largest difference 0.0), so the coverage analysis below
   uses the same train rows as B1.
 - Population: fold-1 val, 794 recordings, 59 recordists, 91 species. Without Poveda: 351 recordings,
   58 recordists, 76 species (Poveda holds 443 recordings; 15 species are Poveda-only).
 
-## Rules (fixed before reading)
+## Rules (fixed before the analysis)
 
 - Recordist = person, every name holding "Poveda" as one (`train_flagship.recordist`). Val has one Poveda name,
   so the merge changes nothing here.
@@ -29,13 +34,13 @@ Numbers: `results.json`. Logs: `logs/`. Nothing here selects a network, pass, th
   recordings, spread (90th minus 10th percentile, linear interpolation), whether y lies inside the 10th to 90th
   percentile and how far outside. Measure: |model − y| − |B1 − y|, recordist-balanced. Named contrast: outside
   minus inside. Tertiles of train spread and of train outings are cut over val species, so a species stays whole.
-- Every read with and without Poveda.
+- Every result is computed with and without Poveda.
 - A finding needs all four: a named contrast; range excludes zero; same sign without Poveda; same sign for the
   second seed (T0). Anything else is description. No single species is ever a finding.
 
 ## Reproduction
 
-| | Anchor | This read |
+| | Anchor | This run |
 |---|---|---|
 | v3_s0 recordist-balanced MAE | 3.06 °C | 3.059 °C |
 | v3_s0 pooled MAE | 3.38 °C | 3.383 °C |
@@ -77,7 +82,7 @@ Most and least gain over B1 (v3_s0 order, all val; °C):
 | Conocephalus fuscus | 11 | 4 | 0.64 | 4.99 | 7.75 | +2.76 [−2.49, +4.11] | +2.39 [−3.34, +3.66] |
 
 With 2 to 4 recordists a percentile range is coarse and can sit beside its own point (Svercus palmetorum);
-read those rows as rough.
+treat those rows as rough.
 
 Within-species slopes, eligible species (19 of 91; without Poveda 11 of 76):
 
@@ -114,11 +119,11 @@ not that each slope is real.
 (22 recordists): 120 by up to 2 °C, 51 by 2 to 4 °C, 39 by more. Without Poveda: 250 inside, 101 outside.
 
 The planned measure turns negative outside the interval for any prediction that is not exactly B1, even one
-unrelated to y: inside, B1's error is small and any spread adds error; outside, B1's error is large and a
-spread prediction loses little or gains. So each contrast is shown beside the same measure for the model's own
+unrelated to y. Inside the interval B1's error is small, so any spread adds error. Outside it B1's error is large,
+so a spread prediction loses little or gains. So each contrast is shown beside the same measure for the model's own
 val predictions dealt out at random inside each species (the exact mean over within-species shuffles), and the
 excess over that. This reference was added during the pass, after the rules were set, so the planned
-contrast keeps its label and the excess is read beside it.
+contrast keeps its label and the excess is shown beside it.
 
 | Recordist-balanced, °C | v3_s0 | T0 | v3_s0, true species |
 |---|---|---|---|

@@ -1,7 +1,13 @@
-# Temperature labels, within-species temperature balance, and the T4 true-species read
+# Temperature labels, within-species temperature balance, and the T4 true-species comparison
 
-Description of development data (fold-1 train and fold-1 val). Nothing here trains a network, selects a pass,
-threshold or setting, or reads a locked test label.
+Question: how far can the recordist-typed air temperature labels be trusted, would balancing temperature inside
+each species change what the network sees, and does the newer training variant beat the baseline when the true species is fed in? Short answer: the
+labels fall into four tiers, A to D, and most train recordings carry no caveat; full balancing would cut the
+effective train size roughly in half; and the newer variant is not reliably better than the baseline with the true species, so that
+result stays a description.
+
+This is a description of development data (fold-1 train and fold-1 val). Nothing here trains a network, selects a
+pass, threshold or setting, or uses a locked test label.
 
 Code: `model/temp_labels.py` (`predict`, then `read`); tests: `tests/test_temp_labels.py`. Numbers:
 `results.json`. Tables: the `.csv` files in this folder. Logs: `logs/`.
@@ -13,7 +19,7 @@ Code: `model/temp_labels.py` (`predict`, then `read`); tests: `tests/test_temp_l
   train size: the largest (3,137), the 2nd-largest (2,224), the 3rd-largest (791), the 4th-largest (705) and the
   5th-largest (501) train recordist.
 - Label: xeno-canto's `airTemperatureInCelsius`, typed by the recordist. Remark text from `data/records.csv`.
-- Val predictions: v3_s0 (seed 0, `data/.cache/analysis/temp/v3_s0_val.npz`); tm_T0 and tm_T4 (seed 1), read on
+- Val predictions: v3_s0 (seed 0, `data/.cache/analysis/temp/v3_s0_val.npz`); tm_T0 and tm_T4 (seed 1), run on
   the CPU through `per_species_temp.predict` (the scorer's path, full network and true species fed in) into
   `data/.cache/analysis/temp_labels/`. Each inference equals its run's own final pass file to 0.00002 °C.
 - Gates passed: the earlier label counts (402 / 81 / 44), the earlier label audit in
@@ -42,7 +48,7 @@ No recording carries two of the three (all overlaps 0; 527 in total). Two correc
   "z.lamp" (zonder, without; 16), "geen lamp" (3), "niet onder lamp" (2), and the 3rd-largest's "bulb but sitting
   remote from it" (2).
 
-Every distinct phrasing was read (templates with numbers masked):
+I went through every distinct phrasing (templates with numbers masked):
 
 - Lamp or bulb. 3rd-largest: "light: 60 W bulb for heat" (348), "light: 60 W bulb but sitting remote from it"
   (2). 2nd-largest, lamp present (31): "onder lamp", "in bak+lamp", "in kooitje+lamp", "bakje m.lamp", "bakje met lamp",
@@ -63,7 +69,7 @@ The highest letter wins. Rules are the regular expressions `SIGNALS` in `model/t
 | Tier | Meaning | Rule on the remark text | Train | Val |
 |---|---|---|---|---|
 | A | no caveat stated | none of the below | 6,232 (82.1%) | 785 |
-| B | unusual condition, label still describes the air around the insect | held: `cage`, `kooi`, `bak(je)`, `cup`, `plywood box`, `studio`, `lab room`, `huiskamer`, `at home` (158 signals); the largest train recordist's file name holds `capt` (742); reared: `collected as nym`, `instar`, `moulted` (44); lamp stated absent or remote (23) | 916 (12.1%) | 8 |
+| B | unusual condition, label still describes the air around the insect | held captive: `cage`, `kooi`, `bak(je)`, `cup`, `plywood box`, `studio`, `lab room`, `huiskamer`, `at home` (158 signals); the largest train recordist's file name holds `capt` (742); reared: `collected as nym`, `instar`, `moulted` (44); lamp stated absent or remote (23) | 916 (12.1%) | 8 |
 | C | label does not describe what the insect experienced | heat on the animal: `bulb for heat`, `opwarmen`, `warmer door lamp`, or `lamp` not stated absent (382); cooled: `ijsblok` (5); held and in stated sun (9) | 396 (5.2%) | 0 |
 | D | not a measurement | `temperature unknown` (44); bound or drift: `>25°C`, `T=20 dropping to 15C` (4); estimate: `temp. wsch.`, `approximately 22 degrees` (1 train, 1 val); weather-report line: `Weather: 14° C, wind 4 kn ...` (1) | 50 (0.7%) | 1 |
 
@@ -95,10 +101,10 @@ Five examples per tier:
 
 1. **Tier A is "nothing said", not "measured".** No train remark names a thermometer; one names a measuring
    height ("temp. op 1,50m"). One val remark names a device ("Temperature taken with Garmin Tempe").
-2. **"capt" in the largest train recordist's file names (742) is read as a captured animal.** The data do not
+2. **"capt" in the largest train recordist's file names (742) is taken to mean a captured animal.** The data don't
    define the tag. It marks a different condition: that recordist's tagged labels are 1.9 °C cooler than the
    untagged ones for the same species (range over 64 species −2.9 to −0.9). It is placed in B, not excluded.
-3. **"z." read as "zonder"** (2nd-largest, 16 recordings), supported by the paired "m.lamp" (met). If wrong, 16 move B
+3. **"z." taken as "zonder"** (2nd-largest, 16 recordings), supported by the paired "m.lamp" (met). If wrong, 16 move B
    to C.
 4. **Lamp just switched off** ("lamp net uit", "lamp 5 min. uit"; 2) and **"na opwarmen"** (after warming; 11)
    are kept in C.
@@ -138,7 +144,7 @@ fill most cells with three others.
 ### Does a tier matter?
 
 **Val side (v3_s0, with T0 as the second seed): nothing reaches a finding.** Val holds 9 non-A recordings, so the
-tiers themselves cannot be read there.
+tiers themselves can't be evaluated there.
 
 | Contrast (recordist-balanced \|error\|, °C) | n | v3_s0 | T0 | B1 | Label |
 |---|---|---|---|---|---|
@@ -150,7 +156,7 @@ tiers themselves cannot be read there.
 | tier B or D minus A | 9 / 785 | −0.48 [−1.86, +1.01] | +0.20 [−1.68, +3.14] | −0.85 | description |
 
 B1 moves the same way as v3_s0 in every row, so the differences follow which recordings sit in each class, not
-how the network reads them. Without Poveda no range excludes zero either.
+how the network treats them. Without Poveda no range excludes zero either.
 
 **Train side: label minus the species' train mean computed without the recording's own recordist** (needs 3
 recordings from others; 6,727 of 7,594 have one):
@@ -175,19 +181,19 @@ Inside one recordist, per species holding both kinds (flagged minus the recordis
 | 5th-largest: cage words minus other | 10 | +0.31 [−2.12, +2.19] |
 | largest: "capt" minus other | 64 | −1.88 [−2.87, −0.90] |
 
-Reading:
+Interpretation:
 
 - **Direction for tier C.** A bulb-heated insect is warmer than the air around it. If the label is the air, it
-  reads low against the temperature the song reflects, and a network fitted to it learns to answer too low for
-  that song. **The label residual cannot show this**: it compares labels with labels. What it shows is that
+  is too low for the temperature the song reflects, and a network fitted to it learns to answer too low for
+  that song. The label residual can't show this, because it compares labels with labels. What it shows is that
   bulb labels sit in a narrow warm-room band (SD 2.55 against 5.77) with no consistent offset from other
   recordists' labels for the same species.
 - A song-side check was tried: per species, the stored pulse rate (`song_features` "fast") regressed on the label
   using other recordists' A and B rows, then the residual of flagged rows. The 3rd-largest's bulb rows minus that
   recordist's own no-bulb rows: −0.04 log units [−0.14, +0.04] over 4 species, so no sign of faster song under the
   bulb. The check has little power: the reference slopes have a median of 0.005 log units per °C, and 315 of the 348
-  bulb recordings are grasshoppers, for which the earlier report found no usable pulse measure. **These data cannot
-  show whether bulb labels are shifted.** The same check gives +0.08 [0.00, +0.17] (10 species) for the 4th-largest's
+  bulb recordings are grasshoppers, for which the earlier report found no usable pulse measure. These data can't
+  show whether bulb labels are shifted. The same check gives +0.08 [0.00, +0.17] (10 species) for the 4th-largest's
   "unknown" rows and +0.16 [0.00, +0.41] (3 species) for the 3rd-largest's sunshine rows: both sing faster than their
   labels imply, as a too-low label would. Description only.
 - **Tier D has the clearest signature**: the field holds 15, 20 or 25 only, and those values are 2.9 °C below
@@ -314,7 +320,7 @@ sign pooled and species-balanced; against the seed-0 network it is +0.04.
   average +0.10. The five largest gains are recordists with 1 to 3 recordings (142% of the difference).
   Poveda alone (443 recordings) is +0.37, T4 worse. Leaving any one recordist out keeps the balanced difference
   between −0.29 and −0.15. Table: `t4_by_recordist.csv`.
-- **Much of it is T0's weak true-species read.** T0 with the true species is 0.29 °C worse than v3_s0 with the
+- **Much of it comes from T0 doing poorly with the true species.** T0 with the true species is 0.29 °C worse than v3_s0 with the
   true species [+0.02, +0.58], the same recipe at another seed. T4's 3.22 equals v3_s0's 3.18.
 - **Not concentrated in a few species, and not a species-level gain.** 50 species favour T4, 41 favour T0; summed
   over recordings T4 is worse (+108 °C in total: gains −212, losses +321). The five largest gains are 34% of
@@ -325,7 +331,7 @@ sign pooled and species-balanced; against the seed-0 network it is +0.04.
 - **Not tied to naming.** The recordist-balanced difference is −0.23 where both name the species (354
   recordings), −0.30 where only T0 does (79), −0.42 where only T4 does (66) and −0.34 where neither does (295);
   every range spans zero and the pooled differences are 0.00 to +0.29.
-- **Not a better read inside species.** Error after removing each species' mean offset is 2.40 °C for both; T4's
+- **Not better inside species either.** Error after removing each species' mean offset is 2.40 °C for both; T4's
   species offsets are larger (2.25 against 2.04 °C). The slope with the true species is +0.019 higher.
 
 ### Temperature error by naming confidence (top probability of the full network)
@@ -343,7 +349,7 @@ zero), T0 +1.05 [+0.08, +2.17] (meets the rule with T0 first: same sign without 
 recordists holding both: +0.46 [−0.61, +1.71] and +0.78 [−0.08, +1.69].
 
 The gradient is not the cost of naming errors. Measured against B1 it vanishes (v3_s0 −0.07 [−0.91, +0.85], T0
-+0.18 [−0.80, +1.09]): the recordings the namer is unsure of are ones whose temperature is far from their
++0.18 [−0.80, +1.09]): the recordings the namer is unsure about are ones whose temperature is far from their
 species' mean, hard for B1 too. With the true species fed in, the error in the lowest bin falls by 0.42
 [−0.45, +1.17] for v3_s0 and by 0.18 [−0.63, +1.01] for T0; in the 0.5 to 0.7 bin it rises (0.36 and 0.52).
 
@@ -366,7 +372,7 @@ species' mean, hard for B1 too. With the true species fed in, the error in the l
 - `tiers_by_species_train.csv`, `tier_rows.csv`: tiers per species, every flagged row.
 - `exclusion_cost_by_species.csv`: recordings, range and recordists before and after each rule, per species.
 - `species_sampling_train.csv`: histogram and sampling numbers per species.
-- `t4_by_species.csv`, `t4_by_recordist.csv`: the T4 read.
+- `t4_by_species.csv`, `t4_by_recordist.csv`: the T4 comparison.
 - `logs/predict.log`, `logs/read.log`.
 - Per-recording val rows: `data/.cache/analysis/temp_labels/val_rows.npz`, `tm_T0_val.npz`, `tm_T4_val.npz`
   (git-ignored).

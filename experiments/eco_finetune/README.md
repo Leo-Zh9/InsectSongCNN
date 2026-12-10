@@ -3,6 +3,10 @@
 Question: does adding recordings from new recordists (ECOSoundSet, CC BY-NC 4.0, Zenodo 18636037) make v3
 better, especially at naming insects recorded by people it has never heard?
 
+Short answer: yes for naming, not for temperature. On the new ECO-test recordists the fine-tuned network names
+clearly more recordings correctly than the matched control, and naming on the existing validation set is not worse.
+Temperature error did not change.
+
 Background and reasons: `notes/DATASET_FEASIBILITY.md` (why ECOSoundSet), `notes/v3_val_naming_by_species.csv`
 (naming accuracy rises with the number of recordists per species: 26% with 1, 66% with 5-7).
 
@@ -43,10 +47,10 @@ windows; cache: 2,913 ECO-train and 491 ECO-test recordings with song (`logs/3_c
 
 ## Results
 
-One joint read of v3, the matched control (`ctrl`: v3's data only, same steps) and the fine-tune (`eco`: v3's
-data plus ECO-train), every number with a recordist-bootstrap 95% range; a difference counts only if its range
-excludes zero. Raw numbers: `scores.json`. The scoring path reproduced v3 exactly (54.7%, 3.38 °C). Locked test
-set untouched.
+All three networks were scored together: v3, the matched control (`ctrl`: v3's data only, same steps) and the
+fine-tune (`eco`: v3's data plus ECO-train). Every number has a recordist-bootstrap 95% range, and a difference
+counts only if its range excludes zero. Raw numbers: `scores.json`. The scoring path reproduced v3 exactly (54.7%,
+3.38 °C). The locked test set was not touched.
 
 Data that went in: 2,913 ECO-train and 491 ECO-test recordings with song (from 3,853 selected: 402 were too
 short for a 5 s window, 1 would not decode, 46 had no song window). ECO-test holds 12 recordists the model
@@ -99,11 +103,11 @@ eco against 4.58 for the species-mean baseline; the second (28) 5.02 / 4.89 / 5.
   smaller one on xeno-canto, mostly for species-balanced accuracy (rarer species).
 - Temperature did not move in this fine-tune (eco minus ctrl: pooled +0.01 [-0.19, +0.11], recordist-balanced
   -0.09 [-0.39, +0.20]). That is inconclusive, not a demonstration that more data cannot help temperature: only
-  744 ECO-train recordings carry an air temperature. The earlier read this was compared with showed that the
-  true species fed into v3's reader moved its error little; a reader trained on better probabilities was not
+  744 ECO-train recordings carry an air temperature. An earlier experiment showed that feeding the true species
+  into v3's temperature reader changed its error little. A reader trained on better probabilities was not
   tested.
 - The split-network experiment (`experiments/split_networks/`) found a second, larger naming lever: removing the
   temperature loss from the shared network gave +10.6 points on fold-1 val. Whether the two gains add up was
   not tested here. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reached
-  70.4% on fold-1 val, +5.2 points over naming-only alone; that run also brought more steps per pass, a
-  combined prior and BatchNorm on the combined mix, with one seed each.
+  70.4% on fold-1 val, +5.2 points over naming-only alone. That run also had more steps per pass, a combined
+  prior and BatchNorm statistics from the combined mix, and one seed each.

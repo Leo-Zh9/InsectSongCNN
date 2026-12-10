@@ -24,9 +24,9 @@ Code: `model/pretrained_probe.py`, `model/panns_convert.py`, `tests/test_pretrai
 - With native audio (ECO-train, cross-validated by recordist, no approximation anywhere) Cnn14 reaches 21.3%
   pooled and the v3-input ResNet-18 23.7%: -2.4 [-5.3, +1.7]. Description, and again no advantage for Cnn14.
 
-A frozen-probe loss does not show that fine-tuning Cnn14 would fail, and a frozen-probe win would not have
-proved that fine-tuning would win. What the probe does show: as frozen features, Cnn14's AudioSet weights gave no
-head start over ImageNet weights here, and its 32 kHz input discards the band that separates many of our species.
+A frozen probe can't tell us whether fine-tuning Cnn14 would work, in either direction. What it does show is that,
+as frozen features, Cnn14's AudioSet weights gave no head start over ImageNet weights here, and that its 32 kHz
+input discards the band that separates many of our species.
 
 For scale, the fully fine-tuned networks reach 70.4 / 60.7 / 70.5 (species_s0, trained on fold-1 train plus
 ECO-train) and 65.2 / 55.7 / 67.9 (naming_s0, fold-1 train only) pooled / species-balanced / recordist-balanced
@@ -37,7 +37,7 @@ top-1 on fold-1 val. Every frozen probe below is 20 points or more under them.
 **Populations.** Fold-1 train (7,594 recordings, 203 species, 26 recordists), fold-1 val (794 recordings, 91
 species, 59 recordists; Poveda has 443), ECO-train (2,913 recordings with a song window, 99 species all present
 in fold-1 train, 34 recordists, none of them in fold-1 train). Locked-test recordings and ECO-test recordings are
-never read: the code takes fold-1 ids from the train and val parts only and skips every ECO index row that is not
+never used: the code takes fold-1 ids from the train and val parts only and skips every ECO index row that is not
 ECO-train as it reads the files.
 
 **Models, all frozen, BatchNorm at its stored statistics.**
@@ -127,14 +127,14 @@ with a 20 dB step landing on the same frame (a test). On real ECO-train recordin
 them recoverable from the saved spectrograms:
 
 - **Low frequency.** PANNs' filters below about 1 kHz are 50 to 110 Hz apart; ours are 172 Hz apart with a 689 Hz
-  main lobe. The approximation reads 2 to 10 dB high below 450 Hz (median per filter) and within 1 dB above
+  main lobe. The approximation is 2 to 10 dB too high below 450 Hz (median per filter) and within 1 dB above
   1.1 kHz.
 - **Texture.** A real log-mel has frame-to-frame speckle in its narrow filters that a smoothed spectrum cannot
   reproduce. After each filter's mean error is removed, native and approximated frames still differ by 3.3 dB
   (standard deviation) at 94 Hz, 2.2 dB at 1.5 kHz, 0.5 dB at 5.8 kHz and 0.2 dB at 11 kHz.
 - **Floor.** Our -100 dB floor is about -75 dB in log-mel units; quieter native values are clipped.
 
-Cnn14 notices. On 40 ECO-train recordings the AudioSet head puts Insect or Cricket in its top five for 31 with
+Cnn14 is sensitive to this. On 40 ECO-train recordings the AudioSet head puts Insect or Cricket in its top five for 31 with
 native audio and 21 with the approximated input; the top class agrees for 13 of 40, and the approximated input's
 most common top class is 137 (Music, from memory) instead of 127.
 
@@ -164,7 +164,7 @@ input kind. Plain cross-entropy:
 Class-balanced loss: approximated minus native for Cnn14 is -2.1 [-4.2, +1.0], -1.5 [-4.4, -0.4],
 +2.3 [-6.8, +13.0].
 
-Reading: when the classifier is fitted and scored on the same kind of input, the approximation costs Cnn14 about
+Takeaway: when the classifier is fitted and scored on the same kind of input, the approximation costs Cnn14 about
 2 points pooled and 1 point species-balanced, with ranges that mostly include zero. That is small next to the 10
 to 13 point gap in part B. It is not small when the two kinds are mixed: see part C.
 
@@ -252,7 +252,7 @@ Native input, same classifiers:
 | ResNet-18, native log-mel | 10.5 [8.2, 12.8] | 6.8 [5.7, 8.8] | 6.7 [3.4, 11.3] |
 | ResNet-18, v3 input (unchanged) | 28.0 | 20.6 | 15.2 |
 
-A classifier fitted on approximated-input embeddings does not read native-input embeddings: Cnn14 drops from
+A classifier fitted on approximated-input embeddings does not transfer to native-input embeddings: Cnn14 drops from
 17.1% to 3.2%, the log-mel ResNet-18 from 20.1% to 10.5%. This measures the input mismatch, not the quality of
 native features (part A measures that). It also means any later use of Cnn14 must settle on one input for
 training and scoring.
@@ -272,8 +272,7 @@ l2 chosen again by grouped cross-validation inside the combined rows. Plain cros
 
 Same picture as part B; pooled top-1 rises 3 to 5 points for the three pretrained probes. One cell goes the other way:
 under the balanced MLP, Cnn14 beats the log-mel ResNet-18 by 9.9 [+4.2, +13.8] pooled, because that ResNet-18 probe
-drops to 18.0% while Cnn14 holds 28.0%. It is one of eight classifier variants and the linear probes do not show it.
-Description.
+drops to 18.0% while Cnn14 holds 28.0%. It is one of eight classifier variants, and the linear probes don't show it. Description.
 
 ## Subsets of fold-1 val (description)
 
@@ -297,8 +296,8 @@ other rates.
 ## How this relates to the earlier probes
 
 `experiments/diagnostics/README.md` (feature probes) probed the fine-tuned networks v3_s0 and naming_s0 on ECO-train
-with the protocol part A copies (the same 2,887 recordings, 5 recordist folds, l2 1e-3). Their layer4 probe read 34.3
-(v3) and 43.6 (naming) pooled, 28.4 and 37.6 recordist-balanced. The frozen ImageNet ResNet-18 here reads 23.7 pooled
+with the protocol part A copies (the same 2,887 recordings, 5 recordist folds, l2 1e-3). Their layer4 probe scored 34.3
+(v3) and 43.6 (naming) pooled, 28.4 and 37.6 recordist-balanced. The frozen ImageNet ResNet-18 here scores 23.7 pooled
 and 19.3 recordist-balanced. The two are not like for like: the diagnostics probe kept the mean and std over time for
 every channel and frequency row of layer4, and this probe averages layer4 down to 512 numbers. With that caveat, the
 fine-tuned layer4 probes sit 9 to 20 points above the frozen ImageNet one, on a dataset and recordists the fine-tuned
@@ -319,7 +318,7 @@ networks never saw.
 - **Probe choices.** One embedding per network (fc1 for Cnn14, a global average of layer4 for ResNet-18). The
   global average discards frequency position, which the fine-tuned v3 keeps. Other layers were not probed.
 - **Random floor.** The random Cnn14 keeps BatchNorm's initial statistics; it is a floor, not a tuned baseline.
-- **Cross-validation inside fold-1 train** has 26 recordists, two of whom hold 71% of the recordings, so the
+- **Cross-validation inside fold-1 train** has 26 recordists, and two of them account for 71% of the recordings, so the
   held-out scores used to choose l2 are low (0.04 to 0.13) and flat across two or three decades of l2.
 
 ## Reproduce

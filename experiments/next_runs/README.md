@@ -1,7 +1,11 @@
 # experiments/next_runs
 
-The evidence behind DECISIONS R13, R14 and the 10 Dec lines of D4, D6 and D9. `evidence.md` is the write-up; the
-scripts and their raw outputs are beside it, and the scripts its sections 4, 6 and 9 cite as `b2_sources`,
+This folder holds the scripts and raw outputs for a round of checks on the expanded naming network and its
+control runs: training curves, averaging, error patterns, codec and loudness cues, and audio not yet used. The
+checks run on CPU from saved files, and none of them scores a test part.
+
+It is the evidence behind DECISIONS R13, R14 and the 10 Dec lines of D4, D6 and D9. `evidence.md` is the write-up. The
+scripts and their raw outputs are beside it, and the scripts that sections 4, 6 and 9 cite as `b2_sources`,
 `b5_short`, `b6_dev`, `b7_dorsa_upper`, `b8_gate_sim`, `b10_curve` and `b11_bar` are in `B/`.
 
 ## Running
@@ -26,7 +30,7 @@ order satisfies every dependency below. `common.py` is the shared helper and is 
 
 Written beside the script that makes them and ignored by git (`*.npz`, `*.pkl`). None is in the repo: make them.
 
-| file | made by | read by |
+| file | made by | used by |
 |---|---|---|
 | `tables.pkl` | `build_tables.py` | `common.py`, so every script except the eight named under this table |
 | `val_species.pkl` | `a_val.py` | `e_dev.py` |
@@ -47,12 +51,12 @@ Inputs outside this folder: `data/.cache/` (caches, run folders, `analysis/namin
 `experiments/expand_data/` (`dev_scores.npz`, `dev_exclude_ids.txt`, `xc_subset.csv`, `selection.csv`,
 `removed.csv`). `data/.cache/`, `dev_scores.npz`, `selection.csv` and `removed.csv` are not in git.
 
-## What is read
+## What data the scripts touch
 
-Train, fold-1 val and iNaturalist dev rows. No script scores a test part or uses a test temperature; ECO-test is
-not scored. How each kind of script keeps to that, as the code stands:
+Train, fold-1 val and iNaturalist dev rows. No script scores a test part or uses a test temperature, and ECO-test
+is not scored. Each kind of script keeps to that in its own way:
 
-- Saved predictions (`common.load_pass` and the dev reads): only `passes/pNN_val.npz` of a run,
+- Saved predictions (`common.load_pass` and the dev scores): only `passes/pNN_val.npz` of a run,
   `species_s0_val.npz` and `dev_scores.npz` less `dev_exclude_ids.txt` are opened. All hold val or dev rows only.
 - `build_tables.py` keeps index rows whose part is `train` or `val`, and of the ECO and added caches the part
   `train` only. Its records come from `baselines.load_rows()`, which sets the temperature of every locked test row
@@ -64,7 +68,7 @@ not scored. How each kind of script keeps to that, as the code stands:
   from train recordings.
 - No script reaches `baselines.check_lock`: that check guards a scorer's `--eval test`, which nothing here calls.
 
-Three reads go wider than train, val and dev rows. None prints a value of a test row:
+Three scripts touch more than train, val and dev rows. None prints a value of a test row:
 
 - `k_mp3.py` and `B/b5_short.py` open `data/splits/exp1_fold1.csv` and `data/records.csv` whole, not through
   `load_rows()`. Of val and test rows they use the split value and the recordist name, to leave those recordists
@@ -72,5 +76,5 @@ Three reads go wider than train, val and dev rows. None prints a value of a test
   are xeno-canto rows in no split part; only of those is a temperature used (a count in `k_mp3.py`, the commonest
   values in `B/b5_short.py`).
 - `a_val.py` takes the species to family table from every row of `data/records.csv`.
-- `b_curves.py` reads `history.jsonl` of xd_N1c (the trainer's own `val_top1`) and prints passes 0 to 2 only, the
+- `b_curves.py` opens `history.jsonl` of xd_N1c (the trainer's own `val_top1`) and prints passes 0 to 2 only, the
   passes section 1 used.

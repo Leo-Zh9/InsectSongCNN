@@ -1,5 +1,10 @@
 # Per-species naming: where the species networks miss, from existing networks
 
+Question: where do the species networks go wrong on new recordists? Short answer: the species network names nearly every recording in
+its train subsample but far fewer in val, so its val errors come from new recordists, not from species it cannot fit.
+Val accuracy rises with the number of train recordings behind a species, and confidence is moderately well
+calibrated.
+
 No training. Description of development data: nothing here selects a model, pass, threshold or sampling setting.
 Code: `model/per_species_naming.py` (tests: `tests/test_per_species_naming.py`). Numbers: `results.json`; full
 tables: `logs/tables.md`; run logs: `logs/`.
@@ -14,27 +19,27 @@ tables: `logs/tables.md`; run logs: `logs/`.
 
 ## Populations and networks
 
-- Fold-1 val: 794 recordings, 59 recordists, 91 species. Also read without Poveda (val's largest recordist).
+- Fold-1 val: 794 recordings, 59 recordists, 91 species. Also evaluated without Poveda (val's largest recordist).
 - Second population, for naming_s0 and v3_s0 only: ECO-train, the 2,887 recordings (89 species, 34 recordists)
   whose species the networks name and that have 2 or more ECO-train recordists, as the feature probes used. Their
   logits are the ones saved by the diagnostics (`data/.cache/diag/*_eco.npz`, prior included). Neither network
   trained on ECO-train. species_s0 trained on it, so it has no second population here.
-- ECO rows are read only where `eco_part == train`; ECO-test and the locked test set are never read.
+- ECO rows are used only where `eco_part == train`; ECO-test and the locked test set are never used.
 - Networks: species_s0 (the species network), naming_s0 and v3_s0 beside it, each loaded as `model.score_split`
-  loads it and read on CPU with `score_flagship.predict`. Predictions are saved in
+  loads it and run on CPU with `score_flagship.predict`. Predictions are saved in
   `data/.cache/analysis/naming/` (git-ignored) in the pass-file format.
 - Train side: a capped fold-1 train subsample, up to 10 recordings per species, round-robin across recordists
-  (seeded), every song window read in eval mode exactly as the scorer reads val; every train recording of a
-  species under 90% train top-1 in the subsample is then read as well. species_s0's ECO-train part is not read.
+  (seeded), every song window scored in eval mode exactly as the scorer scores val; every train recording of a
+  species under 90% train top-1 in the subsample is then scored as well. species_s0's ECO-train part is not scored.
 
-## Rules (fixed before the read)
+## Rules (fixed before the analysis)
 
 - A recordist is a person; every name holding "Poveda" counts as one.
 - Ranges: 95%, from 2,000 recordist-bootstrap draws (seed 0), one set of draws for every column of a population,
   so differences are paired. The ECO-train population has its own draws over its own recordists.
 - Per species: a value with a range only with at least 5 val recordings and at least 2 recordists; one recordist
   gives a point only, flagged; under 5 recordings gives no per-species value (the species still counts in bins).
-- Every relationship is read on all val and on val without Poveda.
+- Every relationship is computed on all val and on val without Poveda.
 - A result is a **finding** only if all four hold: it is a contrast named in the plan; its range excludes zero;
   it has the same sign without Poveda; it has the same sign in the second population where one exists. Anything
   else is **description**. No single species is ever a finding.
@@ -47,7 +52,7 @@ tables: `logs/tables.md`; run logs: `logs/`.
   the recording's mean logits plus prior. ECE uses the scorer's 15 equal-width bins; the reliability table uses
   10 equal-width bins, each bin under 20 recordings merged into the next one up.
 
-## Where the plan was adjusted, before the read
+## Where the plan was adjusted, before the analysis
 
 - The bin rule "no single species is ever a finding" is applied to bin contrasts too: when either end bin holds
   one species, the contrast is description. In val, the fold-1 "8+ train recordists" bin is Tettigonia viridissima
@@ -70,7 +75,7 @@ Full tables: `logs/tables.md`. Ranges are 95% recordist-bootstrap ranges, in poi
 
 - Train side, eval mode: species_s0 names 99.9% of its 1,890-recording train subsample (203 species, up to 10 each);
   no species is under 90%. v3_s0 names 96.0%; 22 species are under 90% in the subsample and 17 stay under after
-  all their train recordings are read (2,088 read in all).
+  all their train recordings are scored (2,088 in all).
 - So species_s0's val errors are all in species it fits on train: it fits its train recordists far better than new
   ones (overfitting, or no transfer to new recordists). For v3_s0, the 17 species it misses on train too hold 3.9%
   [1.5, 6.1] of its val errors and 3.8% of val recordings.
@@ -136,7 +141,7 @@ Full tables: `logs/tables.md`. Ranges are 95% recordist-bootstrap ranges, in poi
   there) and close above it; naming_s0 is 6 to 18 points above below 0.6. v3_s0's bins scatter on both sides of
   the diagonal (-10 to +11).
 - ECE ranges lean high: resampled recordists thin out the bins, which adds error, so a point value can sit at the
-  low end of its range. Read the paired differences, not the levels.
+  low end of its range. Compare the paired differences rather than the levels.
 - Without Poveda: ECE 9.0 / 6.9 / 5.5; top-1 at 50% coverage 87.3 / 89.6 / 84.9.
 
 ## Reproduce
