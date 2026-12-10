@@ -425,6 +425,14 @@ model (10 Dec).**
   recorded as a blocker that needs an account only if it cannot be read that way. The survey ends when every source
   has, in one table under experiments/sourcing, a count on thin classes by new names or a recorded blocker. A retrain
   waits for E5's floor.
+- 10 Dec, the survey's result (experiments/sourcing/thin_class_survey.md): E5's floor is not reached under any
+  reading. Fetchable today with a licence that allows derivatives: 143 recordings by new names on 24 thin classes, 1
+  class at 20. Everything listed with a usable licence: 285 on 28, 4 at 20. Upper bound, adding no-derivatives files
+  and the DORSA and ZFMK rows: 1,011 on 104, 9 at 20. The classes that reach 20 have 85 to 94 training recordings
+  already. Blockers: Orthoptera Species File past its audioBlast rows (its API needs a project token, which is not
+  used), FonoZoo (portal out of service), the MNHN library, Macaulay and Zenodo (bot checks), the British Library
+  (audio not online), Freesound (terms and an API token). No data retrain is run.
+  Reopen if: a source on this list clears its blocker, or a new one appears, and the count reaches E5's floor.
 
 **D5. Licences: CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA are used; no-derivatives and unlicensed media are
 not (9 Dec).**
