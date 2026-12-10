@@ -58,6 +58,34 @@ Outcome per network (rules in `PLAN.md` "Rules, fixed now" and DECISIONS E5):
 | Naming | pending | pending |
 | Temperature | rejected | TB minus T0, recordist-balanced error +0.436 °C, range wholly on the worse side (E5, first pair alone) |
 
+What the temperature difference rests on (descriptions from the saved final-pass predictions, no ranges):
+
+- **A few recordings.** 28 of the 59 val recordists have one recording. Those 28 carry +0.389 of the +0.436; the 44
+  recordists with three or fewer recordings (65 recordings) carry +0.398. The five largest contributors (7 recordings)
+  carry +0.262, and without them the difference is +0.191. The 13 recordists with five or more recordings (721
+  recordings) change by +0.024 on average. Without Poveda the difference is +0.443, the same sign.
+- **The control's final pass is a low one.** On the 28 one-recording recordists T0 has the lowest error of the six
+  seed-1 temperature runs (2.952 °C; the others 3.111 to 3.521, TB 3.773). Four other recipes at the same seed, none
+  with museum data, read +0.007 to +0.214 against T0 on the main measure. TB is still above all of them (3.700 against
+  3.264 to 3.478).
+- **It appears in the last stage.** The two runs are level after the second stage (3.400 and 3.407). Over the ten
+  passes of the last stage T0 stays between 3.21 and 3.38 and TB climbs to 3.700. Pooled, TB is below T0 at 15 of the
+  18 passes.
+- **It sits where TB names the species wrong.** Recordings TB names wrong carry +0.332 of the +0.436. Recordings whose
+  top species differs between the two networks (310) go from 4.088 to 4.262 °C pooled; the other 484 do not change
+  (3.340 to 3.345). This fits the read with the true species given, where TB is not worse.
+- **Where the labels are.** 74% of the museum labels lie between 21 and 30 °C (56% of fold-1 train, 63% of val), and
+  two recordist units hold 763 of the 767. On val TB is better from 21 to 30 °C and worse below 21 and at 30 and
+  above. Predictions did not move toward the museum means of a species (correlation -0.10 over 60 species).
+- **Lamp-lit recordings.** Val species that gained lamp-lit tapes (36 species, 265 recordings) change by +0.241 at
+  species level, species that gained only other tapes (24, 247) by -0.083, species that gained none (31, 282) by
+  -0.043. The lamp group's excess rests on two species with two val recordings each (+0.061 without them), and TB does
+  not read lamp species lower, as it would if a lamp had warmed the insect above the thermometer.
+- **What cannot be told apart.** TB differs from T0 in three things at once: the 767 tapes, the 50 tier D labels left
+  out, and passes 11% longer. And no read on saved predictions separates "the control was low on a few one-recording
+  recordists" from "the tapes hurt the read through the posterior". The seed-0 pair would, and the rule fixed before
+  the run says not to train it.
+
 Descriptions to add with the results: the per-species change on fold-1 val against what each source added; N1's
 saved logits scored with species_s0's prior; lossy minus lossless on the dev set; TB minus T0 on val species that
 gained lamp-lit recordings against those that gained only other BioAcoustica recordings.
