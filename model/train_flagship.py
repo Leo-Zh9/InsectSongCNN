@@ -418,6 +418,10 @@ def main(argv=None, records=None):
     if a.eco_cache or a.extra_cache:        # v3's cache, ECO-train and the extras' train parts as one view; the
         # held parts (ECO-test as "eco_test", the inat dev part as "inat_dev") are in the view and never drawn
         cache = fe.Joint(cache, a.eco_cache, with_eco=bool(a.eco_cache), extras=a.extra_cache)
+        clash = sorted(set(records) & set(cache.extra_records))
+        if clash:
+            raise SystemExit(f"refused: the extra caches carry {len(clash)} recordings that already have a record, "
+                             f"e.g. {clash[:3]}")
         records = {**records, **cache.extra_records}
     excluded = fe.read_ids(a.exclude_ids) if a.exclude_ids else []
     train_recs, left = fe.train_recordings(cache, a.task, excluded)

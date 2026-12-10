@@ -32,6 +32,8 @@ species from other sources, each source in its own cache folder. The contract of
     lossless       1 for a lossless file (wav, flac), 0 for a lossy one (mp3, m4a)
     temperature_c  optional column; the air temperature in degrees C, or blank
   A records file with an eco_part column is refused: an ECOSoundSet cache is never an extra cache.
+- No recording id of the fold-1 split file (train, val, test or dropped) and no ECOSoundSet recording id may
+  appear in an extra cache: such a folder is refused whole (reserved_ids).
 - NAME is lower case ([a-z][a-z0-9_]*), not "v3" or "eco". Only the cache named "inat" may hold a dev part; it
   becomes the part "inat_dev" of the joint view. A dev row in any other cache stops the run.
 Only the part "train" is ever drawn (train_recordings, check_train). Naming runs draw every train recording of
@@ -62,6 +64,7 @@ V3 = paths.CACHE / "flagship" / "v3_s0" / "last.pt"
 ECO = paths.CACHE / "eco"
 ECO_CACHE = ECO / "v3"
 ECO_RECORDS = ECO / "records.csv"
+SPLIT = ROOT / "data" / "splits" / "exp1_fold1.csv"
 PASSES = 3
 LR_SCALE = 0.3
 STAGE = 3
@@ -104,6 +107,18 @@ def extra_records(root, name):
     return out
 
 
+def reserved_ids():
+    """Recording ids no extra cache may carry: every id of the fold-1 split file, whatever its split (train, val,
+    test, dropped), and every id of the ECOSoundSet records, whatever its part. Only the id column is used. The
+    ECOSoundSet records are skipped when the data root holds none."""
+    with open(SPLIT, newline="", encoding="utf-8") as f:
+        ids = {r["recording_id"] for r in csv.DictReader(f)}
+    if Path(ECO_RECORDS).exists():
+        with open(ECO_RECORDS, newline="", encoding="utf-8") as f:
+            ids |= {r["recording_id"] for r in csv.DictReader(f)}
+    return ids
+
+
 class Joint:
     """v3's cache, the ECO cache and any extra caches seen as one: global row = v3 row, then each added cache's
     rows after the ones before it (ECO first, then the extras in the order given). Parts: v3 train and val keep
@@ -127,11 +142,16 @@ class Joint:
         if with_eco:
             self.eco = eco if isinstance(eco, Cache) else Cache(eco)
             self._add("eco", self.eco, "eco_test")
+        reserved = reserved_ids() if extras else set()
         for name, root in extras:
             if not EXTRA_NAME.match(name) or name in RESERVED_NAMES or name in self.offset:
                 raise SystemExit(f"extra cache name {name!r}: lower case, unique, and not one of {RESERVED_NAMES}")
             b = root if isinstance(root, Cache) else Cache(root)
             recs = extra_records(b.root, name)
+            taken = sorted(set(recs) & reserved)
+            if taken:
+                raise SystemExit(f"refused: extra cache {name} carries {len(taken)} recording ids of the fold-1 "
+                                 f"split file or of ECOSoundSet, e.g. {taken[:3]}")
             if set(recs) != set(b.part):
                 raise SystemExit(f"extra cache {name}: records.csv and index.csv list different recordings")
             wrong = sorted(k for k, r in recs.items() if (r["part"] == "train") != (b.part[k] == "train"))
