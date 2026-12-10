@@ -237,11 +237,14 @@ def test_prior_and_pass_length_come_from_exactly_the_training_rows(caches, tmp_p
 
 
 @pytest.mark.parametrize("task", ["both", "temperature"])
-def test_temperature_tasks_draw_only_labelled_lossless_extras(caches, tmp_path, task):
-    got, info = loaders(argv(caches, tmp_path / "r", task=task, eco=False))
-    want = ["BA1", "XC1", "XC2", "XC3", "XC5"]                  # BA2 has no temperature, BA3 is lossy, inat has none
+def test_temperature_tasks_draw_only_labelled_lossless_extras(caches, tmp_path, task, capsys):
+    got, info = loaders(argv(caches, tmp_path / "r", task=task, eco=False, extras=("bio",)))
+    want = ["BA1", "XC1", "XC2", "XC3", "XC5"]                  # BA2 has no temperature, BA3 is lossy
     assert all(sampler.recs == want for _, sampler in got.values())
-    assert info["train_recordings"] == 5 and info["left_out"] == {"no_temperature": 3, "lossy": 1}
+    assert info["train_recordings"] == 5 and info["left_out"] == {"no_temperature": 1, "lossy": 1}
+    assert info["extra_counts"] == {"bio": {"used": 1, "no_temperature": 1, "lossy": 1, "excluded": 0}}
+    assert "extra cache bio: 1 recordings used, 1 left out for no temperature, 1 left out as lossy" \
+        in capsys.readouterr().out
     assert np.allclose(info["prior"], np.array([3, 1, 1]) / 5)
     assert info["train_windows"] == 17 and info["train_ids_sha"] == fe.ids_sha(want)
     rec = records()
@@ -707,3 +710,22 @@ def test_an_extra_unit_that_is_a_train_recordist_is_drawn_as_that_person(caches,
     plain, info = loaders(argv(caches, tmp_path / "p", more=["--draws", "recordist"]), rec)
     assert info["units_linked"] == {"units": 1, "recordings": 2}                   # bio's Rolfe and ECO1's Rolfe
     assert "units_linked" not in loaders(argv(caches, tmp_path / "n", extras=()), rec)[1]
+
+
+@pytest.mark.parametrize("task", ["both", "temperature"])
+def test_a_temperature_run_stops_when_an_extra_cache_gives_it_nothing(caches, tmp_path, task, capsys):
+    """No inat recording has a temperature, so a temperature run with the inat cache would train on none of it."""
+    with pytest.raises(SystemExit, match="extra cache inat contributes no recording"):
+        tf.main(argv(caches, tmp_path / "r", task=task, eco=False), records=records())
+    out = capsys.readouterr().out
+    assert "extra cache inat: 0 recordings used, 2 left out for no temperature, 0 left out as lossy" in out
+    assert "extra cache bio: 1 recordings used" in out and not (tmp_path / "r" / "run.json").exists()
+    ids = tmp_path / "ids.txt"
+    ids.write_text("BA1\n")                                         # bio's only labelled lossless recording
+    with pytest.raises(SystemExit, match="extra cache bio contributes no recording"):
+        tf.main(argv(caches, tmp_path / "x", task=task, eco=False, extras=("bio",),
+                     more=["--exclude-ids", str(ids)]), records=records())
+    _, info = loaders(argv(caches, tmp_path / "n"))                  # a naming run takes every train recording
+    assert info["extra_counts"] == {"inat": {"used": 2, "no_temperature": 0, "lossy": 0, "excluded": 0},
+                                    "bio": {"used": 3, "no_temperature": 0, "lossy": 0, "excluded": 0}}
+    assert "extra_counts" not in loaders(argv(caches, tmp_path / "p", extras=()))[1]

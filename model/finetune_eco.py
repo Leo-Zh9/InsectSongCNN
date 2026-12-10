@@ -42,7 +42,8 @@ species from other sources, each source in its own cache folder. The contract of
   becomes the part "inat_dev" of the joint view. A dev row in any other cache stops the run.
 Only the part "train" is ever drawn (train_recordings, check_train). Naming runs draw every train recording of
 an extra cache; runs that train the temperature head (task both or temperature) draw only its lossless
-recordings with a temperature.
+recordings with a temperature, and stop when an extra cache has none. The trainer prints each extra cache's
+counts (used, left out for no temperature, left out as lossy, excluded) and saves them in run.json.
 """
 import argparse
 import copy
@@ -232,19 +233,29 @@ def read_ids(path):
 def train_recordings(cache, task="naming", exclude=()):
     """(the recordings a run draws from, sorted; what was left out of the train part). Left out: the ids in
     `exclude`, and, when the task trains the temperature head, an extra cache's recordings without a temperature
-    ("no_temperature", a count) or from a lossy file ("lossy", a count). cache: a Cache or a Joint."""
+    ("no_temperature", a count) or from a lossy file ("lossy", a count). "by_cache" gives, per extra cache, its
+    train recordings used and left out for each reason. cache: a Cache or a Joint."""
     extra, exclude = getattr(cache, "extra_records", {}), set(exclude)
     out, left = [], {"excluded": [], "no_temperature": 0, "lossy": 0}
+    by = {name: {"used": 0, "no_temperature": 0, "lossy": 0, "excluded": 0}
+          for name in getattr(cache, "extra_roots", {})}
     for k in cache.recordings("train"):
         r = extra.get(k)
         if k in exclude:
             left["excluded"].append(k)
+            why = "excluded"
         elif r is not None and task in TEMPERATURE_TASKS and not math.isfinite(r["y"]):
             left["no_temperature"] += 1
+            why = "no_temperature"
         elif r is not None and task in TEMPERATURE_TASKS and not r["lossless"]:
             left["lossy"] += 1
+            why = "lossy"
         else:
             out.append(k)
+            why = "used"
+        if r is not None:
+            by[r["cache"]][why] += 1
+    left["by_cache"] = by
     return out, left
 
 
