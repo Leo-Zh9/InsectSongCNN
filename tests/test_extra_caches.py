@@ -259,10 +259,12 @@ def test_eco_stays_naming_only(caches, tmp_path):
             tf.main(argv(caches, tmp_path / task, task=task), records=records())
 
 
-def test_exclude_ids_removes_exactly_the_listed_recordings(caches, tmp_path):
+def test_exclude_ids_removes_exactly_the_listed_recordings(caches, tmp_path, capsys):
     ids = tmp_path / "ids.txt"
     ids.write_text("# not measurements\nXC5\nBA1\nXC4\nZZ9\n")       # a val id and an unknown id change nothing
     got, info = loaders(argv(caches, tmp_path / "r", more=["--exclude-ids", str(ids)]))
+    assert "exclusion list: 4 ids, 2 left out of training, 2 ignored (not training recordings)" \
+        in capsys.readouterr().out
     want = [k for k in TRAIN_ALL if k not in ("XC5", "BA1")]
     assert all(sampler.recs == want for _, sampler in got.values())
     assert info["excluded"]["removed"] == ["BA1", "XC5"] and info["excluded"]["listed"] == 4
@@ -813,3 +815,34 @@ def test_correct_needs_finite_logits_and_ranks_as_argmax():
            "species": np.array(list("abcd"))[true]}
     assert list(got) == list(tf.correct(arr))                           # the trainer's own val scorer
     assert list(sd.correct(logits, np.array([0.0, 0.5, 0.0, 0.0]), true)) == [False, True, False, True]
+
+
+# ---------- smaller guards ----------
+
+@pytest.mark.parametrize("value", ["55", "-3", "50.1", "-0.5", "nan", "inf"])
+def test_an_implausible_temperature_in_an_extra_cache_is_refused(caches, tmp_path, value):
+    root = extra_cache(tmp_path / "bio", BIO, 3, BA1={"temperature_c": value})
+    with pytest.raises(SystemExit, match="extra cache bio: BA1 has the temperature"):
+        fe.Joint(caches["v3"], with_eco=False, extras=[("bio", root)])
+
+
+def test_temperatures_from_0_to_50_are_taken(caches, tmp_path):
+    for n, value in enumerate(("0", "50", "22.5", " 31 ", "")):
+        root = extra_cache(tmp_path / f"bio{n}", BIO, 3, BA1={"temperature_c": value})
+        y = fe.Joint(caches["v3"], with_eco=False, extras=[("bio", root)]).extra_records["BA1"]["y"]
+        assert math.isnan(y) if not value else y == float(value)
+
+
+def test_the_code_hash_covers_the_view_and_the_data_paths(tmp_path, monkeypatch):
+    assert {"model/finetune_eco.py", "model/paths.py"} <= set(tf.CODE)
+    for name in tf.CODE:
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_bytes((ROOT / name).read_bytes())
+    monkeypatch.setattr(tf, "ROOT", tmp_path)
+    before = tf.code_sha()
+    for name in ("model/finetune_eco.py", "model/paths.py"):
+        with open(tmp_path / name, "a") as f:
+            f.write("# changed\n")
+        after = tf.code_sha()
+        assert after != before
+        before = after

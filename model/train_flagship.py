@@ -37,7 +37,11 @@ drawn recording has a label and the losses are unchanged. Species list, families
 fold-1 train alone.
 --exclude-ids FILE (one recording id per line) drops the listed recordings from training: they are not drawn,
 and the prior, the pass length, the BatchNorm windows and the species bases are computed without them. The
-species list is fold-1 train's own; a list that would empty a species stops the run. Val is not touched.
+species list is fold-1 train's own; a list that would empty a species stops the run. Val is not touched. Listed
+ids that are not training recordings change nothing and are counted in the start-up line. A base moves mostly
+where a species loses labels of its own; the other species of the same families move only through the family
+mean (on experiments/temp_labels/tier_d_train_ids.txt: 194 of 203 bases move, by 0.90 C at most for the 26
+species that lose a label and by 0.034 C at most for the rest).
 The prior and the pass length are always computed from exactly the recordings the run draws from.
 
 Options for the training-method investigation (experiments/train_method; all off by default, so a run with none
@@ -102,7 +106,8 @@ from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches,
 from model.train import species_table
 
 ROOT = Path(__file__).resolve().parents[1]
-CODE = ("model/flagship.py", "model/train_flagship.py", "model/cnn.py", "model/thermal.py", "model/stretch.py")
+CODE = ("model/flagship.py", "model/train_flagship.py", "model/cnn.py", "model/thermal.py", "model/stretch.py",
+        "model/finetune_eco.py", "model/paths.py")
 PASSES = (4, 4, 10)
 BATCH_GROUPS = 8
 LR_RESNET, LR_REST, WD = 1e-4, 1e-3, 1e-4
@@ -442,7 +447,8 @@ def main(argv=None, records=None):
     if val_recs != v3_val:
         raise SystemExit("the val part must be fold-1 val alone")
     if excluded:
-        print(f"exclusion list: {len(excluded)} ids, {len(left['excluded'])} left out of training", flush=True)
+        print(f"exclusion list: {len(excluded)} ids, {len(left['excluded'])} left out of training, "
+              f"{len(excluded) - len(left['excluded'])} ignored (not training recordings)", flush=True)
         if not left["excluded"]:
             raise SystemExit(f"{a.exclude_ids} names no training recording")
     y = {k: float(records[k]["y"]) for k in train_recs + val_recs}
