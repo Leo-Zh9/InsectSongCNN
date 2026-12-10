@@ -25,8 +25,15 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 **E3. A difference counts only with a recordist bootstrap range that excludes zero, the same sign without Poveda,
 and the same sign in a second population or seed (9 Dec).**
 - Given up: acting on single-seed point gains. Most results so far are therefore "description".
-- Why: the gap between two seeds of the same recipe is about 0.21 °C for temperature and about 2.9 points for
-  naming, which is larger than most effects tested.
+- Why: the gap between two seeds of the same recipe is about 0.21 °C for temperature, which is larger than most
+  effects tested. For naming, one seed pair's range is about 10 points wide on the main measure (next line).
+- Naming gap, measured (9 Dec, experiments/expand_data/seed_gap_naming.json): C1, the species recipe at seed 1, minus
+  species_s0 on fold-1 val (794 recordings, paired recordist bootstrap, 2,000 draws). Species-balanced top-1 -0.4
+  points (60.4 against 60.7, range -4.2 to +6.0); pooled -0.5 (69.9 against 70.4, range -3.0 to +4.0);
+  recordist-balanced +1.5 (72.0 against 70.5, range -7.0 to +9.6). This replaces the preliminary 2.9 points, which
+  came from the naming of two joint networks. One seed pair gives one difference and its bootstrap range, not a
+  spread of seed gaps. Top-5 differs by +1.8 points (86.0 against 84.3, range +0.8 to +4.0): two seeds of one recipe
+  can give a range that excludes zero, which is what the second-seed condition is for.
 - Reopen if: seed gaps are measured more tightly with more seeds.
 
 **E4. Unsuccessful experiments are not read as limits of the data (9 Dec).**
@@ -60,8 +67,11 @@ and the same sign in a second population or seed (9 Dec).**
   coverage (more recordists, phone recordings, thermometer labels for more species) can be real and still not show
   there. The dev conditions ask for the gain on observers outside xeno-canto, on lossless files, and with the class
   counts held fixed, so a codec, source or class-count cue cannot meet them.
-- The 2.5-point spread is a rough figure, close to E3's preliminary naming seed gap of about 2.9 points; the rates
-  are restated once the seed-1 control gives a measured gap.
+- The 2.5-point spread is a rough figure, taken when E3's naming seed gap was a preliminary 2.9 points. The seed-1
+  control has since given a measured pair (E3): C1 minus species_s0 is -0.4 points species-balanced top-1 (range -4.2
+  to +6.0). One seed pair gives one difference and its bootstrap range, not a spread between run pairs, so the rates
+  above cannot be derived from it. They stay estimates from the 2.5-point figure, which this one difference neither
+  confirms nor replaces.
 - Reopen if: more seeds tighten the spread these error rates rest on (E3); or a recordist-disjoint set with thermometer
   labels gives temperature a second dev set.
 
@@ -143,6 +153,8 @@ and the same sign in a second population or seed (9 Dec).**
   confound does not touch the decision under E5, which is about which network is kept.
 - Reopen if: C1's val curve is still rising at its last pass; or a claim needs the data's own share separated from the
   step count.
+- C1's curve (9 Dec, the trainer's per-pass val read, pooled top-1): 70.0% at the sixth pass of the last stage, 68.3%
+  at the tenth and last. It is not rising at the end, so the first clause does not fire.
 
 **R7. The three new sources enter the naming run together (9 Dec).**
 - Chosen: one run per seed (N1 and N1b in experiments/expand_data/PLAN.md) adds about 5,500 iNaturalist recordings from
@@ -163,6 +175,21 @@ and the same sign in a second population or seed (9 Dec).**
   harder. Reopen if the expanded-data run's val predictions show low-rate recordings scoring lower.
 - Given up: whatever each would add on top of the new data. Why for all three: the data is read alone, against a control
   per seed, before anything is stacked on it. D9 still holds for any draw that is added later (tempered versions only).
+
+**R9. Runs are launched with the loader's worker status check at 0.2 s; the arithmetic is left as it is (9 Dec).**
+- Chosen: the expanded-data runs start the trainer with torch's worker status check interval
+  (`torch.utils.data._utils.MP_STATUS_CHECK_INTERVAL`) set to 0.2 s in place of the default 5 s. The launch line sets
+  it before the trainer is imported; no trainer file changes. C1 and every earlier run were launched without it.
+- Measured: with the default, the data loaders' wait for their workers to shut down cost about 86 s per pass. On a
+  3-batch check the loss was the same to the last digit with and without the setting, so it changes no batch and no
+  arithmetic. In the split of a training step, 96% is the forward pass, the backward pass and the optimiser on the
+  GPU: the loader is not a bottleneck.
+- Given up: mixed precision and every other change to the arithmetic. They act on the 96%, and they change results.
+- Why: a run of this phase is read against a control trained on the present arithmetic (species_s0, C1, T0, v3_s0). A
+  setting that leaves every batch and every number alone keeps those pairs valid; a change to the arithmetic would
+  need its controls trained again.
+- Reopen if: a new control pair is trained anyway, so that a change to the arithmetic lands on both sides; or the
+  loader becomes a measurable share of a step.
 
 ## Data
 
@@ -255,6 +282,9 @@ weight is tested, not assumed (9 Dec).**
   decision-time prior (R5). The cap bounds that, and it is one of the checks against a class-count cue being read as a
   gain.
 - Reopen if: cap sensitivity is measured; or the class list grows (D7).
+- Applied (9 Dec, D33): the cap is counted when the cache is built, over recordings with a song window. 4,060 selected
+  recordings fall over it and 9 species reach 200. The estimate of 8,000 above was made on the downloads, before the
+  screen removed 5,218 files.
 
 **D11. A second dev set: held-out iNaturalist observers (9 Dec).**
 - Chosen: 15% of iNaturalist observer units, picked by a seeded hash after accounts are linked (D12), at most 30 files
@@ -268,6 +298,9 @@ weight is tested, not assumed (9 Dec).**
   gain and cannot raise fold-1 val.
 - Reopen if: a dev recording is found to share a linked unit or a fingerprint match with a training recording; or a
   recordist-disjoint set with thermometer labels becomes available.
+- As drawn (9 Dec; D29, D33): 454 of the 3,039 units that could be drawn were drawn. The dev part is 1,048 selected
+  files on 52 species from 451 units; after the limit of 30 it is 452 recordings from 211 units, 144 of them lossless.
+  The figures above (about 890 files on 90 species, about a fifth lossless) were estimates made on the listing.
 
 **D12. Leak rules for sources where the uploader is a login (9 Dec).**
 - Chosen (full rules: experiments/expand_data/PLAN.md). The held set is fold-1 val and test plus ECO-test; ECO-test
@@ -294,6 +327,10 @@ weight is tested, not assumed (9 Dec).**
   so false hits cannot empty the largest accounts (1,033, 495 and 370 files).
 - Reopen if: a source provides verified identities for its logins; or the lone hits or the home-range table in
   experiments/expand_data/leak_report.json show a held recordist these rules left in.
+- Changed since (9 Dec): what the two-hits clause needs (D21), the country fallback of the same-outing rule (D22),
+  removal and links (D23), the name rule (D27), a file-level margin (D28), what keeps an account out of dev (D29), what
+  links two accounts (D30). The counts in this entry were taken on the listings; the counts of the screen as run are in
+  D13 and in the entries named here.
 
 **D13. If the fingerprint's recall is under 99%, the screen runs at the measured recall and the expected missed copies
 are reported (9 Dec).**
@@ -313,8 +350,22 @@ are reported (9 Dec).**
 - Why: a probe of a naive fingerprint on ECO-train audio gave a median score of 0.81 for mp3 at 64k and 0.95 or more for
   the other encodings, so 99% recall on every encoding is not assured. Each result of the gate has a set consequence,
   fixed before it is measured.
-- To be added here when the screen has run: r per encoding, M, E, the files and accounts removed by each rule, the lone
-  hits, the exposed set and the home-range table (leak_report.json).
+- Measured (9 Dec; experiments/expand_data/fingerprint_gate.json, leak_report.json), with the fingerprint of D18:
+  - Recall on the held-back half: 150 of 150 for mp3 at 64k, for aac at 48k and for the copy 6 dB quieter and trimmed
+    by 11.7 s; 149 of 150 for the copy at 22.05 kHz trimmed by 3.3 s. r is 0.9933, so the screen runs as designed. One
+    recording in 150 decides which side of 0.99 r falls on. The threshold is 0.0825, which flags 29 of 2,952 ECO-train
+    recordings (0.98%).
+  - 95 new files hit a held recording: 9 confirmed copies and 86 lone hits (63 iNaturalist, 12 BioAcoustica, 11
+    xeno-canto), 53 of which no other rule removes. M is 2 and E is 0.02 copies.
+  - The 2% ceiling did not fire. It looks at sources complete on disk (D31), which is iNaturalist alone: lone hits that
+    no other rule removes are 0.28% of its files. The threshold stays at 0.0825 and the widened same-outing rule is not
+    applied against every held recording.
+  - Whole accounts removed: 42 on a same-outing hit (2,215 files), 4 on a confirmed copy (48 files), 11 on an uncleared
+    home range (306 files). The home-range table has 18 pairs of an account and a held recordist; 3 are cleared by a
+    shared date 46, 744 and 988 km apart.
+  - Exposed set: 1,576 accounts with no user name hold 2,816 selected files, 2,307 train and 439 dev on val species.
+  - Held recordings with no fingerprint (no whole 5 s window, or no shard): 61 val, 26 test, 127 ECO-test. Only the name
+    and same-outing rules cover them. Longer than 60 s: 235 val, 886 test, 32 ECO-test.
 - Reopen if: a missed copy of a held recording is found in the training set; or a fingerprint reaches 99% recall on
   every encoding.
 
@@ -363,8 +414,299 @@ weight (9 Dec).**
 - The runs of this phase do not include D8's reduced-weight test of lamp-heated recordings, nor ECO air temperatures for
   the temperature network.
 - Reopen if: the lamp read shows the species that gained lamp-lit rows doing worse; or D8's test is run.
+- As built (9 Dec, D32): 767 thermometer recordings on 106 species are in the cache, from 6 new recordist units, two of
+  which hold 763; 235 are lamp-lit, 339 in sun and 419 caged. The figures above were estimates made on the listing.
+
+**D18. The fingerprint is the sign of the time-and-band double difference of dB band energy (9 Dec).**
+- Chosen: band energy in dB (44 bands of 344.5 Hz from 1,034 to 16,193 Hz, frames of 46.5 ms every 23.3 ms), differenced
+  in time and then across neighbouring bands, with only the sign kept. A pair's score is the largest normalised
+  cross-correlation over the lags where the two overlap by 4 s or more. A pair matches at 0.0825 or more. Design,
+  settings search and limits: experiments/expand_data/FINGERPRINT.md.
+- Given up: the form the plan named, band energy minus each band's median. With signs, only bit-identical audio scores
+  0.99 or more (re-encoded copies score 0.23 to 0.94), so the plan's found-copy rule at 0.99 finds exact duplicates
+  only. Scores just above the threshold are what a very regular song gives: 18 of the 29 ECO-train flags are Gryllus
+  campestris against Gryllus campestris at 0.08 to 0.12.
+- Why: under the planned form, unrelated recordings of a regular song score 0.89 to 0.98, because the song's rhythm
+  dominates the score, and its best setting on half A reached a lowest per-encoding recall of 0.887. Signs of
+  differences keep the fine grain of one recording and drop the rhythm: unrelated pairs fall to a median of 0.035 and
+  the lowest recall on half A rises to 0.993. Gain, a tilted frequency response and a steady hum drop out of the double
+  difference.
+- Not seen by it: anything past the first 60 s, a shared part under 4 s, a copy that lost the band its song is in, and a
+  copy at another tape speed. The last was not measured; 55 of 175 tapes of a train recordist (D14) matched that
+  recordist's own training recordings at 0.08 to 0.84, median 0.43, which is lower than re-encoded copies score.
+- Reopen if: a copy is found that scores under the threshold; or the screen has to see past 60 s.
+
+**D19. Files whose description says the audio was altered are left out (9 Dec).**
+- Chosen: an iNaturalist file whose description mentions a bat detector, heterodyne or time expansion is removed before
+  the leak rules look at it: 136 files, 91 of them by this rule first.
+- Given up: those recordings, including any that name the device and are plain recordings all the same. The flag is read
+  from text; no file was checked.
+- Why: a heterodyned or time-expanded file does not hold the song at the frequencies and tempo the animal produced, and
+  the networks' input takes both as recorded. The xeno-canto pool already leaves out time-expanded and altered
+  recordings (data/select_xc_subset.py).
+- Reopen if: the altered files are converted back to real time and frequency; or the flag is shown to catch mostly plain
+  recordings.
+
+**D20. Museum tapes train from a 60 s span chosen to avoid speech, and flagged windows are dropped; the iNaturalist drop
+list is not applied (9 Dec).**
+- Chosen (experiments/expand_data/SPEECH.md): a speech flag per 5 s window, computed from the audio in the 300 to 1000
+  Hz band (voiced frames with a pitch of 70 to 300 Hz that rise 6 dB above the window's quiet level). For every
+  BioAcoustica tape one 60 s span on the 5 s grid is chosen: the earliest with no flagged window, else the one with the
+  fewest. The shards are prepared from that span. A per-window drop list then keeps the flagged song windows of the span
+  out of the cache: 540 windows of the 981 tapes used, and 6 further tapes whose every song window is flagged.
+- Not applied: the iNaturalist drop list is written and not used. Of 60 flagged iNaturalist windows labelled by eye, 2
+  held speech, 50 did not and 8 were unsure (precision 0.04). The list would remove 2,133 song windows and leave 436
+  recordings with none. xeno-canto has no flag pass, because that source has no local audio.
+- Given up: the first minute of 837 tapes (the span starts 5 to 215 s in, median 35 s); 36 tapes that had a song window
+  in their first 60 s and have none in the span; and song windows the flag takes for speech (of 48 labelled flagged
+  windows inside spans, 42 were speech, 4 were not and 2 were unsure: precision 0.91). Speech the flag does not see
+  stays in: a tail under about 0.2 s at a window edge, and whispered speech (none seen).
+- Why: most museum tapes open with a spoken announcement of the species, the place and the thermometer reading. In 30
+  tapes checked, the first song window was clear speech in 20, and 915 of 975 museum tapes have a flagged window in
+  their first 60 s (51% of those windows). Speech must not reach either network, and this speech says the labels. On the
+  held-back half of the labelled tape windows the flag found 31 of 31 speech windows, with no false flag among 106 other
+  BioAcoustica windows.
+- Consequence: a tape whose span does not start the tape has two fingerprints, of its first 60 s and of its span, and a
+  hit on either counts (837 tapes). The span fingerprints found 3 pairs against training recordings that the
+  first-minute ones had not, and none against the held set.
+- Reopen if: speech is found in a cached window; or a flag with usable precision on phone recordings exists, which would
+  let the iNaturalist list be applied.
+
+**D21. Two fingerprint hits confirm a copy only when they are against two different held recordings; xeno-canto accounts
+that are training recordists are exempt (9 Dec).**
+- Chosen: D12's second clause (two fingerprint hits against one held recordist) now needs two files of one account that
+  match two different recordings of that held recordist. An xeno-canto account whose recordist field is, to the letter,
+  a fold-1 train or ECO-train recordist is never confirmed by this clause (12 accounts). The other clause, agreement in
+  date or place, is unchanged and applies to every account.
+- Given up: an account whose several files all match one held recording is not removed whole; its matching files go by
+  the fingerprint rule. Four accounts are in that state (2, 2, 4 and 6 files, each group against one held recording,
+  scores 0.08 to 0.10).
+- Why: several files that match one held recording at floor-level scores are what a very regular song gives (D18), and
+  they are one piece of evidence counted several times. Read as any two files, the clause had removed 560 of 590 rows of
+  one training recordist on four floor-level scores against one held recording. A training recordist on xeno-canto is
+  known by name and, by the split, is not a held recordist, so the clause has nothing to find there.
+- As run: the clause removes 2 accounts. One is out on two hits at 0.08 and 0.10 against two held recordings; those are
+  the 2 confirmed copies that the name and same-outing rules had not caught (M in D13). No account was saved by the
+  exemption alone in this run.
+- Reopen if: a held recordist's account is found whose files match one held recording only.
+
+**D22. Where a held recording has no coordinates, the same-outing rule falls back to the country (9 Dec).**
+- Chosen: with coordinates on both sides the same-outing rule uses the distance. Where either side has none, the same
+  country, or a country that is not known, counts as near: on the same date, or within 3 days of a held recording longer
+  than 60 s. The account goes, as on any same-outing hit.
+- Given up: 30 accounts with 1,610 files are hit only through the country, and no other rule removes 1,305 of those
+  files (313, 263, 177 and 177 in the four largest accounts). The rule cannot tell a held recordist from someone who
+  recorded the same species in the same country on the same day.
+- Why: 602 of the 625 ECO-test recordings have no coordinates, and so do 87 test and 16 val recordings. Without the
+  fallback the same-outing rule would not see them, and 127 ECO-test recordings also have no fingerprint, which would
+  leave the name rule alone for those.
+- Reopen if: coordinates are obtained for the held recordings that lack them.
+
+**D23. Removal is not passed along a link between accounts (9 Dec).**
+- Chosen: a leak rule removes the account it hits. An account that only shares a recordist unit with a removed account
+  keeps its files.
+- Given up, the named residual: 24 selected accounts share a unit with a removed account. They hold 661 selected files
+  (622 iNaturalist, 39 xeno-canto; the two largest 284 and 133). If a removed account was a held recordist's, a linked
+  account may be the same person, or someone who recorded beside them.
+- Why: a link says two accounts are drawn and scored as one recordist unit, and it is made on a shared outing, a copy or
+  a name; 178 of the 278 linking pairs are shared outings between two accounts. A removal says a leak rule has evidence
+  against that account. Passing removal along would remove accounts no rule has evidence against, and units chain. Each
+  linked account was still screened by every rule on its own files.
+- Reopen if: one of the 24 accounts is shown to be a held recordist; or the residual grows on a rerun.
+
+**D24. The same audio twice among the new files: a species conflict removes every copy, otherwise one copy stays (9
+Dec).**
+- Chosen: byte-identical files (same sha256 and size) that are filed under two species are all removed: 184 files (182
+  iNaturalist, 2 BioAcoustica; 89 groups span species). Of byte-identical files of one species the lowest id stays: 165
+  removed (158 iNaturalist, 7 BioAcoustica). Of two selected files of different accounts that match by fingerprint, on
+  the evidence a link needs (D30), the lowest id stays: 22 files removed (15 iNaturalist, 7 xeno-canto).
+- Given up: the 184 conflict files, some of which carry the right species; and, for a fingerprint copy, any choice of
+  the better of the two files.
+- Why: one clip under two species gives the network one input with two answers, and nothing in the files says which is
+  right. A second copy of a kept file adds no recording, counts twice toward the cap (D33), and across the two parts
+  would put a dev recording in training.
+- Reopen if: the species of the conflict groups is settled from the observations themselves.
+
+**D25. Source species names are mapped to the class list through the GBIF backbone, synonyms and spelling variants
+included (9 Dec).**
+- Chosen: the 203 class names were matched to the GBIF backbone (203 keys, no clashes). iNaturalist rows are matched by
+  the backbone species key GBIF already carries (all 14,796 class rows). BioAcoustica names are matched by name: 1,424
+  rows exactly, 122 through a GBIF synonym, 42 through a fuzzy match (spelling variants) and 2 through an accepted name.
+  The source name and the kind of match stay in the manifest (experiments/sourcing/DOWNLOADS.md).
+- Given up: a check of each mapping against the literature. Four synonym mappings merge names that some authors keep
+  apart: Ephippiger cunii and E. cruciger to E. diurnus, Omocestus kaestneri to O. viridulus, Polionemobius mikado to P.
+  taprobanense, Bicolorana kuntzeni to B. kraussi. 13 selected tapes come in through them (11 Ephippiger, 2 Omocestus).
+  6 selected tapes carry an uncertain identification in the source name.
+- Why: the museum tapes carry the names of their time. Without synonyms and spelling variants 164 class-species rows
+  would not map, 97 of them selected (for example Metrioptera bicolor for Bicolorana bicolor, Conocephalus discolor for
+  C. fuscus, Steropleurus catalaunicus for Sorapagus catalaunicus).
+- Reopen if: a merged name is split in the class list (D7); or a merged species does worse after the addition in the
+  per-species read.
+
+**D26. The 260 deferred BioAcoustica files are not fetched (9 Dec).**
+- Chosen: 260 listed files stay unfetched (20.69 GB; the first pass took every class-species recording with a
+  thermometer reading, then the smallest of the rest). 178 of them have a thermometer reading on a species outside the
+  203 classes, and 82 are on a class species with no reading.
+- Given up: at most 82 recordings for the naming network.
+- Why: the class list stays at 203 (D7), so the 178 can train neither network. The 82 have no thermometer reading, so
+  they would add naming recordings only, from the same few tape recordists.
+- Consequence: the 82 count as class-species rows still to arrive, so BioAcoustica is never complete on disk and the
+  ceiling on lone fingerprint hits does not look at it (D31). One BioAcoustica file is removed by a lone hit and no
+  other rule.
+- Reopen if: the class list grows (D7); or the per-species read shows the tape recordists carrying a naming gain. To
+  fetch: `uv run --offline python -I data/fetch_bioacoustica.py download floor=70` (DOWNLOADS.md).
+
+**D27. The name rule also reads a given name plus surname initials, reads Cyrillic and Greek names in Latin letters, and
+takes a held person as every name of their group (9 Dec).**
+- Chosen, three additions to the name rule of D12:
+  - A login or name that is a held recordist's given name followed by letters that start with the initial of one of
+    their surnames (at most four letters, or the beginning of that surname) is a match when a second fact supports it:
+    a file of the account lies in a country where that recordist has held rows, or a country is not known, or a file of
+    the account matches a recording of the project by fingerprint. The whole account is then out.
+  - Cyrillic and Greek names are written in Latin letters by one fixed table before any comparison.
+  - The held names are rebuilt from the person groups of create_splits.people: every spelling and joint credit of a held
+    person is held, including those that only dropped rows carry.
+- As run: the name rule removes 489 iNaturalist files (247 on an exact match, 242 on a possible one), 140 BioAcoustica
+  and 2 xeno-canto; 43 of these matches are to an ECO-test name. 15 accounts with 232 files match by given name and
+  initial and are out, 12 of them also by another reading of the name. 3 accounts match this way and are kept, having no
+  file in a country where the recordist has held rows. 60 accounts have a Cyrillic or Greek name that is read in Latin
+  letters.
+- Stated limit: a name in any other script gives the rule nothing to compare. That is 17 accounts, 14 of them with
+  selected files. Their logins are still compared.
+- Given up: the 3 accounts (9 files) that only this clause removes, if they are other people; and a held recordist under
+  a given name and initial with no supporting fact, who stays in.
+- Why: a login often shortens a name this way, and the earlier readings did not see it: accounts whose login is a held
+  recordist's given name plus surname initials were found by this clause alone. A given name and one letter is weak
+  evidence, so a second fact decides. A person's other spellings and joint credits are the same person (D2).
+- Reopen if: a held recordist is found under a login or a script the rule cannot read.
+
+**D28. A file close to a held recording in species, time and place is removed on its own (9 Dec).**
+- Chosen: a file of the same species within 3 days and 30 km of any held recording is removed. Where a place is missing
+  on either side, the test is the same species within 1 day in the same country. Only the file goes. The same-outing
+  rule, which removes the account, stays narrower: the same date within 5 km, and 3 days and 30 km only against held
+  recordings longer than 60 s.
+- Given up: 17 files (14 iNaturalist, 3 xeno-canto), 6 of which no other rule removes.
+- Why: the same-outing rule is exact on the date. A recording made a day or two later at the same site, by the held
+  recordist under a login or by a companion, would pass it and could hold the same animals on the same equipment. That
+  is too little to remove an account and enough not to train on the file.
+- Reopen if: a file kept just outside the margin is shown to be a held recordist's.
+
+**D29. An iNaturalist account with any tie to a training recordist or to a held recording is not a dev account (9
+Dec).**
+- Chosen: an account stays out of the dev part, without being linked to anyone, when its login or name loosely matches a
+  training recordist's (any reading of the name rule, D27's included: 88 accounts); when one of its files shares a date
+  and a place (5 km) with a training recording of any species (13); when two or more of its files match training
+  recordings by fingerprint, whatever their date and place (37); or when one of its files has a lone fingerprint hit
+  against a held recording (60). As before, an account listed as a recordist of records.csv (45) or with a same-species
+  shared outing with a training recording (19) is not dev either. After the draw, a dev unit that shares a date and a
+  place with a selected training file moves to training (4 units), and a dev file that matches a training file of
+  another unit is removed (10 files).
+- Given up: the dev part shrank from 1,664 to 1,048 selected files and from 60 to 52 species. 13 accounts that the draw
+  had picked train instead, with 621 selected files; one of them, with 447, would have been 27% of the dev part.
+- Why: weak evidence is not enough to name an account as a training recordist, because a wrong link merges two people
+  (D30), but it is enough not to measure on that account. The dev part carries the "kept" outcome (E5), and a training
+  recordist under a login in it would turn the read into accuracy on a known recordist.
+- Reopen if: D11's clause fires; or the dev part proves too small to give a range that excludes zero for a real gain.
+
+**D30. A fingerprint pair links two accounts, or names an account as a training recordist, only at a score of 0.30 or
+when date and place both agree (9 Dec).**
+- Chosen: a link between two new accounts, and the naming of a new account as an existing training recordist, need a
+  fingerprint score of 0.30 or more, or a pair that agrees in date (3 days) and in place (30 km). Against the held set
+  the rule stays looser on purpose: agreement in date or in place confirms a copy (D12, D21), because there the cautious
+  direction is removal.
+- Given up: 31 pairs at the threshold that agree in date or in place only are not links (15 against training recordings,
+  16 between new accounts). If such a pair is a real copy, two accounts of one person stay two units. Against training
+  the new file is still removed as a copy. Between two new accounts both files stay, unless one is dev and the other
+  trains: then the dev file is removed (D29).
+- Why: a link merges two people, and every file of the account is then drawn and scored as that recordist. With date or
+  place at the gate's threshold, 457 files had been put under one training recordist's name on scores of 0.08 to 0.14
+  between recordings made over 1,000 km apart. Scores that low are what a regular song gives (D18). 0.30 lies above
+  every best score of an ECO-train recording against fold-1 train except one pair at 0.61 that scores like a copy (the
+  next is 0.16), and below the 5th percentile of every re-encoding at the gate (0.44 to 0.56).
+- As run: one link was refused because it would have joined two training recordists. 16 units are existing training
+  recordists, and 3,202 units are distinct in all.
+- Reopen if: two units are shown to be one person; or copies of training recordings are found that score under 0.30 and
+  disagree in date or place.
+
+**D31. The selection is frozen: a rerun of the screen only adds rows (9 Dec).**
+- Chosen: the first selection and its removed list are kept as the base (experiments/expand_data/frozen/). A rerun takes
+  them with `--freeze` and `--freeze-removed`. Frozen rows are written back with their part, unit and priority and are
+  never removed or drawn again. Files that the earlier run screened and removed stay removed. A new row is never dev and
+  comes after the frozen rows of its source and species. A new file that would join or link to a frozen dev unit is
+  removed. The ceiling on lone fingerprint hits (D12) is computed only for sources whose files are all on disk. If a
+  leak rule now hits a frozen row, the must-be-zero checks stop the run.
+- Given up: a late file cannot change an earlier decision even where it is evidence. It cannot link two frozen units or
+  move a frozen dev unit to training; it is removed. Files that arrive late never join the dev part.
+- Why: files arrive over time (950 of the 2,035 xeno-canto rows were on disk when the selection was frozen), and caches
+  and runs are built on the selection as it stands. Unfrozen, one chance-level pair from a late xeno-canto file could
+  have moved a whole dev unit into training and changed the priority of thousands of rows, so that a cache already built
+  no longer matched the selection.
+- Reopen if: a frozen row is hit by a leak rule; or a new source needs dev observers of its own.
+
+**D32. BioAcoustica thermometer fields: what is read and what is refused (9 Dec).**
+- Chosen: a reading is taken only when its unit is degrees Celsius and it lies between 0 and 50; any other unit or value
+  gives no label. The label is the mean of the start and end readings (D17), or the one reading given. A start and an
+  end more than 5 °C apart give no label. A recording is lamp-lit when the light field names a lamp or a bulb (not a
+  street lamp) or is a bare wattage, or when the thermometer note or the biotic-factors field names a lamp. Sun is read
+  from the light field and cage from the substrate field.
+- As run, on the 1,024 selected tapes: 808 have a label (806 means, 2 single readings), 2 are refused for a start and
+  end too far apart, none for unit or range. Lamp-lit 257 (5 of them through the biotic-factors field alone), sun 353,
+  caged 463. In the cache: 767 recordings with a label on 106 species, 11 to 37 °C.
+- Given up: the 2 recordings whose readings differ by more than 5 °C.
+- Why: no one temperature describes a recording during which the thermometer moved more than 5 °C. A lamp that is named
+  only in the biotic-factors field is still a lamp for the lamp read (D17). The trainer refuses an extra-cache
+  temperature outside 0 to 50 as implausible, so the parse does not write one.
+- Lossless files only for temperature: D17, unchanged. All 808 labelled selected tapes are lossless.
+- Reopen if: a source gives readings in another unit; or D8's lamp test is run and needs a finer lamp flag.
+
+**D33. The cap of 200 and the dev limit of 30 are counted when the cache is built, over recordings that have a song
+window (9 Dec).**
+- Chosen: `model/cache_ext.py --train-cap 200 --dev-limit 30` walks each species' selected recordings of a part in
+  priority order (the seeded observer rounds of D10, ties by recording id). A recording with at least one song window is
+  taken until 200 train recordings, or 30 dev recordings, of that species are in. A recording with no song window or a
+  decode failure is not taken and uses none of the cap. Only the iNaturalist cache is built with a cap and a limit; the
+  BioAcoustica cache is built with neither, and the launch script builds the xeno-canto cache with neither.
+- As run: 4,454 train recordings used (111 species, 1,382 units, 14,368 windows) and 4,060 over the cap; 452 dev
+  recordings used (52 species, 211 units, 1,440 windows) and 594 over the dev limit; 18 selected recordings have no song
+  window. 9 species reach the cap and 6 reach the dev limit.
+- Given up: the 4,060 and the 594 recordings. They stay selected and prepared.
+- Why: whether a file has a song window is known only after it is prepared, so a cap counted on the selection would be
+  200 files, some of them empty. Because the order is observer rounds, the first 200 are spread over as many units as
+  the species has (D10).
+- Reopen if: D10's clauses fire.
+
+**D34. Spectrogram shards are deleted once the cache built from them is verified (9 Dec).**
+- Chosen: the shards a prepare step writes are an intermediate. When a cache has been built from them and has passed its
+  sanity check, the shards go. Done so far for ECOSoundSet: `data/.cache/eco/spectrograms/` is deleted. Its raw audio
+  (`data/.cache/eco/audio/`), `clips.csv`, `decoded.csv`, the v3 cache and the ECO-train fingerprint store are kept.
+- Given up: whatever reads shards directly needs them rebuilt first: `model.cache_eco`, and `data/fingerprint.py` for a
+  new ECO-train store.
+- Why: disk. The trainer and the scorers read caches, never shards, and the shards can be made again from audio that is
+  kept.
+- Rebuild: move `data/.cache/eco/clips.csv` and `decoded.csv` aside first, because a rerun counts every recording listed
+  in `clips.csv` as done. Then run the ECO prepare step as it was run:
+```
+uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cache/eco/records_prep.csv \
+    --out data/.cache/eco/spectrograms --clips data/.cache/eco/clips.csv --decoded data/.cache/eco/decoded.csv \
+    --failures data/.cache/eco/prepare_failures.csv --failure-log data/.cache/eco/prepare_failures_log.csv \
+    --workers 6 --max-gb 60
+```
+- The new `decoded.csv` carries the SHA-256 of each decoded signal, to be compared with the one moved aside.
+- Reopen if: a model or a check needs a representation the caches do not hold (D1).
 
 ## Documentation
 
 **P1. Docs are technical only (standing).** No clock times, compute hours, budgets or sign-off wording. Decisions
 and their reasons go here; results go in each experiment's README; open questions in notes/RESEARCH_QUESTIONS.md.
+
+**P2. Outputs that pair online accounts with people stay out of the repository (9 Dec).**
+- Chosen: `selection.csv`, `removed.csv`, `leak_report.json` and `frozen/` under experiments/expand_data are
+  git-ignored. The repository carries the code, the tests, the counts in experiments/expand_data/README.md and, when the
+  runs are done, a list of the recordings used with licence and rights holder for attribution (D5). Docs describe a case
+  by its pattern and a count; they name no login and never put an online account beside a person's name.
+- Given up: a reader of the repository alone cannot repeat the checks on the selection; that takes the downloads and a
+  run of the screen.
+- Why: the screen's working files say which login may be which named recordist. That is inference about people from
+  public profiles. It is needed to keep the held set clean and has no use published.
+- Reopen if: a release needs the selection itself; it would then go out as recording ids with licence and rights holder,
+  without the columns that tie accounts to people.
