@@ -17,10 +17,14 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 - Reopen if: a second recordist-disjoint development set becomes available from new data (see D2).
 - 9 Dec: acted on for naming. D11 holds out iNaturalist observers as a second dev set, read under E5. Fold-1 val stays
   the main development measure.
+- 10 Dec: the iNaturalist dev set is also read for recipe arms (R14) and for the count of seeds in the average (R13).
+  Fold-1 val stays the main development measure and is the guard of every such arm.
 
 **E2. Main measures: species-balanced top-1 for naming, recordist-balanced error for temperature (standing).**
 - Given up: pooled measures as the headline. They are reported alongside, but they lean on Poveda.
 - Why: the networks are for any species and any recordist, not for the most common ones.
+- 10 Dec: a recipe arm may be adopted under R14 on unit-balanced top-1 of the iNaturalist dev set, with
+  species-balanced top-1 on fold-1 val as its guard. It is recorded as not shown on the main measure.
 
 **E3. A difference counts only with a recordist bootstrap range that excludes zero, the same sign without Poveda,
 and the same sign in a second population or seed (9 Dec).**
@@ -74,6 +78,12 @@ and the same sign in a second population or seed (9 Dec).**
   confirms nor replaces.
 - Reopen if: more seeds tighten the spread these error rates rest on (E3); or a recordist-disjoint set with thermometer
   labels gives temperature a second dev set.
+- 10 Dec: the dev conditions of "kept for coverage" assume controls that never trained on the dev set's source. No
+  data retrain is launched under them against controls that did (xd_N1 and its seeds trained on iNaturalist). Before
+  one runs, the conditions are rewritten for it: a held-out part of the new audio's recordists, on the classes that
+  gained, read as the dev set is read here. Floor for a retrain: at least 20 thin classes (under 100 training
+  recordings; 149 of the 203) at 20 recordings each by recordist names new to the project, and in at least 10 of them
+  from 3 or more such names. The archives already listed do not reach it (D4, 10 Dec line).
 
 ## Networks
 
@@ -118,6 +128,11 @@ and the same sign in a second population or seed (9 Dec).**
 - Reopen if: an audio-pretrained model appears whose input reaches 22 kHz or more and whose training data can be
   shown to exclude our val and test recordings; or, after the data expansion, the naming gap to new recordists is
   unchanged and a backbone change is the next untested lever.
+- 10 Dec: the second reopen clause has fired. After the expansion 99% of training recordings are named against 73.2%
+  pooled on val (99.9% against 70.4% before). A larger ImageNet backbone (ResNet-34) is not run: there is no account
+  of its effect on the dev set, the only set that could read it (R14), and one seed pair there cannot tell +0.75
+  points from nothing. Reopen when such an account exists, or when nothing with an account is left to run.
+  Audio-pretrained models stay out for the reasons above.
 
 ## Training recipe
 
@@ -127,6 +142,9 @@ and the same sign in a second population or seed (9 Dec).**
   draws throughout. None reached the entry bar. All ranges include zero, so they are inconclusive, not shown worse.
 - Given up: the possible small gains inside those ranges.
 - Reopen if: the data or backbone changes enough that the schedule should be re-tuned (it will be re-checked then).
+- 10 Dec: the run length stays. A network stopped after stage 1 reads like the final one on fold-1 val (+0.8 points
+  species-balanced, range -2.5 to +4.5) but lower on the dev set (-1.9; two-seed averages -4.0, range -6.6 to -1.3).
+  Evidence: experiments/next_runs/evidence.md, section 1. The recipe of record can change under R14.
 
 **R2. No early stopping or checkpoint picking (9 Dec).**
 - Cross-fitted gain was positive in 2 of 5 temperature runs and 1 of 2 species runs. Given up: 0.14 to 0.24 °C in
@@ -140,6 +158,10 @@ and the same sign in a second population or seed (9 Dec).**
   directly; changes to how fast it learns do not. One alpha comparison exists (0.5 throughout against 0.5 then 1.0
   on the same schedule: -0.5 points, inside the seed gap).
 - Reopen if: the data-side changes are in place and the networks still overfit.
+- 10 Dec: the reopen clause has fired (99% of training recordings named, 73.2% on val; from the end of stage 1 to the
+  final pass the log probability of the true val species falls by 0.21 and 0.26 nats). The four stay unrun: on the dev
+  set more fitting helped (R1, 10 Dec line), so none has a mechanism on the only set that could read it (R14). Reopen
+  if a development set for thin classes exists.
 
 **R4. No ensemble for now (9 Dec).**
 - Averaging three species networks gave +2.1 points pooled top-1 (range +0.2 to +3.7) and +0.9 species-balanced
@@ -147,6 +169,7 @@ and the same sign in a second population or seed (9 Dec).**
 - Given up: about 1 to 2 points of naming. Why: weak evidence, three times the inference, and the members share a
   seed. Reopen at the end: an ensemble of the final recipe's seeds is the cheapest last gain.
 - Reopened 10 Dec for the two-seed average: R10.
+- 10 Dec: more seeds in the average, and what would distil it into one network: R13.
 
 **R5. The species prior stays at full strength at decision time (9 Dec).**
 - Weakening it moved species-balanced top-1 by under 1 point and not reliably (experiments/cheap_reads).
@@ -189,6 +212,11 @@ and the same sign in a second population or seed (9 Dec).**
   harder. Reopen if the expanded-data run's val predictions show low-rate recordings scoring lower.
 - Given up: whatever each would add on top of the new data. Why for all three: the data is read alone, against a control
   per seed, before anything is stacked on it. D9 still holds for any draw that is added later (tempered versions only).
+- 10 Dec: the rate-mix clause does not fire: low-rate val recordings do not score lower (44.1 or 48 kHz 75.0%, 81.0%
+  without Poveda; 96 kHz 84.7%; above 96 kHz 59.3%, where two recordists hold 116 of the 145). Tempered recordist
+  draws stay unrun: species whose training recordings are concentrated in one recordist score 46.1% against 59.0%,
+  range of the difference -33.9 to +8.3, and only fold-1 val could read the arm (R14). Evidence:
+  experiments/next_runs/evidence.md, section 3.
 
 **R9. Runs are launched with the loader's worker status check at 0.2 s; the arithmetic is left as it is (9 Dec).**
 - Chosen: the expanded-data runs start the trainer with torch's worker status check interval
@@ -234,6 +262,10 @@ model (10 Dec).**
   (D40). The control average would have met the bar against species_s0 (+3.6, range +0.8 to +6.4); that condition was
   not selected.
 - Reopen if: a third seed of either condition exists; or one network with averaged weights is tested.
+- 10 Dec: both reopen clauses are answered. The third seeds are R12. Averaged weights were tested without training
+  (experiments/next_runs/evidence.md, section 2): the ten last-stage passes of one run averaged, and the last five,
+  give +0.4 and +2.5, +0.4 and -0.4 points species-balanced against the run's final pass, and -1.7 and +0.9 on the
+  two-seed average. Not adopted. Stage-end snapshots and earlier passes of a run add nothing to a two-seed average.
 
 **R11. Training stays on this machine (10 Dec).**
 - Chosen: every run of this phase trains on the local GPU, one at a time. No cloud or university cluster is set up.
@@ -243,6 +275,11 @@ model (10 Dec).**
   open questions are about data, read with a handful of runs, not about scale; and the caches fit on local disk.
 - Reopen if: a plan calls for more than a few seeds per condition or a larger backbone, so that controls would be
   retrained anyway; or local disk cannot hold the caches a run reads.
+- 10 Dec: the first reopen clause fires on R13 (up to six seeds of one condition). Training stays here: the new seeds
+  are read against xd_N1 and the other members, all trained on this device and arithmetic, and no control is trained,
+  so the clause's reason (controls retrained anyway) does not apply. A move would mean training xd_N1, xd_N1b and
+  xd_N1c again there first. Given up: the seeds at once instead of one after another. No larger backbone is run (N3,
+  10 Dec line).
 
 **R12. A third seed of each condition is trained: xd_N1c, then xd_C2 (10 Dec).**
 - Chosen: seed 2 of the expanded recipe on the caches xd_N1 and xd_N1b read, then seed 2 of the control recipe (fold-1
@@ -262,6 +299,84 @@ model (10 Dec).**
   one network in the expanded condition and +3.8 in the control condition (R10), more than any single recipe change
   tested so far.
 - Reopen if: the three-seed average meets the bar, in which case a fourth seed is weighed against its inference cost.
+- 10 Dec, before either third seed is read: the reopen clause is replaced by R13. Further seeds are trained on the
+  measured step from two members to three, whether or not the three-seed average meets the bar here, and their
+  inference cost is stated there. The larger average is read against xd_N1 on the same form; that is a second read of
+  this bar with more members and is recorded as one. If it is not met, the model of record stays as this entry leaves
+  it.
+
+**R13. More seeds join the naming average on the measured step from two members to three (10 Dec).**
+- Chosen: the number of further full-length seeds of the expanded recipe (the caches and launch line of xd_N1c)
+  follows one measurement, and the rule is fixed before that measurement is read. The step: in the expanded condition,
+  the three-seed average minus the mean of the three two-seed averages, in species-balanced top-1 on fold-1 val and in
+  unit-balanced top-1 on the iNaturalist dev set. At +0.5 points or more on val and +0.25 or more on dev: three seeds
+  (3, 4 and 5). Positive on both but under that: one seed (3). Otherwise none. The same step is read in the control
+  condition for the record; it does not enter the rule.
+- Every seed trained joins. A member is left out only as defective: its own val score more than 3.3 points and its own
+  dev score more than 1.9 points below the mean of the three finals on disk. Both are needed, so a member low on one
+  set alone still joins; that is meant. One read at the end.
+- Bar, R12's form on the larger average (six seeds, or four): it becomes the naming model of record if it beats xd_N1
+  by 2.0 points or more in species-balanced top-1 on fold-1 val with a range excluding zero, the same sign without
+  Poveda, a positive difference against every member, and a dev score not lower than xd_N1's. If the three-seed
+  average is the model of record by then (R12), the larger one must also not be lower than it in point value on val
+  and on dev. This is a second read of R12's bar, on the same val recordings with more members, and it is recorded as
+  one. The step from three members to more has an sd of 0.7 to 1 point on val and cannot be read; members join on
+  direction.
+- If the bar is not met: the model of record stays as R12 left it, the seeds stay on disk, no further seed is trained,
+  and the outcome is recorded as "not adopted: range includes zero".
+- Given up: six times the inference of one network for every read (four times with one seed); these runs for a recipe
+  arm (R14); and shorter members. A second seed stopped after stage 1 added +3.1 and +0.8 points on val and +1.5 and
+  +0.7 on dev where a full one added +3.5 and +2.4, +1.4 and +1.7 (two cases). A short member costs the same inference
+  as a full one and is the weaker network (R1, 10 Dec line), and inference per member is the cost that stays with the
+  model.
+- Why: averaging has a known direction, and nothing else tested has added as much (R12). It has met the bar in the
+  control condition only (+3.6, range +0.8 to +6.4); the expanded pair did not (+3.5, range -1.7 to +4.1; R10). If the
+  gain follows G(1 - 1/K), fitted at two members, the step from two members to three is +1.0 to +1.3 points on val and
+  +0.5 on dev, and members four to six together add as much again. That fit has one point per condition. The one curve
+  on disk past two members, four networks on the control data (two seeds and two recipe variants, three of the four
+  sharing a seed), reads +0.65 for the third member (range -0.4 to +1.7; the fit says +0.94) and +0.10 for the fourth
+  (range -0.4 to +2.0; the fit says +0.47). So the count waits for the step, which is the fit's second point, and the
+  thresholds are half of what the fit says. The step has an sd near 0.6 points on val, so the count can come out wrong
+  either way; a wrong count costs runs or members, and the bar still decides the model.
+- What the bar has done so far: the average of all six naming networks on disk, controls included, reads 69.1 against
+  xd_N1's 63.6, +5.5 with a range of -0.4 to +6.6: not met. The two-seed read was not met either (R10). Averages of
+  two to four control-data networks against species_s0 met it with lower ends of +0.1 to +1.1. The bar can fail with a
+  large point gain. The six-network mix is not a candidate: on the dev set it reads 85.7 where the two expanded seeds
+  read 87.5.
+- Evidence: experiments/next_runs/evidence.md, sections 2 and 9.
+- Reopen if: an average of several networks becomes the model of record or is to be released; distilling it into one
+  network is then weighed, one run against the average's inference cost at every read. Or the number of training runs
+  becomes the scarce cost; short members are then read first (two finals plus a third seed's stage-1 pass against two
+  finals plus its final, three rotations; a short member holds if its mean step is half or more of the full member's
+  on val and on dev). Or a seventh member is weighed (the fit puts it at +0.14 to +0.18 on val).
+
+**R14. A recipe arm may be adopted on the iNaturalist dev set, with fold-1 val as a guard (10 Dec).**
+- Chosen: an arm changes one thing against xd_N1c's launch line and is trained at seeds 0, 1 and 2 against xd_N1,
+  xd_N1b and xd_N1c; no control is trained. The dev read is the one `dev_scores.npz` holds (unit-balanced top-1,
+  species_s0's prior, D37's exclude list). Seed 0 first: the arm stops unless its dev difference is +1.0 point or more
+  and its val range is not wholly below zero. Then seeds 1 and 2. The arm becomes the recipe of record if the mean of
+  the three dev differences has a range excluding zero, all three are positive, and on fold-1 val d (E5) is -1.0 or
+  more with a range not wholly below zero. It is recorded as "adopted on the dev set, not shown on xeno-canto val".
+- Before an adopted arm replaces the model of record, its three-seed average is compared with that model by R10's
+  method and must not be lower in point value on dev and on val; otherwise the model stays until the arm has as many
+  seeds as the model has members.
+- Queue: noise mixing (D9, 10 Dec line), if its probe passes, and nothing else. A larger backbone is not in it (N3, 10
+  Dec line). An arm costs one run if it stops at seed 0 and three if it goes through.
+- What the rule does (experiments/next_runs/evidence.md, section 9; simulated from a dev pair sd of 1.16 and a val
+  three-pair sd of 1.93): it adopts a true +2 arm 45 to 49% of the time, a true +1 arm 14 to 15%, +0.75 9%, and an arm
+  with no effect 1 to 2%. Seed 0 stops an arm with no effect four times in five and a true +2 arm one time in five.
+  The val guard rejects 30% of arms that do nothing on val and passes an arm truly 2 points worse on val 30% of the
+  time, 3 points worse 15%.
+- Given up: a recipe change shown on the main measure (E2). An arm adopted here may be about 2 points worse on the
+  thin classes (under 100 training recordings) without the guard seeing it, and an arm that acts on thin classes
+  cannot be read by this rule at all. The dev set has also selected a data change (D40), so a number on it is
+  development evidence.
+- Why: fold-1 val needs about 5.4 points with three seed pairs and 3.5 with any number of seeds (four cases in five,
+  species-balanced); the dev set reads about 2 with the three networks already trained, and it is phone recordings of
+  common species, which is most of what is online. E3's three conditions are asked on the dev set: a range excluding
+  zero, the same sign in every seed, and no Poveda recording is in it.
+- Reopen if: a development set for thin classes exists (E2's measure can then carry such arms); or the dev set is
+  widened, which changes the sds the rates rest on.
 
 ## Data
 
@@ -297,6 +412,19 @@ model (10 Dec).**
 - The unused xeno-canto rows in data/records.csv are a smaller gain than their count suggests: 4,215 usable, 92%
   from two recordists already in train, 771 from a recordist new to the species.
 - Reopen if: a blocked source becomes reachable, or iNaturalist recordings turn out too noisy to help.
+- 10 Dec, the archives counted by recordist names new to the project (experiments/next_runs/evidence.md, section 6):
+  the DORSA, ZFMK DORSA and ZFMK Sound Laboratory listings hold 2,449 recordings on class species, 618 of them by new
+  names (590, 28 and 0). By new names 2 of the 149 thin classes (under 100 training recordings) and 1 of the 46 thin
+  val species reach 20 recordings; with no screen at all, 20 and 5. A retrain on them is not proposed (E5, 10 Dec
+  line). No action on the request to ZFMK or on the xeno-canto API key: neither can reach E5's floor (the listing
+  behind the key is at least 369 recordings from 45 new names, most under a no-derivatives licence, D5).
+- 10 Dec, a survey for the thin classes with a fixed list and end: an iNaturalist query for uploads since the frozen
+  selection (D31); Orthoptera Species File through the audioBlast listing; Tierstimmenarchiv; FonoZoo; the MNHN sound
+  library; the British Library catalogue; Freesound; Wikimedia Commons; Zenodo, Dryad and Figshare by species name;
+  and Macaulay Library, whose count is first sought where no sign-in and no bot check stands in the way, and is
+  recorded as a blocker that needs an account only if it cannot be read that way. The survey ends when every source
+  has, in one table under experiments/sourcing, a count on thin classes by new names or a recorded blocker. A retrain
+  waits for E5's floor.
 
 **D5. Licences: CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA are used; no-derivatives and unlicensed media are
 not (9 Dec).**
@@ -317,6 +445,12 @@ not (9 Dec).**
   the band edge is never a cue; it is measured instead. A large lossy-minus-lossless gap makes the simulation the first
   run of the next phase.
 - Reopen if: naming accuracy on lossless val recordings falls when lossy data is added.
+- 10 Dec: the last sentence of the 9 Dec line fires (dev gain +34.1 points on lossy files against +16.2 on lossless,
+  D40). The simulated cut-off is still not built. A probe without training that imposes a 16 kHz edge on lossless
+  recordings at scoring finds a cue of at most 1 to 2 points on the 141 lossless dev files (+1.9 and +0.5 for the two
+  seeds; 15 recordings change), so the best case of the simulation is under what those files can show. Evidence:
+  experiments/next_runs/evidence.md, section 7. Given up: the 9 Dec promise that a large gap makes the simulation the
+  next run. Reopen also if a lossless dev set large enough to read 2 points exists.
 
 **D7. The class list stays at the current 203 species while the data grows (9 Dec).**
 - Given up: 16 to 47 further species that would become trainable for naming without the temperature rule, and
@@ -343,6 +477,46 @@ weight is tested, not assumed (9 Dec).**
   stay at or under what stage 1 already does (14 times). Given up: the full-balance variants.
 - Background-noise mixing from our own low-song windows is not used yet: two recordists supply 85% of that pool
   and about 18% of its windows still carry a steady song. Reopen once new recordists' recordings enlarge the pool.
+- 10 Dec: noise mixing is reopened in a fixed order, and nothing below is read before this line stands. Evidence so
+  far: experiments/next_runs/evidence.md, sections 8 and 9.
+  - Why now: both seeds miss the same 51 dev and 166 val recordings, and 47% and 42% of those are in the faint third
+    by song level (the 99th percentile of channel 0, median over a recording's first four windows). A loud song turned
+    down 12 dB at scoring is still named like a loud one, so the gain range is not the lever; what a faint recording
+    holds besides the song may be.
+  - Which windows may be noise. Donor recordings: train rows of the expanded set whose shards are on disk (fold-1
+    train; the iNaturalist rows, whether cached, over the cap or without a song window; the added xeno-canto rows).
+    Never a val, test or dev row, a row the cache build has no line for, a BioAcoustica tape (speech, D20) or
+    ECO-train (its shards are deleted, D34). Windows: stored windows that score 9.5 to under 12 dB by the song rule
+    and are not mostly digital silence. Under 9.5 a window is quieter than its recording's median, which happens when
+    the song fills the recording; at 12 to 13 it is as song-like as a song window (experiments/diversity, Part 3).
+  - A steady song is kept out by measuring it: the narrow-band prominence of experiments/diversity (the window's
+    time-median spectrum above its own running median over about 2 kHz, above 2 kHz) is computed for every candidate
+    window, not for a sample, and a window at 6 dB or more is out (about 16% of the stratum). At most 30 windows a
+    recordist stay, the least prominent first, and draws are uniform over what stays.
+  - What the rule leaves, counted from the index files before the prominence cut: fold-1 train 5,438 windows of 9
+    recordists, two of them 87.5%; the added xeno-canto rows 883 windows of 5 recordists, two of them 99%; iNaturalist
+    131 windows of 81 recordings. iNaturalist recordings are short and nearly all song (1.3% of their stored windows
+    score under 13), so the new sources raised the pool's recordists from 13 to 74 while iNaturalist, with 59 of them,
+    added 185 windows. With the cap of 30 about 290 windows stay. At this entry's own limit of 14 draws of one item a
+    pass, and 117,000 windows a pass (R6), that allows noise in 3.5% of training windows. Stored windows cannot carry
+    a training arm.
+  - Second kind of noise, for that reason: stationary noise with the spectrum of a donor recording's background (each
+    bin's median over the recording's live frames, in dB relative to full scale, which the shards hold for every
+    recording). Donors are the cached train rows of fold-1, iNaturalist and the added xeno-canto rows; a recordist is
+    drawn with weight proportional to the square root of its recordings, then a recording. A background whose own
+    prominence reaches 6 dB is out, because a carrier present through a whole recording sits in its median. The
+    envelope channels get the same noise at the donor's median band levels.
+  - Probe at scoring, both kinds, one level and one mark. Noise is added to the loud third of the dev recordings
+    (thirds fixed as they stand, cuts at 23 and 29 dB) so that each one's song level falls to the faint third's
+    median. Donors for the probe are iNaturalist train rows only, because the dev set is phone recordings. Each
+    recording is scored with five draws from a fixed seed and the mean top-1 is read. A kind passes only if the loud
+    third's top-1 falls at least half of the way to the faint third's in xd_N1 and in xd_N1b: from 87.2 to 83.7 or
+    lower, and from 87.2 to 81.2 or lower.
+  - What follows. The stationary kind passes: the input code is written for it, the mixing probability and level range
+    are fixed from the measured backgrounds before any run, and the arm runs under R14. Only the stored-window kind
+    passes: nothing is built, and the line reopens when the kept pool holds 2,100 windows from 70 or more recordists
+    (noise in a quarter of a pass at 14 draws a window), which needs noise from outside the training sources and an
+    entry of its own. Neither passes: nothing is built, and noise is recorded as not the lever at this level.
 
 **D10. iNaturalist is capped at 200 files per species (9 Dec).**
 - Chosen: at most 200 files with a song window per species, taken in a seeded order of observer rounds (one file per
@@ -785,6 +959,9 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
 - Reopen if: a model or a check needs a representation the caches do not hold (D1).
 - Held for now (10 Dec): the iNaturalist and xeno-canto shards stay until the naming decision is recorded and the
   final xeno-canto cache is built, so that a cache defect found before then does not cost a second download.
+- 10 Dec: the hold on the iNaturalist and xeno-canto shards also lasts until D9's pass over them is done: the pool
+  windows under D9's rule, and each cached recording's background, level and median band levels, written beside the
+  caches. The cache with the late xeno-canto rows is built before the shards go.
 
 **D35. A frozen rerun never stops on a late file: the match threshold is pinned and a late file that brings evidence is
 removed (9 Dec).**
