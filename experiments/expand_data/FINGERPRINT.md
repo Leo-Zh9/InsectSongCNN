@@ -7,6 +7,9 @@ recordings out of the expanded set. It reads audio and ids only, never a label.
 `data/fingerprint_gate.py` chose its settings and measured it. All numbers below are in
 `experiments/expand_data/fingerprint_gate.json`.
 
+Short answer: yes, it works well enough to use. At the chosen threshold it finds almost every re-encoded copy in every
+encoding tested, and it flags about one percent of ECO-train recordings as copies of the training set.
+
 ## Result
 
 | | |
@@ -22,8 +25,8 @@ recordings out of the expanded set. It reads audio and ids only, never a label.
 | Pairs at 0.99 or more (found copies) | 0 |
 | Pairs with the same recordist and date (left out) | 0 |
 
-r is at or above 0.99, so by the plan's rule the screen runs as designed. One recording in 150 decides
-which side of 0.99 the weakest encoding falls, so the figure is a count, not a fine measurement.
+r is at or above 0.99, so by the plan's rule the screen can be used. One recording in 150 decides which side of
+0.99 the weakest encoding falls, so r is a count, not a fine measurement.
 
 ## Design
 
@@ -55,9 +58,9 @@ When the top of a file's band is empty (a low sample rate or a codec's cut-off),
 
 ## Why the settings are what they are
 
-Half A of the positives (150 recordings, four encodings each) and a sample of ECO-train negatives chose
-them. The rule: the highest lowest-per-encoding recall at the threshold that flags 1% of the sampled
-negatives, then the widest margin between that threshold and the 5th percentile of the weakest encoding.
+Half A of the positives (150 recordings, four encodings each) and a sample of ECO-train negatives chose the
+settings. The rule was to take the highest lowest-per-encoding recall at the threshold that flags 1% of the sampled
+negatives. Ties went to the widest margin between that threshold and the 5th percentile of the weakest encoding.
 A first pass tried 117 settings against 150 negative queries. A second pass tried the best 15 against 600.
 
 | Kind of fingerprint, best setting on half A | Threshold | Lowest recall |
@@ -116,7 +119,7 @@ a very regular chirp. The highest, ECO37509 against XC752252 at 0.612 with a lag
 species under two recordist names and scores like a re-encoded copy. It was counted as a flag, because the
 found-copy rule asks for 0.99.
 
-Moving the threshold by halving the flag rate, with recall read on half B each time:
+Halving the allowed flag rate step by step moves the threshold as follows, with recall measured on half B each time:
 
 | Flag rate allowed | Threshold | Flagged | r |
 |---|---|---|---|
@@ -162,8 +165,8 @@ One BioAcoustica file failed to decode.
 - **A copy played at another speed.** A tape digitised twice at slightly different speeds drifts out of
   line over the overlap. This was not measured. The lower scores of the natural tape matches are
   consistent with it.
-- **Exact duplicates are the only pairs at 0.99.** Under this score a re-encoded copy lands between 0.23
-  and 0.94, so the found-copy rule at 0.99 separates bit-identical audio only.
+- **Only exact duplicates reach 0.99.** Under this score a re-encoded copy lands between 0.23 and 0.94, so the
+  found-copy rule at 0.99 catches bit-identical audio only.
 
 ## How to run it
 

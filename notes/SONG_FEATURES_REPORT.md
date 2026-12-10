@@ -1,15 +1,20 @@
-# What in the song carries temperature? CPU investigation
+# What in the song carries temperature?
 
-Follow-up to the warming-twin result: fingerprint the songs, try species reference templates and
-multi-feature regression with the true species supplied, audit where the labels come from, and find which
-characteristics and species carry temperature. CPU only, existing cache, no GPU run.
+A follow-up to the warming-twin result. Instead of training another network, this measures 25 song features by
+hand, tries species reference templates and multi-feature regression with the true species given, checks where
+the labels come from, and asks which features and species actually carry temperature. CPU only, on the existing
+cache.
+
+**Short answer:** almost all of the signal these measures find is in pulse rate, and mostly in crickets. The other
+24 measures together add under 0.1 °C.
 
 ## How it was tested
 
-- Fold-1 **train only** (7,594 recordings). Val was not read, so nothing here was chosen on val. Test stays locked.
+- Fold-1 **training set only** (7,594 recordings). Validation wasn't used, so nothing here was tuned on it. The test
+  set stays locked.
 - 5-fold cross-validation with whole recordists (and leak groups) held out. Every model is fitted only on the
   training folds; settings are picked on inner folds of the training part.
-- **Caveat that shapes every number:** train has only 26 recordists, and five of them hold 97% of it
+- **One caveat shapes every number:** train has only 26 recordists, and five of them hold 97% of it
   (3,137, 2,224, 791, 705 and 501 recordings; below "the largest" to "the fifth-largest" train recordist, in
   that order). The cross-validation is in effect
   "learn from four big recordists, predict the fifth". Errors are higher than on val (species mean 4.5 °C here vs
@@ -54,12 +59,12 @@ personal habits), with recordist-bootstrap ranges:
 
 Dropping a whole group from M5: rhythm costs 0.10 °C (range excludes 0), spectrum 0.05 and amplitude 0.03
 (both exclude 0), timing and variability nothing. Among these 25 hand-made measures, pulse rate has the largest
-correlation, and even it explains about 3% of the within-species variation in the label. This ranks the measures
-as computed here; it does not show that the rest of the song holds no temperature information.
+correlation, and even it explains only about 3% of the within-species variation in the label. This ranks the
+measures as computed here, not everything the song might hold.
 
 The physiology says pulse and chirp duration should shrink when warm. Here they show nothing, so either they
 don't track these labels or 5 s windows with one fixed threshold measure them poorly. This is the clearest
-case where the measurement may be at fault; the same is not excluded for the other measures.
+case where the measurement may be at fault, though it could apply to the others too.
 
 ## 3. Which species have enough reliable examples
 
@@ -70,8 +75,8 @@ case where the measurement may be at fault; the same is not excluded for the oth
   Gryllus bimaculatus 4.7 -> 3.4 (pulse rate alone), Uromenus rugosicollis 5.3 -> 4.1.
 - Grasshoppers gain nothing from these measures.
 - Gain does not grow steadily with sample size (20-40 recordings: 0.14 °C; 40-80: 0.10; 80-160: 0.44; 160+: 0.17).
-  In these models the gain follows the family (table below) and not the recording count. No run varied the
-  count for a fixed species, so this does not show that more recordings would not help.
+  The gain follows the family (table below), not the recording count. No run varied the count for a fixed
+  species, so more recordings might still help.
 
 | Family | Species average | Best | Slope |
 |---|---|---|---|
@@ -125,18 +130,16 @@ only with crickets, one recordist's consistent labels, and the species known.
 
 ## What this means
 
-- **No convincing improvement and no clear new mechanism**, so, by the rule set beforehand, no training run follows. The
-  multi-feature fingerprint and the reference templates tie pulse rate alone.
+- **No convincing improvement and no clear new mechanism**, so by the rule set beforehand, no training run follows.
+  The multi-feature fingerprint and the reference templates tie pulse rate alone.
 - Among the 25 hand-made measures tested here, in train-only cross-validation (26 recordists, five of them
   holding 97% of the recordings), the temperature signal found sits almost entirely in pulse rate, and mostly in
-  crickets. That describes these measures and models on this population. It does not show what the recordings
-  hold or what a network could read from them.
+  crickets. A network could still find more.
 - Label problems are real (lamp-heated, "unknown", caged, two recordists whose labels do not correlate with
   measured pulse rate), but dropping them did not help these hand-feature models, and fitted recordist offsets
   are small. How much of the remaining error comes from the labels is not measured: about 3.4 °C is left
   unattributed (section 4), and the effect of these labels on the network was not tested.
-- Under 2 °C is not declared impossible. Here it is approached only for crickets with one recordist's
-  consistent labels.
+- Under 2 °C isn't ruled out, but it was approached only for crickets with one recordist's consistent labels.
 - Open: reporting temperature only for species with a measured signal (`notes/RESEARCH_QUESTIONS.md` Q6.6),
   duration measures from full-rate audio (the envelope already has 0.5 ms steps, so step size is not the limit;
   the 5 s windows or the single threshold may be), and labels from a thermometer at the insect. BioAcoustica's

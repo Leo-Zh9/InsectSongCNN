@@ -1,18 +1,23 @@
-# Cheap reads: prior strength at decision time, and native sample rate
+# Cheap checks: prior strength at decision time, and native sample rate
 
-No training, no inference: both reads use saved fold-1 val predictions on CPU. Description of development data;
-nothing here selects a model or a setting. Code: `model/cheap_reads.py` (tests: `tests/test_cheap_reads.py`).
+Two quick checks on saved validation predictions. First question: would a weaker species prior at decision
+time help naming? Short answer: no reliable gain, because once the prior strength is chosen on held-out recordists
+the gain is under one point. Second question: does the recording's native sample rate matter? No effect is visible,
+since every contrast range spans zero.
+
+No training and no new inference: both checks use saved fold-1 val predictions on CPU. This describes development
+data; nothing here selects a model or a setting. Code: `model/cheap_reads.py` (tests: `tests/test_cheap_reads.py`).
 Numbers: `results.json`.
 
     nice -n 10 uv run --offline python -m model.cheap_reads
 
 Population: fold-1 val, 794 recordings, 59 recordists (every "Poveda" name counted as one; Poveda holds 443
 recordings), 91 species. Ranges are 95% from 2,000 recordist-bootstrap draws (seed 0), paired within a table.
-The locked test set and ECO-test are never read.
+The locked test set and ECO-test are never used.
 
 ## Gate
 
-Reproduced before either read (tolerance half a rounding step):
+Reproduced before either check (tolerance half a rounding step):
 
 | network | measure | reference | got |
 |---|---|---|---|
@@ -21,7 +26,7 @@ Reproduced before either read (tolerance half a rounding step):
 | species_s0 | top-1 recordist-balanced | 70.5 | 70.47 |
 | v3_s0 | temperature MAE recordist-balanced | 3.059 °C | 3.0589 °C |
 
-## Read 1: strength of the species prior at decision time
+## Check 1: strength of the species prior at decision time
 
 Naming is argmax(logits + tau * log_prior); the networks are trained and scored at tau = 1. Full val, top-1 in
 points, the difference from tau = 1 in brackets with its paired range.
@@ -56,7 +61,7 @@ S1 final pass (tm_S1 p17):
 | 0.75 | 70.0 (-0.6 [-2.2, +0.0]) | 59.0 (-0.3 [-2.4, +0.7]) | 73.1 (+1.2 [-1.0, +5.1]) |
 | 1 | 70.7 | 59.4 | 71.9 |
 
-Picking the best tau on the full val is selection on val, so the honest number is the cross-fitted one: 200
+Picking the best tau on the full val is selection on val, so the fair number is the cross-fitted one: 200
 random halvings of val's recordists; tau chosen on one half (ties go to the tau nearest 1), scored on the other,
 halves swapped, the two gains averaged per split. Gain over tau = 1 in points, share of splits with a positive
 gain.
@@ -70,16 +75,16 @@ gain.
 | S1 p17 | species-balanced | -0.44 | 17% | 0.5 (44%), 1 (37%) |
 | S1 p17 | recordist-balanced | -0.22 | 32% | 0.5 (55%) |
 
-Reading: tau = 0 (no prior) is clearly worse for species_s0 and S1 on pooled and species-balanced top-1. Between
-0.5 and 1 the curve is flat within its ranges for every network, and once tau is chosen on held-out recordists
-the gain is under one point, positive for species_s0, mixed for naming_s0 and negative for S1. A weaker prior
-does not buy a reliable species-balanced gain. Description.
+Summary: tau = 0 (no prior) is clearly worse for species_s0 and S1 on pooled and species-balanced top-1. Between
+0.5 and 1 the curve is flat within its ranges for every network. Once tau is chosen on held-out recordists, the
+gain is under one point: positive for species_s0, mixed for naming_s0 and negative for S1. A weaker prior does
+not give a reliable species-balanced gain. This is description only.
 
 Temperature (v3_s0) is skipped: T = p @ A + ((p @ slope) * r) per group of song windows, then averaged over the
 recording's groups. The saved file holds only T, T_true and the group-averaged logits (no r, no per-group
 logits), so T cannot be recomputed at another tau without running the network again.
 
-## Read 2: native sample rate, train vs val
+## Check 2: native sample rate, train vs val
 
 Shares by recording, from the v3 cache index (the networks' train and val parts), checked against
 `data/decoded.csv` (0 mismatches; no recording below 44.1 kHz):
@@ -112,9 +117,9 @@ Contrast high minus low, three ways:
 Within species: 32 species have val recordings in both groups (413 recordings; 182 of the 275 low-rate ones
 there are Poveda's); 28 species without Poveda (212 recordings).
 
-Reading: no rate effect is visible on val. Every contrast range spans zero by a wide margin, and the
-within-species contrast flips the sign of the pooled one for both naming and temperature. Both are description
-(failed: range includes zero; sign differs within species).
+Summary: no rate effect is visible on val. Every contrast range spans zero by a wide margin, and the
+within-species contrast has the opposite sign to the pooled one for both naming and temperature. Both are
+description only (range includes zero; sign differs within species).
 
 ## Caveats
 
@@ -124,6 +129,6 @@ within-species contrast flips the sign of the pooled one for both naming and tem
   both groups. The within-species contrast controls species, not recordist, and its ranges are wide.
 - The rate groups are by native rate only. The v3 network's ultrasound envelope channels (16 to 128 kHz) cannot
   be filled by a 44.1 or 48 kHz recording, so a group difference could come from that input, from recorder kind,
-  or from who recorded what; this read cannot separate them.
-- The tau read changes only the decision; the networks were trained with the full prior in their posterior.
-- Temperature under another tau needs inference and was not read.
+  or from who recorded what; this check cannot separate them.
+- The tau check changes only the decision; the networks were trained with the full prior in their posterior.
+- Temperature under another tau needs inference and was not checked.

@@ -1,9 +1,15 @@
-# Diversity read: recording quantity against recordist diversity, hierarchical sampling, noise sources
+# Diversity analysis: recording quantity against recordist diversity, hierarchical sampling, noise sources
 
 No training and no network inference: saved val predictions, the split and metadata tables, and about 600 stored
 spectrogram windows. Nothing here selects a model, pass, threshold or sampling setting.
 Code: `model/diversity_read.py` (tests: `tests/test_diversity_read.py`). Numbers: `results.json` (headline block
 under `summary`). Full tables: `tables.md`. Run logs: `logs/`.
+
+Question: does a species' naming accuracy on new recordists depend on how many recordings it has, or on how many
+different recordists made them? Short answer: with these data the two cannot be separated. The one finding is the
+recording count, and even that is marginal. The recordist-diversity effect is not clear, because its ranges
+include zero. Two further parts describe sampling schemes and noise sources: only the tempered middle
+scheme adds recordist diversity without extreme repetition.
 
 It extends `experiments/per_species/naming/`, which found that val species with 100+ train recordings score far
 above species with under 20, and left the recordist count as description, not separated from the recording count.
@@ -25,20 +31,20 @@ above species with under 20, and left the recordist count as description, not se
 - ECO-train: 2,913 recordings, 99 species, 34 recordists, 71.6% at 44.1 or 48 kHz.
 - Fold-1 val: 794 recordings, 91 species, 59 recordists, 71.0% at 44.1 or 48 kHz. No val recordist is in either
   train set (checked on every run). Without Poveda: 351 recordings, 76 species, 58 recordists.
-- ECO rows are read only where `eco_part == train`. Fold-1 test and ECO-test are never read.
+- ECO rows are used only where `eco_part == train`. Fold-1 test and ECO-test are never used.
 
-## Rules (fixed before the read)
+## Rules (fixed before the analysis)
 
 - A recordist is a person; every name holding "Poveda" counts as one.
 - Effective number of recordists of a species: the inverse Simpson index of its recordings per recordist. Five
   recordists with equal shares give 5; one recordist holding nearly everything gives about 1.
 - Native-rate class: "low" is 44.1 or 48 kHz, "high" is anything above. A site is a latitude and longitude rounded
   to 0.01 degree; recordings without usable coordinates (353 in fold-1 train, 1,059 in ECO-train) have no site.
-- species_s0 is read against the combined train set, naming_s0 (the second network) against fold-1 train.
+- species_s0 is compared with the combined train set, naming_s0 (the second network) against fold-1 train.
 - Contrast D (diversity at fixed quantity): inside each band of train recordings (<20, 20-49, 50-99, 100+), the
   val species strictly above the band's median effective recordists minus the rest; D is the mean of the band
   differences. Contrast Q (quantity at fixed diversity): the same inside tertile bands of effective recordists,
-  splitting at the band's median train recordings. Cell value: recordist-balanced top-1 over the cell's val
+  splitting at the band's median train recordings. Each cell's value is recordist-balanced top-1 over its val
   recordings, all 91 species. A second version keeps only species with at least 5 val recordings and 2 val
   recordists (30 species) and averages per-species top-1.
 - Logistic model, one row per val recording: named correctly on log2 train recordings, log2 effective recordists
@@ -61,7 +67,7 @@ recordists, 2.75 (1.98) effective recordists; the largest effective number is 7.
 
 - The predictors are only moderately tied: over the val species the correlation of log recordings with log
   effective recordists is 0.53 (combined) and 0.25 (fold-1); with the raw recordist count it is 0.77 and 0.58,
-  which is why the earlier read could not split them. A median split leaves both off-diagonal cells filled
+  which is why the earlier analysis could not split them. A median split leaves both off-diagonal cells filled
   (30 / 15 / 15 / 31 species). Variance inflation over val recordings is 1.57.
 - The limit is val. It has 59 recordists, 48 of its 91 species have one val recordist, and a stratified cell
   holds 6 to 40 val recordists, so the ranges are about as wide as the estimates.
@@ -178,9 +184,9 @@ over 5 / 10 times" are means over 200 simulated passes; chance alone gives 87 ov
 | 9.5 to under 12 | 6,441 | 1,598 | 24 (2.95) | 14 |
 
 - The score cannot see a steady song: a carrier present through the whole recording is in the median it is
-  measured against. A second measure on 400 sampled pool windows (one per recording), narrow-band prominence
-  (the window's time-median spectrum above its own running median over about 2 kHz, above 2 kHz): 18% of pool
-  windows reach 6 dB and 10% reach 10 dB, against 34% and 18% of 200 song windows. Pool windows scoring 12 to
+  measured against. A second measure, narrow-band prominence, was computed on 400 sampled pool windows (one per
+  recording): the window's time-median spectrum above its own running median over about 2 kHz, taken above 2 kHz.
+  18% of pool windows reach 6 dB and 10% reach 10 dB, against 34% and 18% of 200 song windows. Pool windows scoring 12 to
   13: 31% and 21%, the same as song windows. Scoring 9.5 to 12: 16% and 9%. Under 9.5: 6% and 2%.
 - So about one pool window in six carries a steady narrow-band component above 2 kHz (a continuous song or a
   tonal interference; not checked by ear), and dropping the 12 to 13 dB stratum removes the most song-like part
