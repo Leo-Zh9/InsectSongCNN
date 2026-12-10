@@ -121,3 +121,105 @@ alone. Averaging T0's last 4 passes moves it by 0.016 °C, inside noise.
   ensembles); pass averaging costs 4x at inference unless the 4 checkpoints' weights were averaged into one network,
   which was not tested here.
 - One fold, development data only. The locked test set was not read and ECO-test was not scored.
+
+## Matched two-seed ensembles: original data against expanded data
+
+Question: is the expanded data's naming gain still there when both sides are ensembles of the same size? A single
+expanded-data network against an ensemble, or the reverse, mixes the gain from averaging with the gain from data.
+Here each side averages two seeds of one recipe.
+
+    nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
+        --out experiments/ensembles/pair_results.json
+    uv run --offline --with pytest pytest tests/test_ensemble_pair.py
+
+Code: `model/ensemble_pair.py`. Results: `pair_results.json`, which also records each member's input file, seed
+and number of train recordings. The read above (`model/ensemble_read.py`, `results.json`) is not changed by it.
+
+Members (member i of A and member i of B share a seed):
+
+| ensemble | training data | seed 0 | seed 1 |
+|---|---|---|---|
+| A | original | species_s0 | xd_C1 |
+| B | expanded | xd_N1 | xd_N1b |
+
+xd_C1, xd_N1 and xd_N1b are read at their final pass, the last line of each run's history.jsonl. species_s0 has no
+saved passes: its val predictions are `data/.cache/analysis/naming/species_s0_val.npz`, as in the read above, and
+its seed comes from its run.json.
+
+The members and the contrast were fixed before the expanded-data networks' final numbers existed.
+
+Method: as the read above. A member's species probabilities are softmax(mean logits + log prior) per recording,
+with its own prior; an ensemble is the plain mean of its two members' probabilities, aligned by recording id.
+Metrics are `score_split.naming_metrics` (pooled, species-balanced and recordist-balanced top-1, and top-5);
+ranges are `score_flagship.boot_table` (2,000 recordist draws, seed 0, one set of draws for every column, so
+differences are paired). Every table is read on all val and on val without Poveda. The label rule is the one
+above.
+
+Columns: the four members, A, B, and mean_A and mean_B (the mean of the two members' metrics, which is not a
+network).
+
+Differences:
+
+- **B - A on species-balanced top-1, all val: the primary contrast.** Its sign without Poveda is read beside it.
+- xd_N1 - species_s0 and xd_N1b - xd_C1: each matched seed alone.
+- mean_B - mean_A: the mean single-network difference, to set beside B - A.
+- **Each ensemble against each of its own members**: A - species_s0, A - xd_C1, B - xd_N1, B - xd_N1b. These are
+  the differences the rule for the naming model of record is read on (notes/DECISIONS.md R10): the ensemble of the
+  selected condition against its seed-0 member (2.0 points or more of species-balanced top-1, a range excluding
+  zero, the same sign without Poveda) and against its seed-1 member (a positive difference).
+- A - mean_A and B - mean_B: what averaging two seeds adds on average. A description only; R10 is not read from
+  these columns.
+
+Checks before any number, or the read stops:
+
+- all four members hold the same val recordings (each once), labels and species list, with finite logits;
+- member i of A and member i of B carry the same `settings.seed` in their run.json (`--allow-seed-mismatch` reads
+  anyway and records the mismatch; it is for trial runs with other members, not for this read);
+- gate: each run has every pass its settings give, and its final pass file reproduces the val_top1 of its last
+  history.jsonl line (the trainer's number, the argmax of the mean logits without the prior); species_s0
+  reproduces 70.4 / 60.7 / 70.5. A failed gate leaves `pair_results.json` as it was and writes what failed to
+  `pair_results.failed.json`.
+
+Per source: the val records carry no source or origin column (all 794 val recordings come from xeno-canto), so no
+per-source table is read. The code reads one when such a column exists (ranges from 30 recordings per source).
+
+iNaturalist dev part: `model.score_dev` saves each run's per-recording logits and log prior in the .npz beside its
+`--out`. With that file the same columns and differences are read there, with score_dev's measures
+(recordist-balanced, species-balanced and pooled top-1, on all, lossless and lossy files) and its bootstrap over
+observer units, under the members' own priors and with species_s0's prior on every member:
+
+    nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
+        --out experiments/ensembles/pair_results.json --dev-preds experiments/expand_data/dev_scores.npz \
+        --dev-a species_s0,c1 --dev-b n1,n1b --dev-prior species_s0 \
+        --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt
+
+`--dev-a` and `--dev-b` give the members' names as they were passed to `model.score_dev`, in the order of `--a`
+and `--b`. The two reads are tied to the same networks: each dev member must carry its val member's species list
+and log prior, and, when score_dev's .json beside the .npz names the run folders, the folder of that val member.
+The prior separates the two training-data conditions; the folder separates the two seeds of one condition.
+`--dev-prior` is needed with `--dev-preds`. The dev file is checked before the val bootstrap starts. No top-5 is
+read on the dev part, since score_dev has none.
+
+Results: not read yet.
+
+| column | pooled | species-balanced | recordist-balanced | top-5 |
+|---|---|---|---|---|
+| species_s0 | | | | |
+| xd_C1 | | | | |
+| xd_N1 | | | | |
+| xd_N1b | | | | |
+| A | | | | |
+| B | | | | |
+
+| difference | pooled | species-balanced | recordist-balanced | top-5 | without Poveda (signs) |
+|---|---|---|---|---|---|
+| B - A | | | | | |
+| xd_N1 - species_s0 | | | | | |
+| xd_N1b - xd_C1 | | | | | |
+| mean_B - mean_A | | | | | |
+| A - species_s0 (R10) | | | | | |
+| A - xd_C1 (R10) | | | | | |
+| B - xd_N1 (R10) | | | | | |
+| B - xd_N1b (R10) | | | | | |
+| A - mean_A | | | | | |
+| B - mean_B | | | | | |
