@@ -24,7 +24,8 @@ What happens to a candidate, in this order (the first rule that hits is the one 
                         A held person is every name of their group in create_splits.people. A login or name
                         that is a held given name and a surname initial takes the account out when one of its
                         files is in a country of that recordist, a country is not known, or one of its files
-                        matches a recording of the project by fingerprint
+                        matches a recording of the project by fingerprint. Any word of a held name of three
+                        letters or more can be the given name, so a name written surname first is read too
   d_no_place            an iNaturalist file with no coordinates (rule d)
   c_outing              same species and date within 5 km of a held recording, 30 km when obscured; 3 days
                         and 30 km against held recordings longer than 60 s (rule c)
@@ -36,10 +37,14 @@ What happens to a candidate, in this order (the first rule that hits is the one 
   account_*             its whole account is out: a rule c hit, a confirmed copy, an uncleared home range
   copy_of_removed       byte-identical to a file one of the leak rules removed
   copy_of_train         it fingerprint-matches a fold-1 train or ECO-train recording (the existing copy is kept)
-  byte_identical_copy   a second copy of a file already kept (the lowest id of a sha256 group stays)
+  byte_identical_copy   a second copy of a file already kept (the lowest id of a sha256 group stays; where
+                        a source gives no sha256, the hash of the decoded audio stands in for it)
   copy_of_new           a fingerprint copy of a kept file of another account, on the evidence a link needs
                         (the lowest id stays)
   removed_before        with --freeze: a file the earlier run screened and removed, which no rule hits now
+  new_row_held_hit      with --freeze: a new file of an account with frozen rows, when new files alone are
+                        what takes the account out (a name, an outing, a confirmed copy, a home range)
+  new_row_species_conflict  with --freeze: a new file with the bytes of a frozen row and another species
   would_link_frozen_dev with --freeze: a new file that would join or link to a dev unit of the frozen rows
   dev_matches_train     a dev file that fingerprint-matches a selected training file of another unit
 
@@ -50,12 +55,13 @@ limit are not applied here.
 
 A fingerprint pair links two accounts, or names an account as an existing training recordist, only at a
 score of 0.30 or more or when date and place both agree: a wrong link merges two people. An account stays
-out of the dev part, without being linked, when its login or name may be a training recordist's, and when
-one of its files shares a date and a place (5 km, any species) with a training recording; a dev unit that
-shares them with a selected training file moves to the training part. An iNaturalist account also stays
-out of the dev part, as its own unit, when two or more of its files match training recordings by
-fingerprint, whatever their date and place, or when one of its files has a lone hit against a held
-recording: too little to name its owner, enough not to measure on it.
+out of the dev part, without being linked, when its login or name may be a training recordist's or that of
+a person of the kept xeno-canto or BioAcoustica rows, and when one of its files shares a date and a place
+(5 km, any species) with a training recording; a dev unit that shares them with a selected training file
+moves to the training part. An iNaturalist account also stays out of the dev part, as its own unit, when
+two or more of its files match training recordings by fingerprint, whatever their date and place, or when
+one of its files has a lone hit against a held recording: too little to name its owner, enough not to
+measure on it.
 
 The unit column holds one string per linked unit. A unit that is an existing fold-1 train or ECO-train
 recordist carries that person's name exactly as the existing records have it, and is never in the dev
@@ -73,8 +79,23 @@ in has a second fingerprint, of that span, made from the span's stored windows; 
 
 --freeze FILE takes an earlier selection.csv, and --freeze-removed FILE the removed.csv written with it:
 the selected rows are written back as they are and are never removed or drawn again, the files that run
-screened and removed stay removed, and the run only adds files that were not on disk then, none of them
-dev. The ceiling on lone fingerprint hits looks at a source only once all its files are on disk.
+screened and removed stay removed, and the run only adds files that run did not screen, none of them dev.
+A file whose reported rule there is not_downloaded or no_fingerprint was not screened: those two rules
+say what was on disk, not what the file is, so the file is screened afresh. The ceiling on lone
+fingerprint hits looks at a source only once all its files are on disk; with --freeze the threshold is
+the frozen run's (--freeze-threshold, 0.0825 unless given), the ceiling moves nothing, and the report
+says what it would have chosen.
+
+A frozen row is judged as its run judged it: by the rows that run acted on, with the name rule and the
+byte-identical test of that run. What new files alone say against a frozen row or its account takes out
+the new files and is reported; the frozen row stays, and the run goes on. Such files carry
+new_row_held_hit, new_row_species_conflict or would_link_frozen_dev in removed.csv, and a later run does
+not count their evidence against a frozen row either. What the rules of today would change in the frozen
+rows is listed in the report and not applied.
+
+Reruns chain. The next rerun freezes the selection.csv and the removed.csv that the previous rerun wrote,
+the pair the caches were built from, and never an older pair: the rows a rerun added are frozen rows of
+the next one, and its removed.csv carries the marks above.
 
 Held rows are read for exclusion only: id, recordist, date, place, species, genus and duration. Their
 temperature is never read, and no held id, species or label is written to experiments/. Pair-level detail
@@ -134,11 +155,19 @@ LINK_SCORE = 0.30                 # a fingerprint pair links two accounts at thi
 DEV_TRAIN_FILES = 2               # files of an account matching training recordings that keep it out of dev
 MATCHES_TRAINING = "two or more files match training recordings by fingerprint"
 LONE_HELD_HIT = "a file with a lone fingerprint hit against a held recording"
+NEW_PEOPLE = "possible name match to a person of the new xeno-canto or BioAcoustica rows"
 MARGIN_DAYS = 1                   # rule c's file-level margin where a place is missing
 INITIALS_MAX = 4                  # letters after a given name that can still stand for the surnames
 TEMP_RANGE = (0.0, 50.0)          # a thermometer reading outside it is not taken
 TEMP_SPREAD = 5.0                 # start and end further apart than this: no mean
 SPAN_STORE = "new_bioacoustica_span"
+FROZEN_THRESHOLD = 0.0825         # the fingerprint threshold of the published selection: --freeze keeps it
+# rules that say what was on disk, not what the file is: a file whose reported rule is one of them was not
+# screened, and a later run screens it afresh
+TRANSIENT = ("not_downloaded", "no_fingerprint")
+# rules of a run with frozen rows for a file whose evidence speaks against a frozen row: the file goes, the
+# frozen row stays, and no later run counts that evidence against a frozen row either
+SET_ASIDE = ("new_row_held_hit", "new_row_species_conflict", "would_link_frozen_dev")
 ALTERED_FLAG = "altered_audio_mentioned"
 LOSSLESS = re.compile(r"^(pcm_|flac$|alac$)")
 INAT, BA, XC = "inaturalist", "bioacoustica", "xeno-canto"
@@ -159,10 +188,10 @@ CLEARED_POSSIBLE = {("willemse_f", "Luc Willemse")}
 RULES = ["not_downloaded", "not_class_species", "licence", "low_rate", "short", "altered_audio", "no_person",
          "byte_identical_species_conflict", "a_name", "d_no_place", "c_outing", "c_margin", "no_fingerprint",
          "b_fingerprint", "account_c_outing", "account_confirmed_copy", "account_home_range", "copy_of_removed",
-         "copy_of_train", "byte_identical_copy", "copy_of_new", "removed_before", "would_link_frozen_dev",
-         "dev_matches_train"]
+         "copy_of_train", "byte_identical_copy", "copy_of_new", "removed_before", "new_row_held_hit",
+         "new_row_species_conflict", "would_link_frozen_dev", "dev_matches_train"]
 LEAK_RULES = ("a_name", "c_outing", "c_margin", "b_fingerprint", "account_c_outing", "account_confirmed_copy",
-              "account_home_range")
+              "account_home_range", "new_row_held_hit")
 # the stretch of audio a fingerprint covers, per source
 COVERAGE = {INAT: "the first 60 s of the file", XC: "the first 60 s of the file",
             BA: "the first 60 s of the tape, and the chosen 60 s span when that span does not start the tape"}
@@ -215,15 +244,31 @@ _PAIRS = ("а a б b в v г g д d е e ё e ж zh з z и i й y к k л l м 
           "α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps "
           "ω o").split()
 TRANSLIT = {**dict(zip(_PAIRS[::2], _PAIRS[1::2])), "ъ": "", "ь": ""}
+MARKED = "йёїў"                   # one letter each; taken apart they are и, е, і, у and a mark
 
 
-def latin(name):
+def latin(name, marked=True):
     """A name with its Cyrillic and Greek letters written in Latin ones, by one fixed table ('Тимур Гаврилов'
-    gives 'timur gavrilov'). A name with no such letter comes back as it is."""
-    text = unicodedata.normalize("NFD", name or "")
-    if not any(ch.lower() in TRANSLIT for ch in text):
-        return name or ""
-    return "".join(TRANSLIT.get(ch.lower(), ch) for ch in text)
+    gives 'timur gavrilov'). A name with no such letter comes back as it is. marked: й, ё, ї and ў are read by
+    the table (y, e, yi, u), which has to happen before the name is taken apart into letters and marks;
+    without it they are read as the bare letter (i, e, i, u), as the published selection read them."""
+    text = name or ""
+    if marked:
+        whole = unicodedata.normalize("NFC", text)
+        if any(ch.lower() in MARKED for ch in whole):
+            text = "".join(TRANSLIT[ch.lower()] if ch.lower() in MARKED else ch for ch in whole)
+    apart = unicodedata.normalize("NFD", text)
+    if not any(ch.lower() in TRANSLIT for ch in apart):
+        return text
+    return "".join(TRANSLIT.get(ch.lower(), ch) for ch in apart)
+
+
+def readings(name, wide=True):
+    """The Latin readings of a name that the name rule compares: the table's and the bare-letter one
+    ('Сергей' is 'sergey' and 'sergei'). Without `wide`, the bare-letter reading alone: the rule as the
+    published selection was screened with it."""
+    bare = latin(name, marked=False)
+    return [bare] if not wide or latin(name) == bare else [bare, latin(name)]
 
 
 def other_script(name):
@@ -278,15 +323,37 @@ class Links:
 
     def __init__(self):
         self.parent, self.why, self.refused, self._done = {}, [], [], 0
+        self.by, self.left = {}, {}
 
     def add(self, a):
         self.parent.setdefault(a, a)
 
-    def join(self, a, b, reason):
+    def join(self, a, b, reason, by=()):
+        """by: with frozen rows, the new files that carry this link. A link that a row of the frozen run
+        carries too is given without it, and then it is that run's link whatever else carries it."""
         self.add(a)
         self.add(b)
         if a != b:
-            self.why.append((reason, *sorted((a, b))))
+            w = (reason, *sorted((a, b)))
+            self.why.append(w)
+            if not by:
+                self.by[w] = None
+            elif self.by.get(w, set()) is not None:
+                self.by[w] = self.by.get(w, set()) | set(by)
+
+    def set_aside(self, guarded):
+        """With frozen rows: a link that only new files carry may not reach a guarded account (one of a
+        frozen dev unit). Such a link is left out of the groups; returns {link: the files that carry it}.
+        A link is left out when, by the links of the frozen run's rows alone, its two ends are in two
+        groups and one of the two holds a guarded account. No left-out link moves an account into or out
+        of such a group, so which links go does not depend on the order they are looked at in."""
+        fresh = {w: ids for w, ids in self.by.items() if ids}
+        self.left, self._done = fresh, -1
+        roots = {self.find(a) for a in guarded}
+        self.left = {w: set(ids) for w, ids in sorted(fresh.items())
+                     if self._find(w[1]) != self._find(w[2]) and {self._find(w[1]), self._find(w[2])} & roots}
+        self._done = -1
+        return dict(self.left)
 
     def _find(self, a):
         while self.parent[a] != a:
@@ -301,7 +368,8 @@ class Links:
         self.refused = []
         person = {a: a.startswith("train:") for a in self.parent}
         rank = {r: n for n, r in enumerate(LINK_ORDER)}
-        for reason, a, b in sorted(set(self.why), key=lambda w: (rank.get(w[0], len(rank)), w[1], w[2])):
+        for reason, a, b in sorted(set(self.why) - set(self.left),
+                                   key=lambda w: (rank.get(w[0], len(rank)), w[1], w[2])):
             ra, rb = self._find(a), self._find(b)
             if ra == rb:
                 continue
@@ -515,16 +583,27 @@ def xc_complete(xc_dir, window=None, max_windows=None):
     for rid, d in decoded.items():
         try:
             want = min(int(d["n_samples_44k"]) // window, max_windows)
+            shard = xc_dir / "spectrograms" / f"spec_{int(d['shard']):05d}.npy"
             rate[rid] = int(d["native_sr"])
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError):             # a row cut short by a writer still at work
             continue
-        if want > 0 and have[rid] == want and (xc_dir / "spectrograms" / f"spec_{int(d['shard']):05d}.npy").exists():
+        if want > 0 and have[rid] == want and shard.exists():
             done.add(rid)
     return done, [c for c in clips if c["recording_id"] in done], rate
 
 
-def xc_candidates(rows, done=(), rate=None, failed=()):
-    """failed: ids the prepare step gave up on. They are settled, as the finished ones are."""
+def decoded_hashes(xc_dir):
+    """id -> the sha256 and the length of the decoded audio (decoded.csv). It stands in for the sha256 of
+    the file where the source gives none: two uploads of one file decode to the same samples."""
+    import prepare_data as pd
+    return {d["recording_id"]: f"{d['sha256_native']}:{d['n_samples_native']}"
+            for d in pd.read_appended(Path(xc_dir) / "decoded.csv")
+            if len(d.get("sha256_native") or "") == 64 and d.get("n_samples_native")}
+
+
+def xc_candidates(rows, done=(), rate=None, failed=(), decoded=None):
+    """failed: ids the prepare step gave up on. They are settled, as the finished ones are.
+    decoded: decoded_hashes of the finished ones."""
     out = []
     for r in rows:
         rid = r["recording_id"]
@@ -534,6 +613,7 @@ def xc_candidates(rows, done=(), rate=None, failed=()):
             "country": r["country"],
             "licence": fc.licence_code(r["license"]), "rights_holder": r["recordist"],
             "url": f"https://xeno-canto.org/{rid[2:]}", "sha256": "", "file_name": "", "bytes": "",
+            "decoded": (decoded or {}).get(rid, "") if rid in done else "",
             "lossless": r["audio_format"] != "audio/mpeg", "sample_rate": (rate or {}).get(rid),
             "duration_s": num(r["duration_s"]),
             "status": "ok" if rid in done else "failed: prepare" if rid in failed else "pending",
@@ -759,11 +839,11 @@ def all_matches(cands, project, fp_root=FP_ROOT, work=WORK, workers=3):
 
 # ----------------------------------------------------------------------------- rule a: names
 
-def name_verdict(c, held):
+def name_verdict(c, held, wide=True):
     """('held' | 'possible' | '', held name, rule) for a candidate: the strongest reading over its names
     and login, and over what its listing already said. D14's cleared pair is not a match. Cyrillic and
-    Greek names are read in Latin letters."""
-    names = [latin(n) for n in c["names"]]
+    Greek names are read in Latin letters, in each of their readings (`wide`, see readings)."""
+    names = [r for n in c["names"] for r in readings(n, wide)]
     if c["source"] == INAT:
         v = fi.observer_check(held, names, c["login"])
     else:
@@ -787,37 +867,44 @@ def name_verdict(c, held):
     return v
 
 
-def held_matcher(project):
+def held_matcher(project, wide=True):
     """The name test over the held names (Cyrillic and Greek ones in Latin letters)."""
-    return fc.Held({latin(n) for n in project["held_names"]})
+    return fc.Held({r for n in project["held_names"] for r in readings(n, wide)})
 
 
-def held_countries(project):
+def held_countries(project, wide=True):
     """Held name, as held_matcher has it -> the countries of that person's held rows ('' is a row with none)."""
-    return {latin(n): v for n, v in project.get("held_countries", {}).items()}
+    return {r: v for n, v in project.get("held_countries", {}).items() for r in readings(n, wide)}
 
 
-def by_given(people):
-    """Given name of three letters or more -> the (tokens, name) of each person of two tokens or more."""
+def by_given(people, wide=True):
+    """Given name of three letters or more -> (the words that can be the surname, name) of each person of
+    two words or more. The first word is the given name, and the surname is the word after it or the last
+    one. With `wide` every other word of three letters or more can be the given name as well, with any of
+    the rest as the surname: a held name written surname first ('Vandenberg Tomas') is found too."""
     out = defaultdict(list)
     for tokens, name in people:
-        if len(tokens) >= 2 and len(tokens[0]) >= 3:
-            out[tokens[0]].append((tokens, name))
+        if len(tokens) < 2:
+            continue
+        if len(tokens[0]) >= 3:
+            out[tokens[0]].append(((tokens[1], tokens[-1]), name))
+        for i in range(1, len(tokens) if wide else 0):
+            if len(tokens[i]) >= 3:
+                out[tokens[i]].append((tuple(tokens[:i] + tokens[i + 1:]), name))
     return out
 
 
-def given_and_initial(text, index):
+def given_and_initial(text, index, wide=True):
     """Names of `index` (by_given) that `text` can be short for: the given name, then the initial of a
     surname, then either no more than INITIALS_MAX letters in all or more of that surname. 'marta_fp' and
     'tomasvini' read as 'Marta Fischer' and 'Tomas Vandenberg' this way."""
-    k = "".join(fc.tokens(latin(text or "")))
     found = set()
-    for n in range(3, len(k)):
-        rest = k[n:]
-        for tokens, name in index.get(k[:n], ()):
-            if any(rest[0] == s[0] and (len(rest) <= INITIALS_MAX or s.startswith(rest))
-                   for s in (tokens[1], tokens[-1])):
-                found.add(name)
+    for k in {"".join(fc.tokens(r)) for r in readings(text or "", wide)}:
+        for n in range(3, len(k)):
+            rest = k[n:]
+            for surnames, name in index.get(k[:n], ()):
+                if any(rest[0] == s[0] and (len(rest) <= INITIALS_MAX or s.startswith(rest)) for s in surnames):
+                    found.add(name)
     return sorted(found)
 
 
@@ -827,13 +914,13 @@ def copied_accounts(cands, matches):
     return {acc[a] for kind in ("held", "train") for a, _, _ in matches[kind] if a in acc}
 
 
-def initials_rule(cands, people, countries, copied=()):
+def initials_rule(cands, people, countries, copied=(), wide=True):
     """The given-name-and-initial clause of rule a, by account: {account: {held_names, out, why}}. Such a
     match is weak, so a second fact decides: the account is out when one of its files is in a country where
     that held recordist has rows, when the country of a file or of a held row is not known, or when a file
     of the account matches a recording of the project by fingerprint (`copied`): its owner had a hand in
     the project's recordings, whatever the country."""
-    index = by_given(people)
+    index = by_given(people, wide)
     by_acc = defaultdict(list)
     for c in cands:
         by_acc[c["account"]].append(c)
@@ -843,7 +930,7 @@ def initials_rule(cands, people, countries, copied=()):
         names = set()
         for t in {t for f in files for t in [f["login"], *f["names"]] if t and t.strip()}:
             if t not in memo:
-                memo[t] = given_and_initial(t, index)
+                memo[t] = given_and_initial(t, index, wide)
             names.update(memo[t])
         if not names:
             continue
@@ -879,21 +966,23 @@ def fingerprint_doubt(by_id, train_ids, lone_ids):
     return dict(out)
 
 
-def loose_train_names(cands, train_matcher):
+def loose_train_names(cands, train_matcher, wide=True):
     """Login accounts whose login or name may be a training recordist's: any reading of the name test,
     exact or possible, or a given name followed by a surname initial. Such an account stays out of the dev
-    part. It is not made one unit with that recordist: that takes a real link."""
-    index = by_given(train_matcher.people)
+    part. It is not made one unit with that recordist: that takes a real link. train_matcher: the name
+    test over the people to compare with, the existing training recordists or the people of the new rows."""
+    index = by_given(train_matcher.people, wide)
     by_acc = defaultdict(list)
     for c in cands:
         if c["source"] in LOGIN_SOURCES:
             by_acc[c["account"]].append(c)
     out, memo = set(), {}
     for acc, files in by_acc.items():
-        key = (files[0]["login"], tuple(sorted({latin(n) for f in files for n in f["names"] if n and n.strip()})))
+        key = (files[0]["login"], tuple(sorted({r for f in files for n in f["names"] if n and n.strip()
+                                                for r in readings(n, wide)})))
         if key not in memo:
             memo[key] = bool(fi.observer_check(train_matcher, list(key[1]), key[0])[0]
-                             or any(given_and_initial(t, index) for t in (key[0], *key[1])))
+                             or any(given_and_initial(t, index, wide) for t in (key[0], *key[1])))
         if memo[key]:
             out.add(acc)
     return out
@@ -1143,13 +1232,46 @@ def exempt_accounts(cands, train):
     return {c["account"] for c in cands if c["source"] == XC and c["names"] and c["names"][0] in names}
 
 
-def sha_groups(cands):
-    """Downloaded files with the same sha256 and size, two or more: {key: files by id}."""
+def sha_groups(cands, decoded=True):
+    """Downloaded files with the same bytes, two or more: {key: files by id}. The key is the sha256 and the
+    size of the file. Where the source gives no sha256 (xeno-canto) and `decoded` is set, it is the hash
+    and the length of the decoded audio; without `decoded` such files are in no group, as in the published
+    selection."""
     sha = defaultdict(list)
     for c in cands:
         if c["status"] == "ok" and c["sha256"]:
             sha[(c["sha256"], str(c["bytes"]))].append(c)
+        elif c["status"] == "ok" and decoded and c.get("decoded"):
+            sha[("decoded", c["decoded"])].append(c)
     return {k: sorted(v, key=lambda c: natural(c["id"])) for k, v in sha.items() if len(v) > 1}
+
+
+def mixed_species(cands, decoded=True):
+    """Ids of the files of a byte-identical group that is filed under two species."""
+    return {c["id"] for group in sha_groups(cands, decoded).values()
+            if len({c["species"] for c in group}) > 1 for c in group}
+
+
+def names_out(cands, project, matches, wide=True):
+    """The accounts that the given-name-and-initial clause of rule a takes out, from these candidates alone."""
+    matcher = held_matcher(project, wide)
+    return {acc for acc, m in initials_rule(cands, matcher.people, held_countries(project, wide),
+                                            copied_accounts(cands, matches), wide).items() if m["out"]}
+
+
+def accounts_out(cands, project, matches, threshold, widen_all=False):
+    """The accounts that each whole-account rule takes out, from these candidates alone, and their
+    confirmed copies of held recordings: ({rule: accounts}, confirmed)."""
+    by_id = {c["id"]: c for c in cands}
+    held = project["held"]
+    outings = Outings(held)
+    confirmed, _, _ = copies(matches["held"], threshold, by_id, {h["id"]: h for h in held},
+                             {h["id"]: (h["set"] == "eco_test", h["unit"]) for h in held}, TWO_HITS,
+                             exempt_accounts(cands, project["train"]))
+    return {"account_c_outing": {c["account"] for c in cands
+                                 if outings.hit(c, widen_all and c["source"] in LOGIN_SOURCES)[0] is not None},
+            "account_confirmed_copy": {by_id[a]["account"] for a in confirmed},
+            "account_home_range": {r["account"] for r in home_ranges(cands, held) if not r["cleared"]}}, confirmed
 
 
 def two_hit_groups(pairs, threshold, by_id, held_by_id, exempt):
@@ -1182,7 +1304,7 @@ def natural(rid):
     return tuple(int(x) for x in re.findall(r"\d+", rid)) or (0,), rid
 
 
-def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, frozen=None, gone=None):
+def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, frozen=None, gone=None, fixed=None):
     """Apply every rule. Pure: no disk, no clock. Returns a dict with `selection` (rows of selection.csv),
     `removed` (rows of removed.csv) and the pieces the report and the checks use.
 
@@ -1193,7 +1315,9 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     its cell, and removed when it would link to a frozen dev unit.
     gone: the rows of the removed.csv written with that selection, by id, for the files that run screened
     (read_removed). They stay removed and are written back as they are, so a rerun adds only files that
-    were not on disk before."""
+    were not on disk before.
+    fixed: the fingerprint threshold of the frozen run. It is used as it is; what the ceiling on lone hits
+    would have chosen is worked out and reported, and decides nothing."""
     frozen, gone = frozen or {}, gone or {}
     held, train = project["held"], project["train"]
     by_id = {c["id"]: c for c in cands}
@@ -1206,11 +1330,51 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         raise SystemExit(f"{len(both)} ids are both frozen and removed before: {both[:5]}")
     classes = set(project["classes"])
     hits, held_back = defaultdict(list), defaultdict(list)
+    by_account = defaultdict(list)
+    for c in cands:
+        by_account[c["account"]].append(c)
+    # with frozen rows: `old` are the rows whose evidence the frozen run acted on, and every other candidate
+    # is new. What new files alone say against an account with frozen rows takes out the new files of that
+    # account (new_row_held_hit) and is reported (`news`); the frozen rows stay.
+    old = settled(frozen, gone) if frozen else None
+    past_cands = [c for c in cands if c["id"] in old] if frozen else []
+    has_frozen = {by_id[i]["account"] for i in frozen}
+    news = defaultdict(set)
 
     def out(c, rule):
         book = held_back if c["id"] in frozen else hits       # a frozen row stays where it is
         if rule not in book[c["id"]]:
             book[c["id"]].append(rule)
+
+    def new(*ids):
+        """Those of the ids that the frozen run did not act on: none without frozen rows."""
+        return [i for i in ids if old is not None and i not in old]
+
+    def shown(acc, names):
+        """The new files that alone show one of these names for the account: none when a row of the frozen
+        run shows one too."""
+        files = [f for f in by_account[acc] if set(f["persons"]) & set(names)] if old is not None else []
+        return [] if any(f["id"] in old for f in files) else [f["id"] for f in files]
+
+    def arrived(*accs):
+        """The files of those of the accounts that have no row of the frozen run."""
+        return [f["id"] for acc in accs if old is not None and not any(f["id"] in old for f in by_account[acc])
+                for f in by_account[acc]]
+
+    def account_out(acc, rule, before):
+        """Take the files of an account out by a whole-account rule. before: the accounts the rule takes
+        out on the rows of the frozen run alone. An account with frozen rows that is not among them is out
+        on the word of new files: those go, the frozen rows stay, and the account is reported. (With no
+        new file of its own it is the rule that changed, which not_applied reports.)"""
+        aside = acc in has_frozen and acc not in before
+        if aside and any(c["id"] not in old for c in by_account[acc]):
+            news[acc].add(rule)
+        for c in by_account[acc]:
+            if not aside:
+                out(c, rule)
+            elif c["id"] not in old:
+                out(c, "new_row_held_hit")
+        return aside
 
     # ---- rows that never get as far as the leak rules
     for c in cands:
@@ -1229,10 +1393,15 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         if c.get("no_person"):
             out(c, "no_person")
     sha = sha_groups(cands)
+    past_mixed = mixed_species(past_cands, decoded=False)
     for group in sha.values():                                # one file, two species: the label is not reliable
         if len({c["species"] for c in group}) > 1:
             for c in group:
                 out(c, "byte_identical_species_conflict")
+            if any(c["id"] in frozen and c["id"] not in past_mixed for c in group):
+                for c in group:                               # a frozen row stays; what speaks against it goes
+                    if c["id"] not in old:
+                        out(c, "new_row_species_conflict")
 
     # ---- rule a
     matcher = held_matcher(project)
@@ -1246,12 +1415,13 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         if verdict[c["id"]][0]:
             out(c, "a_name")
     abbreviated = initials_rule(cands, matcher.people, held_countries(project), copied_accounts(cands, matches))
-    for c in cands:
-        m = abbreviated.get(c["account"])
-        if m and m["out"]:
-            if not verdict[c["id"]][0]:
-                verdict[c["id"]] = ("possible", m["held_names"][0], "given name and surname initial")
-            out(c, "a_name")
+    past_names = names_out(past_cands, project, matches, wide=False) if frozen else set()
+    for acc, m in abbreviated.items():
+        if m["out"]:
+            aside = account_out(acc, "a_name", past_names)
+            for c in by_account[acc]:
+                if not verdict[c["id"]][0] and not (aside and c["id"] in old):
+                    verdict[c["id"]] = ("possible", m["held_names"][0], "given name and surname initial")
 
     # ---- rule d
     for c in cands:
@@ -1283,7 +1453,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     screened = Counter(c["source"] for c in cands if c["status"] == "ok" and c["species"] in classes)
     before_b = {i: list(v) for i, v in hits.items() if v}
     exempt = exempt_accounts(cands, train)
-    steps, chosen = [], None
+    steps, chosen, kept = [], None, None
     for step in gate["halving_rule"]:
         t = step["threshold"]
         confirmed, lone, best = copies(matches["held"], t, by_id, held_by_id, held_owner, TWO_HITS, exempt)
@@ -1297,6 +1467,13 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                       "new_pairs": sum(s >= t for _, _, s in matches["new"])})
         if chosen is None and all(share[s] <= LONE_CEILING for s in SOURCES if s in complete):
             chosen = (t, step, confirmed, lone, best)
+        if fixed is not None and abs(t - fixed) < 1e-9:
+            kept = (t, step, confirmed, lone, best)
+    by_ceiling = chosen[0] if chosen else None                # what the ceiling asks for, used or not
+    if fixed is not None:
+        if kept is None:
+            raise SystemExit(f"the frozen threshold {fixed} is not a step of the gate's table")
+        chosen = kept
     if chosen is None:
         raise SystemExit("lone fingerprint hits stay above the ceiling at every threshold of the gate's table")
     threshold, gate_step, confirmed, lone, best = chosen
@@ -1304,18 +1481,15 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         out(by_id[a], "b_fingerprint")
 
     # ---- whole accounts
-    by_account = defaultdict(list)
-    for c in cands:
-        by_account[c["account"]].append(c)
     acc_c = {by_id[i]["account"] for i in c_hit}
     acc_copy = {by_id[a]["account"] for a in confirmed}
     ranges = home_ranges(cands, held)
     acc_range = {r["account"] for r in ranges if not r["cleared"]}
+    past_out = accounts_out(past_cands, project, matches, threshold, widen_all)[0] if frozen else {}
     for rule, accs in (("account_c_outing", acc_c), ("account_confirmed_copy", acc_copy),
                        ("account_home_range", acc_range)):
         for acc in accs:
-            for c in by_account[acc]:
-                out(c, rule)
+            account_out(acc, rule, past_out.get(rule, ()))
 
     # ---- byte-identical files: a copy of a removed file goes with it
     for group in sha.values():
@@ -1374,11 +1548,11 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         if c["source"] == BA:                                 # a joint credit is its people
             for part in acc[3:].split("+"):
                 if "ba:" + part in by_account and part:
-                    links.join(acc, "ba:" + part, "joint credit")
+                    links.join(acc, "ba:" + part, "joint credit", arrived(acc, "ba:" + part))
         if c["source"] == XC:
             for p in cs.JOINT.split(c["names"][0]):
                 if p.strip() and "xc:" + cs.name_key(p) in by_account:
-                    links.join(acc, "xc:" + cs.name_key(p), "joint credit")
+                    links.join(acc, "xc:" + cs.name_key(p), "joint credit", arrived(acc, "xc:" + cs.name_key(p)))
     for acc, names in acc_names.items():
         src = by_account[acc][0]["source"]
         for p in names:
@@ -1390,20 +1564,20 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                 if m[0] == "held":
                     persons.add(name_person[m[1]])
             for person in persons:
-                links.join(acc, tnode[person], "name of a training recordist")
+                links.join(acc, tnode[person], "name of a training recordist", shown(acc, [p]))
         for f in by_account[acc]:
             if f["known"]:
                 never_dev[acc].add("listed as a recordist of records.csv")
                 who = f["known"].rsplit(" (", 1)[0]
                 if f["known"].endswith("(train)") and who in name_person:
-                    links.join(acc, tnode[name_person[who]], "name of a training recordist")
+                    links.join(acc, tnode[name_person[who]], "name of a training recordist", new(f["id"]))
     named = defaultdict(set)                                  # person name -> non-login accounts
     for acc, names in acc_names.items():
         if by_account[acc][0]["source"] not in LOGIN_SOURCES:
             for p in names:
                 named[p].add(acc)
     new_matcher = fc.Held(set(named)) if named else None
-    by_display = defaultdict(set)
+    by_display = defaultdict(lambda: defaultdict(set))        # name key -> account -> its names with that key
     for acc, names in acc_names.items():
         for p in names:
             if new_matcher:
@@ -1411,30 +1585,32 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                 if m[0] == "held":
                     for other in named[m[1]]:
                         if other != acc:
-                            links.join(acc, other, "same name")
+                            links.join(acc, other, "same name", shown(acc, [p]) + shown(other, [m[1]]))
             if by_account[acc][0]["source"] in LOGIN_SOURCES and len(fc.tokens(p)) >= 2:
-                by_display[cs.name_key(p)].add(acc)
+                by_display[cs.name_key(p)][acc].add(p)
+    # the first of a group is joined to each other one: with frozen rows it is one that a row of the frozen
+    # run puts in the group, so that the links of that run do not hang on a new file
     for accs in by_display.values():
-        accs = sorted(accs)
-        for other in accs[1:]:
-            links.join(accs[0], other, "same display name")
+        first, *rest = sorted(accs, key=lambda a: (bool(shown(a, accs[a])), a))
+        for other in rest:
+            links.join(first, other, "same display name", shown(first, accs[first]) + shown(other, accs[other]))
     for group in sha.values():
-        people = [c for c in group if not c.get("no_person")]
+        people = sorted((c for c in group if not c.get("no_person")), key=lambda c: bool(new(c["id"])))
         for c in people[1:]:
             if c["account"] != people[0]["account"]:
-                links.join(people[0]["account"], c["account"], "byte-identical file")
+                links.join(people[0]["account"], c["account"], "byte-identical file", new(people[0]["id"], c["id"]))
     # a fingerprint pair links two accounts, or names an account as a training recordist, on strong
     # evidence only (LINK_SCORE, or date and place both): a wrong link merges two people for good
     for a, b, s in matches["train"]:
         if s >= threshold and a in by_id and b in train_by_id and strong(by_id[a], train_by_id[b], s):
-            links.join(by_id[a]["account"], tnode[train_owner[b]], "confirmed copy of a training recording")
+            links.join(by_id[a]["account"], tnode[train_owner[b]], "confirmed copy of a training recording", new(a))
     n_confirmed, n_lone, n_best = copies(
         [(a, b, s) for a, b, s in matches["new"]] + [(b, a, s) for a, b, s in matches["new"]],
         threshold, by_id, by_id, {c["id"]: c["account"] for c in cands})
     for a, b, s in matches["new"]:
         if s >= threshold and a in by_id and b in by_id and by_id[a]["account"] != by_id[b]["account"] \
                 and strong(by_id[a], by_id[b], s):
-            links.join(by_id[a]["account"], by_id[b]["account"], "confirmed copy between accounts")
+            links.join(by_id[a]["account"], by_id[b]["account"], "confirmed copy between accounts", new(a, b))
     # a shared outing between two accounts: same species and date, both places known
     slot = defaultdict(list)
     for c in cands:
@@ -1446,7 +1622,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         for i, x in enumerate(group):
             for y in group[i + 1:]:
                 if x["account"] != y["account"] and same_place(x, y):
-                    links.join(x["account"], y["account"], "shared outing")
+                    links.join(x["account"], y["account"], "shared outing", new(x["id"], y["id"]))
     # what keeps an account out of the dev part without making it one unit with anybody: a shared outing
     # with a training recording (same species; or any species on the same date and place), and a login or
     # name that may be a training recordist's
@@ -1465,12 +1641,18 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     loose = loose_train_names(cands, train_matcher)
     for acc in loose:
         never_dev[acc].add("possible name match to a training recordist")
+    # the people of the kept rows that are not login accounts train as well, so the same holds for them
+    # (those rows are settled here: nothing below removes one, save for a link to a frozen dev unit)
+    people = {p for c in cands if c["source"] not in LOGIN_SOURCES and c["status"] == "ok" and not hits[c["id"]]
+              for p in c["persons"] if p and p.strip()}
+    loose_new = loose_train_names(cands, fc.Held(people)) if people else set()
+    for acc in loose_new:
+        never_dev[acc].add(NEW_PEOPLE)
     doubt = fingerprint_doubt(by_id, t_best, lone)
     for acc, why in doubt.items():
         never_dev[acc] |= why
 
     # ---- units
-    groups = links.groups()
     frozen_unit = {}
     for rid, row in frozen.items():
         if frozen_unit.setdefault(by_id[rid]["account"], row["unit"]) != row["unit"]:
@@ -1479,6 +1661,14 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     for row in frozen.values():
         if frozen_part.setdefault(row["unit"], row["part"]) != row["part"]:
             raise SystemExit(f"the frozen rows put the unit {row['unit']} in two parts")
+    # a link that only new files carry does not reach a frozen dev unit: the files go, the link is not made
+    dev_accounts = {acc for acc, u in frozen_unit.items() if frozen_part[u] == "dev"}
+    left = links.set_aside(dev_accounts) if frozen else {}
+    for ids in left.values():
+        for i in sorted(ids, key=natural):
+            out(by_id[i], "would_link_frozen_dev")
+    ends = {x for _, a, b in left for x in (a, b) if not x.startswith("train:")}
+    groups = links.groups()
     unit_of, unit_train = {}, {}
     for root, members in groups.items():
         persons = sorted(m[6:] for m in members if m.startswith("train:"))
@@ -1492,12 +1682,14 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             unit_of[m] = frozen_unit.get(m, name)
         if persons:
             unit_train[name] = persons
-        # a new file may not join a frozen dev unit: neither by its own account nor through a link
-        if any(frozen_part.get(frozen_unit.get(m)) == "dev" for m in accounts):
+        # a new file may not join a frozen dev unit: neither by its own account nor through a link, made
+        # or left out. An account with frozen training rows keeps its other new files: only the files
+        # that carry a left-out link went, above. Every such file is marked, whatever else removes it.
+        if any(m in dev_accounts or m in ends for m in accounts):
             for m in accounts:
-                if m not in frozen_unit or frozen_part[frozen_unit[m]] == "dev":
+                if m not in frozen_unit or m in dev_accounts:
                     for c in by_account[m]:
-                        if c["id"] not in frozen and not hits[c["id"]]:
+                        if c["id"] not in old:
                             out(c, "would_link_frozen_dev")
     multi_train = sorted(set(links.refused))
 
@@ -1594,6 +1786,29 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             rnd += 1
     selection.sort(key=lambda r: (SOURCES.index(r["source"]), r["part"], r["species"], r["priority"]))
 
+    # ---- with frozen rows: what today's name rule and byte-identical test would change in them. Reported,
+    # not applied: a frozen row is judged as its run judged it.
+    not_applied = None
+    if frozen:
+        old_matcher = held_matcher(project, wide=False)
+        wider = names_out(past_cands, project, matches) - past_names
+        named_now = Counter(by_id[i]["account"] for i in frozen
+                            if by_id[i]["account"] in wider
+                            or (verdict[i][0] and verdict[i][2] != "given name and surname initial"
+                                and not name_verdict(by_id[i], old_matcher, wide=False)[0]))
+        dev_cands = [c for c in cands if c["account"] in dev_accounts]
+        loose_then = loose_train_names(dev_cands, train_matcher, wide=False)
+        n_dev = Counter(by_id[i]["account"] for i, row in frozen.items() if row["part"] == "dev")
+        not_applied = {
+            "a_name": dict(sorted(named_now.items())),
+            "never_dev": {acc: {"dev_files": n_dev[acc],
+                                "why": sorted(never_dev[acc] & {"possible name match to a training recordist",
+                                                                NEW_PEOPLE})}
+                          for acc in sorted(((loose | loose_new) & dev_accounts) - loose_then)},
+            "same_decoded_audio": sorted(([c["id"] for c in group if c["id"] in frozen] for key, group in sha.items()
+                                          if key[0] == "decoded" and sum(c["id"] in frozen for c in group) > 1),
+                                         key=lambda ids: natural(ids[0]))}
+
     order = {r: n for n, r in enumerate(RULES)}
     removed = []
     for c in sorted(cands, key=lambda c: (SOURCES.index(c["source"]), natural(c["id"]))):
@@ -1605,7 +1820,8 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                             "rule": rules[0], "all_rules": ";".join(rules)})
 
     return {"selection": selection, "removed": removed, "hits": hits, "threshold": threshold,
-            "gate_step": gate_step, "steps": steps, "verdict": verdict, "c_hit": c_hit, "m_hit": m_hit,
+            "gate_step": gate_step, "steps": steps, "fixed": fixed, "by_ceiling": by_ceiling,
+            "verdict": verdict, "c_hit": c_hit, "m_hit": m_hit,
             "abbreviated": abbreviated, "confirmed": confirmed, "lone": lone, "best": best, "ranges": ranges,
             "accounts_out": {"account_c_outing": acc_c, "account_confirmed_copy": acc_copy,
                              "account_home_range": acc_range},
@@ -1616,6 +1832,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             "copy_pairs": copy_pairs, "sha": sha, "screened": screened,
             "parse_rules": parse_rules, "by_id": by_id, "before_b": before_b, "widen_all": widen_all,
             "complete": tuple(s for s in SOURCES if s in complete), "frozen": frozen, "held_back": held_back, "gone": gone,
+            "news": news, "left": left, "not_applied": not_applied, "loose_new": loose_new,
             "exempt": exempt, "two_hits": two_hit_groups(matches["held"], threshold, by_id, held_by_id, exempt)}
 
 
@@ -1631,28 +1848,36 @@ ZEROS = ["rule_a", "rule_b", "rule_c", "rule_d", "account_out", "held_or_dropped
 
 def violations(selection, cands, project, matches, threshold, links, widen_all=False, frozen=None, gone=None):
     """Count what must be zero, from the selection rows and the inputs alone: nothing the screen wrote down
-    about its own decisions is trusted here. Returns {check: [recording ids]}. A frozen row is checked like
-    any other: the screen never removes one, so a frozen row that a leak rule now hits stops the run here."""
+    about its own decisions is trusted here, save for the links it left out, and those are checked against
+    the rows. Returns {check: [recording ids]}.
+
+    A row's own name, fingerprint, outing and place are checked on every row. What other files say about a
+    row's account or its bytes is taken from all candidates for a new row. For a frozen row it must also
+    follow from the rows the frozen run acted on (settled), under the name rule and the byte-identical
+    test of that run: the screen never removes a frozen row, so one that those rows speak against stops
+    the run here, and what only new files say is not held against it."""
     by_id = {c["id"]: c for c in cands}
     bad = {k: [] for k in ZEROS}
+    frozen = frozen or {}
     kept_out = set(gone or ())                                # the files an earlier run screened and removed
-    matcher = held_matcher(project)
-    abbreviated = {acc for acc, m in initials_rule(cands, matcher.people, held_countries(project),
-                                                   copied_accounts(cands, matches)).items() if m["out"]}
     outings = Outings(project["held"])
     classes = set(project["classes"])
-    held_ids = {h["id"]: h for h in project["held"]}
-    held_owner = {h["id"]: (h["set"] == "eco_test", h["unit"]) for h in project["held"]}
     held_hit = {a for a, b, s in matches["held"] if s >= threshold}
     train_hit = {a for a, b, s in matches["train"] if s >= threshold}
-    confirmed, _, _ = copies(matches["held"], threshold, by_id, held_ids, held_owner, TWO_HITS,
-                             exempt_accounts(cands, project["train"]))
-    mixed = {c["id"] for group in sha_groups(cands).values() if len({c["species"] for c in group}) > 1
-             for c in group}
-    gone = {by_id[a]["account"] for a in confirmed}
-    gone |= {c["account"] for c in cands
-             if outings.hit(c, widen_all and c["source"] in LOGIN_SOURCES)[0] is not None}
-    gone |= {r["account"] for r in home_ranges(cands, project["held"]) if not r["cleared"]}
+
+    def view(some, wide=True, decoded=True):
+        """What a set of candidates says about whole accounts and byte-identical groups."""
+        out, confirmed = accounts_out(some, project, matches, threshold, widen_all)
+        return {"matcher": held_matcher(project, wide), "wide": wide,
+                "names": names_out(some, project, matches, wide), "out": set().union(*out.values()),
+                "mixed": mixed_species(some, decoded),
+                "doubt": set(fingerprint_doubt({c["id"]: c for c in some}, train_hit, held_hit - set(confirmed)))}
+    now = view(cands)
+    acted_on = settled(frozen, gone) if frozen else set()
+    then = view([c for c in cands if c["id"] in acted_on], wide=False, decoded=False) if frozen else now
+
+    def said(rid, key, x):
+        return x in now[key] and (rid not in frozen or x in then[key])
     rows, cells = {}, Counter()
     for r in selection:
         rid = r["recording_id"]
@@ -1662,7 +1887,8 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
         rows[rid] = r
         cells[(r["source"], r["part"], r["species"], str(r["priority"]))] += 1
         c = by_id[rid]
-        if name_verdict(c, matcher)[0] or c["account"] in abbreviated:
+        mine = then if rid in frozen else now
+        if name_verdict(c, mine["matcher"], mine["wide"])[0] or said(rid, "names", c["account"]):
             bad["rule_a"].append(rid)
         if rid in held_hit or c.get("fp") != "ok":
             bad["rule_b"].append(rid)
@@ -1671,7 +1897,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
             bad["rule_c"].append(rid)
         if c["source"] in LOGIN_SOURCES and c["place"] is None:
             bad["rule_d"].append(rid)
-        if c["account"] in gone:
+        if said(rid, "out", c["account"]):
             bad["account_out"].append(rid)
         if rid in project["blocked"]:
             bad["held_or_dropped_id"].append(rid)
@@ -1680,7 +1906,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
         if (c["status"] != "ok" or c["species"] not in classes or r["species"] != c["species"]
                 or not fc.licence_ok(c["licence"]) or (c["sample_rate"] or MIN_RATE) < MIN_RATE
                 or (c["duration_s"] or MIN_SECONDS) < MIN_SECONDS or ALTERED_FLAG in c["flags"]
-                or c.get("no_person") or rid in mixed or r["part"] not in ("train", "dev")
+                or c.get("no_person") or said(rid, "mixed", rid) or r["part"] not in ("train", "dev")
                 or (r["part"] == "dev" and c["source"] != INAT)):
             bad["other_rule"].append(rid)
     for rid, r in rows.items():                               # one priority, one row, in each cell
@@ -1724,15 +1950,31 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
     for r in rows.values():
         part_of_account.setdefault(by_id[r["recording_id"]]["account"], set()).add(r["part"])
     crossed = set()
-    for _, a, b in links.why:
+    with_frozen = {by_id[rid]["account"] for rid in frozen if rid in by_id}
+    for w in links.why:
+        _, a, b = w
+        if w in links.left:
+            # a link the screen did not make, because only new files carry it and it reaches a frozen dev
+            # unit: then none of those files is selected, and no file of an end that has no frozen row
+            bare = {x for x in (a, b) if x not in with_frozen}
+            bad["dev_linked_to_training"] += [rid for rid in rows if rid in links.left[w]
+                                              or (rid not in frozen and by_id[rid]["account"] in bare)]
+            continue
         pa, pb = [{"train"} if x.startswith("train:") else part_of_account.get(x, set()) for x in (a, b)]
         if ("dev" in pa and "train" in pb) or ("train" in pa and "dev" in pb):
             crossed |= {a, b}
     train_keys = set()
     for t in project["train"]:
         train_keys |= {k for k in name_keys(t["name"]) if len(k) >= 2}
-    loose = loose_train_names([by_id[r["recording_id"]] for r in dev], fc.Held(set(person_of_name)))
-    doubt = fingerprint_doubt(by_id, train_hit, held_hit - set(confirmed))
+    # a dev account may not have the login or name of somebody who trains: an existing training recordist,
+    # or a person of the selected rows that are not login accounts. A frozen dev row is held to the first
+    # only, under the name rule of its run.
+    dev_cands = [by_id[r["recording_id"]] for r in dev]
+    trainers = fc.Held(set(person_of_name))
+    people = {p for r in trn if r["source"] not in LOGIN_SOURCES
+              for p in by_id[r["recording_id"]]["persons"] if p and p.strip()}
+    loose = loose_train_names(dev_cands, trainers) | (loose_train_names(dev_cands, fc.Held(people)) if people else set())
+    loose_then = loose_train_names(dev_cands, trainers, wide=False) if frozen else loose
     day_new, day_old, shas = defaultdict(list), defaultdict(list), defaultdict(set)
     for r in trn:
         c = by_id[r["recording_id"]]
@@ -1751,7 +1993,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
             bad["dev_shares_a_unit_with_training"].append(rid)
         if c["account"] in train_accounts:
             bad["dev_account_in_both_parts"].append(rid)
-        if c["account"] in crossed or c["account"] in loose \
+        if c["account"] in crossed or c["account"] in (loose_then if rid in frozen else loose) \
                 or any(cs.name_key(p) in train_keys for p in c["persons"] if p.strip()):
             bad["dev_linked_to_training"].append(rid)
         shared = c["sha256"] and shas.get(c["sha256"], set()) - {c["account"]}
@@ -1761,15 +2003,15 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
             bad["dev_shares_an_outing_or_file_with_training"].append(rid)
         if rid in train_hit:
             bad["dev_fingerprint_match_with_training"].append(rid)
-        if c["account"] in doubt:
+        if said(rid, "doubt", c["account"]):
             bad["dev_account_with_fingerprint_doubt"].append(rid)
     for a, b, s in matches["new"]:
         if s >= threshold and part.get(a) and part.get(b) and part[a] != part[b]:
             bad["dev_fingerprint_match_with_training"].append(a if part[a] == "dev" else b)
     for a in train_hit & set(part):                           # a selected copy of a training recording
         bad["other_rule"].append(a)
-    for rid, old in (frozen or {}).items():                   # a published row is there, unchanged
-        if rid not in rows or any(str(rows[rid][k]) != str(old[k]) for k in SELECTION_COLUMNS):
+    for rid, was in frozen.items():                           # a published row is there, unchanged
+        if rid not in rows or any(str(rows[rid][k]) != str(was[k]) for k in SELECTION_COLUMNS):
             bad["frozen_row_changed"].append(rid)
     if frozen:
         bad["new_row_in_dev"] = [rid for rid, r in rows.items() if rid not in frozen and r["part"] != "train"]
@@ -1927,6 +2169,9 @@ def report(res, cands, project, seen, zeros):
             "exempt_xeno_canto_accounts": len(res["exempt"])},
         "ceiling": LONE_CEILING, "ceiling_fired": t != res["steps"][0]["threshold"],
         "ceiling_looks_at": list(res["complete"]),
+        "threshold_kept_from_the_frozen_run": res["fixed"] is not None,
+        "threshold_the_ceiling_would_choose": res["by_ceiling"],
+        "ceiling_would_have_moved_the_threshold": res["fixed"] is not None and res["by_ceiling"] != t,
         "class_species_rows_still_to_arrive": {s: res.get("waiting", {}).get(s, 0) for s in SOURCES},
         "halving_steps": res["steps"],
         "r": r, "recall_per_encoding": res["gate_step"]["recall"],
@@ -2200,14 +2445,46 @@ def report(res, cands, project, seen, zeros):
         "new_files_removed_as_would_link_frozen_dev": dict(Counter(
             by_id[i]["source"] for i, v in hits.items() if "would_link_frozen_dev" in v)),
         "frozen_rows_a_rule_hits_now": {i: v for i, v in sorted(res["held_back"].items()) if v},
+        "frozen_accounts_with_evidence_from_new_files": [
+            {"account": acc, "rules": sorted(rules),
+             "frozen_rows": sum(by_id[i]["account"] == acc for i in frozen),
+             "new_files_removed": sum("new_row_held_hit" in hits[c["id"]] for c in cands if c["account"] == acc)}
+            for acc, rules in sorted(res["news"].items())],
+        "new_files_removed_as_new_row_held_hit": dict(Counter(
+            by_id[i]["source"] for i, v in hits.items() if "new_row_held_hit" in v)),
+        "new_files_removed_as_new_row_species_conflict": dict(Counter(
+            by_id[i]["source"] for i, v in hits.items() if "new_row_species_conflict" in v)),
+        "links_left_out_because_only_new_files_carry_them": dict(Counter(w[0] for w in res["left"])),
+        "threshold_kept_from_the_frozen_run": res["fixed"],
+        "not_applied_to_frozen_rows": None if res["not_applied"] is None else {
+            "what": "What the rules as they are now would change in the frozen rows; none of it is applied. "
+                    "a_name: the wider name rule (й, ё, ї, ў read by the table as well; every word of a held "
+                    "name as a possible given name) would remove these rows. never_dev: the wider name "
+                    "rule, or a possible name match to a person of the new xeno-canto or BioAcoustica rows, "
+                    "would move these dev accounts to the training part. same_decoded_audio: frozen rows "
+                    "of a source with no sha256 whose decoded audio is the same; all but the first of each "
+                    "list would be removed as byte_identical_copy.",
+            "a_name": {"accounts": len(res["not_applied"]["a_name"]),
+                       "files": sum(res["not_applied"]["a_name"].values()),
+                       "list": [{"account": acc, "files": n} for acc, n in res["not_applied"]["a_name"].items()]},
+            "never_dev": {"accounts": len(res["not_applied"]["never_dev"]),
+                          "dev_files": sum(v["dev_files"] for v in res["not_applied"]["never_dev"].values()),
+                          "list": [{"account": acc, **v} for acc, v in res["not_applied"]["never_dev"].items()]},
+            "same_decoded_audio": {"groups": len(res["not_applied"]["same_decoded_audio"]),
+                                   "files_that_would_go": sum(len(g) - 1 for g in res["not_applied"]["same_decoded_audio"]),
+                                   "list": res["not_applied"]["same_decoded_audio"]}},
         "removed_rows_written_back": len(res["gone"]),
         "of_those_no_rule_hits_now": dict(Counter(
             by_id[i]["source"] for i, v in hits.items() if "removed_before" in v)),
         "note": "With --freeze the rows of the earlier selection are written back as they are, and so are "
                 "the rows of its removed.csv for the files that run screened. Every other row is new: "
-                "never dev, after the frozen rows of its cell. A frozen row is never removed here; if a "
-                "leak rule hits one now, the must-be-zero checks stop the run. The counts by rule in this "
-                "report are this run's own; removed.csv keeps the earlier rule of a row written back."}
+                "never dev, after the frozen rows of its cell. A frozen row is never removed here. The "
+                "must-be-zero checks stop the run when a leak rule hits a frozen row on the word of the "
+                "rows that run acted on; what only new files say against a frozen account takes out the "
+                "new files (new_row_held_hit, new_row_species_conflict, would_link_frozen_dev) and is "
+                "listed here. The counts by rule in this report are this run's own; removed.csv keeps the "
+                "earlier rule of a row written back. The next rerun freezes this run's selection.csv and "
+                "removed.csv."}
 
     return {"what": "leak screen and frozen priority order of data/build_expansion.py",
             "inputs": seen, "seed": SEED, "sources": sources, "accounts_removed": accounts,
@@ -2236,7 +2513,8 @@ def load_candidates(a):
             XC: {"path": str(a.xc), "rows": len(xc), "downloaded": sum(r["recording_id"] in done for r in xc)}}
     for s in SOURCES:
         log(f"{s}: {seen[s]['rows']} rows in {seen[s]['path']}, {seen[s]['downloaded']} on disk")
-    return inat_candidates(inat) + ba_candidates(ba, spans) + xc_candidates(xc, done, rate, failed), seen
+    return (inat_candidates(inat) + ba_candidates(ba, spans)
+            + xc_candidates(xc, done, rate, failed, decoded_hashes(a.xc_dir))), seen
 
 
 def still_to_arrive(cands, classes):
@@ -2259,13 +2537,21 @@ def read_frozen(path):
 
 
 def read_removed(path):
-    """The rows of the removed.csv written with a frozen selection, by id, for the files that run screened:
-    a row whose first rule is not_downloaded was not on disk then and may still arrive."""
+    """The rows of the removed.csv written with a frozen selection, by id, for the files that run screened.
+    A row whose reported rule is one of TRANSIENT is left out: the file was not on disk then, or had no
+    fingerprint yet, so no rule was the last word on it and this run screens it afresh."""
     rows = read_csv(path)
     missing = [c for c in REMOVED_COLUMNS if rows and c not in rows[0]]
     if missing:
         raise SystemExit(f"{path} lacks the columns {missing}")
-    return {r["recording_id"]: r for r in rows if r["rule"] != "not_downloaded"}
+    return {r["recording_id"]: r for r in rows if r["rule"] not in TRANSIENT}
+
+
+def settled(frozen, gone):
+    """With frozen rows: the ids whose evidence the earlier run acted on. They are its selected rows and
+    the files it screened and removed, less the files it set aside (SET_ASIDE): what such a file says
+    against a frozen row was reported then and is not counted now. Every other candidate is new."""
+    return set(frozen) | {i for i, r in (gone or {}).items() if not set(r["all_rules"].split(";")) & set(SET_ASIDE)}
 
 
 def parse(argv=None):
@@ -2299,9 +2585,15 @@ def parse(argv=None):
     ap.add_argument("--only-matches", action="store_true", help="stop once the fingerprint pairs are stored")
     ap.add_argument("--freeze", type=Path, metavar="FILE",
                     help="an earlier selection.csv: its rows keep their part, unit and priority and are never "
-                         "removed or drawn again; the run only adds rows, and none of them to the dev part")
+                         "removed or drawn again; the run only adds rows, and none of them to the dev part. "
+                         "Reruns chain: freeze the selection.csv and removed.csv of the previous rerun (the "
+                         "pair the caches were built from), never an older pair")
     ap.add_argument("--freeze-removed", type=Path, metavar="FILE",
-                    help="the removed.csv written with that selection: the files it screened stay removed")
+                    help="the removed.csv written with that selection: the files it screened stay removed; "
+                         "a file it reported as not_downloaded or no_fingerprint is screened afresh")
+    ap.add_argument("--freeze-threshold", type=float, metavar="T",
+                    help=f"with --freeze: the fingerprint threshold of the frozen run (default {FROZEN_THRESHOLD}); "
+                         "it is kept, and the ceiling on lone hits is reported without moving it")
     return ap.parse_args(argv)
 
 
@@ -2370,8 +2662,11 @@ def main(argv=None):
     if bool(a.freeze) != bool(a.freeze_removed):
         raise SystemExit("--freeze and --freeze-removed go together: the selection.csv and the removed.csv "
                          "of one earlier run")
+    if a.freeze_threshold is not None and not a.freeze:
+        raise SystemExit("--freeze-threshold goes with --freeze")
     frozen = read_frozen(a.freeze) if a.freeze else None      # read before anything is written
     gone = read_removed(a.freeze_removed) if a.freeze else None
+    fixed = (FROZEN_THRESHOLD if a.freeze_threshold is None else a.freeze_threshold) if a.freeze else None
     project = load_project(a.records, a.split, a.eco_records, a.eco_meta)
     cands, seen = load_candidates(a)
     a.work.mkdir(parents=True, exist_ok=True)
@@ -2394,10 +2689,13 @@ def main(argv=None):
     complete = tuple(s for s in SOURCES if not waiting[s])
     log("the ceiling on lone hits looks at: " + (", ".join(complete) or "no source")
         + "".join(f"; {s} still has {n} rows to arrive" for s, n in sorted(waiting.items())))
-    res = screen(cands, project, matches, gate, complete=complete, frozen=frozen, gone=gone)
+    res = screen(cands, project, matches, gate, complete=complete, frozen=frozen, gone=gone, fixed=fixed)
     r = res["gate_step"]["r"]
     if r < 0.99 and expected_missed(len(uncaught_copies(res)), r) > 1:
-        res = screen(cands, project, matches, gate, widen_all=True, complete=complete, frozen=frozen, gone=gone)
+        res = screen(cands, project, matches, gate, widen_all=True, complete=complete, frozen=frozen, gone=gone,
+                     fixed=fixed)
+    if fixed is not None and res["by_ceiling"] != res["threshold"]:
+        log(f"the ceiling on lone hits would choose {res['by_ceiling']}; the frozen threshold {fixed} is kept")
     res["matches"], res["waiting"] = matches, dict(waiting)
     seen["freeze"] = str(a.freeze) if a.freeze else ""
     zeros = check(res["selection"], cands, project, matches, res["threshold"], res["links"], res["widen_all"],

@@ -1090,7 +1090,20 @@ def test_the_whole_script_twice_gives_the_same_bytes(tmp_path):
     assert frozen["selection.csv"] == first["selection.csv"] and frozen["removed.csv"] == first["removed.csv"]
     freeze = json.loads(frozen["leak_report.json"])["freeze"]
     assert freeze["frozen_rows"] == 5
-    assert freeze["removed_rows_written_back"] == len(removed) - 1 == 8      # all but the file still to arrive
+    # all but the file still to arrive and the two with no fingerprint yet, which are screened afresh
+    assert freeze["removed_rows_written_back"] == len(removed) - 3 == 6
+    # ... at the threshold of the frozen run, which is the default or the one named
+    assert freeze["threshold_kept_from_the_frozen_run"] == be.FROZEN_THRESHOLD
+    assert json.loads(frozen["leak_report.json"])["fingerprint"]["threshold_kept_from_the_frozen_run"] is True
+    assert report["fingerprint"]["threshold_kept_from_the_frozen_run"] is False
+    assert report["freeze"]["threshold_kept_from_the_frozen_run"] is None
+    with pytest.raises(SystemExit, match="0.09 is not a step"):
+        go("out6", gate, "--freeze", str(tmp_path / "out1" / "selection.csv"),
+           "--freeze-removed", str(tmp_path / "out1" / "removed.csv"), "--freeze-threshold", "0.09")
+    named = go("out7", gate, "--freeze", str(tmp_path / "out1" / "selection.csv"),
+               "--freeze-removed", str(tmp_path / "out1" / "removed.csv"), "--freeze-threshold", "0.1")
+    assert json.loads(named["leak_report.json"])["fingerprint"]["threshold"] == 0.1
+    assert named["selection.csv"] == first["selection.csv"]
     # with r this low E is above 1: rule c in its widened form runs against every held recording
     widened = go("out5", wide)
     doc = json.loads(widened["leak_report.json"])
@@ -1177,8 +1190,6 @@ def test_cyrillic_and_greek_names_are_read_in_latin_letters():
     assert rule_of(res, "INAT1_1") == rule_of(res, "INAT2_1") == "a_name"
     assert res["verdict"]["INAT1_1"][:2] == ("held", "Timur Gavrilov")
     assert {r["recording_id"] for r in res["selection"]} == {"INAT3_1", "INAT4_1"}
-    assert fc.tokens(be.latin("Тимур Гаврилов")) == ["timur", "gavrilov"]
-    assert be.latin("José Ñandú") == "José Ñandú" and be.latin("") == ""
     assert [be.other_script(n) for n in ("Тимур", "小菜鸟", "José", "")] == ["latin", "unread", "", ""]
 
 
@@ -1720,3 +1731,568 @@ def test_score_stores_leaves_out_a_pair_of_one_account_across_two_stores(tmp_pat
     found = be.score_stores(*args, {"n1.wav": "u1"}, {"R1": "u2"}, workers=1)
     assert [(q, r) for q, r, s, lag in found] == [("n1.wav", "R1")]
     assert be.score_stores(*args, {"n1.wav": "u1"}, {"R1": "u1"}, workers=1) == []
+
+
+# ---------------------------------------------------------------- a rerun on frozen rows: new files and the frozen ones
+
+def rerun_inputs(res):
+    """What the next rerun freezes: this run's selection and its removed rows, as read_frozen and
+    read_removed give them."""
+    return as_csv(res["selection"]), {r["recording_id"]: dict(r) for r in res["removed"]
+                                      if r["rule"] not in be.TRANSIENT}
+
+
+def passes(res, cands, proj, matches=None, **kw):
+    counts = be.check(res["selection"], cands, proj, {**NO_MATCHES, **(matches or {})}, res["threshold"],
+                      res["links"], **kw)
+    return set(counts.values()) == {0}
+
+
+def all_rules(res, rid):
+    return {r["recording_id"]: r["all_rules"] for r in res["removed"]}.get(rid)
+
+
+def forced_row(res, rid, account, **kw):
+    """The selection with one more training row, for a file the screen removed."""
+    return res["selection"] + [{**res["selection"][0], "recording_id": rid, "source": be.INAT, "species": SP,
+                                "unit": account, "part": "train", "priority": 990, **kw}]
+
+
+def report_of(res, cands, proj):
+    seen = {s: {"path": "", "rows": 0, "downloaded": 0} for s in be.SOURCES}
+    return be.report(res, cands, proj, seen, {})
+
+
+def frozen_base():
+    """A small published selection (one dev account, two training accounts, a removed file of each kind) and
+    what the next run freezes of it."""
+    dev, one, two = "inat:x0000", "inat:x0001", "inat:x0002"
+    assert be.seeded("dev", dev) < be.DEV_SHARE <= min(be.seeded("dev", one), be.seeded("dev", two))
+    cands = [cand("INAT1_1", dev, **far(1)), cand("INAT1_2", dev, **far(2)),
+             cand("INAT1_9", dev, duration_s=2.0, **far(3)),                        # too short: removed
+             cand("INAT2_1", one, **far(4)), cand("INAT2_2", one, **far(5)),
+             cand("INAT2_9", one, duration_s=2.0, **{**far(6), "date": HELD_FAR["date"]}),
+             cand("INAT3_1", two, **far(7))]
+    base = run(cands, project())
+    assert part_of(base, "INAT1_1") == part_of(base, "INAT1_2") == "dev" and part_of(base, "INAT2_1") == "train"
+    assert rule_of(base, "INAT1_9") == rule_of(base, "INAT2_9") == "short" and len(base["selection"]) == 5
+    return cands, *rerun_inputs(base)
+
+
+def test_a_frozen_run_keeps_its_threshold_whatever_the_ceiling_says():
+    proj = project([held(f"XC{i}", f"Held {i}", **HELD_FAR) for i in range(5)])
+    cands = [cand(f"INAT{i}_1", f"inat:o{i}", **far(i)) for i in range(100)]
+    frozen, gone = rerun_inputs(run(cands[:50], proj))
+    weak = {"held": [(f"INAT{i}_1", f"XC{i % 5}", 0.09) for i in range(50, 55)]}   # 5% of the source, all new
+    drawn = run(cands, proj, weak, frozen=frozen, gone=gone)
+    assert drawn["threshold"] == 0.10 and part_of(drawn, "INAT50_1") == "train"    # what a moving threshold lets in
+    res = run(cands, proj, weak, frozen=frozen, gone=gone, fixed=0.08)
+    assert (res["threshold"], res["fixed"], res["by_ceiling"]) == (0.08, 0.08, 0.10)
+    assert all(rule_of(res, f"INAT{i}_1") == "b_fingerprint" for i in range(50, 55))
+    assert as_csv(res["selection"]).items() >= frozen.items() and passes(res, cands, proj, weak, frozen=frozen, gone=gone)
+    told = report_of(res, cands, proj)["fingerprint"]
+    assert told["threshold"] == 0.08 and told["threshold_kept_from_the_frozen_run"] is True
+    assert told["threshold_the_ceiling_would_choose"] == 0.10 and told["ceiling_would_have_moved_the_threshold"] is True
+    quiet = report_of(run(cands, proj, frozen=frozen, gone=gone, fixed=0.08), cands, proj)["fingerprint"]
+    assert quiet["threshold_the_ceiling_would_choose"] == 0.08 and not quiet["ceiling_would_have_moved_the_threshold"]
+    free = report_of(drawn, cands, proj)["fingerprint"]
+    assert free["threshold_kept_from_the_frozen_run"] is False and not free["ceiling_would_have_moved_the_threshold"]
+    with pytest.raises(SystemExit, match="not a step"):
+        run(cands, proj, weak, frozen=frozen, gone=gone, fixed=0.09)
+    assert be.FROZEN_THRESHOLD == 0.0825 == fp.THRESHOLD
+
+
+def test_a_held_hit_on_a_new_file_takes_the_new_files_of_the_account_and_keeps_its_frozen_rows():
+    cands, frozen, gone = frozen_base()
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    new = [cand("INAT2_7", "inat:x0001", **{**far(8), "date": HELD_FAR["date"]}),  # the date of the held recording
+           cand("INAT2_8", "inat:x0001", **far(9)), cand("INAT3_8", "inat:x0002", **far(10))]
+    hit = {"held": [("INAT2_7", "XC1", 0.2)]}
+    kw = {"frozen": frozen, "gone": gone}
+    res = run(cands + new, proj, hit, fixed=0.08, **kw)
+    assert all_rules(res, "INAT2_7") == "b_fingerprint;new_row_held_hit"
+    assert all_rules(res, "INAT2_8") == "new_row_held_hit" and part_of(res, "INAT3_8") == "train"
+    assert {i: r for i, r in as_csv(res["selection"]).items() if i != "INAT3_8"} == frozen
+    assert dict(res["news"]) == {"inat:x0001": {"account_confirmed_copy"}} and not res["held_back"]
+    assert passes(res, cands + new, proj, hit, **kw)
+    told = report_of(res, cands + new, proj)["freeze"]
+    assert told["frozen_accounts_with_evidence_from_new_files"] == [
+        {"account": "inat:x0001", "rules": ["account_confirmed_copy"], "frozen_rows": 2, "new_files_removed": 2}]
+    assert told["new_files_removed_as_new_row_held_hit"] == {be.INAT: 2}
+    # no new row of that account passes the checks
+    bad = be.violations(forced_row(res, "INAT2_8", "inat:x0001"), cands + new, proj, {**NO_MATCHES, **hit},
+                        res["threshold"], res["links"], **kw)
+    assert bad["account_out"] == ["INAT2_8"]
+    # the next rerun freezes this one: a file set aside says nothing against the frozen rows then either
+    f2, g2 = rerun_inputs(res)
+    assert "INAT2_7" not in be.settled(f2, g2) and "INAT2_9" in be.settled(f2, g2)
+    again = run(cands + new, proj, hit, frozen=f2, gone=g2, fixed=0.08)
+    assert again["selection"] == res["selection"] and again["removed"] == res["removed"]
+    assert passes(again, cands + new, proj, hit, frozen=f2, gone=g2)
+    # the same hit on a file the frozen run acted on is that run's own evidence: the rows stay, the run stops
+    own = {"held": [("INAT2_9", "XC1", 0.2)]}
+    stop = run(cands, proj, own, fixed=0.08, **kw)
+    assert as_csv(stop["selection"]) == frozen and "account_confirmed_copy" in stop["held_back"]["INAT2_1"]
+    assert not stop["news"]
+    with pytest.raises(AssertionError, match="account_out"):
+        be.check(stop["selection"], cands, proj, {**NO_MATCHES, **own}, stop["threshold"], stop["links"], **kw)
+    # and without frozen rows the whole account goes
+    plain = run(cands + new, proj, hit, complete=())
+    assert rule_of(plain, "INAT2_1") == rule_of(plain, "INAT2_8") == "account_confirmed_copy"
+
+
+def test_an_outing_or_a_home_range_that_new_files_bring_takes_the_new_files_only():
+    cands, frozen, gone = frozen_base()
+    kw = {"frozen": frozen, "gone": gone}
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    met = cand("INAT2_7", "inat:x0001", **HELD_FAR)                # the held recording's species, date and place
+    res = run(cands + [met, cand("INAT2_8", "inat:x0001", **far(9))], proj, fixed=0.08, **kw)
+    assert all_rules(res, "INAT2_7") == "c_outing;new_row_held_hit" and rule_of(res, "INAT2_8") == "new_row_held_hit"
+    assert as_csv(res["selection"]) == frozen and dict(res["news"]) == {"inat:x0001": {"account_c_outing"}}
+    assert passes(res, cands + [met, cand("INAT2_8", "inat:x0001", **far(9))], proj, **kw)
+    # a home range: three held rows, each with a new file of the account beside it on another date
+    rows = [held(f"XC{i}", "Home Body", species=OTHER, date=f"2003-03-0{i}", lat=-40.0 + i, lon=120.0) for i in (1, 2, 3)]
+    proj = project(rows)
+    new = [cand(f"INAT3_{i}", "inat:x0002", date=f"2019-05-0{i}", lat=-40.0 + i, lon=120.0) for i in (1, 2, 3)]
+    new[0]["id"] = "INAT3_7"
+    res = run(cands + new, proj, fixed=0.08, **kw)
+    assert [rule_of(res, c["id"]) for c in new] == ["new_row_held_hit"] * 3
+    assert as_csv(res["selection"]) == frozen and dict(res["news"]) == {"inat:x0002": {"account_home_range"}}
+    assert passes(res, cands + new, proj, **kw)
+    assert {rule_of(run(cands + new, proj), c["id"]) for c in new} == {"account_home_range"}
+
+
+def test_a_name_that_only_a_new_file_makes_count_takes_the_new_files_only():
+    proj = project([held("XC1", "Marta Fischer", country="FR", **HELD_FAR)])
+    cands = [cand("INAT1_1", "inat:marta_fp", country="DE", **far(1)), cand("INAT2_1", "inat:x0001", **far(2))]
+    base = run(cands, proj)
+    assert len(base["selection"]) == 2                              # no file where she recorded: the name is not enough
+    frozen, gone = rerun_inputs(base)
+    new = [cand("INAT1_2", "inat:marta_fp", country="FR", **far(3)), cand("INAT1_3", "inat:marta_fp", country="DE", **far(4))]
+    res = run(cands + new, proj, frozen=frozen, gone=gone, fixed=0.08)
+    assert rule_of(res, "INAT1_2") == rule_of(res, "INAT1_3") == "new_row_held_hit"
+    assert as_csv(res["selection"]) == frozen and dict(res["news"]) == {"inat:marta_fp": {"a_name"}}
+    assert res["verdict"]["INAT1_2"][0] == "possible" and not res["verdict"]["INAT1_1"][0]
+    assert passes(res, cands + new, proj, frozen=frozen, gone=gone)
+    bad = be.violations(forced_row(res, "INAT1_3", "inat:marta_fp"), cands + new, proj, NO_MATCHES, res["threshold"],
+                        res["links"], frozen=frozen, gone=gone)
+    assert bad["rule_a"] == ["INAT1_3"]
+    assert {rule_of(run(cands + new, proj), c["id"]) for c in [cands[0]] + new} == {"a_name"}
+
+
+def test_a_new_file_tied_to_a_frozen_dev_unit_goes_and_the_link_is_not_made():
+    cands, frozen, gone = frozen_base()
+    kw = {"frozen": frozen, "gone": gone}
+    d = cands[0]
+    new = [cand("INAT2_7", "inat:x0001", **far(11)),                               # a copy of a dev file
+           cand("INAT2_8", "inat:x0001", date=d["date"], lat=d["place"][0], lon=d["place"][1]),   # a dev file's outing
+           cand("INAT3_7", "inat:x0002", **far(12)),                               # a copy of a removed file of the dev account
+           cand("INAT2_6", "inat:x0001", **far(13)),                               # tied to nothing
+           cand("INAT5_1", "inat:newcomer", **far(14)),                            # a copy of a dev file
+           cand("INAT5_2", "inat:newcomer", **far(15))]                            # the other file of that account
+    pairs = {"new": [("INAT1_1", "INAT2_7", 0.5), ("INAT1_9", "INAT3_7", 0.5), ("INAT1_2", "INAT5_1", 0.5)]}
+    res = run(cands + new, project(), pairs, fixed=0.08, **kw)
+    assert all_rules(res, "INAT2_7") == "copy_of_new;would_link_frozen_dev"
+    assert all_rules(res, "INAT2_8") == all_rules(res, "INAT3_7") == "would_link_frozen_dev"
+    assert all_rules(res, "INAT5_1") == "copy_of_new;would_link_frozen_dev"
+    assert all_rules(res, "INAT5_2") == "would_link_frozen_dev"                    # no frozen row: the account goes
+    got = as_csv(res["selection"])
+    assert set(got) == set(frozen) | {"INAT2_6"} and got["INAT2_6"]["unit"] == "inat:x0001"
+    assert {i: r for i, r in got.items() if i in frozen} == frozen
+    assert {(w[0], tuple(sorted(ids))) for w, ids in res["left"].items()} == {
+        ("confirmed copy between accounts", ("INAT2_7",)), ("shared outing", ("INAT2_8",)),
+        ("confirmed copy between accounts", ("INAT3_7",)), ("confirmed copy between accounts", ("INAT5_1",))}
+    assert passes(res, cands + new, project(), pairs, **kw)
+    told = report_of(res, cands + new, project())["freeze"]
+    assert told["links_left_out_because_only_new_files_carry_them"] == {
+        "confirmed copy between accounts": 3, "shared outing": 1}
+    assert told["new_files_removed_as_would_link_frozen_dev"] == {be.INAT: 5}
+    m = {**NO_MATCHES, **pairs}
+    for rid, acc in (("INAT3_7", "inat:x0002"), ("INAT5_2", "inat:newcomer")):     # the checks see such a row
+        bad = be.violations(forced_row(res, rid, acc), cands + new, project(), m, res["threshold"], res["links"], **kw)
+        assert bad["dev_linked_to_training"] == [rid]
+    f2, g2 = rerun_inputs(res)                                                     # the next rerun agrees
+    again = run(cands + new, project(), pairs, frozen=f2, gone=g2, fixed=0.08)
+    assert again["selection"] == res["selection"] and again["removed"] == res["removed"]
+    assert passes(again, cands + new, project(), pairs, frozen=f2, gone=g2)
+    # a tie between two rows the frozen run acted on is that run's own: the link is made and the run stops
+    own = {"new": [("INAT1_9", "INAT2_1", 0.5)]}
+    stop = run(cands, project(), own, fixed=0.08, **kw)
+    assert not stop["left"] and as_csv(stop["selection"]) == frozen
+    with pytest.raises(AssertionError, match="dev_linked_to_training"):
+        be.check(stop["selection"], cands, project(), {**NO_MATCHES, **own}, stop["threshold"], stop["links"], **kw)
+
+
+def test_a_display_name_that_only_a_new_file_shares_with_a_frozen_dev_account_links_nothing():
+    dev, one = "inat:x0000", "inat:x0001"
+    who = {"names": ["Pat Quillon", "", ""], "persons": ["Pat Quillon"]}
+    cands = [cand("INAT1_1", dev, **who, **far(1)), cand("INAT2_1", one, **far(2))]
+    base = run(cands, project())
+    assert part_of(base, "INAT1_1") == "dev" and part_of(base, "INAT2_1") == "train"
+    frozen, gone = rerun_inputs(base)
+    new = [cand("INAT2_2", one, **who, **far(3)), cand("INAT2_3", one, **far(4))]
+    res = run(cands + new, project(), frozen=frozen, gone=gone, fixed=0.08)
+    assert all_rules(res, "INAT2_2") == "would_link_frozen_dev" and part_of(res, "INAT2_3") == "train"
+    assert {(w[0], tuple(ids)) for w, ids in res["left"].items()} == {("same display name", ("INAT2_2",))}
+    assert res["links"].find(dev) != res["links"].find(one)
+    assert as_csv(res["selection"]).items() >= frozen.items()
+    assert passes(res, cands + new, project(), frozen=frozen, gone=gone)
+    # two accounts whose frozen rows show one name are one unit of that run: nothing is left out
+    both = [cands[0], dict(cands[1], **who)]
+    base = run(both, project())
+    assert len({r["unit"] for r in base["selection"]}) == 1
+    frozen, gone = rerun_inputs(base)
+    res = run(both + new, project(), frozen=frozen, gone=gone, fixed=0.08)
+    assert not res["left"] and res["links"].find(dev) == res["links"].find(one)
+    assert passes(res, both + new, project(), frozen=frozen, gone=gone)
+
+
+def test_a_new_file_of_a_frozen_dev_account_is_marked_whatever_else_removes_it():
+    cands, frozen, gone = frozen_base()
+    kw = {"frozen": frozen, "gone": gone}
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    new = [cand("INAT1_7", "inat:x0000", **far(11))]
+    hit = {"held": [("INAT1_7", "XC1", 0.2)]}                                      # a lone hit: nothing agrees
+    res = run(cands + new, proj, hit, fixed=0.08, **kw)
+    assert all_rules(res, "INAT1_7") == "b_fingerprint;would_link_frozen_dev" and as_csv(res["selection"]) == frozen
+    assert passes(res, cands + new, proj, hit, **kw)
+    f2, g2 = rerun_inputs(res)                             # set aside: the dev rows are not in doubt next time
+    again = run(cands + new, proj, hit, frozen=f2, gone=g2, fixed=0.08)
+    assert again["removed"] == res["removed"] and passes(again, cands + new, proj, hit, frozen=f2, gone=g2)
+    own = {"held": [("INAT1_9", "XC1", 0.2)]}              # the same hit on a file the frozen run acted on
+    stop = run(cands, proj, own, fixed=0.08, **kw)
+    with pytest.raises(AssertionError, match="dev_account_with_fingerprint_doubt"):
+        be.check(stop["selection"], cands, proj, {**NO_MATCHES, **own}, stop["threshold"], stop["links"], **kw)
+
+
+def test_a_new_file_with_the_bytes_of_a_frozen_row_and_another_species_goes_alone():
+    cands = [cand("INAT1_1", "inat:x0001", sha256="a" * 64, **far(1)), cand("INAT2_1", "inat:x0002", **far(2))]
+    frozen, gone = rerun_inputs(run(cands, project()))
+    new = [cand("INAT3_1", "inat:x0003", species=OTHER, sha256="a" * 64, **far(3))]
+    res = run(cands + new, project(), frozen=frozen, gone=gone, fixed=0.08)
+    assert all_rules(res, "INAT3_1") == "byte_identical_species_conflict;new_row_species_conflict"
+    assert as_csv(res["selection"]) == frozen and passes(res, cands + new, project(), frozen=frozen, gone=gone)
+    assert report_of(res, cands + new, project())["freeze"]["new_files_removed_as_new_row_species_conflict"] == {be.INAT: 1}
+    f2, g2 = rerun_inputs(res)
+    again = run(cands + new, project(), frozen=f2, gone=g2, fixed=0.08)
+    assert again["removed"] == res["removed"] and passes(again, cands + new, project(), frozen=f2, gone=g2)
+    # had the frozen run itself seen that file, the label of the frozen row would be in doubt: the run stops
+    seen = {**gone, "INAT3_1": {"recording_id": "INAT3_1", "source": be.INAT, "account": "inat:x0003",
+                                "rule": "low_rate", "all_rules": "low_rate"}}
+    late = [cand("INAT4_1", "inat:x0004", sha256="a" * 64, **far(4))]             # ... and a new copy says nothing new
+    stop = run(cands + new + late, project(), frozen=frozen, gone=seen, fixed=0.08)
+    assert "new_row_species_conflict" not in stop["hits"]["INAT3_1"]
+    assert all_rules(stop, "INAT4_1") == "byte_identical_species_conflict"
+    with pytest.raises(AssertionError, match="other_rule"):
+        be.check(stop["selection"], cands + new, project(), NO_MATCHES, stop["threshold"], stop["links"],
+                 frozen=frozen, gone=seen)
+
+
+def test_a_frozen_account_keeps_its_unit_when_new_files_link_it_to_another():
+    cands = [cand("INAT1_1", "inat:x0001", **far(1)), cand("INAT2_1", "inat:x0002", **far(2))]
+    base = run(cands, project())
+    assert {r["unit"] for r in base["selection"]} == {"inat:x0001", "inat:x0002"}
+    frozen, gone = rerun_inputs(base)
+    new = [cand("INAT1_2", "inat:x0001", **far(3)), cand("INAT2_2", "inat:x0002", **far(4)),
+           cand("INAT2_3", "inat:x0002", **far(5))]
+    pairs = {"new": [("INAT1_2", "INAT2_2", 0.5)]}                 # one recording under two accounts: one unit now
+    res = run(cands + new, project(), pairs, frozen=frozen, gone=gone, fixed=0.08)
+    assert res["links"].find("inat:x0001") == res["links"].find("inat:x0002") and not res["left"]
+    got = as_csv(res["selection"])
+    assert rule_of(res, "INAT2_2") == "copy_of_new"
+    assert got["INAT2_3"]["unit"] == got["INAT2_1"]["unit"] == "inat:x0002" and got["INAT1_2"]["unit"] == "inat:x0001"
+    assert passes(res, cands + new, project(), pairs, frozen=frozen, gone=gone)
+
+
+def test_a_frozen_file_stays_and_its_new_byte_identical_copy_goes_whatever_the_ids():
+    cands = [cand("INAT5_1", "inat:x0001", sha256="b" * 64, **far(1))]
+    frozen, gone = rerun_inputs(run(cands, project()))
+    new = [cand("INAT4_1", "inat:x0001", sha256="b" * 64, **far(1))]               # a lower id than the frozen file
+    res = run(cands + new, project(), frozen=frozen, gone=gone, fixed=0.08)
+    assert rule_of(res, "INAT4_1") == "byte_identical_copy" and as_csv(res["selection"]) == frozen
+    assert not res["held_back"]["INAT5_1"]
+    plain = run(cands + new, project())
+    assert rule_of(plain, "INAT5_1") == "byte_identical_copy" and part_of(plain, "INAT4_1")
+
+
+# ---------------------------------------------------------------- which removed rows are settled
+
+def test_a_file_with_a_transient_rule_is_screened_afresh(tmp_path):
+    assert be.TRANSIENT == ("not_downloaded", "no_fingerprint")
+    assert be.SET_ASIDE == ("new_row_held_hit", "new_row_species_conflict", "would_link_frozen_dev")
+    assert set(be.TRANSIENT) | set(be.SET_ASIDE) <= set(be.RULES)
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    cands = [cand("INAT1_1", "inat:x0001", **far(1)),
+             cand("INAT1_2", "inat:x0001", fp="too_short", **far(2)),              # no fingerprint yet
+             cand("INAT2_1", "inat:x0002", **HELD_FAR),                            # the held outing: the account is out
+             cand("INAT2_2", "inat:x0002", fp="none", **far(3)),                   # ... whatever its fingerprint
+             cand("INAT3_1", "inat:x0003", status="pending", **far(4)),
+             cand("INAT4_1", "inat:x0004", duration_s=2.0, fp="none", **far(5))]   # too short, whatever arrives
+    base = run(cands, proj)
+    write(tmp_path / "removed.csv", be.REMOVED_COLUMNS, base["removed"])
+    assert {r["recording_id"]: r["all_rules"] for r in base["removed"]} == {
+        "INAT1_2": "no_fingerprint", "INAT2_1": "c_outing;account_c_outing",
+        "INAT2_2": "no_fingerprint;account_c_outing", "INAT3_1": "not_downloaded", "INAT4_1": "short;no_fingerprint"}
+    gone = be.read_removed(tmp_path / "removed.csv")
+    assert set(gone) == {"INAT2_1", "INAT4_1"}                     # the reported rule decides
+    frozen = as_csv(base["selection"])
+    assert be.settled(frozen, gone) == {"INAT1_1", "INAT2_1", "INAT4_1"}
+    for c in cands:
+        if c["id"] in ("INAT1_2", "INAT2_2", "INAT3_1"):
+            c.update(fp="ok", status="ok")                         # the fingerprints and the file arrive
+    res = run(cands, proj, frozen=frozen, gone=gone, fixed=0.08)
+    assert set(as_csv(res["selection"])) == {"INAT1_1", "INAT1_2", "INAT3_1"}
+    assert rule_of(res, "INAT2_2") == "account_c_outing"           # screened again, and out again
+    assert [r for r in res["removed"] if r["recording_id"] in gone] == [r for r in base["removed"] if r["recording_id"] in gone]
+    assert passes(res, cands, proj, frozen=frozen, gone=gone)
+    marked = {"X1": {"all_rules": "b_fingerprint;new_row_held_hit"}, "X2": {"all_rules": "would_link_frozen_dev"},
+              "X3": {"all_rules": "byte_identical_species_conflict;new_row_species_conflict"},
+              "X4": {"all_rules": "short;removed_before"}}
+    assert be.settled({"F1": {}}, marked) == {"F1", "X4"}
+
+
+def test_the_help_and_the_docstring_say_which_pair_the_next_rerun_freezes(capsys):
+    with pytest.raises(SystemExit):
+        be.parse(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert "freeze the selection.csv and removed.csv of the previous rerun" in text
+    assert "not_downloaded or no_fingerprint is screened afresh" in text and "--freeze-threshold" in text
+    doc = " ".join(be.__doc__.split())
+    assert "The next rerun freezes the selection.csv and the removed.csv that the previous rerun wrote" in doc
+    with pytest.raises(SystemExit, match="goes with --freeze"):
+        be.main(["--freeze-threshold", "0.0825", "--records", "nowhere.csv"])
+
+
+# ---------------------------------------------------------------- byte-identical files of a source with no sha256
+
+def xc_file(rid, account="xc:annbee", name="Ann Bee", decoded="d" * 64 + ":1000", **kw):
+    return cand(rid, account, be.XC, names=[name], sha256="", bytes="", decoded=decoded, **kw)
+
+
+def test_xeno_canto_files_with_the_same_decoded_audio_are_one_file(tmp_path):
+    cands = [xc_file("XC10", **far(1)), xc_file("XC11", **far(2)), xc_file("XC12", decoded="e" * 64 + ":1000", **far(3)),
+             xc_file("XC13", decoded="", **far(4)), xc_file("XC14", decoded="", **far(5)),
+             xc_file("XC20", decoded="f" * 64 + ":5", **far(6)),
+             xc_file("XC21", decoded="f" * 64 + ":5", species=OTHER, **far(7))]
+    res = run(cands, project())
+    assert rule_of(res, "XC11") == "byte_identical_copy"
+    assert rule_of(res, "XC20") == rule_of(res, "XC21") == "byte_identical_species_conflict"
+    assert set(as_csv(res["selection"])) == {"XC10", "XC12", "XC13", "XC14"}       # no hash, no group
+    assert passes(res, cands, project())
+    twice = [dict(r) for r in res["selection"]] + [{**res["selection"][0], "recording_id": "XC21", "species": OTHER,
+                                                    "priority": 77}]
+    assert be.violations(twice, cands, project(), NO_MATCHES, res["threshold"], res["links"])["other_rule"] == ["XC21"]
+    assert be.sha_groups(cands, decoded=False) == {} and be.mixed_species(cands) == {"XC20", "XC21"}
+    # a published selection screened without the hash keeps its rows; a new copy of one of them goes
+    old = [dict(c, decoded="") for c in cands]
+    frozen, gone = rerun_inputs(run(old, project()))
+    assert len(frozen) == 7
+    new = [xc_file("XC9", **far(8)), xc_file("XC30", decoded="9" * 64 + ":7", **far(9)),
+           xc_file("XC22", decoded="f" * 64 + ":5", **far(10))]                    # the audio of two frozen rows
+    res = run(cands + new, project(), frozen=frozen, gone=gone, fixed=0.08)
+    assert rule_of(res, "XC9") == "byte_identical_copy" and set(as_csv(res["selection"])) == set(frozen) | {"XC30"}
+    assert all_rules(res, "XC22") == "byte_identical_species_conflict;new_row_species_conflict"
+    assert as_csv(res["selection"]).items() >= frozen.items()
+    assert passes(res, cands + new, project(), frozen=frozen, gone=gone)           # XC20 and XC21 are judged as then
+    assert res["not_applied"]["same_decoded_audio"] == [["XC10", "XC11"], ["XC20", "XC21"]]
+    told = report_of(res, cands + new, project())["freeze"]["not_applied_to_frozen_rows"]["same_decoded_audio"]
+    assert told == {"groups": 2, "files_that_would_go": 2, "list": [["XC10", "XC11"], ["XC20", "XC21"]]}
+    # the hash comes from decoded.csv, for the finished recordings; a row cut short gives none
+    write(tmp_path / "decoded.csv", ["recording_id", "shard", "native_sr", "n_samples_native", "sha256_native"],
+          [{"recording_id": "XC1", "shard": 0, "native_sr": 48000, "n_samples_native": 12, "sha256_native": "1" * 64},
+           {"recording_id": "XC2", "shard": 0, "native_sr": 48000, "n_samples_native": 12, "sha256_native": "1" * 64},
+           {"recording_id": "XC3", "shard": 0, "native_sr": 48000, "n_samples_native": 12, "sha256_native": "1" * 40}])
+    hashes = be.decoded_hashes(tmp_path)
+    assert hashes == {"XC1": "1" * 64 + ":12", "XC2": "1" * 64 + ":12"}
+    rows = [{"recording_id": i, "species": SP, "recordist": "Ann Bee", "date": "2020-01-01", "lat": "1", "lon": "2",
+             "country": "NL", "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+             "audio_format": "audio/vnd.wave", "duration_s": "20"} for i in ("XC1", "XC2")]
+    assert [c["decoded"] for c in be.xc_candidates(rows, {"XC1"}, {}, decoded=hashes)] == ["1" * 64 + ":12", ""]
+    assert be.decoded_hashes(tmp_path / "nowhere") == {}
+
+
+def test_a_decoded_row_cut_short_is_not_a_finished_recording(tmp_path):
+    (tmp_path / "spectrograms").mkdir()
+    np.save(tmp_path / "spectrograms" / "spec_00000.npy", np.zeros((1, 2, 2), dtype=np.float16))
+    (tmp_path / "decoded.csv").write_text(
+        "recording_id,native_sr,n_samples_44k,shard\n"
+        f"XC1,48000,{pd.WINDOW},0\n"
+        f"XC2,48000,{pd.WINDOW},\n"                                 # the shard number is still to be written
+        f"XC3,48000,{pd.WINDOW}")                                   # ... and here the line ends before it
+    write(tmp_path / "clips.csv", ["recording_id", "shard", "index", "start_s"],
+          [{"recording_id": i, "shard": 0, "index": n, "start_s": 0} for n, i in enumerate(("XC1", "XC2", "XC3"))])
+    done, kept, rate = be.xc_complete(tmp_path)
+    assert done == {"XC1"} and set(rate) == {"XC1"}
+
+
+# ---------------------------------------------------------------- the name rule, clause by clause
+
+def one_held(name, country="FR", **kw):
+    return project([held("XC1", name, country=country, **{**HELD_FAR, **kw})])
+
+
+def test_the_surname_after_a_given_name_is_the_next_word_or_the_last():
+    proj = one_held("Maria Lopez Garcia")
+    cands = [cand("INAT1_1", "inat:marial", **far(1)), cand("INAT2_1", "inat:mariag", **far(2)),
+             cand("INAT3_1", "inat:mariat", **far(3))]
+    res = run(cands, proj)
+    assert rule_of(res, "INAT1_1") == rule_of(res, "INAT2_1") == "a_name" and part_of(res, "INAT3_1")
+    assert be.by_given([(["maria", "lopez", "garcia"], "x")], wide=False) == {"maria": [(("lopez", "garcia"), "x")]}
+
+
+def test_a_given_name_of_three_letters_counts_and_a_longer_tail_must_start_the_surname():
+    proj = one_held("Tom Vandenberg")
+    cands = [cand("INAT1_1", "inat:tomv", **far(1)),               # three letters and an initial
+             cand("INAT2_1", "inat:tomvande", **far(2)),           # five letters after the name: the surname's start
+             cand("INAT3_1", "inat:tomvinci", **far(3)),           # five letters that are another surname
+             cand("INAT4_1", "inat:tovander", **far(4))]           # two letters are no given name
+    res = run(cands, proj)
+    assert rule_of(res, "INAT1_1") == rule_of(res, "INAT2_1") == "a_name"
+    assert part_of(res, "INAT3_1") and part_of(res, "INAT4_1")
+    assert be.INITIALS_MAX == 4
+
+
+def test_a_held_recordist_with_a_row_of_no_country_is_possible_everywhere():
+    proj = project([held("XC1", "Marta Fischer", country="", **HELD_FAR)])
+    assert proj["held_countries"] == {"Marta Fischer": [""]}
+    res = run([cand("INAT1_1", "inat:marta_fp", country="DE", **far(1))], proj)
+    assert rule_of(res, "INAT1_1") == "a_name" and res["abbreviated"]["inat:marta_fp"]["why"] == "a country is not known"
+
+
+def test_a_given_name_and_initial_with_a_file_that_matches_a_held_recording_is_out():
+    proj = project([held("XC1", "Marta Fischer", country="ES", **HELD_FAR), held("XC2", "Someone Else", **HELD_FAR)])
+    cands = [cand("INAT1_1", "inat:marta_fp", **far(1)), cand("INAT1_2", "inat:marta_fp", **far(2))]
+    assert len(run(cands, proj)["selection"]) == 2
+    hit = {"held": [("INAT1_1", "XC2", 0.2)]}                      # a lone hit, and not on her recording
+    res = run(cands, proj, hit, complete=())
+    assert all_rules(res, "INAT1_1") == "a_name;b_fingerprint" and rule_of(res, "INAT1_2") == "a_name"
+    assert be.copied_accounts(cands, {**NO_MATCHES, **hit}) == {"inat:marta_fp"}
+
+
+def test_a_held_name_in_cyrillic_is_matched_and_keeps_its_countries():
+    proj = one_held("Тимур Гаврилов", country="FR")
+    cands = [cand("INAT1_1", "inat:u1", names=["Timur Gavrilov", "", ""], **far(1)),
+             cand("INAT2_1", "inat:timur_g", country="FR", **far(2)),       # his given name and initial, where he recorded
+             cand("INAT3_1", "inat:timurg", country="DE", **far(3))]        # ... and where he did not
+    res = run(cands, proj)
+    assert rule_of(res, "INAT1_1") == rule_of(res, "INAT2_1") == "a_name" and res["verdict"]["INAT1_1"][0] == "held"
+    assert part_of(res, "INAT3_1") and res["abbreviated"]["inat:timurg"]["out"] is False
+    assert {" ".join(fc.tokens(n)): v for n, v in be.held_countries(proj).items()} == {"timur gavrilov": ["FR"]}
+
+
+def test_the_marked_cyrillic_letters_are_read_by_the_table_and_as_the_bare_letter():
+    assert fc.tokens(be.latin("Андрей Йовков")) == ["andrey", "yovkov"]
+    assert fc.tokens(be.latin("Андрей Йовков", marked=False)) == ["andrei", "iovkov"]
+    apart = __import__("unicodedata").normalize("NFD", "Андрей")           # и and its mark as two characters
+    assert len(apart) == 7 and fc.tokens(be.latin(apart)) == ["andrey"]
+    assert [fc.tokens(r) for r in be.readings("Київ Ўзбек Фёдор")] == [
+        ["kiiv", "uzbek", "fedor"], ["kiyiv", "uzbek", "fedor"]]
+    assert [fc.tokens(r) for r in be.readings("Тимур Гаврилов")] == [["timur", "gavrilov"]]       # one reading: no such letter
+    assert be.readings("Андрей", wide=False) == [be.latin("Андрей", marked=False)]
+    assert be.latin("José Ñandú") == "José Ñandú" and be.latin("") == "" and be.readings("Ann Bee") == ["Ann Bee"]
+    for spelt in ("Andrey Yovkov", "Andrei Iovkov"):                       # a held name in either Latin spelling
+        res = run([cand("INAT1_1", "inat:u1", names=["Андрей Йовков", "", ""], **far(1))], one_held(spelt))
+        assert rule_of(res, "INAT1_1") == "a_name" and res["verdict"]["INAT1_1"][:2] == ("held", spelt)
+        legacy = be.name_verdict(cand("INAT1_1", "inat:u1", names=["Андрей Йовков", "", ""]),
+                                 be.held_matcher(one_held(spelt), wide=False), wide=False)
+        assert bool(legacy[0]) == (spelt == "Andrei Iovkov")               # the bare letter alone misses one of them
+    for spelt in ("andrey_y", "andrei_i"):                                 # ... and a held name with the letter
+        res = run([cand("INAT1_1", f"inat:{spelt}", **far(1))], one_held("Андрей Йовков"))
+        assert rule_of(res, "INAT1_1") == "a_name", spelt
+
+
+def test_a_held_name_written_surname_first_is_read_with_either_word_as_the_given_name():
+    proj = one_held("Vandenberg Tomas", country="ES")
+    cands = [cand("INAT1_1", "inat:tomasv", country="ES", **far(1)),       # Tomas V., where he recorded
+             cand("INAT2_1", "inat:tomasva", country="DE", **far(2)),      # ... and where he did not
+             cand("INAT3_1", "inat:tomasw", country="ES", **far(3))]
+    res = run(cands, proj)
+    assert rule_of(res, "INAT1_1") == "a_name" and part_of(res, "INAT2_1") and part_of(res, "INAT3_1")
+    assert set(res["abbreviated"]) == {"inat:tomasv", "inat:tomasva"}
+    people = be.held_matcher(proj).people
+    assert be.given_and_initial("tomasv", be.by_given(people)) == ["Vandenberg Tomas"]
+    assert be.given_and_initial("tomasv", be.by_given(people, wide=False), wide=False) == []
+    assert be.given_and_initial("vandenbergt", be.by_given(people, wide=False), wide=False) == ["Vandenberg Tomas"]
+    assert be.by_given([(["a", "bo", "carla"], "x")]) == {"carla": [(("a", "bo"), "x")]}
+
+
+def test_a_name_like_that_of_a_new_named_recordist_keeps_an_account_out_of_dev():
+    dev, also = "inat:x0000", "inat:x0009"
+    assert max(be.seeded("dev", dev), be.seeded("dev", also)) < be.DEV_SHARE
+    cands = [cand("INAT1_1", dev, names=["Jon Lindqvist", "", ""], **far(1)), cand("INAT2_1", also, **far(2)),
+             cand("XC900", "xc:rtlindqvist", be.XC, names=["R. T. Lindqvist"], **far(3))]
+    res = run(cands, project())
+    assert part_of(res, "INAT1_1") == "train" and part_of(res, "INAT2_1") == "dev"
+    assert res["never_dev"][dev] == {be.NEW_PEOPLE} and res["loose_new"] == {dev}
+    assert {r["unit"] for r in res["selection"]} == {dev, also, "xc:rtlindqvist"}    # kept apart: no link
+    as_dev = [dict(r, part="dev") if r["recording_id"] == "INAT1_1" else r for r in res["selection"]]
+    assert be.violations(as_dev, cands, project(), NO_MATCHES, res["threshold"], res["links"])[
+        "dev_linked_to_training"] == ["INAT1_1"]
+    gone = [dict(c, duration_s=2.0) if c["id"] == "XC900" else c for c in cands]   # that recordist has no kept row
+    assert part_of(run(gone, project()), "INAT1_1") == "dev"
+    assert be.violations(as_dev[:2], gone, project(), NO_MATCHES, res["threshold"], be.Links())["dev_linked_to_training"] == []
+
+
+def test_what_the_name_rule_of_today_would_change_in_frozen_rows_is_reported_and_not_applied():
+    dev = "inat:x0000"
+    cands = [cand("INAT1_1", dev, names=["Jon Lindqvist", "", ""], **far(1)), cand("INAT1_2", dev, **far(2)),
+             cand("INAT2_1", "inat:tomasv", country="ES", **far(3)),
+             cand("INAT3_1", "inat:u3", names=["Андрей Йовков", "", ""], **far(4)),
+             cand("XC900", "xc:rtlindqvist", be.XC, names=["R. T. Lindqvist"], **far(5))]
+    proj = project([held("XC1", "Vandenberg Tomas", country="ES", **HELD_FAR), held("XC2", "Andrey Yovkov", **HELD_FAR)])
+    now = run(cands, proj)                                         # the rules of today
+    assert rule_of(now, "INAT2_1") == rule_of(now, "INAT3_1") == "a_name" and part_of(now, "INAT1_1") == "train"
+    # a selection published under the earlier name rule, which saw none of the three: all five rows, the
+    # first account in the dev part
+    unseen = [dict(c, names=["Someone Other"], persons=["Someone Other"]) if c["id"] == "XC900" else c for c in cands]
+    frozen = as_csv(run(unseen, project())["selection"])
+    assert len(frozen) == 5 and frozen["INAT1_1"]["part"] == "dev"
+    new = [cand("INAT2_2", "inat:tomasv", country="ES", **far(6)), cand("INAT1_3", dev, **far(7))]
+    res = run(cands + new, proj, frozen=frozen, gone={}, fixed=0.08)
+    assert {i: r for i, r in as_csv(res["selection"]).items()} == frozen
+    assert passes(res, cands + new, proj, frozen=frozen, gone={})                  # judged as they were then
+    assert res["not_applied"]["a_name"] == {"inat:tomasv": 1, "inat:u3": 1}
+    assert res["not_applied"]["never_dev"] == {dev: {"dev_files": 2, "why": [be.NEW_PEOPLE]}}
+    assert rule_of(res, "INAT2_2") == "new_row_held_hit" and dict(res["news"]) == {"inat:tomasv": {"a_name"}}
+    told = report_of(res, cands + new, proj)["freeze"]["not_applied_to_frozen_rows"]
+    assert told["a_name"] == {"accounts": 2, "files": 2, "list": [{"account": "inat:tomasv", "files": 1},
+                                                                  {"account": "inat:u3", "files": 1}]}
+    assert told["never_dev"] == {"accounts": 1, "dev_files": 2,
+                                 "list": [{"account": dev, "dev_files": 2, "why": [be.NEW_PEOPLE]}]}
+    # the same rows with no frozen selection behind them are refused
+    bad = be.violations(res["selection"], cands + new, proj, NO_MATCHES, res["threshold"], res["links"])
+    assert bad["rule_a"] == ["INAT2_1", "INAT3_1"] and bad["dev_linked_to_training"] == ["INAT1_1", "INAT1_2"]
+
+
+def test_a_training_recording_with_no_place_still_makes_a_shared_outing():
+    dev = "inat:x0000"
+    c = cand("INAT1_1", dev, country="DE", **far(1))
+    assert part_of(run([c], project()), "INAT1_1") == "dev"
+    met = train("XC50", "Train Person", date=c["date"], lat=None, lon=None)       # same species and date, same country
+    res = run([c], project(train_rows=[met]))
+    assert part_of(res, "INAT1_1") == "train" and res["never_dev"][dev] == {"shared outing with a training recording"}
+    assert {r["unit"] for r in res["selection"]} == {dev}
+
+
+# ---------------------------------------------------------------- the span fingerprint is built from the stored windows
+
+def test_a_moved_span_is_fingerprinted_from_its_stored_windows(tmp_path):
+    audio = song(31)
+    windows = fp.spec_windows(audio, SPEC)
+    shards = tmp_path / "bashards"
+    (shards / "spectrograms").mkdir(parents=True)
+    np.save(shards / "spectrograms" / "spec_00000.npy", windows)
+    write(shards / "clips.csv", ["recording_id", "shard", "index", "start_s"],
+          [{"recording_id": "BA3", "shard": 0, "index": i, "start_s": 35 + 5 * i} for i in range(len(windows))])
+    write(shards / "decoded.csv", ["recording_id", "shard", "native_sr", "n_samples_44k"],
+          [{"recording_id": "BA3", "shard": 0, "native_sr": 44100, "n_samples_44k": len(windows) * pd.WINDOW}])
+    root = tmp_path / "fp"
+    store(root / "new_bioacoustica", [("BA3.wav", power(song(32)), 10), ("BA4.wav", power(song(33)), 10)])
+    tapes = [cand("BA3", "ba:smith_j", be.BA, names=["J. Smith"], bytes="10", span_key="BA3@35"),
+             cand("BA4", "ba:smith_j", be.BA, names=["J. Smith"], bytes="10", span_key="BA4@20")]   # not stored yet
+    be.update_stores(tapes, {be.INAT: tmp_path / "none", be.BA: tmp_path / "none"}, tmp_path / "xcdir", root,
+                     tmp_path / "work", 1, shards)
+    spans = fp.Store(root / be.SPAN_STORE)
+    assert set(spans.at) == {"BA3@35"} and int(spans.rows[spans.at["BA3@35"]]["frames"]) == len(power(audio))
+    be.fingerprint_state(tapes, root)
+    assert [c["fp"] for c in tapes] == ["ok", "none"]
