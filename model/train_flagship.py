@@ -62,6 +62,13 @@ of them trains exactly as before: same learning rate at every step, same draws, 
   recordist list itself, so half A and its complement half B are reproducible from run.json alone
   (model.select_pass reports any run on them, --half-from another run's list).
 
+--noise-mix PATH (off by default; notes/DECISIONS.md D9, 10 Dec lines, and R14): each train group is mixed, with
+model.noise_mix's fixed probability, with stationary noise shaped to a donor recording's background, at a song
+level drawn from its fixed range (the module docstring has the arithmetic and the derivation). PATH is the noise
+pool pass's folder (data/.cache/noise_d9) or its donors.npz. The run stops unless every eligible donor is one of
+its training recordings and none is a val, test, dev or locked row. The draws come from each item's own stream, so
+the batches' other draws are those of a run without the option; settings and fingerprints record the mixing.
+
 Per-pass saves (every run with the val read): after each pass's val read, the EMA weights with their BatchNorm
 statistics recomputed (exactly what was evaluated) go to passes/pNN.pt (NN = the pass's index over the whole
 run; "ema", stage, pass; no run info, so equal weights hash equal. The BatchNorm statistics are already the
@@ -384,6 +391,8 @@ def parse(argv=None):
     ap.add_argument("--lr-scale", type=float, default=1.0, help="both parameter groups' learning rates times X")
     ap.add_argument("--temp-w", type=float, default=1.0, help="the temperature loss terms times X")
     ap.add_argument("--lr-plateau", action="store_true", help="final stage: hold, cut on a half-A plateau")
+    ap.add_argument("--noise-mix", default=None, metavar="PATH",
+                    help="D9 noise mixing from this donor folder or donors.npz (model.noise_mix); off by default")
     a = ap.parse_args(argv)
     if a.draws_all_tempered and a.draws != "recording":
         ap.error("--draws-all-tempered replaces --draws")
@@ -516,10 +525,19 @@ def main(argv=None, records=None):
         settings["extra"] = [name for name, _ in a.extra_cache]
     if a.exclude_ids:
         settings["exclude_sha"] = _sha("\n".join(sorted(excluded)).encode())
+    mixer = None
+    if a.noise_mix:                         # D9 noise mixing; without the option nothing here changes
+        from model import noise_mix
+        mixer = noise_mix.NoiseMix(a.noise_mix, train_recs, noise_mix.held_ids(cache), a.seed)
+        settings["noise_mix"] = mixer.settings()
+        print(f"noise mixing: p {mixer.p}, song level {mixer.level_db} dB, {mixer.n_donors} donor recordings of "
+              f"{mixer.n_recordists} recordists", flush=True)
     fp = {"code_sha": code_sha(), "meta_sha": _sha((cache.root / "meta.json").read_bytes()),
           "index_sha": _sha((cache.root / "index.csv").read_bytes()),
           "labels_sha": _sha(json.dumps([[k, y[k], records[k]["species"], records[k]["family"]]
                                          for k in train_recs + val_recs]).encode())}
+    if mixer is not None:                   # the mixing code is part of a resume's check only when it is used
+        fp["noise_code_sha"] = _sha(b"".join((ROOT / p).read_bytes() for p in noise_mix.CODE))
     info = {"model": "flagship_v3", "cache": str(cache.root.resolve()), "settings": settings, "fingerprints": fp,
             "species": table, "prior": prior, "train_recordings": len(train_recs), "val_recordings": len(val_recs),
             "train_windows": n_train_windows, "val_windows": cache.windows("val"), "params": n_params(model),
@@ -584,7 +602,7 @@ def main(argv=None, records=None):
                              "numpy": np.random.get_state(), "python": random.getstate()},
                      "n_history": n_history()}, path)
 
-    ds = TrainGroups(cache, process_p=a.process_p)
+    ds = TrainGroups(cache, process_p=a.process_p, noise=mixer)
     done_batches, peak = 0, 0
     smoke_t = None
     model.train()

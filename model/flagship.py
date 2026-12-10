@@ -496,10 +496,12 @@ class Groups(Dataset):
     (standardised; the model crops it), mask W, cont W, eo (env offset of the crop), rhythm_off.
     Train items are augmented from their own seed (so a batch is the same on resume, whatever the worker):
     one time shift per group, song gain per group on channel 0, ultrasound cut-off per group, rhythm off per
-    group, up to 2 frequency masks per window. Eval items take the centre crop."""
+    group, up to 2 frequency masks per window. Eval items take the centre crop. With `noise` (model.noise_mix,
+    train_flagship --noise-mix) a train group is first mixed with a donor's background noise, from its own random
+    stream, so every other draw is the same as without it; None (the default) leaves every item as it was."""
 
-    def __init__(self, cache, process_p=0.0):
-        self.cache, self.process_p = cache, process_p
+    def __init__(self, cache, process_p=0.0, noise=None):
+        self.cache, self.process_p, self.noise = cache, process_p, noise
 
     def __len__(self):
         return self.cache.n
@@ -509,6 +511,9 @@ class Groups(Dataset):
         warm = item[3] if len(item) > 3 else None
         c, n = self.cache, len(rows)
         raw_s, env, mask, cont = c.raw_group(list(rows))
+        if train and self.noise is not None:    # D9 noise mixing on the windows as cached, before any other step
+            k = c.row_rec[rows[0]]
+            raw_s, env = self.noise(raw_s, env, n, k, c.avail[k], seed)
         rng = np.random.default_rng(seed) if train else None
         if warm is None:
             o = int(rng.integers(0, SPEC_T - SPEC_CROP + 1)) if train else CENTRE

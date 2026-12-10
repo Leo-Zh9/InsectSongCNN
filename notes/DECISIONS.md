@@ -847,6 +847,13 @@ model.
     by 1 to 2 points, so the verdict rests on the spectrogram channels. The training code gives the envelope
     fluctuating noise.
 
+- **Update, 10 Dec (input code):** model/noise_mix.py, behind `--noise-mix PATH` (off by default; with it off,
+  training batches are bit-identical to before). Fixed from the measured backgrounds before any run: P_MIX 0.35 and a
+  target song level drawn uniformly in 14.7 to 23.0 dB, the 5th and 33.3rd percentiles of training groups' song
+  level. Noise is synthesised fresh per window from a train donor's background and passed through the project's
+  spectrogram and envelope code, so the envelope channels fluctuate. A mixed group loses its ultrasound channels as
+  the trainer's 32 kHz cut does. Donors are train rows only. The arm is xd_NZ0 under R14.
+
 ### D10. iNaturalist capped at 200 files per species (9 Dec)
 
 - **Chosen:** at most 200 files with a song window per species, taken in a seeded order of observer rounds (one file
