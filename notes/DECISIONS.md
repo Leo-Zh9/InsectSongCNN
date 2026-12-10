@@ -834,3 +834,15 @@ and their reasons go here; results go in each experiment's README; open question
   public profiles. It is needed to keep the held set clean and has no use published.
 - Reopen if: a release needs the selection itself; it would then go out as recording ids with licence and rights holder,
   without the columns that tie accounts to people.
+
+**P3. Tests, comments and examples use invented names and logins; lines that act on a published credit keep it (10
+Dec).**
+- Chosen: a test fixture, a docstring example or a comment never carries a real login or a real recordist's name. Each
+  invented value keeps the property its test needs (initials, hyphenation, script, accents, word order). A line that
+  selects or groups rows by a published credit keeps the credited name: the split's same-person list, the ECO split, the
+  temperature-label rules, the gate's filters, the cleared recordist of D14, and Poveda throughout.
+- Given up: fixtures that a reader can trace to the real case that prompted them.
+- Why: a credit published with a recording is attribution, and a rule that acts on it has to name it. A real login
+  beside a real name in a test is the pairing P2 keeps out, and a real name in a fixture adds nothing the invented one
+  does not.
+- Reopen if: a rule that names a credited recordist can be driven from a data file instead of code.
