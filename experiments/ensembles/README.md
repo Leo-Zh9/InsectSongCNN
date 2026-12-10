@@ -200,26 +200,90 @@ The prior separates the two training-data conditions; the folder separates the t
 `--dev-prior` is needed with `--dev-preds`. The dev file is checked before the val bootstrap starts. No top-5 is
 read on the dev part, since score_dev has none.
 
-Results: not read yet.
+Results (`pair_results.json`; the gate passed and the seeds matched). Top-1 and top-5 in %.
+
+All val (794 recordings, 59 recordists):
 
 | column | pooled | species-balanced | recordist-balanced | top-5 |
 |---|---|---|---|---|
-| species_s0 | | | | |
-| xd_C1 | | | | |
-| xd_N1 | | | | |
-| xd_N1b | | | | |
-| A | | | | |
-| B | | | | |
+| species_s0 | 70.4 | 60.7 | 70.5 | 84.3 |
+| xd_C1 | 69.9 | 60.4 | 72.0 | 86.0 |
+| xd_N1 | 73.2 | 63.6 | 78.8 | 87.9 |
+| xd_N1b | 73.6 | 64.6 | 74.8 | 88.3 |
+| A | 72.3 | 64.4 | 72.4 | 86.8 |
+| B | 75.6 | 67.0 | 76.5 | 90.1 |
+
+Without Poveda (351 recordings, 58 recordists):
+
+| column | pooled | species-balanced | recordist-balanced | top-5 |
+|---|---|---|---|---|
+| species_s0 | 70.1 | 56.1 | 70.5 | 81.8 |
+| xd_C1 | 70.4 | 57.7 | 72.0 | 84.3 |
+| xd_N1 | 72.9 | 62.0 | 78.9 | 84.0 |
+| xd_N1b | 70.7 | 60.3 | 74.8 | 86.0 |
+| A | 73.5 | 60.6 | 72.4 | 85.2 |
+| B | 73.5 | 62.8 | 76.5 | 86.6 |
+
+Differences on all val (points, with ranges and the label of the rule above; the signs without Poveda are in the
+order pooled / species-balanced / recordist-balanced / top-5):
 
 | difference | pooled | species-balanced | recordist-balanced | top-5 | without Poveda (signs) |
 |---|---|---|---|---|---|
-| B - A | | | | | |
-| xd_N1 - species_s0 | | | | | |
-| xd_N1b - xd_C1 | | | | | |
-| mean_B - mean_A | | | | | |
-| A - species_s0 (R10) | | | | | |
-| A - xd_C1 (R10) | | | | | |
-| B - xd_N1 (R10) | | | | | |
-| B - xd_N1b (R10) | | | | | |
-| A - mean_A | | | | | |
-| B - mean_B | | | | | |
+| B - A | +3.3 [-5.0, 5.8] description | +2.7 [-2.1, 7.1] description | +4.1 [-2.2, 11.2] description | +3.3 [-0.4, 4.5] description | 0 / + / + / + |
+| xd_N1 - species_s0 | +2.8 [-2.2, 8.2] description | +2.8 [-1.2, 10.0] description | **+8.3 [0.6, 16.6] finding** | +3.7 [-0.5, 5.2] description | + / + / + / + |
+| xd_N1b - xd_C1 | +3.7 [-8.0, 7.7] description | +4.3 [-1.4, 8.6] description | +2.8 [-3.4, 9.1] description | +2.3 [-1.1, 4.5] description | + / + / + / + |
+| mean_B - mean_A | +3.2 [-5.1, 7.4] description | **+3.6 [0.1, 8.0] finding** | +5.6 [-0.1, 10.8] description | +3.0 [-0.7, 4.7] description | + / + / + / + |
+| A - species_s0 (R10) | **+1.9 [0.9, 5.3] finding** | **+3.6 [0.8, 6.4] finding** | +1.9 [-4.7, 8.2] description | **+2.5 [1.3, 5.3] finding** | + / + / + / + |
+| A - xd_C1 (R10) | +2.4 [0.0, 5.5] description | +4.0 [-0.7, 6.1] description | +0.4 [-4.6, 5.5] description | +0.8 [-0.6, 2.2] description | + / + / + / + |
+| B - xd_N1 (R10) | +2.4 [-1.0, 3.4] description | +3.5 [-1.7, 4.1] description | -2.2 [-6.7, 0.7] description | **+2.1 [1.3, 3.9] finding** | + / + / - / + |
+| B - xd_N1b (R10) | **+2.0 [0.4, 5.4] finding** | +2.4 [-0.8, 4.4] description | +1.7 [-0.8, 5.6] description | +1.8 [-0.6, 2.6] description | + / + / + / + |
+| A - mean_A | **+2.1 [1.2, 4.5] finding** | **+3.8 [1.3, 5.0] finding** | +1.2 [-2.8, 5.0] description | **+1.6 [0.5, 3.7] finding** | + / + / + / + |
+| B - mean_B | +2.2 [0.0, 3.3] description | +2.9 [-0.5, 3.8] description | -0.3 [-2.9, 2.2] description | **+2.0 [0.8, 2.5] finding** | + / + / - / + |
+
+The same differences without Poveda (points, with ranges):
+
+| difference | pooled | species-balanced | recordist-balanced | top-5 |
+|---|---|---|---|---|
+| B - A | 0.0 [-6.5, 6.0] | +2.2 [-3.5, 7.6] | +4.1 [-2.6, 12.0] | +1.4 [-1.2, 4.2] |
+| xd_N1 - species_s0 | +2.8 [-3.9, 10.2] | +6.0 [-0.5, 12.2] | +8.4 [0.6, 17.0] | +2.3 [-1.4, 5.9] |
+| xd_N1b - xd_C1 | +0.3 [-11.2, 9.3] | +2.5 [-3.4, 8.3] | +2.8 [-3.5, 9.2] | +1.7 [-1.7, 5.1] |
+| mean_B - mean_A | +1.6 [-7.1, 9.0] | +4.3 [-0.8, 9.1] | +5.6 [0.1, 11.2] | +2.0 [-1.4, 5.4] |
+| A - species_s0 (R10) | +3.4 [1.2, 6.1] | +4.6 [0.9, 7.0] | +1.9 [-4.6, 8.5] | +3.4 [0.8, 5.9] |
+| A - xd_C1 (R10) | +3.1 [-0.7, 6.3] | +2.9 [-2.7, 6.4] | +0.4 [-4.9, 5.3] | +0.9 [-0.9, 3.0] |
+| B - xd_N1 (R10) | +0.6 [-1.8, 2.2] | +0.8 [-2.5, 2.6] | -2.4 [-6.7, 0.7] | +2.6 [1.0, 4.3] |
+| B - xd_N1b (R10) | +2.8 [0.0, 6.3] | +2.6 [-1.4, 4.9] | +1.7 [-0.8, 5.7] | +0.6 [-1.0, 2.2] |
+| A - mean_A | +3.3 [1.2, 4.9] | +3.7 [0.7, 5.5] | +1.2 [-2.9, 5.3] | +2.1 [0.2, 4.1] |
+| B - mean_B | +1.7 [-0.5, 3.7] | +1.7 [-1.3, 3.4] | -0.3 [-3.0, 2.2] | +1.6 [0.5, 2.6] |
+
+No per-source table: `pair_results.json` records the per-source read as not made, because the val records carry no
+source or origin column (all 794 val recordings come from xeno-canto).
+
+iNaturalist dev part, recordist-balanced top-1 with species_s0's prior on every member (422 recordings from 203
+observer units after the exclusion list; ranges from the bootstrap over units):
+
+| column or difference | all files (422 recordings, 203 units) | lossless (141 recordings, 58 units) | lossy (281 recordings, 159 units) |
+|---|---|---|---|
+| A | 56.4 [50.0, 62.2] | 67.2 [56.8, 77.5] | 52.4 [45.1, 59.1] |
+| B | 87.5 [83.5, 91.2] | 85.7 [77.8, 92.4] | 87.5 [82.8, 91.8] |
+| B - A | +31.2 [25.4, 37.4] | +18.5 [9.4, 28.2] | +35.1 [28.2, 42.4] |
+| A - species_s0 | +2.2 [-1.9, 6.3] | +1.8 [-0.3, 5.8] | +2.3 [-2.6, 7.1] |
+| A - xd_C1 | -1.5 [-4.9, 1.9] | -0.6 [-8.7, 7.1] | -2.5 [-6.4, 1.3] |
+| B - xd_N1 | +1.4 [-0.8, 3.8] | +1.3 [-1.1, 5.4] | +1.4 [-1.1, 4.1] |
+| B - xd_N1b | +1.7 [0.1, 3.6] | +4.7 [-1.9, 12.0] | +0.4 [-0.7, 1.9] |
+
+Under the members' own priors B - A is +30.5 [24.5, 36.8] on all files, +18.5 [9.4, 28.2] on the lossless files and
++34.2 [27.1, 41.7] on the lossy files.
+
+Read: B is above A on all four measures on all val, and no B - A range excludes zero. The primary contrast, B - A on
+species-balanced top-1, is +2.7 points (range -2.1 to +7.1) and +2.2 without Poveda: description. mean_B - mean_A is
+the d of the data rule (DECISIONS E5): +3.6 species-balanced with a lower end of +0.1, which sits on the bar (D40).
+On the iNaturalist dev part B - A is +31.2 recordist-balanced (range +25.4 to +37.4) and +18.5 on the lossless files
+(range +9.4 to +28.2). That is a gain on a source the members of A never trained on, and the dev set enters the data
+decision, so it is development evidence and not a clean test (R10).
+
+R10 outcome (notes/DECISIONS.md): the two-seed average does not become the naming model of record. The bar is 2.0
+points or more of species-balanced top-1 against the seed-0 member with a range excluding zero, the same sign
+without Poveda, and a positive difference against the seed-1 member, read on the condition the data rule selected
+(the expanded data, so B). B - xd_N1 is +3.5 with a range of -1.7 to +4.1, which includes zero; B - xd_N1b is +2.4
+(range -0.8 to +4.4). The bar is not met, so xd_N1 alone is the naming network (D40). The control average would have
+met the bar against species_s0 (+3.6, range +0.8 to +6.4); that condition was not selected.

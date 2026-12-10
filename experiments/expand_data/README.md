@@ -4,13 +4,13 @@ Question: does adding recordings from many new recordists (iNaturalist observers
 and the unused xeno-canto rows) make the naming network better on recordists it has not heard, and do the
 BioAcoustica thermometer readings make the temperature network better?
 
-**Status: the data is built and screened; the runs that answer the question are pending.** This page holds what
-was added, how leakage is controlled, the dev set, the measured seed gap and the commands. The "Results" section
-is a skeleton until the runs finish.
+**Status: the runs are done. Naming: the expanded set is adopted and N1 is the naming network of record (D40).
+Temperature: rejected (D39).** This page holds the results, what was added, how leakage is controlled, the dev set,
+the measured seed gap and the commands.
 
 Plan: `PLAN.md`. Fingerprint: `FINGERPRINT.md`, `fingerprint_gate.json`. Speech flag: `SPEECH.md`,
-`speech_validation.json`. Seed gap: `seed_gap_naming.json`. Decisions: `notes/DECISIONS.md` D10 to D34, E3, E5,
-R6, R7, R9, P2.
+`speech_validation.json`. Seed gap: `seed_gap_naming.json`. Reads: `screen_N1.json`, `screen_N1b.json`,
+`dev_scores.json`, `screen_TB.json`. Decisions: `notes/DECISIONS.md` D10 to D40, E3, E5, R6, R7, R9, R10, P2.
 
 Code: `data/fetch_inat.py`, `data/fetch_bioacoustica.py`, `data/select_xc_subset.py`, `data/prepare_ext.py`,
 `data/speech_flag.py`, `data/fingerprint.py`, `data/fingerprint_gate.py`, `data/build_expansion.py`,
@@ -22,20 +22,81 @@ written by the first, freezing run of the screen, or from the caches under `data
 
 ## Results
 
-**Temperature: rejected. Naming: pending.** The temperature run with the BioAcoustica thermometer recordings (TB) is
-worse than its control on the main measure, with a range wholly on the worse side, so v3_s0 stays the temperature
-network and the second seed pair is not run. The naming rows are filled from `screen_N1.json` and `dev_scores.json`
-when those runs are done. Each difference is new minus control, final pass
-against final pass, with a paired recordist bootstrap (2,000 draws) on fold-1 val (794 recordings, 59 recordists,
-91 species).
+**Naming: adopted, shown better by the rule as written. Temperature: rejected.** The two naming networks trained on
+the expanded set (N1 at seed 0, N1b at seed 1) are each above their matched control on the main measure. The mean of
+the two differences meets the conditions of "shown better" with the lower end of its range on the bar, and the
+conditions of "kept for coverage" hold by a wide margin on the iNaturalist dev set. The expanded set is the naming
+training set of record and N1 (run xd_N1) the naming network of record (D40). The temperature run with the
+BioAcoustica thermometer recordings (TB) is worse than its control on the main measure, with a range wholly on the
+worse side, so v3_s0 stays the temperature network and the second seed pair is not run (D39). Each difference is new
+minus control, final pass against final pass, with a paired recordist bootstrap (2,000 draws) on fold-1 val (794
+recordings, 59 recordists, 91 species).
 
-Naming (top-1 in points; main measure: species-balanced):
+Naming, the four networks on fold-1 val (top-1 and top-5 in %, with ranges; main measure: species-balanced top-1).
+C1 and N1b are the runs xd_C1 and xd_N1b. The controls trained on 10,507 recordings (fold-1 train plus ECO-train), N1
+and N1b on 17,576. Without Poveda the population is 351 recordings from 58 recordists.
 
-| Pair | Pooled | Species-balanced | Recordist-balanced | Top-5 | Same sign without Poveda | iNaturalist dev, recordist-balanced | Dev, lossless files only |
+| Network | Training set | Seed | Population | Pooled | Species-balanced | Recordist-balanced | Top-5 |
 |---|---|---|---|---|---|---|---|
-| N1 minus species_s0 (seed 0) | pending | pending | pending | pending | pending | pending | pending |
-| N1b minus C1 (seed 1) | pending | pending | pending | pending | pending | pending | pending |
-| Mean of the two pairs (d) | pending | pending | pending | pending | pending | pending | pending |
+| species_s0 | original | 0 | all val | 70.4 (62.6 to 78.4) | 60.7 (52.2 to 69.4) | 70.5 (61.0 to 80.1) | 84.3 (76.2 to 88.4) |
+| C1 | original | 1 | all val | 69.9 (60.6 to 80.8) | 60.4 (52.1 to 71.2) | 72.0 (62.2 to 81.7) | 86.0 (79.4 to 90.2) |
+| N1 | expanded | 0 | all val | 73.2 (66.6 to 81.0) | **63.6** (58.0 to 73.8) | 78.8 (70.4 to 87.1) | 87.9 (79.4 to 91.1) |
+| N1b | expanded | 1 | all val | 73.6 (63.1 to 79.8) | 64.6 (56.5 to 74.2) | 74.8 (65.2 to 83.9) | 88.3 (82.1 to 91.2) |
+| species_s0 | original | 0 | without Poveda | 70.1 (60.4 to 80.6) | 56.1 (50.4 to 69.1) | 70.5 (60.5 to 79.8) | 81.8 (74.5 to 90.0) |
+| C1 | original | 1 | without Poveda | 70.4 (57.6 to 83.8) | 57.7 (50.9 to 72.9) | 72.0 (61.9 to 81.8) | 84.3 (78.0 to 92.0) |
+| N1 | expanded | 0 | without Poveda | 72.9 (65.3 to 83.7) | 62.0 (56.4 to 75.5) | 78.9 (69.4 to 87.0) | 84.0 (78.3 to 91.2) |
+| N1b | expanded | 1 | without Poveda | 70.7 (61.6 to 83.3) | 60.3 (55.2 to 73.8) | 74.8 (65.3 to 83.6) | 86.0 (81.4 to 92.4) |
+
+Naming, the two matched-seed differences and their mean d (points, new minus control; the range of d comes from the
+paired bootstrap of the mean):
+
+| Pair | Population | Pooled | Species-balanced | Recordist-balanced | Top-5 |
+|---|---|---|---|---|---|
+| N1 minus species_s0 (seed 0) | all val | +2.8 (-2.2 to +8.2) | +2.8 (-1.2 to +10.0) | +8.3 (+0.6 to +16.6) | +3.7 (-0.5 to +5.2) |
+| N1b minus C1 (seed 1) | all val | +3.7 (-8.0 to +7.7) | +4.3 (-1.4 to +8.6) | +2.8 (-3.4 to +9.1) | +2.3 (-1.1 to +4.5) |
+| Mean of the two pairs (d) | all val | +3.2 (-5.1 to +7.4) | **+3.6 (+0.1 to +8.0)** | +5.6 (-0.1 to +10.8) | +3.0 (-0.7 to +4.7) |
+| N1 minus species_s0 (seed 0) | without Poveda | +2.8 (-3.9 to +10.2) | +6.0 (-0.5 to +12.2) | +8.4 (+0.6 to +17.0) | +2.3 (-1.4 to +5.9) |
+| N1b minus C1 (seed 1) | without Poveda | +0.3 (-11.2 to +9.3) | +2.5 (-3.4 to +8.3) | +2.8 (-3.5 to +9.2) | +1.7 (-1.7 to +5.1) |
+| Mean of the two pairs (d) | without Poveda | +1.6 (-7.1 to +9.0) | +4.3 (-0.8 to +9.1) | +5.6 (+0.1 to +11.2) | +2.0 (-1.4 to +5.4) |
+
+The seed-0 pair on all val is `screen_N1.json` and the seed-1 pair `screen_N1b.json`.
+`experiments/ensembles/pair_results.json` reads the same four networks with the same scorer and the same draws, and
+holds d and every number without Poveda.
+
+Naming on the iNaturalist dev set (`dev_scores.json`): recordist-balanced top-1 in %, with species_s0's prior on
+every network, ranges from a bootstrap over observer units (2,000 draws). The read has 422 recordings from 203 units
+on 52 species.
+
+| | All files | Lossless files | Lossy files |
+|---|---|---|---|
+| Recordings / units | 422 / 203 | 141 / 58 | 281 / 159 |
+| species_s0 (seed 0) | 54.1 (48.0 to 60.0) | 65.3 (54.2 to 75.8) | 50.1 (43.1 to 57.0) |
+| N1 (seed 0) | 86.1 (81.8 to 90.0) | 84.5 (75.6 to 91.9) | 86.1 (81.1 to 90.6) |
+| N1 minus species_s0 | +32.0 (+25.9 to +38.0) | +19.1 (+10.2 to +28.8) | +36.1 (+28.9 to +43.4) |
+| C1 (seed 1) | 57.8 (51.5 to 63.9) | 67.8 (57.5 to 77.6) | 54.9 (47.8 to 62.0) |
+| N1b (seed 1) | 85.9 (81.5 to 89.9) | 81.0 (72.9 to 89.0) | 87.1 (82.0 to 91.5) |
+| N1b minus C1 | +28.0 (+22.2 to +34.2) | +13.2 (+3.2 to +23.9) | +32.2 (+25.2 to +39.1) |
+| Mean of the two pairs | +30.0 (+24.9 to +35.5) | **+16.2 (+8.9 to +24.4)** | +34.1 (+28.0 to +40.3) |
+
+Lossy minus lossless, mean of the two pairs: +18.0 points (+7.6 to +27.7). With each network's own prior the two
+differences on all files are +31.9 and +27.9.
+
+Naming outcome under the rule (E5, D40):
+
+- **Shown better, by the rule as written.** d is +3.6 points, above the +2.0 the rule asks for; its range excludes
+  zero at the rule's 2,000 draws; both pairs are positive (+2.8 and +4.3); and the sign holds without Poveda (d +4.3,
+  pairs +6.0 and +2.5). The lower end of d's range sits on the bar: +0.1 at 2,000 draws and 0.0 at 20,000 draws of
+  the same bootstrap (the 20,000-draw read is recorded in D40; the result files here hold the 2,000-draw read).
+- **The outcome does not rest on that end.** The conditions of "kept for coverage" hold by a wide margin: on the dev
+  set each new network beats its control with a range excluding zero (+32.0 and +28.0), and on the lossless files
+  alone the mean of the two pairs is +16.2 (range +8.9 to +24.4). N1 replaces species_s0 as the naming network, and
+  the set it trained on is the naming training set of record.
+- **What it does not show.** A gain on xeno-canto val that is clear of zero for one network (each pair's range
+  includes zero) or for the two-seed averages (+2.7, range -2.1 to +7.1; `experiments/ensembles/README.md`, R10).
+  The dev gain is a gain on a source the controls never trained on: N1 and N1b saw 4,454 iNaturalist recordings from
+  other observers, the controls none. It is larger on lossy files (+34.1) than on lossless ones (+16.2), so part of
+  it is the codec (D6). Fold-1 val and the dev set have both now selected a network, so a number on either is
+  development evidence; the locked sets stay the only test (E1).
 
 Temperature (error in °C; main measure: recordist-balanced):
 
@@ -55,7 +116,7 @@ Outcome per network (rules in `PLAN.md` "Rules, fixed now" and DECISIONS E5):
 
 | Network | Outcome (shown better, kept for coverage, rejected) | On what |
 |---|---|---|
-| Naming | pending | pending |
+| Naming | shown better, by the rule as written (D40) | d (mean of N1 minus species_s0 and N1b minus C1), species-balanced top-1 +3.6 points, range +0.1 to +8.0 with its lower end on the bar; both pairs positive; same sign without Poveda. The dev conditions of "kept for coverage" also hold (+32.0 and +28.0; lossless +16.2) |
 | Temperature | rejected | TB minus T0, recordist-balanced error +0.436 °C, range wholly on the worse side (E5, first pair alone) |
 
 What the temperature difference rests on (descriptions from the saved val predictions and from forward passes of the
@@ -149,9 +210,9 @@ two runs' final weights, nothing fitted; a range in brackets is a recordist or s
   was taken or because the reading does not transfer to tape is open. The seed-0 pair would settle the seed, and the
   rule fixed before the run says not to train it.
 
-Descriptions to add with the results: the per-species change on fold-1 val against what each source added; N1's
-saved logits scored with species_s0's prior; lossy minus lossless on the dev set; TB minus T0 on val species that
-gained lamp-lit recordings against those that gained only other BioAcoustica recordings.
+Descriptions named in `PLAN.md` and not made on this page: the per-species change on fold-1 val against what each
+source added, and N1's saved val logits scored with species_s0's prior. Lossy minus lossless on the dev set is under
+the dev table above, and the lamp-lit read is in the list above.
 
 ## What was added and from where
 
@@ -185,7 +246,7 @@ Counts per source at each stage. A removed file is counted once, under the first
 | Recordist units, train / dev | 2,713 / 451 | 18 / 0 | 24 / 0 |
 | Units that are existing training recordists | 9 | 2 | 8 |
 | Lossless among the selected, train / dev | 1,511 / 280 | 1,023 / 0 | 927 / 0 |
-| Used in the cache, train | 4,454 recordings, 14,368 windows | 981 recordings, 7,695 windows | cache not built yet |
+| Used in the cache, train | 4,454 recordings, 14,368 windows | 981 recordings, 7,695 windows | built from the frozen rerun (see Caveats) |
 | Used in the cache, dev | 452 recordings, 1,440 windows | | |
 
 What "not usable" holds:
@@ -360,8 +421,10 @@ The screen stops unless each of these counts is 0 on the written selection. All 
   source as most of the added training data, so a gain on it can be a gain on that source's recording conditions
   and not on the species. Its labels are community identifications that were not checked. With 211 units and 11
   one-recording species, per-species reads on it are descriptions.
-- It is read once per network, at the final pass (`model/score_dev.py`). No run trains on it and no setting is
-  chosen on it.
+- It is read once per network, at the final pass (`model/score_dev.py`). No run trains on it.
+- **It has now been used for a decision.** The read of the four naming networks entered the outcome under E5 that
+  made N1 the naming network of record (D40). The set has selected a network, so a number on it is development
+  evidence and not a clean test. The locked sets stay the only test (E1).
 - **What the read leaves out.** 30 of the 452 recordings are dropped by `dev_exclude_ids.txt` before any number is
   computed: 8 recorded within a day and 5 km of a training file of another account, and 22 from two accounts whose
   name loosely matches a recordist of the added xeno-canto or BioAcoustica rows, one of them among the largest
@@ -393,14 +456,14 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 | Run | Network | What it adds | Seed | Compared with | Status |
 |---|---|---|---|---|---|
 | C1 | naming | nothing: species_s0's recipe (fold-1 train plus ECO-train) | 1 | species_s0, as the seed gap | done: 69.9 pooled, 60.4 species-balanced, 72.0 recordist-balanced top-1, 86.0 top-5 on fold-1 val |
-| N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,695 windows) and the xeno-canto subset cache (built from the frozen rerun) | 0 | species_s0 | pending |
-| N1b | naming | as N1 | 1 | C1 | pending |
+| N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,695 windows) and the xeno-canto subset cache (built from the frozen rerun) | 0 | species_s0 | done: 73.2 pooled, 63.6 species-balanced, 78.8 recordist-balanced top-1, 87.9 top-5 on fold-1 val; the naming network of record (D40) |
+| N1b | naming | as N1 | 1 | C1 | done: 73.6 pooled, 64.6 species-balanced, 74.8 recordist-balanced top-1, 88.3 top-5 on fold-1 val |
 | TB | temperature | the 767 BioAcoustica recordings with a thermometer label (the other 214 of the cache are left out); the 50 tier D labels excluded | 1 | T0 | done: rejected (3.700 against 3.264 °C recordist-balanced) |
 | TB0 | temperature | as TB | 0 | v3_s0 | not run: TB was rejected on the first pair |
 
-- The three sources enter the naming run together (R7). A pass keeps the trainer's default length (R6), so N1
-  takes more optimiser steps than its control: a named confound.
-- N1b runs unless N1 alone is rejected, and TB0 unless TB alone is rejected (`PLAN.md`).
+- The three sources enter the naming run together (R7). A pass keeps the trainer's default length (R6), so N1 and
+  N1b take more optimiser steps than their controls: a named confound.
+- N1b was run because N1 alone was not rejected; TB0 was not run because TB alone was rejected (`PLAN.md`).
 - C1 and every earlier run were launched without the loader setting of R9; the expanded-data runs are launched
   with it. It changes no batch.
 
@@ -526,6 +589,8 @@ uv run --offline python -m model.score_split T0=data/.cache/flagship/tm_T0 TB=da
     --device cpu --out experiments/expand_data/screen_TB.json
 uv run --offline python -m model.score_split species_s0=data/.cache/flagship/species_s0 \
     N1=data/.cache/flagship/xd_N1 --device cpu --out experiments/expand_data/screen_N1.json
+uv run --offline python -m model.score_split C1=data/.cache/flagship/xd_C1 N1b=data/.cache/flagship/xd_N1b \
+    --device cpu --out experiments/expand_data/screen_N1b.json
 uv run --offline python -m model.score_dev species_s0=RUN_FOLDER n1=RUN_FOLDER c1=RUN_FOLDER n1b=RUN_FOLDER \
     --dev-cache data/.cache/expand/inat/v3 --prior species_s0 --pair species_s0,n1 --pair c1,n1b \
     --out experiments/expand_data/dev_scores.json
