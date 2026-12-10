@@ -231,6 +231,25 @@ model (10 Dec).**
 - Reopen if: a plan calls for more than a few seeds per condition or a larger backbone, so that controls would be
   retrained anyway; or local disk cannot hold the caches a run reads.
 
+**R12. A third seed of each condition is trained: xd_N1c, then xd_C2 (10 Dec).**
+- Chosen: seed 2 of the expanded recipe on the caches xd_N1 and xd_N1b read, then seed 2 of the control recipe (fold-1
+  train and ECO-train). Each is read against its matched seed as the first two pairs were.
+- How it is used, fixed before either run started:
+  - d becomes the mean of three matched-seed differences, with the paired bootstrap of that mean (E5). D40 stands
+    whatever it reads, because "kept for coverage" does not depend on it. If d is +2.0 or more with a range excluding
+    zero, all three pairs positive and the sign the same without Poveda, D40's "shown better" loses its caveat. If the
+    range includes zero, D40 is relabelled "kept for coverage: used, not shown better on xeno-canto val".
+  - The three-seed average of the expanded networks is compared with the three-seed average of the controls (R10's
+    method). It becomes the naming model of record if it beats xd_N1 by 2.0 points or more in species-balanced top-1
+    with a range excluding zero, the same sign without Poveda, and a positive difference against each of the other two
+    members. Otherwise xd_N1 stays.
+- Given up: this slot for a recipe change (R3, R8); and the 345 xeno-canto rows that arrived after the first frozen
+  rerun stay out of these runs, so that a seed is not mixed with a change of data.
+- Why: d's range sits on the bar with two pairs (D40), and averaging two seeds gave +3.4 points species-balanced over
+  one network in the expanded condition and +3.8 in the control condition (R10), more than any single recipe change
+  tested so far.
+- Reopen if: the three-seed average meets the bar, in which case a fourth seed is weighed against its inference cost.
+
 ## Data
 
 **D1. Raw xeno-canto audio is not stored; the first 60 s is decoded while streaming; mp3 is skipped (standing).**
