@@ -13,3 +13,4 @@ experiments/expand_data/removed.csv
 experiments/expand_data/leak_report.json
 experiments/expand_data/frozen/
 experiments/expand_data/late_rows_scan.json
+experiments/expand_data/dev_scores.npz
