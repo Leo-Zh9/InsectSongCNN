@@ -1,9 +1,3 @@
-one person: ['Clement Bruneau', 'Clément Bruneau']
-one person: ['Karol Walach', 'Karol Wałach']
-one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
-one person: ['Matthew', 'Matthew Calleja']
-one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
-one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
 leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
 {
  "gate": {
@@ -70,4 +64,4 @@ leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
 }
 all read (16 s)
 without Poveda read (26 s)
-written /Users/leozhang/chirp-thermometer/experiments/ensembles/results.json; gate passed
+written experiments/ensembles/results.json; gate passed

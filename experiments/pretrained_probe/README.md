@@ -86,8 +86,9 @@ the same sign appears on ECO-train (part C, approximated input). Otherwise it is
   1,024 samples times cos and sin to within 6e-8; the filterbank spans 62.5 Hz to 13,969 Hz. 32 kHz, hop 320,
   centred frames with reflect padding, power 2, 10 log10 with ref 1 and amin 1e-10.
 
-**Port check with the AudioSet head** (527 classes; class names are not on disk, the names below are from memory
-of the AudioSet class list: 126 Insect, 127 Cricket, 137 Music, 500 Silence, 501 Sine wave).
+**Port check with the AudioSet head** (527 classes; the checkpoint stores no class names; the names below follow the
+published AudioSet class index and were not checked against a file: 126 Insect, 127 Cricket, 137 Music, 500 Silence, 501
+Sine wave).
 
 | Input (first 10 s, native audio) | Top classes by index (probability) |
 |---|---|
@@ -269,9 +270,10 @@ l2 chosen again by grouped cross-validation inside the combined rows. Plain cros
 | PANNs minus ResNet-18, v3 input | -8.3 [-10.9, -3.0] | -11.8 [-16.1, -6.4] | -4.9 [-15.5, +6.8] |
 | PANNs minus ResNet-18, same log-mel | +1.8 [-2.1, +3.4] | -0.5 [-3.7, +2.4] | +1.9 [-6.5, +10.8] |
 
-Same picture as part B; pooled top-1 rises 3 to 5 points for the three pretrained probes. One cell goes the other way: under the balanced MLP,
-Cnn14 beats the log-mel ResNet-18 by 9.9 [+4.2, +13.8] pooled, because that ResNet-18 probe drops to 18.0% while
-Cnn14 holds 28.0%. It is one of eight classifier variants and the linear probes do not show it. Description.
+Same picture as part B; pooled top-1 rises 3 to 5 points for the three pretrained probes. One cell goes the other way:
+under the balanced MLP, Cnn14 beats the log-mel ResNet-18 by 9.9 [+4.2, +13.8] pooled, because that ResNet-18 probe
+drops to 18.0% while Cnn14 holds 28.0%. It is one of eight classifier variants and the linear probes do not show it.
+Description.
 
 ## Subsets of fold-1 val (description)
 
@@ -294,13 +296,13 @@ other rates.
 
 ## How this relates to the earlier probes
 
-`experiments/diagnostics/README.md` (item 3) probed the fine-tuned networks v3_s0 and naming_s0 on ECO-train with
-the protocol part A copies (the same 2,887 recordings, 5 recordist folds, l2 1e-3). Their layer4 probe read 34.3
-(v3) and 43.6 (naming) pooled, 28.4 and 37.6 recordist-balanced. The frozen ImageNet ResNet-18 here reads 23.7
-pooled and 19.3 recordist-balanced. The two are not like for like: the diagnostics probe kept the mean and std
-over time for every channel and frequency row of layer4, and this probe averages layer4 down to 512 numbers.
-With that caveat, the fine-tuned layer4 probes sit 9 to 20 points above the frozen ImageNet one, on a dataset and
-recordists the fine-tuned networks never saw.
+`experiments/diagnostics/README.md` (feature probes) probed the fine-tuned networks v3_s0 and naming_s0 on ECO-train
+with the protocol part A copies (the same 2,887 recordings, 5 recordist folds, l2 1e-3). Their layer4 probe read 34.3
+(v3) and 43.6 (naming) pooled, 28.4 and 37.6 recordist-balanced. The frozen ImageNet ResNet-18 here reads 23.7 pooled
+and 19.3 recordist-balanced. The two are not like for like: the diagnostics probe kept the mean and std over time for
+every channel and frequency row of layer4, and this probe averages layer4 down to 512 numbers. With that caveat, the
+fine-tuned layer4 probes sit 9 to 20 points above the frozen ImageNet one, on a dataset and recordists the fine-tuned
+networks never saw.
 
 ## Caveats
 

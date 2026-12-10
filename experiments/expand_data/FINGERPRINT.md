@@ -143,23 +143,17 @@ than the table above shows.
 | `eco_test` (ECO-test audio) | 625 | 498 | 127 | 0 |
 | `xc_train` (fold-1 train shards) | 7,656 | 7,650 | 0 | 6 |
 | `eco_train` (ECO-train shards) | 2,952 | 2,947 | 0 | 5 |
-| `new_inat` (files downloaded so far) | 14,299 | 13,717 | 582 | 0 |
-| `new_bioacoustica` (files downloaded so far) | 1,715 | 1,692 | 22 | 0 |
+| `new_inat` (files on disk when the stores were built) | 14,299 | 13,717 | 582 | 0 |
+| `new_bioacoustica` (files on disk when the stores were built) | 1,715 | 1,692 | 22 | 0 |
 
-One BioAcoustica file failed to decode. The two `new_` sets were stored to measure speed and save work
-later. Nothing has been scored against the held set.
-
-Speed with 4 worker processes: shards 205 to 270 recordings a second, audio files 24 to 55 a second (only
-the first 60 s is decoded), scoring 8,239 pairs a second. The listings hold 18,546 new files. By their
-genus counts the screen scores about 6.2 million pairs against training and about 3.4 million against the
-held set.
+One BioAcoustica file failed to decode.
 
 ## What the fingerprint cannot see
 
 - **Anything past the first 60 s.** Both sides are stored to 60 s. A copy cut from later in a held
   recording, or a long file whose shared part starts after its first minute, does not match.
 - **A shared part under 4 s, and recordings under 5 s.** A recording with no whole 5 s window has no
-  fingerprint: 127 of the 625 ECO-test files, 582 of the iNaturalist files so far. A copy that short would
+  fingerprint: 127 of the 625 ECO-test files, 582 of the iNaturalist files. A copy that short would
   give training no window either, but a longer file that contains one of those 127 is not caught.
 - **Different recordings by the same person**, of the same animal or the same evening. Those are not copies
   and score like any unrelated pair. The recordist rule is what removes them.

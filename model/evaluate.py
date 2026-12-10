@@ -1,4 +1,4 @@
-"""Evaluation of the first-round models, following the plan fixed on 2 Dec before any scoring.
+"""Evaluation of the first-round models, following a plan fixed before any scoring.
 
     uv run python model/evaluate.py predict --run data/.cache/runs/exp1_fold1_A_s0 --eval val [--stretch gate|full] [--probe] [--checkpoint last|best]
     uv run python model/evaluate.py report --eval val [--runs DIR] [--smoke]
@@ -80,7 +80,7 @@ def population(split, part, records, wins):
 
 
 def both_ids(split, part, records, wins):
-    """Population recordings with song and low-song windows. On test, the list committed at 7.8."""
+    """Population recordings with song and low-song windows. On test, the committed list."""
     if part == "test":
         return [r["recording_id"] for r in csv.DictReader(open(SCORED / f"{split}_both.csv"))]
     return [k for k in population(split, part, records, wins) if wins[k]["low_song"]]
@@ -272,7 +272,7 @@ def rec_errors(rows, m):
 
 
 def decide(rows, comparator, model, unit, delta):
-    """Added after the 2 Dec code review, frozen before unlock: under SIGN_FLIP_MAX_UNITS units the exact sign-flip
+    """Frozen before unlock: under SIGN_FLIP_MAX_UNITS units the exact sign-flip
     test decides whether the within-cell ΔMAE (model - comparator) is below zero; at or above
     it, the bootstrap CI does. The CI is always reported."""
     d = dict(delta)

@@ -235,21 +235,21 @@ Train columns: combined (fold-1 train plus ECO-train), then fold-1 train alone i
 
 | set | windows kept | windows | recordings | recordists | effective recordists | top recordist's window share | 44.1/48 kHz windows (share) | 44.1/48 kHz recordings / recordists (effective) | windows from recordings with no song window | species with own windows (2+ recordists) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| fold-1 train | score < 13 | 8072 | 1789 | 13 | 2.65 | 46% (Baudewijn Odé) | 2252 (28%) | 444 / 9 (1.05) | 627 | 171 (103) |
-| fold-1 train | score < 12 | 7324 | 1641 | 10 | 2.54 | 47% (Baudewijn Odé) | 2121 (29%) | 427 / 6 (1.04) | 611 | 167 (96) |
-| fold-1 train | score < 11 | 5949 | 1448 | 8 | 2.41 | 51% (Baudewijn Odé) | 1857 (31%) | 400 / 2 (1.04) | 461 | 155 (82) |
-| fold-1 train | 9.5 <= score < 12 | 5988 | 1400 | 9 | 2.55 | 47% (S. Ingrisch) | 1483 (25%) | 301 / 6 (1.06) | 550 | 161 (89) |
-| fold-1 train | score < 9.5 | 1336 | 399 | 7 | 1.51 | 81% (Baudewijn Odé) | 638 (48%) | 180 / 1 (1.0) | 61 | 97 (21) |
-| ECO-train | score < 13 | 768 | 307 | 18 | 4.35 | 37% (Rafael Carbonell Font) | 640 (83%) | 228 / 10 (3.49) | 93 | 64 (42) |
-| ECO-train | score < 12 | 486 | 211 | 15 | 4.42 | 35% (Rafael Carbonell Font) | 402 (83%) | 158 / 8 (3.57) | 77 | 59 (32) |
-| ECO-train | score < 11 | 226 | 109 | 9 | 4.26 | 34% (Rafael Carbonell Font) | 190 (84%) | 86 / 5 (3.51) | 39 | 47 (17) |
-| ECO-train | 9.5 <= score < 12 | 453 | 198 | 15 | 4.44 | 34% (Rafael Carbonell Font) | 376 (83%) | 149 / 8 (3.6) | 75 | 57 (30) |
-| ECO-train | score < 9.5 | 33 | 22 | 3 | 2.56 | 52% (Rafael Carbonell Font) | 26 (79%) | 18 / 3 (2.02) | 2 | 15 (1) |
-| combined | score < 13 | 8840 | 2096 | 31 | 3.16 | 42% (Baudewijn Odé) | 2892 (33%) | 672 / 19 (1.69) | 720 | 171 (120) |
-| combined | score < 12 | 7810 | 1852 | 25 | 2.89 | 44% (Baudewijn Odé) | 2523 (32%) | 585 / 14 (1.46) | 688 | 170 (114) |
-| combined | score < 11 | 6175 | 1557 | 17 | 2.59 | 49% (Baudewijn Odé) | 2047 (33%) | 486 / 7 (1.25) | 500 | 159 (104) |
-| combined | 9.5 <= score < 12 | 6441 | 1598 | 24 | 2.95 | 44% (S. Ingrisch) | 1859 (29%) | 450 / 14 (1.63) | 625 | 165 (106) |
-| combined | score < 9.5 | 1369 | 421 | 10 | 1.58 | 79% (Baudewijn Odé) | 664 (48%) | 198 / 4 (1.08) | 63 | 103 (29) |
+| fold-1 train | score < 13 | 8072 | 1789 | 13 | 2.65 | 46% (fold-1's 2nd-largest train recordist) | 2252 (28%) | 444 / 9 (1.05) | 627 | 171 (103) |
+| fold-1 train | score < 12 | 7324 | 1641 | 10 | 2.54 | 47% (fold-1's 2nd-largest train recordist) | 2121 (29%) | 427 / 6 (1.04) | 611 | 167 (96) |
+| fold-1 train | score < 11 | 5949 | 1448 | 8 | 2.41 | 51% (fold-1's 2nd-largest train recordist) | 1857 (31%) | 400 / 2 (1.04) | 461 | 155 (82) |
+| fold-1 train | 9.5 <= score < 12 | 5988 | 1400 | 9 | 2.55 | 47% (fold-1's 3rd-largest train recordist) | 1483 (25%) | 301 / 6 (1.06) | 550 | 161 (89) |
+| fold-1 train | score < 9.5 | 1336 | 399 | 7 | 1.51 | 81% (fold-1's 2nd-largest train recordist) | 638 (48%) | 180 / 1 (1.0) | 61 | 97 (21) |
+| ECO-train | score < 13 | 768 | 307 | 18 | 4.35 | 37% (ECO-train's largest recordist) | 640 (83%) | 228 / 10 (3.49) | 93 | 64 (42) |
+| ECO-train | score < 12 | 486 | 211 | 15 | 4.42 | 35% (ECO-train's largest recordist) | 402 (83%) | 158 / 8 (3.57) | 77 | 59 (32) |
+| ECO-train | score < 11 | 226 | 109 | 9 | 4.26 | 34% (ECO-train's largest recordist) | 190 (84%) | 86 / 5 (3.51) | 39 | 47 (17) |
+| ECO-train | 9.5 <= score < 12 | 453 | 198 | 15 | 4.44 | 34% (ECO-train's largest recordist) | 376 (83%) | 149 / 8 (3.6) | 75 | 57 (30) |
+| ECO-train | score < 9.5 | 33 | 22 | 3 | 2.56 | 52% (ECO-train's largest recordist) | 26 (79%) | 18 / 3 (2.02) | 2 | 15 (1) |
+| combined | score < 13 | 8840 | 2096 | 31 | 3.16 | 42% (fold-1's 2nd-largest train recordist) | 2892 (33%) | 672 / 19 (1.69) | 720 | 171 (120) |
+| combined | score < 12 | 7810 | 1852 | 25 | 2.89 | 44% (fold-1's 2nd-largest train recordist) | 2523 (32%) | 585 / 14 (1.46) | 688 | 170 (114) |
+| combined | score < 11 | 6175 | 1557 | 17 | 2.59 | 49% (fold-1's 2nd-largest train recordist) | 2047 (33%) | 486 / 7 (1.25) | 500 | 159 (104) |
+| combined | 9.5 <= score < 12 | 6441 | 1598 | 24 | 2.95 | 44% (fold-1's 3rd-largest train recordist) | 1859 (29%) | 450 / 14 (1.63) | 625 | 165 (106) |
+| combined | score < 9.5 | 1369 | 421 | 10 | 1.58 | 79% (fold-1's 2nd-largest train recordist) | 664 (48%) | 198 / 4 (1.08) | 63 | 103 (29) |
 
 Score percentiles of the pool (dB):
 

@@ -1,6 +1,6 @@
 # v3_s0's temperature readings mixed through other networks' species posteriors (fold-1 val)
 
-Read on 10 Dec. Nothing trained, no test label read (data/TEST_LOCK in place; every script
+Nothing trained, no test label read (data/TEST_LOCK in place; every script
 calls baselines.check_lock("val") and reads val rows only). CPU only.
 
 ## Answer
@@ -18,13 +18,16 @@ temperature networks, with and without Poveda, at both posterior levels; every r
   differ between networks. Primary = group level (what v3_s0 uses, and what `score_split.combo` does). Recording
   level (softmax of the recording's mean logits + log prior, one posterior for all its groups) is reported beside
   it with its own recording-level reference.
-- Item 7 is the plain mean of the reader's own posterior and xd_N1's, equal weights. Not the product: each
+- mix(own,N1) is the plain mean of the reader's own posterior and xd_N1's, equal weights. Not the product: each
   posterior already holds its own log prior, so a product counts a prior twice and needs a choice of which to
   remove. T is linear in p, so the mean equals the average of the two temperature reads.
-- Item 4 is the plain mean of the two probability vectors, as experiments/ensembles does.
+- N1+N1b is the plain mean of the two probability vectors, as experiments/ensembles does.
 - Each network keeps its own log prior. No temperature scaling, weights or thresholds.
 
-## Gates (all passed; top of `analyze_out.txt`)
+## Gates (all passed)
+
+The MAE and naming values are in `results.json`; the two maximum gaps (1.4e-05, 1.9e-05) are printed by
+`analyze.py` and are not stored in it.
 
 | Check | Here | Reference |
 |---|---|---|
@@ -116,7 +119,8 @@ itself costs v3_s0 a little; this is why the recording-level differences are abo
 Recording-level own minus group-level own: +0.011 (-0.008 to +0.034). The recording-level reference 3.276 is
 the figure the earlier posterior-swap table gave for T0.
 
-Pooled, species-balanced and slope differences without Poveda are in `analyze_out.txt`.
+Pooled, species-balanced and slope levels and paired differences without Poveda, with ranges, are in `results.json`
+(`subsets`, `without Poveda`, `temperature` and its `delta`).
 
 ## Naming of each posterior on val (recording level, as the scorer ranks; points)
 
@@ -198,7 +202,7 @@ v3_s0's readings, the true species minus own (cells split by v3_s0's and xd_N1's
 | 21 to 30 | 497 | 42 | +0.009 | 2.342 to 2.725 | +0.245 |
 | 30 and over | 110 | 14 | -0.812 | 4.952 to 4.695 | -0.011 |
 
-From `extra_out.txt`:
+Printed by `extra.py` (not stored in `results.json`):
 
 ```
 v3_s0 readings, xd_N1 posterior minus own: total +0.075 over 59 recordists; 28 recordists worse, 31 better
@@ -240,16 +244,17 @@ Reading of these tables:
   readings no single recordist decides the sign (+0.067 without the largest).
 - By true temperature: 21 to 30 +0.087, 30 and over +0.028, 15 to 21 -0.034, under 15 -0.006. The same shape, much
   stronger, with the true species given: 21 to 30 +0.245, 15 to 21 -0.097.
-- The posterior moves single reads a lot (mean |change| 0.85 degC per recording) and the changes cancel.
+- The posterior moves single reads a lot (mean |change| 0.85 degC per recording, printed by `analyze.py`) and the
+  changes cancel.
 
 ## The true species is not an upper bound on the main measure
 
-With the true species given, v3_s0 reads 3.179 recordist-balanced, +0.120 (-0.247 to +0.472) against its own
-posterior, and tm_T0 3.464, +0.200 (-0.211 to +0.598). Pooled it is better: -0.167 (-0.253 to +0.124) and -0.319
-(-0.458 to +0.119). A one-hot posterior applies each species' slope at full strength: the spread of the read rises
-from 3.69 to 4.61 degC and its slope on the true temperature from 0.425 to 0.600, which helps outside 21 to 30 degC
-and costs inside it, where most recordists' recordings are. The hedged posterior works as shrinkage, so a sharper
-and more accurate posterior has nothing to give on recordist-balanced error with these readings. On pooled error
+With the true species given, v3_s0 reads 3.179 recordist-balanced, +0.120 (-0.247 to +0.472) against its own posterior,
+and tm_T0 3.464, +0.200 (-0.211 to +0.598). Pooled it is better: -0.167 (-0.253 to +0.124) and -0.319 (-0.458 to
++0.119). A one-hot posterior applies each species' slope at full strength: the spread of the read rises from 3.69 to
+4.61 degC and its slope on the true temperature from 0.425 to 0.600 (both printed by `analyze.py`), which helps outside
+21 to 30 degC and costs inside it, where most recordists' recordings are. The hedged posterior works as shrinkage, so a
+sharper and more accurate posterior has nothing to give on recordist-balanced error with these readings. On pooled error
 the room is 0.17 degC for v3_s0 and xd_N1's posterior takes 0.03 of it.
 
 ## What makes the swap fair or unfair
@@ -273,16 +278,15 @@ the room is 0.17 degC for v3_s0 and xd_N1's posterior takes 0.03 of it.
 
     D=experiments/temp_posterior
     nice -n 10 uv run --offline python -I $D/extract.py
-    nice -n 10 uv run --offline python -I $D/analyze.py > $D/analyze_out.txt
+    nice -n 10 uv run --offline python -I $D/analyze.py
     nice -n 10 uv run --offline python -I $D/extra.py
 
 - `extract.py`: forward passes of last.pt through `score_split.load_run` (EMA weights, own prior, BatchNorm
   recomputed on the run's own train mix), val groups fed as `score_flagship.predict` feeds them. Writes
   `groups_<run>.npz` beside itself (git-ignored; per group: owner, T, logits + log prior, 16 readings; per run: A,
   slope, log prior, species).
-- `analyze.py`: every table above. Metrics `metrics.mae`, `metrics.balanced_mae`, `metrics.within_species_slope`;
+- `analyze.py`: every table above except the `extra.py` block; the gates and description lines it prints are not
+  stored. Metrics `metrics.mae`, `metrics.balanced_mae`, `metrics.within_species_slope`;
   ranges `score_flagship.boot_table`, 2,000 recordist draws, seed 0, one set of draws for all columns, run once on
   all val and once without Poveda (as the scorecard does). Writes `results.json`.
 - `extra.py`: per-recordist parts of the difference (sizes only, no names).
-- After the first full run the cell labels of the xd_N1b table were corrected (it had been split by xd_N1's top
-  species) and the analysis rerun; no number in the bar or the MAE tables changed.

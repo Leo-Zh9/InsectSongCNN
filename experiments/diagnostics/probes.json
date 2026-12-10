@@ -1,7 +1,7 @@
 {
  "runs": {
-  "v3": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/v3_s0",
-  "naming": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/naming_s0"
+  "v3": "data/.cache/flagship/v3_s0",
+  "naming": "data/.cache/flagship/naming_s0"
  },
  "reference": "v3",
  "difference": "naming - v3",

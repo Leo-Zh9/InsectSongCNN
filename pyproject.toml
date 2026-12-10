@@ -7,3 +7,7 @@ dependencies = [
     "scipy>=1.18.1",
     "torch>=2.15.0",
 ]
+
+[tool.pytest.ini_options]
+# some tests build multi-GB caches in tmp_path; keep only those of failed tests
+tmp_path_retention_policy = "failed"

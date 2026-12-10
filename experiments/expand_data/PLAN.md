@@ -1,4 +1,4 @@
-# Plan: training on the expanded data (fixed 9 Dec 2026)
+# Plan: training on the expanded data (fixed before the runs)
 
 **This is the plan as it stood before the build.** Where it disagrees with what was built, `README.md` in this
 folder and `notes/DECISIONS.md` are right. Known differences: the fingerprint design (D18), the leak rules added
@@ -12,23 +12,23 @@ are read under.
 The control run of the species recipe at seed 1 (C1, `data/.cache/flagship/xd_C1`) was started before the data
 work because it needs no new code or data.
 
-The counts below were read on 9 Dec 2026 from `data/.cache/{inat,bioacoustica}/listing.csv` and `state.jsonl`,
-while the downloads were still running.
+The counts below were read from the partial listings `data/.cache/{inat,bioacoustica}/listing.csv` and
+`state.jsonl`.
 
 ## What the listings show (drives the plan)
 
 - iNaturalist: 14,536 files queued, 132 class species, 3,614 observers (2,430 with one file), median 15 s, 79% m4a
   or mp3, 94% at 44.1 or 48 kHz, 3.6% below 44.1 kHz, 7% under 6 s. Every file has a date; 4 have no place; 1,714
   accounts (3,959 files) show no user name. The largest accounts hold 1,033, 495 and 370 files. Pterophylla
-  camellifolia (19 train recordings) has 3,070 files; 17 species have 200 or more. Largest class today: 387.
+  camellifolia (19 train recordings) has 3,070 files; 17 species have 200 or more. Largest train class: 387.
 - The fetcher's held list is fold-1 val and test only. **23 queued iNaturalist files carry an ECO-test recordist's
   name (9 exact, 14 possible)**; 616 carry the name of a recordist in `records.csv` or ECO-train.
 - BioAcoustica: 1,759 files are downloaded or queued. A further 266 listed files are not downloaded
-  (`data/.cache/bioacoustica/deferred.json`). Class-species rows: 837 by a named new person (Reynolds 419, Ragge
-  284), 243 with no person, 186 Ingrisch (train recordist), 110 Fer Willemse; 716 of the new-person rows carry a
-  thermometer reading (58 val species; lamp-lit 242, sun 299, caged 378).
-- Fer Willemse (tapes 1986 to 1989) and the held Luc Willemse (4 xeno-canto rows, 2024 to 2025) share no date:
-  different people.
+  (`data/.cache/bioacoustica/deferred.json`). Class-species rows: 837 by a named new person (the two largest tape
+  collectors 419 and 284), 243 with no person, 186 by a train recordist, 110 Fer Willemse; 716 of the new-person rows
+  carry a thermometer reading (58 val species; lamp-lit 242, sun 299, caged 378).
+- Fer Willemse (tapes 1986 to 1989) and a held xeno-canto recordist of the same surname (4 xeno-canto rows, 2024
+  to 2025) share no date: different people.
 - Unused xeno-canto rows that the subset rule takes (wav, and either from a recordist new to the species or of a
   species under 50 train recordings): 2,087, of which 771 are from a recordist new to the species and 52 are
   no-derivatives; about 17,300 windows. They are not on disk (D1) and are streamed.
@@ -88,7 +88,7 @@ confirmed copy. Then new against new: accounts are linked on a confirmed copy or
 
 ### The fingerprint's gate and what follows from each result
 
-Fixed now. Every result has a set consequence, so the phase never waits on the gate.
+Fixed now. Every result has a set consequence, so the build never waits on the gate.
 
 - Positives: 300 ECO-train recordings of 20 s or more, stratified by genus, each re-encoded four ways (mp3 64k; aac
   48k; 22.05 kHz plus 3.3 s trim; -6 dB plus 11.7 s trim). Half A chooses the energy scale, the top of the band (6,
@@ -106,13 +106,13 @@ Fixed now. Every result has a set consequence, so the phase never waits on the g
   - r of 0.99 or more: the screen runs as designed.
   - r under 0.99 and E of 1 or less: the screen runs at the measured recall; the residual is recorded.
   - E above 1: rule (c) in its widened form (3 days, 30 km) applies against every held recording for login sources.
-    The residual is recorded as an accepted risk. The phase does not stop.
+    The residual is recorded as an accepted risk. The build does not stop.
 - `leak_report.json` and DECISIONS carry, at every level: r per encoding, M, E; files and accounts removed by each
   rule; the lone hits; the tail counts (235 val, 886 test recordings longer than 60 s); the exposed set (selected
   files from accounts with no user name, per val species); the home-range table (each account covering half or
   more of a held recordist's rows, with the shared-date distance that clears it or not; a count on the listing
   found seven such accounts, the three strongest 46, 65 and 988 km from the recordist on a shared date); and how
-  many of the 616 known-name iNaturalist files and 186 Ingrisch tapes match train.
+  many of the 616 known-name iNaturalist files and the train recordist's 186 tapes match train.
 - E does not cover a held recordist who posts different recordings under a login, nor copies cut from beyond 60 s.
   The exposed set, the home-range table and the widened rule (c) are what the plan has for those, and DECISIONS
   says so.
@@ -150,7 +150,7 @@ pairs' differences; its range comes from the paired bootstrap of that mean.
 - species_s0 and C1 are scored on the dev set from their weights (they never trained on it), so every dev read is
   a paired difference. The dev set is read once per network, at the final pass.
 - A codec cue cannot act on the lossless dev files (about a fifth). The lossy-minus-lossless gain is reported; a
-  large gap makes D6's guard the next phase's first run. Fold-1 val is all lossless (D6's reopen test).
+  large gap makes D6's guard the next run. Fold-1 val is all lossless (D6's reopen test).
 - Prior-swap read on fold-1 val (description): N1's saved logits scored with species_s0's prior.
 - Known cost of "kept" (estimated from a run-pair spread of 2.5 points for naming and the 0.21 °C seed gap for
   temperature; recorded in E5): a network truly 2 points worse on fold-1 val is kept about 29% of the time if it
@@ -163,14 +163,14 @@ pairs' differences; its range comes from the paired bootstrap of that mean.
 
 ## The candidate changes and what happens to each
 
-| Candidate change | In this phase | Why |
+| Candidate change | In these runs | Why |
 |---|---|---|
 | Second dev set of held-out iNaturalist observers | keep | E1's reopen condition; it carries the "kept" outcome |
 | Per-species cap on iNaturalist | keep, at 200 | it also bounds the decision-time prior (R5) |
 | xeno-canto subset | keep both clauses (a recordist new to the species; a species under 50 train recordings) | the recording count is the one finding in the diversity read |
 | Ultrasound cut-off mix (the rate-mix change) | drop for now | the new data moves the as-recorded 44.1/48 kHz share from 31% to about 52% (val 71%), and the diversity read found no sign that low-rate val recordings are harder; rechecked on N1's predictions, which needs no extra run |
-| Codec edge simulation | not built in this phase | see the D6 row of the decisions table |
-| Species then recordist draws (hierarchical draws) | drop from this phase | the arithmetic was done on 60 recordists and the set now has about 1,650; the table is recomputed (CPU) and whether to run it is decided in the next phase |
+| Codec edge simulation | not built for these runs | see the D6 row of the decisions table |
+| Species then recordist draws (hierarchical draws) | drop from these runs | the arithmetic was done on 60 recordists and the set now has about 1,650; the table is recomputed (CPU) and whether to run it is decided after these runs |
 | Temperature | change to one arm (TB, two seeds) | tier D removal rides with it (D8 decided it, 0.7% of labels, val cannot measure it); temperature-balanced draws are not run (best case 0.16 °C, inside the seed gap) |
 | Sequence | keep | the data is read alone, against a control per seed, before anything is stacked on it |
 
@@ -185,14 +185,14 @@ Each row is an entry in `notes/DECISIONS.md`.
 | Second dev set | D11 | 15% of iNaturalist observer units (seeded hash, after linking), 30 files per species at most, never trained; about 890 files on 90 species | those observers for training (about 20 files of species under 20 train recordings) |
 | Login sources | D12 | a fingerprint hit removes the file; an account goes on a same-outing hit, a confirmed copy or an uncleared home range; "possible" name matches out (178 fold-1, 14 ECO-test); the 4 files with no place out; ECO-test recordists added to the held list; observers known to train never in the dev set | a few hundred files by people who are probably not held recordists |
 | Fingerprint below 99% recall | D13 | proceed at the measured recall; E, the tails and the exposed set recorded (levels in "The fingerprint's gate") | certainty; replaced by a count of expected missed copies, with the paths it does not cover named |
-| BioAcoustica people | D14 | rows with no person out (243), as ECO's "unverifiable recordist" rule; Fer Willemse in (35 years apart from Luc Willemse), still fingerprinted | 243 recordings; the surname rule is reversed for one name |
+| BioAcoustica people | D14 | rows with no person out (243), as ECO's "unverifiable recordist" rule; Fer Willemse in (35 years apart from the held recordist of the same surname), still fingerprinted | 243 recordings; the surname rule is reversed for one name |
 | Low-rate and short files | D15 | native rate under 44.1 kHz and files under 4.9 s out (ECO's rule) | about 3.6% and 6% of iNaturalist |
-| xeno-canto subset | D16 | 2,035 rows after dropping no-derivatives | 2,128 rows by Odé and Mroczko on well-covered species |
+| xeno-canto subset | D16 | 2,035 rows after dropping no-derivatives | 2,128 rows by two recordists already in train, on well-covered species |
 | BioAcoustica temperatures | D17 | mean of start and end readings; caged and lamp-lit rows at full weight | if the lamp warms the insect above the thermometer, 242 labels read low; the lamp read is the only view of it |
 | D6's guard | D6 (edited) | not built now; the lossless dev read stands in for it. **Reopens D6's guard clause** | the promise that the band edge is never a cue; measured instead |
 | Pass length | R6 | the trainer's default on the larger set | a step-matched read; "more steps" stays a named confound |
 | Three sources in one run | R7 | N1 adds iNaturalist, BioAcoustica and the xeno-canto subset together | a per-source read from training runs; if N1 is rejected, a per-val-species read stands in |
-| Deferred draws and rate mix | R8 | hierarchical draws, temperature-balanced draws and the rate-mix change are not run in this phase | whatever each would add; reasons in the candidate-changes table |
+| Deferred draws and rate mix | R8 | hierarchical draws, temperature-balanced draws and the rate-mix change are not run in these runs | whatever each would add; reasons in the candidate-changes table |
 
 ## Risks that would make a result unreadable
 
@@ -217,7 +217,7 @@ Each row is an entry in `notes/DECISIONS.md`.
   checked by ear: tape speech is checked by image, and wrong community labels on iNaturalist are not checked (they
   lower the gain; they cannot inflate fold-1 val).
 
-## Not in this phase
+## Not in these runs
 
 New species (D7), a PANNs fine-tune (N3), hierarchical and temperature-balanced draws, the rate-mix change, the
 codec edge simulation, a step-matched control, background-noise mixing, ensembles (R4), early stopping (R2),

@@ -176,7 +176,7 @@ def check_files(recs):
             chosen[k] = max(by_rec[k], key=lambda c: c["excess"])["clip_id"]
     for cid, k in erased_clips.items():     # the erased window itself is the one to read
         chosen[k] = cid
-    # 5.6: the 20 hand-checked windows and the 4 fastest
+    # the 20 hand-checked windows and the 4 fastest
     chk = pilot.read_json("check_512.json")["windows"]
     fixed = {w["clip_id"]: w["kind"] for w in chk}
     return chosen, sets, fixed
@@ -323,7 +323,7 @@ def main():
 # ---------- checks ----------
 
 def rule_rate(env, fs):
-    """Rule 5.5 (a) at any envelope rate: the shortest lag that is a local autocorrelation
+    """Pulse rule (a) at any envelope rate: the shortest lag that is a local autocorrelation
     peak with r >= 0.2 and >= half the largest peak, lags 2-500 ms."""
     ac = pilot.autocorr(np.asarray(env, dtype=np.float64))
     pk = pilot.local_peaks(ac, int(0.002 * fs), int(0.5 * fs) + 1)
@@ -491,7 +491,7 @@ def checks(args):
                  "stream_wall_s_per_recording": meta["wall_s"] / max(meta["n"], 1),
                  "step5_wall_s_per_recording": 12.6}
 
-    # C4 + S2: pulses kept, on the 20 windows from 5.6 and the ultrasound files
+    # C4 + S2: pulses kept, on the 20 hand-checked windows and the ultrasound files
     def c4(cids):
         out = []
         for cid in cids:

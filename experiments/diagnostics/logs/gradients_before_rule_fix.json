@@ -30,8 +30,8 @@
   "t99.5": 4.0293371776425015
  },
  "runs": {
-  "v3": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/v3_s0",
-  "frozen": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/frozen_s0"
+  "v3": "data/.cache/flagship/v3_s0",
+  "frozen": "data/.cache/flagship/frozen_s0"
  },
  "checkpoints": {
   "v3": {

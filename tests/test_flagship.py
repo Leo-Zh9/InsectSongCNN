@@ -489,7 +489,7 @@ def test_warming_speeds_the_song_by_the_applied_factor():
 
 
 def test_twins_share_padding_and_top_fill():
-    """The review's two shortcuts: the zero tail of the envelopes and the copied top rows must be identical in
+    """Two shortcuts: the zero tail of the envelopes and the copied top rows must be identical in
     extent for the warm and the cool twin of a pair."""
     rng = np.random.default_rng(3)
     spec = rng.normal(5, 6, (fl.W, 2, fl.N_BINS, fl.SPEC_T)).astype(np.float32)

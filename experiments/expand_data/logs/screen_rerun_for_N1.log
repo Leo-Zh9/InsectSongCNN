@@ -1,6 +1,6 @@
-inaturalist: 23493 rows in /Users/leozhang/chirp-thermometer/data/.cache/inat/records.csv, 14536 on disk
-bioacoustica: 3700 rows in /Users/leozhang/chirp-thermometer/data/.cache/bioacoustica/records.csv, 1714 on disk
-xeno-canto: 2035 rows in /Users/leozhang/chirp-thermometer/data/.cache/expand/xc/records.csv, 1690 on disk
+inaturalist: 23493 rows in data/.cache/inat/records.csv, 14536 on disk
+bioacoustica: 3700 rows in data/.cache/bioacoustica/records.csv, 1714 on disk
+xeno-canto: 2035 rows in data/.cache/expand/xc/records.csv, 1690 on disk
 fingerprints, bioacoustica spans:
 837 listed, 837 already stored, 0 to do
 fingerprints, inaturalist:

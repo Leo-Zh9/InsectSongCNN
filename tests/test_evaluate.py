@@ -222,7 +222,7 @@ def test_one_unit_of_cells_decides_nothing():
     assert ev.claim2a(t, "A") == "not established"
 
 
-# ---------- regression checks from the 2 Dec review ----------
+# ---------- regression checks ----------
 
 def test_report_refuses_live_data_that_differ_from_the_runs(monkeypatch):
     """A7."""

@@ -2,7 +2,7 @@
 
 No training, no inference: both reads use saved fold-1 val predictions on CPU. Description of development data;
 nothing here selects a model or a setting. Code: `model/cheap_reads.py` (tests: `tests/test_cheap_reads.py`).
-Numbers: `results.json`; logs: `logs/`.
+Numbers: `results.json`.
 
     nice -n 10 uv run --offline python -m model.cheap_reads
 
