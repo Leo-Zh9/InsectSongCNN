@@ -27,11 +27,14 @@ species from other sources, each source in its own cache folder. The contract of
     species        a species of fold-1 train's list (the trainer stops on any other, in a train or a dev row)
     unit           the recordist key, or the linked unit when accounts were linked; it is the recordist of
                    recordist draws, of the recordist-balanced measures and of the recordist bootstrap, so one
-                   string must mean one person or linked unit across caches. Units are compared by unit_key
-                   (create_splits.name_key: case, accents, spaces, digits and punctuation dropped), so two
-                   units that differ only in those are one person here. A dev unit may not be a train unit of
-                   any extra cache (the view stops) nor a recordist of fold-1 train or ECO-train (the trainer
-                   stops); a train unit that is such a recordist is drawn as that recordist (link_units)
+                   string must mean one person or linked unit across caches. Extra-cache units are compared
+                   with each other as written (logins that differ by a digit are different people): a dev
+                   unit may not be a train unit of any extra cache (the view stops). Against the recordists
+                   of fold-1 and ECOSoundSet they are compared by unit_key (create_splits.name_key: case,
+                   accents, spaces, digits and punctuation dropped). There the trainer stops on any
+                   recording, train or dev, whose unit is a held recordist (check_held_units) and on a dev
+                   unit that is a fold-1 train or ECO-train recordist; a train unit that is such a recordist
+                   is drawn as that recordist (link_units)
     part           train or dev; must agree with index.csv (train with "train", dev with "val")
     source         where the recording came from (free text, kept for reports)
     lossless       1 for a lossless file (wav, flac), 0 for a lossy one (mp3, m4a)
@@ -201,9 +204,9 @@ class Joint:
             self._add(name, b, f"{name}_dev")
             self.extra_records.update(recs)
             self.extra_roots[name] = b.root
-        train_units = {unit_key(r["person"]) for r in self.extra_records.values() if r["part"] == "train"}
+        train_units = {r["person"] for r in self.extra_records.values() if r["part"] == "train"}
         both = sorted({r["person"] for r in self.extra_records.values()
-                       if r["part"] == "dev" and unit_key(r["person"]) in train_units})
+                       if r["part"] == "dev" and r["person"] in train_units})    # units as written, no key
         if both:
             raise SystemExit(f"refused: {len(both)} dev units are also train units of an extra cache, "
                              f"e.g. {both[:3]}")

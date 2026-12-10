@@ -670,15 +670,29 @@ def test_load_for_scoring_refuses_runs_that_need_their_own_train_mix(runs, cache
 def test_a_dev_unit_that_is_a_train_unit_of_an_extra_cache_is_refused(caches, tmp_path):
     v3 = fl.Cache(caches["v3"])
     same = extra_cache(tmp_path / "same", INAT, 2, IN3={"unit": "ua"})              # IN1 (train) is unit ua
-    spelt = extra_cache(tmp_path / "spelt", INAT, 2, IN3={"unit": "U-A 2"})         # the same key as ua
-    other = extra_cache(tmp_path / "other", INAT, 2, IN6={"unit": "rolfe"})         # bio's train unit Rolfe
-    for extras in ([("inat", same)], [("inat", spelt)], [("inat", other), ("bio", caches["bio"])],
+    other = extra_cache(tmp_path / "other", INAT, 2, IN6={"unit": "Rolfe"})         # bio's train unit Rolfe
+    for extras in ([("inat", same)], [("inat", other), ("bio", caches["bio"])],
                    [("bio", caches["bio"]), ("inat", other)]):
         with pytest.raises(SystemExit, match="refused: .*dev unit"):
             fe.Joint(v3, with_eco=False, extras=extras)
     with pytest.raises(SystemExit, match="refused: .*dev unit"):
         sd.dev_view(caches["v3"], same)
     fe.Joint(v3, with_eco=False, extras=[("inat", other)])                         # no bio cache, no clash
+
+
+def test_extra_units_are_compared_with_each_other_as_written(caches, tmp_path):
+    """Logins that differ only by digits, case or punctuation are different people: the selection step gives one
+    string per person, so one string in dev and in train is refused and anything else is accepted."""
+    v3 = fl.Cache(caches["v3"])
+    logins = extra_cache(tmp_path / "logins", INAT, 2, IN1={"unit": "john1"}, IN2={"unit": "john_2"},
+                         IN3={"unit": "john2"}, IN4={"unit": "John1"}, IN5={"unit": "john2"}, IN6={"unit": "john"})
+    j = fe.Joint(v3, with_eco=False, extras=[("inat", logins), ("bio", caches["bio"])])
+    assert j.recordings("inat_dev") == DEV and sd.dev_recordings(sd.dev_view(caches["v3"], logins)) == DEV
+    got, info = loaders(argv(dict(caches, inat=logins), tmp_path / "r"))
+    assert info["train_recordings"] == len(TRAIN_ALL) and info["units_linked"] == {"units": 0, "recordings": 0}
+    same = extra_cache(tmp_path / "same", INAT, 2, IN1={"unit": "john1"}, IN3={"unit": "john1"})
+    with pytest.raises(SystemExit, match=r"refused: 1 dev units .*\['john1'\]"):
+        fe.Joint(v3, with_eco=False, extras=[("inat", same)])
 
 
 def test_a_dev_unit_that_is_a_train_recordist_is_refused(caches, tmp_path):
@@ -846,3 +860,4 @@ def test_the_code_hash_covers_the_view_and_the_data_paths(tmp_path, monkeypatch)
         after = tf.code_sha()
         assert after != before
         before = after
+
