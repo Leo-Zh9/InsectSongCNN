@@ -9,12 +9,13 @@
 The dev part is the held part of the extra cache named inat (model.finetune_eco has the cache contract): the
 recordings whose records.csv part is dev. Each run is loaded from its weights by score_split.load_net (EMA
 weights, BatchNorm recomputed on the run's own train mix) and reads every dev recording once: all song windows
-in groups of 4, mean logits, v3's standardisation. A run that trained on the inat cache must have trained on
-this very build of it, and no run's train list may hold a dev recording. The per-recording logits (without any
+in groups of 4, mean logits, v3's standardisation. Each run must have finished: its last.pt must be the last
+pass of the last stage its settings give (check_finished). A run that trained on the inat cache must have
+trained on this very build of it, and no run's train list may hold a dev recording. The per-recording logits (without any
 prior) go to the .npz beside --out; --preds recomputes every number from such a file without loading a network.
 
-A recording is correct under a prior when no species scores above the true one in logits + log prior. Every
-read is made under each run's own prior ("own") and, per --prior NAME, with run NAME's prior applied to every
+A recording is correct under a prior when the true species is the argmax of logits + log prior (the first
+index on an exact tie, as train_flagship.correct); logits that are not finite stop the read. Every read is made under each run's own prior ("own") and, per --prior NAME, with run NAME's prior applied to every
 run ("prior_of_NAME"), so two networks can be compared with the class counts of one of them.
 Measures, on all dev recordings, on the lossless files alone and on the lossy files alone:
 - recordist_top1: the mean over observer units of each unit's share of correct recordings;
@@ -74,10 +75,32 @@ def predict_dev(net, view, recs, device="cpu", workers=0):
     return tf.predict(net, view, list(recs), torch.device(device), workers=workers)
 
 
+def final_pass(passes):
+    """(stage, pass) that last.pt carries when a run with these passes has finished: the last pass of the last
+    stage with any pass; (None, last pass) for a finetune_eco run, whose passes are one number."""
+    if isinstance(passes, int):
+        return None, passes - 1
+    stage = max(i for i, p in enumerate(passes) if p > 0)
+    return stage + 1, passes[stage] - 1
+
+
+def check_finished(path):
+    """Stop unless the run's last.pt was written at the end of its last pass. The trainer writes last.pt at every
+    pass end, so a run that stopped early, diverged or is still training leaves an earlier one."""
+    ck = torch.load(Path(path) / "last.pt", map_location="cpu", weights_only=False)
+    want = final_pass(ck["info"]["settings"]["passes"])
+    got = (ck.get("stage"), ck.get("pass"))
+    if got != want:
+        raise SystemExit(f"refused: {path} did not finish: last.pt is from stage {got[0]} pass {got[1]}, the run "
+                         f"ends at stage {want[0]} pass {want[1]}")
+
+
 def read_runs(runs, dev_cache, device="cpu", workers=0):
     """runs: [(name, run folder)]. Returns the predictions: ids, species, unit, lossless, source, species_list,
     and per run the logits (recordings x species, no prior) and the run's own log prior."""
     baselines.check_lock("dev")
+    for _, path in runs:
+        check_finished(path)
     first = json.loads((Path(runs[0][1]) / "run.json").read_text())
     view = dev_view(first["cache"], dev_cache)          # checked before any network is loaded
     recs, rec = dev_recordings(view), view.extra_records
@@ -133,9 +156,12 @@ def load_preds(path):
 # ---------- measures and the recordist bootstrap ----------
 
 def correct(logits, log_prior, true):
-    """Per recording: no species scores above the true one in logits + log prior."""
+    """Per recording: is the true species the argmax of logits + log prior? An exact tie goes to the first
+    index, as in train_flagship.correct. Logits that are not finite, or a prior with a NaN, stop the read."""
+    if not np.isfinite(logits).all() or np.isnan(log_prior).any():
+        raise SystemExit("refused: the logits are not finite; a network that returns NaN scores nothing")
     z = logits.astype(np.float64) + np.asarray(log_prior, np.float64)
-    return (z > z[np.arange(len(true)), true][:, None]).sum(1) == 0
+    return z.argmax(1) == np.asarray(true)
 
 
 def scored_species(species, units, min_recordings=MIN_RECORDINGS, min_observers=MIN_OBSERVERS):
