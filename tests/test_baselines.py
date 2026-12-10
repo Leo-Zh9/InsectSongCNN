@@ -234,6 +234,7 @@ def test_lock_refuses_test_but_not_val(tmp_path, monkeypatch):
     lock = tmp_path / "TEST_LOCK"
     lock.write_text("locked")
     monkeypatch.setattr(bl, "LOCK", lock)
+    monkeypatch.setattr(bl, "ROOT_LOCK", lock)
     monkeypatch.setattr(bl, "ROOT", tmp_path)
     with pytest.raises(SystemExit, match="refused"):
         bl.check_lock("test")
@@ -266,6 +267,7 @@ def _fake_split(tmp_path, monkeypatch, locked):
     if locked:
         lock.write_text("locked")
     monkeypatch.setattr(bl, "LOCK", lock)
+    monkeypatch.setattr(bl, "ROOT_LOCK", lock)
 
 
 def test_locked_test_temperatures_are_blank_and_unlocked_ones_are_back(tmp_path, monkeypatch):
@@ -285,7 +287,7 @@ def test_locked_test_temperatures_are_blank_and_unlocked_ones_are_back(tmp_path,
 def test_repo_test_temperatures_are_unreadable_under_the_lock():
     """On the real records: while data/TEST_LOCK exists, every exp1_fold1 test recording loads
     with y None, and train and val keep their temperatures."""
-    if not bl.LOCK.exists():
+    if not bl.lock_files():
         pytest.skip("lock removed at unlock")
     import csv
     split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(bl.SPLITS / "exp1_fold1.csv"))}
@@ -353,3 +355,25 @@ def test_a_species_constant_prediction_has_no_across_outing_correlation():
                  KNN=float(i)) for i in range(30)]
     got = metrics.across_outing(rows, "M")
     assert math.isnan(got["corr"]) and math.isnan(got["partial"])
+
+
+def test_a_lock_in_the_data_root_locks_a_checkout_that_has_none(tmp_path, monkeypatch):
+    """The checkout running the code has no TEST_LOCK; the data root it reads does."""
+    _fake_split(tmp_path, monkeypatch, locked=False)
+    root_lock = tmp_path / "root" / "TEST_LOCK"
+    root_lock.parent.mkdir()
+    root_lock.write_text("locked")
+    monkeypatch.setattr(bl, "ROOT_LOCK", root_lock)
+    assert not bl.LOCK.exists()
+    with pytest.raises(SystemExit, match="refused"):
+        bl.check_lock("test")
+    bl.check_lock("val")
+    assert bl.locked_test_ids() == {"t1"}
+    assert bl.load_rows()["t1"]["y"] is None
+    root_lock.unlink()
+    bl.check_lock("test")
+    assert bl.locked_test_ids() == set() and bl.load_rows()["t1"]["y"] == 31.0
+    bl.LOCK.write_text("locked")                                    # and the checkout's own lock still counts
+    with pytest.raises(SystemExit, match="refused"):
+        bl.check_lock("test")
+    assert bl.locked_test_ids() == {"t1"}
