@@ -1101,6 +1101,26 @@ hand list (10 Dec).**
 - Reopen if: a third seed pair moves d's range off the bar in either direction; or the locked test sets, read once
   at the end, disagree with fold-1 val.
 
+**D41. New audio comes only from sources that allow AI training; what is already held stays (10 Dec).**
+- Read: three sources the project uses say otherwise. www.inaturalist.org's robots.txt sets
+  `Content-Signal: search=yes,ai-train=no` for every agent as a rights reservation (its API and file hosts carry no
+  such line); xeno-canto.org's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai from the whole site;
+  observation.org's robots.txt disallows the same agents and its file host serves a bot check. The recordings
+  themselves carry their recordists' licences, most of which allow reuse.
+- Chosen: every recording already downloaded and cached stays, including the 94 iNaturalist uploads listed through
+  the API since the 23 Nov export and the late xeno-canto rows already on disk. Nothing further is fetched from
+  inaturalist.org, xeno-canto.org or observation.org, by any host or route. A new source is used only if all hold:
+  its robots.txt allows the path for ClaudeBot, Claude-Web, anthropic-ai and `*`; it sends no `ai-train=no` content
+  signal or equivalent reservation (robots.txt, HTTP headers, page meta, terms of use); its terms do not forbid
+  automated download or machine-learning use; each file's licence allows derivative use (CC0, CC BY, CC BY-SA,
+  CC BY-NC, CC BY-NC-SA, public domain); and it needs no account, key or bot check.
+- Given up: the remaining xeno-canto rows (386 listed, not fetched), further iNaturalist uploads and observation.org
+  records. Fold-1 val and test and the iNaturalist dev set are unchanged.
+- Why: the platforms have stated they do not want their sites used for AI training. Data held before the reservation
+  was read is kept so the networks of record and their evaluation sets stay comparable.
+- Reopen if: a platform publishes an AI-training permission or a data release for this use, or the reservation is
+  withdrawn.
+
 ## Documentation
 
 **P1. Docs are technical only (standing).** No clock times, compute hours, run durations, budgets, sign-off, review
