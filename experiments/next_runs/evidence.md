@@ -1,14 +1,13 @@
-# Evidence for the next naming runs (10 Dec)
+# Evidence for the next naming runs
 
 All reads are CPU: saved files (per-pass val predictions (`data/.cache/flagship/<run>/passes/pNN_val.npz`),
 `history.jsonl`, `experiments/expand_data/dev_scores.npz`, the caches' index and records files), and forward passes of
-saved pass files where a line says so (sections 1,
-2 and 7; each gated on reproducing the saved predictions). No test label was read; ECO-test was not scored. Scoring is the scorer's: argmax of mean logits + log
-prior per recording; a reload of the final passes gives 73.2 / 63.6 / 78.8 / 87.9 for xd_N1 and 73.6 / 64.6 / 74.8 /
-88.3 for xd_N1b, as recorded. Ranges are paired recordist bootstraps (2,000 draws unless stated; drawn here, not by the
-scorer, so ends differ from the record by a few tenths). Scripts and raw outputs are beside this file
-(`a_val` to `y_codec_power`, `.py` and `.out`). Columns "P / S / R / T5" are pooled, species-balanced,
-recordist-balanced top-1 and pooled top-5, in %.
+saved pass files where a line says so (sections 1, 2 and 7; each gated on reproducing the saved predictions). No test
+label was read; ECO-test was not scored. Scoring is the scorer's: argmax of mean logits + log prior per recording; a
+reload of the final passes gives 73.2 / 63.6 / 78.8 / 87.9 for xd_N1 and 73.6 / 64.6 / 74.8 / 88.3 for xd_N1b, as
+recorded. Ranges are paired recordist bootstraps (2,000 draws unless stated; drawn here, not by the scorer, so ends
+differ from the record by a few tenths). Scripts and raw outputs are beside this file (`a_val` to `y_codec_power`, `.py`
+and `.out`). Columns "P / S / R / T5" are pooled, species-balanced, recordist-balanced top-1 and pooled top-5, in %.
 
 Looked at: every pass of xd_N1, xd_N1b, xd_C1. Not looked at: any pass of xd_N1c after its third (only the trainer's
 `val_top1` of passes 0 to 2), and nothing of xd_C2. Their stage-1 passes are the unseen check of section 1.

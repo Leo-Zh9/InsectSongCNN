@@ -1,8 +1,9 @@
-# Warming twins vs matched control: results (7 Dec 2026)
+# Warming twins vs matched control: results
 
 One paired read of fold-1 val (794 recordings, 91 species, 59 recordists), last pass, recording level, recordist
 bootstrap with shared draws. Test stayed locked. Every val recordist is absent from training (checked), so the
-whole val set measures generalisation to new recordists. Raw: `data/.cache/flagship/compare_val.json`.
+whole val set measures generalisation to new recordists. Raw: `data/.cache/flagship/compare_val.json`,
+read with `model.compare_runs` (v3_s0, ctrl_s0, warm_s0).
 
 Runs: v3 (as before); control = v3 + recordist-balanced draws, dropout 0.2, weight decay 0.05; twins = control +
 the warming-twin loss. v3 -> control isolates the regularisation; control -> twins isolates the twins.
@@ -54,26 +55,24 @@ measured pulse rate alone vs from the species' mean temperature:
 | Grasshoppers | 3.05 | 3.03 | 0.01 |
 | All | 3.51 | 3.25 | |
 
-Chirp rate (slow) is weaker still (3.64 -> 3.53). In these train recordings the measured song speed of one
-species varies far more with things other than the air-temperature label (possible causes, not yet shown: individual, body vs air temperature, how the label was taken, measurement noise) than with
-the label. If that holds for the network's own reading of speed, a full-size response to speed adds noise as
-often as signal, which would fit the twin result: the twins made the network respond, but the real readout
-gained nothing and cricket error rose. That link was not tested. Caveat: these numbers are what a per-species
-fit on a crude envelope-autocorrelation rate reached on train. They are not a ceiling of the song, of the data,
-or of what a network could read. (Corrected 9 Dec 2026: an earlier version headed this section "song rate
-carries little temperature in this data" and gave it as the reason.)
+Chirp rate (slow) is weaker still (3.64 -> 3.53). In these train recordings the measured song speed of one species
+varies far more with things other than the air-temperature label (possible causes, not yet shown: individual, body vs
+air temperature, how the label was taken, measurement noise) than with the label. If that holds for the network's own
+reading of speed, a full-size response to speed adds noise as often as signal, which would fit the twin result: the
+twins made the network respond, but the real readout gained nothing and cricket error rose. That link was not tested.
+Caveat: these numbers are what a per-species fit on a crude envelope-autocorrelation rate reached on train. They are not
+a ceiling of the song, of the data, or of what a network could read.
 
 ## What this rules in and out
 
 - Out: stronger or more elaborate warming of the same kind. The network already responds at 0.73 and no real
   metric moved (twins minus control: slope +0.001 [-0.07, +0.05]), so this run gives no reason to expect a gain
   from a stronger response of the same kind. It does not measure how much speed tells about air temperature in
-  real data. (Corrected 9 Dec 2026: an earlier version said that was the limit.)
+  real data.
 - Out: the regularisation recipe (recordist draws + dropout + weight decay) as configured; it cost 0.29 °C.
-- In question: whether the labels themselves (air temperature typed by the recordist, method unknown, vs the insect's body temperature)
-  allow under 2 °C from song rate. Small crickets reach 2.95 °C from the measured rate alone on train, the best
-  case found with this measure.
+- In question: whether the labels themselves (air temperature typed by the recordist, method unknown, vs the insect's
+  body temperature) allow under 2 °C from song rate. Small crickets reach 2.95 °C from the measured rate alone on train,
+  the best case found with this measure.
 - Not concluded: under 2 °C is not declared impossible. What was measured is one method (a per-species fit on an
   envelope-autocorrelation pulse rate, train recordings, leave-one-out) and one training intervention (the
   twins). Neither bounds rate-based reading in general, these labels, or what another model could reach.
-  (Corrected 9 Dec 2026: an earlier version said this bounds rate-based reading with these labels.)

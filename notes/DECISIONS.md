@@ -202,7 +202,8 @@ and the same sign in a second population or seed (9 Dec).**
   the 2,035 rows and selected 1,652 (D31, D35); 1,634 of those have a song window. The figures above were estimates
   made on the listings.
 
-**R8. Not run in this phase: hierarchical draws, temperature-balanced draws, the ultrasound rate-mix change (9 Dec).**
+**R8. Not run in the expanded-data runs: hierarchical draws, temperature-balanced draws, the ultrasound rate-mix
+change (9 Dec).**
 - Hierarchical draws (species, then recordist): the arithmetic behind them was done on 60 recordists and the expanded
   set has about 1,650. The table is recomputed on the expanded set first. Reopen when that table exists.
 - Temperature-balanced draws: the best case is 0.16 °C, inside the 0.21 °C seed gap (E3), so a run pair could not show
@@ -227,7 +228,7 @@ and the same sign in a second population or seed (9 Dec).**
   arithmetic. In the split of a training step, 96% is the forward pass, the backward pass and the optimiser on the
   GPU: the loader is not a bottleneck.
 - Given up: mixed precision and every other change to the arithmetic. They act on the 96%, and they change results.
-- Why: a run of this phase is read against a control trained on the present arithmetic (species_s0, C1, T0, v3_s0). A
+- Why: an expanded-data run is read against a control trained on the present arithmetic (species_s0, C1, T0, v3_s0). A
   setting that leaves every batch and every number alone keeps those pairs valid; a change to the arithmetic would
   need its controls trained again.
 - Reopen if: a new control pair is trained anyway, so that a change to the arithmetic lands on both sides; or the
@@ -268,7 +269,7 @@ model (10 Dec).**
   two-seed average. Not adopted. Stage-end snapshots and earlier passes of a run add nothing to a two-seed average.
 
 **R11. Training stays on this machine (10 Dec).**
-- Chosen: every run of this phase trains on the local GPU, one at a time. No cloud or university cluster is set up.
+- Chosen: every run trains on one local GPU, one at a time. No cloud or university cluster is set up.
 - Given up: several seeds or recipes at once, and backbones larger than N3's.
 - Why: E3 and E5 pair a run with a control trained on the same device and arithmetic (R9). A move changes the
   arithmetic, so species_s0, C1, T0 and v3_s0 would be trained again there before any comparison could be read. The
@@ -364,8 +365,8 @@ model (10 Dec).**
 - Before an adopted arm replaces the model of record, its three-seed average is compared with that model by R10's
   method and must not be lower in point value on dev and on val; otherwise the model stays until the arm has as many
   seeds as the model has members.
-- Queue: noise mixing (D9, 10 Dec line), if its probe passes, and nothing else. A larger backbone is not in it (N3, 10
-  Dec line). An arm costs one run if it stops at seed 0 and three if it goes through.
+- Arms eligible under this rule: noise mixing (D9, 10 Dec line), if its probe passes, and nothing else. A larger
+  backbone is not among them (N3, 10 Dec line). An arm costs one run if it stops at seed 0 and three if it goes through.
 - What the rule does (experiments/next_runs/evidence.md, section 9; simulated from a dev pair sd of 1.16 and a val
   three-pair sd of 1.93): it adopts a true +2 arm 45 to 49% of the time, a true +1 arm 14 to 15%, +0.75 9%, and an arm
   with no effect 1 to 2%. Seed 0 stops an arm with no effect four times in five and a true +2 arm one time in five.
@@ -420,7 +421,7 @@ model (10 Dec).**
   the DORSA, ZFMK DORSA and ZFMK Sound Laboratory listings hold 2,449 recordings on class species, 618 of them by new
   names (590, 28 and 0). By new names 2 of the 149 thin classes (under 100 training recordings) and 1 of the 46 thin
   val species reach 20 recordings; with no screen at all, 20 and 5. A retrain on them is not proposed (E5, 10 Dec
-  line). No action on the request to ZFMK or on the xeno-canto API key: neither can reach E5's floor (the listing
+  line). No request is made to ZFMK and no xeno-canto API key is obtained: neither can reach E5's floor (the listing
   behind the key is at least 369 recordings from 45 new names, most under a no-derivatives licence, D5).
 - 10 Dec, a survey for the thin classes with a fixed list and end: an iNaturalist query for uploads since the frozen
   selection (D31); Orthoptera Species File through the audioBlast listing; Tierstimmenarchiv; FonoZoo; the MNHN sound
@@ -430,12 +431,12 @@ model (10 Dec).**
   has, in one table under experiments/sourcing, a count on thin classes by new names or a recorded blocker. A retrain
   waits for E5's floor.
 - 10 Dec, the survey's result (experiments/sourcing/thin_class_survey.md): E5's floor is not reached under any
-  reading. Fetchable today with a licence that allows derivatives: 143 recordings by new names on 24 thin classes, 1
-  class at 20. Everything listed with a usable licence: 285 on 28, 4 at 20. Upper bound, adding no-derivatives files
-  and the DORSA and ZFMK rows: 1,011 on 104, 9 at 20. The classes that reach 20 have 85 to 94 training recordings
-  already. Blockers: Orthoptera Species File past its audioBlast rows (its API needs a project token, which is not
-  used), FonoZoo (portal out of service), the MNHN library, Macaulay and Zenodo (bot checks), the British Library
-  (audio not online), Freesound (terms and an API token). No data retrain is run.
+  reading. Fetchable at the survey with a licence that allows derivatives: 143 recordings by new names on 24 thin
+  classes, 1 class at 20. Everything listed with a usable licence: 285 on 28, 4 at 20. Upper bound, adding
+  no-derivatives files and the DORSA and ZFMK rows: 1,011 on 104, 9 at 20. The classes that reach 20 have 85 to 94
+  training recordings already. Blockers: Orthoptera Species File past its audioBlast rows (its API needs a project
+  token, which is not used), FonoZoo (portal out of service), the MNHN library, Macaulay and Zenodo (bot checks), the
+  British Library (audio not online), Freesound (terms and an API token). No data retrain is run.
   Reopen if: a source on this list clears its blocker, or a new one appears, and the count reaches E5's floor.
 
 **D5. Licences: CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA are used; no-derivatives and unlicensed media are
@@ -454,8 +455,8 @@ not (9 Dec).**
 - Guard reopened (9 Dec, experiments/expand_data/PLAN.md): the simulated cut-off is not built now. The read on the
   lossless files of the iNaturalist dev set (D11, about a fifth of it) stands in for it: a codec cue cannot act there,
   "kept" (E5) needs the gain on those files, and the lossy-minus-lossless gain is reported. Given up: the promise that
-  the band edge is never a cue; it is measured instead. A large lossy-minus-lossless gap makes the simulation the first
-  run of the next phase.
+  the band edge is never a cue; it is measured instead. A large lossy-minus-lossless gap makes the simulation the next
+  run.
 - Reopen if: naming accuracy on lossless val recordings falls when lossy data is added.
 - 10 Dec: the last sentence of the 9 Dec line fires (dev gain +34.1 points on lossy files against +16.2 on lossless,
   D40). The simulated cut-off is still not built. A probe without training that imposes a 16 kHz edge on lossless
@@ -629,20 +630,20 @@ are reported (9 Dec).**
 
 **D14. BioAcoustica: rows with no person are out; Fer Willemse is in (9 Dec).**
 - Chosen: the 243 class-species rows that name no person are left out, as ECO's "unverifiable recordist" rule does. The
-  110 rows by Fer Willemse are used, and are still fingerprinted against the held set. The 186 rows by Ingrisch, a train
-  recordist, are matched against train and the existing copy is kept (D12).
+  110 rows by Fer Willemse are used, and are still fingerprinted against the held set. The 186 rows by a train recordist
+  are matched against train and the existing copy is kept (D12).
 - Given up: 243 recordings. The rule that a shared surname is a possible match (D12) is reversed for this one name.
 - Why: a row with no person cannot be checked against the held recordists (D2). Fer Willemse's tapes date from 1986 to
-  1989 and the held Luc Willemse's 4 xeno-canto rows from 2024 to 2025: 35 years apart, no shared date, different
-  people.
+  1989 and the 4 xeno-canto rows of the held recordist who shares the surname from 2024 to 2025: 35 years apart, no
+  shared date, different people.
 - Reopen if: a Fer Willemse file fingerprint-matches a held recording; or the rows with no person gain a recordist in
   the source's metadata.
 - As built (10 Dec): the screen's rule hits 323 candidate rows, 279 of them on a class species, and 179 are counted
   under it as the first rule. Of the 110 Fer Willemse rows, 109 are selected (1 is removed as a copy of a training
-  recording) and 106 are in the cache (3 have no usable window). Of the 187 class-species rows that carry Ingrisch's
-  name, 118 are selected and 116 are in the cache (2 have no song window); 55 are removed as copies of training
-  recordings and 14 by other rules (10 short, 1 not on disk, 1 each by the name, same-bytes and fingerprint rules). The
-  counts above (243 and 186) were made on the listing.
+  recording) and 106 are in the cache (3 have no usable window). Of the 187 class-species rows that carry that
+  train recordist's name, 118 are selected and 116 are in the cache (2 have no song window); 55 are removed as
+  copies of training recordings and 14 by other rules (10 short, 1 not on disk, 1 each by the name, same-bytes and
+  fingerprint rules). The counts above (243 and 186) were made on the listing.
 
 **D15. Files with a native rate under 44.1 kHz and files under 4.9 s are left out (9 Dec).**
 - Chosen: the rule already used for ECO, applied to every new source before preparation.
@@ -654,7 +655,7 @@ are reported (9 Dec).**
 **D16. The unused xeno-canto rows are added as a subset, not in full (9 Dec).**
 - Chosen: of the unused wav rows in data/records.csv (D4), those from a recordist new to the species (771) plus those of
   species under 50 train recordings: 2,087 rows, 2,035 after the 52 no-derivatives rows are dropped (D5).
-- Given up: 2,128 rows by Odé and Mroczko, both already in train, on species that are well covered.
+- Given up: 2,128 rows by two recordists already in train, on species that are well covered.
 - Why: the recording count per species is the one finding in the diversity read (experiments/diversity), and more
   recordings from the same two recordists on well-covered species add no recordist new to a species and nothing to the
   thinly covered species.
@@ -675,7 +676,7 @@ weight (9 Dec).**
   thermometer labels for 94 species.
 - Temperature training takes lossless BioAcoustica files only (D6 is unchanged for temperature): the few mp3 rows
   with a reading train the naming network and not the temperature network.
-- The runs of this phase do not include D8's reduced-weight test of lamp-heated recordings, nor ECO air temperatures for
+- The expanded-data runs do not include D8's reduced-weight test of lamp-heated recordings, nor ECO air temperatures for
   the temperature network.
 - Reopen if: the lamp read shows the species that gained lamp-lit rows doing worse; or D8's test is run.
 - As built (9 Dec, D32): 767 thermometer recordings on 106 species are in the cache, from 6 new recordist units, two of
@@ -994,8 +995,8 @@ removed (9 Dec).**
   tighter one. On the rerun tried at 1,400 of 2,035 xeno-canto files the list of frozen accounts with new evidence
   was empty and 409 rows were added, all xeno-canto training rows.
 - Reopen if: a run ends with exit code 3 (the account's frozen rows are judged by hand; freezing the held run's output
-  pair settles the late files as removed and clears the hold); or a threshold other than 0.0825 is passed, since a gate step with recall under 0.99 switches on the
-  widened outing rule against frozen rows.
+  pair settles the late files as removed and clears the hold); or a threshold other than 0.0825 is passed, since a
+  gate step with recall under 0.99 switches on the widened outing rule against frozen rows.
 
 **D36. Rules added after the freeze apply to late rows only (9 Dec).**
 - Chosen: three additions to the screen act on rows that arrive after the freeze and are reported, not applied, for
@@ -1051,8 +1052,7 @@ hand list (10 Dec).**
 - Why: the rule was fixed before the run. The main measure moved by twice the seed gap in the wrong direction. The
   rule is kept although the difference rests on few recordings (the 28 one-recording recordists carry +0.389 of it,
   the 13 recordists with five or more recordings change by +0.024, and the control's final pass is the lowest of six
-  same-seed runs on those 28): changing a rule after the result is seen is what the rule exists to prevent, and the
-  most the labels could add is small next to the naming work the GPU is needed for.
+  same-seed runs on those 28): changing a rule after the result is seen is what the rule exists to prevent.
   Known since (experiments/expand_data/README.md): the loss is a flatter read outside 21 to 30 °C (slope on truth
   0.415 to 0.284; four other seed-1 runs without museum data 0.388 to 0.431), and T0's read does not follow the museum
   labels (within-species slope +0.053, +0.239 on val). One seed; the size rests on 28 one-recording recordists, the
@@ -1092,8 +1092,10 @@ hand list (10 Dec).**
 
 ## Documentation
 
-**P1. Docs are technical only (standing).** No clock times, compute hours, budgets or sign-off wording. Decisions
-and their reasons go here; results go in each experiment's README; open questions in notes/RESEARCH_QUESTIONS.md.
+**P1. Docs are technical only (standing).** No clock times, compute hours, run durations, budgets, sign-off, review
+or approval wording, no person or account names other than Poveda, the collector cleared in D14, the dataset-citation
+authors a licence requires and the licence holder in LICENSE, no em dashes and no step numbers. Decisions and their
+reasons go here; results go in each experiment's README; open questions in notes/RESEARCH_QUESTIONS.md.
 
 **P2. Outputs that pair online accounts with people stay out of the repository (9 Dec).**
 - Chosen: `selection.csv`, `removed.csv`, `leak_report.json` and `frozen/` under experiments/expand_data are

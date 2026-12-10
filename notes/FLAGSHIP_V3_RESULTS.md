@@ -1,15 +1,17 @@
-# Flagship CNN v3: results (7 Dec 2026)
+# Flagship CNN v3: design and results
 
 One read of fold-1 val (794 recordings, 91 species, 59 recordists), last pass, recording level. Test stayed
 locked. Every number has a recordist-bootstrap 95% range; a difference counts only if its range excludes zero.
-Raw scores: `data/.cache/flagship/v3_s0/score.json`. Design: FLAGSHIP_V3.md, with the amendments below.
+Raw scores: `data/.cache/flagship/v3_s0/score.json`. Design reasons: below.
 
 ## Final architecture
 
 - Input per window: two spectrogram channels (background-removed with a p10 floor, and the original with only
   whole-recording level removed), 129 x 430 at 11.6 ms steps, plus 8 loudness traces (broadband and octave
   bands 1 to 128 kHz), each relative to the recording's own quiet level.
-- Sound branch: ResNet-18 from ImageNet, every stage pooled (early stages keep frequency position).
+- Sound branch: ResNet-18 from ImageNet, every stage pooled (early stages keep frequency position). Weights:
+  `resnet18-f37072fd.pth` (44.7 MB, https://download.pytorch.org/models/resnet18-f37072fd.pth), read from
+  `data/.cache/pretrained/` (`model/flagship.py`).
 - Rhythm branch: 1D CNN to 1 ms steps, 16 learned traces, autocorrelation at 1 to 100 ms in 1 ms steps plus
   40 log bins to 2.5 s, stitched across consecutive windows (up to about 20 s of song).
 - Ultrasound branch (16 to 128 kHz): feeds naming only; bands the recorder cannot hold are blanked.
@@ -39,7 +41,7 @@ rhythm-off).
 
 With the rhythm branch switched off, this network loses a third of its naming. Switching ultrasound off changes
 nothing on this val set, where 71% of recordings are at 44.1 or 48 kHz (`experiments/cheap_reads/README.md`) and
-cannot fill the ultrasound channels. (Scope added 9 Dec 2026.)
+cannot fill the ultrasound channels.
 
 ### Temperature (mixed)
 
@@ -65,17 +67,14 @@ Without Poveda (351 recordings): 3.22 °C, a tie with v1 (3.26) and the probe (3
    only 0.17 °C (range includes zero), to about 3.2 °C, and the recordist-balanced error does not improve (3.06
    to 3.18). That is this network's readout with the true species fed in. It shows that naming mistakes are not
    what limits this readout; it does not show what a network trained with better naming, or a reader trained on
-   other probabilities, would reach. (Corrected 9 Dec 2026: an earlier version said naming is not what holds
-   temperature back.)
+   other probabilities, would reach.
 2. **This network reads temperature weakly within a species.** The flagship hears temperature
    within a species 2.4 times better than v1 (slope 0.23 vs 0.09), and this survives removing place, day
    and hour. But a slope of 0.23 means a recording 10 °C warmer moves the prediction by only 2.3 °C; the
-   rest is pulled toward each species' typical temperature. (Corrected 9 Dec 2026: an earlier version called
-   this the bottleneck; the weak slope is measured, what limits it is not.)
+   rest is pulled toward each species' typical temperature. The weak slope is measured; what limits it is not.
 3. **The network overfits its training recordings.** Train error fell to 0.89 °C (naming 95%) while val stayed
    at 3.4 °C: it fits train recordings far better than new ones; what it stores about them was not measured.
-   Val naming peaked at 58% after the naming stage and slipped once temperature training began. (Corrected
-   wording: an earlier version said "memorises".)
+   Val naming peaked at 58% after the naming stage and slipped once temperature training began.
 4. **Recorder confounding is lower, not higher.** Recordist-balanced error improved most, and dropping
    ultrasound changes nothing (0.00 °C), so the recorder-rate shortcut was closed.
 
@@ -83,26 +82,50 @@ Without Poveda (351 recordings): 3.22 °C, a tie with v1 (3.26) and the probe (3
 
 - Few independent outings per species (7,594 train recordings over about 200 species, many from the same
   recordist and day): possibly too few for a network to learn each species' own slope without overfitting
-  (not tested; corrected from "memorising").
-- Labels are air temperature typed by the recordist into xeno-canto (method unknown; weather-service look-ups excluded), not the insect's body temperature (shade, sun, microhabitat).
-- One seed, one split. Ranges are wide (about 1 °C on pooled error).
+  (not tested).
+- Labels are air temperature typed by the recordist into xeno-canto (method unknown; weather-service look-ups
+  excluded), not the insect's body temperature (shade, sun, microhabitat).
+- One split. A second seed of the same recipe (T0) scored 3.26 °C recordist-balanced against 3.06 (seed gap
+  0.21 °C, `experiments/train_method/seed_gap_temp.json`). Ranges are wide (about 1 °C on pooled error).
 - With the true species fed in, this trained network reads 3.2 °C. That bounds this network under that
   intervention, not the data or every model; the under-2 °C target stays open.
 
-## Recommended next steps (picked by the diagnostics, as agreed beforehand)
+## What followed
 
-The reading is weak and the naming is not, so:
+Synthetic warming and cooling was run and gave no gain on real recordings (`THERMAL_TWINS_RESULTS.md`). Species
+templates were not run. A bigger network, gradient balancing and an audio-pretrained backbone were not run as
+training runs; a frozen-feature probe of an AudioSet backbone is in `experiments/pretrained_probe/`.
 
-1. **Artificial warming and cooling (first).** Speed the same recording up or slow it down by a known
-   amount and require the predicted temperature to move in the right direction, by about the expected size.
-   This teaches the slope directly from every recording, which is exactly what is weak (0.23) and what
-   fitting individual train recordings cannot supply. It needs one more training run, same code with one added loss.
-2. **Species templates (second).** Give each species a learned "song at its typical temperature" and read
-   temperature from how far a recording's rhythm sits from that template. Only if warming and cooling helps
-   but stalls.
-3. **Not chosen now:** a bigger network (reason given: it already overfits; no other network size was run),
-   better naming for temperature's sake (the true species moved this network's pooled error by 0.17 °C, range
-   includes zero), ultrasound work (switching it off changed nothing on this val set), gradient balancing
-   methods. These are reasons given at the time, not tests. The backbone itself, an ImageNet ResNet-18, has
-   never been varied, and no audio-pretrained backbone has been tried.
-   (Corrected 9 Dec 2026: an earlier version called these not worth doing.)
+## Design reasons
+
+The design fixed before training. Where it differs from "Final architecture" above (one spectrogram channel,
+K = 4 readings, 12 passes, no transformer over windows), the final architecture is what ran.
+
+- Background: a per-recording p10 floor replaces the median. Continuous singers' song sits 9.9 dB above the
+  median background but 27.3 dB above a p10 floor (continuous Acrididae 5.8 vs 19.4 dB). The song detector keeps
+  the median.
+- Loudness traces are made relative to the recording's own quiet level, because absolute level follows recorder
+  gain and so identifies the recordist.
+- Ultrasound and low bands are added: 23% of train recordings sing above 22 kHz (Tettigoniidae 30%), and mole
+  crickets sing at 1 to 2 kHz.
+- Ultrasound reaches temperature only by changing which species is named. Its presence pattern reveals the
+  recorder's sample rate (61% of val is native 44.1 kHz; native rate was worth 3 to 6 °C in the baselines), so it
+  is kept out of the readings, trained with random cut-offs at 16, 32 or 64 kHz in 30% of draws, and scored with
+  and without it, within native-rate groups.
+- Temperature has no free side path: it passes only through each species' own rule, so "temperature through
+  naming" stays testable.
+- Label smoothing (0.1) is applied to the naming loss only; on the temperature path it would pull temperatures
+  toward the mean.
+- The rhythm branch is zeroed in 10% of draws, so scoring with rhythm off is not out of distribution.
+- Not used: time stretch and pitch shift (they change the true temperature), mixup, a separate within-species loss
+  (model B's pair loss made things worse, 3.16 vs 3.10 with the formula), a per-recordist bias (it could not be
+  attributed).
+- Stability: EMA weights (0.999), scored after recomputing BatchNorm statistics on 2,000 train windows, because
+  v1's val swung 3.64 to 4.46 °C between passes. The last pass is the result, never "best".
+
+Code fixes before any training: evaluate.py builds any model from run.json and scores last.pt only; test
+temperatures are blanked in every loader while data/TEST_LOCK exists; B3's broken partial-correlation control is
+replaced by the kNN place/day/hour control; the instability check reads the temperature loss alone; the species
+list is saved with every checkpoint and checked on load. Unit tests cover the cache, each branch (shapes, a
+hand-checked autocorrelation, a synthetic pulse train read at the right rate), and a tiny overfit test of the
+whole network.

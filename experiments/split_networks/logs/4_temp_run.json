@@ -1,6 +1,6 @@
 {
  "model": "flagship_v3",
- "cache": "/Users/leozhang/chirp-thermometer/data/.cache/v3",
+ "cache": "data/.cache/v3",
  "settings": {
   "passes": [
    4,

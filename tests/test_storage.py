@@ -210,7 +210,7 @@ def test_verify_rejects_nan_in_present_band():
 
 
 def test_song_rule_and_metric():
-    """The rule as config.json states it, and the 5.8 metric: with the cut-off from a
+    """The rule as config.json states it, and the background metric: with the cut-off from a
     noise-only recording, a song that never stops is erased by the background and a
     30%-duty pulse train is not."""
     rule = song_rule.load_rule()
@@ -230,7 +230,7 @@ def test_song_rule_and_metric():
     gapless = excess(noise + 0.3 * np.sin(2 * np.pi * 8000 * t))
     duty = excess(noise + 0.3 * np.sin(2 * np.pi * 8000 * t) * (((t * 30) % 1) < 0.3))
     assert gapless < c < duty, (gapless, c, duty)
-    print(f"song rule: theta 13 dB from config.json; 5.8 metric cut-off {c:.1f} dB, a gapless "
+    print(f"song rule: theta 13 dB from config.json; background metric cut-off {c:.1f} dB, a gapless "
           f"tone scores {gapless:.1f} (erased), a 30% duty song {duty:.1f} (kept)")
 
 
@@ -398,7 +398,11 @@ def run_main(d, rows, workers=4):
     cmd = [sys.executable, str(ROOT / "data/prepare_data.py"), "--w", "256", "--h", "64",
            "--workers", str(workers), "--records", str(rec), "--out", f"{d}/out",
            "--clips", f"{d}/clips.csv", "--decoded", f"{d}/decoded.csv",
-           "--failures", f"{d}/fail.csv", "--failure-log", f"{d}/flog.csv"]
+           "--failures", f"{d}/fail.csv", "--failure-log", f"{d}/flog.csv",
+           # The free-disk guard (default 20 GB) reads the whole machine's disk, not this
+           # tiny temp run; left on, the test fails whenever other jobs or retained pytest
+           # temp dirs push free space under 20 GB.
+           "--min-free-gb", "0"]
     return subprocess.run(cmd, capture_output=True, text=True, timeout=600)
 
 

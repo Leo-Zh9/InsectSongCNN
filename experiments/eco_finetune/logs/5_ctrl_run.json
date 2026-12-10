@@ -1,6 +1,6 @@
 {
  "model": "flagship_v3_eco_finetune",
- "cache": "/Users/leozhang/chirp-thermometer/data/.cache/v3",
+ "cache": "data/.cache/v3",
  "settings": {
   "control": true,
   "passes": 3,
@@ -34,7 +34,7 @@
  "params": 22126736,
  "torch": "2.15.0",
  "device": "mps",
- "from": "/Users/leozhang/chirp-thermometer/data/.cache/flagship/v3_s0/last.pt",
- "eco_cache": "/Users/leozhang/chirp-thermometer/data/.cache/eco/v3",
+ "from": "data/.cache/flagship/v3_s0/last.pt",
+ "eco_cache": "data/.cache/eco/v3",
  "train_labelled": 7594
 }

@@ -130,7 +130,7 @@ ECO27740,too_short,1,5.00 s
 ECO27809,too_short,1,5.00 s
 ECO27821,too_short,1,5.00 s
 ECO36189,too_short,1,4.92 s
-ECO36830,decode_error,1,ing input Error opening input file /Users/leozhang/chirp-thermometer/data/.cache/eco/audio/FocalRecording_RaCa_01VII2011_36830.wav. Error opening input files: Invalid data found when processing input
+ECO36830,decode_error,1,ing input Error opening input file data/.cache/eco/audio/FocalRecording_RaCa_01VII2011_36830.wav. Error opening input files: Invalid data found when processing input
 ECO36997,too_short,1,4.61 s
 ECO37026,too_short,1,5.00 s
 ECO37251,too_short,1,4.64 s

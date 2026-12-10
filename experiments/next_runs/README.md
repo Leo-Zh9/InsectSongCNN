@@ -17,8 +17,7 @@ order satisfies every dependency below. `common.py` is the shared helper and is 
 
 - `d_swa.py` takes one run name: run it with `xd_N1` and again with `xd_N1b`. With `xd_C1` it stops on a field
   that run's `run.json` lacks (evidence section 2).
-- `b_curves.py` stops at its line 11 (species_s0's history has no `val_top1`); `b_curves2.py` is the rest of it.
-  `b_curves.out` holds the first script's output up to the stop, then the second's, appended with `>>`.
+- `b_curves.py` reads the per-pass curves; `b_curves.out` is its output.
 - `i_units.out` is not kept: one line of it prints recording ids. `i_units.py` is here.
 - `build_tables.py` and the five scripts that only make an intermediate (`d_swa`, `l_dev_p03`, `r_codec_probe`,
   `w_codec_ctrl`, `aa_gain_probe`) print progress and gate lines only and have no `.out` here.
@@ -73,5 +72,5 @@ Three reads go wider than train, val and dev rows. None prints a value of a test
   are xeno-canto rows in no split part; only of those is a temperature used (a count in `k_mp3.py`, the commonest
   values in `B/b5_short.py`).
 - `a_val.py` takes the species to family table from every row of `data/records.csv`.
-- `b_curves.py` and `b_curves2.py` read `history.jsonl` of xd_N1c (the trainer's own `val_top1`). The saved output
-  shows the three passes that existed at the time; a rerun prints every pass finished since.
+- `b_curves.py` reads `history.jsonl` of xd_N1c (the trainer's own `val_top1`) and prints passes 0 to 2 only, the
+  passes section 1 used.

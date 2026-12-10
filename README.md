@@ -3,14 +3,17 @@
 Can a neural network hear the air temperature in an insect's song?
 
 Crickets and katydids chirp faster when it is warm, a pattern first written down as Dolbear's law
-in 1897. This project trains a network on 13,594 xeno-canto recordings of 207 Orthoptera species
-whose recordists logged the air temperature, and tests it only on recordists it has never heard,
-against a chirp-rate formula and a control for place, date and time of day.
+in 1897. This project trains ResNet-18 networks on xeno-canto recordings whose recordists logged the
+air temperature (13,594 eligible recordings of 207 Orthoptera species), and, for naming the species, on
+recordings added from ECOSoundSet, iNaturalist, BioAcoustica and further xeno-canto rows. Every network is
+tested only on recordists it has never heard; temperature is compared against a chirp-rate formula and a
+control for place, date and time of day.
 
-## Results so far
+## Results
 
 Validation, fold 1: 794 recordings of 91 species from 59 recordists, none of them in training.
-The test set is still locked. Ranges are 95% recordist-bootstrap intervals.
+The locked test sets (fold-1 test and ECO-test) have not been read. Ranges are 95% recordist-bootstrap
+intervals.
 
 | | Chirp-rate formula | Network |
 |---|---|---|
@@ -28,6 +31,7 @@ Naming the species, same val set (one seed per network):
 |---|---|---|---|---|
 | Top-1 | 54.7% | 65.2% | 70.4% | **73.2%** |
 | Species-balanced top-1 | 44.4% | 55.7% | 60.7% | **63.6%** |
+| Recordist-balanced top-1 | 55.2% | 67.9% | 70.5% | 78.8% |
 | Top-5 | 78.6% | 83.5% | 84.3% | 87.9% |
 
 The last column is the current naming network. The three steps have different causes:
@@ -48,12 +52,19 @@ species-balanced, range +0.1 to +8.0) sits on the bar set before the runs, a ran
 and the gain on held-out iNaturalist observers, a source the earlier networks never trained on, is
 about 30 points (+32.0 and +28.0 recordist-balanced in the two pairs; `notes/DECISIONS.md` D40).
 
+Adding a third seed to the expanded recipe's average changes it by +1.46 points species-balanced on fold-1
+val (range -0.96 to +2.90) and by -0.72 points unit-balanced on the iNaturalist dev set (range -2.05 to +0.54),
+so no further seed is trained (`notes/DECISIONS.md` R13). A survey of further archives for the thin classes
+(under 100 training recordings) does not reach the floor set for a data retrain: 143 fetchable recordings by
+new recordists under a licence that allows derivatives, on 24 thin classes, one class at 20 recordings
+(`experiments/sourcing/thin_class_survey.md`, D4).
+
 These are naming gains only. Feeding the naming-only network's species probabilities into the
 temperature reader above made the recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), so
 temperature stays with the network above and its own probabilities. The current naming network's
 probabilities do not help either (+0.08 °C, range -0.18 to +0.37; `experiments/temp_posterior/`). A
-reader trained on a naming network's probabilities has not been tested. The expanded data did not change the temperature
-network: a temperature run with the museum recordings that carry a thermometer label was worse than
+reader trained on a naming network's probabilities has not been tested. The expanded data did not change the
+temperature network: a temperature run with the museum recordings that carry a thermometer label was worse than
 its matched control (+0.44 °C recordist-balanced, range +0.12 to +0.78) and was rejected.
 
 What did not work:
@@ -67,10 +78,9 @@ What did not work:
 Limits: the labels are air temperatures typed in by recordists, not the insect's own temperature;
 one split; one seed per network, except a second temperature seed, which moved the recordist-balanced
 error by 0.21 °C (3.26 against 3.06), and a second seed of the last two naming networks (the seed
-pairs above). (This corrects an earlier version, which said the network
-memorises and named one seed only.) Details: `notes/FLAGSHIP_V3_RESULTS.md`,
-`notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`. Every research question, with its
-status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and the trade-offs behind them: `notes/DECISIONS.md`.
+pairs above). Details: `notes/FLAGSHIP_V3_RESULTS.md`, `notes/THERMAL_TWINS_RESULTS.md`,
+`notes/SONG_FEATURES_REPORT.md`. Every research question, with its status and evidence:
+`notes/RESEARCH_QUESTIONS.md`. Design decisions and the trade-offs behind them: `notes/DECISIONS.md`.
 
 ## How it works
 
@@ -88,7 +98,8 @@ status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and the tra
 
 ## Data
 
-The code is released under the MIT License (see `LICENSE`). The recordings are not part of it: each keeps its own licence, as below.
+The code is released under the MIT License (see `LICENSE`). The recordings are not part of it: each keeps its
+own licence, as below.
 
 Recordings and their temperature labels come from xeno-canto, accessed through GBIF:
 
@@ -100,9 +111,8 @@ Each recording keeps the licence its recordist chose (81% of those used are Crea
 Commons BY-SA; the rest are BY-NC-SA, BY-NC-ND, BY-NC or BY). Recordings are not
 redistributed in this repository.
 
-The fine-tuning experiment (`data/eco_records.py`, `model/finetune_eco.py`) also uses
-recordings from ECOSoundSet, made by David Funosas Planas and the entomologists who
-contributed to it:
+The naming networks (`data/eco_records.py` selects the recordings; `experiments/eco_finetune/`,
+`experiments/species_specialist/`, `experiments/expand_data/`) also use recordings from ECOSoundSet:
 
 Funosas Planas D (2026). ECOSoundSet: a finely annotated dataset for the automated
 acoustic identification of Orthoptera and Cicadidae in North, Central and temperate
@@ -145,14 +155,19 @@ on it are for non-commercial use only.
 
 ## Data processing
 
-`data/prepare_data.py` streams the first 60 s of each WAV recording once and keeps no
-audio. The 197 MP3s are dropped, since MP3 encoders cut the top band in a way that
-reveals the recorder. Each recording is decoded twice in one pass:
+`data/prepare_data.py` streams the first 60 s of each WAV recording once and keeps no audio. The 197 MP3s among the
+eligible recordings are dropped, since MP3 encoders cut the top band in a way that reveals the recorder. Each recording
+is decoded twice in one pass:
 
-- At 44.1 kHz mono it is cut into 5 s windows, each stored as a dB spectrogram (window 256, hop 64, float16) with loudness statistics, a 2 kHz pulse envelope and a per-recording median background.
-- At its native rate (up to 384 kHz) it gives eight octave-band power traces from 1 to 192 kHz at 2 kHz, so pulses above 22 kHz survive, plus a 1 kHz band profile. Bands a recording cannot have are stored as NaN.
-- A window counts as song when its loudest bin above 2 kHz rises at least 13 dB over the background at the 99th percentile (`data/song_rule.py`). In the 200-recording pilot, 27 recordings had their main song above 22 kHz, 16.6% after family weighting; 24 of them still show song below it.
-- `data/decoded.csv` keeps the SHA-256 of both decoded signals, so a file changed upstream is caught on any later download. All settings are in `config.json`.
+- At 44.1 kHz mono it is cut into 5 s windows, each stored as a dB spectrogram (window 256, hop 64, float16) with
+  loudness statistics, a 2 kHz pulse envelope and a per-recording median background.
+- At its native rate (up to 384 kHz) it gives eight octave-band power traces from 1 to 192 kHz at 2 kHz, so pulses above
+  22 kHz survive, plus a 1 kHz band profile. Bands a recording cannot have are stored as NaN.
+- A window counts as song when its loudest bin above 2 kHz rises at least 13 dB over the background at the 99th
+  percentile (`data/song_rule.py`). In the 200-recording pilot, 27 recordings had their main song above 22 kHz, 16.6%
+  after family weighting; 24 of them still show song below it.
+- `data/decoded.csv` keeps the SHA-256 of both decoded signals, so a file changed upstream is caught on any later
+  download. All settings are in `config.json`.
 
 ## Reproduce
 
@@ -162,14 +177,21 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the reposito
     python3 data/create_splits.py            # fixed splits
     uv run python data/prepare_data.py --w 256 --h 64
     uv run --offline python -m model.cache_v3
+    curl -L -o data/.cache/pretrained/resnet18-f37072fd.pth --create-dirs \
+        https://download.pytorch.org/models/resnet18-f37072fd.pth   # ImageNet ResNet-18 start, 44.7 MB
     uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0
     uv run --offline python -m model.score_flagship --run data/.cache/flagship/v3_s0
-    uv run --with pytest pytest tests        # tests run on synthetic data
+    uv run --offline --with pytest pytest   # tests run on synthetic data
+
+The naming network of record (xd_N1) needs the ECOSoundSet cache (`experiments/eco_finetune/README.md`,
+Pipeline) and the added sources (`experiments/expand_data/README.md`, Reproduce), then:
+
+    uv run --offline python -m model.train_flagship --task naming --eco-cache data/.cache/eco/v3 \
+        --extra-cache inat=data/.cache/expand/inat/v3 --extra-cache bioacoustica=data/.cache/expand/bioacoustica/v3 \
+        --extra-cache xc=data/.cache/expand/xc/v3 --seed 0 --out data/.cache/flagship/xd_N1
 
 The full preparation keeps about 95 GB of spectrograms.
 
 ## How this was built
 
-I chose the question and directed the experiments. Most of the code was written with
-Claude Code, and the experiment plans were drafted and reviewed with AI assistants (Claude and
-ChatGPT); the commit history records this.
+Most code was written with Claude Code; the commit history records authorship.

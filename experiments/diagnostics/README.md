@@ -1,21 +1,20 @@
 # Diagnostics before any new design: gradients, feature probes, calibration, training curves
 
-Order, fixed in advance: (1) checkpoint combinations (done, `experiments/split_networks/`, d268027),
-(2) gradient analysis, (3) intermediate feature probes, (4) confidence calibration and training-curve analysis,
-(5) consolidated architecture proposal, (6) a final design check before any new full training. This file holds
-steps 2 to 4: questions, methods and every reading rule, fixed before any run (the plan went through three rounds of critique). No training; the locked test set and its temperatures are
-never read; fold-1 val is read only by the temperature probes, as described in item 3.
+Part of a sequence fixed in advance: checkpoint combinations (`experiments/split_networks/`), then the gradient,
+probe, calibration and curve reads in this file, then an architecture comparison and a design check before any new
+full training. Questions, methods and every reading rule were fixed before any run. No training; the locked test
+set and its temperatures are never read; fold-1 val is read only by the temperature probes, as described under the
+feature probes.
 
 ## What the diagnostics are for
 
-d268027: better species probabilities fed into v3's existing temperature reader did not help (a reader trained
-on them was not tested), and two networks (naming-only for names, v3 for temperature: 65.2%, 3.06 C) is the best
-measured system. (Corrected 9 Dec 2026: an earlier version said naming accuracy does not limit temperature.)
+The checkpoint combinations (`experiments/split_networks/`): better species probabilities fed into v3's existing
+temperature reader did not help (a reader trained on them was not tested), and two networks (naming-only for
+names, v3 for temperature: 65.2%, 3.06 C) is the best measured system.
 The open design question is whether one partly shared network could match it, and where it would split.
-Steps 2-4 name a candidate split point or say "none indicated", with evidence for and against. There is no
-default. Step 5 lays out both designs side by side
-(evidence, unresolved points, cost: two full networks at inference vs one), and whether to train a partly
-shared candidate is decided at step 6.
+These reads name a candidate split point or say "none indicated", with evidence for and against. There is no
+default. The architecture comparison lays out both designs side by side (evidence, unresolved points, cost: two
+full networks at inference vs one), and whether to train a partly shared candidate is decided at the design check.
 
 ## Ground facts
 
@@ -30,15 +29,16 @@ shared candidate is decided at step 6.
 - The ultrasound branch feeds only clf: no temperature gradient, not shared.
 - No sklearn or matplotlib: ridge in numpy (dual form for wide features), logistic regression in torch.
 
-## Depth chain (both items)
+## Depth chain (gradients and probes)
 
 stem -> ResNet layer1..4 -> sound pools (+sound_norm) -> projection (embed, pos) -> transformer layer 0 ->
 transformer layer 1 (+out_norm) / h. The rhythm branch is a parallel 1D CNN on the envelope that joins only at
-embed: it is read on its own, as a separate step-5 line ("share the rhythm branch or not"), never inside a run.
+embed: it is read on its own, as a separate line of the architecture comparison ("share the rhythm branch or
+not"), never inside a run.
 A split point is always reported as a range: after the last clean component, at or before the first
 conflicting (or gap) one. An unresolved component between them widens the range; it is never resolved by choice.
 
-## Item 2. Gradient conflict (`model/diag_gradients.py`, GPU)
+## Gradient conflict (`model/diag_gradients.py`, GPU)
 
 Question: per shared component, do the species and temperature gradients cooperate or conflict, and does the
 pattern along the depth chain point to a split?
@@ -74,11 +74,11 @@ Reading rule, per checkpoint:
 - All informative components cooperate -> "no split point indicated". All or mostly (more than half)
   uninformative or unresolved -> "gradients uninformative at this checkpoint", which drives nothing.
 - Conflict from the stem -> "no shared early part indicated" at that checkpoint.
-- Gradients name a split range for step 5 only where every informative checkpoint names one and the ranges
-  overlap (the overlap is carried). Non-overlapping ranges: both reported, none named.
+- Gradients name a split range for the architecture comparison only where every informative checkpoint names
+  one and the ranges overlap (the overlap is carried). Non-overlapping ranges: both reported, none named.
 - At v3, any conflict is described with its R in words (cancellation is expected at a joint optimum); no cut.
 - Weighted ratio w_t|g_t| / w_s|g_s| > 1 in shared components that are not uninformative -> loss reweighting
-  is listed in step 5 as an option alongside the designs.
+  is listed in the architecture comparison as an option alongside the designs.
 
 How the code applies these rules (`read_component`, `read_chain`, `combine`, `reweighting`), where the text
 above leaves a case open:
@@ -86,15 +86,15 @@ above leaves a case open:
 - "Conflict from the stem" means a confirmed conflict (stem with layer1, or the stem at 99.5%).
 - "No split point indicated" only when every informative chain component cooperates (uninformative allowed,
   up to half the chain) and no conflict is isolated. Any other case without a confirmed conflict reads
-  "no confirmed split (unresolved: ...; isolated: ...)", which drives nothing (corrected, see below).
+  "no confirmed split (unresolved: ...; isolated: ...)", which drives nothing (see Rule corrections).
 - In the combined read, a checkpoint names a range ("split range named", or "no shared early part indicated"
   as the range -1..-1) or vetoes ("no split point indicated"); "no confirmed split" and "uninformative" do
   neither. A range is named only if at least one checkpoint names one, none vetoes, and all named ranges
-  overlap (corrected, see below).
+  overlap (see Rule corrections).
 - The range is written as the last shared component, from `lo` to `hi` along the chain (-1: nothing shared).
 - `--rederive gradients.json` re-applies these rules to the saved per-component statistics on CPU.
 
-## Item 3. Intermediate feature probes (`model/diag_probes.py`, GPU and CPU)
+## Intermediate feature probes (`model/diag_probes.py`, GPU and CPU)
 
 Question: where does v3 lose species information relative to the naming-only network, and do the
 naming-trained features at the candidate split hold the temperature information as well as v3's?
@@ -118,7 +118,7 @@ then over the recording's groups, as the scorer does.
 
 Reading rule. "No gap" only when the whole range of the difference lies within the margin (2 points naming,
 0.10 C temperature); "gap" when the range excludes zero; otherwise unresolved, which drives nothing.
-(Corrected to a one-sided rule after code review, before any result was read; see below.)
+(One-sided; see Rule corrections.)
 - Species d_L = top-1(naming_s0) - top-1(v3) along the depth chain (rhythm read on its own). No-gap layers
   from stage 1 followed by a gap -> species probes name a split range (see "Depth chain"). Gap at stage 1 ->
   early sharing would cost naming. No gap anywhere -> no split point indicated. Mostly unresolved -> probes
@@ -126,11 +126,11 @@ Reading rule. "No gap" only when the whole range of the difference lies within t
 - Temperature at the first probe point at or after the split range's lower end (from species, or from
   gradients if species name none; the conservative end; stem, sound pools and transformer layer 1 have no probe
   point of their own): naming_s0 vs v3 no gap -> naming-trained early layers hold the temperature
-  information: evidence for that split. Gap -> evidence against. Unresolved -> step 5 says so.
+  information: evidence for that split. Gap -> evidence against. Unresolved -> the architecture comparison says
+  so.
 - Temperature at h: no gap -> the frozen listener failed from overfitting to its train recordings, not missing
-  information (wording corrected from "memorisation"; the rule is unchanged); step 5
-  adds "naming trunk + readout fitted on held-out recordings with that trunk's own probabilities" and must say
-  where those recordings come from. Gap or unresolved -> not added.
+  information; the architecture comparison adds "naming trunk + readout fitted on held-out recordings with that
+  trunk's own probabilities" and must say where those recordings come from. Gap or unresolved -> not added.
 - Gradients and species probes naming different split points: both are reported, neither wins.
 
 Why val does not become a training set: each val prediction comes from a probe that never saw that recordist;
@@ -142,7 +142,7 @@ folds; val persons disjoint from train persons; refuse eco runs; lock check.
 
 How the code applies these rules (`gap_status`, `read_species_chain`, `read_point`), where the text above
 leaves a case open:
-- One-sided (corrected, see below). Both differences are naming minus v3, oriented so that positive is a gap
+- One-sided (see Rule corrections). Both differences are naming minus v3, oriented so that positive is a gap
   (species: v3 lost information; temperature: naming's features are worse). Range wholly below 0:
   "no gap (reverse)", treated as no gap. Upper end at or below the margin: "no gap" (this includes v3 being
   worse, and a range inside the margin that excludes zero). Lower end above 0: "gap". Otherwise unresolved.
@@ -153,37 +153,35 @@ leaves a case open:
   last no-gap point before the first gap (-1 if none) to the component just before the first gap point's
   (a gap first seen at the projection leaves the sound pools inside the range).
 - The temperature read point for a lower end: -1 (nothing shared) and the stem read at S1; layer1 to layer4
-  at S1 to S4; the sound pools, which pool the stage 3-4 maps, at S4 (their parameter-free input; corrected
-  from "projection", see below); projection, transformer layer 0 and transformer layer 1 at projection, T0 and
+  at S1 to S4; the sound pools, which pool the stage 3-4 maps, at S4 (their parameter-free input; see Rule
+  corrections); projection, transformer layer 0 and transformer layer 1 at projection, T0 and
   h. When the lower end is transformer layer 1, the split read and the h read are the same point.
 - Temperature probes are fitted only at the read points, never at the other layers, so val produces no
   numbers without a rule.
 - B1 is the baselines' val prediction file (species mean, falling back to genus, family, overall).
 
-## Item 4a. Calibration of the whole distribution (`model/diag_probes.py`, no extra GPU)
+## Calibration of the whole distribution (`model/diag_probes.py`, no extra GPU)
 
-Why it stays open: T(p) is linear in the whole of p, and d268027 shows that changing p's shape moves the primary
-error by 0.12-0.31 C (v3's own p 3.06 vs true one-hot 3.18; naming-only's p in v3's reader +0.31). Top-choice
-ECE (0.051 / 0.060 / 0.055) does not cover this.
-Method: from the logits item 3 already reads on ECO-train, for v3 and naming_s0, on the distribution the reader
-sees, p = softmax((logits + log_prior) / tau): NLL, Brier, recordist-balanced mean entropy, and the NLL-best tau
-per network, fitted by recordist-grouped cross-fitting on ECO-train species labels (no temperature labels, no
-val). Also the tau (by bisection; entropy rises with tau) that matches naming_s0's recordist-balanced mean
-entropy to v3's.
-Reading rule: naming_s0's recordist-balanced mean entropy differs from v3's by more than 10% (relative) with a
-range excluding zero -> step 5 names the candidate "naming-only p, entropy-matched to v3 by one tau, into v3's
-reader", read only in step 6's single read. Otherwise: "a sharpness difference was not detected; the scalar
-candidate is not named". (d268027's own statement, that a reader should be trained with the probabilities it
-will receive, stands on its own; 4a does not add to it.)
-Population: every ECO-train recording (2,913; all are species the networks name). The range is the recordist
-bootstrap of the entropy difference.
-Level: the temperature reader applies p per group of 4 windows and then averages over groups, so the rule uses
-per-group entropy (each recording's mean over its groups, then recordist-balanced) and the per-group
-entropy-matched tau. The recording-level numbers (entropy of the softmax of the recording's mean logits) are
-reported beside them. Features saved before per-group logits were kept hold none; with those, the rule falls
-back to the recording level and the JSON says so (`rule_level`, `rule_level_note`).
+Why it stays open: T(p) is linear in the whole of p, and the checkpoint combinations (`experiments/split_networks/`)
+show that changing p's shape moves the primary error by 0.12-0.31 C (v3's own p 3.06 vs true one-hot 3.18; naming-only's
+p in v3's reader +0.31). Top-choice ECE (0.051 / 0.060 / 0.055) does not cover this. Method: from the logits the feature
+probes already read on ECO-train, for v3 and naming_s0, on the distribution the reader sees, p = softmax((logits +
+log_prior) / tau): NLL, Brier, recordist-balanced mean entropy, and the NLL-best tau per network, fitted by
+recordist-grouped cross-fitting on ECO-train species labels (no temperature labels, no val). Also the tau (by bisection;
+entropy rises with tau) that matches naming_s0's recordist-balanced mean entropy to v3's. Reading rule: naming_s0's
+recordist-balanced mean entropy differs from v3's by more than 10% (relative) with a range excluding zero -> the
+architecture comparison names the candidate "naming-only p, entropy-matched to v3 by one tau, into v3's reader", read
+only in the design check's single read. Otherwise: "a sharpness difference was not detected; the scalar candidate is not
+named". (The checkpoint combinations' own statement, that a reader should be trained with the probabilities it will
+receive, stands on its own; the calibration read does not add to it.) Population: every ECO-train recording (2,913; all
+are species the networks name). The range is the recordist bootstrap of the entropy difference. Level: the temperature
+reader applies p per group of 4 windows and then averages over groups, so the rule uses per-group entropy (each
+recording's mean over its groups, then recordist-balanced) and the per-group entropy-matched tau. The recording-level
+numbers (entropy of the softmax of the recording's mean logits) are reported beside them. Features saved before
+per-group logits were kept hold none; with those, the rule falls back to the recording level and the JSON says so
+(`rule_level`, `rule_level_note`).
 
-## Item 4b. Training curves, sampling and learning-rate isolation (`model/diag_curves.py`, CPU, seconds)
+## Training curves, sampling and learning-rate isolation (`model/diag_curves.py`, CPU)
 
 Method: one markdown table from every history.jsonl (v3, naming, temp, ctrl, warm; eco runs have train
 columns only): loss parts, train top-1, val top-1, val MAE, LR per pass, stage boundaries. temp_s0's val MAE
@@ -198,27 +196,24 @@ plateau: the first pass from which every later pass stays within the floor of th
 top-1 reaches 99.7%.
 They cannot answer: whether the draw switch or restart amplify the conflict under the joint loss, or whether
 another schedule helps temperature. ctrl/warm change four settings at once and are not used for either. Both
-need training (step 6).
+need training (the design check).
 Reading rule: curves give candidate schedules only (for example no extra naming passes; whether stage 2 earns
 its place given the stage-3 recovery). As val reads they never confirm their own candidate: a schedule is fixed
 before its run and judged in that run's single read.
 
-## Corrections made after the code review, before results were read
+## Rule corrections before results were read
 
-A code review (82c9861) found two rule errors before any result was read:
+Two rule errors were fixed (82c9861) before any result was read:
 1. The probe gap rule was two-sided: a range wholly below zero (v3 better than naming, or naming's features
    better for temperature) read "gap" and could name a split or count as evidence against one. It is now
-   one-sided, as described under item 3.
+   one-sided, as described under the feature probes.
 2. "No split point indicated" over-read unresolved components, in the gradient chain, in the probe chain and
    in the combined gradient read (where it also let such a checkpoint veto a range). Mixed cases now read
    "no confirmed split", which neither names nor vetoes.
 Also corrected: a split lower end at the sound pools reads at S4, not the projection; calibration's rule uses
-per-group entropy; the 4b plateau sentence now matches the code's definition.
-By the time the fix landed, the gradient run had finished and printed its headline outcome: "gradients
-uninformative" for the frozen checkpoint and for the combined read. Fixes 1 and 2 leave that outcome
-unchanged (uninformative stays uninformative), but every gradient rule outcome is re-derived under the fixed
-code (`--rederive`) before it is reported. The probe run then in progress used the old code; its outcomes are
-re-derived from its saved features with `--reuse` under the fixed code.
+per-group entropy; the training-curve plateau sentence matches the code's definition.
+The gradient outcome printed under the old rules ("uninformative") is unchanged under the fixed ones; every
+gradient and probe outcome reported below is re-derived under the fixed code (`--rederive`, `--reuse`).
 
 ## Judgement calls
 
@@ -236,9 +231,10 @@ re-derived from its saved features with `--reuse` under the fixed code.
   naming_s0 already answers the draw switch alone.
 - temp_s0 probes and a raw-y temperature target: no reading rule leads to an action.
 - Adam-preconditioned cosines; MLP probes (overfit 59 recordists); probes on ctrl / warm / eco runs.
-- Val reads of tau-scaled temperature or a refitted frozen readout: candidate systems, for step 6's single read.
+- Val reads of tau-scaled temperature or a refitted frozen readout: candidate systems, for the design check's
+  single read.
 
-## Commands (one GPU job at a time, in this order)
+## Commands (in this order)
 
     uv run --offline python -m model.diag_gradients --device mps --out experiments/diagnostics/gradients.json
     uv run --offline python -m model.diag_probes --device mps --gradients experiments/diagnostics/gradients.json \
@@ -255,13 +251,13 @@ Re-applying the rules after a code fix, CPU only:
 Each writes one JSON holding every number the rules need and the rule outcome computed by code. Features are
 saved in data/.cache/diag/ (git-ignored); `diag_probes --reuse` reruns only its CPU part.
 
-## Results (8 Dec 2026, read under the corrected code, 0758c01)
+## Results (fixed rules, 0758c01)
 
 Rule outcomes below are the ones the code computed (`gradients.json`, `probes.json`, `curves.json`); anything
 marked "description" is not a rule outcome and drives nothing. The pre-fix outputs are kept in
-`logs/*_before_review_fix.json`.
+`logs/*_before_rule_fix.json`.
 
-### Item 2. Gradient conflict
+### Gradient conflict
 
 **Rule outcome: gradients uninformative at both checkpoints (v3 and frozen_s0); no split range named, none
 vetoed.** At both end states the mean gradient of each job could not be told from zero in almost every component
@@ -281,7 +277,7 @@ in every component), and in v3's shared layers the temperature job's push is 2.4
 The reweighting option was not triggered (its rule needs informative components). What this cannot tell: how
 conflict behaves during training, which needs saved mid-training weights.
 
-### Item 3. Feature probes
+### Feature probes
 
 **Species (ECO-train, 2,887 recordings, 34 recordists, recordist-balanced top-1, naming-only minus v3):**
 
@@ -306,11 +302,9 @@ range was named). v3 h 3.25 C, naming-only h 3.36 C, species mean alone 3.41 C. 
 **unresolved, so the held-out readout candidate is not added.** Description only: a readout fitted on recordings
 the network never saw reads naming-only's features at 3.36 C, far better than the frozen listener's 4.17 C, which
 points at overfitting to the train recordings (not missing information) as the main cause of that failure; but
-the two numbers come from different methods and are not a paired comparison. (Corrected: an earlier version said
-memorisation; the network fits its train recordings far better than new ones, and what it stores was not
-measured.)
+the two numbers come from different methods and are not a paired comparison.
 
-### Item 4a. Calibration
+### Calibration
 
 On ECO-train species labels only (2,913 recordings), per group as the reader sees it:
 
@@ -321,12 +315,13 @@ On ECO-train species labels only (2,913 recordings), per group as the reader see
 | Brier score | 0.67 | 0.60 | -0.07 [-0.10, -0.05] |
 | Best single temperature tau (1 = as is) | 1.19 (overconfident) | 0.95 (slightly underconfident) | |
 
-**Rule outcome: candidate named** for step 5: naming-only's probabilities sharpened by one tau (0.876, matching
-v3's entropy) and fed into v3's temperature reader, to be judged only in step 6's single read. Description only:
+**Rule outcome: candidate named** for the architecture comparison: naming-only's probabilities sharpened by one
+tau (0.876, matching v3's entropy) and fed into v3's temperature reader, to be judged only in the design check's
+single read. Description only:
 naming-only's probabilities are flatter and more honest than v3's; v3's reader was trained on v3's sharper
 ones, which fits the +0.31 C mismatch seen in the checkpoint combinations.
 
-### Item 4b. Training curves
+### Training curves
 
 - Same-computation noise floor (stage 1, v3 vs naming-only): up to 2.6 points; differences under 3 are not read.
 - naming-only went through the draw switch and learning-rate restart and rose (56.5% to 58.9%): the switch and
@@ -339,12 +334,12 @@ ones, which fits the +0.31 C mismatch seen in the checkpoint combinations.
   (candidate: test a schedule without a separate stage 2, fixed before a run).
 - Candidates only: none is confirmed by the curves it came from.
 
-### What steps 2-4 hand to step 5
+### What these reads hand to the architecture comparison
 
 - No split point is named by the gradients or the probes. Gradients are uninformative at end-state weights;
   probes show the two networks' features diverge for species by layer3, but no early layer is confirmed equal.
   So partial sharing is neither supported nor ruled out; its split point would have to be chosen by training.
-- Named candidate from 4a: naming-only probabilities, entropy-matched, into v3's reader.
+- Named candidate from calibration: naming-only probabilities, entropy-matched, into v3's reader.
 - Not added: the held-out readout on naming-only's features (unresolved).
 - Schedule candidates from the curves: shorter naming training; no separate temperature stage 2.
 - Description that matters for design: the temperature job's gradient dominates the shared layers by 2.4 to 6.4

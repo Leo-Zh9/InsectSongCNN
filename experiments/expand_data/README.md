@@ -4,8 +4,8 @@ Question: does adding recordings from many new recordists (iNaturalist observers
 and the unused xeno-canto rows) make the naming network better on recordists it has not heard, and do the
 BioAcoustica thermometer readings make the temperature network better?
 
-**Status: the runs are done. Naming: the expanded set is adopted and N1 is the naming network of record (D40).
-Temperature: rejected (D39).** This page holds the results, what was added, how leakage is controlled, the dev set,
+**Outcome. Naming: the expanded set is adopted and N1 is the naming network of record (D40). Temperature:
+rejected (D39).** This page holds the results, what was added, how leakage is controlled, the dev set,
 the measured seed gap and the commands.
 
 Plan: `PLAN.md`. Fingerprint: `FINGERPRINT.md`, `fingerprint_gate.json`. Speech flag: `SPEECH.md`,
@@ -405,12 +405,12 @@ The screen stops unless each of these counts is 0 on the written selection. All 
   that is incomplete. The other 345 were not on disk then either and are in no cache.
 - **Late files.** A rerun under `--freeze` adds late xeno-canto files as training rows and never changes a frozen
   row. If a late file shows that a frozen training account is a held recordist, the late files are removed and the
-  account is named in the report, but its frozen rows still train until someone acts on the report (D35).
+  account is named in the report, but its frozen rows still train (D35).
 - **Rules newer than the freeze.** 10 pairs of identical xeno-canto recordings stay selected and are drawn twice as
   often. Two dev accounts that a later name rule would keep out of dev stay dev rows and are left out of the dev
   read (D36, D37).
-- **An independent recount of the nameless-login risk.** A second review estimated about 10 selected files (0 to
-  40) from held recordists who post under a login with no name, out of about 11,500 selected files.
+- **The nameless-login risk.** An independent recount estimated about 10 selected files
+  (0 to 40) from held recordists who post under a login with no name, out of about 11,500 selected files.
 - **Species labels are taken as given.** 550 train and 34 dev selected iNaturalist files carry an identification
   suggested by the app. Four BioAcoustica synonym mappings merge names some authors keep apart (13 selected
   tapes, D25).

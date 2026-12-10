@@ -1,6 +1,0 @@
-gate: {"species_s0": {"top1": 0.704, "species_top1": 0.6072, "recordist_top1": 0.7047}, "v3_s0": {"recordist_mae": 3.0589}}
-read 1 species_s0 done
-read 1 naming_s0 done
-read 1 S1_p17 done
-read 2 done
-wrote /Users/leozhang/chirp-thermometer/experiments/cheap_reads/results.json

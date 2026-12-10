@@ -70,8 +70,8 @@ Sample 1 was split in two by recording (a hash of the recording id), so no tape 
 The band, the two voicing settings and the two thresholds were chosen on the fit half of the BioAcoustica
 windows only. A first version with a band of 200 to 900 Hz and a peak of 0.6 flagged fit windows that held
 a pulsed hum near 240 Hz and missed short ends of speech; the band of 300 to 1000 Hz, the peak of 0.7 and
-the neighbour clause came from that. The thresholds are the pair with the fewest errors among those with a recall of 0.95 or more,
-taken in the middle of the range of equally good values. Windows labelled unsure took no part.
+the neighbour clause came from that. The thresholds are the pair with the fewest errors among those with a
+recall of 0.95 or more, taken in the middle of the range of equally good values. Windows labelled unsure took no part.
 
 ### Result on the other half
 
@@ -216,9 +216,9 @@ announcement, then noise that sets in and stays. These 62 windows read 13.1 to 3
 in the first version (median 22.0); the 59 of them inside the chosen span read 7.5 to 12.7 dB now, nearly
 the same value in every window of a tape, which is what steady noise gives against its own background. In
 the first version the recording's background came mostly from the announcement, which has a lower noise
-level than the field recording after it, so the field noise alone passed the song rule's 13 dB. The count of song windows in the first version was inflated by this as well as by the speech
-itself. Over all moved tapes the same window reads a median of 2.2 dB less than before (90th percentile
-14.1 dB).
+level than the field recording after it, so the field noise alone passed the song rule's 13 dB.
+The count of song windows in the first version was inflated by this as well as by the speech itself. Over
+all moved tapes the same window reads a median of 2.2 dB less than before (90th percentile 14.1 dB).
 
 Whether these 36 tapes hold a quiet song under the noise was not examined; the song rule sees none in the
 span. Seven of the 19 are *Leptophyes* tapes (*L. albovittata* 3, *L. punctatissima* 2, *L. boscii* 2),

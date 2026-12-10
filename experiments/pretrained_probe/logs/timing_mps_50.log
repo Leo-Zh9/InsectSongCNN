@@ -1,2 +1,0 @@
-  fold1 v3-input ResNet-18: 50 recordings, 1 s on mps
-  fold1 log-mel models: 50 recordings, 236 segments, forward 6 s (26 ms per segment), wall 10 s on mps

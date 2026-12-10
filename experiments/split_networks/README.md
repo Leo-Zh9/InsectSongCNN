@@ -13,7 +13,7 @@ things change at that moment, so the slide alone does not say which one caused i
 The two earlier test runs (ctrl_s0, warm_s0) drop 8 to 10 points exactly at that switch.
 
 The aim is wider than "does temperature training hurt naming": it is whether either job would do better with
-its own network. Plan fixed 8 Dec 2026.
+its own network. Plan fixed before the runs.
 
 ## Runs (fold-1, seed 0, same cache, sampler, 4/4/10 schedule and restarts as v3; lengths fixed in advance)
 
@@ -50,18 +50,13 @@ its own network. Plan fixed 8 Dec 2026.
   temperature network (`temp_s0`).
 - The design is chosen on measured generalisation across all of the above.
 
-## Progress
-- 08 Dec: reproduction check, revised in the open. The 1-point rule assumed bit-exact training; it is
-  not met at stage 1 pass 0 (val naming 37.7% vs v3's 35.6%; train loss 3.7018 vs 3.6961). Cause tested on
-  CPU, 3 batches on the real cache: v3's trainer (e682f41) and today's give identical losses to 15 digits (same
-  data, draws and computation), yet today's trainer run twice differs from itself by as much as it differs from
-  the old one (weights after 3 batches, max relative difference 0.20 vs 0.05). So the gap is run-to-run
-  floating-point non-determinism, not code drift, and the run continues. The pass-0 gap (2.1 points) is the
-  first measure of run-to-run spread; passes 1-3 are reported against v3's as they land. The verdict's 2-point
-  naming margin stands.
-- 08 Dec: naming-only run trained (18 passes); per-pass val naming: 0.377, 0.501, 0.568, 0.565, 0.589, 0.584, 0.617, 0.632, 0.611, 0.617, 0.631, 0.640, 0.649, 0.651, 0.659, 0.657, 0.654, 0.655
-- 08 Dec: frozen listener fitted: train temperature L1 3.56 -> 1.25 C over 3000 steps
-- 08 Dec: scored once: naming top-1 naming minus v3 +0.106 [0.048, 0.124]; recordist-balanced error frozen minus v3 +1.11 [0.486, 1.847] C; full numbers in scores.json
+## Run notes
+
+Reproduction check: the 1-point rule assumed bit-exact training and is not met at stage 1 pass 0 (val naming
+37.7% vs v3's 35.6%; train loss 3.7018 vs 3.6961). v3's trainer (e682f41) and the current one give identical
+losses to 15 digits on 3 batches, yet the current trainer run twice differs from itself as much as from the old
+one (max relative weight difference 0.20 vs 0.05): run-to-run floating-point non-determinism, not code drift.
+The 2-point naming margin stands.
 
 ## Results (one paired read of fold-1 val, 794 recordings, 59 recordists, final pass)
 
@@ -90,8 +85,7 @@ matched within noise through the naming stage, then split as soon as v3 started 
 The readout fitted the train recordings to 1.25 °C but did worse than the species-mean baseline on val
 (3.73): the naming network fits its own train recordings far better than new ones (train naming 99.7%), so a
 readout fitted on its train features learns those recordings, not temperature. With true species fed in it is
-worse still, because each species' fitted slope is applied at full strength. (Corrected wording: an earlier
-version said the features are memorised; the gap shows overfitting, and what is stored was not measured.)
+worse still, because each species' fitted slope is applied at full strength.
 
 ### What the pre-set tree says
 
@@ -100,13 +94,11 @@ version said the features are memorised; the gap shows overfitting, and what is 
   combined at scoring with naming-only's species probabilities.
 - Not concluded: a frozen readout fitted on held-out recordings (ones the network did not train on) was not
   tested.
-- 08 Dec: temperature-only run trained (18 passes); per-pass val error through its own untrained naming head (not meaningful, monitoring only), C: 3.79, 3.71, 3.81, 3.96, 3.95, 4.02, 4.12, 4.20, 4.22, 4.16, 4.27, 4.24, 4.22, 4.16, 4.13, 4.11, 4.11, 4.09
-- 08 Dec: scored once with temp: recordist-balanced error naming+temp minus v3 +0.34 [-0.018, 0.78] C; temp_true minus v3_true +0.14 [-0.181, 0.445] C; full numbers in scores_with_temp.json
 
 ### Temperature: the dedicated temperature network is worse (shared training helps temperature)
 
 One paired read with the temperature-only network (`temp_s0`) added; naming+temp = naming-only's species
-probabilities with temp's readout.
+probabilities with temp's readout (`scores_with_temp.json`).
 
 | Error, °C (lower is better) | v3 | naming+temp | temp, true species | v3, true species |
 |---|---|---|---|---|
@@ -123,9 +115,9 @@ probabilities with temp's readout.
 The temperature-only network did not overfit more: it fits its own train recordings worse than v3 (final
 train error with the true species 1.29 °C vs v3's 0.88) and reads new recordings worse too. Learning to name the
 species gives the shared features structure that temperature reading then uses; without it, the network learns
-weaker features for temperature, not just looser ones. (This corrects an earlier version of this paragraph.)
+weaker features for temperature, not just looser ones.
 
-## Consolidated answer (8 Dec 2026)
+## Consolidated answer
 
 The interference runs one way:
 - **Naming is hurt by temperature training**: +10.6 points top-1 when the temperature loss is removed.
@@ -135,22 +127,20 @@ The interference runs one way:
 So neither "fully shared" (v3) nor "fully independent" wins both jobs. Best measured system: species from a
 naming-only network (65.2%), temperature from the shared network v3 (3.38 °C / 3.06 recordist-balanced).
 
-Recommended next design, to be planned and fixed before any run:
+What followed:
 1. Naming network: naming-only training on v3's data plus ECOSoundSet. Two naming gains are on record:
    +10.6 points on fold-1 val from separation, and +9.2 points on ECO-test from adding ECOSoundSet to a
-   fine-tune of v3 (+1.5, range -1.3 to +6.0, on fold-1 val). Whether they add up was not tested. (Corrected:
-   an earlier version called the two independent.) The combined run is `experiments/species_specialist/`:
-   70.4% on fold-1 val, +5.2 over naming-only, with more steps per pass and a combined prior bundled in.
-2. Temperature: keep v3-style shared training (naming as a helper task), optionally with the naming loss
-   weighted so it helps temperature without the temperature loss dragging naming down.
-3. Not yet tested: a partly shared network (shared early layers, separate later ones); seed-to-seed spread
-   (one seed per arm here); a frozen readout fitted on held-out recordings; the draw switch and learning-rate
-   restart on their own.
+   fine-tune of v3 (+1.5, range -1.3 to +6.0, on fold-1 val). The combined run is
+   `experiments/species_specialist/`: 70.4% on fold-1 val, +5.2 over naming-only, with more steps per pass and a
+   combined prior bundled in. Its recipe on expanded data is xd_N1 (`experiments/expand_data/`).
+2. Temperature: v3-style shared training (naming as a helper task) stays.
+3. Not tested: a partly shared network (shared early layers, separate later ones); a frozen readout fitted on
+   held-out recordings; the draw switch and learning-rate restart on their own.
 
-## Checkpoint combinations (8 Dec 2026, inference only)
+## Checkpoint combinations (inference only)
 
-Next, before any new design: see how the existing networks
-cooperate without changing a weight. One paired read of fold-1 val (`scores_combos.json`, `logs/4_combos.log`).
+How the existing networks cooperate without changing a weight. One paired read of fold-1 val
+(`scores_combos.json`, `logs/4_combos.log`).
 "X+Y" = species probabilities of X fed into Y's own temperature reader (Y's features, readings and slopes). The
 ECOSoundSet run is loaded as `model/score_eco.py` loads it (`score_split.load_run`). Check before reading: every
 run reproduced its earlier score (v3 54.7% / 3.38 C, naming-only 65.2%, ECOSoundSet 57.2% / 3.42 C). Pre-set
@@ -180,12 +170,11 @@ What it says:
   A candidate reason is that v3's reader is tuned to its own probability distribution. What was shown: better
   species probabilities fed into v3's existing reader did not help (+0.31 C [+0.01, +0.67] recordist-balanced).
   A reader trained on those probabilities was not tested, so this does not show that naming accuracy cannot
-  limit temperature. (Corrected 9 Dec 2026: an earlier version said naming accuracy is not what limits
-  temperature.)
+  limit temperature.
 - **ECOSoundSet did not improve the temperature features**: its reader and v3's give the same error with the same
   species guesses.
 - Design consequence: a separate species specialist gives better species names, but its probabilities should not
   simply be swapped into an existing temperature reader. The temperature side keeps its own species
   probabilities (or is trained with the ones it will receive).
-- Calibration, first look (recorded by the same read): expected calibration error 0.051 (v3), 0.060
+- Calibration (same read): expected calibration error 0.051 (v3), 0.060
   (naming-only), 0.055 (ECOSoundSet); all three are reasonably calibrated at the top choice.

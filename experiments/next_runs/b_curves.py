@@ -8,11 +8,9 @@ for run in ['xd_N1', 'xd_N1b', 'xd_C1']:
         z = load_pass(run, i); m = metrics(probs(z), z)
         print(f"  p{i:02d} st{h['stage']} lr {h['lr_last']:.1e} train {100*h['train_top1']:.1f} loss {h['loss']:.3f} | {m['pooled']:.1f} {m['species']:.1f} {m['recordist']:.1f} {m['top5']:.1f}")
 H = [json.loads(l) for l in open(RUNS/'species_s0'/'history.jsonl')]
-print('species_s0 (trainer read, no prior): ', [round(100*h['val_top1'], 1) for h in H], 'train', [round(100*h['train_top1'], 1) for h in H])
-try:
-    H = [json.loads(l) for l in open(RUNS/'xd_N1c'/'history.jsonl')]
-    print('xd_N1c so far (trainer read, no prior):', [round(100*h['val_top1'], 1) for h in H])
-except Exception as e: print(e)
+print('species_s0 train', [round(100*h['train_top1'], 1) for h in H])
+H = [json.loads(l) for l in open(RUNS/'xd_N1c'/'history.jsonl')]
+print('xd_N1c passes 0 to 2 (trainer read, no prior):', [round(100*h['val_top1'], 1) for h in H[:3]])
 print('\n== pass averaging inside one run (probabilities of the last k passes, with prior) vs final pass')
 z17 = load_pass('xd_N1'); bi = boot_idx(z17['person'])
 for run in ['xd_N1', 'xd_N1b', 'xd_C1']:

@@ -28,3 +28,13 @@ experiments/next_runs/*.pkl
 experiments/next_runs/B/*.npz
 experiments/next_runs/B/*.pkl
 experiments/expand_data/dev_scores3.npz
+
+# survey and tier outputs that print recordist names: kept local
+experiments/sourcing/logs/one_person_groups.txt
+experiments/temp_labels/tier_examples.md
+
+# third-seed reads: score_split logs print recordist names; dev predictions hold observer unit keys
+experiments/expand_data/logs/screen_N1c.log
+experiments/expand_data/dev_scores6.npz
+experiments/expand_data/logs/dev_scores6.log
+experiments/ensembles/pair_results3.log

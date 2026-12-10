@@ -1,7 +1,7 @@
 # Training method: which way of training gives the most accurate networks
 
-The plan, with every rule fixed before the first run, is PLAN.md (v2 with the amendments and the
-final safeguards at its end; those override anything earlier in it). Fixed 8 Dec 2026.
+The plan, with every rule fixed before the first run, is PLAN.md (amendments and final safeguards at its end
+override anything earlier in it).
 
 - Goal: accuracy on new recordists. Species network: species-balanced top-1. Temperature network:
   recordist-balanced error.
@@ -34,15 +34,15 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
 - On CPU the val read also consumes that random state, so a run with val reads has different dropout noise from
   a `--no-val` run (species_s0) even with identical batches. Batches, schedule and draws are unaffected.
 
-## Progress
+## Runs and reads
 
-- **Learning-rate range test (8 Dec): no answer.** 500 batches with the learning rate ramped 0.01x to 100x
+- **Learning-rate range test: no answer.** 500 batches with the learning rate ramped 0.01x to 100x
   of the current (1e-5 to 1e-1 for the non-ResNet group). The smoothed loss stayed at chance level (about 5.4,
   the log of the number of species) the whole way and only drifted up to 1.09x its minimum at the top: the network
   learns too little in 500 batches from its start for a rise to show, so no edge was found. The rule for the
-  learning-rate arm needs an edge, so it is not triggered by this. A longer test (about 3,000 batches)
-  is queued after the screening chain, since the learning-rate arm comes after confirmations anyway.
-- **T0 (current recipe, seed 1): done (8 Dec).**
+  learning-rate arm needs an edge, so it is not triggered by this. A longer test (3,000 batches) followed the
+  screening runs (below).
+- **T0 (current recipe, seed 1): done.**
 - **Temperature seed gap (T0 against v3_s0, same recipe, seeds 1 and 0), final passes, scored on
   the CPU, `seed_gap_temp.json`:**
 
@@ -63,7 +63,7 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
 - **T0 pass selection (`select_T0.json`):** in the cross-check over 200 recordist splits, keeping the final
   pass beat both picking the best pass in hindsight (0.18 °C worse) and simulated early stopping
   (0.06 °C worse). For this recipe the final pass is the right pick.
-- **T1 (stage 2 dropped, passes 4,0,10, seed 1): done (9 Dec).**
+- **T1 (stage 2 dropped, passes 4,0,10, seed 1): done.**
 - **T1 screening read against T0, final passes, CPU (`screen_T1.json`, `select_T1.json`):**
 
   | | T0 | T1 | T1 minus T0 (range) |
@@ -75,10 +75,10 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   T1 is not better on temperature (a gain of -0.007 °C, short of the 0.05 °C needed to enter confirmation), so it
   does not go to confirmation. Pass selection again favoured the
   final pass (picking the best pass in hindsight was 0.10 °C worse, early stopping 0.07 °C worse in the cross-check).
-- **T3's parent is T0's recipe (the current one)**, since T1 was not better. T3 is `--seed 1 --temp-w 0.5`. It runs after T4,
-  followed by the longer learning-rate range test (3,000 batches).
-- **T5 (adaptive learning rate on T1's recipe, seed 1): done (9 Dec).** In the final stage the learning rate held at
-  its peak; the half-A rule cut it 0.3x after pass 7 of 10 and again after pass 9 (both cuts used).
+- **T3's parent is T0's recipe (the current one)**, since T1 was not better. T3 is `--seed 1 --temp-w 0.5`. It runs
+  after T4, followed by the longer learning-rate range test (3,000 batches).
+- **T5 (adaptive learning rate on T1's recipe, seed 1): done.** In the final stage the learning rate held at its
+  peak; the half-A rule cut it 0.3x after pass 7 of 10 and again after pass 9 (both cuts used).
 - **T5 screening read, CPU (`screen_T5.json`, `select_T5.json`, `select_T0_halfT5.json`, `select_T1_halfT5.json`).**
   Recordist-balanced MAE:
 
@@ -92,17 +92,16 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   was flat (47.6% against 47.3%). On the main measure, at the final pass, T5 is worse than both T0 and T1, on the
   full val and on the half it never watched. **It does not enter confirmation.**
 
-  Why: holding the learning rate at its peak gave the best single passes of any run so far (3.11 °C at pass 3 of
-  the last stage) but then drifted worse (3.40 °C by the end), and the half-A rule reacted too late to save it.
-  Unlike T0 and T1, T5 gains from stopping: in the 200-split cross-check, simulated early stopping scored 3.257 °C
-  against its final pass's 3.402 °C (better in 82% of splits), and on half B the pass picked on half A scored
-  3.068 °C. Even so, T5 with stopping (3.257 °C) only ties T0's final pass (3.264 °C), a gain of 0.007 °C, far
-  under the 0.05 °C entry bar and the 0.21 °C seed gap. Half B is small (30 recordists, 160 recordings), so its
-  numbers are points only.
+  Why: holding the learning rate at its peak gave the best single passes of any run in this screen (3.11 °C at pass 3 of
+  the last stage) but then drifted worse (3.40 °C by the end), and the half-A rule reacted too late to save it. Unlike
+  T0 and T1, T5 gains from stopping: in the 200-split cross-check, simulated early stopping scored 3.257 °C against its
+  final pass's 3.402 °C (better in 82% of splits), and on half B the pass picked on half A scored 3.068 °C. Even so, T5
+  with stopping (3.257 °C) only ties T0's final pass (3.264 °C), a gain of 0.007 °C, far under the 0.05 °C entry bar and
+  the 0.21 °C seed gap. Half B is small (30 recordists, 160 recordings), so its numbers are points only.
 
   A faster-reacting variant (cut on the first flat pass, or cut deeper) might keep the early gain. It is not in the
   plan, so it is listed here as an open question and not run.
-- **S1 (one continuous cosine, species network, seed 0): done (9 Dec).**
+- **S1 (one continuous cosine, species network, seed 0): done.**
 - **S1 screening read against species_s0, final passes, CPU (`screen_S1.json`, `select_S1.json`):**
 
   | | species_s0 | S1 | S1 minus species_s0 (range) |
@@ -126,7 +125,7 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   the 3-pass mean still rose 1.4 points over the last 3 passes. The last three single passes are flat (71.5% each),
   so that rise is the mean catching up, not new gain. **The slot goes to S2 (reduce-on-plateau for naming)**, the
   trigger that fired first. Conditionals run only after confirmations.
-- **S3 (species-tempered draws in every pass, on S1's schedule, seed 0): done (9 Dec).**
+- **S3 (species-tempered draws in every pass, on S1's schedule, seed 0): done.**
 - **S3 screening read against species_s0, final passes, CPU (`screen_S3.json`, `select_S3.json`):**
 
   | | species_s0 | S1 | S3 | S3 minus species_s0 (range) |
@@ -142,8 +141,8 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
 
   Pass selection: in the 200-split cross-check, simulated early stopping was 1.2 points of recordist-balanced
   top-1 worse than the final pass (better in 41% of splits), and the best pass in hindsight 0.7 worse. Across the
-  two species runs so far, stopping gained +1.5 (S1) and -1.2 (S3).
-- **T4 (joint from the start, passes 0,0,8, seed 1): done (9 Dec).**
+  two species runs, stopping gained +1.5 (S1) and -1.2 (S3).
+- **T4 (joint from the start, passes 0,0,8, seed 1): done.**
 - **T4 screening read against T0, final passes, CPU (`screen_T4.json`, `select_T4.json`):**
 
   | | T0 | T4 | T4 minus T0 (range) |
@@ -162,7 +161,7 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   follows the naming. Fed the true species, T4's temperature readout is 0.24 °C better than T0's (range includes
   zero), and its within-species slope is a little steeper. So the joint-from-start network may learn the
   temperature mapping as well or better, while losing on naming, which the temperature prediction goes through.
-- **T3 (temperature loss at half weight, T0's recipe, seed 1): done (9 Dec).**
+- **T3 (temperature loss at half weight, T0's recipe, seed 1): done.**
 - **T3 screening read against T0, final passes, CPU (`screen_T3.json`, `select_T3.json`):**
 
   | | T0 | T3 | T3 minus T0 (range) |
@@ -181,7 +180,7 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   species-balanced, range excluding zero, one seed). That fits the diagnostics' read that the temperature loss
   pushes hard on the shared layers. The deployed naming comes from the separate species network, so this does not
   change it.
-- **Longer learning-rate range test (3,000 batches, species network): done (9 Dec, `lr_range_long.json`).** The
+- **Longer learning-rate range test (3,000 batches, species network): done (`lr_range_long.json`).** The
   edge (smoothed train loss 1.5 times its running minimum) is at 62.5 times the current rates (the rest 6.3e-2, the
   ResNet 6.3e-3); the current rate is 1.6% of the edge. That is below a twentieth, so **the learning-rate arm's
   trigger fires:** S1 at about a tenth of the edge (`--lr-scale 6.25`, both groups, 10x ratio kept).
@@ -201,17 +200,16 @@ Run folders: data/.cache/flagship/tm_<job>. Run log: ledger.tsv.
   at least 0.05 °C). Stopping helps the runs that overfit late in the final stage (T5 held its learning rate high;
   T3 weighted temperature less) and costs the rest. Species: one gain, one loss, mean +0.15 points, **not
   adopted**. Both networks keep final-pass weights.
-- **Screening result so far:** no candidate (T1, T5, T4, T3, S1, S3) reaches the entry bar, so no confirmation pair
-  is triggered. The current recipe stays for both networks.
-- **Investigation concluded (9 Dec).** The screening result stands: no candidate reached the entry bar, no
-  confirmation pair was run, and the current recipe is kept for both networks (species_s0 for naming, v3_s0 for
-  temperature). Every screening range on the main measure includes zero, so the alternatives are inconclusive, not shown worse: the
-  current recipe is kept because nothing beat it. Three planned or triggered runs were **not run** and are
+- **Outcome.** No candidate (T1, T5, T4, T3, S1, S3) reached the entry bar, no confirmation pair was run, and the
+  current recipe is kept for both networks (species_s0's recipe for naming, v3_s0's for temperature; the naming
+  network of record is now xd_N1, the same recipe on expanded data, notes/DECISIONS.md D40). Every screening range
+  on the main measure includes zero, so the alternatives are inconclusive, not shown worse: the current recipe is
+  kept because nothing beat it. Three planned or triggered runs were **not run** and are
   recorded as untested, not rejected:
   - S2 (reduce-on-plateau for naming). The conditional slot note in the S1 entry stays as written; S2 is not run.
   - The learning-rate arm (S1 at 6.25 times the current rate). Its trigger fired, but the range test behind it
     measures training stability, not generalisation.
   - S4 (dropout 0.2, weight decay 0.05).
 
-  The species seed gap was to come from the confirmation pair, so it was not measured. Status of every question:
-  `notes/RESEARCH_QUESTIONS.md`.
+  The species seed gap was later measured as C1 minus species_s0 (`experiments/expand_data/seed_gap_naming.json`).
+  Status of every question: `notes/RESEARCH_QUESTIONS.md`.

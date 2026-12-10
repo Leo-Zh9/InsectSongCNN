@@ -1,8 +1,0 @@
-one person: ['Olivier SWIFT', 'Olivier SWIFT, Fabrice LACOMBRADE', 'Olivier SWIFT, Hélène CARTAUD']
-one person: ['Karol Walach', 'Karol Wałach']
-one person: ['Antonio Canepa Oneto', 'Antonio Canepa Oneto, Marta Granadina', 'Elia Pérez, Manuel Cernadas', 'Manuel Cernadas, Elia Pérez, Toño Canepa', 'Marta Granadina']
-one person: ['Clement Bruneau', 'Clément Bruneau']
-one person: ['Matthew', 'Matthew Calleja']
-one person: ['Cécile MALIGE', 'Cécile MALIGE, Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra', 'Rocío Ríos, Julia Guerra, Cecile Malige']
-leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
-{"groups": 15812, "recordings": 7594, "first": {"step": 0, "loss": 5.333404064178467, "temp_l1": 3.555602788925171}, "last": {"step": 3000, "loss": 1.9921127557754517, "temp_l1": 1.2517006397247314}}

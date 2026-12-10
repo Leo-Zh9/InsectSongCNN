@@ -5,7 +5,7 @@
   "c1": "data/.cache/flagship/xd_C1",
   "n1b": "data/.cache/flagship/xd_N1b"
  },
- "dev_cache": "/Users/leozhang/chirp-thermometer/data/.cache/expand/inat/v3",
+ "dev_cache": "data/.cache/expand/inat/v3",
  "preds": "experiments/expand_data/dev_scores.npz",
  "fingerprints": {
   "inat_meta_sha": "2adfe63c9628085164d6c8f2acc42f7d251d6b99f5b944948dd6db22936279e0",

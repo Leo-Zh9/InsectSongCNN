@@ -5,7 +5,7 @@ whole leak groups are left out of every scored test list (data/pilot/excluded.cs
 Run from the repo root, in this order:
 
     uv run python data/pilot.py sample                 # pick the 200 recordings
-    (prepare_data.py on data/pilot/ids.txt, see PLAN_5_7.md 5.2)
+    (prepare_data.py on data/pilot/ids.txt)
     uv run --with matplotlib python data/pilot.py label   # song-label images
     uv run python data/pilot.py rule                   # fit the song rule to the labels
     uv run python data/pilot.py rates                  # pulse rates
@@ -138,7 +138,7 @@ def wquantile(values, weights, q):
     return float(v[np.searchsorted(cw, q)])
 
 
-# ---------- 5.1 sample ----------
+# ---------- sample ----------
 
 def sample(args):
     rows = load()
@@ -178,7 +178,7 @@ def sample(args):
           f"{len(excluded)} recordings leave every test list")
 
 
-# ---------- 5.3 label ----------
+# ---------- label ----------
 
 def draw_window(ax, spec_db, title, vmin=-100, vmax=0):
     ax.imshow(spec_db, origin="lower", aspect="auto", cmap="magma", vmin=vmin, vmax=vmax,
@@ -225,7 +225,7 @@ def label(args):
         start = int(r["start_s"])
         table.append({"item": n, "clip_id": r["clip_id"], "recording_id": r["recording_id"],
                       "family": r["family"], "spread_pct": q, "start": f"{start // 60}:{start % 60:02d}",
-                      "agent": "", "above15": "", "leo": "", "final": ""})
+                      "read1": "", "above15": "", "final": ""})
     with open(PILOT / "labels.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0]))
         w.writeheader()
@@ -243,7 +243,7 @@ def final_labels(recs):
     return out
 
 
-# ---------- 5.4 rule ----------
+# ---------- rule ----------
 
 def excess_p99(spec_db, bg_db, band):
     """R3 statistic: per frame, the loudest bin above 2 kHz relative to the recording's
@@ -338,7 +338,7 @@ def song_windows(wh, recs):
     return [c for c, p in zip(rows, predict(rows, r["rule"], r["theta_db"])) if p]
 
 
-# ---------- 5.5 rates ----------
+# ---------- rates ----------
 
 LAG_MIN, LAG_MAX = int(0.002 * pd.ENV_SR), int(0.5 * pd.ENV_SR)
 
@@ -368,7 +368,7 @@ def pulse_rate(env):
 
 
 def global_peak_rate(env):
-    """5.6 (b): the largest autocorrelation peak between 2 and 300 Hz."""
+    """Rule (b): the largest autocorrelation peak between 2 and 300 Hz."""
     ac = autocorr(env)
     pk = local_peaks(ac, int(pd.ENV_SR / 300), LAG_MAX + 1)
     return float(pd.ENV_SR / pk[np.argmax(ac[pk])]) if len(pk) else None
@@ -402,7 +402,7 @@ def rates(args):
     print(json.dumps({k: v for k, v in res.items() if k != "per_recording"}, indent=1))
 
 
-# ---------- 5.6 check ----------
+# ---------- check ----------
 
 def band_trace(spec_db, freq_hz, wh):
     """dB level of the 1 kHz band around freq_hz over time."""
@@ -493,7 +493,7 @@ def check(args):
         print(r)
 
 
-# ---------- 5.8 bg ----------
+# ---------- bg ----------
 
 def bg(args):
     recs = records()
@@ -538,7 +538,7 @@ def bg(args):
     print("choice:", pick)
 
 
-# ---------- 5.9 native ----------
+# ---------- native ----------
 
 def decode_native(url):
     cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-rw_timeout", str(pd.NET_TIMEOUT_S * 1_000_000),
@@ -631,7 +631,7 @@ def native_summary(recs, wts):
             "errors": [k for k, v in res.items() if "error" in v], "overrides": overrides}
 
 
-# ---------- 5.10 time ----------
+# ---------- time ----------
 
 class WindowSet:
     """Song windows as (1, F, T) float32, background subtracted and standardised."""

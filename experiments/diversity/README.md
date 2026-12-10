@@ -153,8 +153,8 @@ over 5 / 10 times" are means over 200 simulated passes; chance alone gives 87 ov
 | ECO-train | 768 | 307 (38) | 18 of 36 (4.35) | 640 (83%) | 10 (3.49) |
 | both | 8,840 | 2,096 (98) | 31 (3.16) | 2,892 (33%) | 19 (1.69) |
 
-- Fold-1's pool is two recordists: Baudewijn Odé 3,720 windows and S. Ingrisch 3,179, 85% together. Its largest
-  train recordist (3,137 recordings) supplies 475 windows.
+- Fold-1's pool is two recordists: the 2nd-largest train recordist 3,720 windows and the 3rd-largest 3,179, 85%
+  together. Its largest train recordist (3,137 recordings) supplies 475 windows.
 - 44.1 and 48 kHz are present by count but not by recordist: 2,195 of fold-1's 2,252 low-rate windows are one
   recordist's. ECO-train adds 640 low-rate windows from 10 recordists.
 - By native rate, both sets: 44.1 kHz 2,437, 48 kHz 455, 96 kHz 4,272, 192 kHz 911, 384 kHz 539, others 226.

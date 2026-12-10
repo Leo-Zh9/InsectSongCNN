@@ -15,9 +15,9 @@
    0.001
   ],
   "wd": 0.0001,
-  "pretrained": "/Users/leozhang/chirp-thermometer/data/.cache/pretrained/resnet18-f37072fd.pth",
-  "cache": "/Users/leozhang/chirp-thermometer/data/.cache/v3",
-  "eco_cache": "/Users/leozhang/chirp-thermometer/data/.cache/eco/v3",
+  "pretrained": "data/.cache/pretrained/resnet18-f37072fd.pth",
+  "cache": "data/.cache/v3",
+  "eco_cache": "data/.cache/eco/v3",
   "device": "mps"
  },
  "steps": 500,
