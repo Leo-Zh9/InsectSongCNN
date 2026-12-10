@@ -1,34 +1,68 @@
-# Insect song AI: species and temperature
+# Insect Song CNN
 
-**Deep learning that listens to a cricket, katydid or grasshopper and predicts two things: which species is
-singing, and how warm the air is.**
+**This project trains a CNN that listens to recordings of crickets, katydids and grasshoppers and predicts two
+things: which species is singing, and the air temperature around it.**
 
-Insects like crickets chirp faster when it's warm, a pattern first written down as Dolbear's law in 1897. This
-project trains ResNet-18 networks on 13,594 xeno-canto recordings of 207 Orthoptera species whose recordists
-logged the air temperature. Every network is tested only on recordists it has never heard. Temperature
-predictions are compared against a chirp-rate formula and against a control for place, date and time of day.
+Many of these insects chirp faster when it's warm, a pattern first written down as Dolbear's law in 1897. The CNN
+is a ResNet-18 that reads spectrograms, with an added rhythm branch that measures pulse and chirp timing. Every
+result below is on recordists the network never heard during training, which is a harder test than holding out
+random files.
 
-## At a glance
+## Summary
 
-- **Species:** a naming network identifies 91 species from unseen recordists with 73.2% top-1
-  accuracy (63.6% species-balanced), up from 54.7% when one network did both jobs.
-- **Temperature:** the network ties the chirp-rate formula on mean error (3.38 °C vs 3.35 °C), but it tracks
-  temperature changes *within* a species about twice as well (slope 0.23 vs 0.10), and that signal survives
-  removing place, date and hour (partial correlation 0.30 vs 0.10).
-- **What didn't help temperature:** synthetic warming, stronger regularisation, feeding in better species
-  predictions, and museum recordings with thermometer labels.
-- **Status:** validation results on one split. The test sets are still locked and haven't been read.
+- **Species:** the naming CNN identifies 91 species from unseen recordists with 73.2% top-1 accuracy (63.6%
+  species-balanced, 87.9% top-5). The first CNN, trained from scratch, managed 19.5%.
+- **Temperature:** the CNN ties a chirp-rate formula on mean error (3.38 °C vs 3.35 °C), but it tracks temperature
+  changes *within* a species about twice as well (slope 0.23 vs 0.10), and that holds after removing place, date
+  and hour (partial correlation 0.30 vs 0.10).
+- **Compared with published models:** the closest public benchmark, InsectSet459, reports 72.2% top-1 on 459
+  species with files split at random. I found no published ML model for temperature from insect song.
+- **Status:** validation results on one split. The test sets are still locked.
+
+## Data
+
+All audio is public. Recordings are tested only on recordists who aren't in training.
+
+| Source | What it adds | Recordings used | Used for |
+|---|---|---|---|
+| [xeno-canto](https://xeno-canto.org) (via GBIF) | Recordings where the recordist logged the air temperature | 13,594 eligible, 207 species | Temperature and naming |
+| [ECOSoundSet](https://doi.org/10.5281/zenodo.18636037) | Finely annotated European recordings, new recordists | 2,913 training | Naming |
+| [iNaturalist](https://www.inaturalist.org) (via GBIF) | Phone recordings by many observers | 4,454 training, 452 held out | Naming |
+| [BioAcoustica](https://bio.acousti.ca) | Mostly Natural History Museum, London tapes | 981 training | Naming |
+| xeno-canto, unused rows | Rows outside the original split | 1,634 training | Naming |
+
+The current naming CNN trains on 17,576 recordings. Licences and citations are under
+[Data and licences](#data-and-licences).
 
 ## Results
 
 All numbers are on fold-1 validation: 794 recordings of 91 species from 59 recordists, none of them seen in
 training. Ranges are 95% intervals from a bootstrap over recordists.
 
+### Before and after
+
+The first network was a small 4-layer CNN trained from scratch (`model/cnn.py`, model A). The current networks
+are a ResNet-18 that starts from ImageNet image weights (not audio), plus a rhythm branch and a small transformer
+over windows (`model/flagship.py`). Nothing was pretrained on audio.
+
+| | First CNN (from scratch) | Current CNN |
+|---|---|---|
+| **Naming** top-1 | 19.5% | **73.2%** |
+| Naming, species-balanced top-1 | 13-14% | **63.6%** |
+| Naming top-5 | 41% | **87.9%** |
+| **Temperature** mean error | 3.62 °C | **3.38 °C** |
+| Temperature error, each recordist weighted equally | 3.67 °C | **3.06 °C** |
+| Within-species slope (1 would be perfect) | 0.09 | **0.23** |
+| Correlation after removing place, date and hour | 0.11 | **0.30** |
+
+The naming column is the current naming CNN (xd_N1); the temperature rows are the temperature CNN (v3_s0). Details
+of the first-to-current comparison: `notes/FLAGSHIP_V3_RESULTS.md`.
+
 ### Temperature
 
-The temperature network is a single network that names the species and reads temperature through that species.
+The temperature CNN names the species first and reads temperature through it.
 
-| | Chirp-rate formula | Network |
+| | Chirp-rate formula | CNN |
 |---|---|---|
 | Mean error | 3.35 °C | 3.38 °C [2.96, 3.58] |
 | Mean error, each recordist weighted equally | 3.48 °C | 3.06 °C [2.50, 3.70] |
@@ -110,6 +144,47 @@ was dropped.
 More detail: `notes/FLAGSHIP_V3_RESULTS.md`, `notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`.
 Every research question with its status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and their
 trade-offs: `notes/DECISIONS.md`.
+
+## How this compares with published models
+
+These numbers are **not like-for-like**: each study uses a different species list, data and split. The biggest
+difference is the split. Published benchmarks hold out random files, so the same recordist (same microphone, same
+site, often the same insect) can be in both training and test. Here every test recordist is new, which is harder.
+
+### Species identification
+
+| Model | Who | Species | Test split | Result |
+|---|---|---|---|---|
+| **This project (naming CNN, ResNet-18)** | This repo | 91 in validation | New recordists only | **73.2% top-1**, 63.6% species-balanced |
+| InsectEffNet (EfficientNet CNN) | Faiß, Ghani & Stowell, [InsectSet459](https://arxiv.org/abs/2503.15074), 2025 | 459 Orthoptera and cicadas | Random 60/20/20 by file | 72.2% accuracy |
+| PaSST (audio transformer, AudioSet-pretrained) | Same paper | 459 | Random by file | 69.2% accuracy |
+| CNN with a learnable LEAF front end | Faiß & Stowell, [PLOS Comput Biol](https://doi.org/10.1371/journal.pcbi.1011541), 2023 | 66 (InsectSet66) | By file | 83% accuracy |
+| Same | Same | 47 (InsectSet47) | By file | 86% accuracy |
+| Perch 2.0 (Google DeepMind), linear probe | Reported in [PULSE](https://arxiv.org/abs/2606.13236), 2026 | 19 UK species, field recordings | Held out by site | Macro F1 0.329 (a detection metric, not top-1) |
+| PANNs Cnn14 (AudioSet), frozen | This repo, `experiments/pretrained_probe/` | 91 | New recordists only | 12.7 points below a frozen ImageNet ResNet-18 (species-balanced) |
+
+InsectSet459 is the closest match: it draws on the same sources (xeno-canto, iNaturalist, BioAcoustica) and
+reports top-1 accuracy. It covers five times as many species, which is harder, but splits by file, which is easier.
+BirdNET and Perch include some insects, but I found no published accuracy for them on Orthoptera beyond the probe
+above. ECOSoundSet publishes no baseline model.
+
+### Temperature
+
+I found no published machine-learning model that estimates air temperature from insect song. The standard method is
+a chirp-rate formula per species (Dolbear's law and its successors), which is the baseline used here: 3.35 °C mean
+error against the CNN's 3.38 °C.
+
+### What this project does differently
+
+- **Tests on new recordists only**, so the score can't come from recognising a microphone or a site.
+- **Two tasks in one pipeline:** naming and temperature, with temperature read through the predicted species,
+  because each species has its own chirp-rate rule.
+- **A rhythm branch** that measures pulse and chirp timing at 1 ms steps, since timing is what changes with
+  temperature. Turning it off costs a third of naming accuracy.
+- **Ultrasound:** besides the 44.1 kHz spectrogram, it keeps band traces up to 192 kHz, because many katydids sing
+  above 22 kHz.
+- **Image weights, not audio weights:** a frozen AudioSet model (PANNs Cnn14) gave no head start over ImageNet
+  weights, largely because its input stops at 14 kHz.
 
 ## How it works
 
