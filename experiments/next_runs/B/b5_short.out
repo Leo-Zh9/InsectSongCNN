@@ -1,0 +1,16 @@
+records.csv columns ['recording_id', 'species', 'genus', 'family', 'temperature_c', 'recordist', 'date', 'time', 'year', 'month', 'lat', 'lon', 'country', 'recording_device', 'microphone', 'behavior', 'audio_url', 'audio_format', 'duration_s', 'license', 'remarks', 'time_expanded_suspect', 'weather_service_temp', 'eligible']
+split values Counter({'train': 7766, 'test': 4353, 'val': 856, 'dropped': 619})
+unused non-held wav rows on class species, not in the D16 subset: 5439 ; in the survey pool 2180
+outside the pool: 3259 [('under 4.9 s', 1587), ('4.9 to 6 s', 1540), ('6 s or more, other reason', 117), ('altered', 8), ('no-derivatives', 7)]
+ on thin val species: 1253 [('4.9 to 6 s', 1122), ('under 4.9 s', 99), ('6 s or more, other reason', 27), ('no-derivatives', 5)]
+
+[4.9 to 6 s] rows 1540; recordist keys 7, two largest hold 1493; by a recordist not in training 2
+   thin classes: rows 1206, species >=10: 4, >=20: 2 | thin VAL species: rows 1122 over 13 species, >=10: 2, >=20: 2
+   thin val species with most (rows, expanded train count): [(573, 91), (522, 72), (7, 70), (5, 20), (4, 71), (2, 65), (2, 52), (2, 34), (1, 82), (1, 74), (1, 44), (1, 39)]
+
+[6 s or more, other reason] rows 117; recordist keys 15, two largest hold 58; by a recordist not in training 46
+   thin classes: rows 69, species >=10: 2, >=20: 0 | thin VAL species: rows 27 over 10 species, >=10: 0, >=20: 0
+   thin val species with most (rows, expanded train count): [(7, 34), (5, 85), (4, 65), (3, 90), (3, 37), (1, 94), (1, 91), (1, 76), (1, 72), (1, 52)]
+    temperature_c [('empty', 46), ('19.0', 11), ('26.0', 7), ('27.0', 7), ('24.0', 6)]
+
+train recordings by song windows: [(4, 11194), (2, 2389), (1, 2098), (3, 1895)]

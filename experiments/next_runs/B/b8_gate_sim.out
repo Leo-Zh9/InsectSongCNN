@@ -1,0 +1,31 @@
+G2: true dev effect | rho | P(pass seed-0 gate) | P(dev bar met) | P(adopted, val-neutral arm) | P(dev bar, no gate) | runs spent
+  0.00 | 0.0 | 0.19 | 0.015 | 0.011 | 0.021 | 1.39
+  0.50 | 0.0 | 0.33 | 0.072 | 0.051 | 0.096 | 1.66
+  0.75 | 0.0 | 0.41 | 0.134 | 0.093 | 0.174 | 1.83
+  1.00 | 0.0 | 0.50 | 0.221 | 0.154 | 0.280 | 2.00
+  1.50 | 0.0 | 0.67 | 0.459 | 0.321 | 0.554 | 2.34
+  2.00 | 0.0 | 0.81 | 0.697 | 0.486 | 0.796 | 2.61
+  2.50 | 0.0 | 0.90 | 0.862 | 0.602 | 0.931 | 2.80
+  3.00 | 0.0 | 0.96 | 0.946 | 0.661 | 0.982 | 2.92
+  0.00 | 0.2 | 0.19 | 0.020 | 0.014 | 0.024 | 1.39
+  0.50 | 0.2 | 0.33 | 0.075 | 0.052 | 0.088 | 1.67
+  0.75 | 0.2 | 0.41 | 0.129 | 0.090 | 0.149 | 1.83
+  1.00 | 0.2 | 0.50 | 0.203 | 0.142 | 0.232 | 2.00
+  1.50 | 0.2 | 0.67 | 0.411 | 0.287 | 0.458 | 2.33
+  2.00 | 0.2 | 0.81 | 0.643 | 0.449 | 0.698 | 2.61
+  2.50 | 0.2 | 0.90 | 0.827 | 0.577 | 0.872 | 2.80
+  3.00 | 0.2 | 0.96 | 0.933 | 0.651 | 0.960 | 2.92
+val guard alone (d >= -1.0, three-pair sd 1.93): P(pass) for a true val effect of {-3: 0.15, -2: 0.3, -1: 0.5, 0: 0.7, 1: 0.85}
+val guard at d > 0 instead: {-3: 0.06, -2: 0.15, -1: 0.3, 0: 0.5, 1: 0.7}
+P(at least one adoption | no arm works): two arms 0.027, three arms 0.041
+true effect 0: P(an arm stops at seed 0) 0.81; P(first two both stop, third arm never runs) 0.65
+true effect 0.75: P(an arm stops at seed 0) 0.58; P(first two both stop, third arm never runs) 0.34
+true effect 1.0: P(an arm stops at seed 0) 0.50; P(first two both stop, third arm never runs) 0.25
+
+G1 join rule (not lower in point value on val and on dev; first failure ends; cap 4 members)
+  no true gain, nested sd val 0.7 dev 0.5: P(a member joins) 0.25; members joined, mean 0.33 of 4; P(none) 0.75; P(all four) 0.00; runs trained, mean 1.33
+  no true gain, nested sd val 1.0 dev 0.7: P(a member joins) 0.25; members joined, mean 0.33 of 4; P(none) 0.75; P(all four) 0.00; runs trained, mean 1.33
+  true +0.25 a member, nested sd val 0.7 dev 0.5: P(a member joins) 0.38; members joined, mean 0.60 of 4; P(none) 0.62; P(all four) 0.02; runs trained, mean 1.58
+  true +0.25 a member, nested sd val 1.0 dev 0.7: P(a member joins) 0.34; members joined, mean 0.51 of 4; P(none) 0.66; P(all four) 0.01; runs trained, mean 1.50
+  true +0.5 a member, nested sd val 0.7 dev 0.5: P(a member joins) 0.53; members joined, mean 1.03 of 4; P(none) 0.47; P(all four) 0.08; runs trained, mean 1.95
+  true +0.5 a member, nested sd val 1.0 dev 0.7: P(a member joins) 0.44; members joined, mean 0.76 of 4; P(none) 0.56; P(all four) 0.04; runs trained, mean 1.72

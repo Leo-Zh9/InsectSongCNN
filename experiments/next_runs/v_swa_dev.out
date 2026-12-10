@@ -1,0 +1,6 @@
+dev W5 minus final, mean of two runs, unit-balanced: -0.1 [-0.9,+0.8]
+dev W5 minus final, mean of two runs, species-balanced: -0.8 [-2.8,+0.9]
+dev two-seed average of W5: 87.2 against 87.5 unit-balanced: -0.4 [-1.0,+0.4]; lossless files pooled 81.6 against 80.9
+dev W10 minus final, mean of two runs, unit-balanced: +1.0 [-0.1,+2.1]
+dev W10 minus final, mean of two runs, species-balanced: -0.5 [-2.2,+2.2]
+dev two-seed average of W10: 88.5 against 87.5 unit-balanced: +1.0 [-0.2,+1.8]; lossless files pooled 82.3 against 80.9

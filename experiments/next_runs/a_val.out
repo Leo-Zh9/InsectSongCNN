@@ -1,0 +1,78 @@
+species_s0 {'pooled': np.float64(70.4), 'species': 60.7, 'recordist': 70.5, 'top5': np.float64(84.3)} noprior {'pooled': np.float64(67.1), 'species': 58.3, 'recordist': 64.8, 'top5': np.float64(75.4)}
+xd_C1 {'pooled': np.float64(69.9), 'species': 60.4, 'recordist': 72.0, 'top5': np.float64(86.0)} noprior {'pooled': np.float64(68.3), 'species': 59.5, 'recordist': 66.1, 'top5': np.float64(77.0)}
+xd_N1 {'pooled': np.float64(73.2), 'species': 63.6, 'recordist': 78.8, 'top5': np.float64(87.9)} noprior {'pooled': np.float64(71.2), 'species': 61.2, 'recordist': 67.3, 'top5': np.float64(82.9)}
+xd_N1b {'pooled': np.float64(73.6), 'species': 64.6, 'recordist': 74.8, 'top5': np.float64(88.3)} noprior {'pooled': np.float64(71.5), 'species': 64.5, 'recordist': 70.2, 'top5': np.float64(83.0)}
+
+== val shape
+species 91 recs 794 one-rec species 22 species<=2 34
+Poveda recs 443 acc 0.734 others 0.729 Poveda species 36
+
+== species acc by expanded train count (species-balanced, mean of N1 and N1b too)
+bin | n_species | n_val_recs | N1 sp-bal top1 | N1b | ctrl mean(s0,C1) | N1 top5 sp-bal | median train units | share of sp-bal error mass
+0-20 | 5 | 44 | 27.9 | 25.3 | 40.1 | 76.7 | 3 | 11%
+20-50 | 13 | 80 | 53.5 | 50.4 | 38.4 | 66.9 | 5 | 18%
+50-100 | 28 | 203 | 60.4 | 55.4 | 55.0 | 76.4 | 11 | 33%
+100-200 | 20 | 158 | 61.8 | 72.5 | 68.3 | 86.1 | 18 | 23%
+200-1000000 | 25 | 309 | 80.9 | 84.0 | 76.1 | 87.7 | 72 | 14%
+
+== by number of val recordings of the species
+val n 1-2: species 22, N1 sp-bal 45.5, N1b 45.5, median train count 83
+val n 2-4: species 17, N1 sp-bal 63.7, N1b 66.7, median train count 111
+val n 4-10: species 20, N1 sp-bal 62.8, N1b 65.1, median train count 98
+val n 10-1000: species 32, N1 sp-bal 76.4, N1b 76.5, median train count 133
+
+== pooled vs species-balanced: where the gap is
+  Oecanthus pellucens: val n 37, acc 86, train 348
+  Platycleis intermedia: val n 34, acc 76, train 126
+  Tettigonia viridissima: val n 31, acc 94, train 487
+  Gryllus bimaculatus: val n 30, acc 73, train 348
+  Euchorthippus elegantulus: val n 29, acc 79, train 76
+  Eugryllodes escalerae: val n 28, acc 7, train 52
+  Svercus palmetorum: val n 27, acc 93, train 130
+  Dociostaurus jagoi: val n 27, acc 67, train 16
+  Polionemobius taprobanense: val n 26, acc 62, train 21
+  Chorthippus vagans: val n 25, acc 96, train 220
+zero-acc species: 16 of 91 ; their val recs 23 ; with train<50: 6
+perfect species: 24
+zero in both N1 and N1b: 12
+
+== errors of N1
+errors 213 of 794; within genus 23%; within family 69%; right species in top5 among errors 55%; rank>=5 96
+species-balanced: top1 63.6, top5 80.3, within-genus-or-correct 73.7, within-family-or-correct 90.3
+val species with a congener among 203 classes: 68 of 91
+among errors: predicted species has more train recs than true: 67%; median true 76, median predicted 136
+mean conf correct 0.77, wrong 0.50; ECE-ish: acc 0.732 conf 0.699
+
+== prior strength at decision (N1, N1b): pooled / species / recordist / top5
+xd_N1 1.0 {'pooled': np.float64(73.2), 'species': 63.6, 'recordist': 78.8, 'top5': np.float64(87.9)}
+xd_N1 0.5 {'pooled': np.float64(73.4), 'species': 63.6, 'recordist': 76.9, 'top5': np.float64(86.9)}
+xd_N1 0.0 {'pooled': np.float64(71.2), 'species': 61.2, 'recordist': 67.3, 'top5': np.float64(82.9)}
+xd_N1 -0.5 {'pooled': np.float64(26.6), 'species': 29.2, 'recordist': 10.9, 'top5': np.float64(72.2)}
+xd_N1b 1.0 {'pooled': np.float64(73.6), 'species': 64.6, 'recordist': 74.8, 'top5': np.float64(88.3)}
+xd_N1b 0.5 {'pooled': np.float64(74.3), 'species': 65.4, 'recordist': 76.3, 'top5': np.float64(87.3)}
+xd_N1b 0.0 {'pooled': np.float64(71.5), 'species': 64.5, 'recordist': 70.2, 'top5': np.float64(83.0)}
+xd_N1b -0.5 {'pooled': np.float64(23.4), 'species': 24.2, 'recordist': 10.3, 'top5': np.float64(73.0)}
+xd_C1 1.0 {'pooled': np.float64(69.9), 'species': 60.4, 'recordist': 72.0, 'top5': np.float64(86.0)}
+xd_C1 0.5 {'pooled': np.float64(70.5), 'species': 60.6, 'recordist': 70.2, 'top5': np.float64(83.6)}
+xd_C1 0.0 {'pooled': np.float64(68.3), 'species': 59.5, 'recordist': 66.1, 'top5': np.float64(77.0)}
+xd_C1 -0.5 {'pooled': np.float64(37.9), 'species': 34.8, 'recordist': 23.4, 'top5': np.float64(63.9)}
+species_s0 1.0 {'pooled': np.float64(70.4), 'species': 60.7, 'recordist': 70.5, 'top5': np.float64(84.3)}
+species_s0 0.5 {'pooled': np.float64(70.5), 'species': 61.4, 'recordist': 69.9, 'top5': np.float64(82.2)}
+species_s0 0.0 {'pooled': np.float64(67.1), 'species': 58.3, 'recordist': 64.8, 'top5': np.float64(75.4)}
+species_s0 -0.5 {'pooled': np.float64(37.3), 'species': 35.5, 'recordist': 22.3, 'top5': np.float64(62.5)}
+
+== by number of song windows (N1 pooled acc, n, N1b) 
+windows 1-1: n 58, acc 67.2, N1b 62.1, top5 81.0, no-Poveda n 37 acc 67.6
+windows 2-3: n 146, acc 66.4, N1b 65.1, top5 82.9, no-Poveda n 114 acc 68.4
+windows 4-7: n 254, acc 76.4, N1b 77.2, top5 89.4, no-Poveda n 117 acc 74.4
+windows 8-12: n 336, acc 74.7, N1b 76.5, top5 90.2, no-Poveda n 83 acc 79.5
+native 44.1/48k: n 564, acc 75.0, N1b 76.8, noPov n 121 acc 81.0 ctrl-mean 73.1, recordists 42
+native 96k: n 85, acc 84.7, N1b 83.5, noPov n 85 acc 84.7 ctrl-mean 81.8, recordists 15
+native >96k: n 145, acc 59.3, N1b 55.2, noPov n 145 acc 59.3 ctrl-mean 61.0, recordists 14
+train native-rate mix (expanded): {'96k': 0.178, '44.1/48k': 0.509, '>96k': 0.313}
+
+== change vs control by what the species gained (species level, mean of two seed pairs)
+gained 0-1: species 3, mean change +12.5, ctrl acc 25.0
+gained 1-20: species 33, mean change -3.4, ctrl acc 49.8
+gained 20-100: species 33, mean change +7.1, ctrl acc 64.2
+gained 100-1000000: species 22, mean change +7.5, ctrl acc 75.9

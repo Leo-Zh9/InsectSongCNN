@@ -1,0 +1,21 @@
+dev 422
+n1 pooled 84.8 species-bal 77.0 unit-bal 86.1 top5 92.7 | own prior unit-bal 86.0
+   lossless: n 141 pooled 81.6; lossy: n 281 pooled 86.5
+   train 0-50: species 3, recs 4, species-bal top1 66.7, pooled 50.0
+   train 50-100: species 13, recs 25, species-bal top1 69.2, pooled 76.0
+   train 100-200: species 13, recs 34, species-bal top1 71.9, pooled 73.5
+   train 200-1000000: species 23, recs 359, species-bal top1 85.7, pooled 86.9
+   errors 64: within genus 20%, right in top5 52%
+n1b pooled 83.6 species-bal 73.9 unit-bal 85.8 top5 92.2 | own prior unit-bal 85.7
+   lossless: n 141 pooled 77.3; lossy: n 281 pooled 86.8
+   train 0-50: species 3, recs 4, species-bal top1 50.0, pooled 50.0
+   train 50-100: species 13, recs 25, species-bal top1 65.4, pooled 72.0
+   train 100-200: species 13, recs 34, species-bal top1 68.5, pooled 70.6
+   train 200-1000000: species 23, recs 359, species-bal top1 84.9, pooled 86.1
+   errors 69: within genus 19%, right in top5 52%
+dev species 52 with train>=200: 23 median train count 173.0
+null pair N1b - N1 on dev, unit-balanced: -0.3 [-2.4,+2.0] sd 1.16
+  species-balanced: -3.1 [-6.0,+1.8] sd 1.98
+agreement of top-1 between N1 and N1b on dev: 0.886
+2-seed average on dev: unit-bal 87.5 species-bal 76.5
+dev species also in fold-1 val: 39 of 52

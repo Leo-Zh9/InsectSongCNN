@@ -1,0 +1,9 @@
+cut bin 93 = 16.0 kHz template values 0.0 -13.71875
+xd_N1 fold-1 val, band edge imposed: P/S/R/T5 67.4/61.4/74.4/86.5 against 73.2/63.6/78.8/87.9; species-balanced change -2.1 [-5.9,+1.6]
+   top-1 changes in 165 of 794 recordings; probability on species whose train recordings are half or more lossy (6 classes): 5.4% -> 7.0%; of the changed, new species has the higher lossy share in 81%; true-species lossy share of val recordings (mean) 21%
+   dev gate: max |logit diff| plain vs dev_scores.npz 1.57e-05
+   lossless dev files (141 recordings, 58 units): unit-balanced 84.5 plain, 86.3 with the edge: +1.9 [+0.0,+3.3]; pooled 81.6 -> 84.4; recordings that change right/wrong: 3 lost, 7 gained
+xd_N1b fold-1 val, band edge imposed: P/S/R/T5 67.9/63.6/75.9/86.1 against 73.6/64.6/74.8/88.3; species-balanced change -1.0 [-6.6,+5.8]
+   top-1 changes in 144 of 794 recordings; probability on species whose train recordings are half or more lossy (6 classes): 4.8% -> 5.7%; of the changed, new species has the higher lossy share in 83%; true-species lossy share of val recordings (mean) 21%
+   dev gate: max |logit diff| plain vs dev_scores.npz 2.81e-05
+   lossless dev files (141 recordings, 58 units): unit-balanced 81.0 plain, 81.5 with the edge: +0.5 [+0.0,+0.8]; pooled 77.3 -> 79.4; recordings that change right/wrong: 1 lost, 4 gained

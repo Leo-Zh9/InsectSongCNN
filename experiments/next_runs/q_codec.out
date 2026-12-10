@@ -1,0 +1,9 @@
+iNaturalist train recordings: lossy 3538 lossless 916
+lossy highest live bin (Hz), percentiles 5/25/50/75/95: [12825, 16925, 22050, 22050, 22050] | share with edge under 20 kHz: 0.33, under 17 kHz: 0.25
+   mean raw ch1 (window minus level, dB) at 10 / 14 / 16 / 18 / 20 / 21.5 kHz: [9.1, 7.3, 6.0, -6.2, -8.8, -10.4]
+   mean raw ch0 (window minus background) at the same: [8.5, 8.4, 7.8, 2.7, 1.0, 0.0]
+lossless highest live bin (Hz), percentiles 5/25/50/75/95: [19027, 22050, 22050, 22050, 22050] | share with edge under 20 kHz: 0.06, under 17 kHz: 0.02
+   mean raw ch1 (window minus level, dB) at 10 / 14 / 16 / 18 / 20 / 21.5 kHz: [7.1, 7.6, 8.6, 7.5, 5.7, 0.6]
+   mean raw ch0 (window minus background) at the same: [8.2, 8.4, 8.6, 8.3, 7.9, 6.6]
+fold-1 train (all lossless wav): highest live bin percentiles [22050, 22050, 22050, 22050, 22050] | edge under 20 kHz: 0.00, under 17 kHz: 0.00
+   mean raw ch1 at 10 / 14 / 16 / 18 / 20 / 21.5 kHz: [11.1, 11.9, 12.3, 11.4, 9.6, 5.9]

@@ -1,0 +1,24 @@
+known-sign contrasts (species-balanced; z = value / sd over recordist draws)
+xd_N1 p03 - p01 | top1 +5.42 z +5.36 | top3 +2.85 z +2.16 | mrr +3.05 z +3.27 | logp +0.28 z +0.48
+xd_N1b p03 - p01 | top1 +4.19 z +1.55 | top3 +4.37 z +4.16 | mrr +2.81 z +1.74 | logp +0.56 z +1.36
+xd_C1 p03 - p01 | top1 +2.61 z +1.90 | top3 -0.31 z -0.17 | mrr +1.62 z +1.48 | logp +0.64 z +1.32
+xd_N1 p02 - p01 | top1 +4.60 z +4.53 | top3 +2.83 z +3.12 | mrr +2.97 z +3.86 | logp +0.76 z +1.82
+xd_N1b p02 - p01 | top1 +2.90 z +1.65 | top3 +3.02 z +2.35 | mrr +2.11 z +1.88 | logp +0.77 z +1.63
+xd_C1 p02 - p01 | top1 +4.14 z +3.66 | top3 +1.31 z +0.87 | mrr +2.62 z +3.80 | logp +1.09 z +2.64
+expanded - control seed 0 | top1 +2.85 z +0.98 | top3 +6.23 z +2.80 | mrr +4.05 z +2.18 | logp +2.71 z +2.61
+expanded - control seed 1 | top1 +4.29 z +1.61 | top3 +8.12 z +3.32 | mrr +5.12 z +2.35 | logp +2.34 z +1.74
+2-seed avg - N1 | top1 +3.46 z +2.08 | top3 +2.88 z +2.22 | mrr +3.10 z +3.12 | logp +1.35 z +2.70
+2-seed avg - N1b | top1 +2.38 z +1.72 | top3 -0.70 z -0.71 | mrr +1.28 z +1.62 | logp +1.07 z +2.70
+2-seed avg - s0 | top1 +3.65 z +2.61 | top3 +3.57 z +2.61 | mrr +3.70 z +3.51 | logp +2.02 z +3.46
+2-seed avg - C1 | top1 +4.00 z +2.18 | top3 +1.88 z +1.93 | mrr +2.94 z +2.85 | logp +1.38 z +3.43
+null contrasts (same recipe, two seeds; z should be small)
+N1b - N1 | top1 +1.09 z +0.54 | top3 +3.58 z +2.50 | mrr +1.82 z +1.35 | logp +0.28 z +0.33
+C1 - s0 | top1 -0.35 z -0.13 | top3 +1.69 z +1.20 | mrr +0.75 z +0.45 | logp +0.64 z +0.73
+N1b p03 - N1 p03 | top1 +0.95 z +0.40 | top3 +1.38 z +0.97 | mrr +0.63 z +0.40 | logp +0.82 z +1.69
+N1 p16 - p17 | top1 -0.57 z -2.35 | top3 -0.58 z -1.00 | mrr -0.27 z -1.83 | logp -0.08 z -0.96
+N1b p16 - p17 | top1 -0.54 z -0.79 | top3 +0.28 z +0.31 | mrr -0.32 z -0.92 | logp +0.15 z +1.73
+C1 p16 - p17 | top1 +0.54 z +0.84 | top3 -0.07 z -0.47 | mrr +0.23 z +0.73 | logp +0.07 z +0.76
+stage-1 end against final on the continuous measures
+xd_N1 p03 - p17 | top1 +0.87 z +0.42 | top3 +1.89 z +0.81 | mrr +1.33 z +0.80 | logp +2.06 z +2.86
+xd_N1b p03 - p17 | top1 +0.74 z +0.35 | top3 -0.31 z -0.18 | mrr +0.14 z +0.09 | logp +2.61 z +3.06
+xd_C1 p03 - p17 | top1 -1.09 z -0.66 | top3 -0.54 z -0.32 | mrr -0.27 z -0.25 | logp +1.71 z +3.13
