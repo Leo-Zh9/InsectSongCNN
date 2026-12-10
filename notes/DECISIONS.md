@@ -349,6 +349,10 @@ model (10 Dec).**
   becomes the scarce cost; short members are then read first (two finals plus a third seed's stage-1 pass against two
   finals plus its final, three rotations; a short member holds if its mean step is half or more of the full member's
   on val and on dev). Or a seventh member is weighed (the fit puts it at +0.14 to +0.18 on val).
+- 10 Dec, as read (experiments/next_runs/step_expanded.json): the step from two members to three is +1.46 points
+  species-balanced on fold-1 val (range -0.96 to +2.90; +1.70 without Poveda) and -0.72 unit-balanced on the dev set
+  (range -2.05 to +0.54). The dev step is below zero, so the rule gives no further seed. The third member raises val
+  and lowers the dev set (members 86.1, 85.8, 87.0; mean of the pairs 87.67; the three 86.94). No seed is trained.
 
 **R14. A recipe arm may be adopted on the iNaturalist dev set, with fold-1 val as a guard (10 Dec).**
 - Chosen: an arm changes one thing against xd_N1c's launch line and is trained at seeds 0, 1 and 2 against xd_N1,

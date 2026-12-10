@@ -1,0 +1,74 @@
+{
+ "runs": [
+  "xd_N1",
+  "xd_N1b",
+  "xd_N1c"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "val": {
+  "all": {
+   "members": {
+    "xd_N1": 63.562370165856876,
+    "xd_N1b": 64.64799034381913,
+    "xd_N1c": 65.74238730926409
+   },
+   "three": 67.81934653691219,
+   "mean_of_two": 66.36111627045837,
+   "mean_of_one": 64.65091593964671,
+   "step_two_to_three": {
+    "value": 1.4582302664538247,
+    "lo": -0.9585351363506497,
+    "hi": 2.897890651015629
+   },
+   "step_one_to_two": 1.7102003308116593
+  },
+  "without Poveda": {
+   "members": {
+    "xd_N1": 62.038436868242364,
+    "xd_N1b": 60.25987123098106,
+    "xd_N1c": 64.47435557704436
+   },
+   "three": 63.88198805389881,
+   "mean_of_two": 62.18161441702631,
+   "mean_of_one": 62.25755455875592,
+   "step_two_to_three": {
+    "value": 1.7003736368724987
+   },
+   "step_one_to_two": -0.07594014172961039
+  }
+ },
+ "dev": {
+  "prior": "species_s0",
+  "recordings": 422,
+  "units": 203,
+  "members": {
+   "n1": 86.11075022405072,
+   "n1b": 85.84883643996945,
+   "n1c": 86.99650240290634
+  },
+  "three": 86.94313622885052,
+  "mean_of_two": 87.66594789993805,
+  "mean_of_one": 86.31869635564216,
+  "step_two_to_three": {
+   "value": -0.722811671087527,
+   "lo": -2.053063555218749,
+   "hi": 0.5401877815670986
+  },
+  "step_one_to_two": 1.3472515442958866
+ },
+ "dev_excluded": {
+  "file": "experiments/expand_data/dev_exclude_ids.txt",
+  "sha256": "ad6aa501063d3dc7c6935e5d053c183ccdeab1f7f957e525fd8ee064ff834ff1",
+  "listed": 48,
+  "removed": 30
+ },
+ "rule": {
+  "val_threshold": 0.5,
+  "dev_threshold": 0.25,
+  "seeds_to_train": 0
+ }
+}
