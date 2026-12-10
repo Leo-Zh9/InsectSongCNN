@@ -765,3 +765,51 @@ def test_every_extra_row_must_name_a_listed_species(caches, tmp_path):
     with pytest.raises(SystemExit, match=r"extra cache rows name species outside fold-1 train's list: \['z'\]"):
         tf.main(argv(dict(caches, inat=odd), tmp_path / "r"), records=records())
     assert not (tmp_path / "r" / "run.json").exists()
+
+
+# ---------- the dev scorer reads finished runs with finite logits ----------
+
+def test_score_dev_refuses_a_run_that_did_not_finish(runs, caches, tmp_path, fetched):
+    import torch
+    part = tmp_path / "part"
+    args = argv(caches, part, extras=(), more=["--pass-batches", "2", "--no-val", "--stop-after", "3"])
+    assert tf.main(args, records=records()) == "stopped"                # stopped inside stage 2
+    ck = torch.load(part / "last.pt", map_location="cpu", weights_only=False)
+    assert (ck["stage"], ck["pass"]) == (1, 0) and ck["info"]["settings"]["passes"] == [1, 1, 1]
+    fetched.clear()
+    with pytest.raises(SystemExit, match="part.* did not finish"):
+        sd.read_runs([("part", part)], caches["inat"])
+    with pytest.raises(SystemExit, match="did not finish"):             # checked for every run before any read
+        sd.main([f"c={runs['c']}", f"part={part}", "--dev-cache", str(caches["inat"]), "--boot", "10",
+                 "--out", str(tmp_path / "dev.json")])
+    assert not fetched and not (tmp_path / "dev.npz").exists()
+    assert sd.final_pass([4, 4, 10]) == (3, 9) and sd.final_pass([2, 3, 0]) == (2, 2)
+    assert sd.final_pass(3) == (None, 2)                                # a finetune_eco run: passes, no stages
+    bare = tmp_path / "bare"
+    bare.mkdir()
+    torch.save({k: v for k, v in ck.items() if k not in ("stage", "pass")}, bare / "last.pt")
+    with pytest.raises(SystemExit, match="did not finish"):
+        sd.check_finished(bare)
+    sd.check_finished(runs["x"])
+    sd.check_finished(runs["c"])
+
+
+def test_correct_needs_finite_logits_and_ranks_as_argmax():
+    true = np.array([0, 1, 2])
+    with pytest.raises(SystemExit, match="not finite"):
+        sd.correct(np.full((3, 4), np.nan, np.float32), np.zeros(4), true)
+    bad = np.zeros((3, 4), np.float32)
+    bad[1, 2] = np.inf
+    with pytest.raises(SystemExit, match="not finite"):
+        sd.correct(bad, np.zeros(4), true)
+    logits = np.array([[1.0, 1.0, 0.0, 0.0],        # a tie between 0 and 1: the first index is the answer
+                       [1.0, 1.0, 0.0, 0.0],
+                       [0.0, 0.0, 0.0, 0.0],        # all equal: species 0 is the answer, not species 2
+                       [0.0, 3.0, 2.0, 0.0]], np.float32)
+    true = np.array([0, 1, 2, 1])
+    got = sd.correct(logits, np.zeros(4), true)
+    assert list(got) == [True, False, False, True]
+    arr = {"species_list": list("abcd"), "logits": logits, "log_prior": np.zeros(4),
+           "species": np.array(list("abcd"))[true]}
+    assert list(got) == list(tf.correct(arr))                           # the trainer's own val scorer
+    assert list(sd.correct(logits, np.array([0.0, 0.5, 0.0, 0.0]), true)) == [False, True, False, True]
