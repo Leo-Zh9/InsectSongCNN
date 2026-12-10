@@ -284,6 +284,35 @@ def train_recordings(cache, task="naming", exclude=()):
     return out, left
 
 
+def held_recordists(view, records):
+    """unit_key -> name of every held recordist: the person of each fold-1 val or test row (the view's val part
+    and the val and test ids of the split file that `records` covers) and the recordist of each ECOSoundSet row
+    outside ECO-train (in `records`, and in the ECOSoundSet records file when the data root holds one). Names
+    only. A person with rows on a held side and on the train side would count as held, as create_splits keeps
+    such a person on the highest side (test, then val) and drops the other rows; fold-1 and ECOSoundSet have no
+    such person."""
+    names = {records[k]["person"] for k in view.recordings("val")}
+    with open(SPLIT, newline="", encoding="utf-8") as f:
+        names |= {records[r["recording_id"]]["person"] for r in csv.DictReader(f)
+                  if r["split"] in ("val", "test") and r["recording_id"] in records}
+    names |= {r["person"] for r in records.values() if r.get("eco_part", "train") != "train"}
+    if Path(ECO_RECORDS).exists():
+        with open(ECO_RECORDS, newline="", encoding="utf-8") as f:
+            names |= {r.get("recordist") or "" for r in csv.DictReader(f) if r.get("eco_part") != "train"}
+    return {unit_key(n): n for n in sorted(names) if n and n.strip()}
+
+
+def check_held_units(view, records):
+    """Stop when an extra-cache recording, train or dev, has a unit whose unit_key is a held recordist's
+    (held_recordists). `records` are the trainer's records before the extra caches' own are merged in."""
+    held = held_recordists(view, records)
+    bad = sorted(k for k, r in view.extra_records.items() if unit_key(r["person"]) in held)
+    if bad:
+        units = sorted({view.extra_records[k]["person"] for k in bad})
+        raise SystemExit(f"refused: {len(bad)} extra-cache recordings are by held recordists (fold-1 val or test, "
+                         f"ECOSoundSet outside ECO-train), e.g. {bad[:3]} of the units {units[:3]}")
+
+
 def link_units(view, records):
     """The extra caches' units against the recordists of the view's other train recordings (fold-1 train and
     ECO-train), compared by unit_key. Stops when a dev unit is such a recordist. Returns (records in which every

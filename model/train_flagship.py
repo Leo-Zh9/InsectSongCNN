@@ -427,6 +427,8 @@ def main(argv=None, records=None):
         if clash:
             raise SystemExit(f"refused: the extra caches carry {len(clash)} recordings that already have a record, "
                              f"e.g. {clash[:3]}")
+        if a.extra_cache:                   # no extra recording by a val, test or ECO-test recordist
+            fe.check_held_units(cache, records)
         records = {**records, **cache.extra_records}
     linked = None
     if a.extra_cache:                       # no dev unit is a train recordist; one person is one draw unit
