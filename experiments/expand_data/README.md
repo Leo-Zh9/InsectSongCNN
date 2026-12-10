@@ -22,8 +22,10 @@ written by the first, freezing run of the screen, or from the caches under `data
 
 ## Results
 
-**Pending.** No run on the expanded data has finished. The table is filled from `screen_TB.json`,
-`screen_N1.json` and `dev_scores.json` when the runs are done. Each difference is new minus control, final pass
+**Temperature: rejected. Naming: pending.** The temperature run with the BioAcoustica thermometer recordings (TB) is
+worse than its control on the main measure, with a range wholly on the worse side, so v3_s0 stays the temperature
+network and the second seed pair is not run. The naming rows are filled from `screen_N1.json` and `dev_scores.json`
+when those runs are done. Each difference is new minus control, final pass
 against final pass, with a paired recordist bootstrap (2,000 draws) on fold-1 val (794 recordings, 59 recordists,
 91 species).
 
@@ -39,16 +41,22 @@ Temperature (error in °C; main measure: recordist-balanced):
 
 | Pair | Pooled | Species-balanced | Recordist-balanced | Same sign without Poveda | Within-species slope |
 |---|---|---|---|---|---|
-| TB minus T0 (seed 1) | pending | pending | pending | pending | pending |
-| TB0 minus v3_s0 (seed 0) | pending | pending | pending | pending | pending |
-| Mean of the two pairs (d) | pending | pending | pending | pending | pending |
+| TB minus T0 (seed 1) | +0.071 (-0.032 to +0.280) | +0.059 (-0.115 to +0.360) | **+0.436 (+0.118 to +0.776)** | not read | -0.002 (-0.095 to +0.045) |
+| TB0 minus v3_s0 (seed 0) | not run | not run | not run | not run | not run |
+| Mean of the two pairs (d) | one pair only | | | | |
+
+TB against T0 on fold-1 val (`screen_TB.json`): recordist-balanced error 3.700 against 3.264 °C (species-mean
+baseline 3.411), pooled 3.703 against 3.632, species-balanced 3.717 against 3.659. With the true species given to
+both networks the difference is -0.144 °C recordist-balanced (-0.477 to +0.185), so what TB loses, it loses in the
+read through its own species posterior. TB's own naming is 5.0 points higher pooled (+0.9 to +15.0) and unchanged
+species-balanced (+0.1, -4.9 to +5.8).
 
 Outcome per network (rules in `PLAN.md` "Rules, fixed now" and DECISIONS E5):
 
 | Network | Outcome (shown better, kept for coverage, rejected) | On what |
 |---|---|---|
 | Naming | pending | pending |
-| Temperature | pending | pending |
+| Temperature | rejected | TB minus T0, recordist-balanced error +0.436 °C, range wholly on the worse side (E5, first pair alone) |
 
 Descriptions to add with the results: the per-species change on fold-1 val against what each source added; N1's
 saved logits scored with species_s0's prior; lossy minus lossless on the dev set; TB minus T0 on val species that
@@ -296,8 +304,8 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 | C1 | naming | nothing: species_s0's recipe (fold-1 train plus ECO-train) | 1 | species_s0, as the seed gap | done: 69.9 pooled, 60.4 species-balanced, 72.0 recordist-balanced top-1, 86.0 top-5 on fold-1 val |
 | N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,695 windows) and the xeno-canto subset cache (built from the frozen rerun) | 0 | species_s0 | pending |
 | N1b | naming | as N1 | 1 | C1 | pending |
-| TB | temperature | the 767 BioAcoustica recordings with a thermometer label (the other 214 of the cache are left out); the 50 tier D labels excluded | 1 | T0 | pending |
-| TB0 | temperature | as TB | 0 | v3_s0 | pending |
+| TB | temperature | the 767 BioAcoustica recordings with a thermometer label (the other 214 of the cache are left out); the 50 tier D labels excluded | 1 | T0 | done: rejected (3.700 against 3.264 °C recordist-balanced) |
+| TB0 | temperature | as TB | 0 | v3_s0 | not run: TB was rejected on the first pair |
 
 - The three sources enter the naming run together (R7). A pass keeps the trainer's default length (R6), so N1
   takes more optimiser steps than its control: a named confound.
