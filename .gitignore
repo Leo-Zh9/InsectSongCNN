@@ -14,3 +14,8 @@ experiments/expand_data/leak_report.json
 experiments/expand_data/frozen/
 experiments/expand_data/late_rows_scan.json
 experiments/expand_data/dev_scores.npz
+
+# read logs that print recordist names: kept local
+experiments/expand_data/logs/screen_TB.log
+experiments/expand_data/logs/screen_N1.log
+experiments/expand_data/logs/screen_N1b.log

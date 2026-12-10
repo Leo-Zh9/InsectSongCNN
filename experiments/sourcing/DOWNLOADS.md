@@ -124,7 +124,10 @@ Things a later step should know:
   -30 dBFS (BioAcoustica: median peak -6 dBFS, 5% under -20 dBFS).
 - **The identification may not come from the sound.** 2,047 downloaded rows belong to observations that also
   have photos (`photos:N`), and 752 carry `vision_id` (the observer took the app's suggestion).
-- **134 rows say the audio was altered** (`altered_audio_mentioned`): bat detector, heterodyne, time expansion.
+- **134 downloaded rows say the audio was altered** (`altered_audio_mentioned`): bat detector, heterodyne,
+  time expansion. The whole listing has 136 rows with the flag: the other 2 are rows of held recordists,
+  listed and not downloaded. Only iNaturalist rows carry the flag, so 136 is also the count over all sources
+  in the screen's report (notes/DECISIONS.md D19).
 - **573 files are byte-identical copies in 268 groups**; 113 groups span different observations, so one clip
   can carry two species labels. `sha256` finds them.
 - One observer holds 1,033 of the files and the top ten hold 26%; Pterophylla camellifolia is 3,070 files.

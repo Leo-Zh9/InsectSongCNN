@@ -1,0 +1,5 @@
+species_s0 read 452 dev recordings
+n1 read 452 dev recordings
+c1 read 452 dev recordings
+n1b read 452 dev recordings
+written experiments/expand_data/dev_scores.json
