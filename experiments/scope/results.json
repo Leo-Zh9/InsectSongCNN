@@ -1,0 +1,4146 @@
+{
+ "note": "train, fold-1 val and iNaturalist dev rows only; no locked test label read; recordists by count only",
+ "species_region": {
+  "Europe": 190,
+  "East and South Asia": 7,
+  "North America": 4,
+  "other": 2
+ },
+ "subfamily_source": "genus to subfamily map written for this study (OSF-style), project has family and genus only",
+ "groups": {
+  "all 203": {
+   "species": null,
+   "counts": {
+    "classes": 203,
+    "train_recordings": 17576,
+    "train_recordists": 1480,
+    "train_by_source": {
+     "xc_fold1": 7594,
+     "eco": 2913,
+     "inat": 4454,
+     "bioacoustica": 981,
+     "xc": 1634
+    },
+    "train_north_america_recordings": 511,
+    "classes_under_100_train": 149,
+    "classes_with_5plus_train_recordists": 122,
+    "val_recordings": 794,
+    "val_recordists": 59,
+    "val_species": 91,
+    "val_poveda": 443,
+    "dev_recordings": 422,
+    "dev_recordists": 203,
+    "dev_species": 52,
+    "typed_train_recordings": 7594,
+    "typed_train_recordists": 26,
+    "typed_train_species_with_3plus_recordists": 101,
+    "typed_val_recordings": 794,
+    "typed_val_recordists": 59,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 1967,
+    "station_labelled_rows_R15": 647,
+    "station_labelled_recordists_R15": 219,
+    "station_matched_fold1_train": 6306,
+    "station_matched_fold1_val": 417,
+    "date_time_place": {
+     "fold1_train": 5801,
+     "fold1_val": 342,
+     "inat_train": 4208,
+     "inat_dev": 371,
+     "xc_subset": 1467,
+     "bioacoustica": 65,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 580
+    },
+    "date_time_place_total": 12834,
+    "date_time_place_recordists_total": 1675,
+    "v4_late_rows": 621
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 794,
+    "recordists": 59,
+    "species": 91,
+    "top1": 0.732,
+    "species_top1": 0.636,
+    "recordist_top1": 0.788,
+    "group_level": 1.0,
+    "restricted_top1": 0.732,
+    "restricted_species_top1": 0.636,
+    "species_top1_ci": [
+     0.581,
+     0.735
+    ],
+    "recordist_top1_ci": [
+     0.725,
+     0.854
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 422,
+    "recordists": 203,
+    "species": 52,
+    "top1": 0.848,
+    "species_top1": 0.759,
+    "recordist_top1": 0.86,
+    "group_level": 1.0,
+    "restricted_top1": 0.848,
+    "restricted_species_top1": 0.759,
+    "species_top1_ci": [
+     0.721,
+     0.841
+    ],
+    "recordist_top1_ci": [
+     0.828,
+     0.891
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 794,
+    "recordists": 59,
+    "species": 91,
+    "recordists_without_poveda": 58,
+    "pooled_mae": 3.383,
+    "B1_pooled_mae": 3.728,
+    "recordist_mae": 3.059,
+    "B1_recordist_mae": 3.411,
+    "within_species_slope": 0.225,
+    "within_species_slope_true_species": 0.245,
+    "within_species_sd_y": 3.06,
+    "species_with_3plus_val": 57,
+    "recordist_mae_ci": [
+     2.576,
+     3.489
+    ],
+    "v3_minus_B1_recordist_mae": -0.352,
+    "v3_minus_B1_ci": [
+     -0.752,
+     0.029
+    ],
+    "slope_ci": [
+     0.12,
+     0.282
+    ],
+    "without_poveda": {
+     "n": 351,
+     "recordist_mae": 3.051,
+     "B1_recordist_mae": 3.405,
+     "slope": 0.198
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 5204,
+     "recordists": 18,
+     "typed_on_station_slope": 0.58,
+     "mae": 3.69
+    },
+    "val": {
+     "n": 218,
+     "recordists": 43,
+     "typed_on_station_slope": 0.688,
+     "mae": 2.43
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 218,
+     "recordists": 43,
+     "W": 2.67,
+     "Wcal": 2.43,
+     "v3_s0": 3.0,
+     "B1": 3.73
+    }
+   }
+  },
+  "crickets (Gryllidae+Trigonidiidae+Gryllotalpidae)": {
+   "species": [
+    "Acheta domesticus",
+    "Acheta hispanicus",
+    "Eugryllodes escalerae",
+    "Eugryllodes pipiens",
+    "Eumodicogryllus bordigalensis",
+    "Eumodicogryllus theryi",
+    "Gryllodes sigillatus",
+    "Gryllodinus kerkennensis",
+    "Gryllotalpa africana",
+    "Gryllotalpa gryllotalpa",
+    "Gryllotalpa vineae",
+    "Gryllus assimilis",
+    "Gryllus bimaculatus",
+    "Gryllus campestris",
+    "Homoeoxipha lycoides",
+    "Loxoblemmus equestris",
+    "Melanogryllus desertus",
+    "Natula averni",
+    "Nemobius sylvestris",
+    "Oecanthus dulcisonans",
+    "Oecanthus euryelytra",
+    "Oecanthus indicus",
+    "Oecanthus pellucens",
+    "Polionemobius taprobanense",
+    "Pteronemobius heydenii",
+    "Pteronemobius lineolatus",
+    "Svercus palmetorum",
+    "Tarbinskiellus portentosus",
+    "Tartarogryllus tartarus",
+    "Velarifictorus micado"
+   ],
+   "counts": {
+    "classes": 30,
+    "train_recordings": 4287,
+    "train_recordists": 908,
+    "train_by_source": {
+     "xc_fold1": 1280,
+     "eco": 746,
+     "inat": 1964,
+     "bioacoustica": 69,
+     "xc": 228
+    },
+    "train_north_america_recordings": 234,
+    "classes_under_100_train": 17,
+    "classes_with_5plus_train_recordists": 24,
+    "val_recordings": 325,
+    "val_recordists": 28,
+    "val_species": 22,
+    "val_poveda": 196,
+    "dev_recordings": 229,
+    "dev_recordists": 133,
+    "dev_species": 16,
+    "typed_train_recordings": 1280,
+    "typed_train_recordists": 16,
+    "typed_train_species_with_3plus_recordists": 15,
+    "typed_val_recordings": 325,
+    "typed_val_recordists": 28,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 246,
+    "station_labelled_rows_R15": 274,
+    "station_labelled_recordists_R15": 127,
+    "station_matched_fold1_train": 1096,
+    "station_matched_fold1_val": 204,
+    "date_time_place": {
+     "fold1_train": 1141,
+     "fold1_val": 127,
+     "inat_train": 1826,
+     "inat_dev": 198,
+     "xc_subset": 189,
+     "bioacoustica": 5,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 72
+    },
+    "date_time_place_total": 3558,
+    "date_time_place_recordists_total": 1012,
+    "v4_late_rows": 102
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 325,
+    "recordists": 28,
+    "species": 22,
+    "top1": 0.742,
+    "species_top1": 0.784,
+    "recordist_top1": 0.915,
+    "group_level": 0.926,
+    "restricted_top1": 0.775,
+    "restricted_species_top1": 0.805,
+    "outside_predicted_inside": 17,
+    "outside_n": 469,
+    "gate_precision": 0.947,
+    "species_top1_ci": [
+     0.729,
+     0.954
+    ],
+    "recordist_top1_ci": [
+     0.871,
+     0.963
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 229,
+    "recordists": 133,
+    "species": 16,
+    "top1": 0.847,
+    "species_top1": 0.813,
+    "recordist_top1": 0.844,
+    "group_level": 0.956,
+    "restricted_top1": 0.869,
+    "restricted_species_top1": 0.831,
+    "outside_predicted_inside": 5,
+    "outside_n": 193,
+    "gate_precision": 0.978,
+    "species_top1_ci": [
+     0.759,
+     0.881
+    ],
+    "recordist_top1_ci": [
+     0.801,
+     0.892
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 325,
+    "recordists": 28,
+    "species": 22,
+    "recordists_without_poveda": 27,
+    "pooled_mae": 2.996,
+    "B1_pooled_mae": 3.665,
+    "recordist_mae": 2.707,
+    "B1_recordist_mae": 2.819,
+    "within_species_slope": 0.386,
+    "within_species_slope_true_species": 0.399,
+    "within_species_sd_y": 2.79,
+    "species_with_3plus_val": 20,
+    "recordist_mae_ci": [
+     2.215,
+     3.159
+    ],
+    "v3_minus_B1_recordist_mae": -0.112,
+    "v3_minus_B1_ci": [
+     -0.58,
+     0.364
+    ],
+    "slope_ci": [
+     0.121,
+     0.643
+    ],
+    "without_poveda": {
+     "n": 129,
+     "recordist_mae": 2.693,
+     "B1_recordist_mae": 2.785,
+     "slope": 0.425
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 1016,
+     "recordists": 11,
+     "typed_on_station_slope": 0.837,
+     "mae": 2.89
+    },
+    "val": {
+     "n": 96,
+     "recordists": 21,
+     "typed_on_station_slope": 0.582,
+     "mae": 2.05
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 96,
+     "recordists": 21,
+     "W": 2.62,
+     "Wcal": 1.82,
+     "v3_s0": 2.49,
+     "B1": 2.94
+    }
+   }
+  },
+  "Gryllidae": {
+   "species": [
+    "Acheta domesticus",
+    "Acheta hispanicus",
+    "Eugryllodes escalerae",
+    "Eugryllodes pipiens",
+    "Eumodicogryllus bordigalensis",
+    "Eumodicogryllus theryi",
+    "Gryllodes sigillatus",
+    "Gryllodinus kerkennensis",
+    "Gryllus assimilis",
+    "Gryllus bimaculatus",
+    "Gryllus campestris",
+    "Loxoblemmus equestris",
+    "Melanogryllus desertus",
+    "Oecanthus dulcisonans",
+    "Oecanthus euryelytra",
+    "Oecanthus indicus",
+    "Oecanthus pellucens",
+    "Svercus palmetorum",
+    "Tarbinskiellus portentosus",
+    "Tartarogryllus tartarus",
+    "Velarifictorus micado"
+   ],
+   "counts": {
+    "classes": 21,
+    "train_recordings": 3031,
+    "train_recordists": 785,
+    "train_by_source": {
+     "xc_fold1": 838,
+     "eco": 534,
+     "inat": 1429,
+     "bioacoustica": 47,
+     "xc": 183
+    },
+    "train_north_america_recordings": 234,
+    "classes_under_100_train": 12,
+    "classes_with_5plus_train_recordists": 16,
+    "val_recordings": 240,
+    "val_recordists": 25,
+    "val_species": 14,
+    "val_poveda": 150,
+    "dev_recordings": 161,
+    "dev_recordists": 113,
+    "dev_species": 11,
+    "typed_train_recordings": 838,
+    "typed_train_recordists": 14,
+    "typed_train_species_with_3plus_recordists": 10,
+    "typed_val_recordings": 240,
+    "typed_val_recordists": 25,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 167,
+    "station_labelled_rows_R15": 197,
+    "station_labelled_recordists_R15": 104,
+    "station_matched_fold1_train": 692,
+    "station_matched_fold1_val": 147,
+    "date_time_place": {
+     "fold1_train": 730,
+     "fold1_val": 91,
+     "inat_train": 1337,
+     "inat_dev": 142,
+     "xc_subset": 150,
+     "bioacoustica": 4,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 56
+    },
+    "date_time_place_total": 2510,
+    "date_time_place_recordists_total": 868,
+    "v4_late_rows": 85
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 240,
+    "recordists": 25,
+    "species": 14,
+    "top1": 0.762,
+    "species_top1": 0.797,
+    "recordist_top1": 0.939,
+    "group_level": 0.95,
+    "restricted_top1": 0.787,
+    "restricted_species_top1": 0.816,
+    "outside_predicted_inside": 21,
+    "outside_n": 554,
+    "gate_precision": 0.916,
+    "species_top1_ci": [
+     0.737,
+     0.985
+    ],
+    "recordist_top1_ci": [
+     0.902,
+     0.979
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 161,
+    "recordists": 113,
+    "species": 11,
+    "top1": 0.814,
+    "species_top1": 0.752,
+    "recordist_top1": 0.828,
+    "group_level": 0.913,
+    "restricted_top1": 0.857,
+    "restricted_species_top1": 0.803,
+    "outside_predicted_inside": 8,
+    "outside_n": 261,
+    "gate_precision": 0.948,
+    "species_top1_ci": [
+     0.687,
+     0.851
+    ],
+    "recordist_top1_ci": [
+     0.779,
+     0.877
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 240,
+    "recordists": 25,
+    "species": 14,
+    "recordists_without_poveda": 24,
+    "pooled_mae": 2.668,
+    "B1_pooled_mae": 3.193,
+    "recordist_mae": 2.862,
+    "B1_recordist_mae": 2.995,
+    "within_species_slope": 0.403,
+    "within_species_slope_true_species": 0.399,
+    "within_species_sd_y": 2.93,
+    "species_with_3plus_val": 12,
+    "recordist_mae_ci": [
+     2.269,
+     3.438
+    ],
+    "v3_minus_B1_recordist_mae": -0.133,
+    "v3_minus_B1_ci": [
+     -0.691,
+     0.401
+    ],
+    "slope_ci": [
+     0.073,
+     0.609
+    ],
+    "without_poveda": {
+     "n": 90,
+     "recordist_mae": 2.875,
+     "B1_recordist_mae": 2.989,
+     "slope": 0.383
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 635,
+     "recordists": 10,
+     "typed_on_station_slope": 0.834,
+     "mae": 2.9
+    },
+    "val": {
+     "n": 66,
+     "recordists": 18,
+     "typed_on_station_slope": 0.612,
+     "mae": 2.5
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 66,
+     "recordists": 18,
+     "W": 2.66,
+     "Wcal": 1.81,
+     "v3_s0": 2.68,
+     "B1": 3.09
+    }
+   }
+  },
+  "Gryllinae": {
+   "species": [
+    "Acheta domesticus",
+    "Acheta hispanicus",
+    "Eugryllodes escalerae",
+    "Eugryllodes pipiens",
+    "Eumodicogryllus bordigalensis",
+    "Eumodicogryllus theryi",
+    "Gryllodes sigillatus",
+    "Gryllodinus kerkennensis",
+    "Gryllus assimilis",
+    "Gryllus bimaculatus",
+    "Gryllus campestris",
+    "Loxoblemmus equestris",
+    "Melanogryllus desertus",
+    "Svercus palmetorum",
+    "Tarbinskiellus portentosus",
+    "Tartarogryllus tartarus",
+    "Velarifictorus micado"
+   ],
+   "counts": {
+    "classes": 17,
+    "train_recordings": 2437,
+    "train_recordists": 611,
+    "train_by_source": {
+     "xc_fold1": 671,
+     "eco": 463,
+     "inat": 1105,
+     "bioacoustica": 40,
+     "xc": 158
+    },
+    "train_north_america_recordings": 234,
+    "classes_under_100_train": 10,
+    "classes_with_5plus_train_recordists": 13,
+    "val_recordings": 183,
+    "val_recordists": 18,
+    "val_species": 12,
+    "val_poveda": 125,
+    "dev_recordings": 124,
+    "dev_recordists": 90,
+    "dev_species": 9,
+    "typed_train_recordings": 671,
+    "typed_train_recordists": 13,
+    "typed_train_species_with_3plus_recordists": 8,
+    "typed_val_recordings": 183,
+    "typed_val_recordists": 18,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 162,
+    "station_labelled_rows_R15": 165,
+    "station_labelled_recordists_R15": 87,
+    "station_matched_fold1_train": 574,
+    "station_matched_fold1_val": 104,
+    "date_time_place": {
+     "fold1_train": 592,
+     "fold1_val": 60,
+     "inat_train": 1035,
+     "inat_dev": 110,
+     "xc_subset": 139,
+     "bioacoustica": 3,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 41
+    },
+    "date_time_place_total": 1980,
+    "date_time_place_recordists_total": 673,
+    "v4_late_rows": 70
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 183,
+    "recordists": 18,
+    "species": 12,
+    "top1": 0.727,
+    "species_top1": 0.783,
+    "recordist_top1": 0.953,
+    "group_level": 0.929,
+    "restricted_top1": 0.765,
+    "restricted_species_top1": 0.815,
+    "outside_predicted_inside": 16,
+    "outside_n": 611,
+    "gate_precision": 0.914,
+    "species_top1_ci": [
+     0.711,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.922,
+     1.0
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 124,
+    "recordists": 90,
+    "species": 9,
+    "top1": 0.839,
+    "species_top1": 0.795,
+    "recordist_top1": 0.857,
+    "group_level": 0.919,
+    "restricted_top1": 0.871,
+    "restricted_species_top1": 0.811,
+    "outside_predicted_inside": 7,
+    "outside_n": 298,
+    "gate_precision": 0.942,
+    "species_top1_ci": [
+     0.735,
+     0.919
+    ],
+    "recordist_top1_ci": [
+     0.808,
+     0.909
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 183,
+    "recordists": 18,
+    "species": 12,
+    "recordists_without_poveda": 17,
+    "pooled_mae": 2.808,
+    "B1_pooled_mae": 3.171,
+    "recordist_mae": 3.099,
+    "B1_recordist_mae": 3.148,
+    "within_species_slope": 0.247,
+    "within_species_slope_true_species": 0.235,
+    "within_species_sd_y": 2.66,
+    "species_with_3plus_val": 10,
+    "recordist_mae_ci": [
+     2.383,
+     3.785
+    ],
+    "v3_minus_B1_recordist_mae": -0.049,
+    "v3_minus_B1_ci": [
+     -0.744,
+     0.674
+    ],
+    "slope_ci": [
+     -0.263,
+     0.366
+    ],
+    "without_poveda": {
+     "n": 58,
+     "recordist_mae": 3.125,
+     "B1_recordist_mae": 3.161,
+     "slope": 0.141
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 525,
+     "recordists": 10,
+     "typed_on_station_slope": 0.858,
+     "mae": 2.9
+    },
+    "val": {
+     "n": 40,
+     "recordists": 11,
+     "typed_on_station_slope": 0.65,
+     "mae": 2.88
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 40,
+     "recordists": 11,
+     "W": 3.09,
+     "Wcal": 2.27,
+     "v3_s0": 2.88,
+     "B1": 3.48
+    }
+   }
+  },
+  "Oecanthinae (Oecanthus)": {
+   "species": [
+    "Oecanthus dulcisonans",
+    "Oecanthus euryelytra",
+    "Oecanthus indicus",
+    "Oecanthus pellucens"
+   ],
+   "counts": {
+    "classes": 4,
+    "train_recordings": 594,
+    "train_recordists": 268,
+    "train_by_source": {
+     "xc_fold1": 167,
+     "eco": 71,
+     "inat": 324,
+     "bioacoustica": 7,
+     "xc": 25
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 2,
+    "classes_with_5plus_train_recordists": 3,
+    "val_recordings": 57,
+    "val_recordists": 11,
+    "val_species": 2,
+    "val_poveda": 25,
+    "dev_recordings": 37,
+    "dev_recordists": 36,
+    "dev_species": 2,
+    "typed_train_recordings": 167,
+    "typed_train_recordists": 8,
+    "typed_train_species_with_3plus_recordists": 2,
+    "typed_val_recordings": 57,
+    "typed_val_recordists": 11,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 5,
+    "station_labelled_rows_R15": 32,
+    "station_labelled_recordists_R15": 24,
+    "station_matched_fold1_train": 118,
+    "station_matched_fold1_val": 43,
+    "date_time_place": {
+     "fold1_train": 138,
+     "fold1_val": 31,
+     "inat_train": 302,
+     "inat_dev": 32,
+     "xc_subset": 11,
+     "bioacoustica": 1,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 15
+    },
+    "date_time_place_total": 530,
+    "date_time_place_recordists_total": 286,
+    "v4_late_rows": 15
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 57,
+    "recordists": 11,
+    "species": 2,
+    "top1": 0.877,
+    "species_top1": 0.882,
+    "recordist_top1": 0.872,
+    "group_level": 0.93,
+    "restricted_top1": 0.947,
+    "restricted_species_top1": 0.948,
+    "outside_predicted_inside": 10,
+    "outside_n": 737,
+    "gate_precision": 0.841,
+    "species_top1_ci": [
+     0.673,
+     0.971
+    ],
+    "recordist_top1_ci": [
+     0.765,
+     0.98
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 37,
+    "recordists": 36,
+    "species": 2,
+    "top1": 0.73,
+    "species_top1": 0.56,
+    "recordist_top1": 0.736,
+    "group_level": 0.784,
+    "restricted_top1": 0.919,
+    "restricted_species_top1": 0.84,
+    "outside_predicted_inside": 5,
+    "outside_n": 385,
+    "gate_precision": 0.853,
+    "species_top1_ci": [
+     0.403,
+     0.758
+    ],
+    "recordist_top1_ci": [
+     0.625,
+     0.854
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 57,
+    "recordists": 11,
+    "species": 2,
+    "recordists_without_poveda": 10,
+    "pooled_mae": 2.218,
+    "B1_pooled_mae": 3.261,
+    "recordist_mae": 2.115,
+    "B1_recordist_mae": 2.839,
+    "within_species_slope": 0.671,
+    "within_species_slope_true_species": 0.678,
+    "within_species_sd_y": 4.0,
+    "species_with_3plus_val": 2,
+    "recordist_mae_ci": [
+     1.484,
+     2.725
+    ],
+    "v3_minus_B1_recordist_mae": -0.724,
+    "v3_minus_B1_ci": [
+     -1.32,
+     -0.215
+    ],
+    "slope_ci": [
+     0.524,
+     1.125
+    ],
+    "without_poveda": {
+     "n": 32,
+     "recordist_mae": 2.134,
+     "B1_recordist_mae": 2.705,
+     "slope": 0.858
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 110,
+     "recordists": 5,
+     "typed_on_station_slope": 0.681,
+     "mae": 2.88
+    },
+    "val": {
+     "n": 26,
+     "recordists": 9,
+     "typed_on_station_slope": 0.595,
+     "mae": 1.92
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 26,
+     "recordists": 9,
+     "W": 2.15,
+     "Wcal": 1.53,
+     "v3_s0": 2.31,
+     "B1": 2.94
+    }
+   }
+  },
+  "Gryllus": {
+   "species": [
+    "Gryllus assimilis",
+    "Gryllus bimaculatus",
+    "Gryllus campestris"
+   ],
+   "counts": {
+    "classes": 3,
+    "train_recordings": 980,
+    "train_recordists": 312,
+    "train_by_source": {
+     "xc_fold1": 283,
+     "eco": 279,
+     "inat": 393,
+     "bioacoustica": 11,
+     "xc": 14
+    },
+    "train_north_america_recordings": 18,
+    "classes_under_100_train": 1,
+    "classes_with_5plus_train_recordists": 3,
+    "val_recordings": 51,
+    "val_recordists": 11,
+    "val_species": 2,
+    "val_poveda": 29,
+    "dev_recordings": 47,
+    "dev_recordists": 42,
+    "dev_species": 3,
+    "typed_train_recordings": 283,
+    "typed_train_recordists": 11,
+    "typed_train_species_with_3plus_recordists": 3,
+    "typed_val_recordings": 51,
+    "typed_val_recordists": 11,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 61,
+    "station_labelled_rows_R15": 43,
+    "station_labelled_recordists_R15": 34,
+    "station_matched_fold1_train": 253,
+    "station_matched_fold1_val": 27,
+    "date_time_place": {
+     "fold1_train": 238,
+     "fold1_val": 21,
+     "inat_train": 369,
+     "inat_dev": 39,
+     "xc_subset": 14,
+     "bioacoustica": 2,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 24
+    },
+    "date_time_place_total": 707,
+    "date_time_place_recordists_total": 333,
+    "v4_late_rows": 39
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 51,
+    "recordists": 11,
+    "species": 2,
+    "top1": 0.843,
+    "species_top1": 0.867,
+    "recordist_top1": 0.963,
+    "group_level": 0.941,
+    "restricted_top1": 0.882,
+    "restricted_species_top1": 0.9,
+    "outside_predicted_inside": 9,
+    "outside_n": 743,
+    "gate_precision": 0.842,
+    "species_top1_ci": [
+     0.837,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.932,
+     1.0
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 47,
+    "recordists": 42,
+    "species": 3,
+    "top1": 0.894,
+    "species_top1": 0.921,
+    "recordist_top1": 0.905,
+    "group_level": 0.957,
+    "restricted_top1": 0.915,
+    "restricted_species_top1": 0.933,
+    "outside_predicted_inside": 4,
+    "outside_n": 375,
+    "gate_precision": 0.918,
+    "species_top1_ci": [
+     0.815,
+     0.98
+    ],
+    "recordist_top1_ci": [
+     0.846,
+     0.966
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 51,
+    "recordists": 11,
+    "species": 2,
+    "recordists_without_poveda": 10,
+    "pooled_mae": 2.932,
+    "B1_pooled_mae": 3.086,
+    "recordist_mae": 3.849,
+    "B1_recordist_mae": 4.356,
+    "within_species_slope": 0.187,
+    "within_species_slope_true_species": 0.177,
+    "within_species_sd_y": 2.85,
+    "species_with_3plus_val": 2,
+    "recordist_mae_ci": [
+     2.629,
+     4.986
+    ],
+    "v3_minus_B1_recordist_mae": -0.507,
+    "v3_minus_B1_ci": [
+     -1.811,
+     0.8
+    ],
+    "slope_ci": [
+     -0.342,
+     0.439
+    ],
+    "without_poveda": {
+     "n": 22,
+     "recordist_mae": 3.979,
+     "B1_recordist_mae": 4.524,
+     "slope": 0.088
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 219,
+     "recordists": 8,
+     "typed_on_station_slope": 0.887,
+     "mae": 2.46
+    },
+    "val": {
+     "n": 15,
+     "recordists": 7,
+     "typed_on_station_slope": 0.499,
+     "mae": 5.76
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 15,
+     "recordists": 7,
+     "W": 3.89,
+     "Wcal": 2.61,
+     "v3_s0": 3.18,
+     "B1": 5.2
+    }
+   }
+  },
+  "Trigonidiidae (Nemobiinae+Trigonidiinae)": {
+   "species": [
+    "Homoeoxipha lycoides",
+    "Natula averni",
+    "Nemobius sylvestris",
+    "Polionemobius taprobanense",
+    "Pteronemobius heydenii",
+    "Pteronemobius lineolatus"
+   ],
+   "counts": {
+    "classes": 6,
+    "train_recordings": 742,
+    "train_recordists": 125,
+    "train_by_source": {
+     "xc_fold1": 300,
+     "eco": 155,
+     "inat": 251,
+     "bioacoustica": 9,
+     "xc": 27
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 4,
+    "classes_with_5plus_train_recordists": 5,
+    "val_recordings": 73,
+    "val_recordists": 8,
+    "val_species": 5,
+    "val_poveda": 37,
+    "dev_recordings": 25,
+    "dev_recordists": 15,
+    "dev_species": 3,
+    "typed_train_recordings": 300,
+    "typed_train_recordists": 7,
+    "typed_train_species_with_3plus_recordists": 3,
+    "typed_val_recordings": 73,
+    "typed_val_recordists": 8,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 64,
+    "station_labelled_rows_R15": 43,
+    "station_labelled_recordists_R15": 19,
+    "station_matched_fold1_train": 265,
+    "station_matched_fold1_val": 55,
+    "date_time_place": {
+     "fold1_train": 274,
+     "fold1_val": 33,
+     "inat_train": 225,
+     "inat_dev": 21,
+     "xc_subset": 25,
+     "bioacoustica": 0,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 3
+    },
+    "date_time_place_total": 581,
+    "date_time_place_recordists_total": 120,
+    "v4_late_rows": 3
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 73,
+    "recordists": 8,
+    "species": 5,
+    "top1": 0.644,
+    "species_top1": 0.657,
+    "recordist_top1": 0.7,
+    "group_level": 0.658,
+    "restricted_top1": 0.849,
+    "restricted_species_top1": 0.841,
+    "outside_predicted_inside": 8,
+    "outside_n": 721,
+    "gate_precision": 0.857,
+    "species_top1_ci": [
+     0.51,
+     0.805
+    ],
+    "recordist_top1_ci": [
+     0.566,
+     0.863
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 25,
+    "recordists": 15,
+    "species": 3,
+    "top1": 0.96,
+    "species_top1": 0.979,
+    "recordist_top1": 0.933,
+    "group_level": 0.96,
+    "restricted_top1": 0.96,
+    "restricted_species_top1": 0.979,
+    "outside_predicted_inside": 3,
+    "outside_n": 397,
+    "gate_precision": 0.889,
+    "species_top1_ci": [
+     0.9,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.875,
+     1.0
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 73,
+    "recordists": 8,
+    "species": 5,
+    "recordists_without_poveda": 7,
+    "pooled_mae": 3.899,
+    "B1_pooled_mae": 5.361,
+    "recordist_mae": 2.642,
+    "B1_recordist_mae": 3.504,
+    "within_species_slope": 0.288,
+    "within_species_slope_true_species": 0.425,
+    "within_species_sd_y": 2.42,
+    "species_with_3plus_val": 5,
+    "recordist_mae_ci": [
+     2.099,
+     3.114
+    ],
+    "v3_minus_B1_recordist_mae": -0.862,
+    "v3_minus_B1_ci": [
+     -1.555,
+     -0.278
+    ],
+    "slope_ci": [
+     0.117,
+     1.483
+    ],
+    "without_poveda": {
+     "n": 36,
+     "recordist_mae": 2.327,
+     "B1_recordist_mae": 3.117,
+     "slope": 0.988
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 247,
+     "recordists": 6,
+     "typed_on_station_slope": 0.809,
+     "mae": 2.97
+    },
+    "val": {
+     "n": 28,
+     "recordists": 5,
+     "typed_on_station_slope": 0.402,
+     "mae": 1.02
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 28,
+     "recordists": 5,
+     "W": 1.79,
+     "Wcal": 1.84,
+     "v3_s0": 2.3,
+     "B1": 3.56
+    }
+   }
+  },
+  "Gryllotalpidae": {
+   "species": [
+    "Gryllotalpa africana",
+    "Gryllotalpa gryllotalpa",
+    "Gryllotalpa vineae"
+   ],
+   "counts": {
+    "classes": 3,
+    "train_recordings": 514,
+    "train_recordists": 181,
+    "train_by_source": {
+     "xc_fold1": 142,
+     "eco": 57,
+     "inat": 284,
+     "bioacoustica": 13,
+     "xc": 18
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 1,
+    "classes_with_5plus_train_recordists": 3,
+    "val_recordings": 12,
+    "val_recordists": 2,
+    "val_species": 3,
+    "val_poveda": 9,
+    "dev_recordings": 43,
+    "dev_recordists": 24,
+    "dev_species": 2,
+    "typed_train_recordings": 142,
+    "typed_train_recordists": 6,
+    "typed_train_species_with_3plus_recordists": 2,
+    "typed_val_recordings": 12,
+    "typed_val_recordists": 2,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 15,
+    "station_labelled_rows_R15": 34,
+    "station_labelled_recordists_R15": 29,
+    "station_matched_fold1_train": 139,
+    "station_matched_fold1_val": 2,
+    "date_time_place": {
+     "fold1_train": 137,
+     "fold1_val": 3,
+     "inat_train": 264,
+     "inat_dev": 35,
+     "xc_subset": 14,
+     "bioacoustica": 1,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 13
+    },
+    "date_time_place_total": 467,
+    "date_time_place_recordists_total": 192,
+    "v4_late_rows": 14
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 12,
+    "recordists": 2,
+    "species": 3,
+    "top1": 0.917,
+    "species_top1": 0.933,
+    "recordist_top1": 0.944,
+    "group_level": 1.0,
+    "restricted_top1": 0.917,
+    "restricted_species_top1": 0.933,
+    "outside_predicted_inside": 1,
+    "outside_n": 782,
+    "gate_precision": 0.923
+   },
+   "naming_dev_xd_N1": {
+    "n": 43,
+    "recordists": 24,
+    "species": 2,
+    "top1": 0.907,
+    "species_top1": 0.9,
+    "recordist_top1": 0.93,
+    "group_level": 0.907,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 3,
+    "outside_n": 379,
+    "gate_precision": 0.929,
+    "species_top1_ci": [
+     0.792,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.88,
+     1.0
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 12,
+    "recordists": 2,
+    "species": 3,
+    "recordists_without_poveda": 1,
+    "pooled_mae": 4.055,
+    "B1_pooled_mae": 2.793,
+    "recordist_mae": 3.509,
+    "B1_recordist_mae": 2.317,
+    "within_species_slope": 0.303,
+    "within_species_slope_true_species": 0.287,
+    "within_species_sd_y": 2.81,
+    "species_with_3plus_val": 3,
+    "without_poveda": {
+     "n": 3,
+     "recordist_mae": 2.418,
+     "B1_recordist_mae": 1.366,
+     "slope": 0.111
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 134,
+     "recordists": 4,
+     "typed_on_station_slope": 1.019,
+     "mae": 2.7
+    },
+    "val": {
+     "n": 2
+    }
+   }
+  },
+  "Tettigoniidae": {
+   "species": null,
+   "counts": {
+    "classes": 139,
+    "train_recordings": 9287,
+    "train_recordists": 754,
+    "train_by_source": {
+     "xc_fold1": 5054,
+     "eco": 1338,
+     "inat": 1666,
+     "bioacoustica": 443,
+     "xc": 786
+    },
+    "train_north_america_recordings": 277,
+    "classes_under_100_train": 112,
+    "classes_with_5plus_train_recordists": 69,
+    "val_recordings": 261,
+    "val_recordists": 33,
+    "val_species": 45,
+    "val_poveda": 133,
+    "dev_recordings": 153,
+    "dev_recordists": 95,
+    "dev_species": 21,
+    "typed_train_recordings": 5054,
+    "typed_train_recordists": 21,
+    "typed_train_species_with_3plus_recordists": 61,
+    "typed_val_recordings": 261,
+    "typed_val_recordists": 33,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 913,
+    "station_labelled_rows_R15": 231,
+    "station_labelled_recordists_R15": 112,
+    "station_matched_fold1_train": 4241,
+    "station_matched_fold1_val": 136,
+    "date_time_place": {
+     "fold1_train": 4047,
+     "fold1_val": 124,
+     "inat_train": 1586,
+     "inat_dev": 135,
+     "xc_subset": 746,
+     "bioacoustica": 35,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 337
+    },
+    "date_time_place_total": 7010,
+    "date_time_place_recordists_total": 835,
+    "v4_late_rows": 342
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 261,
+    "recordists": 33,
+    "species": 45,
+    "top1": 0.705,
+    "species_top1": 0.531,
+    "recordist_top1": 0.693,
+    "group_level": 0.916,
+    "restricted_top1": 0.716,
+    "restricted_species_top1": 0.538,
+    "outside_predicted_inside": 27,
+    "outside_n": 533,
+    "gate_precision": 0.898,
+    "species_top1_ci": [
+     0.441,
+     0.672
+    ],
+    "recordist_top1_ci": [
+     0.585,
+     0.797
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 153,
+    "recordists": 95,
+    "species": 21,
+    "top1": 0.856,
+    "species_top1": 0.709,
+    "recordist_top1": 0.877,
+    "group_level": 0.967,
+    "restricted_top1": 0.863,
+    "restricted_species_top1": 0.71,
+    "outside_predicted_inside": 9,
+    "outside_n": 269,
+    "gate_precision": 0.943,
+    "species_top1_ci": [
+     0.661,
+     0.859
+    ],
+    "recordist_top1_ci": [
+     0.835,
+     0.92
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 261,
+    "recordists": 33,
+    "species": 45,
+    "recordists_without_poveda": 32,
+    "pooled_mae": 3.444,
+    "B1_pooled_mae": 3.968,
+    "recordist_mae": 3.461,
+    "B1_recordist_mae": 4.022,
+    "within_species_slope": 0.244,
+    "within_species_slope_true_species": 0.278,
+    "within_species_sd_y": 3.14,
+    "species_with_3plus_val": 22,
+    "recordist_mae_ci": [
+     2.804,
+     4.092
+    ],
+    "v3_minus_B1_recordist_mae": -0.561,
+    "v3_minus_B1_ci": [
+     -1.237,
+     0.11
+    ],
+    "slope_ci": [
+     0.07,
+     0.339
+    ],
+    "without_poveda": {
+     "n": 128,
+     "recordist_mae": 3.462,
+     "B1_recordist_mae": 4.037,
+     "slope": 0.209
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 3664,
+     "recordists": 16,
+     "typed_on_station_slope": 0.556,
+     "mae": 3.74
+    },
+    "val": {
+     "n": 70,
+     "recordists": 24,
+     "typed_on_station_slope": 1.058,
+     "mae": 2.81
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 70,
+     "recordists": 24,
+     "W": 3.13,
+     "Wcal": 2.86,
+     "v3_s0": 3.46,
+     "B1": 4.63
+    }
+   }
+  },
+  "Tettigoniinae": {
+   "species": null,
+   "counts": {
+    "classes": 68,
+    "train_recordings": 5360,
+    "train_recordists": 479,
+    "train_by_source": {
+     "xc_fold1": 2775,
+     "eco": 850,
+     "inat": 1131,
+     "bioacoustica": 231,
+     "xc": 373
+    },
+    "train_north_america_recordings": 54,
+    "classes_under_100_train": 51,
+    "classes_with_5plus_train_recordists": 37,
+    "val_recordings": 201,
+    "val_recordists": 24,
+    "val_species": 28,
+    "val_poveda": 116,
+    "dev_recordings": 110,
+    "dev_recordists": 64,
+    "dev_species": 14,
+    "typed_train_recordings": 2775,
+    "typed_train_recordists": 15,
+    "typed_train_species_with_3plus_recordists": 31,
+    "typed_val_recordings": 201,
+    "typed_val_recordists": 24,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 485,
+    "station_labelled_rows_R15": 147,
+    "station_labelled_recordists_R15": 74,
+    "station_matched_fold1_train": 2407,
+    "station_matched_fold1_val": 107,
+    "date_time_place": {
+     "fold1_train": 2333,
+     "fold1_val": 80,
+     "inat_train": 1073,
+     "inat_dev": 95,
+     "xc_subset": 354,
+     "bioacoustica": 15,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 166
+    },
+    "date_time_place_total": 4116,
+    "date_time_place_recordists_total": 524,
+    "v4_late_rows": 170
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 201,
+    "recordists": 24,
+    "species": 28,
+    "top1": 0.741,
+    "species_top1": 0.591,
+    "recordist_top1": 0.752,
+    "group_level": 0.876,
+    "restricted_top1": 0.781,
+    "restricted_species_top1": 0.613,
+    "outside_predicted_inside": 18,
+    "outside_n": 593,
+    "gate_precision": 0.907,
+    "species_top1_ci": [
+     0.486,
+     0.739
+    ],
+    "recordist_top1_ci": [
+     0.648,
+     0.861
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 110,
+    "recordists": 64,
+    "species": 14,
+    "top1": 0.827,
+    "species_top1": 0.673,
+    "recordist_top1": 0.833,
+    "group_level": 0.936,
+    "restricted_top1": 0.864,
+    "restricted_species_top1": 0.758,
+    "outside_predicted_inside": 5,
+    "outside_n": 312,
+    "gate_precision": 0.954,
+    "species_top1_ci": [
+     0.586,
+     0.85
+    ],
+    "recordist_top1_ci": [
+     0.775,
+     0.895
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 201,
+    "recordists": 24,
+    "species": 28,
+    "recordists_without_poveda": 23,
+    "pooled_mae": 3.156,
+    "B1_pooled_mae": 3.819,
+    "recordist_mae": 3.186,
+    "B1_recordist_mae": 4.607,
+    "within_species_slope": 0.276,
+    "within_species_slope_true_species": 0.311,
+    "within_species_sd_y": 3.25,
+    "species_with_3plus_val": 16,
+    "recordist_mae_ci": [
+     2.457,
+     3.855
+    ],
+    "v3_minus_B1_recordist_mae": -1.421,
+    "v3_minus_B1_ci": [
+     -2.024,
+     -0.759
+    ],
+    "slope_ci": [
+     -0.006,
+     0.397
+    ],
+    "without_poveda": {
+     "n": 85,
+     "recordist_mae": 3.193,
+     "B1_recordist_mae": 4.662,
+     "slope": 0.191
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 2128,
+     "recordists": 11,
+     "typed_on_station_slope": 0.541,
+     "mae": 3.89
+    },
+    "val": {
+     "n": 47,
+     "recordists": 17,
+     "typed_on_station_slope": 1.125,
+     "mae": 2.5
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 47,
+     "recordists": 17,
+     "W": 2.69,
+     "Wcal": 2.71,
+     "v3_s0": 3.37,
+     "B1": 4.89
+    }
+   }
+  },
+  "Phaneropterinae": {
+   "species": null,
+   "counts": {
+    "classes": 45,
+    "train_recordings": 1962,
+    "train_recordists": 73,
+    "train_by_source": {
+     "xc_fold1": 1395,
+     "eco": 212,
+     "inat": 77,
+     "bioacoustica": 91,
+     "xc": 187
+    },
+    "train_north_america_recordings": 4,
+    "classes_under_100_train": 41,
+    "classes_with_5plus_train_recordists": 15,
+    "val_recordings": 23,
+    "val_recordists": 13,
+    "val_species": 7,
+    "val_poveda": 4,
+    "dev_recordings": 3,
+    "dev_recordists": 2,
+    "dev_species": 2,
+    "typed_train_recordings": 1395,
+    "typed_train_recordists": 9,
+    "typed_train_species_with_3plus_recordists": 19,
+    "typed_val_recordings": 23,
+    "typed_val_recordists": 13,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 186,
+    "station_labelled_rows_R15": 16,
+    "station_labelled_recordists_R15": 10,
+    "station_matched_fold1_train": 1062,
+    "station_matched_fold1_val": 14,
+    "date_time_place": {
+     "fold1_train": 963,
+     "fold1_val": 21,
+     "inat_train": 71,
+     "inat_dev": 1,
+     "xc_subset": 176,
+     "bioacoustica": 2,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 66
+    },
+    "date_time_place_total": 1300,
+    "date_time_place_recordists_total": 62,
+    "v4_late_rows": 66
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 23,
+    "recordists": 13,
+    "species": 7,
+    "top1": 0.565,
+    "species_top1": 0.352,
+    "recordist_top1": 0.431,
+    "group_level": 0.739,
+    "restricted_top1": 0.696,
+    "restricted_species_top1": 0.448,
+    "outside_predicted_inside": 17,
+    "outside_n": 771,
+    "gate_precision": 0.5,
+    "species_top1_ci": [
+     0.117,
+     0.606
+    ],
+    "recordist_top1_ci": [
+     0.222,
+     0.625
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 3,
+    "recordists": 2,
+    "species": 2,
+    "top1": 0.667,
+    "species_top1": 0.75,
+    "recordist_top1": 0.75,
+    "group_level": 0.667,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 3,
+    "outside_n": 419,
+    "gate_precision": 0.4
+   },
+   "temperature_val_v3_s0": {
+    "n": 23,
+    "recordists": 13,
+    "species": 7,
+    "recordists_without_poveda": 12,
+    "pooled_mae": 3.367,
+    "B1_pooled_mae": 3.813,
+    "recordist_mae": 3.223,
+    "B1_recordist_mae": 3.189,
+    "within_species_slope": 0.235,
+    "within_species_slope_true_species": 0.342,
+    "within_species_sd_y": 3.41,
+    "species_with_3plus_val": 2,
+    "recordist_mae_ci": [
+     2.35,
+     4.11
+    ],
+    "v3_minus_B1_recordist_mae": 0.034,
+    "v3_minus_B1_ci": [
+     -0.838,
+     0.881
+    ],
+    "slope_ci": [
+     -0.157,
+     0.484
+    ],
+    "without_poveda": {
+     "n": 19,
+     "recordist_mae": 3.094,
+     "B1_recordist_mae": 2.973,
+     "slope": 0.233
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 839,
+     "recordists": 8,
+     "typed_on_station_slope": 0.483,
+     "mae": 3.68
+    },
+    "val": {
+     "n": 13,
+     "recordists": 8,
+     "typed_on_station_slope": 1.057,
+     "mae": 3.98
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 13,
+     "recordists": 8,
+     "W": 3.89,
+     "Wcal": 3.04,
+     "v3_s0": 3.38,
+     "B1": 4.0
+    }
+   }
+  },
+  "Bradyporinae (Ephippigerini, Pycnogaster)": {
+   "species": [
+    "Baetica ustulata",
+    "Ephippiger diurnus",
+    "Ephippiger ephippiger",
+    "Ephippiger perforatus",
+    "Ephippiger persicarius",
+    "Ephippiger terrestris",
+    "Ephippigerida areolaria",
+    "Lluciapomaresius asturiensis",
+    "Lluciapomaresius stalii",
+    "Neocallicrania selligera",
+    "Parasteropleurus martorellii",
+    "Pycnogaster inermis",
+    "Pycnogaster jugicola",
+    "Sorapagus catalaunicus",
+    "Steropleurus andalusius",
+    "Uromenus brevicollis",
+    "Uromenus rugosicollis"
+   ],
+   "counts": {
+    "classes": 17,
+    "train_recordings": 969,
+    "train_recordists": 64,
+    "train_by_source": {
+     "xc_fold1": 501,
+     "eco": 170,
+     "inat": 47,
+     "bioacoustica": 96,
+     "xc": 155
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 14,
+    "classes_with_5plus_train_recordists": 11,
+    "val_recordings": 8,
+    "val_recordists": 5,
+    "val_species": 4,
+    "val_poveda": 3,
+    "dev_recordings": 3,
+    "dev_recordists": 3,
+    "dev_species": 2,
+    "typed_train_recordings": 501,
+    "typed_train_recordists": 7,
+    "typed_train_species_with_3plus_recordists": 7,
+    "typed_val_recordings": 8,
+    "typed_val_recordists": 5,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 146,
+    "station_labelled_rows_R15": 16,
+    "station_labelled_recordists_R15": 12,
+    "station_matched_fold1_train": 450,
+    "station_matched_fold1_val": 7,
+    "date_time_place": {
+     "fold1_train": 429,
+     "fold1_val": 5,
+     "inat_train": 42,
+     "inat_dev": 2,
+     "xc_subset": 151,
+     "bioacoustica": 14,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 64
+    },
+    "date_time_place_total": 707,
+    "date_time_place_recordists_total": 52,
+    "v4_late_rows": 64
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 8,
+    "recordists": 5,
+    "species": 4,
+    "top1": 0.125,
+    "species_top1": 0.125,
+    "recordist_top1": 0.2,
+    "group_level": 0.25,
+    "restricted_top1": 0.375,
+    "restricted_species_top1": 0.375,
+    "outside_predicted_inside": 7,
+    "outside_n": 786,
+    "gate_precision": 0.222,
+    "species_top1_ci": [
+     0.0,
+     0.5
+    ],
+    "recordist_top1_ci": [
+     0.0,
+     0.5
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 3,
+    "recordists": 3,
+    "species": 2,
+    "top1": 0.667,
+    "species_top1": 0.5,
+    "recordist_top1": 0.667,
+    "group_level": 1.0,
+    "restricted_top1": 0.667,
+    "restricted_species_top1": 0.5,
+    "outside_predicted_inside": 0,
+    "outside_n": 419,
+    "gate_precision": 1.0,
+    "species_top1_ci": [
+     0.0,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.0,
+     1.0
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 8,
+    "recordists": 5,
+    "species": 4,
+    "recordists_without_poveda": 4,
+    "pooled_mae": 5.294,
+    "B1_pooled_mae": 6.644,
+    "recordist_mae": 5.323,
+    "B1_recordist_mae": 7.375,
+    "within_species_slope": NaN,
+    "within_species_slope_true_species": NaN,
+    "within_species_sd_y": 0.0,
+    "species_with_3plus_val": 1,
+    "recordist_mae_ci": [
+     2.874,
+     7.568
+    ],
+    "v3_minus_B1_recordist_mae": -2.052,
+    "v3_minus_B1_ci": [
+     -3.393,
+     -0.64
+    ],
+    "slope_ci": null,
+    "without_poveda": {
+     "n": 5,
+     "recordist_mae": 5.476,
+     "B1_recordist_mae": 8.245,
+     "slope": NaN
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 407,
+     "recordists": 6,
+     "typed_on_station_slope": 0.711,
+     "mae": 3.64
+    },
+    "val": {
+     "n": 4
+    }
+   }
+  },
+  "Conocephalinae": {
+   "species": [
+    "Conocephalus concolor",
+    "Conocephalus conocephalus",
+    "Conocephalus dorsalis",
+    "Conocephalus fuscus",
+    "Ruspolia nitidula"
+   ],
+   "counts": {
+    "classes": 5,
+    "train_recordings": 594,
+    "train_recordists": 103,
+    "train_by_source": {
+     "xc_fold1": 197,
+     "eco": 102,
+     "inat": 205,
+     "bioacoustica": 23,
+     "xc": 67
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 3,
+    "classes_with_5plus_train_recordists": 3,
+    "val_recordings": 27,
+    "val_recordists": 9,
+    "val_species": 4,
+    "val_poveda": 10,
+    "dev_recordings": 11,
+    "dev_recordists": 8,
+    "dev_species": 2,
+    "typed_train_recordings": 197,
+    "typed_train_recordists": 6,
+    "typed_train_species_with_3plus_recordists": 3,
+    "typed_val_recordings": 27,
+    "typed_val_recordists": 9,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 93,
+    "station_labelled_rows_R15": 25,
+    "station_labelled_recordists_R15": 15,
+    "station_matched_fold1_train": 164,
+    "station_matched_fold1_val": 7,
+    "date_time_place": {
+     "fold1_train": 150,
+     "fold1_val": 17,
+     "inat_train": 197,
+     "inat_dev": 11,
+     "xc_subset": 64,
+     "bioacoustica": 4,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 41
+    },
+    "date_time_place_total": 484,
+    "date_time_place_recordists_total": 114,
+    "v4_late_rows": 41
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 27,
+    "recordists": 9,
+    "species": 4,
+    "top1": 0.704,
+    "species_top1": 0.6,
+    "recordist_top1": 0.667,
+    "group_level": 0.704,
+    "restricted_top1": 0.815,
+    "restricted_species_top1": 0.663,
+    "outside_predicted_inside": 8,
+    "outside_n": 767,
+    "gate_precision": 0.704,
+    "species_top1_ci": [
+     0.447,
+     0.846
+    ],
+    "recordist_top1_ci": [
+     0.48,
+     0.88
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 11,
+    "recordists": 8,
+    "species": 2,
+    "top1": 1.0,
+    "species_top1": 1.0,
+    "recordist_top1": 1.0,
+    "group_level": 1.0,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 2,
+    "outside_n": 411,
+    "gate_precision": 0.846,
+    "species_top1_ci": [
+     1.0,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 27,
+    "recordists": 9,
+    "species": 4,
+    "recordists_without_poveda": 8,
+    "pooled_mae": 4.801,
+    "B1_pooled_mae": 4.474,
+    "recordist_mae": 3.912,
+    "B1_recordist_mae": 4.377,
+    "within_species_slope": -0.054,
+    "within_species_slope_true_species": -0.1,
+    "within_species_sd_y": 2.87,
+    "species_with_3plus_val": 3,
+    "recordist_mae_ci": [
+     2.916,
+     4.957
+    ],
+    "v3_minus_B1_recordist_mae": -0.465,
+    "v3_minus_B1_ci": [
+     -1.685,
+     0.716
+    ],
+    "slope_ci": [
+     -0.901,
+     0.798
+    ],
+    "without_poveda": {
+     "n": 17,
+     "recordist_mae": 3.548,
+     "B1_recordist_mae": 4.292,
+     "slope": 0.284
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 133,
+     "recordists": 5,
+     "typed_on_station_slope": 0.881,
+     "mae": 2.16
+    },
+    "val": {
+     "n": 5
+    }
+   }
+  },
+  "Platycleis": {
+   "species": [
+    "Platycleis affinis",
+    "Platycleis albopunctata",
+    "Platycleis escalerai",
+    "Platycleis falx",
+    "Platycleis grisea",
+    "Platycleis intermedia",
+    "Platycleis sabulosa"
+   ],
+   "counts": {
+    "classes": 7,
+    "train_recordings": 775,
+    "train_recordists": 48,
+    "train_by_source": {
+     "xc_fold1": 463,
+     "eco": 195,
+     "inat": 33,
+     "bioacoustica": 50,
+     "xc": 34
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 4,
+    "classes_with_5plus_train_recordists": 6,
+    "val_recordings": 82,
+    "val_recordists": 9,
+    "val_species": 6,
+    "val_poveda": 53,
+    "dev_recordings": 1,
+    "dev_recordists": 1,
+    "dev_species": 1,
+    "typed_train_recordings": 463,
+    "typed_train_recordists": 7,
+    "typed_train_species_with_3plus_recordists": 4,
+    "typed_val_recordings": 82,
+    "typed_val_recordists": 9,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 76,
+    "station_labelled_rows_R15": 6,
+    "station_labelled_recordists_R15": 6,
+    "station_matched_fold1_train": 435,
+    "station_matched_fold1_val": 34,
+    "date_time_place": {
+     "fold1_train": 424,
+     "fold1_val": 27,
+     "inat_train": 30,
+     "inat_dev": 1,
+     "xc_subset": 31,
+     "bioacoustica": 3,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 9
+    },
+    "date_time_place_total": 525,
+    "date_time_place_recordists_total": 43,
+    "v4_late_rows": 9
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 82,
+    "recordists": 9,
+    "species": 6,
+    "top1": 0.768,
+    "species_top1": 0.748,
+    "recordist_top1": 0.735,
+    "group_level": 0.89,
+    "restricted_top1": 0.817,
+    "restricted_species_top1": 0.783,
+    "outside_predicted_inside": 6,
+    "outside_n": 712,
+    "gate_precision": 0.924,
+    "species_top1_ci": [
+     0.461,
+     0.836
+    ],
+    "recordist_top1_ci": [
+     0.583,
+     0.933
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 1,
+    "recordists": 1,
+    "species": 1,
+    "top1": 1.0,
+    "species_top1": 1.0,
+    "recordist_top1": 1.0,
+    "group_level": 1.0,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 1,
+    "outside_n": 421,
+    "gate_precision": 0.5
+   },
+   "temperature_val_v3_s0": {
+    "n": 82,
+    "recordists": 9,
+    "species": 6,
+    "recordists_without_poveda": 8,
+    "pooled_mae": 2.843,
+    "B1_pooled_mae": 3.849,
+    "recordist_mae": 4.309,
+    "B1_recordist_mae": 5.694,
+    "within_species_slope": 0.337,
+    "within_species_slope_true_species": 0.338,
+    "within_species_sd_y": 3.47,
+    "species_with_3plus_val": 5,
+    "recordist_mae_ci": [
+     2.717,
+     5.647
+    ],
+    "v3_minus_B1_recordist_mae": -1.385,
+    "v3_minus_B1_ci": [
+     -2.484,
+     -0.298
+    ],
+    "slope_ci": [
+     -0.272,
+     0.395
+    ],
+    "without_poveda": {
+     "n": 29,
+     "recordist_mae": 4.532,
+     "B1_recordist_mae": 5.961,
+     "slope": 0.193
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 407,
+     "recordists": 4,
+     "typed_on_station_slope": 0.573,
+     "mae": 3.64
+    },
+    "val": {
+     "n": 17,
+     "recordists": 5,
+     "typed_on_station_slope": 0.853,
+     "mae": 1.87
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 17,
+     "recordists": 5,
+     "W": 1.66,
+     "Wcal": 2.81,
+     "v3_s0": 3.07,
+     "B1": 5.13
+    }
+   }
+  },
+  "Tettigonia": {
+   "species": [
+    "Tettigonia cantans",
+    "Tettigonia caudata",
+    "Tettigonia hispanica",
+    "Tettigonia longispina",
+    "Tettigonia viridissima"
+   ],
+   "counts": {
+    "classes": 5,
+    "train_recordings": 949,
+    "train_recordists": 298,
+    "train_by_source": {
+     "xc_fold1": 288,
+     "eco": 168,
+     "inat": 430,
+     "bioacoustica": 38,
+     "xc": 25
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 3,
+    "classes_with_5plus_train_recordists": 4,
+    "val_recordings": 35,
+    "val_recordists": 12,
+    "val_species": 2,
+    "val_poveda": 21,
+    "dev_recordings": 53,
+    "dev_recordists": 40,
+    "dev_species": 3,
+    "typed_train_recordings": 288,
+    "typed_train_recordists": 9,
+    "typed_train_species_with_3plus_recordists": 4,
+    "typed_val_recordings": 35,
+    "typed_val_recordists": 12,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 58,
+    "station_labelled_rows_R15": 45,
+    "station_labelled_recordists_R15": 37,
+    "station_matched_fold1_train": 260,
+    "station_matched_fold1_val": 16,
+    "date_time_place": {
+     "fold1_train": 243,
+     "fold1_val": 14,
+     "inat_train": 411,
+     "inat_dev": 44,
+     "xc_subset": 18,
+     "bioacoustica": 5,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 53
+    },
+    "date_time_place_total": 788,
+    "date_time_place_recordists_total": 330,
+    "v4_late_rows": 56
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 35,
+    "recordists": 12,
+    "species": 2,
+    "top1": 0.886,
+    "species_top1": 0.718,
+    "recordist_top1": 0.875,
+    "group_level": 0.886,
+    "restricted_top1": 0.943,
+    "restricted_species_top1": 0.859,
+    "outside_predicted_inside": 4,
+    "outside_n": 759,
+    "gate_precision": 0.886,
+    "species_top1_ci": [
+     0.405,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.786,
+     1.0
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 53,
+    "recordists": 40,
+    "species": 3,
+    "top1": 0.83,
+    "species_top1": 0.73,
+    "recordist_top1": 0.832,
+    "group_level": 0.906,
+    "restricted_top1": 0.906,
+    "restricted_species_top1": 0.783,
+    "outside_predicted_inside": 3,
+    "outside_n": 369,
+    "gate_precision": 0.941,
+    "species_top1_ci": [
+     0.525,
+     0.933
+    ],
+    "recordist_top1_ci": [
+     0.76,
+     0.917
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 35,
+    "recordists": 12,
+    "species": 2,
+    "recordists_without_poveda": 11,
+    "pooled_mae": 3.05,
+    "B1_pooled_mae": 4.044,
+    "recordist_mae": 3.656,
+    "B1_recordist_mae": 5.051,
+    "within_species_slope": 0.334,
+    "within_species_slope_true_species": 0.337,
+    "within_species_sd_y": 4.27,
+    "species_with_3plus_val": 2,
+    "recordist_mae_ci": [
+     2.466,
+     4.71
+    ],
+    "v3_minus_B1_recordist_mae": -1.395,
+    "v3_minus_B1_ci": [
+     -2.412,
+     -0.332
+    ],
+    "slope_ci": [
+     0.188,
+     0.5
+    ],
+    "without_poveda": {
+     "n": 14,
+     "recordist_mae": 3.757,
+     "B1_recordist_mae": 5.246,
+     "slope": 0.312
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 225,
+     "recordists": 8,
+     "typed_on_station_slope": 0.473,
+     "mae": 4.55
+    },
+    "val": {
+     "n": 9
+    }
+   }
+  },
+  "Acrididae": {
+   "species": null,
+   "counts": {
+    "classes": 34,
+    "train_recordings": 4002,
+    "train_recordists": 221,
+    "train_by_source": {
+     "xc_fold1": 1260,
+     "eco": 829,
+     "inat": 824,
+     "bioacoustica": 469,
+     "xc": 620
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 20,
+    "classes_with_5plus_train_recordists": 29,
+    "val_recordings": 208,
+    "val_recordists": 24,
+    "val_species": 24,
+    "val_poveda": 114,
+    "dev_recordings": 40,
+    "dev_recordists": 22,
+    "dev_species": 15,
+    "typed_train_recordings": 1260,
+    "typed_train_recordists": 14,
+    "typed_train_species_with_3plus_recordists": 25,
+    "typed_val_recordings": 208,
+    "typed_val_recordists": 24,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 808,
+    "station_labelled_rows_R15": 142,
+    "station_labelled_recordists_R15": 52,
+    "station_matched_fold1_train": 969,
+    "station_matched_fold1_val": 77,
+    "date_time_place": {
+     "fold1_train": 613,
+     "fold1_val": 91,
+     "inat_train": 796,
+     "inat_dev": 38,
+     "xc_subset": 532,
+     "bioacoustica": 25,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 171
+    },
+    "date_time_place_total": 2266,
+    "date_time_place_recordists_total": 249,
+    "v4_late_rows": 177
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 208,
+    "recordists": 24,
+    "species": 24,
+    "top1": 0.75,
+    "species_top1": 0.696,
+    "recordist_top1": 0.726,
+    "group_level": 0.966,
+    "restricted_top1": 0.755,
+    "restricted_species_top1": 0.706,
+    "outside_predicted_inside": 9,
+    "outside_n": 586,
+    "gate_precision": 0.957,
+    "species_top1_ci": [
+     0.611,
+     0.828
+    ],
+    "recordist_top1_ci": [
+     0.608,
+     0.849
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 40,
+    "recordists": 22,
+    "species": 15,
+    "top1": 0.825,
+    "species_top1": 0.773,
+    "recordist_top1": 0.753,
+    "group_level": 0.9,
+    "restricted_top1": 0.875,
+    "restricted_species_top1": 0.857,
+    "outside_predicted_inside": 5,
+    "outside_n": 382,
+    "gate_precision": 0.878,
+    "species_top1_ci": [
+     0.606,
+     0.915
+    ],
+    "recordist_top1_ci": [
+     0.619,
+     0.897
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 208,
+    "recordists": 24,
+    "species": 24,
+    "recordists_without_poveda": 23,
+    "pooled_mae": 3.912,
+    "B1_pooled_mae": 3.527,
+    "recordist_mae": 3.695,
+    "B1_recordist_mae": 3.641,
+    "within_species_slope": -0.057,
+    "within_species_slope_true_species": -0.052,
+    "within_species_sd_y": 3.26,
+    "species_with_3plus_val": 15,
+    "recordist_mae_ci": [
+     2.863,
+     4.431
+    ],
+    "v3_minus_B1_recordist_mae": 0.054,
+    "v3_minus_B1_ci": [
+     -0.529,
+     0.592
+    ],
+    "slope_ci": [
+     -0.18,
+     0.321
+    ],
+    "without_poveda": {
+     "n": 94,
+     "recordist_mae": 3.665,
+     "B1_recordist_mae": 3.625,
+     "slope": 0.058
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 524,
+     "recordists": 11,
+     "typed_on_station_slope": 0.337,
+     "mae": 4.92
+    },
+    "val": {
+     "n": 52,
+     "recordists": 17,
+     "typed_on_station_slope": 0.345,
+     "mae": 2.6
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 52,
+     "recordists": 17,
+     "W": 2.78,
+     "Wcal": 2.75,
+     "v3_s0": 3.12,
+     "B1": 3.44
+    }
+   }
+  },
+  "Gomphocerinae": {
+   "species": null,
+   "counts": {
+    "classes": 33,
+    "train_recordings": 3968,
+    "train_recordists": 219,
+    "train_by_source": {
+     "xc_fold1": 1255,
+     "eco": 820,
+     "inat": 818,
+     "bioacoustica": 463,
+     "xc": 612
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 19,
+    "classes_with_5plus_train_recordists": 28,
+    "val_recordings": 204,
+    "val_recordists": 23,
+    "val_species": 23,
+    "val_poveda": 114,
+    "dev_recordings": 40,
+    "dev_recordists": 22,
+    "dev_species": 15,
+    "typed_train_recordings": 1255,
+    "typed_train_recordists": 14,
+    "typed_train_species_with_3plus_recordists": 25,
+    "typed_val_recordings": 204,
+    "typed_val_recordists": 23,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 804,
+    "station_labelled_rows_R15": 140,
+    "station_labelled_recordists_R15": 51,
+    "station_matched_fold1_train": 964,
+    "station_matched_fold1_val": 75,
+    "date_time_place": {
+     "fold1_train": 611,
+     "fold1_val": 89,
+     "inat_train": 790,
+     "inat_dev": 38,
+     "xc_subset": 526,
+     "bioacoustica": 25,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 168
+    },
+    "date_time_place_total": 2247,
+    "date_time_place_recordists_total": 245,
+    "v4_late_rows": 173
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 204,
+    "recordists": 23,
+    "species": 23,
+    "top1": 0.76,
+    "species_top1": 0.715,
+    "recordist_top1": 0.759,
+    "group_level": 0.98,
+    "restricted_top1": 0.76,
+    "restricted_species_top1": 0.715,
+    "outside_predicted_inside": 9,
+    "outside_n": 590,
+    "gate_precision": 0.957,
+    "species_top1_ci": [
+     0.636,
+     0.839
+    ],
+    "recordist_top1_ci": [
+     0.648,
+     0.88
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 40,
+    "recordists": 22,
+    "species": 15,
+    "top1": 0.825,
+    "species_top1": 0.773,
+    "recordist_top1": 0.753,
+    "group_level": 0.9,
+    "restricted_top1": 0.875,
+    "restricted_species_top1": 0.857,
+    "outside_predicted_inside": 5,
+    "outside_n": 382,
+    "gate_precision": 0.878,
+    "species_top1_ci": [
+     0.606,
+     0.915
+    ],
+    "recordist_top1_ci": [
+     0.619,
+     0.897
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 204,
+    "recordists": 23,
+    "species": 23,
+    "recordists_without_poveda": 22,
+    "pooled_mae": 3.944,
+    "B1_pooled_mae": 3.556,
+    "recordist_mae": 3.776,
+    "B1_recordist_mae": 3.677,
+    "within_species_slope": -0.063,
+    "within_species_slope_true_species": -0.06,
+    "within_species_sd_y": 3.33,
+    "species_with_3plus_val": 14,
+    "recordist_mae_ci": [
+     2.916,
+     4.541
+    ],
+    "v3_minus_B1_recordist_mae": 0.099,
+    "v3_minus_B1_ci": [
+     -0.517,
+     0.68
+    ],
+    "slope_ci": [
+     -0.172,
+     0.316
+    ],
+    "without_poveda": {
+     "n": 90,
+     "recordist_mae": 3.749,
+     "B1_recordist_mae": 3.661,
+     "slope": 0.049
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 522,
+     "recordists": 11,
+     "typed_on_station_slope": 0.337,
+     "mae": 4.92
+    },
+    "val": {
+     "n": 50,
+     "recordists": 16,
+     "typed_on_station_slope": 0.345,
+     "mae": 2.61
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 50,
+     "recordists": 16,
+     "W": 2.7,
+     "Wcal": 2.71,
+     "v3_s0": 3.19,
+     "B1": 3.48
+    }
+   }
+  },
+  "Chorthippus": {
+   "species": [
+    "Chorthippus apicalis",
+    "Chorthippus apricarius",
+    "Chorthippus biguttulus",
+    "Chorthippus binotatus",
+    "Chorthippus brunneus",
+    "Chorthippus dorsatus",
+    "Chorthippus jacobsi",
+    "Chorthippus mollis",
+    "Chorthippus nevadensis",
+    "Chorthippus rubratibialis",
+    "Chorthippus vagans"
+   ],
+   "counts": {
+    "classes": 11,
+    "train_recordings": 1977,
+    "train_recordists": 149,
+    "train_by_source": {
+     "xc_fold1": 676,
+     "eco": 285,
+     "inat": 491,
+     "bioacoustica": 272,
+     "xc": 253
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 4,
+    "classes_with_5plus_train_recordists": 9,
+    "val_recordings": 100,
+    "val_recordists": 17,
+    "val_species": 8,
+    "val_poveda": 53,
+    "dev_recordings": 21,
+    "dev_recordists": 11,
+    "dev_species": 5,
+    "typed_train_recordings": 676,
+    "typed_train_recordists": 10,
+    "typed_train_species_with_3plus_recordists": 9,
+    "typed_val_recordings": 100,
+    "typed_val_recordists": 17,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 396,
+    "station_labelled_rows_R15": 87,
+    "station_labelled_recordists_R15": 38,
+    "station_matched_fold1_train": 505,
+    "station_matched_fold1_val": 46,
+    "date_time_place": {
+     "fold1_train": 217,
+     "fold1_val": 46,
+     "inat_train": 478,
+     "inat_dev": 21,
+     "xc_subset": 232,
+     "bioacoustica": 8,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 99
+    },
+    "date_time_place_total": 1101,
+    "date_time_place_recordists_total": 164,
+    "v4_late_rows": 100
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 100,
+    "recordists": 17,
+    "species": 8,
+    "top1": 0.76,
+    "species_top1": 0.636,
+    "recordist_top1": 0.672,
+    "group_level": 0.76,
+    "restricted_top1": 0.91,
+    "restricted_species_top1": 0.86,
+    "outside_predicted_inside": 13,
+    "outside_n": 694,
+    "gate_precision": 0.854,
+    "species_top1_ci": [
+     0.47,
+     0.832
+    ],
+    "recordist_top1_ci": [
+     0.517,
+     0.842
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 21,
+    "recordists": 11,
+    "species": 5,
+    "top1": 0.857,
+    "species_top1": 0.82,
+    "recordist_top1": 0.727,
+    "group_level": 0.905,
+    "restricted_top1": 0.857,
+    "restricted_species_top1": 0.82,
+    "outside_predicted_inside": 4,
+    "outside_n": 401,
+    "gate_precision": 0.826,
+    "species_top1_ci": [
+     0.333,
+     0.982
+    ],
+    "recordist_top1_ci": [
+     0.5,
+     0.889
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 100,
+    "recordists": 17,
+    "species": 8,
+    "recordists_without_poveda": 16,
+    "pooled_mae": 4.072,
+    "B1_pooled_mae": 3.028,
+    "recordist_mae": 4.053,
+    "B1_recordist_mae": 3.25,
+    "within_species_slope": -0.174,
+    "within_species_slope_true_species": -0.159,
+    "within_species_sd_y": 3.28,
+    "species_with_3plus_val": 6,
+    "recordist_mae_ci": [
+     3.256,
+     4.858
+    ],
+    "v3_minus_B1_recordist_mae": 0.803,
+    "v3_minus_B1_ci": [
+     0.198,
+     1.372
+    ],
+    "slope_ci": [
+     -0.281,
+     0.11
+    ],
+    "without_poveda": {
+     "n": 47,
+     "recordist_mae": 4.015,
+     "B1_recordist_mae": 3.243,
+     "slope": -0.076
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 200,
+     "recordists": 7,
+     "typed_on_station_slope": 0.324,
+     "mae": 4.81
+    },
+    "val": {
+     "n": 28,
+     "recordists": 8,
+     "typed_on_station_slope": 0.254,
+     "mae": 2.24
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 28,
+     "recordists": 8,
+     "W": 2.27,
+     "Wcal": 2.29,
+     "v3_s0": 2.9,
+     "B1": 2.68
+    }
+   }
+  },
+  "North American species (majority of recordings)": {
+   "species": [
+    "Gryllodes sigillatus",
+    "Gryllus assimilis",
+    "Pterophylla camellifolia",
+    "Velarifictorus micado"
+   ],
+   "counts": {
+    "classes": 4,
+    "train_recordings": 563,
+    "train_recordists": 370,
+    "train_by_source": {
+     "xc_fold1": 62,
+     "eco": 6,
+     "inat": 477,
+     "bioacoustica": 4,
+     "xc": 14
+    },
+    "train_north_america_recordings": 447,
+    "classes_under_100_train": 2,
+    "classes_with_5plus_train_recordists": 4,
+    "val_recordings": 15,
+    "val_recordists": 2,
+    "val_species": 3,
+    "val_poveda": 0,
+    "dev_recordings": 60,
+    "dev_recordists": 51,
+    "dev_species": 4,
+    "typed_train_recordings": 62,
+    "typed_train_recordists": 5,
+    "typed_train_species_with_3plus_recordists": 2,
+    "typed_val_recordings": 15,
+    "typed_val_recordists": 2,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 2,
+    "station_labelled_rows_R15": 76,
+    "station_labelled_recordists_R15": 51,
+    "station_matched_fold1_train": 51,
+    "station_matched_fold1_val": 12,
+    "date_time_place": {
+     "fold1_train": 61,
+     "fold1_val": 15,
+     "inat_train": 461,
+     "inat_dev": 59,
+     "xc_subset": 11,
+     "bioacoustica": 0,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 5
+    },
+    "date_time_place_total": 612,
+    "date_time_place_recordists_total": 415,
+    "v4_late_rows": 12
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 15,
+    "recordists": 2,
+    "species": 3,
+    "top1": 0.933,
+    "species_top1": 0.97,
+    "recordist_top1": 0.955,
+    "group_level": 0.933,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 0,
+    "outside_n": 779,
+    "gate_precision": 1.0
+   },
+   "naming_dev_xd_N1": {
+    "n": 60,
+    "recordists": 51,
+    "species": 4,
+    "top1": 0.833,
+    "species_top1": 0.91,
+    "recordist_top1": 0.869,
+    "group_level": 0.867,
+    "restricted_top1": 0.933,
+    "restricted_species_top1": 0.964,
+    "outside_predicted_inside": 1,
+    "outside_n": 362,
+    "gate_precision": 0.981,
+    "species_top1_ci": [
+     0.828,
+     0.956
+    ],
+    "recordist_top1_ci": [
+     0.804,
+     0.934
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 15,
+    "recordists": 2,
+    "species": 3,
+    "recordists_without_poveda": 2,
+    "pooled_mae": 2.342,
+    "B1_pooled_mae": 3.792,
+    "recordist_mae": 2.683,
+    "B1_recordist_mae": 3.577,
+    "within_species_slope": -0.149,
+    "within_species_slope_true_species": -0.331,
+    "within_species_sd_y": 1.73,
+    "species_with_3plus_val": 2,
+    "without_poveda": {
+     "n": 15,
+     "recordist_mae": 2.683,
+     "B1_recordist_mae": 3.577,
+     "slope": -0.149
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 51,
+     "recordists": 3,
+     "typed_on_station_slope": 0.744,
+     "mae": 2.0
+    },
+    "val": {
+     "n": 12,
+     "recordists": 2,
+     "typed_on_station_slope": 0.732,
+     "mae": 0.82
+    }
+   }
+  },
+  "North American native species (Pterophylla camellifolia, Gryllus assimilis)": {
+   "species": [
+    "Gryllus assimilis",
+    "Pterophylla camellifolia"
+   ],
+   "counts": {
+    "classes": 2,
+    "train_recordings": 260,
+    "train_recordists": 214,
+    "train_by_source": {
+     "xc_fold1": 40,
+     "inat": 218,
+     "xc": 2
+    },
+    "train_north_america_recordings": 237,
+    "classes_under_100_train": 1,
+    "classes_with_5plus_train_recordists": 2,
+    "val_recordings": 1,
+    "val_recordists": 1,
+    "val_species": 1,
+    "val_poveda": 0,
+    "dev_recordings": 27,
+    "dev_recordists": 27,
+    "dev_species": 2,
+    "typed_train_recordings": 40,
+    "typed_train_recordists": 3,
+    "typed_train_species_with_3plus_recordists": 1,
+    "typed_val_recordings": 1,
+    "typed_val_recordists": 1,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 0,
+    "station_labelled_rows_R15": 28,
+    "station_labelled_recordists_R15": 26,
+    "station_matched_fold1_train": 38,
+    "station_matched_fold1_val": 1,
+    "date_time_place": {
+     "fold1_train": 39,
+     "fold1_val": 1,
+     "inat_train": 215,
+     "inat_dev": 27,
+     "xc_subset": 2,
+     "bioacoustica": 0,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 0
+    },
+    "date_time_place_total": 284,
+    "date_time_place_recordists_total": 239,
+    "v4_late_rows": 1
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 1,
+    "recordists": 1,
+    "species": 1,
+    "top1": 1.0,
+    "species_top1": 1.0,
+    "recordist_top1": 1.0,
+    "group_level": 1.0,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 0,
+    "outside_n": 793,
+    "gate_precision": 1.0
+   },
+   "naming_dev_xd_N1": {
+    "n": 27,
+    "recordists": 27,
+    "species": 2,
+    "top1": 0.963,
+    "species_top1": 0.981,
+    "recordist_top1": 0.963,
+    "group_level": 0.963,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 3,
+    "outside_n": 395,
+    "gate_precision": 0.897,
+    "species_top1_ci": [
+     0.889,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.933,
+     1.0
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 1,
+    "recordists": 1,
+    "species": 1,
+    "recordists_without_poveda": 1,
+    "pooled_mae": 4.969,
+    "B1_pooled_mae": 5.466,
+    "recordist_mae": 4.969,
+    "B1_recordist_mae": 5.466,
+    "within_species_slope": NaN,
+    "within_species_slope_true_species": NaN,
+    "within_species_sd_y": null,
+    "species_with_3plus_val": 0,
+    "without_poveda": {
+     "n": 1,
+     "recordist_mae": 4.969,
+     "B1_recordist_mae": 5.466,
+     "slope": NaN
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 38,
+     "recordists": 2,
+     "typed_on_station_slope": 0.68,
+     "mae": 2.05
+    },
+    "val": {
+     "n": 1
+    }
+   }
+  },
+  "crickets of North America (any class with NA recordings, cricket families)": {
+   "species": [
+    "Acheta domesticus",
+    "Gryllodes sigillatus",
+    "Gryllus assimilis",
+    "Velarifictorus micado"
+   ],
+   "counts": {
+    "classes": 4,
+    "train_recordings": 556,
+    "train_recordists": 253,
+    "train_by_source": {
+     "xc_fold1": 67,
+     "eco": 17,
+     "inat": 426,
+     "bioacoustica": 14,
+     "xc": 32
+    },
+    "train_north_america_recordings": 234,
+    "classes_under_100_train": 2,
+    "classes_with_5plus_train_recordists": 4,
+    "val_recordings": 22,
+    "val_recordists": 3,
+    "val_species": 3,
+    "val_poveda": 0,
+    "dev_recordings": 46,
+    "dev_recordists": 37,
+    "dev_species": 4,
+    "typed_train_recordings": 67,
+    "typed_train_recordists": 7,
+    "typed_train_species_with_3plus_recordists": 3,
+    "typed_val_recordings": 22,
+    "typed_val_recordists": 3,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 14,
+    "station_labelled_rows_R15": 70,
+    "station_labelled_recordists_R15": 40,
+    "station_matched_fold1_train": 52,
+    "station_matched_fold1_val": 17,
+    "date_time_place": {
+     "fold1_train": 61,
+     "fold1_val": 22,
+     "inat_train": 403,
+     "inat_dev": 44,
+     "xc_subset": 15,
+     "bioacoustica": 0,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 7
+    },
+    "date_time_place_total": 552,
+    "date_time_place_recordists_total": 282,
+    "v4_late_rows": 20
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 22,
+    "recordists": 3,
+    "species": 3,
+    "top1": 0.682,
+    "species_top1": 0.72,
+    "recordist_top1": 0.863,
+    "group_level": 0.682,
+    "restricted_top1": 0.727,
+    "restricted_species_top1": 0.75,
+    "outside_predicted_inside": 3,
+    "outside_n": 772,
+    "gate_precision": 0.833,
+    "species_top1_ci": [
+     0.455,
+     1.0
+    ],
+    "recordist_top1_ci": [
+     0.588,
+     1.0
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 46,
+    "recordists": 37,
+    "species": 4,
+    "top1": 0.739,
+    "species_top1": 0.857,
+    "recordist_top1": 0.775,
+    "group_level": 0.761,
+    "restricted_top1": 0.891,
+    "restricted_species_top1": 0.955,
+    "outside_predicted_inside": 0,
+    "outside_n": 376,
+    "gate_precision": 1.0,
+    "species_top1_ci": [
+     0.742,
+     0.922
+    ],
+    "recordist_top1_ci": [
+     0.683,
+     0.877
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 22,
+    "recordists": 3,
+    "species": 3,
+    "recordists_without_poveda": 3,
+    "pooled_mae": 3.026,
+    "B1_pooled_mae": 4.341,
+    "recordist_mae": 3.211,
+    "B1_recordist_mae": 3.126,
+    "within_species_slope": 0.332,
+    "within_species_slope_true_species": 0.206,
+    "within_species_sd_y": 1.84,
+    "species_with_3plus_val": 3,
+    "recordist_mae_ci": [
+     2.897,
+     3.775
+    ],
+    "v3_minus_B1_recordist_mae": 0.085,
+    "v3_minus_B1_ci": [
+     -2.0,
+     1.692
+    ],
+    "slope_ci": [
+     -0.159,
+     0.544
+    ],
+    "without_poveda": {
+     "n": 22,
+     "recordist_mae": 3.211,
+     "B1_recordist_mae": 3.126,
+     "slope": 0.332
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 51,
+     "recordists": 5,
+     "typed_on_station_slope": 0.815,
+     "mae": 2.0
+    },
+    "val": {
+     "n": 17,
+     "recordists": 1,
+     "typed_on_station_slope": 0.724,
+     "mae": 0.53
+    }
+   }
+  },
+  "European species (majority of recordings)": {
+   "species": null,
+   "counts": {
+    "classes": 190,
+    "train_recordings": 16784,
+    "train_recordists": 1121,
+    "train_by_source": {
+     "xc_fold1": 7418,
+     "eco": 2907,
+     "inat": 3932,
+     "bioacoustica": 972,
+     "xc": 1555
+    },
+    "train_north_america_recordings": 64,
+    "classes_under_100_train": 138,
+    "classes_with_5plus_train_recordists": 113,
+    "val_recordings": 750,
+    "val_recordists": 58,
+    "val_species": 85,
+    "val_poveda": 443,
+    "dev_recordings": 362,
+    "dev_recordists": 155,
+    "dev_species": 48,
+    "typed_train_recordings": 7418,
+    "typed_train_recordists": 24,
+    "typed_train_species_with_3plus_recordists": 97,
+    "typed_val_recordings": 750,
+    "typed_val_recordists": 58,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 1961,
+    "station_labelled_rows_R15": 529,
+    "station_labelled_recordists_R15": 169,
+    "station_matched_fold1_train": 6193,
+    "station_matched_fold1_val": 382,
+    "date_time_place": {
+     "fold1_train": 5653,
+     "fold1_val": 301,
+     "inat_train": 3705,
+     "inat_dev": 312,
+     "xc_subset": 1412,
+     "bioacoustica": 65,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 570
+    },
+    "date_time_place_total": 12018,
+    "date_time_place_recordists_total": 1269,
+    "v4_late_rows": 604
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 750,
+    "recordists": 58,
+    "species": 85,
+    "top1": 0.731,
+    "species_top1": 0.615,
+    "recordist_top1": 0.778,
+    "group_level": 0.981,
+    "restricted_top1": 0.74,
+    "restricted_species_top1": 0.628,
+    "outside_predicted_inside": 11,
+    "outside_n": 44,
+    "gate_precision": 0.985,
+    "species_top1_ci": [
+     0.563,
+     0.726
+    ],
+    "recordist_top1_ci": [
+     0.711,
+     0.843
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 362,
+    "recordists": 155,
+    "species": 48,
+    "top1": 0.851,
+    "species_top1": 0.747,
+    "recordist_top1": 0.855,
+    "group_level": 0.997,
+    "restricted_top1": 0.854,
+    "restricted_species_top1": 0.757,
+    "outside_predicted_inside": 8,
+    "outside_n": 60,
+    "gate_precision": 0.978,
+    "species_top1_ci": [
+     0.706,
+     0.832
+    ],
+    "recordist_top1_ci": [
+     0.82,
+     0.892
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 750,
+    "recordists": 58,
+    "species": 85,
+    "recordists_without_poveda": 57,
+    "pooled_mae": 3.411,
+    "B1_pooled_mae": 3.675,
+    "recordist_mae": 3.092,
+    "B1_recordist_mae": 3.451,
+    "within_species_slope": 0.227,
+    "within_species_slope_true_species": 0.247,
+    "within_species_sd_y": 3.12,
+    "species_with_3plus_val": 54,
+    "recordist_mae_ci": [
+     2.612,
+     3.533
+    ],
+    "v3_minus_B1_recordist_mae": -0.359,
+    "v3_minus_B1_ci": [
+     -0.767,
+     0.059
+    ],
+    "slope_ci": [
+     0.123,
+     0.284
+    ],
+    "without_poveda": {
+     "n": 307,
+     "recordist_mae": 3.084,
+     "B1_recordist_mae": 3.446,
+     "slope": 0.201
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 5094,
+     "recordists": 16,
+     "typed_on_station_slope": 0.579,
+     "mae": 3.72
+    },
+    "val": {
+     "n": 183,
+     "recordists": 42,
+     "typed_on_station_slope": 0.695,
+     "mae": 2.74
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 183,
+     "recordists": 42,
+     "W": 2.66,
+     "Wcal": 2.48,
+     "v3_s0": 3.01,
+     "B1": 3.75
+    }
+   }
+  },
+  "European crickets": {
+   "species": [
+    "Acheta domesticus",
+    "Acheta hispanicus",
+    "Eugryllodes escalerae",
+    "Eugryllodes pipiens",
+    "Eumodicogryllus bordigalensis",
+    "Eumodicogryllus theryi",
+    "Gryllotalpa africana",
+    "Gryllotalpa gryllotalpa",
+    "Gryllotalpa vineae",
+    "Gryllus bimaculatus",
+    "Gryllus campestris",
+    "Melanogryllus desertus",
+    "Natula averni",
+    "Nemobius sylvestris",
+    "Oecanthus dulcisonans",
+    "Oecanthus pellucens",
+    "Pteronemobius heydenii",
+    "Pteronemobius lineolatus",
+    "Svercus palmetorum",
+    "Tartarogryllus tartarus"
+   ],
+   "counts": {
+    "classes": 20,
+    "train_recordings": 3761,
+    "train_recordists": 730,
+    "train_by_source": {
+     "xc_fold1": 1150,
+     "eco": 740,
+     "inat": 1649,
+     "bioacoustica": 60,
+     "xc": 162
+    },
+    "train_north_america_recordings": 6,
+    "classes_under_100_train": 8,
+    "classes_with_5plus_train_recordists": 17,
+    "val_recordings": 283,
+    "val_recordists": 27,
+    "val_species": 18,
+    "val_poveda": 196,
+    "dev_recordings": 195,
+    "dev_recordists": 108,
+    "dev_species": 13,
+    "typed_train_recordings": 1150,
+    "typed_train_recordists": 13,
+    "typed_train_species_with_3plus_recordists": 12,
+    "typed_val_recordings": 283,
+    "typed_val_recordists": 27,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 243,
+    "station_labelled_rows_R15": 183,
+    "station_labelled_recordists_R15": 98,
+    "station_matched_fold1_train": 1021,
+    "station_matched_fold1_val": 170,
+    "date_time_place": {
+     "fold1_train": 1038,
+     "fold1_val": 88,
+     "inat_train": 1526,
+     "inat_dev": 165,
+     "xc_subset": 141,
+     "bioacoustica": 5,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 62
+    },
+    "date_time_place_total": 3025,
+    "date_time_place_recordists_total": 807,
+    "v4_late_rows": 86
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 283,
+    "recordists": 27,
+    "species": 18,
+    "top1": 0.742,
+    "species_top1": 0.762,
+    "recordist_top1": 0.898,
+    "group_level": 0.915,
+    "restricted_top1": 0.774,
+    "restricted_species_top1": 0.795,
+    "outside_predicted_inside": 18,
+    "outside_n": 511,
+    "gate_precision": 0.935,
+    "species_top1_ci": [
+     0.707,
+     0.943
+    ],
+    "recordist_top1_ci": [
+     0.847,
+     0.958
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 195,
+    "recordists": 108,
+    "species": 13,
+    "top1": 0.867,
+    "species_top1": 0.795,
+    "recordist_top1": 0.862,
+    "group_level": 0.969,
+    "restricted_top1": 0.887,
+    "restricted_species_top1": 0.814,
+    "outside_predicted_inside": 10,
+    "outside_n": 227,
+    "gate_precision": 0.95,
+    "species_top1_ci": [
+     0.735,
+     0.882
+    ],
+    "recordist_top1_ci": [
+     0.818,
+     0.907
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 283,
+    "recordists": 27,
+    "species": 18,
+    "recordists_without_poveda": 26,
+    "pooled_mae": 3.02,
+    "B1_pooled_mae": 3.525,
+    "recordist_mae": 2.779,
+    "B1_recordist_mae": 2.907,
+    "within_species_slope": 0.392,
+    "within_species_slope_true_species": 0.408,
+    "within_species_sd_y": 2.97,
+    "species_with_3plus_val": 17,
+    "recordist_mae_ci": [
+     2.242,
+     3.293
+    ],
+    "v3_minus_B1_recordist_mae": -0.128,
+    "v3_minus_B1_ci": [
+     -0.637,
+     0.395
+    ],
+    "slope_ci": [
+     0.167,
+     0.642
+    ],
+    "without_poveda": {
+     "n": 87,
+     "recordist_mae": 2.768,
+     "B1_recordist_mae": 2.876,
+     "slope": 0.457
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 944,
+     "recordists": 8,
+     "typed_on_station_slope": 0.839,
+     "mae": 2.95
+    },
+    "val": {
+     "n": 62,
+     "recordists": 21,
+     "typed_on_station_slope": 0.588,
+     "mae": 2.78
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 62,
+     "recordists": 21,
+     "W": 2.6,
+     "Wcal": 1.8,
+     "v3_s0": 2.6,
+     "B1": 3.06
+    }
+   }
+  },
+  "European Tettigoniidae": {
+   "species": null,
+   "counts": {
+    "classes": 136,
+    "train_recordings": 9021,
+    "train_recordists": 548,
+    "train_by_source": {
+     "xc_fold1": 5008,
+     "eco": 1338,
+     "inat": 1459,
+     "bioacoustica": 443,
+     "xc": 773
+    },
+    "train_north_america_recordings": 58,
+    "classes_under_100_train": 110,
+    "classes_with_5plus_train_recordists": 67,
+    "val_recordings": 259,
+    "val_recordists": 32,
+    "val_species": 43,
+    "val_poveda": 133,
+    "dev_recordings": 127,
+    "dev_recordists": 69,
+    "dev_species": 20,
+    "typed_train_recordings": 5008,
+    "typed_train_recordists": 18,
+    "typed_train_species_with_3plus_recordists": 60,
+    "typed_val_recordings": 259,
+    "typed_val_recordists": 32,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 910,
+    "station_labelled_rows_R15": 204,
+    "station_labelled_recordists_R15": 88,
+    "station_matched_fold1_train": 4203,
+    "station_matched_fold1_val": 135,
+    "date_time_place": {
+     "fold1_train": 4002,
+     "fold1_val": 122,
+     "inat_train": 1383,
+     "inat_dev": 109,
+     "xc_subset": 739,
+     "bioacoustica": 35,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 337
+    },
+    "date_time_place_total": 6727,
+    "date_time_place_recordists_total": 606,
+    "v4_late_rows": 341
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 259,
+    "recordists": 32,
+    "species": 43,
+    "top1": 0.703,
+    "species_top1": 0.509,
+    "recordist_top1": 0.683,
+    "group_level": 0.903,
+    "restricted_top1": 0.722,
+    "restricted_species_top1": 0.53,
+    "outside_predicted_inside": 26,
+    "outside_n": 535,
+    "gate_precision": 0.9,
+    "species_top1_ci": [
+     0.415,
+     0.655
+    ],
+    "recordist_top1_ci": [
+     0.572,
+     0.793
+    ]
+   },
+   "naming_dev_xd_N1": {
+    "n": 127,
+    "recordists": 69,
+    "species": 20,
+    "top1": 0.835,
+    "species_top1": 0.696,
+    "recordist_top1": 0.845,
+    "group_level": 0.961,
+    "restricted_top1": 0.843,
+    "restricted_species_top1": 0.721,
+    "outside_predicted_inside": 7,
+    "outside_n": 295,
+    "gate_precision": 0.946,
+    "species_top1_ci": [
+     0.638,
+     0.844
+    ],
+    "recordist_top1_ci": [
+     0.793,
+     0.9
+    ]
+   },
+   "temperature_val_v3_s0": {
+    "n": 259,
+    "recordists": 32,
+    "species": 43,
+    "recordists_without_poveda": 31,
+    "pooled_mae": 3.436,
+    "B1_pooled_mae": 3.958,
+    "recordist_mae": 3.43,
+    "B1_recordist_mae": 3.985,
+    "within_species_slope": 0.244,
+    "within_species_slope_true_species": 0.278,
+    "within_species_sd_y": 3.14,
+    "species_with_3plus_val": 22,
+    "recordist_mae_ci": [
+     2.695,
+     4.077
+    ],
+    "v3_minus_B1_recordist_mae": -0.555,
+    "v3_minus_B1_ci": [
+     -1.277,
+     0.121
+    ],
+    "slope_ci": [
+     0.078,
+     0.337
+    ],
+    "without_poveda": {
+     "n": 126,
+     "recordist_mae": 3.431,
+     "B1_recordist_mae": 3.999,
+     "slope": 0.209
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 3626,
+     "recordists": 14,
+     "typed_on_station_slope": 0.556,
+     "mae": 3.75
+    },
+    "val": {
+     "n": 69,
+     "recordists": 23,
+     "typed_on_station_slope": 1.058,
+     "mae": 2.82
+    },
+    "val_same_rows_recordist_mae": {
+     "n": 69,
+     "recordists": 23,
+     "W": 3.15,
+     "Wcal": 2.98,
+     "v3_s0": 3.39,
+     "B1": 4.59
+    }
+   }
+  },
+  "East and South Asian species": {
+   "species": [
+    "Ducetia japonica",
+    "Homoeoxipha lycoides",
+    "Loxoblemmus equestris",
+    "Oecanthus euryelytra",
+    "Oecanthus indicus",
+    "Polionemobius taprobanense",
+    "Tarbinskiellus portentosus"
+   ],
+   "counts": {
+    "classes": 7,
+    "train_recordings": 205,
+    "train_recordists": 28,
+    "train_by_source": {
+     "xc_fold1": 94,
+     "inat": 45,
+     "bioacoustica": 5,
+     "xc": 61
+    },
+    "train_north_america_recordings": 0,
+    "classes_under_100_train": 7,
+    "classes_with_5plus_train_recordists": 5,
+    "val_recordings": 29,
+    "val_recordists": 2,
+    "val_species": 3,
+    "val_poveda": 0,
+    "dev_recordings": 0,
+    "dev_recordists": 0,
+    "dev_species": 0,
+    "typed_train_recordings": 94,
+    "typed_train_recordists": 3,
+    "typed_train_species_with_3plus_recordists": 2,
+    "typed_val_recordings": 29,
+    "typed_val_recordists": 2,
+    "typed_other_train_recordings (ECO air, xc subset, BioAcoustica, iNat text)": 1,
+    "station_labelled_rows_R15": 42,
+    "station_labelled_recordists_R15": 3,
+    "station_matched_fold1_train": 48,
+    "station_matched_fold1_val": 23,
+    "date_time_place": {
+     "fold1_train": 70,
+     "fold1_val": 26,
+     "inat_train": 42,
+     "inat_dev": 0,
+     "xc_subset": 40,
+     "bioacoustica": 0,
+     "eco_train (no time field)": 0,
+     "v4_late_caches": 5
+    },
+    "date_time_place_total": 183,
+    "date_time_place_recordists_total": 31,
+    "v4_late_rows": 5
+   },
+   "naming_val_xd_N1_p17": {
+    "n": 29,
+    "recordists": 2,
+    "species": 3,
+    "top1": 0.655,
+    "species_top1": 0.872,
+    "recordist_top1": 0.808,
+    "group_level": 0.655,
+    "restricted_top1": 1.0,
+    "restricted_species_top1": 1.0,
+    "outside_predicted_inside": 9,
+    "outside_n": 765,
+    "gate_precision": 0.679
+   },
+   "naming_dev_xd_N1": {
+    "n": 0
+   },
+   "temperature_val_v3_s0": {
+    "n": 29,
+    "recordists": 2,
+    "species": 3,
+    "recordists_without_poveda": 2,
+    "pooled_mae": 3.197,
+    "B1_pooled_mae": 5.072,
+    "recordist_mae": 3.299,
+    "B1_recordist_mae": 4.737,
+    "within_species_slope": 0.117,
+    "within_species_slope_true_species": -0.07,
+    "within_species_sd_y": 0.68,
+    "species_with_3plus_val": 1,
+    "without_poveda": {
+     "n": 29,
+     "recordist_mae": 3.299,
+     "B1_recordist_mae": 4.737,
+     "slope": 0.117
+    }
+   },
+   "station_vs_typed": {
+    "train": {
+     "n": 48,
+     "recordists": 2,
+     "typed_on_station_slope": 0.793,
+     "mae": 2.13
+    },
+    "val": {
+     "n": 23,
+     "recordists": 1,
+     "typed_on_station_slope": 0.423,
+     "mae": 0.76
+    }
+   }
+  }
+ },
+ "anchors": {
+  "val_top1": 0.732,
+  "val_species_top1": 0.636,
+  "dev_recordist_top1": 0.86,
+  "v3_recordist_mae": 3.059,
+  "v3_slope": 0.225
+ },
+ "cricket_species_temperature": {
+  "Acheta domesticus": {
+   "train_typed": 24,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    15.3,
+    33.0
+   ],
+   "val": 8,
+   "val_recordists": 2,
+   "val_mae": 4.55,
+   "val_B1_mae": 5.51,
+   "val_slope": 0.74,
+   "val_y_range": 5.0
+  },
+  "Acheta hispanicus": {
+   "train_typed": 10,
+   "train_typed_recordists": 1,
+   "train_typed_range_p10_p90": [
+    20.3,
+    30.4
+   ],
+   "val": 11,
+   "val_recordists": 1,
+   "val_mae": 3.13,
+   "val_B1_mae": 0.98,
+   "val_slope": 0.02,
+   "val_y_range": 5.0
+  },
+  "Eugryllodes escalerae": {
+   "train_typed": 30,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    19.0,
+    25.0
+   ],
+   "val": 28,
+   "val_recordists": 1,
+   "val_mae": 1.7,
+   "val_B1_mae": 2.33,
+   "val_slope": 0.89,
+   "val_y_range": 6.0
+  },
+  "Eugryllodes pipiens": {
+   "train_typed": 44,
+   "train_typed_recordists": 1,
+   "train_typed_range_p10_p90": [
+    15.3,
+    23.0
+   ],
+   "val": 18,
+   "val_recordists": 2,
+   "val_mae": 2.22,
+   "val_B1_mae": 1.68,
+   "val_slope": 0.11,
+   "val_y_range": 10.0
+  },
+  "Eumodicogryllus bordigalensis": {
+   "train_typed": 68,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    15.0,
+    32.8
+   ],
+   "val": 23,
+   "val_recordists": 7,
+   "val_mae": 3.68,
+   "val_B1_mae": 3.88,
+   "val_slope": -0.07,
+   "val_y_range": 13.0
+  },
+  "Eumodicogryllus theryi": {
+   "train_typed": 14,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    16.5,
+    30.0
+   ],
+   "val": 1,
+   "val_recordists": 1
+  },
+  "Gryllodes sigillatus": {
+   "train_typed": 9,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    24.4,
+    30.2
+   ],
+   "val": 11,
+   "val_recordists": 1,
+   "val_mae": 1.95,
+   "val_B1_mae": 4.04,
+   "val_slope": -0.21,
+   "val_y_range": 3.1
+  },
+  "Gryllodinus kerkennensis": {
+   "train_typed": 11,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    17.8,
+    24.0
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Gryllotalpa africana": {
+   "train_typed": 44,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    15.0,
+    31.9
+   ],
+   "val": 4,
+   "val_recordists": 1,
+   "val_mae": 3.32,
+   "val_B1_mae": 4.25,
+   "val_slope": 0.32,
+   "val_y_range": 12.0
+  },
+  "Gryllotalpa gryllotalpa": {
+   "train_typed": 67,
+   "train_typed_recordists": 4,
+   "train_typed_range_p10_p90": [
+    12.0,
+    22.8
+   ],
+   "val": 3,
+   "val_recordists": 1,
+   "val_mae": 2.42,
+   "val_B1_mae": 1.37,
+   "val_slope": 0.11,
+   "val_y_range": 3.0
+  },
+  "Gryllotalpa vineae": {
+   "train_typed": 31,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    15.0,
+    20.0
+   ],
+   "val": 5,
+   "val_recordists": 1,
+   "val_mae": 5.62,
+   "val_B1_mae": 2.48,
+   "val_slope": NaN,
+   "val_y_range": 0.0
+  },
+  "Gryllus assimilis": {
+   "train_typed": 21,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    28.0,
+    30.0
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Gryllus bimaculatus": {
+   "train_typed": 84,
+   "train_typed_recordists": 6,
+   "train_typed_range_p10_p90": [
+    14.0,
+    25.0
+   ],
+   "val": 30,
+   "val_recordists": 6,
+   "val_mae": 2.42,
+   "val_B1_mae": 4.03,
+   "val_slope": 0.3,
+   "val_y_range": 14.3
+  },
+  "Gryllus campestris": {
+   "train_typed": 178,
+   "train_typed_recordists": 7,
+   "train_typed_range_p10_p90": [
+    13.7,
+    28.3
+   ],
+   "val": 21,
+   "val_recordists": 8,
+   "val_mae": 3.67,
+   "val_B1_mae": 1.73,
+   "val_slope": -0.17,
+   "val_y_range": 11.0
+  },
+  "Homoeoxipha lycoides": {
+   "train_typed": 20,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    19.0,
+    28.0
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Loxoblemmus equestris": {
+   "train_typed": 12,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    20.4,
+    28.0
+   ],
+   "val": 2,
+   "val_recordists": 1
+  },
+  "Melanogryllus desertus": {
+   "train_typed": 67,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    18.0,
+    31.4
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Natula averni": {
+   "train_typed": 53,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    24.2,
+    32.0
+   ],
+   "val": 13,
+   "val_recordists": 1,
+   "val_mae": 6.35,
+   "val_B1_mae": 9.49,
+   "val_slope": 0.58,
+   "val_y_range": 1.0
+  },
+  "Nemobius sylvestris": {
+   "train_typed": 51,
+   "train_typed_recordists": 4,
+   "train_typed_range_p10_p90": [
+    14.0,
+    25.0
+   ],
+   "val": 5,
+   "val_recordists": 3,
+   "val_mae": 2.34,
+   "val_B1_mae": 2.74,
+   "val_slope": 1.14,
+   "val_y_range": 3.0
+  },
+  "Oecanthus dulcisonans": {
+   "train_typed": 55,
+   "train_typed_recordists": 4,
+   "train_typed_range_p10_p90": [
+    19.0,
+    29.3
+   ],
+   "val": 20,
+   "val_recordists": 3,
+   "val_mae": 1.6,
+   "val_B1_mae": 3.49,
+   "val_slope": 0.65,
+   "val_y_range": 11.0
+  },
+  "Oecanthus euryelytra": {
+   "train_typed": 9,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    18.0,
+    30.0
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Oecanthus indicus": {
+   "train_typed": 13,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    23.5,
+    26.5
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Oecanthus pellucens": {
+   "train_typed": 90,
+   "train_typed_recordists": 5,
+   "train_typed_range_p10_p90": [
+    16.0,
+    27.0
+   ],
+   "val": 37,
+   "val_recordists": 11,
+   "val_mae": 2.55,
+   "val_B1_mae": 3.14,
+   "val_slope": 0.68,
+   "val_y_range": 21.0
+  },
+  "Polionemobius taprobanense": {
+   "train_typed": 11,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    18.0,
+    29.0
+   ],
+   "val": 26,
+   "val_recordists": 1,
+   "val_mae": 3.17,
+   "val_B1_mae": 5.16,
+   "val_slope": 0.12,
+   "val_y_range": 3.0
+  },
+  "Pteronemobius heydenii": {
+   "train_typed": 132,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    14.0,
+    32.2
+   ],
+   "val": 13,
+   "val_recordists": 4,
+   "val_mae": 3.58,
+   "val_B1_mae": 4.1,
+   "val_slope": 0.31,
+   "val_y_range": 17.0
+  },
+  "Pteronemobius lineolatus": {
+   "train_typed": 33,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    20.0,
+    30.0
+   ],
+   "val": 16,
+   "val_recordists": 1,
+   "val_mae": 3.84,
+   "val_B1_mae": 4.18,
+   "val_slope": 0.04,
+   "val_y_range": 6.0
+  },
+  "Svercus palmetorum": {
+   "train_typed": 63,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    22.2,
+    35.0
+   ],
+   "val": 27,
+   "val_recordists": 2,
+   "val_mae": 3.09,
+   "val_B1_mae": 4.49,
+   "val_slope": 0.27,
+   "val_y_range": 14.0
+  },
+  "Tarbinskiellus portentosus": {
+   "train_typed": 11,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    7.0,
+    25.0
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Tartarogryllus tartarus": {
+   "train_typed": 12,
+   "train_typed_recordists": 3,
+   "train_typed_range_p10_p90": [
+    16.4,
+    35.0
+   ],
+   "val": 0,
+   "val_recordists": 0
+  },
+  "Velarifictorus micado": {
+   "train_typed": 13,
+   "train_typed_recordists": 2,
+   "train_typed_range_p10_p90": [
+    18.4,
+    28.0
+   ],
+   "val": 3,
+   "val_recordists": 1,
+   "val_mae": 2.9,
+   "val_B1_mae": 2.33,
+   "val_slope": -0.08,
+   "val_y_range": 5.0
+  }
+ },
+ "inat_listing_north_america_not_in_classes": {
+  "rows": 6945,
+  "by_family": {
+   "Trigonidiidae": 860,
+   "Gryllidae": 2628,
+   "Tettigoniidae": 2784,
+   "Acrididae": 159,
+   "Gryllotalpidae": 441,
+   "Mogoplistidae": 35,
+   "Oecanthidae": 3,
+   "Prophalangopsidae": 27,
+   "Romaleidae": 8
+  },
+  "genera_top": [
+   [
+    "Gryllidae Gryllus",
+    944
+   ],
+   [
+    "Gryllidae Oecanthus",
+    911
+   ],
+   [
+    "Tettigoniidae Neoconocephalus",
+    827
+   ],
+   [
+    "Gryllidae Hapithus",
+    615
+   ],
+   [
+    "Tettigoniidae Microcentrum",
+    588
+   ],
+   [
+    "Tettigoniidae Orchelimum",
+    486
+   ],
+   [
+    "Gryllotalpidae Neocurtilla",
+    390
+   ],
+   [
+    "Trigonidiidae Allonemobius",
+    297
+   ],
+   [
+    "Tettigoniidae Amblycorypha",
+    187
+   ],
+   [
+    "Trigonidiidae Eunemobius",
+    183
+   ],
+   [
+    "Trigonidiidae Anaxipha",
+    167
+   ],
+   [
+    "Tettigoniidae Scudderia",
+    147
+   ],
+   [
+    "Tettigoniidae Paracyrtophyllus",
+    125
+   ],
+   [
+    "Tettigoniidae Conocephalus",
+    87
+   ],
+   [
+    "Trigonidiidae Phyllopalpus",
+    82
+   ],
+   [
+    "Trigonidiidae Cyrtoxipha",
+    79
+   ],
+   [
+    "Gryllidae Neoxabea",
+    62
+   ],
+   [
+    "Tettigoniidae Neduba",
+    54
+   ],
+   [
+    "Gryllidae Miogryllus",
+    49
+   ],
+   [
+    "Gryllotalpidae Neoscapteriscus",
+    43
+   ]
+  ],
+  "note": "listed by the earlier iNaturalist survey; no audio held; D41 bars further iNaturalist fetches"
+ }
+}

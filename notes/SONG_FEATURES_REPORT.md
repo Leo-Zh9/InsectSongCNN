@@ -146,4 +146,4 @@ only with crickets, one recordist's consistent labels, and the species known.
   thermometer labels were tested and rejected for the temperature network (D39); its audio trains the naming
   network xd_N1 (D40; `experiments/expand_data/`).
 - These train cross-validation numbers are not directly comparable with v3's val numbers (different population,
-  harder held-out recordists). v3 remains the best network.
+  harder held-out recordists). v3 remains the best temperature network.

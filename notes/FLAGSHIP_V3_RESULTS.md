@@ -1,6 +1,7 @@
 # Flagship CNN v3: design and results
 
-The main network, scored once on fold-1 validation (794 recordings, 91 species, 59 recordists) at the last pass,
+The combined network v3_s0, still the temperature network (naming has since moved to xd_N1, `notes/DECISIONS.md`
+D40), scored once on fold-1 validation (794 recordings, 91 species, 59 recordists) at the last pass,
 recording level. The test set stayed locked. Every number has a 95% recordist-bootstrap range, and a difference
 counts only if its range excludes zero. Raw scores: `data/.cache/flagship/v3_s0/score.json`. The reasons behind
 each design choice are at the end.

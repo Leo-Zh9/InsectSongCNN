@@ -431,10 +431,10 @@ Diversity analysis (`experiments/diversity/README.md`, no training):
   - Augmentation (time shift, song gain, frequency masks, ultrasound cut-offs, rhythm off) is always on and has never been ablated.
   - It has no background or noise mixing, no time masks and no mixup.
   - What mixing could use is described, with no training (`experiments/diversity/README.md`): 8,840 stored low-song windows from 2,096 recordings and 31 recordists (effective 3.16); two recordists supply 85% of the fold-1 part; about 18% of sampled pool windows carry a steady narrow-band component above 2 kHz; and the cache holds no absolute level, which mixing needs.
-  - In a simulation 98% of 200 song windows still pass the song rule at a signal-to-noise ratio of 5 dB. Noise mixing waits until new recordists widen the pool (`notes/DECISIONS.md` D9).
+  - In a simulation 98% of 200 song windows still pass the song rule at a signal-to-noise ratio of 5 dB. Noise mixing was reopened on 10 Dec: a scoring probe with stationary background-shaped noise passed, and a training variant is judged under R14 (`notes/DECISIONS.md` D9, R14).
   - Low-rate recorders are simulated only by the ultrasound cut-off (Q5.7).
   - Synthetic warming is a different question (Q7.4).
-- **What would change the status:** An augmentation ablation; a low-rate simulation run (Q5.7); a noise-mixing run once the pool is wider; each evaluated per recordist
+- **What would change the status:** An augmentation ablation; a low-rate simulation run (Q5.7); the noise-mixing variant under R14; each evaluated per recordist
 
 ### Q5.6. How much additional independent data do we need to meaningfully improve accuracy?
 

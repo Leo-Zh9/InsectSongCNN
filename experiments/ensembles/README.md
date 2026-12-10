@@ -301,7 +301,8 @@ Under the members' own priors B - A is +30.5 [24.5, 36.8] on all files, +18.5 [9
 - **Val:** B is above A on all four measures on all val, and no B - A range excludes zero. The primary contrast,
   B - A on species-balanced top-1, is +2.7 points (range -2.1 to +7.1) and +2.2 without Poveda: description.
 - **Data rule:** mean_B - mean_A is the d of the data rule (DECISIONS E5). It is +3.6 species-balanced with a
-  lower end of +0.1, which sits on the bar (D40).
+  lower end of +0.1, which sat on the bar (D40). With the third seed pair it is +4.3 (range +0.9 to +8.5) and no
+  longer on the bar (R12; pair_results3.json).
 - **iNaturalist dev part:** B - A is +31.2 recordist-balanced (range +25.4 to +37.4) and +18.5 on the lossless
   files (range +9.4 to +28.2). That is a gain on a source the members of A never trained on. The dev set enters
   the data decision, so it is development evidence and not a clean test (R10).

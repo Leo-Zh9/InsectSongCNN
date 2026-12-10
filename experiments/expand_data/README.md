@@ -33,7 +33,8 @@ was added, how leakage is controlled, the dev set, the measured seed gap and the
 
 **Naming: adopted, shown better under the rule. Temperature: rejected.** The two naming networks trained on
 the expanded set (N1 at seed 0, N1b at seed 1) are each above their matched control on the main measure. The mean of
-the two differences meets the conditions of "shown better" with the lower end of its range on the bar, and the
+the two differences meets the conditions of "shown better" with the lower end of its range on the bar (a third seed
+pair has since lifted it off the bar: R12), and the
 conditions of "kept for coverage" hold by a wide margin on the iNaturalist dev set. The expanded set is the current naming
 training set and N1 (run xd_N1) the current naming network (D40). The temperature run with the
 BioAcoustica thermometer recordings (TB) is worse than its control on the main measure, with a range wholly on the
@@ -100,6 +101,9 @@ differences on all files are +31.9 and +27.9.
   zero at the rule's 2,000 draws; both pairs are positive (+2.8 and +4.3); and the sign holds without Poveda (d +4.3,
   pairs +6.0 and +2.5). The lower end of d's range sits on the bar: +0.1 at 2,000 draws and 0.0 at 20,000 draws of
   the same bootstrap (the 20,000-draw result is recorded in D40; the result files here hold the 2,000-draw result).
+- **Update, 10 Dec (R12):** with the seed-2 pair (N1c against C2, +5.8), d over three pairs is +4.3 (range +0.9 to
+  +8.5), all three pairs positive, +5.6 without Poveda. The lower end is no longer on the bar (`screen_N1c.json`,
+  D40).
 - **The outcome does not rest on that end.** The conditions of "kept for coverage" hold by a wide margin: on the dev
   set each new network beats its control with a range excluding zero (+32.0 and +28.0), and on the lossless files
   alone the mean of the two pairs is +16.2 (range +8.9 to +24.4). N1 replaces species_s0 as the naming network, and

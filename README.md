@@ -10,14 +10,22 @@ random files.
 
 ## Summary
 
-- **Species:** the naming CNN identifies 91 species from unseen recordists with 73.2% top-1 accuracy (63.6%
-  species-balanced, 87.9% top-5). The first CNN, trained from scratch, managed 19.5%.
-- **Temperature:** the CNN ties a chirp-rate formula on mean error (3.38 °C vs 3.35 °C), but it tracks temperature
-  changes *within* a species about twice as well (slope 0.23 vs 0.10), and that holds after removing place, date
-  and hour (partial correlation 0.30 vs 0.10).
+- **Species:** the naming CNN (xd_N1) identifies 91 species from unseen recordists with 73.2% top-1 accuracy (63.6%
+  species-balanced, 87.9% top-5), up from 70.4% (60.7%) before the training data was expanded. On held-out
+  iNaturalist observers it names 86.1% (recordist-balanced) against 54.1% before. Over three seed pairs the expanded
+  data is shown better on the main measure (+4.3 points species-balanced, range +0.9 to +8.5). The first CNN,
+  trained from scratch, managed 19.5%.
+- **Temperature:** the temperature CNN (v3_s0) ties a chirp-rate formula on mean error (3.38 °C vs 3.35 °C) and
+  tracks temperature *within* a species better (slope 0.23 vs 0.10; correlation after removing place, date and hour
+  0.30 vs 0.10). A slope of 0.23 is still low: the CNN mostly predicts each species' average. On the 43 validation recordists whose
+  recordings match a weather station, the station temperature blended with the species mean beats it (2.35 °C vs
+  3.00 °C recordist-balanced).
+- **Scope:** all 203 species stay in both networks, and crickets are the headline group: 78.4% species-balanced
+  naming on validation and 81.3% on held-out iNaturalist observers, and 2.71 °C against 2.82 °C for the species mean (range includes zero).
 - **Compared with published models:** the closest public benchmark, InsectSet459, reports 72.2% top-1 on 459
   species with files split at random. I found no published ML model for temperature from insect song.
-- **Status:** validation results on one split. The test sets are still locked.
+- **Status:** validation results on one split. The test sets are still locked. What is being tested now is under
+  [In progress](#in-progress); a dated log of results is in [`notes/PROGRESS.md`](notes/PROGRESS.md).
 
 ## Data
 
@@ -30,14 +38,19 @@ All audio is public. Recordings are tested only on recordists who aren't in trai
 | [iNaturalist](https://www.inaturalist.org) (via GBIF) | Phone recordings by many observers | 4,454 training, 452 held out | Naming |
 | [BioAcoustica](https://bio.acousti.ca) | Mostly Natural History Museum, London tapes | 981 training | Naming |
 | xeno-canto, unused rows | Rows outside the original split | 1,634 training | Naming |
+| [Meteostat](https://meteostat.net) | Hourly air temperature at the nearest weather station | 5,422 matched (train and validation); 647 labelled | Temperature baseline; labels for one test run |
 
-The current naming CNN trains on 17,576 recordings. Licences and citations are under
-[Data and licences](#data-and-licences).
+The current naming CNN trains on 17,576 recordings. New audio now comes only from sources that allow AI training:
+robots.txt open to AI crawlers, no `ai-train=no` or similar reservation, terms that allow automated download and
+machine learning, a per-file licence that allows derivatives, and no account, key or bot check. Nothing further is
+fetched from iNaturalist, xeno-canto or observation.org, and recordings already held stay (`notes/DECISIONS.md`,
+D41). Licences and citations are under [Data and licences](#data-and-licences).
 
 ## Results
 
 All numbers are on fold-1 validation: 794 recordings of 91 species from 59 recordists, none of them seen in
-training. Ranges are 95% intervals from a bootstrap over recordists.
+training, except where a row or column names the held-out iNaturalist observers (422 recordings from 203
+observers). Ranges are 95% intervals from a bootstrap over recordists.
 
 ### Before and after
 
@@ -74,6 +87,24 @@ harder question: when the same species is recorded on a warmer day, does the pre
 means a recording 10 °C warmer moves the prediction by about 2.3 °C. The last row checks that the network isn't
 just guessing temperature from where and when a recording was made.
 
+Stated plainly, the CNN mostly predicts each species' average temperature. Against that simplest baseline (the
+species' mean training temperature) its recordist-weighted error is 3.06 °C against 3.41 °C
+(`experiments/weather_labels/README.md`).
+
+**Against a weather station.** For validation recordings with a date, a clock time and a place, the nearest weather
+station within 100 km gives the air temperature at that hour (`experiments/weather_labels/`):
+
+| 218 recordings from 43 recordists | Error, each recordist weighted equally | Within-species slope |
+|---|---|---|
+| Station temperature alone | 2.67 °C [2.10, 3.25] | 0.69 |
+| Station blended with the species mean (fitted on train) | 2.35 °C [1.80, 2.98] | |
+| CNN (v3_s0) | 3.00 °C [2.35, 3.78] | 0.21 |
+| Species mean | 3.73 °C | |
+
+The blend beats the CNN by 0.65 °C (range 0.11 to 1.21), also without Poveda. These rows aren't the easy ones for
+the CNN (3.00 °C here, 3.29 °C on the other 576). The station reads place and hour, not the song, so it is a
+reference line beside the audio results, not an input to the network and not a ceiling (`notes/DECISIONS.md`, N4).
+
 ### Species naming
 
 | | Combined network | Naming-only | Naming-only + ECOSoundSet | Naming-only, expanded data |
@@ -82,9 +113,21 @@ just guessing temperature from where and when a recording was made.
 | Species-balanced top-1 | 44.4% | 55.7% | 60.7% | **63.6%** |
 | Recordist-balanced top-1 | 55.2% | 67.9% | 70.5% | 78.8% |
 | Top-5 | 78.6% | 83.5% | 84.3% | 87.9% |
+| Held-out iNaturalist observers, recordist-balanced top-1 | | | 54.1% | **86.1%** |
 
 Going from one network doing both jobs to a dedicated naming network with more data raised top-1 from 54.7% to
-73.2%. The last column is the current naming network.
+73.2%. The last column is the current naming network, xd_N1. The last row is a second development set of 422
+recordings from 203 iNaturalist observers that no network trained on (`notes/DECISIONS.md`, D11 and D40). The
+networks in the last two columns are scored with the same species prior there, so the class counts alone can't
+explain the gain. Part of it is the source: the expanded network trained on other iNaturalist observers and the
+control on none, and the gain is larger on lossy files than on lossless ones (+34.1 against +16.2 points).
+
+**Three seeds of each recipe.** Each training recipe, expanded data and its control, was trained at seeds 0, 1 and 2.
+The expanded data wins every seed pair (+2.8, +4.3 and +5.8 points species-balanced), and the mean is +4.3 (range
++0.9 to +8.5; +5.6 without Poveda), which meets the bar set before the runs. Averaging the three expanded networks
+gives 67.8% species-balanced against xd_N1's 63.6% (+4.3, range −0.6 to +5.0) and 86.9% against 86.1% on the
+iNaturalist observers. That range includes zero, so the average doesn't meet its bar and xd_N1 alone stays the
+naming network (`notes/DECISIONS.md`, R12 and D40).
 
 <details>
 <summary>Where each step of the gain comes from</summary>
@@ -101,10 +144,10 @@ Going from one network doing both jobs to a dedicated naming network with more d
    recordings instead of 10,507. This run also took more optimiser steps than its control, so again the data's
    share isn't isolated (`experiments/expand_data/`).
 
-On its own, the third pair's range includes zero. Averaged over two seed pairs, the species-balanced gain is
-+3.6 points (range +0.1 to +8.0), which meets the bar set before the runs, and on held-out iNaturalist
+On its own, the third step's range includes zero. Averaged over three seed pairs, the species-balanced gain is
++4.3 points (range +0.9 to +8.5), which meets the bar set before the runs, and on held-out iNaturalist
 observers, a source the earlier networks never trained on, the gain is about 30 points (+32.0 and +28.0
-recordist-balanced; `notes/DECISIONS.md`, D40).
+recordist-balanced at seeds 0 and 1; `notes/DECISIONS.md`, D40 and R12).
 
 A third seed moves the expanded recipe's average by +1.46 points species-balanced on fold-1 validation (range
 −0.96 to +2.90) and by −0.72 points on the iNaturalist dev set (range −2.05 to +0.54), so no further seed is
@@ -115,17 +158,28 @@ that allows derivatives, across 24 thin classes, with one class reaching 20 reco
 
 </details>
 
-### Does better naming help temperature?
+### Scope by group
 
-No. Feeding the naming-only network's species probabilities into the temperature reader made the
-recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), and the current naming network's
-probabilities don't help either (+0.08 °C, range −0.18 to +0.37; `experiments/temp_posterior/`). A reader
-trained on a naming network's probabilities hasn't been tested yet. Temperature stays with the combined network
-and its own species probabilities.
+Both networks keep all 203 species. Crickets (Gryllidae, Trigonidiidae and Gryllotalpidae, 30 species) are the
+headline group, because both networks do best there with the data held, and tree crickets (Oecanthus) are the
+headline temperature subset, the group Dolbear's law was written for (`notes/DECISIONS.md`, N5;
+`experiments/scope/`).
 
-The expanded data didn't help temperature either: a temperature run that added the museum recordings with
-thermometer labels was worse than its matched control (+0.44 °C recordist-balanced, range +0.12 to +0.78) and
-was dropped.
+| Group | Species | Naming, validation | Naming, iNaturalist observers | Temperature, CNN | Temperature, species mean |
+|---|---|---|---|---|---|
+| All species | 203 | 63.6% | 75.9% | 3.06 °C | 3.41 °C |
+| Crickets | 30 | 78.4% | 81.3% | 2.71 °C | 2.82 °C |
+| Tree crickets (Oecanthus) | 4 | 88.2% | 56.0% | **2.12 °C** | 2.84 °C |
+| Katydids (Tettigoniidae) | 139 | 53.1% | 70.9% | 3.46 °C | 4.02 °C |
+| Grasshoppers (Acrididae) | 34 | 69.6% | 77.3% | 3.70 °C | 3.64 °C |
+
+Naming is species-balanced top-1 from xd_N1 (a wrong answer outside the group counts as wrong); temperature is the
+error of v3_s0, each recordist weighted equally. Only tree crickets beat the species mean with a range that excludes
+zero, and their validation set holds 2 species from 11 recordists, so the group is a subset, not a scope of its own.
+Grasshoppers' typed labels barely follow the station temperature (within-species slope 0.34, against 0.84 for
+crickets), and the CNN does no better than the species mean for them. Targets inside the cricket group, as aims
+rather than adoption bars: naming 85% on validation and 88% on the iNaturalist observers, and temperature 2.2 °C or
+less with a within-species slope of 0.6 or more (N5).
 
 ### What didn't work
 
@@ -134,16 +188,56 @@ was dropped.
 - **Stronger regularisation** made the mean error worse by 0.29 °C.
 - **Overfitting:** 0.89 °C on training recordings against 3.4 °C on new recordists.
 - **25 extra song measures** beyond pulse rate barely helped a simpler model.
+- **Temperature through a better namer.** Feeding the naming-only network's species probabilities into the
+  temperature reader made the recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), and xd_N1's
+  probabilities don't help either (+0.08 °C, range −0.18 to +0.37; `experiments/temp_posterior/`, N2). A reader
+  trained on a naming network's probabilities hasn't been tested yet, so temperature stays with v3_s0 and its own
+  species probabilities.
+- **Museum thermometer labels.** Adding 767 BioAcoustica recordings with thermometer readings to temperature
+  training was worse than its matched control (+0.44 °C recordist-balanced, range +0.12 to +0.78) and was dropped
+  (D39).
+- **Averaging weights within a run.** Averaging a run's last five or ten passes moved species-balanced top-1 by
+  −0.4 to +2.5 points against its final pass, and by −1.7 to +0.9 points inside a two-seed average; not adopted
+  (R10).
+- **More seeds in the naming average.** The step from two members to three was +1.46 points on validation (range
+  −0.96 to +2.90) but −0.72 on the iNaturalist observers (range −2.05 to +0.54), so no fourth seed is trained
+  (R13).
 
 ### Limits
 
-- The labels are air temperatures typed in by recordists, not the insect's body temperature.
-- One split. One seed per network, except a second temperature seed, which moved the recordist-balanced error
-  by 0.21 °C (3.26 vs 3.06), and second seeds for the last two naming networks.
+- The labels are air temperatures typed in by recordists, not the insect's body temperature. Typed labels come
+  from 26 training recordists.
+- One split. The expanded recipe and its control have three seeds each; the temperature network has two, and the second moved the
+  recordist-balanced error by 0.21 °C (3.26 vs 3.06).
 
 More detail: `notes/FLAGSHIP_V3_RESULTS.md`, `notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`.
 Every research question with its status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and their
-trade-offs: `notes/DECISIONS.md`.
+trade-offs: `notes/DECISIONS.md`. Every result in date order: `notes/PROGRESS.md`.
+
+## In progress
+
+Each test below has its rule fixed in `notes/DECISIONS.md` before its result is read. No training results yet.
+
+- **Noise mixing in naming training** (R14, D9). Training windows get stationary noise shaped like a real training
+  recording's background, so loud songs are also seen faint. A scoring probe passed: the noise drops the loud third
+  of the iNaturalist observers' recordings more than halfway to the faint third. The same noise 10 dB lower also
+  hurts, so the probe shows the networks are fragile to this noise, not that it reproduces what makes faint
+  recordings hard; the training run is the test of that. Judged on the iNaturalist
+  observers: seed 0 must gain 1.0 point or more there, with a validation range not wholly below zero, before seeds 1
+  and 2 run. The variant becomes the recipe if the mean of three seed differences has a range excluding zero, all
+  three are positive, and on validation the mean is −1.0 points or better with a range not wholly below zero.
+- **Weather-station labels for the temperature network** (R15). One run adds 647 iNaturalist and xeno-canto
+  recordings, from recordists not in training, labelled with the station temperature minus 0.40 °C (the training
+  mean of station minus typed). Adopted only if it beats its control by 0.10 °C or more recordist-balanced with a
+  range excluding zero, in two seed pairs and without Poveda, and its change per recording follows the part of the
+  temperature that month, latitude and hour don't predict (a slope whose range excludes zero). Stopped if the first
+  seed pair shows no gain.
+- **More audio.** New recordings only from sources allowed under D41. Each candidate passes a duplicate filter:
+  a recording already held in any cache, by source id, by audio fingerprint, or from the same recordist, date and
+  place with overlapping audio, is refused. Temperature labels come only from a thermometer value the source states
+  or from a weather station, never from the song. A naming retrain waits until the new audio reaches 20 thin
+  species (under 100 training recordings) with 20 recordings each from recordists new to the project, 10 of them
+  from 3 or more recordists (E5).
 
 ## How this compares with published models
 
@@ -172,7 +266,8 @@ above. ECOSoundSet publishes no baseline model.
 
 I found no published machine-learning model that estimates air temperature from insect song. The standard method is
 a chirp-rate formula per species (Dolbear's law and its successors), which is the baseline used here: 3.35 °C mean
-error against the CNN's 3.38 °C.
+error against the CNN's 3.38 °C. A weather-station lookup is a stronger reference where a station matches (2.35 °C
+against the CNN's 3.00 °C on 43 recordists), but it reads place and hour, not the song.
 
 ### What this project does differently
 
@@ -302,5 +397,8 @@ Every CC BY-family licence among them is version 4.0. `experiments/expand_data/a
 added recordings with their licence, the credit their source publishes and a link to the recording or
 observation (`data/make_attribution.py` rebuilds it). The original xeno-canto recordings are credited per
 recording in `data/records.csv` (recordist and licence), and ECOSoundSet through the citation above.
+
+**Meteostat** (hourly weather-station temperatures, `experiments/weather_labels/`), CC BY 4.0. Source: Meteostat
+and its data providers (NOAA ISD and GHCN-Hourly, Deutscher Wetterdienst, METAR and SYNOP).
 
 </details>

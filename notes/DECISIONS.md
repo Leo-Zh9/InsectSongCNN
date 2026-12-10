@@ -1494,7 +1494,7 @@ What is already held stays.
 
 ### P1. Docs are technical only (standing)
 
-No clock times, compute hours, run durations, budgets, sign-off, review or approval wording, no person or account names other than Poveda, the collector cleared in D14, the dataset-citation authors a licence requires and the licence holder in LICENSE, no em dashes and no step numbers.
+No clock times, compute hours, run durations, budgets, sign-off, review or approval wording, no person or account names other than Poveda, the collector cleared in D14, the dataset-citation authors a licence requires, the authors of cited published work and the licence holder in LICENSE, no em dashes and no step numbers.
 
 - Decisions and their reasons go here.
 - Results go in each experiment's README.

@@ -1,0 +1,69 @@
+# Progress log
+
+One entry per result, newest first. Each entry gives the number, the decision in `notes/DECISIONS.md` that records
+it, and the commit or file that holds it. A new result goes at the top of its date, with a new date heading when
+needed.
+
+Main measures (E2): species-balanced top-1 on fold-1 val for naming, recordist-balanced error for temperature. Dev is
+the held-out iNaturalist observers (422 recordings, 203 units; D11). Ranges are 95% paired recordist bootstrap
+ranges.
+
+## 10 Dec
+
+- **Three seed pairs: the expanded naming data is shown better; xd_N1 stays.** d over three pairs +4.3 points
+  (range +0.9 to +8.5), all pairs positive (+2.8, +4.3, +5.8), +5.6 without Poveda. The three-seed average scores
+  67.8 against xd_N1's 63.6 (+4.3, range −0.6 to +5.0), so its bar is not met; on dev 86.9 against 86.1. R12, D40;
+  `b88a0d9`, `experiments/ensembles/pair_results3.json`.
+- **Scope: all 203 classes stay, crickets are the headline group.** Crickets (30 classes): xd_N1 78.4 on val and
+  81.3 on dev species-balanced (all classes 63.6 and 75.9); v3_s0 2.71 °C against the species mean's 2.82
+  (range includes zero). Oecanthus: 2.12 °C against 2.84, range excluding zero. N5; `c3197d2`;
+  `experiments/scope/results.json`.
+- **Weather-station baseline for temperature.** On 218 val recordings from 43 recordists with a station hour, the
+  station blended with the species mean scores 2.35 °C against v3_s0's 3.00 (d −0.65, range −1.21 to −0.11).
+  Station labels built for 647 recordings (539 iNaturalist, 108 xeno-canto) for one temperature arm. N4, R15;
+  `8058f0b`, `experiments/weather_labels/results.json`, `experiments/weather_labels/r15_labels.json`.
+- **New audio only from sources that allow AI training.** Nothing further from inaturalist.org, xeno-canto.org or
+  observation.org; 386 listed xeno-canto rows are not fetched. D41; `3155303`.
+- **Noise probe passes (stationary kind).** The loud third of dev falls from 87.2 to 70.1 (xd_N1) and 68.9
+  (xd_N1b), against marks of 83.7 and 81.2. Control 10 dB lower: 77.5 and 77.6 against 87.1 and 88.6 for real
+  middle-third recordings. The training variant runs under R14. D9, R14; `654bf35`,
+  `experiments/next_runs/noise_probe.json`.
+- **No further naming seed.** The step from two members to three is +1.46 on val (range −0.96 to +2.90) and −0.72
+  on dev (range −2.05 to +0.54). R13; `200c3c9`, `experiments/next_runs/step_expanded.json`.
+- **Thin-class survey: floor not reached.** 143 fetchable recordings by new names on 24 thin classes, 1 class at
+  20; no data retrain. D4, E5; `b1e8116`, `experiments/sourcing/thin_class_survey.md`.
+- **Temperature through xd_N1's posterior: no gain.** v3_s0's recordist-balanced error 3.134 against 3.059
+  (+0.075, range −0.175 to +0.373). N2; `b169758`, `experiments/temp_posterior/`.
+- **Expanded data adopted; xd_N1 is the naming network.** 63.6 against species_s0's 60.7; d over two pairs +3.6
+  (range +0.1 to +8.0). Dev recordist-balanced 86.1 against 54.1 (+32.0, range +25.9 to +38.0). Two-seed average
+  67.0 against xd_N1's 63.6, bar not met. D40, R10; `1f41116`, `experiments/expand_data/screen_N1.json`,
+  `experiments/ensembles/pair_results.json`.
+- **Museum thermometer labels rejected for temperature.** TB 3.700 °C against its control T0's 3.264 (+0.436,
+  range +0.118 to +0.776). D39; `9351008`, `experiments/expand_data/screen_TB.json`.
+
+## 9 Dec
+
+- **Naming seed gap measured.** C1 minus species_s0: −0.4 points (range −4.2 to +6.0). E3; `1bcddde`,
+  `experiments/expand_data/seed_gap_naming.json`.
+- **Backbone: the ImageNet ResNet-18 stays.** A frozen AudioSet Cnn14 is 12.7 points lower species-balanced than a
+  frozen ResNet-18 on the project's input (range −17.3 to −8.9). N3; `e8ded52`, `experiments/pretrained_probe/`.
+- **Training-method round closed.** None of six candidate recipes reached the entry bar; both networks keep the
+  current recipe. R1; `c8599c1`, `experiments/train_method/README.md`.
+- **Data plan for the expansion.** iNaturalist (about 13,600 recordings of class species from about 3,500 new
+  observers) and BioAcoustica first, with the licence, label and sampling rules. D4 to D9; `a7fc230`,
+  `experiments/sourcing/README.md`. The cap, the dev set and the three outcomes of a data change followed in `16c483c` (D10, D11, E5;
+  `experiments/expand_data/PLAN.md`).
+
+## 8 Dec
+
+- **Temperature seed gap measured.** T0 (seed 1) 3.26 °C against v3_s0 3.06: a gap of 0.21 °C. E3; `a6b0887`,
+  `experiments/train_method/seed_gap_temp.json`.
+- **species_s0: naming-only plus ECOSoundSet-train.** 70.4 top-1, 60.7 species-balanced, +5.2 points over the
+  naming-only network. Rule in `experiments/species_specialist/README.md`, superseded by D40; `51bff3d`.
+- **Two networks, one per task.** Naming-only 65.2 top-1 against 54.7 for the combined network (+10.6, range +4.8
+  to +12.4). N1; `54a3548`, `experiments/split_networks/README.md`.
+- **ECOSoundSet fine-tune.** ECO-test naming +9.2 points against a matched control (range +7.3 to +12.5). No
+  decision entry; `41b9ac9`, `experiments/eco_finetune/README.md`.
+- **Starting point: v3_s0.** Naming 54.7 top-1 (44.4 species-balanced); temperature 3.38 °C pooled, 3.06
+  recordist-balanced, within-species slope 0.23. The first CNN, trained from scratch, named 19.5%. N2;
+  `notes/FLAGSHIP_V3_RESULTS.md`.
