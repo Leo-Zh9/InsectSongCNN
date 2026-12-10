@@ -24,24 +24,36 @@ better, and that holds after the place, date and hour control.
 
 Naming the species, same val set (one seed per network):
 
-| | Network above (both jobs) | Naming-only network | Naming-only, plus ECOSoundSet train |
-|---|---|---|---|
-| Top-1 | 54.7% | 65.2% | **70.4%** |
-| Species-balanced top-1 | 44.4% | 55.7% | **60.7%** |
-| Top-5 | 78.6% | 83.5% | 84.3% |
+| | Network above (both jobs) | Naming-only network | Naming-only, plus ECOSoundSet train | Naming-only, expanded data |
+|---|---|---|---|---|
+| Top-1 | 54.7% | 65.2% | 70.4% | **73.2%** |
+| Species-balanced top-1 | 44.4% | 55.7% | 60.7% | **63.6%** |
+| Top-5 | 78.6% | 83.5% | 84.3% | 87.9% |
 
-The two steps have different causes:
+The last column is the current naming network. The three steps have different causes:
 - 54.7% to 65.2% (+10.6 points, range +4.8 to +12.4) is separating the networks: same fold-1 data,
   draws, schedule and seed; only the temperature loss is off (`experiments/split_networks/`).
 - 65.2% to 70.4% (+5.2 points, range +2.2 to +7.8) is adding ECOSoundSet train recordings to the
   naming-only network. That change also brought 35% more steps per pass, a species prior from the
   combined set and BatchNorm statistics from the combined mix, so the data's own share is not separated
   (`experiments/species_specialist/`).
+- 70.4% to 73.2% (+2.8 points, range -2.2 to +8.2; species-balanced 60.7% to 63.6%, +2.8 points,
+  range -1.2 to +10.0) is adding recordings from three more sources: iNaturalist observers, museum
+  tapes from BioAcoustica and unused xeno-canto rows, 17,576 training recordings against 10,507. The
+  run also took more optimiser steps than its control, so the data's own share is again not separated
+  (`experiments/expand_data/`).
+
+The range of that single pair includes zero, while the mean of two seed pairs (+3.6 points
+species-balanced, range +0.1 to +8.0) sits on the bar set before the runs, a range that excludes zero,
+and the gain on held-out iNaturalist observers, a source the earlier networks never trained on, is
+about 30 points (+32.0 and +28.0 recordist-balanced in the two pairs; `notes/DECISIONS.md` D40).
 
 These are naming gains only. Feeding the naming-only network's species probabilities into the
 temperature reader above made the recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), so
 temperature stays with the network above and its own probabilities. A reader trained on the naming-only
-network's probabilities has not been tested.
+network's probabilities has not been tested. The expanded data did not change the temperature
+network: a temperature run with the museum recordings that carry a thermometer label was worse than
+its matched control (+0.44 °C recordist-balanced, range +0.12 to +0.78) and was rejected.
 
 What did not work:
 - Synthetic warming (speeding a song up as if it were warmer) taught the network to respond to the
@@ -53,7 +65,8 @@ What did not work:
 
 Limits: the labels are air temperatures typed in by recordists, not the insect's own temperature;
 one split; one seed per network, except a second temperature seed, which moved the recordist-balanced
-error by 0.21 °C (3.26 against 3.06). (This corrects an earlier version, which said the network
+error by 0.21 °C (3.26 against 3.06), and a second seed of the last two naming networks (the seed
+pairs above). (This corrects an earlier version, which said the network
 memorises and named one seed only.) Details: `notes/FLAGSHIP_V3_RESULTS.md`,
 `notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`. Every research question, with its
 status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and the trade-offs behind them: `notes/DECISIONS.md`.
