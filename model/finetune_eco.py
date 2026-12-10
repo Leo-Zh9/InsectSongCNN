@@ -20,10 +20,11 @@ species from other sources, each source in its own cache folder. The contract of
 - index.csv, meta.json, spec.npy, env.npy: the v3 cache layout (model.cache_v3.build, as model.cache_eco writes
   for ECOSoundSet), song windows only. index.csv's part column is "train" for a training recording and "val"
   for a held one. Recording ids are unique across every cache of a run. The folder's own standardisation in
-  meta.json is not used: every window is scaled with v3's statistics.
+  meta.json is not used: every window is scaled with v3's statistics. The arrays must hold exactly the rows
+  of index.csv (check_arrays, for every cache of a view, when the view is built).
 - records.csv, one row per recording of index.csv and no others, with the columns
     recording_id   as in index.csv
-    species        a species of fold-1 train's list (a run stops on any other)
+    species        a species of fold-1 train's list (the trainer stops on any other, in a train or a dev row)
     unit           the recordist key, or the linked unit when accounts were linked; it is the recordist of
                    recordist draws, of the recordist-balanced measures and of the recordist bootstrap, so one
                    string must mean one person or linked unit across caches. Units are compared by unit_key
@@ -63,7 +64,8 @@ from torch.utils.data import DataLoader
 
 from model import paths
 from model import train_flagship as tf
-from model.flagship import CACHE, W, Cache, Flagship, GroupBatches, TrainGroups, available, cosine_factor
+from model.flagship import (CACHE, ENV_T, N_BINS, SPEC_T, W, Cache, Flagship, GroupBatches, TrainGroups, available,
+                            cosine_factor)
 
 ROOT = Path(__file__).resolve().parents[1]
 V3 = paths.CACHE / "flagship" / "v3_s0" / "last.pt"
@@ -122,6 +124,18 @@ def unit_key(name):
     return create_splits.name_key(name)
 
 
+def check_arrays(name, cache):
+    """Stop unless the cache's arrays hold exactly the windows its index lists: index rows 0..n-1 each once,
+    spec.npy n x 2 x N_BINS x SPEC_T and env.npy n x 8 x ENV_T. Only the array headers are read."""
+    rows = sorted(r for rr in cache.rec_rows.values() for r in rr)
+    if rows != list(range(cache.n)):
+        raise SystemExit(f"cache {name}: index.csv does not list the rows 0..{cache.n - 1} each once")
+    for file, shape in (("spec.npy", (cache.n, 2, N_BINS, SPEC_T)), ("env.npy", (cache.n, 8, ENV_T))):
+        got = np.load(cache.root / file, mmap_mode="r").shape
+        if got != shape:
+            raise SystemExit(f"cache {name}: {file} has the shape {got}, index.csv needs {shape}")
+
+
 def reserved_ids():
     """Recording ids no extra cache may carry: every id of the fold-1 split file, whatever its split (train, val,
     test, dropped), and every id of the ECOSoundSet records, whatever its part. Only the id column is used. The
@@ -145,6 +159,7 @@ class Joint:
 
     def __init__(self, v3=CACHE, eco=ECO_CACHE, with_eco=True, extras=()):
         a = v3 if isinstance(v3, Cache) else Cache(v3)
+        check_arrays("v3", a)
         self.parts_of = [a]
         self.root = a.root
         self.spec_mean, self.spec_std, self.env_mean, self.env_std = a.spec_mean, a.spec_std, a.env_mean, a.env_std
@@ -156,12 +171,14 @@ class Joint:
         self.eco = None
         if with_eco:
             self.eco = eco if isinstance(eco, Cache) else Cache(eco)
+            check_arrays("eco", self.eco)
             self._add("eco", self.eco, "eco_test")
         reserved = reserved_ids() if extras else set()
         for name, root in extras:
             if not EXTRA_NAME.match(name) or name in RESERVED_NAMES or name in self.offset:
                 raise SystemExit(f"extra cache name {name!r}: lower case, unique, and not one of {RESERVED_NAMES}")
             b = root if isinstance(root, Cache) else Cache(root)
+            check_arrays(name, b)
             recs = extra_records(b.root, name)
             taken = sorted(set(recs) & reserved)
             if taken:

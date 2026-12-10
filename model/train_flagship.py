@@ -455,6 +455,9 @@ def main(argv=None, records=None):
         if table["species"] != species:
             raise SystemExit(f"the exclusion list empties {sorted(set(species) - set(table['species']))[:5]}")
     sp_i = {s: i for i, s in enumerate(species)}
+    missing = sorted({r["species"] for r in getattr(cache, "extra_records", {}).values()} - set(sp_i))
+    if missing:                             # train and dev rows alike, whether or not this run draws them
+        raise SystemExit(f"extra cache rows name species outside fold-1 train's list: {missing[:5]}")
     missing = sorted({records[k]["species"] for k in train_recs} - set(sp_i))
     if missing:
         raise SystemExit(f"train species outside fold-1 train's list: {missing[:5]}")
