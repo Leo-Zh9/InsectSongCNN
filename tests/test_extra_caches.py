@@ -28,9 +28,9 @@ V3 = {"XC1": ("train", 5, "a"), "XC5": ("train", 2, "a"), "XC2": ("train", 3, "b
       "XC4": ("val", 2, "a")}
 ECO = {"ECO1": ("train", 4, "c"), "ECO2": ("train", 2, "c"), "ECO3": ("val", 3, "b")}
 # recording -> (index part, song windows, species, unit, lossless, temperature)
-INAT = {"IN1": ("train", 3, "a", "u1", 0, None), "IN2": ("train", 2, "b", "u2", 1, None),
-        "IN3": ("val", 2, "a", "u3", 0, None), "IN4": ("val", 1, "c", "u4", 1, None),
-        "IN5": ("val", 1, "a", "u3", 1, None), "IN6": ("val", 2, "b", "u5", 0, None)}
+INAT = {"IN1": ("train", 3, "a", "ua", 0, None), "IN2": ("train", 2, "b", "ub", 1, None),
+        "IN3": ("val", 2, "a", "uc", 0, None), "IN4": ("val", 1, "c", "ud", 1, None),
+        "IN5": ("val", 1, "a", "uc", 1, None), "IN6": ("val", 2, "b", "ue", 0, None)}
 BIO = {"BA1": ("train", 3, "a", "Rolfe", 1, 22.5), "BA2": ("train", 2, "b", "Rolfe", 1, None),
        "BA3": ("train", 2, "c", "Rushmore", 0, 18.0)}
 HELD = {"XC4", "ECO3", "IN3", "IN4", "IN5", "IN6"}
@@ -89,7 +89,7 @@ class Stop(Exception):
     pass
 
 
-def loaders(args):
+def loaders(args, rec=None):
     """Run the trainer up to each stage's first DataLoader: stage -> (dataset, sampler), and the run info."""
     out, real = {}, tf.DataLoader
     for stage in (1, 2, 3):
@@ -104,7 +104,7 @@ def loaders(args):
         tf.DataLoader = loader
         try:
             with pytest.raises(Stop):
-                tf.main(a, records=records())
+                tf.main(a, records=rec or records())
         finally:
             tf.DataLoader = real
         out[stage] = (seen["ds"], seen["sampler"])
@@ -148,7 +148,7 @@ def test_view_rows_parts_and_names(caches):
         raw = want[0][:len(rows), :, :, fl.CENTRE:fl.CENTRE + fl.SPEC_CROP]
         assert np.allclose(spec[:len(rows)].numpy(), (raw - 5.0) / 6.0, atol=1e-4)      # v3's statistics
     assert j.extra_records["BA1"]["y"] == 22.5 and math.isnan(j.extra_records["BA2"]["y"])
-    assert j.extra_records["BA3"]["lossless"] is False and j.extra_records["IN3"]["person"] == "u3"
+    assert j.extra_records["BA3"]["lossless"] is False and j.extra_records["IN3"]["person"] == "uc"
 
 
 def test_extras_leave_the_v3_and_eco_rows_as_they_were(caches):
@@ -407,7 +407,7 @@ def test_score_dev_reads_the_dev_part_and_nothing_else(runs, caches, tmp_path, m
         assert set(block["all"]["x"]) == set(sd.MEASURES)
     saved = sd.load_preds(tmp_path / "dev.npz")
     assert list(saved["ids"]) == DEV and saved["logits"]["x"].shape == (4, 3)
-    assert list(saved["unit"]) == ["u3", "u4", "u3", "u5"] and list(saved["lossless"]) == [False, True, True, False]
+    assert list(saved["unit"]) == ["uc", "ud", "uc", "ue"] and list(saved["lossless"]) == [False, True, True, False]
     prior_c = np.log(np.array([2, 1, 3]) / 6)                           # the control's own train mix
     assert np.allclose(saved["log_prior"]["c"], prior_c, atol=1e-6)
     calls.clear()
@@ -461,11 +461,11 @@ def test_predict_dev_refuses_everything_but_inat_dev_recordings(caches, monkeypa
 
 def test_score_dev_refuses_another_build_of_the_inat_cache(runs, caches, tmp_path, monkeypatch):
     monkeypatch.setattr(tf, "predict", lambda *a, **kw: pytest.fail("a prediction was made"))
-    moved = dict(INAT, IN1=("val", 3, "a", "u1", 0, None))              # a recording x trained on, now called dev
+    moved = dict(INAT, IN1=("val", 3, "a", "ua", 0, None))              # a recording x trained on, now called dev
     other = extra_cache(tmp_path / "inat2", moved, 2)
     with pytest.raises(SystemExit, match="trained on 1 dev recordings"):
         sd.read_runs([("x", runs["x"])], other)
-    relinked = extra_cache(tmp_path / "inat3", INAT, 2, IN3={"unit": "u1"})
+    relinked = extra_cache(tmp_path / "inat3", INAT, 2, IN3={"unit": "ud"})
     with pytest.raises(SystemExit, match="another build of the inat cache"):
         sd.read_runs([("x", runs["x"])], relinked)
     no_dev = extra_cache(tmp_path / "inat4", {k: v for k, v in INAT.items() if v[0] == "train"}, 2)
@@ -659,3 +659,51 @@ def test_load_for_scoring_refuses_runs_that_need_their_own_train_mix(runs, cache
                    records=records()) == "done"
     assert fl.load_for_scoring(tmp_path / "p" / "last.pt", "cpu").species == SPECIES   # a plain run still loads
 
+
+# ---------- units: dev observers are never train recordists, and one person is one unit ----------
+
+def test_a_dev_unit_that_is_a_train_unit_of_an_extra_cache_is_refused(caches, tmp_path):
+    v3 = fl.Cache(caches["v3"])
+    same = extra_cache(tmp_path / "same", INAT, 2, IN3={"unit": "ua"})              # IN1 (train) is unit ua
+    spelt = extra_cache(tmp_path / "spelt", INAT, 2, IN3={"unit": "U-A 2"})         # the same key as ua
+    other = extra_cache(tmp_path / "other", INAT, 2, IN6={"unit": "rolfe"})         # bio's train unit Rolfe
+    for extras in ([("inat", same)], [("inat", spelt)], [("inat", other), ("bio", caches["bio"])],
+                   [("bio", caches["bio"]), ("inat", other)]):
+        with pytest.raises(SystemExit, match="refused: .*dev unit"):
+            fe.Joint(v3, with_eco=False, extras=extras)
+    with pytest.raises(SystemExit, match="refused: .*dev unit"):
+        sd.dev_view(caches["v3"], same)
+    fe.Joint(v3, with_eco=False, extras=[("inat", other)])                         # no bio cache, no clash
+
+
+def test_a_dev_unit_that_is_a_train_recordist_is_refused(caches, tmp_path):
+    fold1 = extra_cache(tmp_path / "fold1", INAT, 2, IN6={"unit": "ana gomez"})
+    eco = extra_cache(tmp_path / "eco", INAT, 2, IN3={"unit": "ECOLOGIST"}, IN5={"unit": "ECOLOGIST"})
+    rec = records()
+    rec["XC2"]["person"], rec["ECO2"]["person"] = "Ana Gómez", "Ecologist"
+    for root, with_eco in ((fold1, False), (fold1, True), (eco, True)):
+        fe.Joint(caches["v3"], caches["eco"], with_eco=with_eco, extras=[("inat", root)])   # the view alone cannot see it
+        with pytest.raises(SystemExit, match="refused: .*dev unit"):
+            tf.main(argv(dict(caches, inat=root), tmp_path / "r", eco=with_eco, extras=("inat",)), records=rec)
+    assert not (tmp_path / "r" / "run.json").exists()
+    loaders(argv(dict(caches, inat=eco), tmp_path / "ok", eco=False, extras=("inat",)), rec)   # ECO2 not in the run
+
+
+def test_an_extra_unit_that_is_a_train_recordist_is_drawn_as_that_person(caches, tmp_path):
+    rec = records()
+    rec["XC1"]["person"] = rec["XC5"]["person"] = "Balthasar Oré"
+    rec["ECO1"]["person"] = "Rolfe"
+    xc = extra_cache(tmp_path / "xc", BIO, 3, BA1={"unit": "balthasarore"}, BA2={"unit": "balthasarore"},
+                     BA3={"unit": "rolfe"})
+    c = dict(caches, xc=xc)
+    args = argv(c, tmp_path / "r", extras=("inat", "xc"), more=["--draws", "recordist"])
+    got, info = loaders(args, rec)
+    assert info["units_linked"] == {"units": 2, "recordings": 3}
+    sampler = got[3][1]
+    assert sampler.mode == "recordist"
+    groups = sorted(sorted(sampler.recs[i] for i in g) for g in sampler.sp_recs)
+    assert ["BA1", "BA2", "XC1", "XC5"] in groups and ["BA3", "ECO1"] in groups    # one person, one draw unit
+    assert len(groups) == 2 + len({"pXC2", "pXC3", "pECO2", "ua", "ub"})
+    plain, info = loaders(argv(caches, tmp_path / "p", more=["--draws", "recordist"]), rec)
+    assert info["units_linked"] == {"units": 1, "recordings": 2}                   # bio's Rolfe and ECO1's Rolfe
+    assert "units_linked" not in loaders(argv(caches, tmp_path / "n", extras=()), rec)[1]
