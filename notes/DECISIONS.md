@@ -775,7 +775,11 @@ hand list (10 Dec).**
 - Given up: 767 thermometer labels on 106 species, the only added temperature data. Pooled and species-balanced error
   moved little (+0.071 and +0.059 °C, ranges including zero), and with the true species given TB is 0.144 °C better
   (range including zero), so there may be a way to use these labels that this recipe does not find.
-- Why: the rule was fixed before the run. The main measure moved by twice the seed gap in the wrong direction.
+- Why: the rule was fixed before the run. The main measure moved by twice the seed gap in the wrong direction. The
+  rule is kept although the difference rests on few recordings (the 28 one-recording recordists carry +0.389 of it,
+  the 13 recordists with five or more recordings change by +0.024, and the control's final pass is the lowest of six
+  same-seed runs on those 28): changing a rule after the result is seen is what the rule exists to prevent, and the
+  most the labels could add is small next to the naming work the GPU is needed for.
 - Reopen if: a recipe is tried that reads temperature without passing through the species posterior; or the museum
   labels are used with a source-specific offset or at reduced weight. Either is a new experiment under E3, not a rerun
   of TB.
