@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT))
 from model import metrics, paths  # noqa: E402
 
 LOCK = DATA / "TEST_LOCK"
+ROOT_LOCK = paths.DATA / "TEST_LOCK"     # the lock of the data root the caches and shards are read from
 SPLITS = DATA / "splits"
 SCORED = SPLITS / "scored"
 SPECTRO = paths.SPECTRO
@@ -54,9 +55,16 @@ MODELS = ("B0", "B1", "B2", "B3")
 
 # ---------- test lock ----------
 
+def lock_files():
+    """The TEST_LOCK files in force: this checkout's own and the one of the data root it reads (model.paths).
+    Either one locks the test rows, so a checkout without the file cannot unlock another checkout's data."""
+    return [p for p in dict.fromkeys((LOCK, ROOT_LOCK)) if p.exists()]
+
+
 def check_lock(evaluating):
-    if evaluating == "test" and LOCK.exists():
-        raise SystemExit(f"refused: {LOCK.relative_to(ROOT)} exists. Test scores wait until the training "
+    locks = lock_files()
+    if evaluating == "test" and locks:
+        raise SystemExit(f"refused: {locks[0]} exists. Test scores wait until the training "
                          "settings and evaluation code are frozen; the lock is removed in its own commit.")
 
 
@@ -249,7 +257,7 @@ LOCKED_SPLITS = ("exp1_fold1",)       # the development file whose test rows the
 def locked_test_ids():
     """Recordings whose temperature is hidden: the test rows of LOCKED_SPLITS while data/TEST_LOCK
     exists, else none. Split-scoped because every eligible recording is test in some file."""
-    if not LOCK.exists():
+    if not lock_files():
         return set()
     return {r["recording_id"] for name in LOCKED_SPLITS
             for r in csv.DictReader(open(SPLITS / f"{name}.csv")) if r["split"] == "test"}

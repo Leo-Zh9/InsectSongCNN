@@ -6,8 +6,9 @@ CHIRP_DATA_ROOT can name another checkout's data folder to read them from:
     CHIRP_DATA_ROOT=/path/to/main/checkout/data uv run --offline --with pytest pytest
 
 Only reads follow the variable. The tracked inputs (records.csv, decoded.csv, clips.csv, splits/, TEST_LOCK) always
-come from this checkout, so the variable can never switch the test lock off. Run and score output must stay out
-of a data root that is not this checkout's own: refuse_foreign_output stops a trainer or scorer whose --out lies
+come from this checkout. The test lock holds when TEST_LOCK exists in this checkout or in the data root
+(baselines.lock_files), so neither the variable nor a checkout without the file can switch it off. Run and score
+output must stay out of a data root that is not this checkout's own: refuse_foreign_output stops a trainer or scorer whose --out lies
 inside it.
 """
 import os

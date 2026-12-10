@@ -18,6 +18,7 @@ from model import baselines, data as md, finetune_eco as fe, flagship as fl, pat
 print(json.dumps({"v3": str(fl.CACHE), "pretrained": str(fl.PRETRAINED), "eco": str(fe.ECO_CACHE),
                   "eco_records": str(fe.ECO_RECORDS), "start": str(fe.V3), "clips": str(sf.CLIPS),
                   "shards": [str(baselines.SPECTRO), str(md.SPECTRO)], "lock": str(baselines.LOCK),
+                  "root_lock": str(baselines.ROOT_LOCK),
                   "splits": [str(baselines.SPLITS), str(md.SPLITS)], "decoded": str(fl.DECODED),
                   "foreign": paths.FOREIGN}))
 """
@@ -48,6 +49,7 @@ def test_variable_moves_the_reads_and_nothing_tracked(tmp_path):
     assert got["clips"].startswith(str(root)) and got["shards"] == [str(root / "spectrograms")] * 2
     own = ROOT / "data"
     assert got["lock"] == str(own / "TEST_LOCK") and got["splits"] == [str(own / "splits")] * 2
+    assert got["root_lock"] == str(root / "TEST_LOCK")              # a lock in the data root is honoured too
     assert got["decoded"] == str(own / "decoded.csv") and got["foreign"] is True
 
 
