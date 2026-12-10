@@ -504,6 +504,17 @@ model.
   - The larger average is compared with xd_N1 in the same form. That is a second evaluation of this bar with more
     members and is recorded as one.
   - If the bar is not met, the current model stays as this entry leaves it.
+- **As read, 10 Dec** (experiments/expand_data/screen_N1c.json, dev_scores6.json;
+  experiments/ensembles/pair_results3.json; species-balanced top-1 on fold-1 val, 2,000 paired recordist draws):
+  - The seed-2 pair: xd_N1c 65.7 against xd_C2 59.9, +5.8 (range +1.3 to +11.0).
+  - d over the three pairs (+2.8, +4.3, +5.8) is +4.3 (range +0.9 to +8.5); without Poveda +5.6 (range +0.3 to
+    +9.6). All three pairs are positive. D40's "shown better" holds without its caveat.
+  - The three-seed average of the expanded networks scores 67.8 against xd_N1's 63.6: +4.3 (range -0.6 to +5.0);
+    without Poveda +1.8 (range -1.5 to +3.7). Against the other members: +3.2 (xd_N1b) and +2.1 (xd_N1c). The range
+    against xd_N1 includes zero, so the bar is not met and xd_N1 stays the naming network of record. With R13's
+    count of 0 further seeds, this bar is not evaluated again.
+  - On the iNaturalist dev set (species_s0's prior, unit-balanced): the three-seed average 86.9, xd_N1 86.1
+    (+0.8, range -1.3 to +3.2). The expanded average against the control average: +28.4 (range +22.5 to +34.5).
 
 ### R13. More seeds join the naming average on the measured step from two members to three (10 Dec)
 
@@ -1452,6 +1463,9 @@ The expanded set is the current naming training set and xd_N1 the current naming
 - **What it does not show:**
   - A gain on xeno-canto val that is clear of zero for one network (each pair's range includes zero) or for the two-seed averages (+2.7, range -2.1 to +7.1; R10).
   - The dev gain is a gain on a source the controls never trained on: the new networks saw 4,454 iNaturalist recordings from other observers, the controls none. It is larger on lossy files (+34.1) than on lossless ones (+16.2), so part of it is the codec (D6).
+- **Update, 10 Dec (R12 as read):** with the third pair, d is +4.3 (range +0.9 to +8.5), all three pairs positive,
+  +5.6 without Poveda (range +0.3 to +9.6). The expanded set is shown better on xeno-canto val by E5 without the
+  caveat on the range's lower end.
 - **Reopen if:** a third seed pair moves d's range off the bar in either direction; or the locked test sets, evaluated once at the end, disagree with fold-1 val.
 
 ### D41. New audio only from sources that allow AI training (10 Dec)
