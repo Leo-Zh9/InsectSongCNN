@@ -44,19 +44,41 @@ def naming_metrics(rows, m):
     return out
 
 
+def check_caches(path, info):
+    """Stop unless every cache of the run is byte for byte the one it trained on: meta.json and index.csv of v3's
+    cache (meta_sha, index_sha), of the ECOSoundSet cache if the run had one (eco_meta_sha, eco_index_sha), and
+    meta.json, index.csv and records.csv of each extra cache. A run.json without one of these fingerprints is
+    refused too: nothing would vouch for that cache. An unchanged index gives the train list the trainer checked
+    with finetune_eco.check_train."""
+    from model import finetune_eco as fe
+    from model import train_flagship as tf
+    files = {"meta_sha": Path(info["cache"]) / "meta.json", "index_sha": Path(info["cache"]) / "index.csv"}
+    if "eco_cache" in info:
+        files.update(eco_meta_sha=Path(info["eco_cache"]) / "meta.json",
+                     eco_index_sha=Path(info["eco_cache"]) / "index.csv")
+    for name, root in info.get("extra_caches", {}).items():
+        files.update({f"{name}_{key}_sha": Path(root) / file for key, file in
+                      (("meta", "meta.json"), ("index", "index.csv"), ("records", fe.EXTRA_RECORDS))})
+    saved = info.get("fingerprints", {})
+    for key, file in files.items():
+        if key not in saved:
+            raise SystemExit(f"{path}: run.json has no {key}; {file} cannot be checked against this run")
+        if tf._sha(file.read_bytes()) != saved[key]:
+            raise SystemExit(f"{path}: {key} differs; {file} is not the file this run trained on")
+
+
 def load_net(path, device):
     """Run folder -> (network, run info, cache view, train recordings): EMA weights with the run's own species
     prior, in eval mode, BatchNorm recomputed on the run's own train mix. The view is rebuilt from run.json: v3's
-    cache, the ECOSoundSet cache if the run had one, and its extra caches in their training order. The train mix
-    is the run's own draw list (finetune_eco.train_recordings with its task and exclusion list), checked against
-    the fingerprint saved at training; a finetune_eco control: fold-1 train only."""
+    cache, the ECOSoundSet cache if the run had one, and its extra caches in their training order, each checked
+    against its saved fingerprints first (check_caches). The train mix is the run's own draw list
+    (finetune_eco.train_recordings with its task and exclusion list), checked against the fingerprint saved at
+    training; a finetune_eco control: fold-1 train only."""
     from model import finetune_eco as fe
     from model import flagship as fl
     info = json.loads((Path(path) / "run.json").read_text())
+    check_caches(path, info)
     extras = list(info.get("extra_caches", {}).items())
-    for key, sha in fe.extra_fingerprints(extras).items():
-        if info["fingerprints"][key] != sha:
-            raise SystemExit(f"{path}: {key} differs from the extra cache this run trained on")
     joint = fe.Joint(info["cache"], info.get("eco_cache"), with_eco="eco_cache" in info, extras=extras)
     net, ck = fe.load_v3(Path(path) / "last.pt", dev=device)
     s = info["settings"]
