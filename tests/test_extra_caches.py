@@ -596,3 +596,44 @@ def test_an_extra_record_never_replaces_a_record_the_trainer_already_has(caches,
     rec["BA1"] = dict(rec["XC1"], recording_id="BA1")
     with pytest.raises(SystemExit, match="refused: .*BA1"):
         tf.main(argv(caches, tmp_path / "r"), records=rec)
+
+
+# ---------- loading a run: every cache must be the one it trained on ----------
+
+@pytest.mark.parametrize("run, cache, file, key", [
+    ("c", "eco", "index.csv", "eco_index_sha"), ("c", "eco", "meta.json", "eco_meta_sha"),
+    ("x", "v3", "meta.json", "meta_sha"), ("c", "v3", "index.csv", "index_sha")])
+def test_load_net_refuses_a_changed_v3_or_eco_cache(runs, caches, fetched, run, cache, file, key):
+    p = caches[cache] / file
+    data = p.read_bytes()
+    try:
+        if file == "index.csv":                         # a held row is now called train
+            held = b",ECO3,val," if cache == "eco" else b",XC4,val,"
+            assert held in data
+            p.write_bytes(data.replace(held, held.replace(b"val", b"train")))
+        else:
+            meta = json.loads(data)
+            meta["norm"]["spec_mean"] = [50.0, 50.0]
+            p.write_text(json.dumps(meta))
+        with pytest.raises(SystemExit, match=f"{key} differs"):
+            ss.load_net(runs[run], "cpu")
+        with pytest.raises(SystemExit, match=f"{key} differs"):
+            ss.load_run(runs[run], "cpu")
+    finally:
+        p.write_bytes(data)
+    assert not fetched                                  # refused before any cache row was read
+    ss.load_net(runs[run], "cpu")
+
+
+@pytest.mark.parametrize("key", ["meta_sha", "index_sha", "eco_meta_sha", "eco_index_sha", "bio_records_sha"])
+def test_load_net_refuses_a_run_without_a_fingerprint(runs, key):
+    p = runs["x"] / "run.json"
+    data = p.read_bytes()
+    info = json.loads(data)
+    del info["fingerprints"][key]
+    try:
+        p.write_text(json.dumps(info))
+        with pytest.raises(SystemExit, match=f"no {key}"):
+            ss.load_net(runs["x"], "cpu")
+    finally:
+        p.write_bytes(data)
