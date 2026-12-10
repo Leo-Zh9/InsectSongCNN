@@ -1,0 +1,2 @@
+# ids that data/build_expansion.py removes whatever its rules say (rule listed_by_hand), one per line. XC1034753: a late xeno-canto file whose fingerprint scores 0.0835, above the 0.0825 threshold, against a locked-test recording, in a pair the candidate search (same genus plus the 20 nearest spectra) never scored; found by scoring every added row against every held fingerprint. The metadata points to chance (a different recordist, decades and thousands of km apart), but rule b removes a lone hit at that score.
+XC1034753

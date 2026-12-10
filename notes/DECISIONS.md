@@ -712,15 +712,16 @@ removed (9 Dec).**
   (`would_link_frozen_dev`). A late file with a frozen row's audio and another species is removed
   (`new_row_species_conflict`). Reruns chain: each freezes the output pair of the one before. `not_downloaded` and
   `no_fingerprint` are the only removals a later run decides again.
-- Given up: a late file can show that a frozen training account is a held recordist and the frozen rows still train.
-  The report names the account; nothing acts on it automatically. With a threshold pinned below what a complete source
-  would choose, the screen removes a few more files than it must.
+- Given up: the screen does not decide what happens to the frozen rows of an account that a late file gives evidence
+  against. It writes its three outputs, names the account in the report and ends with exit code 3, so whatever was
+  to train on the output does not start until the account has been judged by hand. With a threshold pinned below what
+  a complete source would choose, the screen removes a few more files than it must.
 - Why: a rerun runs unattended between two training runs. Before this, one late xeno-canto file tied to a frozen
   account stopped the run, and a source becoming complete could loosen the threshold for rows already screened at the
   tighter one. On the rerun tried at 1,400 of 2,035 xeno-canto files the list of frozen accounts with new evidence
   was empty and 409 rows were added, all xeno-canto training rows.
-- Reopen if: that list is ever not empty (then the account's frozen rows are judged by hand before the next run trains
-  on them); or a threshold other than 0.0825 is passed, since a gate step with recall under 0.99 switches on the
+- Reopen if: a run ends with exit code 3 (the account's frozen rows are judged by hand; freezing the held run's output
+  pair settles the late files as removed and clears the hold); or a threshold other than 0.0825 is passed, since a gate step with recall under 0.99 switches on the
   widened outing rule against frozen rows.
 
 **D36. Rules added after the freeze apply to late rows only (9 Dec).**
@@ -752,6 +753,20 @@ removed (9 Dec).**
   unchanged; only the read changes, and the list is fixed before any network trained on the new data is scored.
 - Reopen if: the list is edited after a network has been scored on the dev set (then every read is rerun with the new
   list and both are reported).
+
+**D38. Late rows are also scored against every held fingerprint, outside the screen, and a hit is removed through a
+hand list (10 Dec).**
+- Chosen: the screen scores a new file against held recordings of the same genus and the 20 nearest spectra. After a
+  rerun, every added row is scored against every held fingerprint in a separate pass; an id at or above the threshold
+  goes into `experiments/expand_data/drop_ids.txt`, which the screen removes with the rule `listed_by_hand`. A listed
+  id that is a frozen selected row stops the run. The list holds one id: a xeno-canto file at 0.0835 against a
+  locked-test recording by another recordist, decades and thousands of km apart.
+- Given up: the wider scoring is not part of the screen, so it is a step someone has to run; and a file that is
+  almost certainly a chance match is lost. Of 2.29 million pairs scored this way, 2 were at or above 0.08.
+- Why: rule b removes a lone hit at the threshold whatever the metadata says, and the candidate search had not scored
+  this pair. Changing the candidate search for every source would change which frozen rows the rules see.
+- Reopen if: the selection is rebuilt without `--freeze` (then the candidate search can score every held recording for
+  every file); or the wider pass finds more than a handful of hits.
 
 ## Documentation
 
