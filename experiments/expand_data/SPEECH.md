@@ -10,7 +10,8 @@ things were built:
 2. for every BioAcoustica tape, a 60 s span chosen to avoid flagged windows, from which the shards were
    prepared again (`data/prepare_ext.py respan`);
 3. a window drop list per source and a `--drop-windows` option in `model/cache_ext.py` that leaves the
-   listed song windows out of a cache.
+   listed song windows out of a cache, takes a recording's backgrounds from its windows that are not flagged,
+   and applies the song rule again against that background.
 
 All numbers below are for the 1,271 BioAcoustica tapes and 12,407 iNaturalist recordings of the records files
 under `data/.cache/expand/`.
@@ -252,14 +253,48 @@ the last spoken word at the very start of the window and are not flagged: about 
 | BioAcoustica, chosen spans | 12,985 | 668 (5.1 %) | 178 | 0 |
 | iNaturalist, first 60 s | 39,167 (39,146 of them prepared) | 2,158 (5.5 %) | 894 | 0 |
 
-`model/cache_ext.py --drop-windows FILE` leaves out every song window listed with flag 1 before the cap and
-the dev limit are counted. A recording whose every song window is listed is written to `used.csv` as
-`no usable window` and uses none of the cap. `used.csv` has a new column `dropped_windows`. The dropped
-windows still take part in the recording's backgrounds, which are 10th percentiles over all stored windows.
+`model/cache_ext.py --drop-windows FILE` does three things before the cap and the dev limit are counted:
 
-- BioAcoustica: use the list. With the present selection file (1,027 tapes) and no cap the choice gives 984 tapes and
-  7,792 windows with the list (990 tapes and 8,343 windows without it); 6 tapes become `no usable window`,
-  37 have no song window, and 137 species remain (138 without the list). No cache was built.
+- It leaves out every song window listed with flag 1.
+- It takes a recording's backgrounds (the 10th percentiles the cache subtracts from the spectrogram and the
+  envelopes) from its stored windows that are not flagged, song or not. An announcement has a lower noise
+  level than the field recording after it, so a background that includes it is too low and the field noise
+  is not subtracted. A recording whose every stored window is flagged would fall back to all of them; such
+  a recording has no window to cache (7 prepared tapes).
+- In a recording with a flagged window it keeps a song window only if the window still passes the song rule
+  against the background of the unflagged windows. The rule's background (each bin's median over the live
+  frames) and its statistic are recomputed from the stored windows with the functions of
+  `data/prepare_data.py` and `data/song_rule.py`. The shards hold float16 values and prepare took the
+  median before rounding, so the recomputed statistic can differ from prepare's: by at most 0.062 dB over
+  3,057 windows of 300 tapes checked, with no change of the rule's result.
+
+A recording with no song window left is written to `used.csv` as `no usable window` and uses none of the
+cap. `used.csv` has the column `dropped_windows`, and `detail` reads `rule_failed=N` where N song windows
+fail the rule against the unflagged background. Every row of the list, flag 1 or 0, that names a prepared
+recording must name one of its stored windows; a row that does not is what a list on the tape's clock looks
+like, and the build stops on it unless `--allow-unmatched-drops` is given.
+
+The BioAcoustica cache as built (frozen selection, 1,024 tapes, no cap):
+
+| | with all stored windows as background | as built |
+|---|---|---|
+| tapes used | 981 | 981 |
+| windows | 7,760 | 7,695 |
+| tapes with a thermometer label | 767 | 767 |
+| song windows dropped as flagged | 540 | 540 |
+| tapes used that have a flagged stored window | 140 | 140 |
+| flagged stored windows left out of the backgrounds | 0 | 551 |
+| tapes whose background above 2 kHz is more than 3 dB from the unflagged one | 84 (80 with a label, 464 windows) | 0 |
+| cached windows that fail the song rule against the unflagged background | 65, in 44 tapes | 0 (left out) |
+| tapes that lose every window to that | | 0 |
+| tapes whose backgrounds fall back to all stored windows | | 0 |
+| selected tapes with no song window / with none left | 37 / 6 | 37 / 6 |
+
+In the tapes where 25 to 50 % of the stored windows are flagged, the unflagged background above 2 kHz is a
+median of 7.9 dB higher than the one over all windows. The 84 and the 65, and the zeros beside them, were
+read back from each cache's arrays (the raw pooled window minus what the cache stored) and from the shards.
+
+- BioAcoustica: the list is used. 137 species are in the cache.
 - iNaturalist: do not use the list. Its precision there is 0.04, so it would remove 2,133 song windows, nearly
   all of them not speech, and leave 436 recordings with none.
 - xeno-canto: no flag pass. That source is streamed during prepare and has no local audio; a pass would mean
@@ -287,7 +322,7 @@ windows still take part in the recording's backgrounds, which are 10th percentil
 | `data/speech_flag.py` | the flag, the samples, the rule choice, the spans, the drop lists |
 | `data/prepare_ext.py` | `respan`: cut, prepare, delete; `windows --recordings FILE`: the image check |
 | `model/cache_ext.py` | `--drop-windows FILE` |
-| `tests/test_speech_flag.py`, `tests/test_cache_ext.py`, `tests/test_prepare_ext.py` | 32 tests |
+| `tests/test_speech_flag.py`, `tests/test_cache_ext.py`, `tests/test_prepare_ext.py` | 38 tests |
 | `experiments/expand_data/speech_labels.csv` | the 500 labelled windows |
 | `experiments/expand_data/speech_rule.json` | the rule in use |
 | `experiments/expand_data/speech_validation.json` | counts per half and source, the errors, the unsure windows |
@@ -304,6 +339,8 @@ uv run --offline python -I data/speech_flag.py spans
 uv run --offline python -I data/prepare_ext.py respan bioacoustica --stop-free-gb 42
 uv run --offline python -I data/speech_flag.py flags bioacoustica
 uv run --offline python -I data/speech_flag.py flags inat
-uv run --offline python -I model/cache_ext.py --name bioacoustica \
+uv run --offline python -I model/cache_ext.py --name bioacoustica --source bioacoustica \
+    --selection experiments/expand_data/frozen/selection.csv \
+    --temperature-column temp_mean_c --temperature-lossless-only \
     --drop-windows data/.cache/expand/bioacoustica/speech_windows.csv
 ```

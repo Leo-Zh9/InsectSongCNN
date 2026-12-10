@@ -453,7 +453,12 @@ list is not applied (9 Dec).**
   Hz band (voiced frames with a pitch of 70 to 300 Hz that rise 6 dB above the window's quiet level). For every
   BioAcoustica tape one 60 s span on the 5 s grid is chosen: the earliest with no flagged window, else the one with the
   fewest. The shards are prepared from that span. A per-window drop list then keeps the flagged song windows of the span
-  out of the cache: 540 windows of the 981 tapes used, and 6 further tapes whose every song window is flagged.
+  out of the cache: 540 windows of the 981 tapes used, and 6 further tapes whose every song window is flagged. A
+  tape's backgrounds are taken over its stored windows that are not flagged, and in a tape with a flagged window a song
+  window stays only if it still passes the song rule against the background of the unflagged windows: 65 windows of 44
+  tapes are left out this way, and no tape loses every window to it. The cache as built holds 981 tapes and 7,695
+  windows. An announcement has a lower noise level than the field recording after it; with the flagged windows in the
+  background, 84 tapes had a background above 2 kHz more than 3 dB too low and steady field noise passed the rule.
 - Not applied: the iNaturalist drop list is written and not used. Of 60 flagged iNaturalist windows labelled by eye, 2
   held speech, 50 did not and 8 were unsure (precision 0.04). The list would remove 2,133 song windows and leave 436
   recordings with none. xeno-canto has no flag pass, because that source has no local audio.
@@ -668,7 +673,10 @@ window (9 Dec).**
   BioAcoustica cache is built with neither, and the launch script builds the xeno-canto cache with neither.
 - As run: 4,454 train recordings used (111 species, 1,382 units, 14,368 windows) and 4,060 over the cap; 452 dev
   recordings used (52 species, 211 units, 1,440 windows) and 594 over the dev limit; 18 selected recordings have no song
-  window. 9 species reach the cap and 6 reach the dev limit.
+  window. 9 species reach the cap and 6 reach the dev limit. The BioAcoustica cache, built with neither: 981 tapes
+  used and 7,695 windows; with its drop list a tape counts as having a song window only if one is left after the
+  flagged windows and after the song rule against the speech-free background (D20), so 37 selected tapes have no song
+  window and 6 have none left.
 - Given up: the 4,060 and the 594 recordings. They stay selected and prepared.
 - Why: whether a file has a song window is known only after it is prepared, so a cap counted on the selection would be
   200 files, some of them empty. Because the order is observer rounds, the first 200 are spread over as many units as
