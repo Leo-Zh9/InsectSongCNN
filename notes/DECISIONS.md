@@ -212,6 +212,14 @@ model (10 Dec).**
   for the old data the bar was set with that figure known.
 - Both sets are development evidence. The iNaturalist dev set enters E5, so a number on it is not a clean test; the
   locked sets stay the only test (E1).
+- As read (10 Dec, experiments/ensembles/pair_results.json): the expanded average is 75.6 pooled, 67.0
+  species-balanced, 76.5 recordist-balanced top-1 and 90.1 top-5 on fold-1 val; the control average 72.3, 64.4, 72.4
+  and 86.8. Expanded minus control: +2.7 species-balanced (range -2.1 to +7.1), +2.2 without Poveda; on the
+  iNaturalist dev set +31.2 recordist-balanced (range +25.4 to +37.4), +18.5 on its lossless files (range +9.4 to
+  +28.2). The bar for the average as model of record is not met: against its seed-0 member it is +3.5 species-balanced
+  with a range of -1.7 to +4.1, against its seed-1 member +2.4 (range -0.8 to +4.4). xd_N1 alone is the naming network
+  (D40). The control average would have met the bar against species_s0 (+3.6, range +0.8 to +6.4); that condition was
+  not selected.
 - Reopen if: a third seed of either condition exists; or one network with averaged weights is tested.
 
 **R11. Training stays on this machine (10 Dec).**
@@ -824,6 +832,32 @@ hand list (10 Dec).**
   a pass and no museum data, which separates the tapes from the other two changes; the seed-0 pair (TB0 against
   v3_s0), which E5 as written does not allow; or a recipe that reads temperature without passing through the species
   posterior.
+
+**D40. The expanded set is the naming training set of record and xd_N1 the naming network of record (10 Dec).**
+- Read under E5 (experiments/expand_data/screen_N1.json, screen_N1b.json, dev_scores.json;
+  experiments/ensembles/pair_results.json). Fold-1 val, species-balanced top-1, new minus control: seed 0 +2.8 points
+  (63.6 against 60.7, range -1.2 to +10.0), seed 1 +4.3 (64.6 against 60.4, range -1.4 to +8.6). d, the mean of the
+  two, is +3.6 (range +0.1 to +8.0). Without Poveda d is +4.3 (range -0.8 to +9.1) and both pairs are positive (+6.0
+  and +2.5).
+- Outcome: shown better by the rule as written. d is above +2.0, the range excludes zero at the rule's 2,000 draws,
+  both pairs are positive and the sign holds without Poveda. The lower end of the range sits on the bar: +0.1 at 2,000
+  draws and 0.0 at 20,000 draws of the same bootstrap. The outcome does not rest on that end, because the conditions
+  of "kept for coverage" hold by a wide margin: on the iNaturalist dev set (422 recordings, 203 units, species_s0's
+  prior on every network) recordist-balanced top-1 rises by +32.0 points at seed 0 (86.1 against 54.1, range +25.9 to
+  +38.0) and by +28.0 at seed 1 (85.9 against 57.8, range +22.2 to +34.2), and on its lossless files alone the mean
+  of the two pairs is +16.2 (range +8.9 to +24.4).
+- Chosen: xd_N1 (seed 0) replaces species_s0 as the naming network: fold-1 val 73.2 pooled, 63.6 species-balanced,
+  78.8 recordist-balanced top-1, 87.9 top-5 (species_s0: 70.4, 60.7, 70.5, 84.3). The set it trained on, the frozen
+  selection plus the 725 xeno-canto rows of the first frozen rerun (D31, D35), is the training set of record. The
+  temperature network is unchanged (v3_s0; D39).
+- Given up: fold-1 val and the iNaturalist dev set as evidence untouched by a decision. Both have now selected a
+  network, so a number on either is development evidence; the locked sets stay the only test (E1).
+- What it does not show: a gain on xeno-canto val that is clear of zero for one network (each pair's range includes
+  zero) or for the two-seed averages (+2.7, range -2.1 to +7.1; R10). And the dev gain is a gain on a source the
+  controls never trained on: the new networks saw 4,454 iNaturalist recordings from other observers, the controls
+  none. It is larger on lossy files (+34.1) than on lossless ones (+16.2), so part of it is the codec (D6).
+- Reopen if: a third seed pair moves d's range off the bar in either direction; or the locked test sets, read once
+  at the end, disagree with fold-1 val.
 
 ## Documentation
 
