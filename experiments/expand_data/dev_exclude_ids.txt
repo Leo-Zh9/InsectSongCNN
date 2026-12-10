@@ -1,4 +1,7 @@
-# dev rows of selection.csv that a dev read leaves out: the tie to a training recording is closer than the selection rules catch (within 1 day and 5 km, 30 km where a place is obscured, of a selected training file of another account, any species; or the other dev files of an account whose removed file matches two training files of one account). One recording id per line.
+# dev rows of selection.csv that a dev read leaves out, because the tie to a training recording or a training
+# recordist is closer than the rules of the frozen selection catch. One recording id per line.
+# 1. within 1 day and 5 km (30 km where a place is obscured) of a selected training file of another account, any
+#    species; and the other dev files of an account whose removed file matches two training files of one account.
 INAT132489361_527246
 INAT136590880_539405
 INAT176366508_784327
@@ -16,3 +19,36 @@ INAT388084364_2103464
 INAT388332304_2104673
 INAT388332358_2104674
 INAT403109412_2171229
+# 2. every dev file of an account whose name loosely matches a recordist of the selected xeno-canto or BioAcoustica
+#    rows (the rule was added after the freeze and is not applied to frozen rows).
+INAT164993731_721644
+INAT164993732_721645
+INAT164993737_721646
+INAT166280705_730637
+INAT166280713_730636
+INAT184561737_817875
+INAT184561942_817878
+INAT185022198_819584
+INAT185022203_819586
+INAT185022206_819585
+INAT185022210_819587
+INAT185022216_819588
+INAT189669433_839958
+INAT189669434_839959
+INAT189669435_839960
+INAT189669436_839961
+INAT189669437_839964
+INAT189669439_839965
+INAT221608790_1085807
+INAT231583058_1142992
+INAT231583167_1142993
+INAT235942947_1163455
+INAT239389238_1191662
+INAT239654809_1192572
+INAT242295546_1203417
+INAT245195736_1220078
+INAT294565106_1551389
+INAT294565109_1551388
+INAT308362042_1612814
+INAT388072678_2103410
+INAT400651568_2160532

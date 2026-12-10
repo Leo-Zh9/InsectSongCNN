@@ -702,6 +702,57 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
 - The new `decoded.csv` carries the SHA-256 of each decoded signal, to be compared with the one moved aside.
 - Reopen if: a model or a check needs a representation the caches do not hold (D1).
 
+**D35. A frozen rerun never stops on a late file: the match threshold is pinned and a late file that brings evidence is
+removed (9 Dec).**
+- Chosen: under `--freeze` the fingerprint threshold is the frozen run's value (0.0825, `--freeze-threshold`); the 2%
+  ceiling is still computed and reported but moves nothing. Where a late file brings held-side evidence against an
+  account that has frozen rows, every late file of that account is removed (`new_row_held_hit`), the frozen rows stay,
+  and the account is listed in the report under `freeze.frozen_accounts_with_evidence_from_new_files`. A link that only
+  late files carry and that reaches a frozen dev unit is not made; the carrying files are removed
+  (`would_link_frozen_dev`). A late file with a frozen row's audio and another species is removed
+  (`new_row_species_conflict`). Reruns chain: each freezes the output pair of the one before. `not_downloaded` and
+  `no_fingerprint` are the only removals a later run decides again.
+- Given up: a late file can show that a frozen training account is a held recordist and the frozen rows still train.
+  The report names the account; nothing acts on it automatically. With a threshold pinned below what a complete source
+  would choose, the screen removes a few more files than it must.
+- Why: a rerun runs unattended between two training runs. Before this, one late xeno-canto file tied to a frozen
+  account stopped the run, and a source becoming complete could loosen the threshold for rows already screened at the
+  tighter one. On the rerun tried at 1,400 of 2,035 xeno-canto files the list of frozen accounts with new evidence
+  was empty and 409 rows were added, all xeno-canto training rows.
+- Reopen if: that list is ever not empty (then the account's frozen rows are judged by hand before the next run trains
+  on them); or a threshold other than 0.0825 is passed, since a gate step with recall under 0.99 switches on the
+  widened outing rule against frozen rows.
+
+**D36. Rules added after the freeze apply to late rows only (9 Dec).**
+- Chosen: three additions to the screen act on rows that arrive after the freeze and are reported, not applied, for
+  frozen rows. (1) The name rule reads four more Cyrillic letters both ways and lets any word of three or more letters
+  in a held name be the given name. (2) An iNaturalist account whose name loosely matches a recordist of the selected
+  xeno-canto or BioAcoustica rows is never a dev account. (3) Two xeno-canto files with the same decoded audio count as
+  copies where no file hash exists.
+- Given up: the frozen base keeps what these rules would have changed. Rule 1: nothing (0 accounts). Rule 2: 2 dev
+  accounts with 31 dev files stay dev rows; they are left out of the dev read instead (D37). Rule 3: 10 pairs of
+  identical xeno-canto recordings stay selected, each pair in one unit and one species, so those 10 recordings are drawn
+  twice as often in training.
+- Why: the naming run's caches were built on the frozen rows. Applying the rules to the base would move 31 dev files
+  into training and shift priorities under a cache that is already verified, for no gain in what the held-out reads can
+  show once the 31 files are excluded from the dev read.
+- Reopen if: the selection is rebuilt without `--freeze`. Such a run applies all three and no longer reproduces the
+  base.
+
+**D37. The dev read leaves out dev recordings with a close tie to training (9 Dec).**
+- Chosen: `experiments/expand_data/dev_exclude_ids.txt` lists 48 dev rows of the selection: 16 recorded within 1 day and
+  5 km (30 km where the place is obscured) of a selected training file of another account, 1 more of an account whose
+  removed file matches two training files of one account, and the 31 of D36. `model/score_dev.py --exclude-ids` drops
+  them before any number is computed and records the list's hash in the output. 30 of the 48 are in the dev cache, so
+  the read has 422 recordings from 203 units on 52 species (141 lossless).
+- Given up: 30 recordings and 8 units of a dev set that is already half its planned size, among them one of the two
+  largest units (21 recordings).
+- Why: a dev recording made at the same place and time as a training recording, or by a probable training recordist,
+  can be named from the site or the equipment. The rows stay in the selection so that the cache and the frozen base are
+  unchanged; only the read changes, and the list is fixed before any network trained on the new data is scored.
+- Reopen if: the list is edited after a network has been scored on the dev set (then every read is rerun with the new
+  list and both are reported).
+
 ## Documentation
 
 **P1. Docs are technical only (standing).** No clock times, compute hours, budgets or sign-off wording. Decisions
