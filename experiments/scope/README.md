@@ -86,7 +86,8 @@ Readings (description, E3 not met anywhere: one seed, ranges from one population
 - Crickets are the only large group strong on both counts. Species-balanced naming on val is 78 (against 64 overall)
   and 81 on dev. Their labels track air temperature best: slope 0.84 against the station, against 0.34 for
   grasshoppers. The network's slope is about twice the overall one, 0.39 against 0.23.
-- Tree crickets are the strongest temperature subset (MAE 2.12 against B1 2.84, range excluding zero, slope 0.67),
+- Tree crickets are the strongest temperature subset (MAE 2.12 against B1 2.84, slope 0.67; with the project's paired recordist bootstrap the difference is -0.72, range
+  -1.39 to +0.01, which includes zero: see the masking section),
   but val holds 2 species and 11 recordists, too thin for a scope of their own.
 - Grasshoppers: their labels barely follow air temperature, the network has no within-species slope and does no
   better than the species mean. Neither changes without new labels.
@@ -150,3 +151,45 @@ D41); Acrididae for temperature (the labels themselves fail the station check); 
    and 0.39.
 - Then one GPU arm: the v3 recipe on cricket rows with a 30-class readout, seed 1 then seed 0, read on cricket
    val. Stop if d ≥ 0 after seed 1.
+
+## First experiment: v3_s0's species posterior limited to the 30 cricket classes
+
+No training and no forward pass. v3_s0's per-group logits, 16 readings, A and slope were already saved by
+experiments/temp_posterior/extract.py (`groups_v3_s0.npz`, git-ignored; the line above that says the readings are not
+saved is wrong). Code `temperature_mask.py`, numbers `temperature_mask.json`. Readouts per group of 4 song windows,
+then the recording mean, as v3_s0 predicts (N2): as is; posterior masked to the 30 cricket classes and renormalised;
+true species fed in (one-hot). Scorers are the project's: recordist-balanced MAE, within-species slope (species with
+3 or more rows), `score_flagship.boot_table` (2,000 recordist draws, seed 0, paired). Gates: the rebuilt as-is and
+true-species readouts equal v3_s0's saved val predictions to 1.9e-05 and 2.1e-06.
+
+On cricket rows, v3_s0 puts on average 30% of its posterior outside the cricket classes (82 of 325 recordings over
+half); on Oecanthus rows, 16%.
+
+| Rows | Readout | MAE | Minus as is | Minus B1 | Slope | Without Poveda: MAE / slope |
+|---|---|---|---|---|---|---|
+| Crickets, 325 / 28 | B1 | 2.82 [2.30, 3.37] | | | | 2.79 / |
+| | As is | 2.71 [2.09, 3.32] | | −0.11 [−0.77, +0.52] | 0.39 [0.12, 0.62] | 2.69 / 0.43 |
+| | Masked to 30 | 2.72 [2.11, 3.33] | +0.02 [−0.08, +0.11] | −0.10 [−0.76, +0.56] | 0.40 [0.09, 0.63] | 2.70 / 0.39 |
+| | True species | 2.78 [2.15, 3.42] | +0.08 [−0.10, +0.30] | −0.04 [−0.71, +0.62] | 0.40 [0.05, 0.62] | 2.77 / 0.38 |
+| Oecanthus, 57 / 11 | B1 | 2.84 [1.89, 3.91] | | | | 2.71 / |
+| | As is | 2.12 [1.37, 2.93] | | −0.72 [−1.39, +0.01] | 0.67 [0.52, 1.11] | 2.13 / 0.86 |
+| | Masked to 30 | 2.10 [1.35, 2.93] | −0.02 [−0.10, +0.06] | −0.74 [−1.44, +0.02] | 0.68 [0.52, 1.09] | 2.11 / 0.86 |
+| | True species | 1.98 [1.28, 2.76] | −0.13 [−0.32, +0.03] | −0.86 [−1.60, −0.02] | 0.68 [0.48, 1.02] | 1.99 / 0.79 |
+
+Without Poveda: crickets 129 rows, 27 recordists; Oecanthus 32 rows, 10 recordists. Paired differences without
+Poveda are in the JSON and keep the signs above.
+
+Readings (description, E3 not met anywhere):
+- Masking changes nothing measurable: +0.02 on crickets and −0.02 on Oecanthus, both inside ±0.11, with the slope
+  unchanged. The 30% of posterior mass outside the crickets does not move the prediction, so hedging across the 203
+  classes is not what holds cricket temperature at 2.71.
+- Even the true species does not help on crickets (+0.08, worse, as in N2 on all val). On Oecanthus it gives the
+  largest gain (−0.13), but the range includes zero. The slope stays near 0.4 on crickets in every readout, against
+  the 0.6 target. The species posterior does not limit the slope. It is set by the readings and per-species slopes
+  v3_s0 learned.
+- A cricket-scoped readout on today's readings is therefore worth about nothing. The 2.2 target needs readings
+  trained for the cricket readout (the GPU arm in the recommendation), not a mask.
+- Ranges here come from the project's bootstrap, where a recordist drawn twice counts twice. `analyse.py`'s `boot`
+  averages over distinct recordists drawn, so a recordist drawn twice counts once, which narrows its ranges. On the
+  same point values, Oecanthus as is minus B1 is −0.72 [−1.39, +0.01] here against [−1.32, −0.22] in the table above.
+  Under the project's bootstrap that range does not exclude zero.

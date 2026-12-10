@@ -1,0 +1,640 @@
+{
+ "note": "fold-1 val only; no locked test label or ECO-test row read; recordists by count only",
+ "network": "v3_s0",
+ "posterior_level": "group of 4 song windows, then recording mean (as v3_s0 predicts)",
+ "mask": "30 cricket classes (Gryllidae, Trigonidiidae, Gryllotalpidae), applied on every row read here",
+ "n_boot": 2000,
+ "seed": 0,
+ "gates": {
+  "max_abs_gap_as_is_vs_saved_T": 1.85e-05,
+  "max_abs_gap_true_vs_saved_T_true": 2.06e-06
+ },
+ "crickets": {
+  "all": {
+   "n": 325,
+   "recordists": 28,
+   "species": 22,
+   "species_with_3plus": 20,
+   "mean_posterior_mass_outside_crickets": 0.302,
+   "recordings_with_mass_outside_over_half": 82,
+   "temperature": {
+    "B1": {
+     "recordist_mae": {
+      "value": 2.819,
+      "ci": [
+       2.296,
+       3.369
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.0,
+      "ci": [
+       -0.0,
+       0.0
+      ]
+     }
+    },
+    "as_is": {
+     "recordist_mae": {
+      "value": 2.707,
+      "ci": [
+       2.094,
+       3.322
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.386,
+      "ci": [
+       0.124,
+       0.619
+      ]
+     }
+    },
+    "masked": {
+     "recordist_mae": {
+      "value": 2.723,
+      "ci": [
+       2.105,
+       3.331
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.403,
+      "ci": [
+       0.088,
+       0.631
+      ]
+     }
+    },
+    "true": {
+     "recordist_mae": {
+      "value": 2.782,
+      "ci": [
+       2.152,
+       3.417
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.399,
+      "ci": [
+       0.048,
+       0.617
+      ]
+     }
+    },
+    "delta": {
+     "masked - as_is": {
+      "recordist_mae": {
+       "value": 0.017,
+       "ci": [
+        -0.075,
+        0.107
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.017,
+       "ci": [
+        -0.076,
+        0.035
+       ]
+      }
+     },
+     "true - as_is": {
+      "recordist_mae": {
+       "value": 0.075,
+       "ci": [
+        -0.104,
+        0.297
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.013,
+       "ci": [
+        -0.113,
+        0.037
+       ]
+      }
+     },
+     "as_is - B1": {
+      "recordist_mae": {
+       "value": -0.112,
+       "ci": [
+        -0.767,
+        0.522
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.386,
+       "ci": [
+        0.124,
+        0.619
+       ]
+      }
+     },
+     "masked - B1": {
+      "recordist_mae": {
+       "value": -0.095,
+       "ci": [
+        -0.763,
+        0.557
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.403,
+       "ci": [
+        0.088,
+        0.631
+       ]
+      }
+     },
+     "true - B1": {
+      "recordist_mae": {
+       "value": -0.037,
+       "ci": [
+        -0.708,
+        0.624
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.399,
+       "ci": [
+        0.048,
+        0.617
+       ]
+      }
+     }
+    }
+   }
+  },
+  "without Poveda": {
+   "n": 129,
+   "recordists": 27,
+   "species": 15,
+   "species_with_3plus": 13,
+   "mean_posterior_mass_outside_crickets": 0.326,
+   "recordings_with_mass_outside_over_half": 40,
+   "temperature": {
+    "B1": {
+     "recordist_mae": {
+      "value": 2.785,
+      "ci": [
+       2.231,
+       3.318
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.0,
+      "ci": [
+       -0.0,
+       0.0
+      ]
+     }
+    },
+    "as_is": {
+     "recordist_mae": {
+      "value": 2.693,
+      "ci": [
+       2.082,
+       3.317
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.425,
+      "ci": [
+       0.017,
+       0.712
+      ]
+     }
+    },
+    "masked": {
+     "recordist_mae": {
+      "value": 2.703,
+      "ci": [
+       2.096,
+       3.336
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.391,
+      "ci": [
+       -0.045,
+       0.723
+      ]
+     }
+    },
+    "true": {
+     "recordist_mae": {
+      "value": 2.774,
+      "ci": [
+       2.123,
+       3.442
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.377,
+      "ci": [
+       -0.083,
+       0.712
+      ]
+     }
+    },
+    "delta": {
+     "masked - as_is": {
+      "recordist_mae": {
+       "value": 0.01,
+       "ci": [
+        -0.077,
+        0.095
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.034,
+       "ci": [
+        -0.089,
+        0.034
+       ]
+      }
+     },
+     "true - as_is": {
+      "recordist_mae": {
+       "value": 0.081,
+       "ci": [
+        -0.117,
+        0.298
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.048,
+       "ci": [
+        -0.136,
+        0.035
+       ]
+      }
+     },
+     "as_is - B1": {
+      "recordist_mae": {
+       "value": -0.092,
+       "ci": [
+        -0.72,
+        0.562
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.425,
+       "ci": [
+        0.017,
+        0.712
+       ]
+      }
+     },
+     "masked - B1": {
+      "recordist_mae": {
+       "value": -0.082,
+       "ci": [
+        -0.726,
+        0.597
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.391,
+       "ci": [
+        -0.045,
+        0.723
+       ]
+      }
+     },
+     "true - B1": {
+      "recordist_mae": {
+       "value": -0.011,
+       "ci": [
+        -0.689,
+        0.702
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.377,
+       "ci": [
+        -0.083,
+        0.712
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "Oecanthus": {
+  "all": {
+   "n": 57,
+   "recordists": 11,
+   "species": 2,
+   "species_with_3plus": 2,
+   "mean_posterior_mass_outside_crickets": 0.162,
+   "recordings_with_mass_outside_over_half": 3,
+   "temperature": {
+    "B1": {
+     "recordist_mae": {
+      "value": 2.839,
+      "ci": [
+       1.892,
+       3.913
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.0,
+      "ci": [
+       -0.0,
+       0.0
+      ]
+     }
+    },
+    "as_is": {
+     "recordist_mae": {
+      "value": 2.115,
+      "ci": [
+       1.369,
+       2.934
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.671,
+      "ci": [
+       0.516,
+       1.107
+      ]
+     }
+    },
+    "masked": {
+     "recordist_mae": {
+      "value": 2.096,
+      "ci": [
+       1.348,
+       2.927
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.679,
+      "ci": [
+       0.516,
+       1.089
+      ]
+     }
+    },
+    "true": {
+     "recordist_mae": {
+      "value": 1.981,
+      "ci": [
+       1.279,
+       2.763
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.678,
+      "ci": [
+       0.484,
+       1.022
+      ]
+     }
+    },
+    "delta": {
+     "masked - as_is": {
+      "recordist_mae": {
+       "value": -0.018,
+       "ci": [
+        -0.104,
+        0.059
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.008,
+       "ci": [
+        -0.046,
+        0.025
+       ]
+      }
+     },
+     "true - as_is": {
+      "recordist_mae": {
+       "value": -0.134,
+       "ci": [
+        -0.318,
+        0.032
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.006,
+       "ci": [
+        -0.123,
+        0.02
+       ]
+      }
+     },
+     "as_is - B1": {
+      "recordist_mae": {
+       "value": -0.724,
+       "ci": [
+        -1.394,
+        0.01
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.671,
+       "ci": [
+        0.516,
+        1.107
+       ]
+      }
+     },
+     "masked - B1": {
+      "recordist_mae": {
+       "value": -0.743,
+       "ci": [
+        -1.438,
+        0.02
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.679,
+       "ci": [
+        0.516,
+        1.089
+       ]
+      }
+     },
+     "true - B1": {
+      "recordist_mae": {
+       "value": -0.858,
+       "ci": [
+        -1.598,
+        -0.024
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.678,
+       "ci": [
+        0.484,
+        1.022
+       ]
+      }
+     }
+    }
+   }
+  },
+  "without Poveda": {
+   "n": 32,
+   "recordists": 10,
+   "species": 2,
+   "species_with_3plus": 2,
+   "mean_posterior_mass_outside_crickets": 0.182,
+   "recordings_with_mass_outside_over_half": 2,
+   "temperature": {
+    "B1": {
+     "recordist_mae": {
+      "value": 2.705,
+      "ci": [
+       1.708,
+       3.854
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.0,
+      "ci": [
+       -0.0,
+       0.0
+      ]
+     }
+    },
+    "as_is": {
+     "recordist_mae": {
+      "value": 2.134,
+      "ci": [
+       1.277,
+       3.057
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.858,
+      "ci": [
+       0.362,
+       1.245
+      ]
+     }
+    },
+    "masked": {
+     "recordist_mae": {
+      "value": 2.114,
+      "ci": [
+       1.287,
+       3.034
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.859,
+      "ci": [
+       0.356,
+       1.235
+      ]
+     }
+    },
+    "true": {
+     "recordist_mae": {
+      "value": 1.989,
+      "ci": [
+       1.206,
+       2.848
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.792,
+      "ci": [
+       0.324,
+       1.156
+      ]
+     }
+    },
+    "delta": {
+     "masked - as_is": {
+      "recordist_mae": {
+       "value": -0.019,
+       "ci": [
+        -0.112,
+        0.067
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.001,
+       "ci": [
+        -0.062,
+        0.033
+       ]
+      }
+     },
+     "true - as_is": {
+      "recordist_mae": {
+       "value": -0.144,
+       "ci": [
+        -0.339,
+        0.038
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.066,
+       "ci": [
+        -0.134,
+        0.022
+       ]
+      }
+     },
+     "as_is - B1": {
+      "recordist_mae": {
+       "value": -0.572,
+       "ci": [
+        -1.225,
+        0.158
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.858,
+       "ci": [
+        0.362,
+        1.245
+       ]
+      }
+     },
+     "masked - B1": {
+      "recordist_mae": {
+       "value": -0.591,
+       "ci": [
+        -1.285,
+        0.177
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.859,
+       "ci": [
+        0.356,
+        1.235
+       ]
+      }
+     },
+     "true - B1": {
+      "recordist_mae": {
+       "value": -0.716,
+       "ci": [
+        -1.479,
+        0.131
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.792,
+       "ci": [
+        0.324,
+        1.156
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

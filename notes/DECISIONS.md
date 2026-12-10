@@ -285,8 +285,8 @@ The outcomes are shown better, kept for coverage, or rejected.
   cricket classes (Gryllidae, Trigonidiidae, Gryllotalpidae: 4,287 train recordings from 908 recordists) xd_N1
   scores 78.4 species-balanced on val and 81.3 on dev (all classes: 63.6 and 75.9). v3_s0 scores 2.71 degC against
   the species-mean baseline's 2.82, and the typed labels' within-species slope against the weather station is 0.84
-  (all classes 0.58, Acrididae 0.34). In Oecanthus (4 classes) v3_s0 scores 2.12 against 2.84, a range excluding
-  zero. Song rate is close to linear in air temperature for tree and field crickets in the literature (Dolbear 1897;
+  (all classes 0.58, Acrididae 0.34). In Oecanthus (4 classes) v3_s0 scores 2.12 against 2.84 (-0.72, range -1.39 to
+  +0.01 under the paired recordist bootstrap, so the range includes zero; experiments/scope/temperature_mask.json). Song rate is close to linear in air temperature for tree and field crickets in the literature (Dolbear 1897;
   Walker 1962, 1975; Doherty 1985; Martin, Gray and Cade 2000); grasshopper song follows thoracic temperature.
 - **Chosen:** the networks keep all 203 classes. The 30 cricket classes are the headline group: results are reported
   for them as well as for all classes, sourcing leans toward them, and Oecanthus is the headline temperature subset.
@@ -296,6 +296,11 @@ The outcomes are shown better, kept for coverage, or rejected.
   a source D41 allows. Also given up: a cricket-only network, which would drop naming for 173 classes.
 - **Why:** the scope follows the data. Crickets are where both networks can be good with the data held, and keeping
   all classes loses nothing while the data grows.
+- **Update, 10 Dec (experiments/scope/temperature_mask.json):** limiting v3_s0's species guess to the 30 cricket
+  classes changes nothing measurable (crickets 2.72 against 2.71 degC, +0.02, range -0.08 to +0.11; Oecanthus 2.10
+  against 2.12), and even the true species gives 2.78 on crickets. A cricket readout needs temperature readings
+  trained on cricket rows, not a mask at decision time. The scope study's own ranges were narrower than the paired
+  recordist bootstrap's; the numbers above use the latter.
 - **Reopen if:** sourcing adds enough classes or recordings to widen the headline group (for example a second
   family, or a region), or a cricket-only head beats the full network inside the group.
 

@@ -16,7 +16,8 @@ ranges.
   `b88a0d9`, `experiments/ensembles/pair_results3.json`.
 - **Scope: all 203 classes stay, crickets are the headline group.** Crickets (30 classes): xd_N1 78.4 on val and
   81.3 on dev species-balanced (all classes 63.6 and 75.9); v3_s0 2.71 °C against the species mean's 2.82
-  (range includes zero). Oecanthus: 2.12 °C against 2.84, range excluding zero. N5; `c3197d2`;
+  (range includes zero). Oecanthus: 2.12 °C against 2.84 (-0.72, range -1.39 to +0.01, includes zero;
+  `experiments/scope/temperature_mask.json`). N5; `c3197d2`;
   `experiments/scope/results.json`.
 - **Weather-station baseline for temperature.** On 218 val recordings from 43 recordists with a station hour, the
   station blended with the species mean scores 2.35 °C against v3_s0's 3.00 (d −0.65, range −1.21 to −0.11).
