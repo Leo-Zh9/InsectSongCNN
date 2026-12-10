@@ -1,5 +1,10 @@
 # Plan: training on the expanded data (fixed 9 Dec 2026)
 
+**This is the plan as it stood before the build.** Where it disagrees with what was built, `README.md` in this
+folder and `notes/DECISIONS.md` are right. Known differences: the fingerprint design (D18), the leak rules added
+during the build (D21 to D30), the frozen selection and its reruns (D31, D35, D36), 260 deferred BioAcoustica files
+and not 266 (D26), every count and estimate, and the claims that spectrogram shards are already deleted (D34).
+
 **Nothing in this plan is a result.** It fixes, before any run on the new audio, how the downloaded recordings
 become training data without touching val or test, which runs are trained on them, and the rules their results
 are read under.

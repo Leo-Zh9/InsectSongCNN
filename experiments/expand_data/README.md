@@ -226,6 +226,14 @@ The screen stops unless each of these counts is 0 on the written selection. All 
   country match alone (D22). 7 test and 56 ECO-test recordings have no date.
 - **The xeno-canto subset is partly screened.** 1,085 of its 2,035 rows were not on disk. They pass the same
   rules in the frozen rerun, where the 2% ceiling is not computed for a source that is incomplete.
+- **Late files.** A rerun under `--freeze` adds late xeno-canto files as training rows and never changes a frozen
+  row. If a late file shows that a frozen training account is a held recordist, the late files are removed and the
+  account is named in the report, but its frozen rows still train until someone acts on the report (D35).
+- **Rules newer than the freeze.** 10 pairs of identical xeno-canto recordings stay selected and are drawn twice as
+  often. Two dev accounts that a later name rule would keep out of dev stay dev rows and are left out of the dev
+  read (D36, D37).
+- **An independent recount of the nameless-login risk.** A second review estimated about 10 selected files (0 to
+  40) from held recordists who post under a login with no name, out of about 11,500 selected files.
 - **Species labels are taken as given.** 550 train and 34 dev selected iNaturalist files carry an identification
   suggested by the app. Four BioAcoustica synonym mappings merge names some authors keep apart (13 selected
   tapes, D25).
@@ -255,6 +263,10 @@ The screen stops unless each of these counts is 0 on the written selection. All 
   one-recording species, per-species reads on it are descriptions.
 - It is read once per network, at the final pass (`model/score_dev.py`). No run trains on it and no setting is
   chosen on it.
+- **What the read leaves out.** 30 of the 452 recordings are dropped by `dev_exclude_ids.txt` before any number is
+  computed: 8 recorded within a day and 5 km of a training file of another account, and 22 from two accounts whose
+  name loosely matches a recordist of the added xeno-canto or BioAcoustica rows, one of them among the largest
+  units. The read has 422 recordings from 203 units on 52 species, 141 of them lossless (D37).
 
 ## The measured seed gap
 
