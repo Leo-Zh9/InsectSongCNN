@@ -990,7 +990,7 @@ def test_score_stores_finds_a_copy_skips_an_account_s_own_pairs_and_reuses_its_c
                            same=True, workers=1) == []
 
 
-def test_the_whole_script_twice_gives_the_same_bytes(tmp_path):
+def test_the_whole_script_twice_gives_the_same_bytes(tmp_path, capsys, monkeypatch):
     project_files(tmp_path)
     cols = fc.COMMON_COLUMNS + ["inat_login", "inat_user_name", "obscured"]
 
@@ -1000,7 +1000,7 @@ def test_the_whole_script_twice_gives_the_same_bytes(tmp_path):
                             bytes="10", sha256=f"{i:064d}", format="wav", codec="pcm_s16le", sample_rate="48000",
                             duration_s="20.0", status="ok", lat=str(d["lat"]), lon=str(d["lon"]), date=d["date"],
                             **kw)
-    rows = [row(i, f"user{i}") for i in range(1, 10)]
+    rows = rows_inat = [row(i, f"user{i}") for i in range(1, 10)]
     rows[8].update(country="ES", date="2024-07-04")                            # 2 days from XC2, which has no place
     rows[1]["inat_user_name"] = "Val Person"                                   # rule a
     rows[2].update(lat="48.01", lon="2.0", date="2024-07-01")                  # rule c against XC1
@@ -1057,7 +1057,7 @@ def test_the_whole_script_twice_gives_the_same_bytes(tmp_path):
                  "--records", str(tmp_path / "records.csv"), "--split", str(tmp_path / "split.csv"),
                  "--eco-records", str(tmp_path / "eco.csv"), "--eco-meta", str(tmp_path / "eco_meta.csv"),
                  "--fp-root", str(root), "--gate", str(gate), "--work", str(tmp_path / "work"),
-                 "--out", str(tmp_path / out), "--workers", "1", *more])
+                 "--out", str(tmp_path / out), "--workers", "1", "--drop-ids", str(tmp_path / "no_list.txt"), *more])
         return {n: (tmp_path / out / n).read_bytes() for n in ("selection.csv", "removed.csv", "leak_report.json")}
     first, second = go("out1"), go("out2")
     assert be.TWO_HITS == "recordings"
@@ -1125,6 +1125,84 @@ def test_the_whole_script_twice_gives_the_same_bytes(tmp_path):
     assert "21.5" not in text and "18.5" not in text                                # and no held temperature
     detail = (tmp_path / "work" / "held_pairs.csv").read_text()                     # the pair itself is kept here
     assert "INAT5_1" in detail and "XC1" in detail
+    pair = ("--freeze", str(tmp_path / "out1" / "selection.csv"), "--freeze-removed", str(tmp_path / "out1" / "removed.csv"))
+    assert report["listed_by_hand"] == {"file": str(tmp_path / "no_list.txt"), "sha256": "", "ids_listed": 0,
+                                        "rows_removed": 0, "of_those_by_no_other_rule": 0,
+                                        "ids_not_among_the_candidates": 0}
+    # ---- a hand list: its ids are removed, whatever the rules say
+    hand = tmp_path / "hand.txt"
+    hand.write_text("# found by hand\nINAT7_1\n\nINAT2_1  # removed by its name as well\nXC424242\n")
+    listed = go("out8", gate, "--drop-ids", str(hand))
+    rows = {r["recording_id"]: r for r in csv.DictReader((tmp_path / "out8" / "removed.csv").open())}
+    assert (rows["INAT7_1"]["rule"], rows["INAT2_1"]["rule"], rows["INAT2_1"]["all_rules"]) == (
+        "listed_by_hand", "a_name", "a_name;listed_by_hand")
+    assert b"INAT7_1" not in listed["selection.csv"] and b"INAT8_1" in listed["selection.csv"]
+    assert json.loads(listed["leak_report.json"])["listed_by_hand"] == {
+        "file": str(hand), "sha256": __import__("hashlib").sha256(hand.read_bytes()).hexdigest(), "ids_listed": 3,
+        "rows_removed": 2, "of_those_by_no_other_rule": 1, "ids_not_among_the_candidates": 1}
+    with pytest.raises(SystemExit) as refused:                                  # a frozen row is not removed by hand
+        go("out9", gate, *pair, "--drop-ids", str(hand))
+    assert f"1 ids of {hand} are frozen selected rows: ['INAT7_1']" == str(refused.value)   # said before any work
+    assert not (tmp_path / "out9").exists()
+    both = go("out15", wide, "--drop-ids", str(hand))                           # the list holds in the widened pass too
+    assert b"INAT7_1" not in both["selection.csv"] and b"INAT9_1" not in both["selection.csv"]
+    assert be.parse([]).drop_ids == be.DROP == be.OUT / "drop_ids.txt"
+    # ---- a freeze file with no rows stops the run
+    (tmp_path / "empty.csv").write_text(",".join(be.SELECTION_COLUMNS) + "\n")
+    with pytest.raises(SystemExit, match="has no rows"):
+        go("out10", gate, "--freeze", str(tmp_path / "empty.csv"), "--freeze-removed", pair[3])
+    assert not (tmp_path / "out10").exists()
+    # ---- the checks get the frozen rows and the removed ones: a frozen selection with a row that the
+    # frozen run's own evidence speaks against stops the run, and nothing is written
+    seen_by_check = []
+    real = be.check
+    monkeypatch.setattr(be, "check", lambda *a, **k: (seen_by_check.append(a), real(*a, **k))[1])
+    bad_row = {**sel[0], "recording_id": "INAT5_1", "unit": "inat:user5", "priority": "9"}     # the copy of held XC1
+    write(tmp_path / "bad_selection.csv", be.SELECTION_COLUMNS, sel + [bad_row])
+    write(tmp_path / "bad_removed.csv", be.REMOVED_COLUMNS,
+          [r for r in csv.DictReader((tmp_path / "out1" / "removed.csv").open()) if r["recording_id"] != "INAT5_1"])
+    with pytest.raises(AssertionError, match="rule_b"):
+        go("out11", gate, "--freeze", str(tmp_path / "bad_selection.csv"), "--freeze-removed", str(tmp_path / "bad_removed.csv"))
+    assert not (tmp_path / "out11").exists()
+    args = seen_by_check[-1]
+    assert set(args[7]) == {r["recording_id"] for r in sel} | {"INAT5_1"}          # frozen
+    assert set(args[8]) == set(removed) - {"INAT5_1", "BA3", "BA4", "XC900"} and args[9] == set()   # gone, hand list
+    # ---- the widened rule c on a frozen selection: the second pass is frozen too, at the frozen threshold,
+    # with the removed rows of the frozen run. The pair of the widened run goes through unchanged
+    steps = tmp_path / "steps.json"
+    steps.write_text(json.dumps({"halving_rule": [{**GATE["halving_rule"][0], "threshold": fp.THRESHOLD, "r": 0.4},
+                                                  {**GATE["halving_rule"][1], "r": 0.4}]}))
+    marked = [dict(r, all_rules="low_rate;" + r["all_rules"], rule="low_rate") if r["recording_id"] == "INAT4_1" else r
+              for r in csv.DictReader((tmp_path / "out5" / "removed.csv").open())]
+    write(tmp_path / "wide_removed.csv", be.REMOVED_COLUMNS, marked)              # a row only that file can hold
+    again = go("out12", steps, "--freeze", str(tmp_path / "out5" / "selection.csv"),
+               "--freeze-removed", str(tmp_path / "wide_removed.csv"), "--freeze-threshold", "0.1")
+    doc = json.loads(again["leak_report.json"])
+    assert doc["fingerprint"]["widened_rule_c_against_every_held_recording"] and doc["fingerprint"]["threshold"] == 0.1
+    assert again["selection.csv"] == widened["selection.csv"]
+    assert {r["recording_id"]: r["rule"] for r in csv.DictReader((tmp_path / "out12" / "removed.csv").open())}["INAT4_1"] == "low_rate"
+    # the pair of the run that was not widened holds a row the widened rule c hits: it stays, and the checks stop the run
+    with pytest.raises(AssertionError) as stop:
+        go("out13", wide, *pair)
+    assert "rule_c" in str(stop.value) and "frozen_row_changed" not in str(stop.value)
+    # ---- a late file that brings evidence against a frozen account: written, and the run ends with code 3
+    capsys.readouterr()
+    late = {**row(10, "user1"), "date": "2024-07-02"}                             # a day from XC1, and a copy of it
+    write(tmp_path / "inat.csv", cols, rows_inat + [late])
+    store(root / "new_inat", [("INAT10_1.wav", power(0.6 * held_audio[int(0.4 * pd.SR):]), 10)])
+    with pytest.raises(SystemExit) as held_up:
+        go("out14", gate, *pair)
+    assert held_up.value.code == be.HOLD_EXIT == 3
+    said = capsys.readouterr().out
+    assert "exit code 3" in said and "frozen_accounts_with_evidence_from_new_files" in said
+    assert "new_files_removed_as_new_row_held_hit" in said and "links_left_out" not in said
+    doc = json.loads((tmp_path / "out14" / "leak_report.json").read_text())
+    assert doc["freeze"]["frozen_accounts_with_evidence_from_new_files"] == [
+        {"account": "inat:user1", "rules": ["account_confirmed_copy"], "frozen_rows": 1, "new_files_removed": 1}]
+    assert set(doc["must_be_zero"].values()) == {0}
+    assert (tmp_path / "out14" / "selection.csv").read_bytes() == first["selection.csv"]    # the frozen rows, no more
+    gone14 = {r["recording_id"]: r["all_rules"] for r in csv.DictReader((tmp_path / "out14" / "removed.csv").open())}
+    assert gone14["INAT10_1"] == "b_fingerprint;new_row_held_hit"
 
 
 # ---------------------------------------------------------------- the name rule: initials, other scripts
@@ -2296,3 +2374,115 @@ def test_a_moved_span_is_fingerprinted_from_its_stored_windows(tmp_path):
     assert set(spans.at) == {"BA3@35"} and int(spans.rows[spans.at["BA3@35"]]["frames"]) == len(power(audio))
     be.fingerprint_state(tapes, root)
     assert [c["fp"] for c in tapes] == ["ok", "none"]
+
+
+# ---------------------------------------------------------------- what a person has to look at, the hand list
+
+def test_each_kind_of_evidence_against_a_frozen_row_puts_the_run_on_hold():
+    cands, frozen, gone = frozen_base()
+    kw = {"frozen": frozen, "gone": gone, "fixed": 0.08}
+    quiet = run(cands + [cand("INAT3_8", "inat:x0002", **far(10))], project(), **kw)
+    assert be.on_hold(report_of(quiet, cands, project())) == []
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    new = [cand("INAT2_7", "inat:x0001", **{**far(8), "date": HELD_FAR["date"]}), cand("INAT2_8", "inat:x0001", **far(9))]
+    res = run(cands + new, proj, {"held": [("INAT2_7", "XC1", 0.2)]}, **kw)
+    assert be.on_hold(report_of(res, cands + new, proj)) == [
+        "frozen_accounts_with_evidence_from_new_files", "new_files_removed_as_new_row_held_hit"]
+    new = [cand("INAT2_7", "inat:x0001", **far(11))]                               # a copy of a frozen dev file
+    res = run(cands + new, project(), {"new": [("INAT1_1", "INAT2_7", 0.5)]}, **kw)
+    assert be.on_hold(report_of(res, cands + new, project())) == ["links_left_out_because_only_new_files_carry_them"]
+    doc = report_of(quiet, cands, project())
+    for key in be.HOLD_KEYS:                                                       # each of the three on its own
+        assert be.on_hold({"freeze": {**doc["freeze"], key: ["x"]}}) == [key]
+    assert len(be.HOLD_KEYS) == 3 and be.HOLD_EXIT == 3
+
+
+def test_an_id_of_the_hand_list_is_removed_and_a_frozen_one_stops_the_run(tmp_path):
+    cands = [cand("INAT1_1", "inat:x0001", **far(1)), cand("INAT1_2", "inat:x0001", duration_s=2.0, **far(2)),
+             cand("INAT2_1", "inat:x0002", **far(3))]
+    plain = run(cands, project())
+    assert len(plain["selection"]) == 2 and "listed_by_hand" not in plain["hits"]["INAT1_1"]
+    res = run(cands, project(), drop={"INAT1_1", "INAT1_2", "INAT404_1"})
+    assert all_rules(res, "INAT1_1") == "listed_by_hand" and all_rules(res, "INAT1_2") == "short;listed_by_hand"
+    assert rule_of(res, "INAT1_2") == "short" and set(as_csv(res["selection"])) == {"INAT2_1"}
+    assert be.RULES[-1] == "listed_by_hand" and "listed_by_hand" not in be.TRANSIENT + be.SET_ASIDE
+    told = report_of(res, cands, project())["listed_by_hand"]
+    assert (told["rows_removed"], told["of_those_by_no_other_rule"], told["ids_not_among_the_candidates"]) == (2, 1, 1)
+    # the checks refuse a listed row, whoever put it in the selection
+    bad = be.violations(plain["selection"], cands, project(), NO_MATCHES, plain["threshold"], plain["links"],
+                        drop={"INAT1_1"})
+    assert bad["other_rule"] == ["INAT1_1"]
+    assert passes(res, cands, project(), drop={"INAT1_1", "INAT1_2"})
+    # a frozen selected row is not removed by hand: the run stops and names it
+    frozen, gone = rerun_inputs(plain)
+    with pytest.raises(SystemExit, match="frozen selected rows.*INAT1_1"):
+        run(cands, project(), frozen=frozen, gone=gone, fixed=0.08, drop={"INAT1_1"})
+    # a late row in the list goes, stays removed on the next rerun, and nothing is put on hold
+    new = [cand("INAT2_2", "inat:x0002", **far(4)), cand("INAT2_3", "inat:x0002", **far(5))]
+    late = run(cands + new, project(), frozen=frozen, gone=gone, fixed=0.08, drop={"INAT2_2", "INAT1_2"})
+    assert all_rules(late, "INAT2_2") == "listed_by_hand" and all_rules(late, "INAT1_2") == "short"   # as it was written
+    assert set(as_csv(late["selection"])) == set(frozen) | {"INAT2_3"}
+    assert passes(late, cands + new, project(), frozen=frozen, gone=gone, drop={"INAT2_2", "INAT1_2"})
+    assert be.on_hold(report_of(late, cands + new, project())) == []
+    f2, g2 = rerun_inputs(late)
+    assert "INAT2_2" in g2
+    again = run(cands + new, project(), frozen=f2, gone=g2, fixed=0.08)            # the list emptied since
+    assert again["removed"] == late["removed"] and again["selection"] == late["selection"]
+    # the file: one id per line, '#' starts a comment
+    path = tmp_path / "drop_ids.txt"
+    path.write_text("# what the list is\n\nXC5  # why\n  INAT7_1  \nXC5\n")
+    ids, facts = be.read_drop(path)
+    assert ids == {"XC5", "INAT7_1"}
+    assert facts == {"file": str(path), "sha256": __import__("hashlib").sha256(path.read_bytes()).hexdigest(), "ids_listed": 2}
+    assert be.read_drop(tmp_path / "nowhere.txt") == (set(), {"file": str(tmp_path / "nowhere.txt"), "sha256": "", "ids_listed": 0})
+
+
+def test_a_freeze_file_with_no_rows_is_not_a_selection(tmp_path):
+    path = tmp_path / "selection.csv"
+    write(path, be.SELECTION_COLUMNS, [])
+    with pytest.raises(SystemExit, match="has no rows"):
+        be.read_frozen(path)
+    with pytest.raises(SystemExit, match="has no rows"):
+        be.main(["--freeze", str(path), "--freeze-removed", str(path)])
+
+
+def test_a_late_file_inside_the_margin_of_a_held_recording_is_removed_under_freeze():
+    cands, frozen, gone = frozen_base()
+    kw = {"frozen": frozen, "gone": gone}
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    near = {"date": "2001-01-03", "lat": HELD_FAR["lat"] + 0.15, "lon": HELD_FAR["lon"]}      # 2 days and about 17 km away
+    new = [cand("INAT9_1", "inat:late", **near), cand("INAT9_2", "inat:late", **far(20))]
+    assert be.cs.km(new[0]["place"], be.place(HELD_FAR["lat"], HELD_FAR["lon"])) > be.OUTING_KM
+    res = run(cands + new, proj, fixed=0.08, **kw)
+    assert all_rules(res, "INAT9_1") == "c_margin" and part_of(res, "INAT9_2") == "train"      # the file, not the account
+    assert as_csv(res["selection"]).items() >= frozen.items() and passes(res, cands + new, proj, **kw)
+    assert be.on_hold(report_of(res, cands + new, proj)) == []
+    bad = be.violations(forced_row(res, "INAT9_1", "inat:late"), cands + new, proj, NO_MATCHES, res["threshold"],
+                        res["links"], **kw)
+    assert bad["rule_c"] == ["INAT9_1"]
+
+
+def test_the_rows_of_a_frozen_rerun_are_written_in_the_order_of_a_plain_run():
+    cands = [cand("INAT1_1", "inat:x0001", **far(1)), cand("INAT2_1", "inat:x0000", **far(2)),
+             cand("XC901", "xc:annbee", be.XC, names=["Ann Bee"], **far(3)),
+             cand("BA1", "ba:smith_j", be.BA, names=["J. Smith"], **far(4))]
+    frozen, gone = rerun_inputs(run(cands, project()))
+    new = [cand("INAT1_2", "inat:x0001", species="Oecanthus pellucens", **far(5)), cand("INAT3_1", "inat:x0002", **far(6)),
+           cand("BA2", "ba:smith_j", be.BA, names=["J. Smith"], **far(7))]
+    res = run(cands + new, project(), frozen=frozen, gone=gone, fixed=0.08)
+    order = [(r["source"], r["part"], r["species"], int(r["priority"])) for r in res["selection"]]
+    assert len(order) == 7
+    assert order == sorted(order, key=lambda k: (be.SOURCES.index(k[0]), k[1], k[2], k[3]))
+    assert [r["recording_id"] for r in res["selection"]] == ["INAT2_1", "INAT1_1", "INAT3_1", "INAT1_2", "BA1", "BA2", "XC901"]
+
+
+def test_a_copy_of_a_file_that_went_as_new_row_held_hit_goes_with_it():
+    cands, frozen, gone = frozen_base()
+    proj = project([held("XC1", "Held Person", **HELD_FAR)])
+    new = [cand("INAT2_7", "inat:x0001", **{**far(8), "date": HELD_FAR["date"]}),
+           cand("INAT2_8", "inat:x0001", sha256="c" * 64, **far(9)),               # goes with its account
+           cand("INAT8_1", "inat:other", sha256="c" * 64, **far(9))]               # the same bytes under another account
+    res = run(cands + new, proj, {"held": [("INAT2_7", "XC1", 0.2)]}, frozen=frozen, gone=gone, fixed=0.08)
+    assert all_rules(res, "INAT2_8") == "new_row_held_hit" and "copy_of_removed" in all_rules(res, "INAT8_1")
+    assert "INAT8_1" not in as_csv(res["selection"])
+    assert set(be.SET_ASIDE) & set(be.LEAK_RULES) == {"new_row_held_hit"}

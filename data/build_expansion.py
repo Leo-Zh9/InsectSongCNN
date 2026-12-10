@@ -47,6 +47,8 @@ What happens to a candidate, in this order (the first rule that hits is the one 
   new_row_species_conflict  with --freeze: a new file with the bytes of a frozen row and another species
   would_link_frozen_dev with --freeze: a new file that would join or link to a dev unit of the frozen rows
   dev_matches_train     a dev file that fingerprint-matches a selected training file of another unit
+  listed_by_hand        an id of the hand list (--drop-ids, experiments/expand_data/drop_ids.txt): removed
+                        whatever the rules say. A frozen selected row in the list stops the run.
 
 Accounts are then linked into recordist units (a confirmed copy, a shared outing, a byte-identical file, a
 shared name, a joint credit), 15% of the iNaturalist observer units go to the dev part by a seeded hash,
@@ -93,6 +95,10 @@ new_row_held_hit, new_row_species_conflict or would_link_frozen_dev in removed.c
 not count their evidence against a frozen row either. What the rules of today would change in the frozen
 rows is listed in the report and not applied.
 
+When that happens (an account with frozen rows gains such evidence, a new file goes as new_row_held_hit, or
+a link is left out because only new files carry it) the three files are still written and the run ends
+with exit code 3, which nothing else here uses: a person looks before anything trains on the selection.
+
 Reruns chain. The next rerun freezes the selection.csv and the removed.csv that the previous rerun wrote,
 the pair the caches were built from, and never an older pair: the rows a rerun added are frozen rows of
 the next one, and its removed.csv carries the marks above.
@@ -138,6 +144,12 @@ OUT = REPO / "experiments" / "expand_data"
 WORK = HERE / ".cache" / "expand" / "screen"
 FP_ROOT = HERE / ".cache" / "expand" / "fp"
 GATE = OUT / "fingerprint_gate.json"
+DROP = OUT / "drop_ids.txt"       # the hand list: ids removed whatever the rules say
+# with --freeze: the report keys that say a late file brings evidence against a frozen row. The files are
+# written and the run ends with HOLD_EXIT, a code nothing else here uses, so that a person looks first.
+HOLD_KEYS = ("frozen_accounts_with_evidence_from_new_files", "new_files_removed_as_new_row_held_hit",
+             "links_left_out_because_only_new_files_carry_them")
+HOLD_EXIT = 3
 
 SEED = 20261209
 DEV_SHARE = 0.15                  # D11
@@ -189,7 +201,7 @@ RULES = ["not_downloaded", "not_class_species", "licence", "low_rate", "short", 
          "byte_identical_species_conflict", "a_name", "d_no_place", "c_outing", "c_margin", "no_fingerprint",
          "b_fingerprint", "account_c_outing", "account_confirmed_copy", "account_home_range", "copy_of_removed",
          "copy_of_train", "byte_identical_copy", "copy_of_new", "removed_before", "new_row_held_hit",
-         "new_row_species_conflict", "would_link_frozen_dev", "dev_matches_train"]
+         "new_row_species_conflict", "would_link_frozen_dev", "dev_matches_train", "listed_by_hand"]
 LEAK_RULES = ("a_name", "c_outing", "c_margin", "b_fingerprint", "account_c_outing", "account_confirmed_copy",
               "account_home_range", "new_row_held_hit")
 # the stretch of audio a fingerprint covers, per source
@@ -1304,7 +1316,8 @@ def natural(rid):
     return tuple(int(x) for x in re.findall(r"\d+", rid)) or (0,), rid
 
 
-def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, frozen=None, gone=None, fixed=None):
+def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, frozen=None, gone=None, fixed=None,
+           drop=()):
     """Apply every rule. Pure: no disk, no clock. Returns a dict with `selection` (rows of selection.csv),
     `removed` (rows of removed.csv) and the pieces the report and the checks use.
 
@@ -1317,8 +1330,12 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     (read_removed). They stay removed and are written back as they are, so a rerun adds only files that
     were not on disk before.
     fixed: the fingerprint threshold of the frozen run. It is used as it is; what the ceiling on lone hits
-    would have chosen is worked out and reported, and decides nothing."""
-    frozen, gone = frozen or {}, gone or {}
+    would have chosen is worked out and reported, and decides nothing.
+    drop: the ids of the hand list. Each is removed as listed_by_hand; one that is a frozen row stops the run."""
+    frozen, gone, drop = frozen or {}, gone or {}, set(drop)
+    listed = sorted(drop & set(frozen), key=natural)
+    if listed:
+        raise SystemExit(f"{len(listed)} ids of the hand list are frozen selected rows: {listed[:5]}")
     held, train = project["held"], project["train"]
     by_id = {c["id"]: c for c in cands}
     assert len(by_id) == len(cands), "a candidate id appears twice"
@@ -1378,6 +1395,8 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
 
     # ---- rows that never get as far as the leak rules
     for c in cands:
+        if c["id"] in drop:
+            out(c, "listed_by_hand")
         if c["status"] not in ("ok", "held_recordist", "skipped_licence"):
             out(c, "not_downloaded")
         if c["species"] not in classes:
@@ -1832,7 +1851,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             "copy_pairs": copy_pairs, "sha": sha, "screened": screened,
             "parse_rules": parse_rules, "by_id": by_id, "before_b": before_b, "widen_all": widen_all,
             "complete": tuple(s for s in SOURCES if s in complete), "frozen": frozen, "held_back": held_back, "gone": gone,
-            "news": news, "left": left, "not_applied": not_applied, "loose_new": loose_new,
+            "news": news, "left": left, "not_applied": not_applied, "loose_new": loose_new, "drop": drop,
             "exempt": exempt, "two_hits": two_hit_groups(matches["held"], threshold, by_id, held_by_id, exempt)}
 
 
@@ -1846,7 +1865,8 @@ ZEROS = ["rule_a", "rule_b", "rule_c", "rule_d", "account_out", "held_or_dropped
          "dev_account_with_fingerprint_doubt", "frozen_row_changed", "new_row_in_dev", "removed_row_selected"]
 
 
-def violations(selection, cands, project, matches, threshold, links, widen_all=False, frozen=None, gone=None):
+def violations(selection, cands, project, matches, threshold, links, widen_all=False, frozen=None, gone=None,
+               drop=()):
     """Count what must be zero, from the selection rows and the inputs alone: nothing the screen wrote down
     about its own decisions is trusted here, save for the links it left out, and those are checked against
     the rows. Returns {check: [recording ids]}.
@@ -1907,7 +1927,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
                 or not fc.licence_ok(c["licence"]) or (c["sample_rate"] or MIN_RATE) < MIN_RATE
                 or (c["duration_s"] or MIN_SECONDS) < MIN_SECONDS or ALTERED_FLAG in c["flags"]
                 or c.get("no_person") or said(rid, "mixed", rid) or r["part"] not in ("train", "dev")
-                or (r["part"] == "dev" and c["source"] != INAT)):
+                or (r["part"] == "dev" and c["source"] != INAT) or rid in drop):
             bad["other_rule"].append(rid)
     for rid, r in rows.items():                               # one priority, one row, in each cell
         if cells[(r["source"], r["part"], r["species"], str(r["priority"]))] > 1:
@@ -2019,9 +2039,9 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
     return {k: sorted(set(v)) for k, v in bad.items()}
 
 
-def check(selection, cands, project, matches, threshold, links, widen_all=False, frozen=None, gone=None):
+def check(selection, cands, project, matches, threshold, links, widen_all=False, frozen=None, gone=None, drop=()):
     """Stop unless every must-be-zero count is zero. Returns the counts."""
-    bad = violations(selection, cands, project, matches, threshold, links, widen_all, frozen, gone)
+    bad = violations(selection, cands, project, matches, threshold, links, widen_all, frozen, gone, drop)
     counts = {k: len(v) for k, v in bad.items()}
     if any(counts.values()):
         raise AssertionError("the selection breaks the screen: " + json.dumps(
@@ -2489,6 +2509,11 @@ def report(res, cands, project, seen, zeros):
     return {"what": "leak screen and frozen priority order of data/build_expansion.py",
             "inputs": seen, "seed": SEED, "sources": sources, "accounts_removed": accounts,
             "freeze": freeze, "fingerprint_coverage": coverage,
+            "listed_by_hand": {
+                **res.get("drop_file", {"file": "", "sha256": "", "ids_listed": len(res["drop"])}),
+                "rows_removed": sum("listed_by_hand" in r["all_rules"].split(";") for r in res["removed"]),
+                "of_those_by_no_other_rule": sum(r["all_rules"] == "listed_by_hand" for r in res["removed"]),
+                "ids_not_among_the_candidates": len(res["drop"] - set(by_id))},
             "rule_a_names": names, "rule_c_outings": rule_c, "fingerprint": fingerprint,
             "tails_and_blind_spots": blind, "exposed_set": exposed_set, "home_range": res["ranges"],
             "natural_positives": natural_positives, "linking": linking, "dev": dev, "extra_rules": extra,
@@ -2524,9 +2549,27 @@ def still_to_arrive(cands, classes):
                    if c["species"] in classes and (c["status"] == "pending" or c["status"].startswith("deferred")))
 
 
+def on_hold(doc):
+    """The HOLD_KEYS of a report's freeze part that are not empty: what a person has to look at."""
+    return [k for k in HOLD_KEYS if doc["freeze"][k]]
+
+
+def read_drop(path):
+    """The hand list of ids to remove: one id per line, '#' starts a comment. Returns the ids and what the
+    report says of the file. No file, no ids."""
+    path = Path(path)
+    if not path.exists():
+        return set(), {"file": str(path), "sha256": "", "ids_listed": 0}
+    raw = path.read_bytes()
+    ids = {line.split("#", 1)[0].strip() for line in raw.decode("utf-8").splitlines()} - {""}
+    return ids, {"file": str(path), "sha256": hashlib.sha256(raw).hexdigest(), "ids_listed": len(ids)}
+
+
 def read_frozen(path):
-    """The rows of an earlier selection.csv, by id."""
+    """The rows of an earlier selection.csv, by id. A file with no rows is not a selection: the run stops."""
     rows = read_csv(path)
+    if not rows:
+        raise SystemExit(f"{path} has no rows: --freeze takes the selection.csv of an earlier run")
     missing = [c for c in SELECTION_COLUMNS if rows and c not in rows[0]]
     if missing:
         raise SystemExit(f"{path} lacks the columns {missing}")
@@ -2594,6 +2637,10 @@ def parse(argv=None):
     ap.add_argument("--freeze-threshold", type=float, metavar="T",
                     help=f"with --freeze: the fingerprint threshold of the frozen run (default {FROZEN_THRESHOLD}); "
                          "it is kept, and the ceiling on lone hits is reported without moving it")
+    ap.add_argument("--drop-ids", type=Path, default=DROP, metavar="FILE",
+                    help="a hand list of recording ids, one per line, '#' starts a comment: each is removed "
+                         "as listed_by_hand whatever the rules say. A frozen selected row in the list stops "
+                         "the run. No file, no list")
     return ap.parse_args(argv)
 
 
@@ -2667,6 +2714,10 @@ def main(argv=None):
     frozen = read_frozen(a.freeze) if a.freeze else None      # read before anything is written
     gone = read_removed(a.freeze_removed) if a.freeze else None
     fixed = (FROZEN_THRESHOLD if a.freeze_threshold is None else a.freeze_threshold) if a.freeze else None
+    drop, drop_file = read_drop(a.drop_ids)
+    listed = sorted(drop & set(frozen or ()), key=natural)
+    if listed:                                                # before the fingerprints: nothing is written
+        raise SystemExit(f"{len(listed)} ids of {a.drop_ids} are frozen selected rows: {listed[:5]}")
     project = load_project(a.records, a.split, a.eco_records, a.eco_meta)
     cands, seen = load_candidates(a)
     a.work.mkdir(parents=True, exist_ok=True)
@@ -2689,23 +2740,30 @@ def main(argv=None):
     complete = tuple(s for s in SOURCES if not waiting[s])
     log("the ceiling on lone hits looks at: " + (", ".join(complete) or "no source")
         + "".join(f"; {s} still has {n} rows to arrive" for s, n in sorted(waiting.items())))
-    res = screen(cands, project, matches, gate, complete=complete, frozen=frozen, gone=gone, fixed=fixed)
+    res = screen(cands, project, matches, gate, complete=complete, frozen=frozen, gone=gone, fixed=fixed,
+                 drop=drop)
     r = res["gate_step"]["r"]
     if r < 0.99 and expected_missed(len(uncaught_copies(res)), r) > 1:
         res = screen(cands, project, matches, gate, widen_all=True, complete=complete, frozen=frozen, gone=gone,
-                     fixed=fixed)
+                     fixed=fixed, drop=drop)
     if fixed is not None and res["by_ceiling"] != res["threshold"]:
         log(f"the ceiling on lone hits would choose {res['by_ceiling']}; the frozen threshold {fixed} is kept")
-    res["matches"], res["waiting"] = matches, dict(waiting)
+    res["matches"], res["waiting"], res["drop_file"] = matches, dict(waiting), drop_file
     seen["freeze"] = str(a.freeze) if a.freeze else ""
     zeros = check(res["selection"], cands, project, matches, res["threshold"], res["links"], res["widen_all"],
-                  frozen, gone)
+                  frozen, gone, drop)
     doc = report(res, cands, project, seen, zeros)
     write_details(res, project, a.work)
     write_csv(a.out / "selection.csv", SELECTION_COLUMNS, res["selection"])
     write_csv(a.out / "removed.csv", REMOVED_COLUMNS, res["removed"])
     write_json(a.out / "leak_report.json", doc)
     summary(doc)
+    hold = on_hold(doc) if a.freeze else []
+    if hold:
+        log(f"late files bring evidence against frozen rows ({', '.join(hold)} in the report's freeze part): "
+            f"the three files are written, and the run ends with exit code {HOLD_EXIT} so that a person looks "
+            "before anything trains on them")
+        raise SystemExit(HOLD_EXIT)
 
 
 if __name__ == "__main__":
