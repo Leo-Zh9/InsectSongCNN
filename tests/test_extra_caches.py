@@ -861,3 +861,36 @@ def test_the_code_hash_covers_the_view_and_the_data_paths(tmp_path, monkeypatch)
         assert after != before
         before = after
 
+
+# ---------- the last gate: no extra recording by a held recordist ----------
+
+def test_an_extra_recording_by_a_held_recordist_is_refused(caches, tmp_path, monkeypatch):
+    rec = records()
+    rec["XC4"]["person"] = "Valérie Held"                           # fold-1 val, in the v3 cache
+    rec["ECO3"]["person"] = "E. Tester"                             # ECO-test, in the records the trainer holds
+    rec["XT1"] = dict(rec["XC1"], recording_id="XT1", person="Tess Ter", y=None)   # a fold-1 test row
+    split = tmp_path / "split.csv"
+    split.write_text("recording_id,split,drop_reason\nXT1,test,\nXD1,dropped,x\n")
+    eco = tmp_path / "eco_records.csv"                              # ECO rows the run itself does not load
+    eco.write_text("recording_id,recordist,eco_part\nECO9,Eve Outside,test\nECO8,Tom Train,train\n")
+    monkeypatch.setattr(fe, "SPLIT", split)
+    monkeypatch.setattr(fe, "ECO_RECORDS", eco)
+
+    def run(name, out, eco_cache=True, **units):
+        base = INAT if name == "inat" else BIO
+        root = extra_cache(tmp_path / f"{name}_{out}", base, 4, **{k: {"unit": u} for k, u in units.items()})
+        return tf.main(argv(dict(caches, **{name: root}), tmp_path / out, eco=eco_cache,
+                            more=["--pass-batches", "1", "--no-val", "--passes", "0,0,1"]), records=rec)
+
+    planted = [("bio", "a", True, {"BA1": "valerieheld"}),          # a train row by the val recordist
+               ("bio", "b", False, {"BA2": "VALERIE HELD"}),
+               ("inat", "c", True, {"IN4": "Valerie-Held"}),         # a dev row counts too
+               ("bio", "d", True, {"BA3": "etester"}),               # ECO-test, from the trainer's records
+               ("bio", "e", False, {"BA3": "etester"}),              # and without the ECO cache in the run
+               ("bio", "f", True, {"BA1": "tesster"}),               # fold-1 test, from the split file
+               ("inat", "g", False, {"IN2": "eve.outside"})]         # ECO-test, from the ECO records file
+    for name, out, eco_cache, units in planted:
+        with pytest.raises(SystemExit, match=f"refused: 1 extra-cache recordings are by held recordists.*{list(units)[0]}"):
+            run(name, out, eco_cache, **units)
+        assert not (tmp_path / out / "run.json").exists()
+    assert run("bio", "ok", True, BA1="tomtrain", BA2="Someone Else") == "done"    # an ECO-train name is no held one
