@@ -50,8 +50,9 @@ about 30 points (+32.0 and +28.0 recordist-balanced in the two pairs; `notes/DEC
 
 These are naming gains only. Feeding the naming-only network's species probabilities into the
 temperature reader above made the recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), so
-temperature stays with the network above and its own probabilities. A reader trained on the naming-only
-network's probabilities has not been tested. The expanded data did not change the temperature
+temperature stays with the network above and its own probabilities. The current naming network's
+probabilities do not help either (+0.08 °C, range -0.18 to +0.37; `experiments/temp_posterior/`). A
+reader trained on a naming network's probabilities has not been tested. The expanded data did not change the temperature
 network: a temperature run with the museum recordings that carry a thermometer label was worse than
 its matched control (+0.44 °C recordist-balanced, range +0.12 to +0.78) and was rejected.
 
