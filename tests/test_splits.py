@@ -17,12 +17,12 @@ def row(rid, person, date="2024-07-01", lat="45.0", lon="7.0", t=20.0, **kw):
 
 
 def test_name_variants_with_letters_nfkd_keeps_are_one_person():
-    """B5: ł is not decomposed by NFKD, so Wałach and Walach used to be two people."""
-    names = {"Karol Wałach", "Karol Walach", "Ana Øster", "Ana Oster"}
+    """B5: ł is not decomposed by NFKD, so Kołacz and Kolacz used to be two people."""
+    names = {"Jarek Kołacz", "Jarek Kolacz", "Ana Øster", "Ana Oster"}
     p = cs.people(names, quiet=True)
-    assert p["Karol Wałach"] == p["Karol Walach"] and p["Ana Øster"] == p["Ana Oster"]
+    assert p["Jarek Kołacz"] == p["Jarek Kolacz"] and p["Ana Øster"] == p["Ana Oster"]
     old = cs.people(names, spell=False, quiet=True)
-    assert old["Karol Wałach"] != old["Karol Walach"]                 # what splits_v1 used
+    assert old["Jarek Kołacz"] != old["Jarek Kolacz"]                 # what splits_v1 used
 
 
 def test_unlocated_recording_joins_that_persons_day(monkeypatch):
@@ -58,8 +58,8 @@ def test_exclusions_drop_low_rates_altered_and_duplicates(tmp_path, monkeypatch)
 
 
 def test_corrections_only_drop_and_name_variants_keep_the_top_side():
-    rows = [row("XC1", "karolwalach"), row("XC2", "karolwalach")]
-    rows[1]["person"] = rows[0]["person"] = "Karol"
+    rows = [row("XC1", "jarekkolacz"), row("XC2", "jarekkolacz")]
+    rows[1]["person"] = rows[0]["person"] = "Jarek"
     split = {"XC1": "test", "XC2": "val"}
     reasons = cs.person_variants(rows, split)
     assert split == {"XC1": "test", "XC2": "dropped"} and "name variant" in reasons["XC2"]
