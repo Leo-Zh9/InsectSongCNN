@@ -25,6 +25,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [N1](#n1-two-networks-one-names-species-one-predicts-temperature-8-dec) | Two networks: one names species, one predicts temperature (8 Dec) |
 | [N2](#n2-temperature-is-predicted-through-the-species-probabilities-standing) | Temperature is predicted through the species probabilities (standing) |
 | [N3](#n3-backbone-the-imagenet-resnet-18-stays-9-dec) | Backbone: the ImageNet ResNet-18 stays (9 Dec) |
+| [N4](#n4-a-weather-station-lookup-is-a-metadata-baseline-for-temperature-10-dec) | A weather-station lookup is a metadata baseline for temperature (10 Dec) |
 
 **Training recipe**
 
@@ -44,6 +45,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R12](#r12-a-third-seed-of-each-condition-xd_n1c-then-xd_c2-10-dec) | A third seed of each condition: xd_N1c, then xd_C2 (10 Dec) |
 | [R13](#r13-more-seeds-join-the-naming-average-on-the-measured-step-from-two-members-to-three-10-dec) | More seeds join the naming average on the measured step from two members to three (10 Dec) |
 | [R14](#r14-recipe-variants-judged-on-the-inaturalist-dev-set-with-fold-1-val-as-a-guard-10-dec) | Recipe variants judged on the iNaturalist dev set, with fold-1 val as a guard (10 Dec) |
+| [R15](#r15-weather-station-temperatures-label-extra-rows-for-the-temperature-network-in-one-arm-10-dec) | Weather-station temperatures label extra rows for the temperature network, in one arm (10 Dec) |
 
 **Data**
 
@@ -256,6 +258,24 @@ The outcomes are shown better, kept for coverage, or rejected.
     that could evaluate it (R14), and one seed pair there cannot tell +0.75 points from nothing.
   - Reopen when such an account exists, or when nothing with an account is left to run.
   - Audio-pretrained models stay out for the reasons above.
+
+### N4. A weather-station lookup is a metadata baseline for temperature (10 Dec)
+
+- **Read** (experiments/weather_labels/): the nearest Meteostat station within 100 km, at the recording's hour (local
+  time converted with the station's time zone), against typed labels. Only observation hours count; forecast and
+  reanalysis hours fall through to the next station.
+  - Train: 5,204 recordings, MAE 3.69, r 0.70, mean difference (station minus typed) +0.40, within-species slope 0.58.
+  - Val: 218 recordings from 43 recordists, MAE 2.43, within-species slope 0.64 (v3_s0: 0.21).
+  - On those 43 recordists, recordist-balanced: the station alone scores 2.67 and v3_s0 3.00 (d -0.33, range -1.11 to
+    +0.42). Station blended with the species mean, fitted on train only, scores 2.35 (d -0.65, range -1.21 to -0.11).
+    The blend keeps its sign without Poveda (-0.64, -1.21 to -0.11) and without two recordists whose labels match the
+    station within 0.5 degC (-0.72, -1.28 to -0.20).
+  - v3_s0 scores 3.00 on matched val and 3.29 on unmatched val, so the matched rows are not the easy ones for it.
+- **Chosen:** the blend is a reference line on its 43-recordist subset, beside the audio bars and not one of them.
+  Station temperature is not an input to the network: the project asks what the song says, and a lookup answers from
+  place and hour. It is not a ceiling either, since the song may carry the insect's own microclimate.
+- **Given up:** Open-Meteo (its API hosts disallow every agent) and NASA POWER (disallows /api/ and anthropic-ai) (D41).
+- **Reopen if:** a network beats the blend on the same subset.
 
 ## Training recipe
 
@@ -558,6 +578,32 @@ model.
   range excluding zero, the same sign in every seed, and no Poveda recording is in it.
 - **Reopen if:** a development set for thin classes exists (E2's measure can then carry such variants); or the dev set
   is widened, which changes the sds the rates rest on.
+
+### R15. Weather-station temperatures label extra rows for the temperature network, in one arm (10 Dec)
+
+- **Read before the arm** (N4): within species, station temperature tracks typed labels with slope 0.58 on train and
+  0.64 on val, against 0.21 for v3_s0. Typed labels come from 26 train recordists.
+- **Chosen:** one arm, xd_TW: T0's launch (v3 recipe, seed 1, 3.264 degC) with two extra caches,
+  `data/.cache/expand/inat/wx` and `data/.cache/expand/xc/wx`, whose records carry a station label.
+  - The label is the station value minus 0.40 degC (the train mean difference, station minus typed), with no slope: a
+    fitted slope would shrink the within-species spread the network lacks.
+  - A row qualifies only if: the station is within 50 km; the hour is an observation; the label is in 0 to 50 degC;
+    the recording's time is read with its own UTC offset; its location is not obscured; xeno-canto subset rows are
+    tier A; and its unit is not linked to a fold-1 train recordist. The last condition keeps the arm a test of more
+    recordists: two fold-1 recordists would otherwise carry most of the added rows, one typing labels 2.5 degC below
+    the station and the other's labels looking copied from one.
+  - As built (experiments/weather_labels/r15_labels.json): 539 iNaturalist rows from 194 units and 108 xeno-canto
+    subset rows from 26 units, all lossless train rows. No typed value remains to check the labels against.
+- **Read:** full fold-1 val with typed labels, recordist-balanced MAE, d = TW minus T0, paired recordist bootstrap
+  (E5). Also: error with the true species fed in; the within-species slope; and (TW minus T0) per recording regressed
+  on a train-fitted month, latitude and hour model and on its residual, to separate song from place and season.
+- **Adopt:** E5's "shown better" over seed 1 and a seed-0 pair, and a residual slope whose range excludes zero. There
+  is no "kept for coverage" outcome for this arm.
+- **Stop:** if d is 0 or above after seed 1, nothing further runs and the arm is recorded as rejected.
+- **Given up:** a per-cache loss weight (the trainer has none; `--temp-w` also scales the fold-1 terms).
+- **Reopen if:** hourly reanalysis on a host allowed under D41 becomes available, or typed labels from new recordists
+  arrive.
+
 ## Data
 
 ### D1. Raw audio is not stored (standing)

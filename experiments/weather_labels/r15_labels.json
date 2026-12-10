@@ -1,0 +1,45 @@
+{
+ "offset_c": 0.4,
+ "max_km": 50.0,
+ "label_range": [
+  0.0,
+  50.0
+ ],
+ "caches": {
+  "inat": {
+   "candidates_train_lossless": 916,
+   "candidate_units": 279,
+   "labelled": 539,
+   "labelled_units": 194,
+   "labelled_species": 61,
+   "left_out": {
+    "no observed hour": 32,
+    "no station within 50 km": 197,
+    "no time with offset": 54,
+    "obscured": 56,
+    "unit is a fold-1 train recordist": 38
+   },
+   "station_km_median": 13.9,
+   "written": 539
+  },
+  "xc": {
+   "candidates_train_lossless": 1634,
+   "candidate_units": 41,
+   "labelled": 108,
+   "labelled_units": 26,
+   "labelled_species": 41,
+   "left_out": {
+    "no coordinates": 3,
+    "no station within 50 km": 25,
+    "unit is a fold-1 train recordist": 1498
+   },
+   "station_km_median": 16.1,
+   "written": 108
+  }
+ },
+ "xc_label_vs_typed": {
+  "n": 0
+ },
+ "station_years_missing": 16,
+ "station_years_not_yet_requested": 0
+}
