@@ -1,0 +1,14 @@
+xd_N1 edge minus plain, pooled: -5.8 [-7.3,-1.3] sd 1.51; without Poveda -4.6
+xd_N1 edge minus plain, recordist-balanced: -4.3 [-8.4,+0.8] sd 2.30; without Poveda -4.3
+xd_N1 edge minus plain, species-balanced: -2.1 [-5.9,+1.6] sd 1.99; without Poveda +0.5
+xd_N1b edge minus plain, pooled: -5.7 [-8.5,+2.9] sd 3.39; without Poveda -0.6
+xd_N1b edge minus plain, recordist-balanced: +1.1 [-3.1,+5.6] sd 2.25; without Poveda +1.3
+xd_N1b edge minus plain, species-balanced: -1.0 [-6.6,+5.8] sd 3.47; without Poveda +3.9
+null: xd_N1b minus xd_N1 (same recipe)
+  accuracy with the edge, pooled: +0.5 [-2.1,+5.0] sd 1.72; without Poveda +1.7
+  accuracy with the edge, species-balanced: +2.2 [-1.1,+4.2] sd 1.35; without Poveda +1.5
+  accuracy with the edge, recordist-balanced: +1.5 [-3.2,+6.3] sd 2.44; without Poveda +1.5
+  loss from the edge (edge minus plain), pooled: +0.1 [-2.1,+6.3] sd 2.44; without Poveda +4.0
+  loss from the edge, species-balanced: +1.1 [-2.1,+5.7] sd 2.00; without Poveda +3.3
+  loss from the edge, recordist-balanced: +5.5 [+0.6,+9.8] sd 2.41; without Poveda +5.6
+recordists with a changed prediction: 12 of 59 ; share of changed recordings by the largest recordist: 0.62

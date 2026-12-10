@@ -1,0 +1,16 @@
+dev set (422): level terciles at 23.0 and 29.0 dB above background
+   faint third: n 141, xd_N1 80.1, xd_N1b 75.2, two-seed average 80.1; balanced (unit) xd_N1 78.2; windows 1-3: 72%
+   middle third: n 140, xd_N1 87.1, xd_N1b 88.6, two-seed average 87.9; balanced (unit) xd_N1 88.7; windows 1-3: 69%
+   loud third: n 141, xd_N1 87.2, xd_N1b 87.2, two-seed average 87.2; balanced (unit) xd_N1 88.7; windows 1-3: 70%
+   1 to 3 windows: n 296, xd_N1 85.8, xd_N1b 84.1, average 85.5
+   4 or more windows: n 126, xd_N1 82.5, xd_N1b 82.5, average 84.1
+   errors: xd_N1 64, xd_N1b 69, both 51, the two-seed average 63; of those both miss, faint third 47%, loud third 31%
+   both miss: true species in the average's top 5: 47%; mean probability the average gives its wrong answer 0.55; true species with 200+ train recordings: 73%
+fold-1 val (794): level terciles at 22.0 and 31.0 dB above background
+   faint third: n 265, xd_N1 66.4, xd_N1b 64.9, two-seed average 68.7; balanced (species) xd_N1 55.6; windows 1-3: 27%
+   middle third: n 264, xd_N1 75.0, xd_N1b 73.9, two-seed average 75.8; balanced (species) xd_N1 69.7; windows 1-3: 25%
+   loud third: n 265, xd_N1 78.1, xd_N1b 81.9, two-seed average 82.3; balanced (species) xd_N1 72.6; windows 1-3: 26%
+   1 to 3 windows: n 204, xd_N1 66.7, xd_N1b 64.2, average 66.7
+   4 or more windows: n 590, xd_N1 75.4, xd_N1b 76.8, average 78.6
+   errors: xd_N1 213, xd_N1b 210, both 166, the two-seed average 194; of those both miss, faint third 42%, loud third 24%
+   without Poveda, by level third: [(117, np.float64(63.2), np.float64(59.8)), (117, np.float64(75.2), np.float64(68.4)), (117, np.float64(80.3), np.float64(83.8))]

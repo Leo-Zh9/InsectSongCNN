@@ -1,0 +1,9 @@
+fold-1 train: stored windows 95296 of 13397 recordings; of cached train recordings 60898 windows, 7594 recordings; cached song windows 53401
+   score under 13: 7487 (12.3%)  13 to 16: 2221  16 to 20: 4608  mostly silent 52;  score quartiles [10.4 20.7 31.9 46.3]
+   stored windows per recording: median 8, max 12
+iNaturalist: stored windows 39146 of 12371 recordings; of cached train recordings 14553 windows, 4454 recordings; cached song windows 14368
+   score under 13: 185 (1.3%)  13 to 16: 637  16 to 20: 1716  mostly silent 0;  score quartiles [15.7 21.9 28.1 36.4]
+   stored windows per recording: median 2, max 12
+xeno-canto rows: stored windows 16382 of 2034 recordings; of cached train recordings 12947 windows, 1634 recordings; cached song windows 11533
+   score under 13: 1413 (10.9%)  13 to 16: 577  16 to 20: 889  mostly silent 1;  score quartiles [10.2 21.4 33.5 48.6]
+   stored windows per recording: median 9, max 12

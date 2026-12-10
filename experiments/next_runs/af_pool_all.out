@@ -1,0 +1,16 @@
+used.csv columns: ['recording_id', 'source', 'part', 'species', 'priority', 'song_windows', 'dropped_windows', 'used', 'reason', 'detail']
+train                                                        stored windows  14553  under 13:   185 from   99 recordings
+not in cache: train/0/over the cap                           stored windows  12348  under 13:    71 from   52 recordings
+not in cache: no row                                         stored windows   8789  under 13:   220 from   99 recordings
+not in cache: dev/0/over the dev limit                       stored windows   1976  under 13:     7 from    7 recordings
+dev                                                          stored windows   1446  under 13:     6 from    6 recordings
+not in cache: train/0/no song window                         stored windows     31  under 13:    31 from   16 recordings
+not in cache: dev/0/no song window                           stored windows      3  under 13:     3 from    2 recordings
+score 9.5 to under 12:
+  not in cache: no row                                         windows   147 from   65 recordings
+  train                                                        windows    90 from   54 recordings
+  not in cache: train/0/over the cap                           windows    28 from   20 recordings
+  not in cache: train/0/no song window                         windows    13 from    7 recordings
+  not in cache: dev/0/no song window                           windows     3 from    2 recordings
+  dev                                                          windows     2 from    2 recordings
+  not in cache: dev/0/over the dev limit                       windows     1 from    1 recordings

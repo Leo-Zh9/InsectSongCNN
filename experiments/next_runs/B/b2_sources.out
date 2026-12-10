@@ -1,0 +1,27 @@
+classes 203 thin (<100 expanded train) 149 thin val 46
+
+DORSA - German Orthoptera Collections
+  ALL records: class species 170 rows 1565 | thin classes: species 121 rows 801, >=10: 24, >=20: 4 | thin val: rows 235, species>=10: 7, >=20: 2
+  NEW-NAME records only: class species 119 rows 590 | thin classes: species 89 rows 422, >=10: 9, >=20: 2 | thin val: rows 102, species>=10: 2, >=20: 1
+  new-name rows: distinct-name count per species (max) 7; lossless rows 590
+
+ZFMK DORSA
+  ALL records: class species 119 rows 638 | thin classes: species 91 rows 486, >=10: 13, >=20: 1 | thin val: rows 107, species>=10: 3, >=20: 0
+  NEW-NAME records only: class species 25 rows 28 | thin classes: species 19 rows 19, >=10: 0, >=20: 0 | thin val: rows 4, species>=10: 0, >=20: 0
+  new-name rows: distinct-name count per species (max) 3; lossless rows 0
+
+ZFMK Sound Laboratory
+  ALL records: class species 66 rows 246 | thin classes: species 50 rows 202, >=10: 2, >=20: 1 | thin val: rows 84, species>=10: 1, >=20: 1
+  NEW-NAME records only: class species 0 rows 0 | thin classes: species 0 rows 0, >=10: 0, >=20: 0 | thin val: rows 0, species>=10: 0, >=20: 0
+
+Observation.org, Nature data from around the World
+  ALL records: class species 88 rows 3535 | thin classes: species 43 rows 456, >=10: 8, >=20: 6 | thin val: rows 370, species>=10: 7, >=20: 5
+  NEW-NAME records only: class species 88 rows 3535 | thin classes: species 43 rows 456, >=10: 8, >=20: 6 | thin val: rows 370, species>=10: 7, >=20: 5
+  new-name rows: distinct-name count per species (max) 166; lossless rows 800
+
+three listings, new names, max per species (if ZFMK DORSA repeats DORSA): thin classes rows 422; thin classes >=10: 9, >=20: 2; thin VAL species rows 102, >=10: 2, >=20: 1
+
+three listings, new names, sum over listings: thin classes rows 441; thin classes >=10: 9, >=20: 2; thin VAL species rows 106, >=10: 2, >=20: 1
+
+xc_subset 2035 selected 1652 removed 383 rules [('not_downloaded', 345), ('copy_of_new', 12), ('b_fingerprint', 12), ('copy_of_train', 6), ('c_margin', 3), ('a_name', 2)]
+late rows 345 species 58 | on thin val species: rows 48 species 11, species gaining >=10: 1, >=20: 0 | two largest recordist keys hold 316

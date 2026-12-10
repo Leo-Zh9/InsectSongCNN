@@ -1,0 +1,4 @@
+thin val species 46 | one unit over half: 22 accuracy 46.1 | others: 24 accuracy 59.0
+median train recordings: 46 against 70; median recordist units: 4 against 12
+difference -12.9, species-bootstrap range -33.9 to 8.3
+classes under 100 train recordings: 149 ; with one unit over half: 96 ; all classes with one unit over half: 100 of 203

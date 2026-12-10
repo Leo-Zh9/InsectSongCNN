@@ -1,0 +1,6 @@
+xd_N1 fold-1 val, song 12 dB fainter: P/S/R/T5 73.7/62.2/79.0/88.8 against 73.2/63.6/78.8/87.9; pooled +0.5 [-1.7,+2.0]; species-balanced -1.4 [-2.0,+0.1]; without Poveda species-balanced -0.9, pooled +0.0; right->wrong 14, wrong->right 18
+   by level third (faint, middle, loud), plain -> fainter: ['66.4 -> 68.7', '75.0 -> 73.9', '78.1 -> 78.5']
+   dev set: unit-balanced 86.1 -> 85.1: -1.0 [-2.4,+0.4]; lost 14, gained 3; by level third: ['80.1 -> 73.8', '87.1 -> 85.7', '87.2 -> 87.2']
+xd_N1b fold-1 val, song 12 dB fainter: P/S/R/T5 72.8/63.3/74.3/87.7 against 73.6/64.6/74.8/88.3; pooled -0.8 [-1.6,+1.4]; species-balanced -1.4 [-2.6,+0.0]; without Poveda species-balanced -0.8, pooled +0.0; right->wrong 16, wrong->right 10
+   by level third (faint, middle, loud), plain -> fainter: ['64.9 -> 64.2', '73.9 -> 74.2', '81.9 -> 80.0']
+   dev set: unit-balanced 85.8 -> 82.9: -2.9 [-4.7,-1.0]; lost 18, gained 5; by level third: ['75.2 -> 70.2', '88.6 -> 87.1', '87.2 -> 84.4']

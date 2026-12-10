@@ -1,0 +1,8 @@
+records.csv rows 37137 formats [('audio/vnd.wave', 36062), ('audio/mpeg', 1075)]
+mp3 rows on class species, in no split part and not trained on: 525
+ after dropping held recordists (name key only; no fingerprint or outing screen), altered and ND licences (14): 317; of 5 s or more: 304
+ recordists 56 ; new to training 50 holding 155 rows; largest recordist 94
+ species 82 ; rows on val species 230 ; on val species with <100 train 29 over 17 species; rows on any class species with <100 train 86
+ thin val species gaining >=20 rows: 0 ; >=10: 0
+ class species gaining >=20 rows: 2 ; rows with a temperature label: 3
+wav rows on class species, unused, not in the subset list: 5439 ; two largest recordists hold 5058 ; rows on thin val species 1363

@@ -1,0 +1,7 @@
+dev recordings 422 units 203
+xd_N1 gate: max |logit diff| of p17 vs dev_scores.npz 2.36e-05
+  unit-balanced p03 83.1 p17 86.1: -3.0 [-5.8,+0.0] | species-balanced 74.2 vs 77.0: -2.9 [-6.3,+2.3] | pooled 82.2 vs 84.8 | lossless 78.7 vs 81.6
+xd_N1b gate: max |logit diff| of p17 vs dev_scores.npz 2.81e-05
+  unit-balanced p03 85.1 p17 85.8: -0.7 [-3.1,+1.6] | species-balanced 71.3 vs 73.9: -2.6 [-5.9,+2.3] | pooled 82.7 vs 83.6 | lossless 76.6 vs 77.3
+mean of the two runs, unit-balanced p03 - p17: -1.9 [-4.1,+0.3]
+two-seed averages: p03 83.5 vs p17 87.5 unit-balanced: -4.0 [-6.6,-1.3]

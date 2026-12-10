@@ -1,0 +1,15 @@
+xd_N1 final (reloaded): {'pooled': np.float64(73.2), 'species': 63.6, 'recordist': 78.8, 'top5': np.float64(87.9)}
+  p17_bn: pooled 73.2 species 63.6 recordist 78.8 top5 87.9 | species minus final +0.0 [+0.0,+0.0] noPov +0.0
+  W5: pooled 72.9 species 63.9 recordist 78.7 top5 88.0 | species minus final +0.4 [-0.3,+0.9] noPov +0.5
+  W10: pooled 73.3 species 64.0 recordist 79.1 top5 89.4 | species minus final +0.4 [-1.2,+1.6] noPov +0.1
+  dev gate: max |logit diff| vs dev_scores.npz 2.36e-05
+  dev W5: unit-balanced 86.7 vs final 86.1: +0.6 [-0.6,+1.6]
+  dev W10: unit-balanced 87.1 vs final 86.1: +1.0 [-0.5,+2.5]
+xd_N1b final (reloaded): {'pooled': np.float64(73.6), 'species': 64.6, 'recordist': 74.8, 'top5': np.float64(88.3)}
+  p17_bn: pooled 73.6 species 64.6 recordist 74.8 top5 88.3 | species minus final +0.0 [+0.0,+0.0] noPov +0.0
+  W5: pooled 72.8 species 64.2 recordist 74.0 top5 88.2 | species minus final -0.4 [-2.1,+0.5] noPov -0.4
+  W10: pooled 74.4 species 67.2 recordist 78.1 top5 89.9 | species minus final +2.5 [-1.1,+5.0] noPov +2.9
+  dev gate: max |logit diff| vs dev_scores.npz 2.81e-05
+  dev W5: unit-balanced 85.1 vs final 85.8: -0.7 [-2.0,+0.6]
+  dev W10: unit-balanced 86.9 vs final 85.8: +1.0 [-0.6,+2.5]
+xd_C1 not ready

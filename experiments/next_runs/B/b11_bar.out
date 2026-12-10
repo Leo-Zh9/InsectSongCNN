@@ -1,0 +1,9 @@
+two control seeds against species_s0 (R10): 64.4 against 60.7: +3.6 [+0.6,+6.2] sd 1.44; without Poveda +4.6; bar (+2.0, range excluding zero, sign without Poveda): met
+three control-data networks against species_s0: 63.2 against 60.7: +2.5 [+0.1,+4.4] sd 1.10; without Poveda +2.4; bar (+2.0, range excluding zero, sign without Poveda): met
+three (s0, C1, S3): 64.1 against 60.7: +3.4 [+1.1,+5.8] sd 1.20; without Poveda +4.5; bar (+2.0, range excluding zero, sign without Poveda): met
+four control-data networks against species_s0: 63.4 against 60.7: +2.7 [+0.3,+6.8] sd 1.66; without Poveda +4.9; bar (+2.0, range excluding zero, sign without Poveda): met
+two expanded seeds against xd_N1 (R10): 67.0 against 63.6: +3.5 [-1.6,+4.1] sd 1.65; without Poveda +0.8; bar (+2.0, range excluding zero, sign without Poveda): NOT met
+all six on disk against xd_N1: 69.1 against 63.6: +5.5 [-0.4,+6.6] sd 1.77; without Poveda +4.5; bar (+2.0, range excluding zero, sign without Poveda): NOT met
+dev unit-balanced, xd_N1 : 86.1
+dev unit-balanced, two expanded seeds : 87.5
+dev unit-balanced, two expanded + two control seeds : 85.7

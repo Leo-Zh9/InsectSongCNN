@@ -1,0 +1,29 @@
+dev recordings 422 units 203 {'species_s0': 54.1, 'c1': 57.8, 'n1': 86.1, 'n1b': 85.8}
+null pairs, unit-balanced: N1b-N1 -0.3 sd 1.16; C1-s0 +3.7 sd 2.06; corr of draws 0.00
+  dev floor from sd 1.16, rho 0.0: K pairs -> (half the time, four in five): {1: (np.float64(2.3), np.float64(3.2)), 2: (np.float64(1.6), np.float64(2.3)), 3: (np.float64(1.3), np.float64(1.9))}
+  dev floor from sd 1.16, rho 0.2: K pairs -> (half the time, four in five): {1: (np.float64(2.3), np.float64(3.2)), 2: (np.float64(1.8), np.float64(2.5)), 3: (np.float64(1.5), np.float64(2.2))}
+  dev floor from sd 1.16, rho 0.5: K pairs -> (half the time, four in five): {1: (np.float64(2.3), np.float64(3.2)), 2: (np.float64(2.0), np.float64(2.8)), 3: (np.float64(1.8), np.float64(2.6))}
+null pair N1b-N1 species-balanced on dev: sd 1.98
+recordings that flip between the two seeds on dev: 31 of 422; McNemar sd of pooled diff 1.32 points
+
+added members on the dev set (reference = the full-length network alone)
+  dev N1 final alone: unit-balanced 86.1, minus reference +0.0 [+0.0,+0.0]; species-balanced 77.0; lossless pooled 81.6
+  dev N1 final + N1b final (full second seed): unit-balanced 87.5, minus reference +1.4 [-0.4,+3.1]; species-balanced 76.5; lossless pooled 80.9
+  dev N1 final + N1b p03 (4-pass second seed): unit-balanced 87.6, minus reference +1.5 [+0.1,+2.8]; species-balanced 77.0; lossless pooled 80.9
+  dev N1 final x2 weight + N1b p03: unit-balanced 86.5, minus reference +0.4 [-0.4,+1.2]; species-balanced 76.8; lossless pooled 80.1
+  dev N1b final alone: unit-balanced 85.8, minus reference +0.0 [+0.0,+0.0]; species-balanced 73.9; lossless pooled 77.3
+  dev N1b final + N1 final: unit-balanced 87.5, minus reference +1.7 [+0.3,+2.9]; species-balanced 76.5; lossless pooled 80.9
+  dev N1b final + N1 p03 (4-pass second seed): unit-balanced 86.6, minus reference +0.7 [-1.4,+2.7]; species-balanced 74.8; lossless pooled 79.4
+  dev N1b final x2 weight + N1 p03: unit-balanced 86.3, minus reference +0.5 [-0.9,+1.7]; species-balanced 73.5; lossless pooled 78.7
+  against the full pair:
+  dev N1 final + N1b p03 minus pair of finals: unit-balanced 87.6, minus reference +0.1 [-1.5,+1.7]; species-balanced 77.0; lossless pooled 80.9
+  dev N1b final + N1 p03 minus pair of finals: unit-balanced 86.6, minus reference -1.0 [-2.7,+0.8]; species-balanced 74.8; lossless pooled 79.4
+  dev pair of finals + both p03 (own-run snapshots): unit-balanced 87.6, minus reference +0.1 [-0.8,+0.9]; species-balanced 76.3; lossless pooled 80.1
+
+added members on fold-1 val (reference = the full-length network alone)
+  val N1 final + N1b final: species-balanced 67.0, minus reference +3.5 [-1.6,+4.1]
+  val N1 final + N1b p03: species-balanced 66.7, minus reference +3.1 [+0.3,+3.8]
+  val N1 final x2 + N1b p03: species-balanced 65.1, minus reference +1.6 [-2.1,+3.2]
+  val N1b final + N1 final: species-balanced 67.0, minus reference +2.4 [-0.8,+4.5]
+  val N1b final + N1 p03: species-balanced 65.5, minus reference +0.8 [-2.0,+3.1]
+  val N1b final x2 + N1 p03: species-balanced 64.5, minus reference -0.1 [-1.7,+0.8]

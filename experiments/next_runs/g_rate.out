@@ -1,0 +1,23 @@
+== >96 kHz val recordings: 145 recordists 14 species 52 families Counter({np.str_('Tettigoniidae'): 45, np.str_('Acrididae'): 40, np.str_('Gryllidae'): 30, np.str_('Trigonidiidae'): 30})
+largest recordist share of the group: 71
+expanded/control mean acc: hi 57.2 / 61.0 ; rest-nonPoveda 82.0 / 76.7
+top5 N1: hi 75.2 rest-nonPov 90.3
+by expanded train count of the species: hi-rate n, acc (mean N1,N1b) | other rates n, acc
+  train 0-50: hi n 41 acc 41.5 | other n 83 acc 62.0 | other nonPov n 6 acc 33.3
+  train 50-100: hi n 31 acc 71.0 | other n 172 acc 59.6 | other nonPov n 18 acc 44.4
+  train 100-200: hi n 28 acc 51.8 | other n 130 acc 87.3 | other nonPov n 43 acc 90.7
+  train 200-1000000: hi n 45 acc 65.6 | other n 264 acc 87.9 | other nonPov n 139 acc 86.3
+Tettigoniidae only: hi n 45 acc 44.4 | other n 216 acc 77.3
+species with val recordings at both rate groups: 32; hi n 82 acc 61.0 | other n 314 acc 84.1
+for the 52 species in the hi group: median share of their train recordings that is >96k: 0.28; median train count 112
+per-recordist acc in hi group (n, acc): [(71, 58), (45, 56), (9, 56), (6, 67), (3, 33), (2, 100), (2, 50), (1, 100), (1, 100), (1, 100), (1, 100), (1, 0), (1, 0), (1, 0)]
+
+== family table (N1/N1b mean), all val: family n species acc species-balanced
+  Acrididae: n 208, species 24, pooled 73.3, species-bal 69.5, median train 102
+  Gryllidae: n 240, species 14, pooled 77.1, species-bal 79.7, median train 162
+  Gryllotalpidae: n 12, species 3, pooled 95.8, species-bal 96.7, median train 220
+  Tettigoniidae: n 261, species 45, pooled 71.6, species-bal 53.8, median train 91
+  Trigonidiidae: n 73, species 5, pooled 63.7, species-bal 67.7, median train 78
+
+== late xeno-canto rows not in any cache
+xc_subset rows 2035 cols ['recording_id', 'species', 'recordist_key', 'licence', 'clause']

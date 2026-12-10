@@ -1,0 +1,13 @@
+score under 13
+  fold-1 train                               windows   7445  recordings  1729  recordists   13 (effective    2.6)  top two 85.9% by count, 64.3% by square-root draws (effective    4.2)  44.1/48 kHz windows   2093 from    9 recordists  species 170
+  iNaturalist                                windows    185  recordings    99  recordists   59 (effective   15.0)  top two 29.2% by count, 11.3% by square-root draws (effective   43.7)  44.1/48 kHz windows    185 from   59 recordists  species 34
+  xeno-canto rows                            windows   1413  recordings   345  recordists    7 (effective    1.2)  top two 98.8% by count, 84.6% by square-root draws (effective    2.1)  44.1/48 kHz windows    288 from    4 recordists  species 73
+  all three                                  windows   9043  recordings  2173  recordists   74 (effective    2.6)  top two 85.1% by count, 43.3% by square-root draws (effective    9.0)  44.1/48 kHz windows   2566 from   69 recordists  species 178
+score 9.5 to under 12
+  fold-1 train                               windows   5438  recordings  1345  recordists    9 (effective    2.5)  top two 87.5% by count, 68.2% by square-root draws (effective    3.8)  44.1/48 kHz windows   1325 from    6 recordists  species 160
+  iNaturalist                                windows     90  recordings    54  recordists   35 (effective   15.4)  top two 28.9% by count, 14.1% by square-root draws (effective   28.8)  44.1/48 kHz windows     90 from   35 recordists  species 25
+  xeno-canto rows                            windows    883  recordings   233  recordists    5 (effective    1.2)  top two 99.1% by count, 88.5% by square-root draws (effective    1.9)  44.1/48 kHz windows    181 from    2 recordists  species 62
+  all three                                  windows   6411  recordings  1632  recordists   46 (effective    2.6)  top two 87.0% by count, 50.6% by square-root draws (effective    6.8)  44.1/48 kHz windows   1596 from   42 recordists  species 173
+lossless share of 9.5 to under 12 windows, iNaturalist: 20%
+windows per recordist, 9.5 to under 12: median 2, 90th percentile 93, max 2940; recordists with 5 or more: 9
+with at most 30 windows a recordist: 248 windows, top two 24.2%, effective 12.2
