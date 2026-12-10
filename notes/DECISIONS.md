@@ -26,6 +26,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [N2](#n2-temperature-is-predicted-through-the-species-probabilities-standing) | Temperature is predicted through the species probabilities (standing) |
 | [N3](#n3-backbone-the-imagenet-resnet-18-stays-9-dec) | Backbone: the ImageNet ResNet-18 stays (9 Dec) |
 | [N4](#n4-a-weather-station-lookup-is-a-metadata-baseline-for-temperature-10-dec) | A weather-station lookup is a metadata baseline for temperature (10 Dec) |
+| [N5](#n5-scope-all-203-classes-stay-with-crickets-as-the-headline-group-the-scope-widens-as-data-allows-10-dec) | Scope: all 203 classes stay, with crickets as the headline group; the scope widens as data allows (10 Dec) |
 
 **Training recipe**
 
@@ -276,6 +277,27 @@ The outcomes are shown better, kept for coverage, or rejected.
   place and hour. It is not a ceiling either, since the song may carry the insect's own microclimate.
 - **Given up:** Open-Meteo (its API hosts disallow every agent) and NASA POWER (disallows /api/ and anthropic-ai) (D41).
 - **Reopen if:** a network beats the blend on the same subset.
+
+### N5. Scope: all 203 classes stay, with crickets as the headline group; the scope widens as data allows (10 Dec)
+
+- **Read** (per-group analysis on train, fold-1 val and iNaturalist dev rows; no locked label read): 190 of the 203
+  classes are European by where most of their recordings come from, 7 Asian and 4 North American. Inside the 30
+  cricket classes (Gryllidae, Trigonidiidae, Gryllotalpidae: 4,287 train recordings from 908 recordists) xd_N1
+  scores 78.4 species-balanced on val and 81.3 on dev (all classes: 63.6 and 75.9). v3_s0 scores 2.71 degC against
+  the species-mean baseline's 2.82, and the typed labels' within-species slope against the weather station is 0.84
+  (all classes 0.58, Acrididae 0.34). In Oecanthus (4 classes) v3_s0 scores 2.12 against 2.84, a range excluding
+  zero. Song rate is close to linear in air temperature for tree and field crickets in the literature (Dolbear 1897;
+  Walker 1962, 1975; Doherty 1985; Martin, Gray and Cade 2000); grasshopper song follows thoracic temperature.
+- **Chosen:** the networks keep all 203 classes. The 30 cricket classes are the headline group: results are reported
+  for them as well as for all classes, sourcing leans toward them, and Oecanthus is the headline temperature subset.
+  Targets inside the group, as aims and not adoption bars: naming 85 on val and 88 on dev, at most 1% of other
+  species accepted into the group, temperature MAE 2.2 degC or less with a within-species slope of 0.6 or more.
+- **Given up:** a North American scope. Only 4 classes are North American, and new North American audio would need
+  a source D41 allows. Also given up: a cricket-only network, which would drop naming for 173 classes.
+- **Why:** the scope follows the data. Crickets are where both networks can be good with the data held, and keeping
+  all classes loses nothing while the data grows.
+- **Reopen if:** sourcing adds enough classes or recordings to widen the headline group (for example a second
+  family, or a region), or a cricket-only head beats the full network inside the group.
 
 ## Training recipe
 
