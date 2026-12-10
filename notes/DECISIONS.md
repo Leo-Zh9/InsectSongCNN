@@ -138,6 +138,7 @@ and the same sign in a second population or seed (9 Dec).**
   (range includes zero); no temperature average beat the single network (experiments/ensembles).
 - Given up: about 1 to 2 points of naming. Why: weak evidence, three times the inference, and the members share a
   seed. Reopen at the end: an ensemble of the final recipe's seeds is the cheapest last gain.
+- Reopened 10 Dec for the two-seed average: R10.
 
 **R5. The species prior stays at full strength at decision time (9 Dec).**
 - Weakening it moved species-balanced top-1 by under 1 point and not reliably (experiments/cheap_reads).
@@ -190,6 +191,37 @@ and the same sign in a second population or seed (9 Dec).**
   need its controls trained again.
 - Reopen if: a new control pair is trained anyway, so that a change to the arithmetic lands on both sides; or the
   loader becomes a measurable share of a step.
+
+**R10. The data question is also read two-seed average against two-seed average; the average can become the naming
+model (10 Dec).**
+- Chosen: E5's matched-seed rule alone decides the data change. Beside it, the plain mean of the two expanded
+  networks' species probabilities (N1 and N1b) is compared with the plain mean of the two controls' (species_s0 and
+  C1): fold-1 val, the scorers' paired recordist bootstrap, all val and without Poveda, and the iNaturalist dev set
+  and its lossless files where saved predictions allow (`model.ensemble_pair`, experiments/ensembles). Probabilities
+  are averaged, as the scorer ranks one network; weights are not.
+- What it answers: whether a gain from the data is still there once both sides are averaged. A single network of the
+  expanded set compared with a two-seed average of the old set would credit the data with what averaging gives, and
+  the other way round.
+- The two-seed average of the condition E5 selects becomes the naming model of record if it beats its seed-0 member by
+  2.0 points or more in species-balanced top-1 with a range excluding zero, the same sign without Poveda, and a
+  positive difference against its seed-1 member too. Otherwise the seed-0 network stays (R4).
+- Given up: twice the inference for the model of record; and this contrast has one pair of averages, so E3's "both
+  seed pairs" cannot be asked of it.
+- Fixed when: the members, the method and the bar were written before N1's final pass and before N1b started. The
+  control average had been read informally by then (72.3 pooled, 64.4 species-balanced, 72.4 recordist-balanced), so
+  for the old data the bar was set with that figure known.
+- Both sets are development evidence. The iNaturalist dev set enters E5, so a number on it is not a clean test; the
+  locked sets stay the only test (E1).
+- Reopen if: a third seed of either condition exists; or one network with averaged weights is tested.
+
+**R11. Training stays on this machine (10 Dec).**
+- Chosen: every run of this phase trains on the local GPU, one at a time. No cloud or university cluster is set up.
+- Given up: several seeds or recipes at once, and backbones larger than N3's.
+- Why: E3 and E5 pair a run with a control trained on the same device and arithmetic (R9). A move changes the
+  arithmetic, so species_s0, C1, T0 and v3_s0 would be trained again there before any comparison could be read. The
+  open questions are about data, read with a handful of runs, not about scale; and the caches fit on local disk.
+- Reopen if: a plan calls for more than a few seeds per condition or a larger backbone, so that controls would be
+  retrained anyway; or local disk cannot hold the caches a run reads.
 
 ## Data
 
@@ -701,6 +733,8 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
 ```
 - The new `decoded.csv` carries the SHA-256 of each decoded signal, to be compared with the one moved aside.
 - Reopen if: a model or a check needs a representation the caches do not hold (D1).
+- Held for now (10 Dec): the iNaturalist and xeno-canto shards stay until the naming decision is recorded and the
+  final xeno-canto cache is built, so that a cache defect found before then does not cost a second download.
 
 **D35. A frozen rerun never stops on a late file: the match threshold is pinned and a late file that brings evidence is
 removed (9 Dec).**
