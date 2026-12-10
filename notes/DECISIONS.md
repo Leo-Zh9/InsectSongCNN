@@ -814,9 +814,16 @@ hand list (10 Dec).**
   the 13 recordists with five or more recordings change by +0.024, and the control's final pass is the lowest of six
   same-seed runs on those 28): changing a rule after the result is seen is what the rule exists to prevent, and the
   most the labels could add is small next to the naming work the GPU is needed for.
-- Reopen if: a recipe is tried that reads temperature without passing through the species posterior; or the museum
-  labels are used with a source-specific offset or at reduced weight. Either is a new experiment under E3, not a rerun
-  of TB.
+  Known since (experiments/expand_data/README.md): the loss is a flatter read outside 21 to 30 °C (slope on truth
+  0.415 to 0.284; four other seed-1 runs without museum data 0.388 to 0.431), and T0's read does not follow the museum
+  labels (within-species slope +0.053, +0.239 on val). One seed; the size rests on 28 one-recording recordists, the
+  direction does not.
+- Reopen if: one of these is run, each a new experiment under E3 and not a rerun of TB, none of them planned: the
+  museum draws matched to fold-1 train's share per temperature band (56% between 21 and 30 °C against the museum's
+  74%), or given a per-source offset or a reduced weight; a control with the 50 tier D labels left out, 1,860 batches
+  a pass and no museum data, which separates the tapes from the other two changes; the seed-0 pair (TB0 against
+  v3_s0), which E5 as written does not allow; or a recipe that reads temperature without passing through the species
+  posterior.
 
 ## Documentation
 

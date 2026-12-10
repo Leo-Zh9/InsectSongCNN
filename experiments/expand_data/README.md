@@ -58,33 +58,96 @@ Outcome per network (rules in `PLAN.md` "Rules, fixed now" and DECISIONS E5):
 | Naming | pending | pending |
 | Temperature | rejected | TB minus T0, recordist-balanced error +0.436 °C, range wholly on the worse side (E5, first pair alone) |
 
-What the temperature difference rests on (descriptions from the saved final-pass predictions, no ranges):
+What the temperature difference rests on (descriptions from the saved val predictions and from forward passes of the
+two runs' final weights, nothing fitted; a range in brackets is a recordist or species bootstrap):
 
 - **A few recordings.** 28 of the 59 val recordists have one recording. Those 28 carry +0.389 of the +0.436; the 44
   recordists with three or fewer recordings (65 recordings) carry +0.398. The five largest contributors (7 recordings)
   carry +0.262, and without them the difference is +0.191. The 13 recordists with five or more recordings (721
   recordings) change by +0.024 on average. Without Poveda the difference is +0.443, the same sign.
-- **The control's final pass is a low one.** On the 28 one-recording recordists T0 has the lowest error of the six
-  seed-1 temperature runs (2.952 °C; the others 3.111 to 3.521, TB 3.773). Four other recipes at the same seed, none
-  with museum data, read +0.007 to +0.214 against T0 on the main measure. TB is still above all of them (3.700 against
-  3.264 to 3.478).
-- **It appears in the last stage.** The two runs are level after the second stage (3.400 and 3.407). Over the ten
-  passes of the last stage T0 stays between 3.21 and 3.38 and TB climbs to 3.700. Pooled, TB is below T0 at 15 of the
-  18 passes.
-- **It sits where TB names the species wrong.** Recordings TB names wrong carry +0.332 of the +0.436. Recordings whose
-  top species differs between the two networks (310) go from 4.088 to 4.262 °C pooled; the other 484 do not change
-  (3.340 to 3.345). This fits the read with the true species given, where TB is not worse.
+- **By true temperature.** The loss is outside 21 to 30 °C. Recordings there carry +0.360 of the +0.436 (+0.109 to
+  +0.661), recordings inside +0.076 (-0.105 to +0.255). Without the one-recording recordists the pooled change is
+  +0.283 outside (284 recordings) and -0.097 inside (482).
+
+  | True °C | Val recordings | Recordists | Pooled | Recordist-balanced in the band | Part of +0.436 |
+  |---|---|---|---|---|---|
+  | under 15 | 20 | 6 | +0.297 | +0.888 | +0.022 |
+  | 15 to 21 | 167 | 22 | +0.354 | +0.881 | +0.177 |
+  | 21 to 30 | 497 | 42 | -0.083 | +0.088 | +0.076 |
+  | 30 and over | 110 | 14 | +0.295 | +0.823 | +0.161 |
+
+- **A flatter read.** The slope of prediction on truth, each recording weighted by one over its recordist's count,
+  falls from 0.415 (T0) to 0.284 (TB): -0.132 (-0.239 to -0.056). The four other seed-1 temperature runs without
+  museum data have 0.388 to 0.431. Where truth is under 21 °C TB predicts 1.20 °C higher than T0 (recordist-balanced),
+  where it is 30 or more, 0.93 lower. Pooled, where Poveda is 56% of the rows, the slope barely moves (0.301 to 0.283);
+  over the recordists with two or more recordings it goes from 0.278 to 0.212.
+- **The control is low inside the band, not outside it.** On the 28 one-recording recordists T0 has the lowest error
+  of the six seed-1 temperature runs (2.952 °C; the others 3.111 to 3.521, TB 3.773), and inside 21 to 30 °C it is the
+  lowest of the five without museum data (2.397 against 2.453 to 2.670, same weighting; TB 2.525). Outside the band,
+  where the difference is, T0 is in the middle of those five (4.522; they span 4.459 to 4.650) and TB is 5.403. Four
+  other recipes at the same seed read +0.007 to +0.214 against T0 on the main measure; TB is above all of them (3.700
+  against 3.264 to 3.478).
+- **It is there from the first temperature pass.** The two runs are level after the second stage (3.400 and 3.407),
+  but that was a trade between inside and outside the band: at that pass TB is 0.48 °C worse outside 21 to 30 °C and
+  0.32 better inside. TB's slope is below T0's, and its error outside the band above T0's, at every pass from the
+  first one that trains temperature. In the last stage TB's error outside stays at 5.05 to 5.40 while T0's settles
+  near 4.5, and TB's error inside rises from 2.16 to 2.53, which takes it to 3.700. Pooled, TB is below T0 at 15 of
+  the 18 passes.
+- **It sits where TB names the species wrong, half in the posterior and half in the readings.** Recordings TB names
+  wrong carry +0.332 of the +0.436. Recordings whose top species differs between the two networks (310) go from 4.088
+  to 4.262 °C pooled; the other 484 do not change (3.340 to 3.345). With the true species given TB is not worse
+  (-0.144), and the posterior-mean base alone does not differ (-0.015). What degrades is the adjustment from the
+  readings when it is mixed through the network's own posterior: its correlation with the correction needed is 0.406
+  in T0 and 0.227 in TB (0.406 and 0.411 with the true species). Swapping the recording-level posteriors: T0's
+  readings score 3.276 with T0's posterior and 3.494 with TB's; TB's readings 3.465 and 3.713. So TB's posterior costs
+  0.22 to 0.25 °C and TB's readings 0.19 to 0.22, about half each.
 - **Where the labels are.** 74% of the museum labels lie between 21 and 30 °C (56% of fold-1 train, 63% of val), and
-  two recordist units hold 763 of the 767. On val TB is better from 21 to 30 °C and worse below 21 and at 30 and
-  above. Predictions did not move toward the museum means of a species (correlation -0.10 over 60 species).
+  two recordist units hold 763 of the 767. That moves the band's share of temperature draws only from 55.6% to 57.3%.
+  Predictions did not move toward the museum means of a species (correlation -0.10 over 60 species).
+- **Exposure of the original recordings did not fall.** Stages 2 and 3 draw a recording uniformly and a pass grows
+  with the windows, so the original recordings get 13,507 draws a pass in TB against 13,352 in T0 (+1.2%; 1.790
+  against 1.758 per recording). Museum recordings take 9.2% of the temperature draws, 12.0% of those between 21 and
+  30 °C, and a median 12.8% of a museum species' draws.
+- **The inputs are not unlike val.** The museum files are not band-limited inside the 0 to 22 kHz the spectrogram
+  holds. They are 44.1 kHz (99.9%; 15% of train, 71% of val), so the bands above 22 kHz are empty, and their noise
+  floor is 10 dB above train's (-80.6 dB re full scale against -90.9; val -78.0). Over 45 simple statistics of the
+  cached inputs the mean standardised difference is 0.29 museum to val, 0.41 museum to train, 0.35 train to val. The
+  change on val does not follow how museum-like a recording is (correlation -0.005).
+- **Not the species.** 106 species, 49% Acrididae (17% of train); 60 are val species. Val species that received
+  museum recordings change by +0.023 pooled (512 recordings) and +0.454 recordist-balanced, the others by +0.158 and
+  +0.005 (282). The recordist-balanced gap is the one-recording recordists again: 25 of the 28 are on museum species
+  (+0.822) and the other 3 change as much (+0.807). The change does not grow with the museum recordings a species
+  received (correlation -0.034).
+- **How the 767 were recorded.** Reel tape, all before 2000, a thermometer read at the start and the end (equal in
+  689, whole degrees in 737); where the thermometer was is stated in 3 rows. 435 (57%) were in a cage or container:
+  223 lamp-lit, 161 in room light or dark, 43 in sun or breeze. 391 (51%) were indoors, 299 (39%) were free insects in
+  sun or breeze, 34 cannot be placed. Fold-1 train has captive, laboratory or lamp wording in 588 of 7,594 remarks
+  (7.7%, a lower bound) and 20% of it predates 2000; val has such wording in 12 of 794 and nothing before 2000.
 - **Lamp-lit recordings.** Val species that gained lamp-lit tapes (36 species, 265 recordings) change by +0.241 at
   species level, species that gained only other tapes (24, 247) by -0.083, species that gained none (31, 282) by
   -0.043. The lamp group's excess rests on two species with two val recordings each (+0.061 without them), and TB does
   not read lamp species lower, as it would if a lamp had warmed the insect above the thermometer.
+- **TB fitted the museum labels; the control's read does not follow them.** TB's error on the 767 is 1.02 °C (0.74 on
+  400 original train recordings; the species base alone gives 3.46). T0 never saw them. It names them as well as val
+  (top-1 0.567 against 0.545), but its temperature read is no better than the species base (3.57 with the true
+  species given, base 3.44), and its within-species slope on their labels is +0.053 (-0.015 to +0.134) against +0.239
+  (+0.140 to +0.329) on val and +0.285 on the val recordings at 44.1 or 48 kHz. It is flat indoors (+0.079) and in the
+  field (-0.095), and the labels spread as widely within a species as val's (3.26 °C both).
+- **A hand-measured pulse rate cannot say why.** The pulse rate of `model/song_features.py` (autocorrelation peak in
+  the species' band) is as repeatable on the tapes as on the original recordings: the two halves of a recording agree
+  at correlation 0.68 against 0.73, median gap 2.6% against 1.9%. Over the 26 species with 8 or more museum and 15 or
+  more original train recordings its within-species slope on the label is +0.31% per °C on the originals (-0.68 to
+  +1.19), -0.02 on the museum recordings (-0.41 to +0.44), +0.40 indoors (-0.74 to +1.33) and -0.38 in the field
+  (-1.10 to +0.24). At a given label the museum rate sits +0.45% from the originals' relation (-3.78 to +3.84) with
+  the same scatter (19.9% against 19.4%), so there is no offset in rate and no extra noise. But the measure is too weak
+  a thermometer to go further (within-species correlation with the label +0.07 on the originals): at the 0.70% per °C
+  it shows over all of train that range is 5 °C either way, and the museum slope cannot be told from the originals'.
 - **What cannot be told apart.** TB differs from T0 in three things at once: the 767 tapes, the 50 tier D labels left
-  out, and passes 11% longer. And no read on saved predictions separates "the control was low on a few one-recording
-  recordists" from "the tapes hurt the read through the posterior". The seed-0 pair would, and the rule fixed before
-  the run says not to train it.
+  out (their base moves carry at most +0.037), and passes 11% longer. Every run compared here is seed 1. The size of
+  the difference rests on the 28 one-recording recordists (their mean change of +0.82 has a standard error near 0.29);
+  its direction is also seen without them. Whether the labels disagree with the song because of how the temperature
+  was taken or because the reading does not transfer to tape is open. The seed-0 pair would settle the seed, and the
+  rule fixed before the run says not to train it.
 
 Descriptions to add with the results: the per-species change on fold-1 val against what each source added; N1's
 saved logits scored with species_s0's prior; lossy minus lossless on the dev set; TB minus T0 on val species that
