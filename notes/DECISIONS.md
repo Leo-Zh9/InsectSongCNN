@@ -530,6 +530,17 @@ weight is tested, not assumed (9 Dec).**
     passes: nothing is built, and the line reopens when the kept pool holds 2,100 windows from 70 or more recordists
     (noise in a quarter of a pass at 14 draws a window), which needs noise from outside the training sources and an
     entry of its own. Neither passes: nothing is built, and noise is recorded as not the lever at this level.
+- 10 Dec, as read (experiments/next_runs/noise_probe.json; model/noise_probe.py, data/noise_pool.py): the stationary
+  kind passes in both networks. The loud third falls from 87.2 to 70.1 (xd_N1) and 68.9 (xd_N1b), against marks of 83.7
+  and 81.2. The pool keeps 239 windows (15.8% cut by prominence). The stored-window kind is not built: 5 of the 83
+  iNaturalist pool windows carry a song level at or above the 19.44 dB target, so no gain brings a recording that
+  draws one of them to the target, and the rule's uniform draws and its target conflict.
+- A control beside the verdict: the same noise 10 dB lower leaves song at 25.8 dB, the middle third's median, and
+  top-1 at 77.5 and 77.6 against 87.1 and 88.6 for real middle-third recordings. Both networks are fragile to this
+  synthetic noise at any level, so the probe does not show that the noise reproduces what makes faint recordings hard.
+  The arm's dev read under R14 is the test of that. In the probe the envelope channels carry a constant offset, not
+  fluctuating noise; envelope-only noise moves top-1 by 1 to 2 points, so the verdict rests on the spectrogram
+  channels, and the training code gives the envelope fluctuating noise.
 
 **D10. iNaturalist is capped at 200 files per species (9 Dec).**
 - Chosen: at most 200 files with a song window per species, taken in a seeded order of observer rounds (one file per
