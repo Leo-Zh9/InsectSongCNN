@@ -165,6 +165,11 @@ and the same sign in a second population or seed (9 Dec).**
 - Why: the three are one change (more recordings and recordists of the same species), single-source runs would be three
   runs per seed in place of one, and the decision is the same for all three.
 - Reopen if: the bundle is rejected and the per-species read points at one source.
+- As built (10 Dec): the caches N1 and N1b read hold 4,454 iNaturalist recordings from 1,382 recordist units (1,406
+  accounts), 981 BioAcoustica recordings from 17 units and 1,634 xeno-canto recordings from 41 units: 7,069 added
+  recordings beside the 10,507 of the controls. The xeno-canto part comes from the frozen rerun, which saw 1,690 of
+  the 2,035 rows and selected 1,652 (D31, D35); 1,634 of those have a song window. The figures above were estimates
+  made on the listings.
 
 **R8. Not run in this phase: hierarchical draws, temperature-balanced draws, the ultrasound rate-mix change (9 Dec).**
 - Hierarchical draws (species, then recordist): the arithmetic behind them was done on 60 recordists and the expanded
@@ -438,6 +443,12 @@ are reported (9 Dec).**
   people.
 - Reopen if: a Fer Willemse file fingerprint-matches a held recording; or the rows with no person gain a recordist in
   the source's metadata.
+- As built (10 Dec): the screen's rule hits 323 candidate rows, 279 of them on a class species, and 179 are counted
+  under it as the first rule. Of the 110 Fer Willemse rows, 109 are selected (1 is removed as a copy of a training
+  recording) and 106 are in the cache (3 have no usable window). Of the 187 class-species rows that carry Ingrisch's
+  name, 118 are selected and 116 are in the cache (2 have no song window); 55 are removed as copies of training
+  recordings and 14 by other rules (10 short, 1 not on disk, 1 each by the name, same-bytes and fingerprint rules). The
+  counts above (243 and 186) were made on the listing.
 
 **D15. Files with a native rate under 44.1 kHz and files under 4.9 s are left out (9 Dec).**
 - Chosen: the rule already used for ECO, applied to every new source before preparation.
@@ -505,6 +516,10 @@ weight (9 Dec).**
   recordings (data/select_xc_subset.py).
 - Reopen if: the altered files are converted back to real time and frequency; or the flag is shown to catch mostly plain
   recordings.
+- Scope of the counts (10 Dec): 136 is every listed iNaturalist row with the flag, which is also the count over all
+  sources, since no other source sets it. 134 of them are downloaded files; the other 2 are rows of held recordists
+  that were listed and not downloaded. 91 fall to this rule first, 33 to the low-rate rule and 12 to the short rule
+  (D15).
 
 **D20. Museum tapes train from a 60 s span chosen to avoid speech, and flagged windows are dropped; the iNaturalist drop
 list is not applied (9 Dec).**

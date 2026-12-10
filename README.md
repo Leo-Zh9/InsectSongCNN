@@ -110,6 +110,38 @@ Western Europe. Zenodo. https://doi.org/10.5281/zenodo.18636037
 ECOSoundSet is licensed CC BY-NC 4.0. It is used here for non-commercial research only,
 and its recordings are not redistributed in this repository.
 
+The current naming network (`experiments/expand_data/`) also trained on recordings from three
+added sources, and was scored on a held-out part of the first:
+
+- **iNaturalist**: 4,454 training and 452 held-out recordings from research-grade sound
+  observations, listed through the GBIF copy of iNaturalist and fetched from iNaturalist itself:
+
+  iNaturalist contributors, iNaturalist (2026). iNaturalist Research-grade Observations.
+  iNaturalist.org. Occurrence dataset https://doi.org/10.15468/ab3s5x accessed via GBIF.org on
+  2026-12-09.
+
+- **BioAcoustica** (https://bio.acousti.ca): 981 recordings, most of them tapes of the Natural
+  History Museum, London, listed from the tables of `github.com/BioAcoustica/audioblast_ingest` and
+  fetched from `files.audioblast.org`.
+- **xeno-canto**: 1,634 further recordings of the dataset cited above, rows that were in no part
+  of the split.
+
+Only files under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA were taken from these three sources;
+files with a no-derivatives licence or none were left out (`notes/DECISIONS.md` D5). The mix of
+the recordings used is: iNaturalist CC BY-NC 3,734, CC BY 1,000, CC0 122, CC BY-SA 40,
+CC BY-NC-SA 10; BioAcoustica CC BY 797, CC BY-SA 184; xeno-canto CC BY-NC-SA 862, CC BY-SA 767,
+CC0 5. Every CC BY-family licence among them is version 4.0.
+
+`experiments/expand_data/attribution.csv` lists each of these 7,521 recordings with its licence,
+the credit its source publishes for it and the page of the recording or observation
+(`data/make_attribution.py` rebuilds it). The original xeno-canto recordings are credited per
+recording in `data/records.csv` (recordist and licence), and ECOSoundSet through the citation
+above, so they are not repeated in that file. None of the added recordings is redistributed in
+this repository.
+
+Because part of the audio is licensed CC BY-NC or CC BY-NC-SA, the data and the networks trained
+on it are for non-commercial use only.
+
 ## Data processing
 
 `data/prepare_data.py` streams the first 60 s of each WAV recording once and keeps no

@@ -14,7 +14,14 @@ Plan: `PLAN.md`. Fingerprint: `FINGERPRINT.md`, `fingerprint_gate.json`. Speech 
 
 Code: `data/fetch_inat.py`, `data/fetch_bioacoustica.py`, `data/select_xc_subset.py`, `data/prepare_ext.py`,
 `data/speech_flag.py`, `data/fingerprint.py`, `data/fingerprint_gate.py`, `data/build_expansion.py`,
-`model/cache_ext.py`, `model/score_dev.py`, and the tests of the same names under `tests/`.
+`data/make_attribution.py`, `model/cache_ext.py`, `model/score_dev.py`, and the tests of the same names under
+`tests/`.
+
+Attribution: `attribution.csv` has one row per added recording that is in a cache (7,521: every recording N1 and
+N1b trained on from the three sources, and the dev recordings), with its licence, the credit its source publishes
+for it, the page of the recording or observation and its part (D5, P2). `data/make_attribution.py` rebuilds it
+from the caches and the fetched metadata. The original xeno-canto recordings are credited per recording in
+`data/records.csv` and ECOSoundSet through its citation in the root `README.md`; they are not repeated in it.
 
 Not in the repository (DECISIONS P2): `selection.csv`, `removed.csv`, `leak_report.json` and `frozen/`. They tie
 online accounts to people. Every count below that is not from a tracked file comes from `leak_report.json` as
@@ -246,7 +253,7 @@ Counts per source at each stage. A removed file is counted once, under the first
 | Recordist units, train / dev | 2,713 / 451 | 18 / 0 | 24 / 0 |
 | Units that are existing training recordists | 9 | 2 | 8 |
 | Lossless among the selected, train / dev | 1,511 / 280 | 1,023 / 0 | 927 / 0 |
-| Used in the cache, train | 4,454 recordings, 14,368 windows | 981 recordings, 7,695 windows | built from the frozen rerun (see Caveats) |
+| Used in the cache, train | 4,454 recordings, 14,368 windows | 981 recordings, 7,695 windows | 1,634 recordings, 11,533 windows, from the frozen rerun and not from this column's screen (see below) |
 | Used in the cache, dev | 452 recordings, 1,440 windows | | |
 
 What "not usable" holds:
@@ -260,6 +267,11 @@ What "not usable" holds:
 | Licence outside D5 | 19 | 73 | |
 | Species outside the 203 classes (fetched for its thermometer reading) | | 424 | |
 | File not on disk (for xeno-canto: shards not complete) | 3 | 87 | 1,085 |
+
+The altered-audio flag is set on iNaturalist rows only. It is on 136 of the 14,796 candidate rows: 134 downloaded
+files and 2 rows of held recordists that were listed and not downloaded. 91 are counted above because this rule is
+the first that hits them (the 2 rows that were not downloaded among them); the other 45 fall first to the low-rate
+rule (33) or the short rule (12).
 
 From selected to used:
 
@@ -277,15 +289,19 @@ From selected to used:
 - **BioAcoustica thermometer labels**: 767 of the 981 tapes carry a label, on 106 species, 11 to 37 °C, all
   lossless, from 6 units new to temperature training. Two of those units hold 763 of the 767 (660 and 103). 235
   are lamp-lit, 339 in sun and 419 caged (D17, D32).
-- **xeno-canto subset**: 927 of the 950 rows on disk are selected. The other 1,085 rows are screened by a rerun
-  with the first selection frozen (D31) before the cache is built, and the counts of this column are replaced
-  then.
+- **xeno-canto subset**: 927 of the 950 rows on disk are selected at the first screen. The counts of this column
+  are those of that screen and were not replaced afterwards. The cache was built from a rerun with the first
+  selection frozen (D31, D35), which saw 1,690 of the 2,035 rows: it kept the 927, added 725 and removed 15 more
+  (38 with the 23 of the first screen); 345 rows were not on disk. Of the 1,652 selected rows, 1,634 have a song
+  window and are in the cache (11,533 windows, 133 species, 41 recordist units, all lossless); 18 have none.
 
 Species: the iNaturalist train part and the BioAcoustica cache together cover 159 of the 203 classes; with the
-927 selected xeno-canto rows, 180.
+xeno-canto cache, 180.
 
-Licences of the recordings used: iNaturalist CC BY-NC 3,734, CC BY 1,000, CC0 122, CC BY-SA 40, CC BY-NC-SA 10;
-BioAcoustica CC BY 797, CC BY-SA 184; selected xeno-canto rows CC BY-SA 785, CC BY-NC-SA 142.
+Licences of the recordings in the caches (`attribution.csv`): iNaturalist, train and dev together, CC BY-NC 3,734,
+CC BY 1,000, CC0 122, CC BY-SA 40, CC BY-NC-SA 10 (train 3,349, 953, 110, 36 and 6; dev 385, 47, 12, 4 and 4);
+BioAcoustica CC BY 797, CC BY-SA 184; xeno-canto CC BY-NC-SA 862, CC BY-SA 767, CC0 5. Every licence of the BY
+family is version 4.0. Part of the audio is non-commercial, so the networks trained on it are too (D5).
 
 ## How leakage is controlled
 
@@ -384,8 +400,9 @@ The screen stops unless each of these counts is 0 on the written selection. All 
 - **Held recordings without coordinates.** 602 of the 625 ECO-test recordings, 87 test and 16 val recordings have
   none. The same-outing rule falls back to the country for them, which removes 30 accounts with 1,610 files on a
   country match alone (D22). 7 test and 56 ECO-test recordings have no date.
-- **The xeno-canto subset is partly screened.** 1,085 of its 2,035 rows were not on disk. They pass the same
-  rules in the frozen rerun, where the 2% ceiling is not computed for a source that is incomplete.
+- **The xeno-canto subset is partly screened.** 1,085 of its 2,035 rows were not on disk at the first screen. 740
+  of them were screened by the same rules in the frozen rerun, where the 2% ceiling is not computed for a source
+  that is incomplete. The other 345 were not on disk then either and are in no cache.
 - **Late files.** A rerun under `--freeze` adds late xeno-canto files as training rows and never changes a frozen
   row. If a late file shows that a frozen training account is a held recordist, the late files are removed and the
   account is named in the report, but its frozen rows still train until someone acts on the report (D35).
@@ -456,7 +473,7 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 | Run | Network | What it adds | Seed | Compared with | Status |
 |---|---|---|---|---|---|
 | C1 | naming | nothing: species_s0's recipe (fold-1 train plus ECO-train) | 1 | species_s0, as the seed gap | done: 69.9 pooled, 60.4 species-balanced, 72.0 recordist-balanced top-1, 86.0 top-5 on fold-1 val |
-| N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,695 windows) and the xeno-canto subset cache (built from the frozen rerun) | 0 | species_s0 | done: 73.2 pooled, 63.6 species-balanced, 78.8 recordist-balanced top-1, 87.9 top-5 on fold-1 val; the naming network of record (D40) |
+| N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,695 windows) and the xeno-canto subset cache (1,634 recordings, 11,533 windows, built from the frozen rerun) | 0 | species_s0 | done: 73.2 pooled, 63.6 species-balanced, 78.8 recordist-balanced top-1, 87.9 top-5 on fold-1 val; the naming network of record (D40) |
 | N1b | naming | as N1 | 1 | C1 | done: 73.6 pooled, 64.6 species-balanced, 74.8 recordist-balanced top-1, 88.3 top-5 on fold-1 val |
 | TB | temperature | the 767 BioAcoustica recordings with a thermometer label (the other 214 of the cache are left out); the 50 tier D labels excluded | 1 | T0 | done: rejected (3.700 against 3.264 °C recordist-balanced) |
 | TB0 | temperature | as TB | 0 | v3_s0 | not run: TB was rejected on the first pair |
@@ -469,7 +486,10 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 
 ## Caveats
 
-- Every count on this page for the xeno-canto subset is from a screen that saw 950 of its 2,035 rows.
+- Every count on this page for the xeno-canto subset is from the first screen, which saw 950 of its 2,035 rows.
+  The exceptions are named where they stand: the cache counts (1,634 recordings, 11,533 windows), the licence
+  line, the species total of 180 and the next point, which come from the frozen rerun and the cache built from
+  it.
 - The xeno-canto cache the naming runs read was built from a frozen rerun that saw 1,690 of the 2,035 rows: 1,652
   selected, 1,634 with a song window (11,533 windows, 133 species, 41 recordist units). Two units hold 1,448 of the
   1,634 recordings, so this part adds recordings and species counts more than recordist variety. The 345 rows not on
@@ -596,10 +616,16 @@ uv run --offline python -m model.score_dev species_s0=RUN_FOLDER n1=RUN_FOLDER c
     --out experiments/expand_data/dev_scores.json
 ```
 
+The attribution list (reads the three caches and the fetched metadata, never the selection):
+
+```
+uv run --offline python -I data/make_attribution.py
+```
+
 Tests:
 
 ```
 uv run --offline --with pytest pytest tests/test_fingerprint.py tests/test_build_expansion.py \
     tests/test_cache_ext.py tests/test_prepare_ext.py tests/test_speech_flag.py tests/test_select_xc_subset.py \
-    tests/test_fetch_sources.py tests/test_golden_batches.py
+    tests/test_fetch_sources.py tests/test_golden_batches.py tests/test_make_attribution.py
 ```
