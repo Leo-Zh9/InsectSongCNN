@@ -1,7 +1,10 @@
 """Checks model/cache_ext.py on small synthetic shards: the extra-cache contract (window shapes, one records
 row per recording, part agreement, dev rows only in the cache named inat), the cap and the dev limit applied
-in priority order after the song filter, the window drop list applied before both, the temperature switch,
-the refusals, and that the same inputs give the same files.
+in priority order after the song filter, the window drop list applied before both (flagged windows out of
+the cache and out of the backgrounds, and the song rule re-applied against the unflagged background), the
+temperature switch and its checks, the refusals (a recording listed twice in clips.csv, drop rows that match
+no stored window), a tape with a span that does not start at 0 followed from the flag rows to the cached
+windows, every cached row against a recompute, and that the same inputs give the same files.
 
     uv run --offline --with pytest pytest tests/test_cache_ext.py
 """
@@ -15,6 +18,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "data"))
+import speech_flag as sf  # noqa: E402
 from model import cache_ext as ce  # noqa: E402
 from model import cache_v3 as cv  # noqa: E402
 
@@ -45,7 +50,7 @@ SELECTED = [
     ("IN10", "dev", 1, "Cc cc", "u8", 1, ""),
     ("IN21", "dev", 2, "Cc cc", "u9", 1, ""),
 ]
-COLUMNS = ce.SELECTION_COLUMNS + ["temp_mean_c", "notes"]
+COLUMNS = ce.SELECTION_COLUMNS + ["temp_mean_c", "temp_parsed", "notes"]
 
 
 def write_shards(folder, recs=RECS, failed=FAILED, f=F, t=T, length=L, seed=0):
@@ -86,10 +91,11 @@ def write_selection(path, selected=SELECTED, source="inaturalist", more=()):
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS)
         w.writeheader()
-        for k, part, priority, species, unit, lossless, temp in selected:
+        for k, part, priority, species, unit, lossless, temp, *parsed in selected:
             w.writerow({"recording_id": k, "source": source, "part": part, "priority": priority,
                         "species": species, "unit": unit, "licence": "cc-by", "lossless": lossless,
-                        "temp_mean_c": temp, "notes": "x"})
+                        "temp_mean_c": temp, "temp_parsed": parsed[0] if parsed else ("1" if temp else ""),
+                        "notes": "x"})
         for row in more:
             w.writerow(row)
     return path
@@ -105,7 +111,7 @@ def world(tmp_path_factory):
     root = tmp_path_factory.mktemp("ext")
     (root / "v3_meta.json").write_text(json.dumps({"norm": V3_NORM}))
     other = {"recording_id": "BA1", "source": "bioacoustica", "part": "train", "priority": 1, "species": "Aa aa",
-             "unit": "r", "licence": "cc-by", "lossless": 1, "temp_mean_c": "", "notes": ""}
+             "unit": "r", "licence": "cc-by", "lossless": 1, "temp_mean_c": "", "temp_parsed": "", "notes": ""}
     return {"root": root, "shards": write_shards(root / "inat"), "v3_meta": root / "v3_meta.json",
             "selection": write_selection(root / "selection.csv", more=[other])}
 
@@ -115,7 +121,7 @@ def build(world, out, name="inat", **kw):
                 species=SPECIES, v3_meta=world["v3_meta"], workers=2, n_check=5, norm_n=5, quiet=True)
     args.update(kw)
     selection = args.pop("selection", world["selection"])
-    return ce.build(name, world["shards"], selection, out, **args)
+    return ce.build(name, args.pop("shards", world["shards"]), selection, out, **args)
 
 
 @pytest.fixture(scope="module")
@@ -182,7 +188,11 @@ def test_drop_list_removes_windows_before_the_cap_and_the_limit(cache, world):
         ("IN05", 35, 1),           # no such window of a prepared recording
         ("ZZ99", 0, 1)])           # a recording that is not in clips.csv
     out = world["root"] / "inat_drop"
-    res = build(world, out, drop_windows=drops)
+    with pytest.raises(SystemExit, match="1 rows of .* none of its stored windows"):
+        build(world, out, drop_windows=drops)
+    assert not (out / "index.csv").exists()
+    res = build(world, out, drop_windows=drops, allow_unmatched_drops=True)
+    assert json.loads((out / "meta.json").read_text())["options"]["allow_unmatched_drops"] is True
     used = {r["recording_id"]: r for r in read(out / "used.csv")}
     assert {k: r["reason"] for k, r in used.items()} == {
         "IN02": ce.NO_SONG, "IN20": ce.FAILED, "IN04": ce.NO_USABLE, "IN01": ce.USED, "IN03": ce.USED,
@@ -197,16 +207,106 @@ def test_drop_list_removes_windows_before_the_cap_and_the_limit(cache, world):
     mine = [r for r in index if r["recording_id"] == "IN01"]
     assert [(r["shard"], r["idx"], r["n_win"]) for r in mine] == [("0", "2", "1")]
     assert not [r for r in index if r["recording_id"] in ("IN04", "IN08")]
-    # the window that stays is cached as without the list: the backgrounds still come from every stored window
+    # the window that stays has backgrounds taken over the stored windows that are not flagged (here only
+    # itself), so it is not what the cache without the list holds
     before = [r for r in read(plain / "index.csv") if r["recording_id"] == "IN01" and r["idx"] == "2"]
+    want = dict(zip(("spec.npy", "env.npy"), cv.recording_arrays(world["shards"] / "spectrograms", [(0, 2)], [(0, 2)])))
     for file in ("spec.npy", "env.npy"):
         a, b = np.load(plain / file, mmap_mode="r"), np.load(out / file, mmap_mode="r")
-        assert np.array_equal(a[int(before[0]["row"])], b[int(mine[0]["row"])])
+        assert np.array_equal(b[int(mine[0]["row"])], want[file][0])
+        assert not np.array_equal(a[int(before[0]["row"])], b[int(mine[0]["row"])])
+    # a recording without a flagged window is cached as without the list
+    for k in ("IN05", "IN03"):
+        i, j = ([int(r["row"]) for r in read(d / "index.csv") if r["recording_id"] == k] for d in (plain, out))
+        if i:
+            for file in ("spec.npy", "env.npy"):
+                assert np.array_equal(np.load(plain / file, mmap_mode="r")[i], np.load(out / file, mmap_mode="r")[j])
 
     sh = ce.read_shards(world["shards"], ce.read_drops(drops))
     assert sh["song"]["IN01"] == [(0, 2)] and sh["stored"]["IN01"] == [(0, 0), (0, 1), (0, 2)]
+    assert sh["flagged"]["IN01"] == [(0, 0), (0, 1)] and sh["background"]["IN01"] == [(0, 2)]
+    assert sh["background"]["IN05"] == sh["stored"]["IN05"] and sh["fallback"] == ["IN08"]   # IN08: one window
     assert sh["dropped"] == {"IN01": 1, "IN04": 1, "IN08": 1} and sh["unmatched"] == 1
+    assert res["flagged_windows_out_of_backgrounds"] == 2 and res["recordings_with_a_flagged_window"] == 1
+    assert res["rule_failed_windows"] == 0 and res["background_fallback_recordings"] == 0
+    # without a list the backgrounds are all stored windows, flagged or not
+    assert ce.read_shards(world["shards"])["background"] == ce.read_shards(world["shards"])["stored"]
     assert "dropped_windows" not in cache[1]                           # no list, no drop counts
+
+
+def test_background_windows_fall_back_when_every_window_is_flagged():
+    stored = [(0, 0), (0, 1), (1, 0)]
+    assert ce.background_windows(stored, [(0, 1)]) == ([(0, 0), (1, 0)], False)
+    assert ce.background_windows(stored, []) == (stored, False)
+    assert ce.background_windows(stored, stored) == (stored, True)
+    assert ce.background_windows(stored, stored + [(5, 5)]) == (stored, True)
+
+
+def test_rule_statistic_is_measured_against_the_given_background(tmp_path):
+    spectro = tmp_path / "spectrograms"
+    spectro.mkdir()
+    spec = np.full((3, F, T), -40.0, np.float16)
+    spec[1, 100] = -20.0                  # a band above 2 kHz, 20 dB up through the whole of window 1
+    spec[1, 5] = 0.0                      # 861 Hz: under the rule's band, so it does not count
+    spec[2, 100, 1000:1500] = -20.0       # the same band for a part of window 2
+    np.save(spectro / "spec_00000.npy", spec)
+    one, two, three = (0, 0), (0, 1), (0, 2)
+    # over windows 0 and 1 the band's median is half way, -30 dB
+    assert ce.rule_statistics(spectro, [one, two], [one, two]) == pytest.approx([0.0, 10.0], abs=1e-6)
+    # against window 0 alone it stands 20 dB up; against itself it does not stand out at all
+    assert ce.rule_statistics(spectro, [one], [two, three]) == pytest.approx([20.0, 20.0], abs=1e-6)
+    assert ce.rule_statistics(spectro, [two], [two]) == pytest.approx([0.0], abs=1e-6)
+    assert ce.rule_background(spec[:2])[100] == -30.0 and ce.rule_background(spec[:2]).dtype == np.float16
+    silent = np.full((1, F, T), -100.0, np.float16)
+    assert (ce.rule_background(silent) == -100.0).all()
+
+
+def test_song_rule_is_applied_again_against_the_unflagged_background(world, tmp_path):
+    """An announcement is quieter than the field recording after it, so prepare's background (all windows)
+    lets steady field noise pass the song rule. With the drop list the noise windows go."""
+    recs = {"RA": [SONG, SONG, SONG, SONG], "RB": [SONG, SONG], "RC": [SONG, SONG], "RD": [SONG], "RE": [SONG, QUIET]}
+    shards = write_shards(tmp_path / "ba", recs=recs, failed={})
+    path = shards / "spectrograms" / "spec_00000.npy"
+    rng = np.random.default_rng(1)
+    spec = rng.uniform(-41, -39, (11, F, T)).astype(np.float16)      # steady noise everywhere
+    spec[[0, 4, 6, 7]] -= 40                                         # the announcements: 40 dB quieter
+    spec[3, 60:80, 1000:1500] = -10.0                                # RA's last window holds a song
+    spec[9, 60:80, 500:900] = -10.0                                  # and so does RE's first
+    np.save(path, spec)
+    rows = [(k, "train", i, "Aa aa", f"u{i}", 1, "20") for i, k in enumerate(recs)]
+    selection = write_selection(tmp_path / "selection.csv", rows, source="bioacoustica")
+    drops = write_drops(tmp_path / "drops.csv", [
+        ("RA", 0, 1), ("RB", 0, 1),            # the announcement, then noise (and in RA one window with song)
+        ("RC", 0, 1), ("RC", 5, 1),            # every stored window flagged
+        ("RE", 5, 1)])                         # a flagged window that is not song: out of the background too
+    out = tmp_path / "v3"
+    res = build(world, out, name="bioacoustica", source="bioacoustica", selection=selection, train_cap=None,
+                dev_limit=None, shards=shards, drop_windows=drops)
+    used = {r["recording_id"]: r for r in read(out / "used.csv")}
+    assert {k: (r["reason"], r["song_windows"], r["dropped_windows"], r["detail"]) for k, r in used.items()} == {
+        "RA": (ce.USED, "1", "1", "rule_failed=2"),        # two noise windows go, the song stays
+        "RB": (ce.NO_USABLE, "0", "1", "rule_failed=1"),   # nothing but noise after the announcement
+        "RC": (ce.NO_USABLE, "0", "2", ""),
+        "RD": (ce.USED, "1", "0", ""),                     # no flagged window: prepare's result stands
+        "RE": (ce.USED, "1", "0", "")}                     # its song passes against its own window too
+    assert res["rule_failed_windows"] == 3 and res["rule_failed_recordings"] == 2
+    assert res["rule_failed_lost_every_window"] == 1 and res["background_fallback_recordings"] == 0
+    assert res["recordings"] == 3 and res["windows"] == 3
+    assert res["flagged_windows_out_of_backgrounds"] == 2 and res["recordings_with_a_flagged_window"] == 2
+    index = read(out / "index.csv")
+    assert [(r["recording_id"], r["shard"], r["idx"]) for r in index] == [("RA", "0", "3"), ("RD", "0", "8"),
+                                                                           ("RE", "0", "9")]
+    # RA's window is cached against the three windows that are not flagged
+    want = cv.recording_arrays(shards / "spectrograms", [(0, 1), (0, 2), (0, 3)], [(0, 3)])
+    for a, file in zip(want, ("spec.npy", "env.npy")):
+        assert np.array_equal(np.load(out / file, mmap_mode="r")[0], a[0])
+    sh = ce.read_shards(shards, ce.read_drops(drops))
+    assert sh["fallback"] == ["RC"] and sh["background"]["RC"] == sh["stored"]["RC"] == [(0, 6), (0, 7)]
+    assert sh["background"]["RE"] == [(0, 9)]
+    # without the list every window prepare called song is cached
+    plain = build(world, tmp_path / "plain", name="bioacoustica", source="bioacoustica", selection=selection,
+                  train_cap=None, dev_limit=None, shards=shards)
+    assert plain["recordings"] == 5 and plain["windows"] == 10
 
 
 def test_drop_list_must_be_well_formed(world, tmp_path):
@@ -215,10 +315,112 @@ def test_drop_list_must_be_well_formed(world, tmp_path):
     for row in (("IN01", 0, "yes"), ("IN01", "", 1), ("IN01", "soon", 1)):
         with pytest.raises(SystemExit, match="malformed"):
             ce.read_drops(write_drops(tmp_path / "b.csv", [row]))
-    assert ce.read_drops(write_drops(tmp_path / "c.csv", [("IN01", "2.5", 1), ("IN01", 5, 0)])) == {("IN01", 2500)}
+    drops = ce.read_drops(write_drops(tmp_path / "c.csv", [("IN01", "2.5", 1), ("IN01", 5, 0)]))
+    assert drops == {("IN01", 2500): 1, ("IN01", 5000): 0} and ce.flagged_pairs(drops) == [("IN01", 2500)]
+    with pytest.raises(SystemExit, match="listed twice"):
+        ce.read_drops(write_drops(tmp_path / "e.csv", [("IN01", 5, 1), ("IN01", "5.0", 0)]))
+    # a row with flag 0 that matches no stored window counts as unmatched too
+    sh = ce.read_shards(world["shards"], ce.read_drops(write_drops(tmp_path / "f.csv", [("IN01", 60, 0), ("ZZ", 0, 0)])))
+    assert sh["unmatched"] == 1
     # a cache built without the list is not rebuilt in place with it
     with pytest.raises(SystemExit):
         build(world, world["root"] / "inat" / "v3", drop_windows=write_drops(tmp_path / "d.csv", [("IN01", 0, 1)]))
+
+
+def test_every_cached_row_equals_the_recompute_with_several_workers(world, tmp_path):
+    # IN01's quiet window is flagged (its backgrounds change), and one of IN05's two song windows
+    drops = write_drops(tmp_path / "drops.csv", [("IN01", 5, 1), ("IN05", 5, 1), ("IN05", 0, 0)])
+    for name, kw in (("plain", {}), ("drop", {"drop_windows": drops})):
+        out = tmp_path / name
+        build(world, out, train_cap=None, dev_limit=None, workers=3, **kw)
+        sh = ce.read_shards(world["shards"], ce.read_drops(drops) if kw else None)
+        if kw:
+            sh["song"], _ = ce.recheck_song(world["shards"], sh)
+        index = read(out / "index.csv")
+        spec, env = np.load(out / "spec.npy", mmap_mode="r"), np.load(out / "env.npy", mmap_mode="r")
+        ids = list(dict.fromkeys(r["recording_id"] for r in index))
+        assert len(ids) == 8 and len(index) == (10 if not kw else 9)
+        for k in ids:
+            rows = [int(r["row"]) for r in index if r["recording_id"] == k]
+            assert [(int(r["shard"]), int(r["idx"])) for r in index if r["recording_id"] == k] == sh["song"][k]
+            want_spec, want_env = cv.recording_arrays(world["shards"] / "spectrograms", sh["background"][k], sh["song"][k])
+            assert np.array_equal(spec[rows], want_spec) and np.array_equal(env[rows], want_env), k
+    assert sh["background"]["IN01"] == [(0, 0), (0, 2)] and sh["background"]["IN05"] == sh["stored"]["IN05"][:1]
+
+
+def test_a_span_that_does_not_start_at_zero_from_the_flag_rows_to_the_cached_windows(world, tmp_path):
+    """A tape whose chosen span starts 35 s in: speech_flag writes the drop list on the clock of clips.csv
+    (from the span's start), and the cache leaves out the window that is 60 s into the tape. The same list on
+    the tape's clock is refused."""
+    rule = {"threshold": 0.1, "neighbour_threshold": 0.05}
+    voiced = {"T1": {0, 5, 10, 15, 20, 25, 30, 60}, "T2": {0}}            # tape seconds with speech
+    feats = {k: sf.with_near([{"start_s": t, "score": 0.5 if t in voiced[k] else 0.0, "loose": 0.0}
+                              for t in range(0, n * 5, 5)]) for k, n in (("T1", 20), ("T2", 3))}
+    spans = {r["recording_id"]: r for r in sf.span_rows(feats, rule, {"T1": 100.0, "T2": 15.0})}
+    assert (spans["T1"]["span_start_s"], spans["T1"]["speech_windows_span"]) == (35, 1)   # no clean 60 s
+    assert spans["T2"]["span_start_s"] == 0
+    rows = sf.flag_rows(feats, rule, {k: r["span_start_s"] for k, r in spans.items()})
+    assert [(r["start_s"], r["tape_start_s"]) for r in rows if r["flag"]] == [(25, 60), (0, 0)]
+
+    def write(name, rows):
+        with open(tmp_path / name, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=sf.FLAG_COLUMNS)
+            w.writeheader()
+            w.writerows(rows)
+        return tmp_path / name
+
+    # the shards hold what prepare cut: 12 windows of T1 from the span's start, 3 of T2
+    shards = write_shards(tmp_path / "ba", recs={"T1": [SONG] * 12, "T2": [SONG] * 3}, failed={})
+    selection = write_selection(tmp_path / "selection.csv", [("T1", "train", 1, "Aa aa", "u1", 1, "20"),
+                                                             ("T2", "train", 2, "Aa aa", "u2", 1, "")],
+                                source="bioacoustica")
+    args = dict(name="bioacoustica", source="bioacoustica", selection=selection, train_cap=None, dev_limit=None,
+                shards=shards)
+    res = build(world, tmp_path / "v3", drop_windows=write("speech_windows.csv", rows), **args)
+    index = read(tmp_path / "v3" / "index.csv")
+    assert [int(r["idx"]) for r in index if r["recording_id"] == "T1"] == [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11]
+    assert [int(r["idx"]) for r in index if r["recording_id"] == "T2"] == [13, 14]
+    assert res["dropped_windows"] == 2 and res["drop_rows_unmatched"] == 0 and res["windows"] == 13
+    want = cv.recording_arrays(shards / "spectrograms", [(0, i) for i in range(12) if i != 5], [(0, 6)])
+    assert np.array_equal(np.load(tmp_path / "v3" / "spec.npy", mmap_mode="r")[5], want[0][0])
+
+    # the same rows on the tape's clock: T1's windows 60 to 90 s are not in clips.csv
+    tape_clock = write("tape_clock.csv", [{**r, "start_s": r["tape_start_s"]} for r in rows])
+    with pytest.raises(SystemExit, match="7 rows of .*another clock"):
+        build(world, tmp_path / "wrong", drop_windows=tape_clock, **args)
+    assert not (tape_clock.parent / "wrong" / "index.csv").exists()
+    res = build(world, tmp_path / "wrong", drop_windows=tape_clock, allow_unmatched_drops=True, **args)
+    assert res["drop_rows_unmatched"] == 7 and res["windows"] == 14           # T1's speech window stays: wrong
+
+
+def test_a_recording_listed_twice_in_clips_stops(world, tmp_path):
+    def clips(change):
+        folder = tmp_path / f"c{len(list(tmp_path.iterdir()))}"
+        folder.mkdir()
+        rows = read(world["shards"] / "clips.csv")
+        rows = change(rows)
+        with open(folder / "clips.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        return folder
+
+    assert ce.read_shards(clips(lambda rows: rows))["stored"]["IN01"] == [(0, 0), (0, 1), (0, 2)]
+    first = lambda rows: [r for r in rows if r["recording_id"] == "IN01"]   # noqa: E731
+    with pytest.raises(SystemExit, match="IN01 is listed twice"):           # its rows again, after the others
+        ce.read_shards(clips(lambda rows: rows + [{**r, "shard": 9} for r in first(rows)]))
+    with pytest.raises(SystemExit, match="IN01 is listed twice"):
+        ce.read_shards(clips(lambda rows: rows + first(rows)[:1]))
+    with pytest.raises(SystemExit, match="IN01 is in the shards 0 and 9"):  # one recording, two shards
+        ce.read_shards(clips(lambda rows: [{**rows[0], "shard": 0}, {**rows[1], "shard": 9}] + rows[3:]))
+    with pytest.raises(SystemExit, match="IN01 repeats"):                   # the same start twice
+        ce.read_shards(clips(lambda rows: [rows[0], {**rows[1], "start_s": rows[0]["start_s"]}] + rows[2:]))
+    with pytest.raises(SystemExit, match="repeats"):                        # two rows for one stored window
+        ce.read_shards(clips(lambda rows: [rows[0], {**rows[1], "index": rows[0]["index"]}] + rows[2:]))
+    # the build stops on it too
+    with pytest.raises(SystemExit, match="listed twice"):
+        folder = clips(lambda rows: rows + first(rows))
+        build(world, tmp_path / "out", shards=folder)
 
 
 def test_the_cache_meets_the_contract(cache, world):
@@ -253,6 +455,12 @@ def test_the_cache_meets_the_contract(cache, world):
     meta = json.loads((out / "meta.json").read_text())
     assert meta["norm"] == V3_NORM and meta["norm_own"] != V3_NORM   # v3's standardisation, its own kept aside
     assert meta["train_recordings"] == 4 and meta["val_recordings"] == 2
+    # what the cache was built from: the source's selection rows and the options
+    rows = ce.read_selection(world["selection"], "inaturalist", "temp_mean_c")
+    assert meta["selection_sha256"] == ce._sha(ce.csv_text(list(rows[0]), rows)) and len(rows) == len(SELECTED)
+    assert meta["options"] == {"temperature_column": "temp_mean_c", "temperature_lossless_only": False,
+                               "drop_windows": None, "drop_windows_sha256": None, "allow_unmatched_drops": False}
+    assert ce.SELECTION == ROOT / "experiments" / "expand_data" / "frozen" / "selection.csv"
     assert res["recordings"] == 6 and res["dev_recordings"] == 2 and res["windows"] == n
     assert res["with_temperature"] == 3 and res["lossless"] == 3
     assert ce.check(out, "inat", SPECIES, v3_meta=world["v3_meta"])["train_windows"] == 6
@@ -350,6 +558,18 @@ def test_refusals(world):
     refused("repeated or malformed", selection=sel("unit", [("IN03", "train", 1, "Aa aa", "", 1, "")]))
     refused("priority", selection=sel("priority", [("IN03", "train", "first", "Aa aa", "u", 1, "")]))
     refused("temperature", selection=sel("temp", [("IN03", "train", 1, "Aa aa", "u", 1, "warm")]))
+    # a temperature must be marked as parsed and lie within 0 to 50
+    refused("temp_parsed is '0', not 1", selection=sel("unparsed", [("IN03", "train", 1, "Aa aa", "u", 1, "21", "0")]))
+    refused("temp_parsed is '', not 1", selection=sel("blank", [("IN03", "train", 1, "Aa aa", "u", 1, "21", "")]))
+    refused("outside", selection=sel("hot", [("IN03", "train", 1, "Aa aa", "u", 1, "50.5")]))
+    refused("outside", selection=sel("cold", [("IN03", "train", 1, "Aa aa", "u", 1, "-0.5")]))
+    refused("outside", selection=sel("lossy", [("IN03", "train", 1, "Aa aa", "u", 0, "68")]),
+            temperature_lossless_only=True)
+    edge = sel("edge", [("IN03", "train", 1, "Aa aa", "u", 1, "50"), ("IN05", "train", 1, "Bb bb", "u", 1, "0"),
+                        ("IN01", "train", 2, "Aa aa", "v", 1, "", "0")])       # no temperature: nothing to mark
+    assert [r["temperature"] for r in ce.read_selection(edge, "inaturalist", "temp_mean_c")] == ["50", "0", ""]
+    # without a temperature column nothing of this is read
+    assert len(ce.read_selection(sel("hot2", [("IN03", "train", 1, "Aa aa", "u", 1, "99", "0")]), "inaturalist")) == 1
     refused("class list", selection=sel("species", [("IN03", "train", 1, "Zz zz", "u", 1, "")]))
     refused("split file", held_ids={"IN05", "XC1"})
     refused("no row with source", source="xeno-canto")

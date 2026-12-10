@@ -86,7 +86,7 @@ Counts per source at each stage. A removed file is counted once, under the first
 | Recordist units, train / dev | 2,713 / 451 | 18 / 0 | 24 / 0 |
 | Units that are existing training recordists | 9 | 2 | 8 |
 | Lossless among the selected, train / dev | 1,511 / 280 | 1,023 / 0 | 927 / 0 |
-| Used in the cache, train | 4,454 recordings, 14,368 windows | 981 recordings, 7,760 windows | cache not built yet |
+| Used in the cache, train | 4,454 recordings, 14,368 windows | 981 recordings, 7,695 windows | cache not built yet |
 | Used in the cache, dev | 452 recordings, 1,440 windows | | |
 
 What "not usable" holds:
@@ -110,7 +110,10 @@ From selected to used:
   recordists.
 - **BioAcoustica** (no cap): 981 tapes used on 137 species from 17 units, 980 lossless; 37 selected tapes have no
   song window and 6 have no window left once the speech windows are dropped. 540 song windows of the tapes used
-  are dropped as speech (D20, `SPEECH.md`). 2 of the units, with 117 tapes, are existing training recordists.
+  are dropped as speech. A tape's backgrounds come from its windows that are not flagged, and 65 further windows,
+  in 44 tapes, are left out because they fail the song rule against that speech-free background; no tape loses
+  every window to it. The cache holds 7,695 windows (D20, `SPEECH.md`). 2 of the units, with 117 tapes, are
+  existing training recordists.
 - **BioAcoustica thermometer labels**: 767 of the 981 tapes carry a label, on 106 species, 11 to 37 °C, all
   lossless, from 6 units new to temperature training. Two of those units hold 763 of the 767 (660 and 103). 235
   are lamp-lit, 339 in sun and 419 caged (D17, D32).
@@ -279,7 +282,7 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 | Run | Network | What it adds | Seed | Compared with | Status |
 |---|---|---|---|---|---|
 | C1 | naming | nothing: species_s0's recipe (fold-1 train plus ECO-train) | 1 | species_s0, as the seed gap | done: 69.9 pooled, 60.4 species-balanced, 72.0 recordist-balanced top-1, 86.0 top-5 on fold-1 val |
-| N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,760 windows) and the xeno-canto subset cache (built from the frozen rerun) | 0 | species_s0 | pending |
+| N1 | naming | the iNaturalist train part (4,454 recordings, 14,368 windows), the BioAcoustica cache (981 recordings, 7,695 windows) and the xeno-canto subset cache (built from the frozen rerun) | 0 | species_s0 | pending |
 | N1b | naming | as N1 | 1 | C1 | pending |
 | TB | temperature | the 767 BioAcoustica recordings with a thermometer label (the other 214 of the cache are left out); the 50 tier D labels excluded | 1 | T0 | pending |
 | TB0 | temperature | as TB | 0 | v3_s0 | pending |
@@ -293,8 +296,8 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 ## Caveats
 
 - Every count on this page for the xeno-canto subset is from a screen that saw 950 of its 2,035 rows.
-- The BioAcoustica cache was built from the selection as it stood when 1,024 tapes were selected; the later
-  screen changed no BioAcoustica row.
+- The BioAcoustica cache is built from the frozen selection (1,024 tapes), with backgrounds from the windows
+  that are not flagged and the song rule applied again against them (D20).
 - The planning figures in `PLAN.md` (about 5,500 iNaturalist recordings from 1,530 observers, 940 BioAcoustica,
   about 820 thermometer recordings, a dev set with about a fifth lossless) were estimates made on the listings.
   The table above replaces them: for example 32% of the dev recordings used are lossless.
@@ -361,15 +364,18 @@ Caches (the xeno-canto cache is built after the frozen rerun):
 
 ```
 uv run --offline python -I model/cache_ext.py --name inat --source inaturalist --train-cap 200 --dev-limit 30
-uv run --offline python -I model/cache_ext.py --name bioacoustica \
+uv run --offline python -I model/cache_ext.py --name bioacoustica --source bioacoustica \
+    --selection experiments/expand_data/frozen/selection.csv \
     --drop-windows data/.cache/expand/bioacoustica/speech_windows.csv \
     --temperature-column temp_mean_c --temperature-lossless-only
 uv run --offline python -I model/cache_ext.py --name xc --source xeno-canto
 ```
 
-The cache's `temperature_c` equals the selection's `temp_mean_c` on all 767 labelled tapes. The line the
-BioAcoustica cache was built with is not kept in a log; `--temperature-lossless-only` is D17's rule and changes
-nothing here, because every labelled tape is lossless.
+The cache's `temperature_c` equals the selection's `temp_mean_c` on all 767 labelled tapes. The BioAcoustica
+cache was built with the line above; `--temperature-lossless-only` is D17's rule and changes nothing here,
+because every labelled tape is lossless. `--selection` defaults to the frozen file. A cache built from now on
+records the hash of its selection rows and its temperature and drop options in `meta.json`; the iNaturalist and
+BioAcoustica caches were built before that and do not carry those two fields.
 
 Runs. C1 as launched. The others are launched with the loader setting of R9; `TRAIN` below stands for this
 command:
