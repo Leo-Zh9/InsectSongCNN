@@ -308,6 +308,13 @@ paired recordist bootstrap, 2,000 draws (`seed_gap_naming.json`).
 ## Caveats
 
 - Every count on this page for the xeno-canto subset is from a screen that saw 950 of its 2,035 rows.
+- The xeno-canto cache the naming runs read was built from a frozen rerun that saw 1,690 of the 2,035 rows: 1,652
+  selected, 1,634 with a song window (11,533 windows, 133 species, 41 recordist units). Two units hold 1,448 of the
+  1,634 recordings, so this part adds recordings and species counts more than recordist variety. The 345 rows not on
+  disk at that rerun are in no run on this page. After the rerun every added row was scored against every held
+  fingerprint: 725 rows, none at or above the threshold (D38).
+- `selection_sha256` in a cache's `meta.json` is the hash of the selected rows of that cache's source, in the
+  builder's own nine-column form, and not the hash of the selection file.
 - The BioAcoustica cache is built from the frozen selection (1,024 tapes), with backgrounds from the windows
   that are not flagged and the song rule applied again against them (D20).
 - The planning figures in `PLAN.md` (about 5,500 iNaturalist recordings from 1,530 observers, 940 BioAcoustica,
@@ -380,7 +387,9 @@ uv run --offline python -I model/cache_ext.py --name bioacoustica --source bioac
     --selection experiments/expand_data/frozen/selection.csv \
     --drop-windows data/.cache/expand/bioacoustica/speech_windows.csv \
     --temperature-column temp_mean_c --temperature-lossless-only
-uv run --offline python -I model/cache_ext.py --name xc --source xeno-canto
+# the selection a frozen rerun wrote once the xeno-canto files were on disk (without --selection the frozen base is read)
+uv run --offline python -I model/cache_ext.py --name xc --source xeno-canto \
+    --selection experiments/expand_data/selection.csv
 ```
 
 The cache's `temperature_c` equals the selection's `temp_mean_c` on all 767 labelled tapes. The BioAcoustica
