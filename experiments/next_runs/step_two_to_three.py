@@ -70,7 +70,7 @@ def val_members(runs, final_pass):
             assert (z["species"][order] == ref["species"]).all() and (z["species_list"] == ref["species_list"]).all()
         logits = z["logits"][order].astype(np.float64)
         assert np.isfinite(logits).all(), r
-        out[r] = {"p": softmax(logits + z["log_prior"]), "seed": facts.get("seed")}
+        out[r] = {"p": softmax(logits + z["log_prior"]), "seed": facts.get("settings", {}).get("seed"), "log_prior": np.asarray(z["log_prior"], np.float64)}
     sl = ref["species_list"].tolist()
     return out, np.array([sl.index(s) for s in ref["species"].tolist()]), ref
 
@@ -134,11 +134,24 @@ def main(argv=None):
     scored = sd.scored_species(sp, units)
     si = np.array([scored.index(x) if x in scored else -1 for x in sp], int)
     w = sd.unit_draws(len(unit_names), a.boot, 0)
+    # tie each dev member to its val member: species list, log prior, and the folder score_dev read it from
+    beside = Path(a.dev_preds).with_suffix(".json")
+    folders = json.loads(beside.read_text()).get("runs") if beside.is_file() else None
+    if not folders:
+        raise SystemExit(f"no run folders in {beside}: cannot tie the dev members to the val members")
+    for r, n in zip(runs, dev_names):
+        if n not in preds["logits"]:
+            raise SystemExit(f"{n} is not a run of {a.dev_preds}")
+        if not (np.array_equal(np.asarray(preds["species_list"]), ref["species_list"])
+                and np.allclose(np.asarray(preds["log_prior"][n], np.float64), mem[r]["log_prior"], rtol=0, atol=1e-6)
+                and Path(folders.get(n, "")).name == r):
+            raise SystemExit(f"dev member {n} is not the network {r}")
     lp = np.asarray(preds["log_prior"][a.dev_prior], np.float64)
     dp = {n: softmax(np.asarray(preds["logits"][n], np.float64) + lp) for n in dev_names}
 
     def dscore(names):
-        c = correct(np.mean([dp[n] for n in names], axis=0), true)
+        p = np.mean([dp[n] for n in names], axis=0)
+        c = np.asarray(sd.correct(np.log(np.maximum(p, 1e-300)), np.zeros(p.shape[1]), true), float)
         return 100 * np.asarray(sd.measure(c, unit_i, len(unit_names), si, len(scored), w)["recordist_top1"])
     three, two, one = step(dscore, dev_names)
     res["dev"] = {"prior": a.dev_prior, "recordings": int(len(true)), "units": len(unit_names),
