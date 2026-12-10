@@ -768,6 +768,18 @@ hand list (10 Dec).**
 - Reopen if: the selection is rebuilt without `--freeze` (then the candidate search can score every held recording for
   every file); or the wider pass finds more than a handful of hits.
 
+**D39. The BioAcoustica thermometer recordings are not used for the temperature network (10 Dec).**
+- Chosen: v3_s0 stays the temperature network. TB (seed 1, the 767 museum recordings with a thermometer label added,
+  D17) reads 3.700 °C recordist-balanced error on fold-1 val against 3.264 for its control T0: +0.436 °C, range +0.118
+  to +0.776. E5 rejects a change whose range on the first seed pair is wholly on the worse side, so TB0 is not run.
+- Given up: 767 thermometer labels on 106 species, the only added temperature data. Pooled and species-balanced error
+  moved little (+0.071 and +0.059 °C, ranges including zero), and with the true species given TB is 0.144 °C better
+  (range including zero), so there may be a way to use these labels that this recipe does not find.
+- Why: the rule was fixed before the run. The main measure moved by twice the seed gap in the wrong direction.
+- Reopen if: a recipe is tried that reads temperature without passing through the species posterior; or the museum
+  labels are used with a source-specific offset or at reduced weight. Either is a new experiment under E3, not a rerun
+  of TB.
+
 ## Documentation
 
 **P1. Docs are technical only (standing).** No clock times, compute hours, budgets or sign-off wording. Decisions
