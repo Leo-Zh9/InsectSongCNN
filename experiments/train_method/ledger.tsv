@@ -22,3 +22,4 @@ xd_TB_stopped	2026-12-09 21:43:10	2026-12-09 22:11:45	0.48	stopped after 2 passe
 perf_profile	2026-12-09 21:28:00	2026-12-09 21:36:40	0.13	ok (three short smoke runs to time a training step, about 8 min on mps; times approximate)
 xd_TB	2026-12-09 22:12:04	2026-12-10 00:57:17	2.75	ok
 xd_N1	2026-12-10 01:01:02	2026-12-10 05:22:30	4.36	ok
+xd_N1b	2026-12-10 05:22:55	2026-12-10 09:38:31	4.26	ok
