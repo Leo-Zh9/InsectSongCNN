@@ -1,0 +1,18 @@
+# dev rows of selection.csv that a dev read leaves out: the tie to a training recording is closer than the selection rules catch (within 1 day and 5 km, 30 km where a place is obscured, of a selected training file of another account, any species; or the other dev files of an account whose removed file matches two training files of one account). One recording id per line.
+INAT132489361_527246
+INAT136590880_539405
+INAT176366508_784327
+INAT233022460_1149098
+INAT233022463_1149099
+INAT233278908_1150360
+INAT236012732_1163805
+INAT236187451_1164952
+INAT278017566_1436861
+INAT299291860_1574605
+INAT308025624_1611348
+INAT354379636_1895184
+INAT388084327_2103463
+INAT388084364_2103464
+INAT388332304_2104673
+INAT388332358_2104674
+INAT403109412_2171229
