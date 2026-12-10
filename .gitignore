@@ -19,3 +19,5 @@ experiments/expand_data/dev_scores.npz
 experiments/expand_data/logs/screen_TB.log
 experiments/expand_data/logs/screen_N1.log
 experiments/expand_data/logs/screen_N1b.log
+experiments/temp_posterior/groups_*.npz
+experiments/temp_posterior/analyze_out.txt

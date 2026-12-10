@@ -90,6 +90,14 @@ and the same sign in a second population or seed (9 Dec).**
 - Why: species identity explains most of the temperature a song can tell; the readout stays interpretable.
 - Known cost: a hedged species guess pulls the prediction toward the mean, and within-species slope is weak
   (0.19 to 0.23). Reopen if a reader trained on the species network's probabilities, or a direct path, beats it.
+- Plug-in read, 10 Dec (experiments/temp_posterior): v3_s0's readings mixed through the naming network's posterior
+  in place of its own do not improve. With xd_N1's posterior the recordist-balanced error is 3.134 against 3.059,
+  +0.075 (range -0.175 to +0.373); xd_N1b's gives +0.073, and tm_T0's readings +0.110 and +0.120. The true species is
+  not an upper bound on this measure (+0.120): a one-hot posterior applies the full species slope and loses inside 21
+  to 30 °C. The bar of E3 is not met and the sign is on the worse side throughout, with every range including zero.
+  A better namer does not by itself make a better temperature read; the readings were trained against the reader's
+  own hedged posterior. The reopen clause stands as written: a reader trained on the naming network's probabilities
+  is still untested.
 
 **N3. Backbone: the ImageNet ResNet-18 on our own 0 to 22 kHz input stays (9 Dec).**
 - Chosen: keep the ImageNet ResNet-18 on our own 0 to 22 kHz input. PANNs Cnn14 (pretrained on AudioSet) is not
