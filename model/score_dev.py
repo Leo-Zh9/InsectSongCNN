@@ -32,6 +32,7 @@ cache (for the standardisation) and the inat cache only, a cache whose records c
 refused, and predict_dev refuses any recording that is not an inat dev recording.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -155,6 +156,20 @@ def load_preds(path):
 
 # ---------- measures and the recordist bootstrap ----------
 
+def drop_ids(preds, path):
+    """The predictions without the recordings listed in `path` (one id per line, # comments). Returns (preds,
+    {"file", "sha256", "listed", "removed"}); the saved .npz keeps every dev recording."""
+    raw = Path(path).read_bytes()
+    listed = {x.split("#", 1)[0].strip() for x in raw.decode("utf-8").splitlines()} - {""}
+    keep = np.array([k not in listed for k in preds["ids"]], bool)
+    if not keep.any():
+        raise SystemExit("the exclusion list removes every dev recording")
+    out = {k: (v[keep] if k in ("ids", "species", "unit", "lossless", "source") else v) for k, v in preds.items()}
+    out["logits"] = {n: z[keep] for n, z in preds["logits"].items()}
+    return out, {"file": str(path), "sha256": hashlib.sha256(raw).hexdigest(), "listed": len(listed),
+                 "removed": int((~keep).sum())}
+
+
 def correct(logits, log_prior, true):
     """Per recording: is the true species the argmax of logits + log prior? An exact tie goes to the first
     index, as in train_flagship.correct. Logits that are not finite, or a prior with a NaN, stop the read."""
@@ -269,6 +284,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--exclude-ids", default=None, help="a file of dev recording ids to leave out of the read")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     baselines.check_lock("dev")
@@ -292,6 +308,8 @@ def main(argv=None):
         save_preds(preds, npz)
         source = {"runs": dict(runs), "dev_cache": str(Path(a.dev_cache).resolve()), "preds": str(npz),
                   "fingerprints": fe.extra_fingerprints([(DEV, a.dev_cache)])}
+    if a.exclude_ids:
+        preds, source["excluded"] = drop_ids(preds, a.exclude_ids)
     res = {**source, **reads(preds, a.prior, pairs, a.boot, a.seed)}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))

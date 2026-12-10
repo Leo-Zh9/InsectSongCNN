@@ -422,6 +422,16 @@ def test_score_dev_reads_the_dev_part_and_nothing_else(runs, caches, tmp_path, m
     assert calls == ["dev"] and predicted == [DEV, DEV]                 # the lock again, and no new network read
     with pytest.raises(SystemExit, match="holds a dev read already"):
         sd.main(dev_args(runs, caches, tmp_path / "dev.json"))
+    listed = tmp_path / "leave_out.txt"                                 # an exclusion list acts on the read only
+    listed.write_text(f"# too close to training\n{DEV[1]}\nNOT_A_DEV_ID\n")
+    less = sd.main(["--preds", str(tmp_path / "dev.npz"), "--prior", "c", "--pair", "c,x", "--boot", "40",
+                    "--exclude-ids", str(listed), "--out", str(tmp_path / "less.json")])
+    assert less["n"]["recordings"] == 3 and less["excluded"]["listed"] == 2 and less["excluded"]["removed"] == 1
+    assert list(sd.load_preds(tmp_path / "dev.npz")["ids"]) == DEV      # the saved predictions keep every recording
+    listed.write_text("\n".join(DEV))
+    with pytest.raises(SystemExit, match="removes every dev recording"):
+        sd.main(["--preds", str(tmp_path / "dev.npz"), "--exclude-ids", str(listed), "--out",
+                 str(tmp_path / "none.json")])
 
 
 def test_score_dev_stops_at_the_lock_before_any_read(runs, caches, tmp_path, monkeypatch):
