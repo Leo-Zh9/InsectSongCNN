@@ -27,3 +27,4 @@ experiments/next_runs/*.npz
 experiments/next_runs/*.pkl
 experiments/next_runs/B/*.npz
 experiments/next_runs/B/*.pkl
+experiments/expand_data/dev_scores3.npz
