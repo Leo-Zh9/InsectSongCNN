@@ -431,6 +431,13 @@ def main(argv=None, records=None):
     excluded = fe.read_ids(a.exclude_ids) if a.exclude_ids else []
     train_recs, left = fe.train_recordings(cache, a.task, excluded)
     val_recs = cache.recordings("val")
+    for name, c in left["by_cache"].items():
+        print(f"extra cache {name}: {c['used']} recordings used, {c['no_temperature']} left out for no "
+              f"temperature, {c['lossy']} left out as lossy, {c['excluded']} excluded", flush=True)
+    empty = [name for name, c in left["by_cache"].items() if not c["used"]]
+    if empty and a.task in fe.TEMPERATURE_TASKS:
+        raise SystemExit(f"extra cache {empty[0]} contributes no recording to a --task {a.task} run: it draws "
+                         "only lossless recordings with a temperature")
     fe.check_train(cache, train_recs, records)
     if val_recs != v3_val:
         raise SystemExit("the val part must be fold-1 val alone")
@@ -513,6 +520,7 @@ def main(argv=None, records=None):
     if a.extra_cache:                       # score_split.load_net rebuilds the view from these paths, in this order
         info["extra_caches"] = {name: str(Path(root).resolve()) for name, root in a.extra_cache}
         info["units_linked"] = linked
+        info["extra_counts"] = left["by_cache"]
         fp.update(fe.extra_fingerprints(a.extra_cache))
     if a.exclude_ids:
         info["excluded"] = {"file": str(Path(a.exclude_ids).resolve()), "listed": len(excluded),
