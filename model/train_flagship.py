@@ -423,6 +423,11 @@ def main(argv=None, records=None):
             raise SystemExit(f"refused: the extra caches carry {len(clash)} recordings that already have a record, "
                              f"e.g. {clash[:3]}")
         records = {**records, **cache.extra_records}
+    linked = None
+    if a.extra_cache:                       # no dev unit is a train recordist; one person is one draw unit
+        records, linked = fe.link_units(cache, records)
+        print(f"extra units that are fold-1 or ECO train recordists: {linked['units']} units, "
+              f"{linked['recordings']} recordings drawn as those recordists", flush=True)
     excluded = fe.read_ids(a.exclude_ids) if a.exclude_ids else []
     train_recs, left = fe.train_recordings(cache, a.task, excluded)
     val_recs = cache.recordings("val")
@@ -507,6 +512,7 @@ def main(argv=None, records=None):
         fp["eco_index_sha"] = _sha((Path(a.eco_cache) / "index.csv").read_bytes())
     if a.extra_cache:                       # score_split.load_net rebuilds the view from these paths, in this order
         info["extra_caches"] = {name: str(Path(root).resolve()) for name, root in a.extra_cache}
+        info["units_linked"] = linked
         fp.update(fe.extra_fingerprints(a.extra_cache))
     if a.exclude_ids:
         info["excluded"] = {"file": str(Path(a.exclude_ids).resolve()), "listed": len(excluded),

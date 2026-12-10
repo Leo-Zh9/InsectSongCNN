@@ -26,7 +26,11 @@ species from other sources, each source in its own cache folder. The contract of
     species        a species of fold-1 train's list (a run stops on any other)
     unit           the recordist key, or the linked unit when accounts were linked; it is the recordist of
                    recordist draws, of the recordist-balanced measures and of the recordist bootstrap, so one
-                   string must mean one person or linked unit across caches
+                   string must mean one person or linked unit across caches. Units are compared by unit_key
+                   (create_splits.name_key: case, accents, spaces, digits and punctuation dropped), so two
+                   units that differ only in those are one person here. A dev unit may not be a train unit of
+                   any extra cache (the view stops) nor a recordist of fold-1 train or ECO-train (the trainer
+                   stops); a train unit that is such a recordist is drawn as that recordist (link_units)
     part           train or dev; must agree with index.csv (train with "train", dev with "val")
     source         where the recording came from (free text, kept for reports)
     lossless       1 for a lossless file (wav, flac), 0 for a lossy one (mp3, m4a)
@@ -47,6 +51,7 @@ import json
 import math
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -107,6 +112,15 @@ def extra_records(root, name):
     return out
 
 
+def unit_key(name):
+    """The key under which two spellings name one recordist: create_splits.name_key (lower case, accents,
+    spaces, digits and punctuation dropped; a name with no Latin letter is kept as written)."""
+    if str(ROOT / "data") not in sys.path:
+        sys.path.insert(0, str(ROOT / "data"))
+    import create_splits
+    return create_splits.name_key(name)
+
+
 def reserved_ids():
     """Recording ids no extra cache may carry: every id of the fold-1 split file, whatever its split (train, val,
     test, dropped), and every id of the ECOSoundSet records, whatever its part. Only the id column is used. The
@@ -164,6 +178,12 @@ class Joint:
             self._add(name, b, f"{name}_dev")
             self.extra_records.update(recs)
             self.extra_roots[name] = b.root
+        train_units = {unit_key(r["person"]) for r in self.extra_records.values() if r["part"] == "train"}
+        both = sorted({r["person"] for r in self.extra_records.values()
+                       if r["part"] == "dev" and unit_key(r["person"]) in train_units})
+        if both:
+            raise SystemExit(f"refused: {len(both)} dev units are also train units of an extra cache, "
+                             f"e.g. {both[:3]}")
         self._a = a
 
     def _add(self, name, b, held):
@@ -226,6 +246,30 @@ def train_recordings(cache, task="naming", exclude=()):
         else:
             out.append(k)
     return out, left
+
+
+def link_units(view, records):
+    """The extra caches' units against the recordists of the view's other train recordings (fold-1 train and
+    ECO-train), compared by unit_key. Stops when a dev unit is such a recordist. Returns (records in which every
+    extra train recording of such a unit has that recordist as its person, so recordist draws see one person;
+    {"units": the units linked, "recordings": their train recordings}). With several recordists under one key,
+    the first in sorted order is taken."""
+    extra, people = view.extra_records, {}
+    for k in view.recordings("train"):
+        if k not in extra:
+            people.setdefault(unit_key(records[k]["person"]), set()).add(records[k]["person"])
+    dev = sorted({r["person"] for r in extra.values() if r["part"] == "dev" and unit_key(r["person"]) in people})
+    if dev:
+        raise SystemExit(f"refused: {len(dev)} dev units are recordists of fold-1 train or ECO-train, "
+                         f"e.g. {dev[:3]}")
+    out, units, n = dict(records), set(), 0
+    for k, r in extra.items():
+        same = people.get(unit_key(r["person"]))
+        if r["part"] == "train" and same:
+            out[k] = {**records[k], "person": min(same)}
+            units.add(r["person"])
+            n += 1
+    return out, {"units": len(units), "recordings": n}
 
 
 def ids_sha(recs):
