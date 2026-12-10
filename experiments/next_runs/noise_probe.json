@@ -1,0 +1,104 @@
+{
+ "decision": "notes/DECISIONS.md D9, 10 Dec lines",
+ "choices_sha256": "07fd1e8379a3f7945e0acbe797da9cc76518677e486d39e2a8d2d0d8f993ac0c",
+ "pool": {
+  "meta_sha256": "62075094969e8a5313322c135b277dd9e89e06d6ec321992e0536e9bd08c7699",
+  "kept_windows": 239
+ },
+ "donors": {
+  "stored": {
+   "windows": 83,
+   "recordings": 53,
+   "recordists": 38
+  },
+  "stationary": {
+   "recordings": 2262,
+   "recordists": 674
+  }
+ },
+ "gates": {
+  "dev_read_largest_difference": 0.0,
+  "thirds_top1": {
+   "n1": [
+    80.1,
+    87.1,
+    87.2
+   ],
+   "n1b": [
+    75.2,
+    88.6,
+    87.2
+   ]
+  },
+  "shards_against_cache": {
+   "spec": 0.0,
+   "env": 0.0,
+   "level": 0.0
+  }
+ },
+ "thirds": {
+  "cuts_db": [
+   22.967,
+   29.047
+  ],
+  "recordings": [
+   141,
+   140,
+   141
+  ],
+  "faint_median_db": 19.438,
+  "moved_by_cuts_of_exactly_23_and_29": 2
+ },
+ "draws": 5,
+ "seed": 0,
+ "loud_recordings": 141,
+ "kinds_read": [
+  "stationary"
+ ],
+ "kinds_not_read": [
+  "stored"
+ ],
+ "kinds": {
+  "stationary": {
+   "gain_db": {
+    "median": 17.403032340213414,
+    "min": -37.88938229155423,
+    "max": 64.7335847869056
+   },
+   "level_error_max_db": 0.028827667236328125,
+   "networks": {
+    "xd_N1": {
+     "draws_top1": [
+      72.34,
+      73.05,
+      68.09,
+      70.92,
+      65.96
+     ],
+     "mean_top1": 70.07,
+     "clean_top1": 87.2,
+     "mark": 83.7,
+     "passes": true,
+     "right_to_wrong_mean": 26.8
+    },
+    "xd_N1b": {
+     "draws_top1": [
+      67.38,
+      69.5,
+      70.92,
+      72.34,
+      64.54
+     ],
+     "mean_top1": 68.94,
+     "clean_top1": 87.2,
+     "mark": 81.2,
+     "passes": true,
+     "right_to_wrong_mean": 28.4
+    }
+   },
+   "passes": true
+  }
+ },
+ "verdict": "the stationary kind passes",
+ "what_follows": "the input code is written for it, the mixing probability and level range are fixed from the measured backgrounds before any run, and the arm runs under R14"
+}
