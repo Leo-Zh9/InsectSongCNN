@@ -27,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import fetch_common as fc  # noqa: E402
+from fetch_common import read_csv  # noqa: E402
 
 TABLES = HERE / ".cache" / "sourcing" / "bioacoustica"
 OUT = HERE / ".cache" / "bioacoustica"
@@ -215,11 +216,6 @@ def plan(rows, budget_bytes=None):
             full = True
             defer.append(r["recording_id"])
     return take, defer
-
-
-def read_csv(path):
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
 
 
 def cmd_list():

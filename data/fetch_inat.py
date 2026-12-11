@@ -19,7 +19,6 @@ licence is CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA, it is not hidden, the 
 the observer is not a fold-1 val or test recordist by name. Everything else is listed with the reason.
 Writes only under data/.cache/inat/.
 """
-import csv
 import json
 import random
 import re
@@ -35,6 +34,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import fetch_common as fc  # noqa: E402
+from fetch_common import read_csv  # noqa: E402
 
 DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 GBIF_PAGES = HERE / ".cache" / "sourcing" / "gbif_occ"
@@ -250,11 +250,6 @@ def build_rows(occs, api, classes, by_key, held, known):
                 "gbif_species_key": occ.get("speciesKey") or "",
             })
     return rows
-
-
-def read_csv(path):
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
 
 
 def cmd_list():

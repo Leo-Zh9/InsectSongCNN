@@ -248,11 +248,6 @@ def cache_parts(folder):
     return {i: "train" for i in sorted({r["recording_id"] for r in rows if r.get("part", "train") == "train"})}
 
 
-def cache_ids(folder):
-    """The recording ids a cache holds."""
-    return list(cache_parts(folder))
-
-
 def pcm_hashes(path, want=None):
     """{recording id: sha256:samples} of the decoded audio, from a decoded.csv (build_expansion.decoded_hashes'
     key); only the id and the two hash columns are read."""
@@ -399,15 +394,6 @@ def same_session(a, b, km_max=PLACE_KM):
         return False
     d = km(a, b)
     return d is not None and d <= km_max
-
-
-def clocks_overlap(a, b, slack=SLACK_S):
-    """True or False when both start times are known, None otherwise. Pure."""
-    ta, tb = clock(a), clock(b)
-    if ta is None or tb is None:
-        return None
-    da, db = (a["duration"] or 0.0), (b["duration"] or 0.0)
-    return ta <= tb + timedelta(seconds=db + slack) and tb <= ta + timedelta(seconds=da + slack)
 
 
 def same_file_by_clock(a, b):

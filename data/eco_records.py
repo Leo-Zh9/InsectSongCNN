@@ -19,7 +19,6 @@ Writes data/.cache/eco/records.csv (prepare_data's columns plus eco_part, air_c,
 (file names to keep from the archives). temperature_c holds the air temperature only; substrate is kept apart.
 """
 import csv
-import math
 import random
 import re
 import sys

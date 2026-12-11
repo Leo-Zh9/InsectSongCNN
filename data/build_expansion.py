@@ -136,6 +136,7 @@ sys.path.insert(0, str(HERE))
 import create_splits as cs  # noqa: E402
 import fetch_bioacoustica as fb  # noqa: E402
 import fetch_common as fc  # noqa: E402
+from fetch_common import read_csv  # noqa: E402
 import fetch_inat as fi  # noqa: E402
 
 csv.field_size_limit(10**9)
@@ -303,11 +304,6 @@ def thaw(row):
         if out.get(k) not in ("", None):
             out[k] = int(out[k])
     return out
-
-
-def read_csv(path):
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
 
 
 def write_csv(path, columns, rows):

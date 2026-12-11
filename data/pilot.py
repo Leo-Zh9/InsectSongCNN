@@ -18,7 +18,6 @@ import argparse
 import csv
 import json
 import random
-import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -245,19 +244,11 @@ def final_labels(recs):
 
 # ---------- rule ----------
 
-def excess_p99(spec_db, bg_db, band):
-    """R3 statistic: per frame, the loudest bin above 2 kHz relative to the recording's
-    background, smoothed over 3 frames; then the 99th percentile over the window. A short
-    syllable fills only a few percent of a window, so a 95th percentile can miss it."""
-    ex = (spec_db.astype(np.float64) - bg_db.astype(np.float64)[:, None])[band].max(axis=0)
-    return float(np.percentile(np.convolve(ex, np.ones(3) / 3, "same"), 99))
-
-
 def add_excess(rows, wh):
     sh = Shards(run_paths(wh)[0])
     band = np.fft.rfftfreq(wh, 1 / pd.SR) >= pd.BAND_HZ
     for r in rows:
-        r["excess"] = excess_p99(sh.spec(r), sh.bg(r), band)
+        r["excess"] = pd.excess_p99(sh.spec(r), sh.bg(r), band)
     return rows
 
 
@@ -351,15 +342,10 @@ def autocorr(env):
     return ac / ac[0] if ac[0] > 0 else np.zeros(n)
 
 
-def local_peaks(ac, lo, hi):
-    k = np.arange(max(lo, 1), min(hi, len(ac) - 1))
-    return k[(ac[k] > ac[k - 1]) & (ac[k] >= ac[k + 1])]
-
-
 def pulse_rate(env):
     """5.5: the shortest lag that is a local peak with r >= 0.2 and >= half the largest peak."""
     ac = autocorr(env)
-    pk = local_peaks(ac, LAG_MIN, LAG_MAX + 1)
+    pk = pd.local_peaks(ac, LAG_MIN, LAG_MAX + 1)
     if not len(pk):
         return None
     top = ac[pk].max()
@@ -370,7 +356,7 @@ def pulse_rate(env):
 def global_peak_rate(env):
     """Rule (b): the largest autocorrelation peak between 2 and 300 Hz."""
     ac = autocorr(env)
-    pk = local_peaks(ac, int(pd.ENV_SR / 300), LAG_MAX + 1)
+    pk = pd.local_peaks(ac, int(pd.ENV_SR / 300), LAG_MAX + 1)
     return float(pd.ENV_SR / pk[np.argmax(ac[pk])]) if len(pk) else None
 
 
@@ -516,7 +502,7 @@ def bg(args):
             frames = np.concatenate([sh.spec(x) for x in by_rec[c["recording_id"]]], axis=1)
             live = frames.max(axis=0) > pd.FLOOR_DB
             b = fn(frames[:, live]) if live.any() else np.full(frames.shape[0], pd.FLOOR_DB)
-            s[c["clip_id"]] = excess_p99(sh.spec(c), b, band)    # the song rule's own statistic
+            s[c["clip_id"]] = pd.excess_p99(sh.spec(c), b, band)    # the song rule's own statistic
         noise = [s[c["clip_id"]] for c in labelled
                  if not lab[c["clip_id"]][1] and c["digital_silence_frac"] < SILENT]
         cut = float(np.median(noise)) + 6

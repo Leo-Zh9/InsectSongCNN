@@ -36,10 +36,8 @@ folder, which is git-ignored. Reads nothing else from the network and no test ro
 score_dev's dev-only prediction call.
 """
 import argparse
-import csv
 import hashlib
 import json
-import math
 import sys
 from pathlib import Path
 

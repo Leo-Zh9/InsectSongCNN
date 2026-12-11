@@ -19,7 +19,6 @@ the landing page). A hit is a lead only; its own host is checked before anything
 Network use carries the user agent "Mozilla/5.0" and search words or public ids only; no account, key or token.
 """
 import argparse
-import csv
 import json
 import re
 import sys
