@@ -69,7 +69,7 @@ from torch.utils.data import DataLoader
 from model import paths
 from model import train_flagship as tf
 from model.flagship import (CACHE, ENV_T, N_BINS, SPEC_T, W, Cache, Flagship, GroupBatches, TrainGroups, available,
-                            cosine_factor)
+                            cosine_factor, readings_group)
 
 ROOT = Path(__file__).resolve().parents[1]
 V3 = paths.CACHE / "flagship" / "v3_s0" / "last.pt"
@@ -406,7 +406,7 @@ def load_v3(path, prior=None, dev="cpu"):
     ck = torch.load(path, map_location="cpu", weights_only=False)
     info = ck["info"]
     t = info["species"]
-    net = Flagship(t["fam_of_species"], t["base"], info["prior"], pretrained=None)
+    net = Flagship(t["fam_of_species"], t["base"], info["prior"], pretrained=None, group=readings_group(info))
     net.load_state_dict(ck["ema"])
     set_prior(net, info["prior"] if prior is None else prior)   # load_state_dict overwrote it with v3's buffer
     return net.to(dev), info
@@ -478,6 +478,8 @@ def main(argv=None, records=None):
                 "lr": [tf.LR_RESNET * LR_SCALE, tf.LR_REST * LR_SCALE], "wd": tf.WD, "stage": STAGE,
                 "draws": "recording", "seed": a.seed, "ema": tf.EMA_DECAY, "warmup_pass": tf.WARMUP_PASS,
                 "lr_floor": tf.LR_FLOOR, "bn_windows": tf.BN_WINDOWS}
+    if v3info["settings"].get("group_readings"):     # load_v3 rebuilds the group head from this key
+        settings["group_readings"] = v3info["settings"]["group_readings"]
     info = {**v3info, "model": "flagship_v3_eco_finetune", "settings": settings, "prior": list(map(float, prior)),
             "from": str(a.v3), "cache": str(Path(a.cache).resolve()), "eco_cache": str(Path(a.eco_cache).resolve()),
             "train_recordings": len(train_recs),

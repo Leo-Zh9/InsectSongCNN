@@ -43,6 +43,14 @@ where a species loses labels of its own; the other species of the same families 
 mean (on experiments/temp_labels/tier_d_train_ids.txt: 194 of 203 bases move, by 0.90 C at most for the 26
 species that lose a label and by 0.034 C at most for the rest).
 The prior and the pass length are always computed from exactly the recordings the run draws from.
+--init-from PATH (notes/DECISIONS.md R16) starts the network from the parameters of a passes/pNN.pt (its "ema"
+weights) of another run on the same species list (checked against that run's run.json). Parameters only: the
+buffers (fam, A0, log_prior and the BatchNorm statistics) stay this run's own, so the bases, families and prior are
+this run's; the BatchNorm statistics never reach an output (training uses batch statistics, every val read
+recomputes them). The file's run must have this run's species table (species, families, base), else the run
+stops. Nothing else carries over: a fresh AdamW, the EMA starts from the loaded weights. The file's
+sha256 is in run.json's settings. With a stage's pass count 0 that stage is skipped (--passes 0,4,10 starts in
+stage 2).
 
 Options for the training-method investigation (experiments/train_method; all off by default, so a run with none
 of them trains exactly as before: same learning rate at every step, same draws, same losses):
@@ -62,12 +70,19 @@ of them trains exactly as before: same learning rate at every step, same draws, 
   recordist list itself, so half A and its complement half B are reproducible from run.json alone
   (model.select_pass reports any run on them, --half-from another run's list).
 
---noise-mix PATH (off by default; notes/DECISIONS.md D9, 10 Dec lines, and R14): each train group is mixed, with
+--noise-mix PATH (off by default; notes/DECISIONS.md D9 and R14): each train group is mixed, with
 model.noise_mix's fixed probability, with stationary noise shaped to a donor recording's background, at a song
 level drawn from its fixed range (the module docstring has the arithmetic and the derivation). PATH is the noise
 pool pass's folder (data/.cache/noise_d9) or its donors.npz. The run stops unless every eligible donor is one of
 its training recordings and none is a val, test, dev or locked row. The draws come from each item's own stream, so
 the batches' other draws are those of a run without the option; settings and fingerprints record the mixing.
+
+--group-readings FAMILIES (comma-separated, off by default; notes/DECISIONS.md R17): the classes of these families
+read temperature through their own readings (flagship's module docstring has the routing; every loss term and the
+val read go through temperature() and adjustment(), so all of them are routed). The families are in run.json's
+settings, from which load_for_scoring and finetune_eco.load_v3 (so score_split) rebuild the network. A val pass
+file has no family field: a class's family is run.json's species table (species, fam_of_species, families), and
+flagship.group_mask(table, families) gives the in-group classes in species_list order.
 
 Per-pass saves (every run with the val read): after each pass's val read, the EMA weights with their BatchNorm
 statistics recomputed (exactly what was evaluated) go to passes/pNN.pt (NN = the pass's index over the whole
@@ -108,7 +123,7 @@ from torch.utils.data import DataLoader
 
 from model import metrics, paths
 from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches, TrainGroups, _loader, bn_groups,
-                            cosine_factor, recompute_bn,
+                            cosine_factor, group_mask, recompute_bn,
                             eval_groups, group_rows, n_params)
 from model.train import species_table
 
@@ -326,6 +341,32 @@ def verify_passes(out, hist):
                                  "refusing to resume")
 
 
+def init_from(model, path, table):
+    """Copy the parameters of a passes/pNN.pt into model, never a buffer. Stops unless the file's run.json (two
+    folders up) has this run's species table (species, families, fam_of_species and base: the loaded A starts at
+    the file's base, so it must be this run's) and every parameter of the model but the group readings
+    (--group-readings, absent from a run without them) is in the file. Returns the file's sha256."""
+    path = Path(path)
+    run = path.parent.parent / "run.json"
+    if not run.exists():
+        raise SystemExit(f"--init-from: {run} is missing")
+    theirs, ours = json.loads(run.read_text())["species"], json.loads(json.dumps(table))
+    differ = [k for k in ("species", "families", "fam_of_species", "base") if theirs.get(k) != ours[k]]
+    if differ:
+        raise SystemExit(f"--init-from: {run} has another species table ({', '.join(differ)} differ)")
+    sd = torch.load(path, map_location="cpu", weights_only=False)["ema"]
+    own = dict(model.named_parameters())
+    missing = [n for n in own if n not in sd and not n.startswith("r_group.")]
+    unknown = [n for n in sd if n not in model.state_dict()]
+    if missing or unknown:
+        raise SystemExit(f"--init-from: {path} does not fit this network (missing {missing[:3]}, unknown {unknown[:3]})")
+    with torch.no_grad():
+        for n, p in own.items():
+            if n in sd:
+                p.copy_(sd[n])
+    return file_sha(path)
+
+
 def plateau_step(pl, value, kind):
     """One pass end of --lr-plateau. pl: {"hist", "best", "bad", "cuts"} (in ckpt.pt), value: the half-A
     measure. Lower is better inside (naming's top-1 is negated). Returns the trailing mean, in value's units."""
@@ -377,6 +418,8 @@ def parse(argv=None):
     ap.add_argument("--draws", choices=("recording", "recordist"), default="recording", help="stages 2 and 3")
     ap.add_argument("--wd", type=float, default=WD)
     ap.add_argument("--dropout", type=float, default=0.0)
+    ap.add_argument("--group-readings", default=None, metavar="FAMILIES",
+                    help="comma-separated families whose classes get their own readings (see the docstring)")
     ap.add_argument("--process-p", type=float, default=0.0, help="share of ordinary train items processed like a twin")
     ap.add_argument("--pairs", type=int, default=0, help="warm/cool twin pairs per batch in stages 2 and 3")
     ap.add_argument("--thermal", default=str(CACHE / "thermal.json"), help="model.thermal output (with --pairs)")
@@ -393,6 +436,8 @@ def parse(argv=None):
     ap.add_argument("--lr-plateau", action="store_true", help="final stage: hold, cut on a half-A plateau")
     ap.add_argument("--noise-mix", default=None, metavar="PATH",
                     help="D9 noise mixing from this donor folder or donors.npz (model.noise_mix); off by default")
+    ap.add_argument("--init-from", default=None, metavar="PATH",
+                    help="start from the parameters of another run's passes/pNN.pt (see the docstring)")
     a = ap.parse_args(argv)
     if a.draws_all_tempered and a.draws != "recording":
         ap.error("--draws-all-tempered replaces --draws")
@@ -400,6 +445,8 @@ def parse(argv=None):
         ap.error("--task runs take no twins")
     if a.eco_cache and a.task != "naming":
         ap.error("--eco-cache is for --task naming only (most ECO recordings have no temperature)")
+    if a.group_readings and a.task == "naming":
+        ap.error("--group-readings needs a task that trains temperature")
     if any("=" not in x or not all(x.split("=", 1)) for x in a.extra_cache):
         ap.error("--extra-cache takes NAME=PATH")
     a.extra_cache = [tuple(x.split("=", 1)) for x in a.extra_cache]
@@ -493,7 +540,10 @@ def main(argv=None, records=None):
     dev = torch.device(a.device or ("mps" if torch.backends.mps.is_available() else "cpu"))
     torch.manual_seed(a.seed)
     pretrained = None if a.pretrained == "none" else a.pretrained
-    model = Flagship(table["fam_of_species"], table["base"], prior, pretrained=pretrained, dropout=a.dropout).to(dev)
+    families = a.group_readings and a.group_readings.split(",")
+    group = group_mask(table, families) if families else None
+    model = Flagship(table["fam_of_species"], table["base"], prior, pretrained=pretrained, dropout=a.dropout,
+                     group=group).to(dev)
     ema = EMA(model)
     opt = torch.optim.AdamW(model.param_groups(LR_RESNET * a.lr_scale, LR_REST * a.lr_scale, a.wd))
     warm_b, carrier, warm_table = None, 0.0, None
@@ -501,6 +551,10 @@ def main(argv=None, records=None):
         from model import thermal
         warm_b, carrier, warm_table = thermal.warm_coefficients(json.loads(Path(a.thermal).read_text()), records,
                                                                  train_recs)
+    init_sha = None
+    if a.init_from:                         # parameters only; the EMA starts from them, the optimiser is fresh
+        init_sha = init_from(model, a.init_from, table)
+        ema = EMA(model)
     persons = {k: records[k]["person"] for k in train_recs}
     kind = "naming" if a.task == "naming" else "temperature"
     half = half_a([records[k]["person"] for k in val_recs])
@@ -519,12 +573,17 @@ def main(argv=None, records=None):
                 "half_seed": HALF_SEED, "half_a": half}
     if a.task != "both":                    # v3's settings stay byte-identical
         settings["task"] = a.task
+    if group is not None:
+        settings["group_readings"] = families
+        print(f"group readings: {sum(group)} of {len(group)} classes ({', '.join(families)})", flush=True)
     if a.eco_cache:
         settings["eco"] = True
     if a.extra_cache:
         settings["extra"] = [name for name, _ in a.extra_cache]
     if a.exclude_ids:
         settings["exclude_sha"] = _sha("\n".join(sorted(excluded)).encode())
+    if a.init_from:
+        settings["init_from"] = {"file": str(Path(a.init_from).resolve()), "sha256": init_sha}
     mixer = None
     if a.noise_mix:                         # D9 noise mixing; without the option nothing here changes
         from model import noise_mix

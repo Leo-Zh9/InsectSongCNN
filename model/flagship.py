@@ -1,6 +1,6 @@
 """Flagship CNN v3: one network that names the species and reads temperature through that naming.
 
-Design notes: notes/FLAGSHIP_V3.md. Results: notes/FLAGSHIP_V3_RESULTS.md.
+Method and results: notes/METHOD.md.
 
 Input is a group of up to W = 4 consecutive song windows of one recording (a mask marks the real ones; `cont`
 marks a window whose audio directly follows the previous window's, i.e. the next stored window of the recording).
@@ -19,6 +19,19 @@ marks a window whose audio directly follows the previous window's, i.e. the next
 Group: Linear(sound + rhythm -> 512) per window, + position embedding, 2-layer transformer encoder, masked mean
 -> h. Species logits = Linear([h, mean ultrasound]); posterior p = softmax(logits + log prior). Readings
 r = Linear(h -> K = 16); T(p) = p @ A + ((p @ slope) * r).sum(1), slope = family slope + species offset.
+
+Group readings (train_flagship --group-readings FAMILIES, notes/DECISIONS.md R17; off by default): a second
+r_g = Linear(h -> K), built after every other module, so with the option off nothing about the network changes.
+Every class reads one set: the classes of the named families (g, a 0/1 mask over classes) r_g, every other class r.
+forward's "r" is then [r, r_g] (B x 2K) and every use of it is routed by the class it is read for:
+- T(p) = p @ A + (((p * (1 - g)) @ slope) * r).sum(1) + (((p * g) @ slope) * r_g).sum(1): the posterior's in-group
+  part reads r_g, the rest r, so every class keeps a temperature (stage 3's L1(T(p_pred)), predict, the scorer);
+- with p one-hot (stage 2 and 3's L1(T(p_true)), the twins' band, the scorer's species=) that is the true class's
+  set alone;
+- adj_true = (slope[true] * R_true).sum(1), R_true = r_g for an in-group true class, else r; so
+  T(one-hot) = A[true] + adj_true holds as without the option.
+A caller that hands temperature() or adjustment() a K-wide r on such a network is stopped. The flag is the run's
+run.json settings["group_readings"], read wherever a run's network is rebuilt (readings_group).
 
 Time alignment: spectrogram frames are Hann 256 / hop 64 at 44.1 kHz, pooled 8 to 512 samples (11.61 ms);
 pooled frame j is centred at sample 512 j + 352 and owns samples [512 j + 96, 512 j + 608). A crop of frames
@@ -280,8 +293,24 @@ class UltraBranch(nn.Module):
 
 # ---------- the network ----------
 
+def group_mask(table, families):
+    """Per class of a species table (run.json "species"): is its family one of `families`? Stops on a family the
+    table does not have."""
+    unknown = sorted(set(families) - set(table["families"]))
+    if unknown:
+        raise SystemExit(f"no family {unknown} in this species table")
+    return [table["families"][f] in set(families) for f in table["fam_of_species"]]
+
+
+def readings_group(info):
+    """The group-readings mask of a run (its run.json, or last.pt's "info"), or None for a run without them."""
+    families = info["settings"].get("group_readings")
+    return group_mask(info["species"], families) if families else None
+
+
 class Flagship(nn.Module):
-    def __init__(self, fam_of_species, base, prior, K=K_READINGS, d=D, pretrained=PRETRAINED, dropout=0.0):
+    def __init__(self, fam_of_species, base, prior, K=K_READINGS, d=D, pretrained=PRETRAINED, dropout=0.0,
+                 group=None):
         super().__init__()
         self.drop = nn.Dropout(dropout)    # on window embeddings and h; 0 in v3
         S, Fm = len(fam_of_species), int(max(fam_of_species)) + 1
@@ -307,6 +336,10 @@ class Flagship(nn.Module):
         self.A = nn.Parameter(self.A0.clone())
         self.Bfam = nn.Parameter(torch.full((Fm, K), K ** -0.5))   # the sum of K readings keeps r's scale
         self.Boff = nn.Parameter(torch.zeros(S, K))
+        self.r_group = None
+        if group is not None:               # last, so every other module's start is the one without it
+            self.r_group = nn.Linear(d, K)
+            self.register_buffer("grp", torch.as_tensor(group, dtype=torch.float32), persistent=False)
 
     def sound(self, spec):
         s = self.resnet(spec)
@@ -339,7 +372,10 @@ class Flagship(nn.Module):
         u = ultra.new_zeros(B * Wn, ultra.shape[1])
         u[flat] = ultra
         u = (u.view(B, Wn, -1) * m).sum(dim=1) / n
-        return {"logits": self.clf(torch.cat([h, u], dim=1)), "r": self.r(h), "h": h}
+        r = self.r(h)
+        if self.r_group is not None:
+            r = torch.cat([r, self.r_group(h)], dim=1)
+        return {"logits": self.clf(torch.cat([h, u], dim=1)), "r": r, "h": h}
 
     def slope(self):
         return self.Bfam[self.fam] + self.Boff
@@ -347,13 +383,26 @@ class Flagship(nn.Module):
     def posterior(self, logits):
         return (logits + self.log_prior).softmax(dim=1)
 
+    def _split(self, r):
+        K = self.r.out_features
+        if r.shape[-1] != 2 * K:
+            raise ValueError(f"this network has group readings: r must be [r, r_g], {2 * K} wide, not {r.shape[-1]}")
+        return r[:, :K], r[:, K:]
+
     def temperature(self, p, r):
-        """T(p) = p @ A + ((p @ slope) * r).sum(1)."""
-        return p @ self.A + ((p @ self.slope()) * r).sum(dim=1)
+        """T(p) = p @ A + ((p @ slope) * r).sum(1); with group readings see the module docstring."""
+        if self.r_group is None:
+            return p @ self.A + ((p @ self.slope()) * r).sum(dim=1)
+        r, r_g = self._split(r)
+        s = self.slope()
+        return p @ self.A + (((p * (1 - self.grp)) @ s) * r).sum(dim=1) + (((p * self.grp) @ s) * r_g).sum(dim=1)
 
     def adjustment(self, species, r):
-        """adj_true = (slope[true] * r).sum(1)."""
-        return (self.slope()[species] * r).sum(dim=1)
+        """adj_true = (slope[true] * r).sum(1); with group readings r_g for an in-group true class."""
+        if self.r_group is None:
+            return (self.slope()[species] * r).sum(dim=1)
+        r, r_g = self._split(r)
+        return (self.slope()[species] * torch.where(self.grp[species, None] > 0, r_g, r)).sum(dim=1)
 
     def penalty(self):
         return (self.Boff ** 2).sum() + ((self.A - self.A0) ** 2).sum()
@@ -758,7 +807,7 @@ class Scorer(nn.Module):
     env B x W x 8 x 10000 with unavailable bands already blanked, mask B x W, cont B x W); centre crop and
     standardisation (meta.json train statistics) happen here, exactly as Groups does for eval items.
     forward(spec, env, mask, cont, rhythm=True, ultrasound=True, species=None) -> (T [B], logits + log prior
-    [B, S], readings [B, K]). ultrasound=False empties env channels 5-7 (raw 0, as the 16 kHz cut-off in
+    [B, S], readings [B, K], or [B, 2K] with group readings). ultrasound=False empties env channels 5-7 (raw 0, as the 16 kHz cut-off in
     training); rhythm=False zeroes the rhythm features; species (true indices) replaces p with one-hot."""
 
     def __init__(self, net, species, spec_mean, spec_std, env_mean, env_std):
@@ -804,7 +853,7 @@ def load_for_scoring(path, device, cache=None, workers=0):
         if hashlib.sha256((cache.root / name).read_bytes()).hexdigest() != info["fingerprints"][key]:
             raise SystemExit(f"{cache.root / name} differs from the cache this run trained on")
     t = info["species"]
-    net = Flagship(t["fam_of_species"], t["base"], info["prior"], pretrained=None)
+    net = Flagship(t["fam_of_species"], t["base"], info["prior"], pretrained=None, group=readings_group(info))
     net.load_state_dict(ck["ema"])
     net.to(device)
     s = info["settings"]
