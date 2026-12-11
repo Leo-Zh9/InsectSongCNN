@@ -32,10 +32,10 @@ component, at or before the first conflicting (or gap) one. An unresolved compon
 it is never resolved by choice. In the JSON the range is the last shared component, `lo` to `hi` along the chain
 (-1: nothing shared).
 
-**Rule fixes.** Two rule errors were fixed in code (82c9861) before any result was read: the probe gap rule was
+**Rule fixes.** Two rule errors were fixed in code (6466070) before any result was read: the probe gap rule was
 two-sided (a range wholly below zero read "gap"), and "no split point indicated" over-read unresolved components.
 Also fixed then: a split lower end at the sound pools reads at S4, calibration's rule uses per-group entropy, and the
-curve plateau follows the code's definition. Every outcome below is re-derived under the fixed code (0758c01); the
+curve plateau follows the code's definition. Every outcome below is re-derived under the fixed code (c965c1d); the
 gradient outcome under the old rules ("uninformative") is unchanged.
 
 ## Gradient conflict (`model/diag_gradients.py`, GPU)

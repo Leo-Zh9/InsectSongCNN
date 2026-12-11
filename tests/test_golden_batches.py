@@ -1,5 +1,5 @@
 """Golden batches: the first 20 training batches of each of the three stages, for two reference configurations
-of model.train_flagship, must stay exactly what they were on main at commit e8ded52 (the code the seed-1 control
+of model.train_flagship, must stay exactly what they were on main at commit df91f86 (the code the seed-1 control
 of the species recipe trained on).
 
     species_s0:  --task naming --eco-cache <ECO v3 cache> --seed 0
@@ -41,7 +41,7 @@ NEEDS = {"species_s0": lambda: [fl.CACHE / "index.csv", fe.ECO_CACHE / "index.cs
          "T0": lambda: [fl.CACHE / "index.csv"]}
 SETUP_KEYS = ("train_recordings", "val_recordings", "train_windows", "val_windows", "prior")
 
-# Recorded on main at e8ded52 (see the module docstring); never edit by hand to make a change pass.
+# Recorded on main at df91f86 (see the module docstring); never edit by hand to make a change pass.
 GOLDEN = {
     "species_s0": {
         "setup": {

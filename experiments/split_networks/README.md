@@ -34,7 +34,7 @@ frozen listener ahead on temperature means a light split, a tie or loss means ru
 
 **Reproduction.** `naming_s0`'s 4 naming passes run v3's computation, so its stage-1 history had to match v3's
 within 1 point per pass. Stage 1 pass 0 misses: val naming 37.7% against 35.6%, train loss 3.7018 against 3.6961.
-v3's trainer (e682f41) and the current one give identical losses to 15 digits on 3 batches, yet the current trainer
+v3's trainer (fad584a) and the current one give identical losses to 15 digits on 3 batches, yet the current trainer
 run twice differs from itself as much as from the old one (max relative weight difference 0.20 against 0.05). The
 cause is run-to-run floating-point non-determinism, not code drift, and the 2-point margin stands. One seed per
 variant says nothing about seed-to-seed spread.

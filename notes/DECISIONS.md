@@ -473,6 +473,8 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Given up:** a per-cache loss weight (the trainer has none; `--temp-w` also scales the fold-1 terms).
 - **Reopen if:** hourly reanalysis on a host allowed under D41 becomes available, or typed labels from new recordists
   arrive.
+- **Result** (experiments/weather_labels/scores_TW_pairs.json): rejected. The two-pair mean d is +0.03 degC (range
+  -0.28 to +0.35); seed 1 is -0.25 and seed 0 +0.31, and the residual slope range includes zero.
 
 ### R16. Temperature from the expanded naming backbone, in one arm (10 Dec)
 

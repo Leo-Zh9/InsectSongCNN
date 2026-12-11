@@ -183,6 +183,38 @@ as closer tracking of the temperature that place and season leave unexplained. T
 cricket val moves -0.05. The stop rule (d 0 or above) does not fire, so R15 continues to seed 0 (xd_TW0 against
 v3_s0). Adoption still needs E5's "shown better" over both pairs and a residual slope range excluding zero.
 
+## R15 adoption read: both seed pairs (`scores_TW_pairs.json`)
+
+xd_TW0 is xd_TW's launch at seed 0 (settings equal apart from the seed; the code fingerprint differs from xd_TW's).
+Pairs: xd_TW minus tm_T0 (seed 1) and xd_TW0 minus v3_s0 (seed 0), final passes, the same scorer and population as
+above. One set of 2,000 recordist draws scores all four runs, so both pairs and their mean (E5's d) are paired. The
+scored v3_s0 and xd_TW0 predictions match their saved val files within 2e-5 °C.
+
+| Measure | Seed 1: TW minus T0 | Seed 0: TW0 minus v3_s0 | Mean d (E5) |
+|---|---|---|---|
+| recordist-balanced, all val | -0.249 (-0.706 to +0.189) | +0.306 (-0.125 to +0.846) | +0.029 (-0.283 to +0.352) |
+| recordist-balanced, without Poveda | -0.251 (-0.731 to +0.210) | +0.310 (-0.133 to +0.821) | +0.030 (-0.273 to +0.344) |
+| pooled | -0.052 (-0.186 to +0.181) | +0.333 (+0.056 to +1.059) | +0.141 (-0.038 to +0.590) |
+| recordist-balanced, true species | -0.345 (-0.708 to +0.001) | +0.004 (-0.331 to +0.342) | -0.170 (-0.426 to +0.084) |
+| within-species slope | +0.022 (-0.076 to +0.098) | +0.030 (-0.072 to +0.092) | +0.026 (-0.050 to +0.065) |
+| recordist-balanced, cricket val (325, 28) | -0.049 (-0.509 to +0.410) | +0.023 (-0.386 to +0.458) | -0.013 (-0.323 to +0.303) |
+| recordist-balanced, non-cricket val (469, 43) | -0.332 (-0.950 to +0.243) | +0.298 (-0.276 to +0.979) | -0.017 (-0.405 to +0.417) |
+
+- Recordist-balanced MAE per run: T0 3.264, xd_TW 3.016, v3_s0 3.059, xd_TW0 3.365. Within-species slopes: 0.190,
+  0.213, 0.225, 0.255.
+- Residual regression (342 recordings, 55 recordists; the train-fitted place model above), slope of the prediction
+  on the residual: v3_s0 0.235 (0.136 to 0.427), xd_TW0 0.200 (0.074 to 0.412). Difference per pair: seed 1 +0.022
+  (-0.061 to +0.120), seed 0 -0.035 (-0.101 to +0.072), mean -0.007 (-0.062 to +0.078); without Poveda -0.005
+  (-0.058 to +0.078). With month and latitude only (779 recordings): mean +0.050 (-0.045 to +0.078).
+- Error on month, latitude and hour, mean of the two pairs' differences: +0.11 (-0.32 to +0.29), +0.02 (-0.02 to
+  +0.07), -0.01 (-0.05 to +0.05).
+
+**Reading (R15, E5).** Not adopted. Every condition fails: the mean d is +0.029, not -0.10 or lower; its range
+includes zero; the seed-0 pair is positive (+0.306) where seed 1 is negative; the mean without Poveda is +0.030, of
+the opposite sign to the improvement; and the residual slope range includes zero. The seed-1 gain does not repeat at
+seed 0, which matches E3's seed gap of about 0.21 °C. The arm is rejected; the v3 recipe stays the
+temperature recipe. The `wx` caches stay on disk.
+
 ## Files
 
 Each script runs with `python -I` from the repository root (under `uv run --offline` when it imports numpy or the
