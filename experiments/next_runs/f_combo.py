@@ -1,3 +1,4 @@
+"""Averages of final passes and saved passes against xd_N1's final pass on fold-1 val (evidence.md, section 2)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']; bi = boot_idx(per, n=1000)
 pov = np.array(['Poveda' in q for q in per]); full = np.arange(len(y)); npv = np.where(~pov)[0]

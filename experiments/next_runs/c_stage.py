@@ -1,3 +1,4 @@
+"""End of stage 1 (p03) minus the final pass (p17) on fold-1 val, paired recordist bootstrap (evidence.md, section 1)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']; bi = boot_idx(per)
 pov = np.array(['Poveda' in q for q in per])

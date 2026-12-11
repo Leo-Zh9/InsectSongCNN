@@ -1,3 +1,5 @@
+"""Contrasts of known sign (p03 minus p01) under top-1, top-3, MRR and log probability, as z against the spread over
+recordist draws, to choose the most sensitive measure (evidence.md, section 5)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']; bi = boot_idx(per, n=600); full = np.arange(len(y))
 P = {r: [probs(load_pass(r, i)) for i in range(18)] for r in ['xd_N1', 'xd_N1b', 'xd_C1']}; p0 = probs(load_pass('species_s0'))

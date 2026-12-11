@@ -1,3 +1,5 @@
+"""xd_N1 and xd_N1b on the iNaturalist dev set (dev_scores.npz): measures, lossless against lossy, train-count bins
+and seed against seed (evidence.md, section 4)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = np.load(ROOT/'experiments/expand_data/dev_scores.npz', allow_pickle=True)
 ex = set(open(ROOT/'experiments/expand_data/dev_exclude_ids.txt').read().split())

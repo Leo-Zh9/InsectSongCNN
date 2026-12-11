@@ -22,6 +22,9 @@ Used: every pass of xd_N1, xd_N1b, xd_C1. Not used: any pass of xd_N1c after its
 
 ## 1. Training curves: fold-1 val is flat on the main measure from the end of stage 1
 
+Scripts: `b_curves.py` (per-pass curves) and `c_stage.py` (end of stage 1 against the final pass), with their
+`.out` files.
+
 Stage 1 = passes 0 to 3 (species-tempered draws, one warmup and cosine), stage 2 = passes 4 to 7, stage 3 = passes
 8 to 17 (both recording-uniform draws, each a restart). Naming task: every stage is cross-entropy only.
 
@@ -88,6 +91,8 @@ the controls' steps.
 
 ## 2. Averaging: what the saved passes say
 
+Script: `f_combo.py` (`f_combo.out`), the averages of finals and saved passes.
+
 Reference: xd_N1 final (73.2 / 63.6 / 78.8 / 87.9). "vs ref" is species-balanced, paired.
 
 | average of probabilities | P / S / R / T5 | vs ref | without Poveda |
@@ -136,6 +141,9 @@ the two-seed average: -0.0 (-1.8 to +1.4). The pair with both p03 added: -0.4 (s
 replaced by its p03: -0.3 (-2.0 to +2.9) and -1.6 (-3.1 to +0.6).
 
 ## 3. Where xd_N1 fails on fold-1 val
+
+Scripts: `a_val.py` (the val table and family map), `g_rate.py` and `h_fam.py` (by native rate and family), and
+`i_units.py` (the regression over val species; its output is not kept because one line prints recording ids).
 
 Shape of val: 794 recordings, 91 species, 59 recordists. 22 species have one val recording and 34 have one or two;
 48 have one recordist. One recording of a one-recording species is 1.1 points of the main measure; those 22 species
@@ -186,6 +194,8 @@ By train recordings of the species in the expanded set (species-balanced inside 
 
 ## 4. The iNaturalist dev set (422 recordings, 203 units, 52 species, species_s0's prior)
 
+Script: `e_dev.py` (`e_dev.out`).
+
 - xd_N1: 84.8 pooled, 77.0 species-balanced, 86.1 unit-balanced, top-5 92.7. xd_N1b: 83.6, 73.9, 85.8, 92.2.
   Lossless 81.6% (141), lossy 86.5% (281) for xd_N1; 77.3% and 86.8% for xd_N1b.
 - 359 of the 422 recordings are of species with 200 or more train recordings (85.7% species-balanced there); 13
@@ -199,6 +209,8 @@ By train recordings of the species in the expanded set (species-balanced inside 
   to 0.5 (`b6_dev.out`; the two null pairs' draws correlate at 0.00). Common species recorded by phone.
 
 ## 5. What fold-1 val can show
+
+Script: `j_power.py` (`j_power.out`).
 
 | contrast (species-balanced top-1) | value | sd over recordist draws |
 |---|---|---|
@@ -226,6 +238,8 @@ By train recordings of the species in the expanded set (species-balanced inside 
 
 ## 6. Audio that is listed and not trained on
 
+Script: `k_mp3.py` (`k_mp3.out`) for the unused mp3 rows.
+
 | pool | recordings | on the 46 thin val species | note |
 |---|---|---|---|
 | late xeno-canto rows | 345 | 48 (11 species; one gains 10 or more) | 316 by two recordists already in train; median gain per species +2% |
@@ -244,6 +258,9 @@ By train recordings of the species in the expanded set (species-balanced inside 
   recordings on the 149 thin classes and 461 are already trained on.
 
 ## 7. Is the codec band edge a cue? (D6's guard)
+
+Scripts: `q_codec.py`, `r_codec_probe.py` and `s_codec_read.py` (`s_codec_read.out`), with the control in
+`w_codec_ctrl.py` and `x_codec_ctrl_read.py`.
 
 D6 names a simulated cut-off on lossless training recordings as the first run of this phase if the
 lossy-minus-lossless gap is large (dev gain over the controls: +34.1 on lossy files, +16.2 on lossless ones; D40).
@@ -311,6 +328,8 @@ of the 99th percentile of channel 0 (dB above the recording's background).
   weak option. What real faint recordings contain besides the song (D9's noise mixing) is the open lever.
 
 ## 9. Member count, the bar on larger averages, the dev rule's rates, and the low-song pool
+
+Script for R13's step: `step_two_to_three.py` (`step_expanded.json`).
 
 Member-count curve (`b10_curve.out`): fold-1 val, species-balanced, mean over all subsets of the networks named.
 

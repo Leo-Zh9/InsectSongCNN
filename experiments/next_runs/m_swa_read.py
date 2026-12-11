@@ -1,3 +1,5 @@
+"""Reads swa_xd_N1.npz and swa_xd_N1b.npz: networks with averaged weights against the final pass on fold-1 val
+(evidence.md, section 2)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 import os
 zd = np.load(ROOT/'experiments/expand_data/dev_scores.npz', allow_pickle=True)

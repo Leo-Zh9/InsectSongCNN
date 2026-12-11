@@ -1,3 +1,6 @@
+"""Regression over the 91 val species of two-seed accuracy on train count, effective recordists and Tettigoniidae,
+plus the train sources of thin val species and the late xeno-canto rows (evidence.md, section 3). Its output is not
+kept: one line prints recording ids."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 import csv
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']

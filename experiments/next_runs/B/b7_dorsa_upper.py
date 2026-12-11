@@ -1,3 +1,5 @@
+"""Upper bound for the DORSA and ZFMK listings: every listed record on thin classes and thin val species, with no
+screen (evidence.md, section 6)."""
 import sys, csv; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import *
 cnt = train_counts(); z = load_pass('xd_N1'); vs = set(z['species']); classes = list(z['species_list'])

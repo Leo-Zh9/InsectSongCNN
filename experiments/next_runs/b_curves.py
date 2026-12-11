@@ -1,3 +1,4 @@
+"""Per-pass training and fold-1 val curves of the expanded and control runs (evidence.md, section 1)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 import json
 print('== per-pass: stage, lr_last, train_top1, loss | val with prior: pooled / species-bal / recordist / top5')

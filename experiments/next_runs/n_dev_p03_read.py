@@ -1,3 +1,4 @@
+"""Reads dev_p03.npz: the dev set at the end of stage 1 against the final pass (evidence.md, section 1)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 zd = np.load(ROOT/'experiments/expand_data/dev_scores.npz', allow_pickle=True)
 ex = set(open(ROOT/'experiments/expand_data/dev_exclude_ids.txt').read().split()); lp0 = zd['log_prior__species_s0']

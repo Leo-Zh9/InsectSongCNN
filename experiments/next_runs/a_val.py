@@ -1,3 +1,5 @@
+"""Fold-1 val scores of species_s0, xd_C1, xd_N1 and xd_N1b with and without the prior, and where xd_N1's errors fall by
+genus and family (evidence.md, section 3). Writes val_species.pkl for e_dev.py."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = load_pass('xd_N1'); y = yidx(z); sl = list(z['species_list'])
 for run in ['species_s0', 'xd_C1', 'xd_N1', 'xd_N1b']:

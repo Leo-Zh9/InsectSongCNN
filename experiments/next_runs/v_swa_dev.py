@@ -1,3 +1,4 @@
+"""Averaged weights on the dev set: W5 against the final pass, and in the two-seed average (evidence.md, section 2)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 zd = np.load(ROOT/'experiments/expand_data/dev_scores.npz', allow_pickle=True); ex = set(open(ROOT/'experiments/expand_data/dev_exclude_ids.txt').read().split()); lp0 = zd['log_prior__species_s0']; pos = {k: i for i, k in enumerate(zd['ids'])}; sl = list(zd['species_list'])
 S = {r: np.load(HERE/f'swa_{r}.npz', allow_pickle=True) for r in ['xd_N1', 'xd_N1b']}

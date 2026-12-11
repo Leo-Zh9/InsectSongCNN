@@ -1,3 +1,5 @@
+"""Fold-1 val accuracy by family inside each rate group, and by val recordings and windows per species (evidence.md,
+section 3)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']
 pov = np.array(['Poveda' in q for q in per])

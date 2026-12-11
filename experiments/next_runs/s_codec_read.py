@@ -1,3 +1,5 @@
+"""Reads codec_probe.npz: xd_N1 on fold-1 val with a 16 kHz band edge imposed, and whether changed answers move toward
+species trained mostly on lossy files (evidence.md, section 7)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 s = np.load(HERE/'codec_probe.npz', allow_pickle=True)
 print('cut bin', s['cut'], '= %.1f kHz' % (int(s['cut'])*22.05/128), 'template values', float(s['a0']), float(s['a1']))

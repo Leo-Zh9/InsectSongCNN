@@ -1,3 +1,5 @@
+"""Shared helpers for the scripts in this folder: saved predictions, ranks, balanced measures, recordist bootstrap
+indices and the train table from tables.pkl. Not run on its own."""
 import pickle, json, numpy as np
 from pathlib import Path
 from collections import Counter, defaultdict

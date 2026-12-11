@@ -1,3 +1,5 @@
+"""Reads codec_ctrl.npz: the control for the band-edge probe, the same bins replaced without a codec look
+(evidence.md, section 7)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 s = np.load(HERE/'codec_probe.npz', allow_pickle=True); c = np.load(HERE/'codec_ctrl.npz', allow_pickle=True)
 zd = np.load(ROOT/'experiments/expand_data/dev_scores.npz', allow_pickle=True); ex = set(open(ROOT/'experiments/expand_data/dev_exclude_ids.txt').read().split()); lp0 = zd['log_prior__species_s0']; pos = {k: i for i, k in enumerate(zd['ids'])}

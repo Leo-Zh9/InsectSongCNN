@@ -1,3 +1,5 @@
+"""Reads gain_probe.npz: xd_N1 on fold-1 val and the dev set with every song turned 12 dB fainter, by song-level third
+(evidence.md, section 8)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 g = np.load(HERE/'gain_probe.npz', allow_pickle=True); L = np.load(HERE/'snr.npz', allow_pickle=True)
 zd = np.load(ROOT/'experiments/expand_data/dev_scores.npz', allow_pickle=True); ex = set(open(ROOT/'experiments/expand_data/dev_exclude_ids.txt').read().split()); lp0 = zd['log_prior__species_s0']; pos = {k: i for i, k in enumerate(zd['ids'])}

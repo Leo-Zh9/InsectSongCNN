@@ -1,3 +1,5 @@
+"""Spread of the paired species-balanced difference over recordist draws, and the projected sd for K seed pairs
+(evidence.md, section 5)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']; bi = boot_idx(per, n=2000)
 A, B, C, S0 = probs(load_pass('xd_N1')), probs(load_pass('xd_N1b')), probs(load_pass('xd_C1')), probs(load_pass('species_s0'))

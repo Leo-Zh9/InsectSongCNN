@@ -1,3 +1,5 @@
+"""Fold-1 val by native sample rate: the above-96 kHz group against the rest, expanded against control networks
+(evidence.md, section 3)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from common import *
 import csv
 z = load_pass('xd_N1'); y = yidx(z); sp = z['species']; per = z['person']; sl = list(z['species_list'])
