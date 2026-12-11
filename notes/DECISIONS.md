@@ -47,6 +47,8 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R13](#r13-more-seeds-join-the-naming-average-on-the-measured-step-from-two-members-to-three-10-dec) | More seeds join the naming average on the measured step from two members to three (10 Dec) |
 | [R14](#r14-recipe-variants-judged-on-the-inaturalist-dev-set-with-fold-1-val-as-a-guard-10-dec) | Recipe variants judged on the iNaturalist dev set, with fold-1 val as a guard (10 Dec) |
 | [R15](#r15-weather-station-temperatures-label-extra-rows-for-the-temperature-network-in-one-arm-10-dec) | Weather-station temperatures label extra rows for the temperature network, in one arm (10 Dec) |
+| [R16](#r16-temperature-from-the-expanded-naming-backbone-in-one-arm-10-dec) | Temperature from the expanded naming backbone, in one arm (10 Dec) |
+| [R17](#r17-a-cricket-readings-head-for-temperature-judged-on-cricket-val-with-an-all-class-guard-10-dec) | A cricket readings head for temperature, judged on cricket val with an all-class guard (10 Dec) |
 
 **Data**
 
@@ -641,6 +643,47 @@ model.
 - **Given up:** a per-cache loss weight (the trainer has none; `--temp-w` also scales the fold-1 terms).
 - **Reopen if:** hourly reanalysis on a host allowed under D41 becomes available, or typed labels from new recordists
   arrive.
+
+### R16. Temperature from the expanded naming backbone, in one arm (10 Dec)
+
+- **Read before the arm:** naming training helps temperature (experiments/split_networks: a temperature-only network
+  is worse by +0.23 to +0.28 degC pooled, ranges excluding zero), and the temperature network's stage 1 sees only
+  fold-1 train (7,594 rows, 26 recordists). xd_N1b's stage-1 end saw 17,576 rows from 1,480 recordists. Against it:
+  adding ECO-train left temperature unchanged (+0.01), and xd_N1's posterior in v3_s0's reader did not help (N2).
+- **Chosen:** xd_TI1. Stages 2 and 3 of the current temperature recipe at seed 1 start from
+  `data/.cache/flagship/xd_N1b/passes/p03.pt` (`--init-from`, parameters only, never the `fam`, `A0` or `log_prior`
+  buffers; `--passes 0,4,10`). The comparison is the temperature recipe current when it runs (T0, or xd_TW if R15
+  adopts it); seed 0 starts from xd_N1's p03.pt against v3_s0 (or xd_TW0), so no new control is trained.
+- **Confounds named and not separated:** the start uses EMA weights where T0 entered stage 2 from raw ones, fresh
+  AdamW moments where T0 carries one optimiser across stages, and p03's recomputed BatchNorm statistics. The exact
+  control (the same `--init-from` on tm_T0/passes/p03.pt) is not run: stage 1 ends at the cosine floor, stage 2
+  restarts its warmup, and the decision is about the recipe as it would be run.
+- **Read:** fold-1 val, recordist-balanced MAE, d = arm minus comparison, paired recordist bootstrap (E5).
+- **Stop:** if d is 0 or above after seed 1.
+- **Adopt:** E5's "shown better" over both pairs: mean d -0.10 or lower, range excluding zero, both pairs negative,
+  same sign without Poveda. No "kept" outcome. Simulated (a seed component of sd 0 to 0.25 included): an arm with no
+  effect is adopted 2 to 14% of the time, a true -0.3 degC 59 to 82%.
+- **Reopen if:** a raw-weight stage-1 end is saved by the trainer, which would allow the exact control cheaply.
+
+### R17. A cricket readings head for temperature, judged on cricket val with an all-class guard (10 Dec)
+
+- **Read before the arm (N5):** inside the 30 cricket classes a decision-time mask changes nothing (+0.02) and the true
+  species gives 2.78 against 2.71, so a cricket gain has to come from training.
+- **Chosen:** xd_CK1. A second Linear of 16 readings for the cricket classes (Gryllidae, Trigonidiidae,
+  Gryllotalpidae); the temperature readout uses the cricket readings for the posterior's cricket part and the shared
+  readings for the rest, so all 203 classes keep a temperature. Built after every existing module, so with the flag
+  off the shared weights at a seed are unchanged. Comparison: the temperature recipe current when it runs, at seed 1.
+- **Read:** recordist-balanced MAE on cricket val (325 recordings, 28 recordists), d = arm minus comparison, paired
+  recordist bootstrap, 2,000 draws.
+- **Stop after seed 1:** if cricket d is 0 or above, or the non-cricket val range (469 recordings, 43 recordists) is
+  wholly above zero.
+- **Adopt after seed 0:** cricket mean d -0.10 or lower with a range excluding zero; both pairs negative; the same sign
+  without Poveda; the cricket within-species slope not lower in point value; on non-cricket val the two-pair mean's
+  range not wholly above zero; and on all val (E2's measure) the two-pair mean 0 or lower in point value, so no class
+  is paid for by the others. Recorded as "shown on cricket val, not on the main measure (E2)".
+- **What the rule does** (simulated, seed component included): an arm with no effect is adopted 2 to 9% of the time, a
+  true -0.5 degC (N5's aim) 73 to 90%, a true -0.3 41 to 49%.
+- **Reopen if:** cricket val grows enough to resolve -0.3 degC more than half the time.
 
 ## Data
 
