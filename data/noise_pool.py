@@ -1,4 +1,4 @@
-"""The noise pool pass of notes/DECISIONS.md D9 (10 Dec lines): one pass over the fold-1, iNaturalist and
+"""The noise pool pass of notes/DECISIONS.md D9: one pass over the fold-1, iNaturalist and
 xeno-canto shards, written beside the caches before the shards go (D34).
 
     nice -n 10 uv run --offline python data/noise_pool.py            # writes data/.cache/noise_d9/

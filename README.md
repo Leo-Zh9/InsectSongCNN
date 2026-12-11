@@ -69,7 +69,8 @@ over windows (`model/flagship.py`). Nothing was pretrained on audio.
 | Correlation after removing place, date and hour | 0.11 | **0.30** |
 
 The naming column is the current naming CNN (xd_N1); the temperature rows are the temperature CNN (v3_s0). Details
-of the first-to-current comparison: `notes/METHOD.md`.
+of the first-to-current comparison: `notes/METHOD.md`. Commands that train and score both networks:
+[Reproduce](#reproduce).
 
 ### Temperature
 

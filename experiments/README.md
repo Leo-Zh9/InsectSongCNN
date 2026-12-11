@@ -27,3 +27,31 @@ the locked test sets were not used. Decision IDs refer to `notes/DECISIONS.md`.
 | `next_runs/` | Checks on the expanded naming network: curves, averaging, errors, codec and loudness cues | Evidence for more seeds, the dev-set rule and noise mixing | R13, R14, D9 |
 | `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists | N4, R15 |
 | `scope/` | Which group of species can both networks be good on? | All 203 stay; crickets are the headline group | N5 |
+
+## Settled research questions
+
+These left notes/RESEARCH_QUESTIONS.md: each is either a method already in use or a run deliberately not made.
+
+- **Q2.1** How is the optimal initial learning rate determined? Untested. A 3,000-batch range test puts the edge at
+  62.5 times the current rates (the current rate is 1.6% of it, below the plan's one-twentieth trigger; a 500-batch
+  test found no edge). The variant it points to, S1 at 6.25 times the rate, was not run (`train_method/`).
+- **Q2.6** Can longer training at lower learning rates improve accuracy without increasing overfitting? Untested. The
+  one slot went to S2 (reduce-on-plateau, up to 24 passes), which was not run; v3_s0's stage 3 recovered from 3.54 to
+  3.38 °C as the cosine rate fell.
+- **Q2.7** Would stronger regularisation (dropout 0.2, weight decay 0.05) improve the species network? Untested. S4
+  was not run. The one run with those settings, the joint network's control, also changed the draws and was worse
+  (+0.29 °C pooled, range +0.08 to +0.51; `warming_twins/`).
+- **Q8.1** Should species-balanced accuracy remain the primary classification metric? Method, in use
+  (`notes/DECISIONS.md` E2). It is noisy: 22 val species have one recording, each worth about 1.1 points.
+- **Q8.2** How can improvements be shown consistent across recordists? Method: recordist-disjoint val,
+  recordist-bootstrap ranges, recordist-balanced measures and results without Poveda, who holds 460 of 856 val rows
+  (`notes/DECISIONS.md` E3). Val is 71.0% recordings at 44.1 or 48 kHz against 15.5% of train, and Poveda is 79% of
+  val's low-rate group, so rate and recordist are tangled (`cheap_reads/`).
+- **Q8.5** How can hyperparameters be optimized efficiently within the available compute? Method: one screening run
+  per candidate at a matched seed, an entry bar of half the threshold, then a fresh confirmation pair; per-pass saves
+  replay selection on CPU. Six candidates were screened and none passed. Grid, random, Bayesian and
+  successive-halving search are not used.
+- **Q8.6** How can repeated experimentation be kept from overfitting the validation set? Method: rules fixed before
+  each evaluation, a second development set (`notes/DECISIONS.md` E1, R14), and the locked fold-1 test and ECO-test
+  untouched. Fold-1 val is development data; the ensemble analysis alone added 18 naming and 18 temperature
+  differences on it (`ensembles/`).

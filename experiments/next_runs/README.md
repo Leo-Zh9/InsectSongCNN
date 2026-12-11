@@ -4,7 +4,7 @@ This folder holds the scripts and raw outputs for a round of checks on the expan
 control runs: training curves, averaging, error patterns, codec and loudness cues, and audio not yet used. The
 checks run on CPU from saved files, and none of them scores a test part.
 
-It is the evidence behind DECISIONS R13, R14 and the 10 Dec lines of D4, D6 and D9. `evidence.md` is the write-up. The
+It is the evidence behind DECISIONS R13, R14, D4, D6 and D9. `evidence.md` is the write-up. The
 scripts and their raw outputs are beside it, and the scripts that sections 4, 6 and 9 cite as `b2_sources`,
 `b5_short`, `b6_dev`, `b7_dorsa_upper`, `b8_gate_sim`, `b10_curve` and `b11_bar` are in `B/`.
 
