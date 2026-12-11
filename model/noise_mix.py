@@ -1,4 +1,4 @@
-"""Training-time noise mixing of notes/DECISIONS.md D9 (10 Dec lines), the stationary kind, for the arm R14 runs.
+"""Training-time noise mixing of notes/DECISIONS.md D9, the stationary kind, for the arm R14 runs.
 
     train_flagship ... --noise-mix data/.cache/noise_d9          # off unless given
 

@@ -1,4 +1,4 @@
-"""The noise probe at scoring of notes/DECISIONS.md D9 (10 Dec lines): does added noise make loud dev recordings
+"""The noise probe at scoring of notes/DECISIONS.md D9: does added noise make loud dev recordings
 read like faint ones?
 
     OMP_NUM_THREADS=4 nice -n 10 uv run --offline python -m model.noise_probe --device cpu --choices FILE
@@ -482,7 +482,7 @@ def main(argv=None):
         what, follows = ("not decided: only " + ", ".join(kinds) + " read, and it does not pass",
                          "D9's outcome needs the kinds not read")
     result = {
-        "decision": "notes/DECISIONS.md D9, 10 Dec lines",
+        "decision": "notes/DECISIONS.md D9",
         "choices_sha256": choices_sha,
         "pool": {"meta_sha256": _sha(Path(a.pool) / "meta.json"), "kept_windows": pool_meta["counts"]["kept_windows"]},
         "donors": {"stored": {"windows": len(stored_i),

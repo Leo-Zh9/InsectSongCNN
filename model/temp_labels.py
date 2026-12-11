@@ -15,7 +15,7 @@ below) sort every recording into a tier, highest letter wins:
      lamp set-up with the lamp stated absent or remote, a "capt" tag in the recordist's file name, reared from
      nymphs.
   A  no caveat stated (the method is not stated either; A is "nothing said", not "verified").
-The three earlier counts (lamp 402, caged 81, "Temperature unknown" 44; notes/SONG_FEATURES_REPORT.md) are
+The three earlier counts (lamp 402, caged 81, "Temperature unknown" 44; experiments/song_features/README.md) are
 reproduced by LEGACY. Other signals: rounding class, one value over a session, same place and hour pairs
 (model/song_features.py's rule), values far from other recordists' labels of the same month, latitude band and
 day part, one value over a recordist's whole output. Evidence: v3_s0's and T0's val error by val-side class;
@@ -61,7 +61,7 @@ N_BOOT = metrics.N_BOOT
 
 # ---------- remark rules ----------
 
-# the earlier counts (notes/SONG_FEATURES_REPORT.md section 4), on fold-1 train
+# the earlier counts (experiments/song_features/README.md section 4), on fold-1 train
 LEGACY = {"lamp": re.compile(r"lamp|bulb", re.I), "caged": re.compile(r"cage", re.I),
           "unknown": re.compile(r"temperature unknown", re.I)}
 LEGACY_COUNTS = {"lamp": 402, "caged": 81, "unknown": 44}
