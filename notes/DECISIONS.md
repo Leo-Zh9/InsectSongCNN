@@ -541,6 +541,9 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
   of the time.
 - **Given up:** R14's dev-first judgement for this one variant; dev is a guard here, not the gate.
 - **Reopen if:** seed 1 reaches a verdict.
+- **Result** (experiments/noise_mix/scores_NZ1.json): seed 1 meets every condition, so xd_NZ2 runs. Val
+  species-balanced d +5.0 points (range +0.9 to +8.5), +7.4 without Poveda; pooled +1.3 (-0.4 to +6.6);
+  recordist-balanced +5.3 (+0.7 to +11.5); dev +0.9 (-1.7 to +3.5).
 
 ## Data
 

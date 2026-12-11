@@ -44,6 +44,46 @@ member a side; both reproduce their history.jsonl top-1) and `score_flagship.boo
 - R14 stops the variant at seed 0. Seeds 1 and 2 stay untrained. The val gain is one seed pair on the main measure
   and stays description (E3): R14 judges a recipe variant on the dev set.
 
+## Seed 1 under R18 (xd_NZ1)
+
+xd_NZ1 is xd_N1b's launch line at seed 1 plus `--noise-mix data/.cache/noise_d9`; the two run.json settings differ
+in the noise mix alone. R18 reads it against xd_N1b with the methods above. **Verdict: CONTINUE** to xd_NZ2 (seed 2,
+against xd_N1c).
+
+### Val (794 recordings, 59 recordists)
+
+Both runs reproduce their history.jsonl top-1, and xd_N1b its 73.6 pooled and 64.6 species-balanced.
+
+| Top-1 | xd_N1b | xd_NZ1 | d | range | without Poveda (351, 58) |
+|---|---|---|---|---|---|
+| Species-balanced | 64.6 | 69.7 | **+5.0** | +0.9 to +8.5 | +7.4 (+1.8 to +9.3) |
+| Pooled | 73.6 | 74.8 | +1.3 | -0.4 to +6.6 | +3.7 (0.0 to +7.9) |
+| Recordist-balanced | 74.8 | 80.1 | +5.3 | +0.7 to +11.5 | +5.4 (+0.7 to +11.4) |
+
+### Dev (422 recordings, 203 units, 52 species)
+
+xd_N1b's and species_s0's logits come from `experiments/expand_data/dev_scores6.npz` (same last.pt, same inat cache
+fingerprints as the xd_NZ1 read). The join check passes and the two runs' log priors match exactly.
+
+| species_s0's prior | xd_N1b | xd_NZ1 | d | range |
+|---|---|---|---|---|
+| Unit-balanced top-1, all files | 85.9 | 86.8 | **+0.9** | -1.7 to +3.5 |
+| Lossless (141 recordings, 58 units) | 81.0 | 84.6 | +3.6 | -3.2 to +10.8 |
+| Lossy (281 recordings, 159 units) | 87.1 | 87.3 | +0.2 | -2.8 to +3.3 |
+| Species-balanced, all files | 86.2 | 87.5 | +1.2 | -2.2 to +4.5 |
+| Pooled, all files | 83.7 | 85.1 | +1.4 | -1.0 to +3.9 |
+
+### R18 conditions
+
+- Val species-balanced d +5.0 (range +0.9 to +8.5), +7.4 without Poveda: +2.0 or more, range excluding zero, same
+  sign. Met.
+- Val pooled d +1.3 (-0.4 to +6.6) and recordist-balanced d +5.3 (+0.7 to +11.5): neither range lies wholly below
+  zero. Met.
+- Dev d +0.9 (-1.7 to +3.5): the range does not lie wholly below zero. Met.
+- All three hold, so xd_NZ2 runs next. Adoption rests on the E5 mean of seeds 1 and 2 (R18): mean d +2.0 or more,
+  range excluding zero, both pairs positive. Seed 0 stays out of the pool.
+
 ## Files
 
 - `scores_NZ0.json`: counts, measures and ranges for both reads, the gate values and the verdict.
+- `scores_NZ1.json`: the same for xd_NZ1 against xd_N1b, with R18's three conditions.

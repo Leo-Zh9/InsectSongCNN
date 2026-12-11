@@ -10,6 +10,9 @@ ranges.
 
 ## 11 Dec
 
+- **Noise mixing, seed 1: continues to seed 2.** xd_NZ1 against xd_N1b: fold-1 val species-balanced 69.7 against
+  64.6, d +5.0 points (range +0.9 to +8.5), +7.4 without Poveda; pooled +1.3, recordist-balanced +5.3; dev +0.9 (range
+  -1.7 to +3.5). Adoption rests on the mean of seeds 1 and 2 (xd_NZ2). R18; `experiments/noise_mix/scores_NZ1.json`.
 - **Weather-station labels: rejected under R15.** Over both seeds, recordist-balanced error d +0.03 degC (range -0.28
   to +0.35), +0.03 without Poveda; seed 1 -0.25, seed 0 +0.31, so the pairs disagree in sign. True species -0.17
   (-0.43 to +0.08); residual slope -0.01 (-0.06 to +0.08). Temperature keeps T0's recipe.
