@@ -8,6 +8,14 @@ Main measures (E2): species-balanced top-1 on fold-1 val for naming, recordist-b
 the held-out iNaturalist observers (422 recordings, 203 units; D11). Ranges are 95% paired recordist bootstrap
 ranges.
 
+## 11 Dec
+
+- **Weather-station labels, seed 1: continues to seed 0.** xd_TW against tm_T0, recordist-balanced error d -0.25 degC
+  (range -0.71 to +0.19), -0.25 without Poveda; pooled -0.05; true species -0.35 (-0.71 to +0.00). Within-species
+  slope 0.21 against 0.19; the residual slope on month, latitude and hour does not move (+0.02, -0.06 to +0.12).
+  R15 stops only at d of 0 or above, so seed 0 (xd_TW0) runs; adoption is not yet met. R15;
+  `experiments/weather_labels/scores_TW.json`.
+
 ## 10 Dec
 
 - **Noise mixing, seed 0: stopped under R14, reopened under R18.** xd_NZ0 against xd_N1: dev +0.9 points (range

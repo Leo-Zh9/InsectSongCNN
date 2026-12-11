@@ -148,6 +148,41 @@ MAE 1.07, mean difference (label minus typed) -0.49 °C at an offset of 0.64, wi
 within 0.5 °C of the station. That shows times, offsets and station matching work; it does not measure label
 quality.
 
+## R15 read: xd_TW against tm_T0, seed 1 (`scores_TW.json`)
+
+Final passes (p17) on full fold-1 val (794 recordings, 59 recordists), scored on CPU with `model.score_split`'s
+loaders; the predictions match the trainer's val files within 2e-5 °C. Ranges: paired recordist bootstrap, 2,000
+draws. d = TW minus T0, °C; negative favours TW.
+
+| Population | Recordings, recordists | T0 recordist-balanced | TW recordist-balanced | d recordist-balanced | d pooled |
+|---|---|---|---|---|---|
+| all val | 794, 59 | 3.264 | 3.016 | -0.249 (-0.706 to +0.189) | -0.052 (-0.186 to +0.181) |
+| without Poveda | 351, 58 | 3.258 | 3.006 | -0.251 (-0.731 to +0.210) | +0.017 (-0.225 to +0.233) |
+| cricket val | 325, 28 | 3.082 | 3.033 | -0.049 (-0.509 to +0.410) | -0.048 (-0.243 to +0.327) |
+| non-cricket val | 469, 43 | 3.514 | 3.183 | -0.332 (-0.950 to +0.243) | -0.054 (-0.263 to +0.164) |
+
+- **True species** fed in (N2's readout with a one-hot posterior): T0 3.464, TW 3.119 recordist-balanced, d -0.345
+  (-0.708 to +0.001). As for v3_s0, the true species is worse than each run's own posterior (T0 +0.200, TW +0.103).
+- **Within-species slope:** T0 0.190 (0.073 to 0.265), TW 0.213 (0.088 to 0.272), d +0.022 (-0.076 to +0.098). With
+  the true species: 0.239 and 0.267.
+- **Residual regression** (val rows with a month, latitude and local hour: 342 recordings, 55 recordists). A place
+  model fitted on fold-1 train typed labels (5,801 rows; temperature = 47.94 - 0.829 month - 0.340 latitude - 0.328
+  hours after 06:00) scores MAE 4.06 on these rows. Each run's prediction regressed on the place model P and its
+  residual y - P:
+  - slope on the residual: T0 0.222 (0.102 to 0.428), TW 0.244 (0.134 to 0.450), TW minus T0 +0.022 (-0.061 to
+    +0.120); without Poveda +0.023 (-0.062 to +0.120);
+  - slope on P: T0 0.365, TW 0.368, TW minus T0 +0.004 (-0.149 to +0.086).
+  - Error (prediction minus typed) on month, latitude and hour, per unit: T0 +0.56, +0.04, -0.12; TW +0.51, +0.04,
+    -0.11; TW minus T0 -0.05 (-0.38 to +0.16), +0.01 (-0.03 to +0.09), +0.01 (-0.06 to +0.09). Every range
+    includes zero.
+  - Month and latitude only (779 recordings): residual slope TW minus T0 +0.037 (-0.043 to +0.084).
+
+**Reading (R15, E3).** d is below zero and past E5's -0.10 in point value, with the same sign without Poveda, but its
+range includes zero, and the residual slope difference is +0.02 with a range including zero: the gain does not show
+as closer tracking of the temperature that place and season leave unexplained. The gain sits in non-cricket val;
+cricket val moves -0.05. The stop rule (d 0 or above) does not fire, so R15 continues to seed 0 (xd_TW0 against
+v3_s0). Adoption still needs E5's "shown better" over both pairs and a residual slope range excluding zero.
+
 ## Files
 
 Each script runs with `python -I` from the repository root (under `uv run --offline` when it imports numpy or the
