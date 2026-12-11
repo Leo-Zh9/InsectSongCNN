@@ -192,7 +192,7 @@ train on the probabilities it will receive stands on its own.
 naming-only's probabilities are flatter and more honest than v3's; v3's reader trains on v3's sharper ones,
 which fits the +0.31 °C mismatch in the checkpoint combinations.
 
-## Training curves (`model/diag_curves.py`, CPU)
+## Training curves (`experiments/diagnostics/diag_curves.py`, CPU)
 
 **Method.** One markdown table from every history.jsonl (v3, naming, temp, ctrl, warm; eco runs have train columns
 only): loss parts, train top-1, val top-1, val MAE, LR per pass, stage boundaries. temp_s0's val MAE runs through its
@@ -236,7 +236,7 @@ code. Features go to data/.cache/diag/ (git-ignored).
     uv run --offline python -m model.diag_gradients --device mps --out experiments/diagnostics/gradients.json
     uv run --offline python -m model.diag_probes --device mps --gradients experiments/diagnostics/gradients.json \
         --out experiments/diagnostics/probes.json
-    uv run --offline python -m model.diag_curves --device mps --out experiments/diagnostics/curves.json
+    uv run --offline python -m experiments.diagnostics.diag_curves --device mps --out experiments/diagnostics/curves.json
 
 Re-applying the rules after a code fix, CPU only (`diag_probes --reuse` reruns only its CPU part):
 

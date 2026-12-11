@@ -1,6 +1,6 @@
-"""Synthetic checks for model/ensemble_pair.py: alignment by recording id, the plain probability mean, the checks
-on members and seeds, the gate, every difference and its range against a plain recomputation, the table without
-Poveda, the per-source table and the dev read. No real data is read."""
+"""Synthetic checks for experiments/ensembles/ensemble_pair.py: alignment by recording id, the plain probability mean,
+the checks on members and seeds, the gate, every difference and its range against a plain recomputation, the table
+without Poveda, the per-source table and the dev read. No real data is read."""
 import json
 import sys
 from pathlib import Path
@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model import ensemble_pair as ep  # noqa: E402
-from model import ensemble_read as er  # noqa: E402
+from experiments.ensembles import ensemble_pair as ep  # noqa: E402
+from experiments.ensembles import ensemble_read as er  # noqa: E402
 from model import metrics  # noqa: E402
 from model import score_dev as sd  # noqa: E402
 from model.train_flagship import correct  # noqa: E402

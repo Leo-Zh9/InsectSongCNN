@@ -6,10 +6,10 @@ the gain is under one point. Second question: does the recording's native sample
 since every contrast range spans zero.
 
 No training and no new inference: both checks use saved fold-1 val predictions on CPU. This describes development
-data; nothing here selects a model or a setting. Code: `model/cheap_reads.py` (tests: `tests/test_cheap_reads.py`).
+data; nothing here selects a model or a setting. Code: `experiments/cheap_reads/cheap_reads.py` (tests: `tests/test_cheap_reads.py`).
 Numbers: `results.json`.
 
-    nice -n 10 uv run --offline python -m model.cheap_reads
+    nice -n 10 uv run --offline python -m experiments.cheap_reads.cheap_reads
 
 Population: fold-1 val, 794 recordings, 59 recordists (every "Poveda" name counted as one; Poveda holds 443
 recordings), 91 species. Ranges are 95% from 2,000 recordist-bootstrap draws (seed 0), paired within a table.

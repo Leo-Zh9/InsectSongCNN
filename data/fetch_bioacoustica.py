@@ -1,6 +1,6 @@
 """Raw audio and a manifest for BioAcoustica (bio.acousti.ca), the Natural History Museum tape collection.
 
-The listing is the set of public tables data/source_survey.py already holds under
+The listing is the set of public tables experiments/sourcing/source_survey.py already holds under
 data/.cache/sourcing/bioacoustica/ (recordings.csv, details.csv, taxa.txt, copied from
 github.com/BioAcoustica/audioblast_ingest). bio.acousti.ca itself is not called; the files sit on
 files.audioblast.org.

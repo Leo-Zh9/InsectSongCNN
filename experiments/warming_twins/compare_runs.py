@@ -1,6 +1,6 @@
 """Paired comparison of flagship runs on fold-1 val, each run read once from last.pt.
 
-    uv run --offline python -m model.compare_runs v3=data/.cache/flagship/v3_s0 \
+    uv run --offline python -m experiments.warming_twins.compare_runs v3=data/.cache/flagship/v3_s0 \
         ctrl=data/.cache/flagship/ctrl_s0 warm=data/.cache/flagship/warm_s0 --device mps
 
 Written for the thermal experiment: v3, its matched control, warming twins. Same population, references, metrics

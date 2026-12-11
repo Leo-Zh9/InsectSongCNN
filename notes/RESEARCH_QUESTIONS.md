@@ -48,7 +48,7 @@ recipe); S1 and S3 are species recipe runs at seed 0.
 | Q7.5 | Can temperature ranges be balanced within a species? | a tempered temperature-balanced run at the same seed | tempered draws keep 84% of the effective sample at 9.5 draws a pass; 115 val recordings sit in bins with no train recording of their species (experiments/temp_labels/README.md) |
 | Q7.6 | Should reliable labels count more? | a run dropping non-measurements and down-weighting lamp-heated labels | tiers on fold-1 train: 6,232 no caveat, 916 unusual condition, 396 not the insect's temperature, 50 not a measurement (experiments/temp_labels/README.md, experiments/song_features/README.md; D8) |
 | Q7.8 | Would a reader trained on the naming network's probabilities beat v3_s0? | that reader, fixed before it runs | only swaps tested: naming_s0's makes it worse (+0.31 °C, +0.01 to +0.67), xd_N1's +0.075 (experiments/temp_posterior) |
-| Q8.4 | How many runs establish a gain? | a power estimate from a measured seed distribution | rates of the dev-set rule in notes/DECISIONS.md R14; what fold-1 val can show in experiments/next_runs/evidence.md, section 5 |
+| Q8.4 | How many runs establish a gain? | a power estimate from a measured seed distribution | rates of the dev-set rule in notes/DECISIONS.md R14; what fold-1 val can show in experiments/naming_checks/evidence.md, section 5 |
 | Q8.7 | What shows that training has reached the data's limits? | a learning curve over nested fractions of train recordists; a label-noise estimate | not tested |
 
 ## 1. Training duration and convergence
@@ -89,7 +89,7 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
 - **Status:** Inconclusive
 - All runs keep EMA weights (0.999) at the final pass. Averaging the predictions of a run's last 4 passes: T0
   -0.016 °C (range -0.071 to +0.035), S1 +0.4 and S3 -1.0 points (experiments/ensembles/README.md).
-- Averaged weights of the expanded runs' last passes stay unadopted (experiments/next_runs/evidence.md, section 2).
+- Averaged weights of the expanded runs' last passes stay unadopted (experiments/naming_checks/evidence.md, section 2).
   No run compares EMA against raw weights.
 - **Would change it:** an EMA against raw comparison; more seeds.
 
@@ -217,7 +217,7 @@ median is 2.75 on fold-1 train plus ECO-train and 1.98 on fold-1 train alone (ex
   -5.7 (-21.2 to +19.4); v3_s0 temperature +0.29 °C (-0.77 to +1.32); naming_s0 -14.5 (-33.3 to +4.1)
   (experiments/cheap_reads/README.md, experiments/diversity/README.md). Every range spans zero.
 - Recordist confounds rate (Poveda is 79% of val's low-rate group). The expanded set moves the low-rate share of
-  training to about 52%, and xd_N1's low-rate val recordings do not score lower (experiments/next_runs/evidence.md,
+  training to about 52%, and xd_N1's low-rate val recordings do not score lower (experiments/naming_checks/evidence.md,
   section 3).
 - **Would change it:** a low-rate simulation run scored by rate group.
 

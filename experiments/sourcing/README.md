@@ -9,7 +9,7 @@ Metadata only: download no audio (HEAD requests check the file links), and read 
 Measure everything against fold 1 (`data/splits/exp1_fold1.csv`): 7,766 train recordings of 203
 species by 32 recordists, and 108 recordists held out in val or test.
 
-- Script: `data/source_survey.py` (subcommands `pool`, `gbif`, `gbifdetail`, `inat`, `insectset`, `ecoonline`,
+- Script: `experiments/sourcing/source_survey.py` (subcommands `pool`, `gbif`, `gbifdetail`, `inat`, `insectset`, `ecoonline`,
   `xcgap`, `bioacoustica`, `write`).
 - Numbers: `results.json`. Per-species tables: the `.csv` files in this folder. Raw metadata:
   `data/.cache/sourcing/` (72 MB, git-ignored). The download that follows: `DOWNLOADS.md`.

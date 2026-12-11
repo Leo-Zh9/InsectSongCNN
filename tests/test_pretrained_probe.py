@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "data"))
 import prepare_data as prep  # noqa: E402
-from model import pretrained_probe as pp  # noqa: E402
+from experiments.pretrained_probe import pretrained_probe as pp  # noqa: E402
 
 N_FREQ = pp.P_NFFT // 2 + 1
 

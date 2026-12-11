@@ -9,10 +9,10 @@ the expanded-data networks does not become the current naming model (D40).
 
 No training and no inference: every number comes from saved val predictions, on CPU.
 
-    nice -n 10 uv run --offline python -m model.ensemble_read --device cpu
+    nice -n 10 uv run --offline python -m experiments.ensembles.ensemble_read --device cpu
     uv run --offline --with pytest pytest tests/test_ensemble_read.py
 
-- Code: `model/ensemble_read.py`.
+- Code: `experiments/ensembles/ensemble_read.py`.
 - Results: `results.json` (every value with its range, on all val and without Poveda).
 - Log: `logs/read.log`.
 - Ensemble predictions in the pass-file format: `data/.cache/analysis/ensembles/` (git-ignored).
@@ -125,11 +125,11 @@ No ensemble beats v3_s0.
 A single expanded-data network against an ensemble mixes the gain from averaging with the gain from data. Here each side
 averages two seeds of one recipe, so the comparison of the expanded-data naming gain holds ensemble size equal.
 
-    nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
+    nice -n 10 uv run --offline python -m experiments.ensembles.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
         --out experiments/ensembles/pair_results.json
     uv run --offline --with pytest pytest tests/test_ensemble_pair.py
 
-Code: `model/ensemble_pair.py`. Results: `pair_results.json`, which also records each member's input file, seed
+Code: `experiments/ensembles/ensemble_pair.py`. Results: `pair_results.json`, which also records each member's input file, seed
 and number of train recordings. It leaves `results.json` unchanged.
 
 ### Members and contrasts (fixed before the expanded-data networks' final numbers existed)
@@ -172,7 +172,7 @@ its `--out`. From it, compute the same columns and differences with score_dev's 
 species-balanced and pooled top-1 on all, lossless and lossy files) and its bootstrap over observer units, under
 the members' own priors and with species_s0's prior on every member. There is no top-5, since score_dev has none.
 
-    nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
+    nice -n 10 uv run --offline python -m experiments.ensembles.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
         --out experiments/ensembles/pair_results.json --dev-preds experiments/expand_data/dev_scores.npz \
         --dev-a species_s0,c1 --dev-b n1,n1b --dev-prior species_s0 \
         --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt

@@ -1,11 +1,11 @@
 """Convert the PANNs Cnn14 checkpoint (an untrusted pickle) into a plain .npz of numeric arrays.
 
-    uv run --offline python -I model/panns_convert.py <in.pth> <out.npz>
+    uv run --offline python -I experiments/pretrained_probe/panns_convert.py <in.pth> <out.npz>
 
 The only place the downloaded file is unpickled, and only with weights_only=True (tensors and plain containers;
 no code is run from the file). If that refuses the file, the script stops: there is no fallback. The output is
 written with np.savez (no pickle) and holds the state dict under its own keys, plus `__meta__sha256` and
-`__meta__bytes` of the input file as arrays. model/pretrained_probe.py reads only the .npz, with
+`__meta__bytes` of the input file as arrays. experiments/pretrained_probe/pretrained_probe.py reads only the .npz, with
 allow_pickle=False.
 """
 import hashlib

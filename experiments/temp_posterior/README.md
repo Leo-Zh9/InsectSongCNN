@@ -33,7 +33,7 @@ Fixed before the first forward pass:
 
 ## Checks (all pass)
 
-The pipeline reproduces every earlier number. MAE and naming values are in `results.json`; `analyze.py` prints
+The pipeline reproduces every earlier number. MAE and naming values are in `results.json`; `analyse.py` prints
 the two maximum gaps and does not store them.
 
 | Check | Here | Reference |
@@ -114,7 +114,7 @@ Cell tables for both networks and the per-recordist breakdown are in [tables.md]
   predictions no single recordist decides the sign (+0.067 without the largest).
 - By true temperature: 21 to 30 +0.087, 30 and over +0.028, 15 to 21 -0.034, under 15 -0.006. The same shape, much
   stronger, with the true species given: 21 to 30 +0.245, 15 to 21 -0.097.
-- The posterior moves single predictions a lot (mean |change| 0.85 °C per recording, printed by `analyze.py`) and
+- The posterior moves single predictions a lot (mean |change| 0.85 °C per recording, printed by `analyse.py`) and
   the changes cancel.
 
 ### The true species is not an upper bound on the main measure
@@ -122,7 +122,7 @@ Cell tables for both networks and the per-recordist breakdown are in [tables.md]
 With the true species, v3_s0 scores 3.179 recordist-balanced, +0.120 (-0.247 to +0.472) against its own posterior,
 and tm_T0 3.464, +0.200 (-0.211 to +0.598). Pooled it is better: -0.167 (-0.253 to +0.124) and -0.319 (-0.458 to
 +0.119). A one-hot posterior applies each species' slope at full strength: the spread of the prediction rises from
-3.69 to 4.61 °C and its slope on the true temperature from 0.425 to 0.600 (printed by `analyze.py`). That helps
+3.69 to 4.61 °C and its slope on the true temperature from 0.425 to 0.600 (printed by `analyse.py`). That helps
 outside 21 to 30 °C and costs inside it, where most recordists' recordings are. The hedged posterior works as
 shrinkage, so a sharper, more accurate posterior has nothing to give on recordist-balanced error with these
 predictions. On pooled error the room is 0.17 °C for v3_s0, and xd_N1's posterior takes 0.03 of it.
@@ -147,14 +147,14 @@ Run from the repository root:
 
     D=experiments/temp_posterior
     nice -n 10 uv run --offline python -I $D/extract.py
-    nice -n 10 uv run --offline python -I $D/analyze.py
+    nice -n 10 uv run --offline python -I $D/analyse.py
     nice -n 10 uv run --offline python -I $D/extra.py
 
 - `extract.py`: forward passes of last.pt through `score_split.load_run` (EMA weights, own prior, BatchNorm
   recomputed on the run's own train mix), val groups fed as `score_flagship.predict` feeds them. Writes
   `groups_<run>.npz` beside itself (git-ignored; per group: owner, T, logits + log prior, 16 readings; per run: A,
   slope, log prior, species).
-- `analyze.py`: every table except the per-recordist block; it prints the checks and description lines and does
+- `analyse.py`: every table except the per-recordist block; it prints the checks and description lines and does
   not store them. Metrics `metrics.mae`, `metrics.balanced_mae`, `metrics.within_species_slope`; ranges
   `score_flagship.boot_table`, 2,000 recordist draws, seed 0, one set of draws for all columns, run on all val and
   without Poveda. Writes `results.json` (pooled, species-balanced and slope levels and paired differences without

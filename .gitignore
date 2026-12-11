@@ -20,13 +20,13 @@ experiments/expand_data/logs/screen_TB.log
 experiments/expand_data/logs/screen_N1.log
 experiments/expand_data/logs/screen_N1b.log
 experiments/temp_posterior/groups_*.npz
-experiments/temp_posterior/analyze_out.txt
+experiments/temp_posterior/analyse_out.txt
 
-# next_runs: intermediates the scripts write beside themselves (rebuilt by the scripts; see the README there)
-experiments/next_runs/*.npz
-experiments/next_runs/*.pkl
-experiments/next_runs/B/*.npz
-experiments/next_runs/B/*.pkl
+# naming_checks: intermediates the scripts write beside themselves (rebuilt by the scripts; see the README there)
+experiments/naming_checks/*.npz
+experiments/naming_checks/*.pkl
+experiments/naming_checks/B/*.npz
+experiments/naming_checks/B/*.pkl
 experiments/expand_data/dev_scores3.npz
 
 # survey and tier outputs that print recordist names: kept local

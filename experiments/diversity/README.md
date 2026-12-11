@@ -18,7 +18,7 @@ sampling setting.
 It extends `experiments/per_species/naming/`, which finds val species with 100+ train recordings far above
 species with under 20 and leaves the recordist count as description.
 
-- Code: `model/diversity_read.py` (tests: `tests/test_diversity_read.py`).
+- Code: `experiments/diversity/diversity_read.py` (tests: `tests/test_diversity_read.py`).
 - Numbers: `results.json` (headline block under `summary`). Full tables, written by the code: `tables.md`. Logs:
   `logs/`.
 
@@ -223,6 +223,6 @@ This is sampling arithmetic; it says nothing about whether accuracy follows.
 
 ## Reproduce
 
-    nice -n 10 uv run --offline python -m model.diversity_read noise-sim
-    nice -n 10 uv run --offline python -m model.diversity_read read
+    nice -n 10 uv run --offline python -m experiments.diversity.diversity_read noise-sim
+    nice -n 10 uv run --offline python -m experiments.diversity.diversity_read read
     uv run --offline --with pytest pytest tests/test_diversity_read.py

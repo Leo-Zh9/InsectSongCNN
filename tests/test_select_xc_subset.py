@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "data"))
 import create_splits as cs  # noqa: E402
 import prepare_data as pd  # noqa: E402
 import select_xc_subset as sx  # noqa: E402
-import source_survey as ss  # noqa: E402
+from experiments.sourcing import source_survey as ss  # noqa: E402
 
 BY_SA = "http://creativecommons.org/licenses/by-sa/4.0/"
 COLUMNS = ["recording_id", "species", "temperature_c", "recordist", "date", "year", "month", "lat", "lon",

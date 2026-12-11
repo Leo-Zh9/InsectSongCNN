@@ -9,9 +9,9 @@ Part 1, labels: xeno-canto's recordist-typed air temperature. Remark rules (regu
 recording into a tier, highest letter wins: D not a measurement; C the label does not describe what the insect
 experienced; B unusual condition, the label still describes the air around the insect; A no caveat stated. LEGACY
 reproduces the three earlier counts. Other signals: rounding class, one value over a session, same place and hour
-pairs (model/song_features.py's rule), values far from other recordists' labels of the same month, latitude band
-and day part, one value over a recordist's whole output. Evidence: v3_s0's and T0's val error by val-side class;
-for train-side tiers the leave-own-recordist-out species-mean residual; each exclusion rule's cost per species.
+pairs (experiments/song_features/song_features.py's rule), values far from other recordists' labels of the same month,
+latitude band and day part, one value over a recordist's whole output. Evidence: v3_s0's and T0's val error by val-side
+class; for train-side tiers the leave-own-recordist-out species-mean residual; each exclusion rule's cost per species.
 
 Part 2, sampling. Per species: the fold-1 train temperature histogram in 2 °C bins, and what a within-species
 temperature-balanced draw would do (species' share of draws unchanged; a bin with probability proportional to
@@ -133,7 +133,7 @@ def rounding_class(y):
 
 
 def hour(t):
-    """Clock time as hours (model/song_features.py's rule)."""
+    """Clock time as hours (experiments/song_features/song_features.py's rule)."""
     m = re.match(r"(\d{1,2})[:h.](\d{2})", t or "")
     return int(m.group(1)) + int(m.group(2)) / 60 if m else None
 
@@ -167,7 +167,7 @@ def session_flags(rows):
 
 def same_hour_pairs(rows):
     """Pairs of one person at one date and place (coordinates to 0.01 degree) within 1 h, as
-    model/song_features.label_audit: [(i, j, |label difference|)]."""
+    experiments/song_features/song_features.label_audit: [(i, j, |label difference|)]."""
     near = defaultdict(list)
     for i, r in enumerate(rows):
         if r["date"] and r["time"] and r["lat"] is not None and r["lon"] is not None:
@@ -662,9 +662,9 @@ RATE_MIN_REF, RATE_MIN_RANGE = 10, 6.0
 
 def song_rate_check(train):
     """Does a flagged recording sing faster than its label implies? Per species: log pulse rate ("fast" of
-    model/song_features.py) on the label, fitted on tier A and B rows of OTHER recordists; the residual of each row
-    in log units (positive = faster than the label implies). The reference slopes are far below the physiological
-    one (the measured rate is noisy), so the residual is not converted to °C."""
+    experiments/song_features/song_features.py) on the label, fitted on tier A and B rows of OTHER recordists; the
+    residual of each row in log units (positive = faster than the label implies). The reference slopes are far below the
+    physiological one (the measured rate is noisy), so the residual is not converted to °C."""
     if not SONG_FEATURES.exists():
         return {"available": False}
     z = np.load(SONG_FEATURES, allow_pickle=False)

@@ -61,9 +61,9 @@ does not hold. Counts are of thin classes (149) only.
 
 ## Method
 
-- Thin classes: exactly the ones `experiments/next_runs/B/b2_sources.py` takes: the class list
+- Thin classes: exactly the ones `experiments/naming_checks/B/b2_sources.py` takes: the class list
   of the xd_N1 val pass and `common.train_counts()` under 100 (149 of 203; 46 are val species).
-- New names: the `known` rule of `data/source_survey.py` (`gbifdetail`), whose output `b2_sources.py` and
+- New names: the `known` rule of `experiments/sourcing/source_survey.py` (`gbifdetail`), whose output `b2_sources.py` and
   `b7_dorsa_upper.py` use. A credit counts as known when one of its `create_splits.name_key` keys, or a surname of one of
   its people, is already in the project's set of names. Three changes move the counts:
   (a) The set of known names is every name now in the project, not only `data/records.csv`: xeno-canto rows of every
@@ -87,7 +87,7 @@ does not hold. Counts are of thin classes (149) only.
 - `thin_class_survey_per_class.csv` beside this file: one row per thin class: train count, new-name recordings per
   source, and the three combined counts with their distinct new names (numbers only).
 - The listings as fetched, the name set and the fetch and count scripts hold recordist names and the repo does not
-  keep them. The new-name rule is `data/source_survey.py`'s, with the three changes stated under Method.
+  keep them. The new-name rule is `experiments/sourcing/source_survey.py`'s, with the three changes stated under Method.
 
 ## Not determined
 

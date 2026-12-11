@@ -1,6 +1,6 @@
 """Which song characteristics carry air temperature within a species? CPU only, fold-1 TRAIN recordings only.
 
-    uv run --offline python -m model.song_features            # features (cached) + evaluation + label audit
+    uv run --offline python -m experiments.song_features.song_features  # features (cached), evaluation, label audit
 
 Val is never read: all numbers come from recordist-disjoint folds inside fold-1 train. The v3 cache holds no test set.
 

@@ -192,7 +192,7 @@ All smoke-tested on CPU and in place before T0. The trainer refuses to resume af
 - `--schedule single`, `--draws tempered` for all stages, `--lr-scale`, `--temp-w`.
 - `model/select_pass.py`: the frozen rule, the temperature reset, and the 200-split cross-fit (recordist-balanced
   measures), CPU only.
-- `model/lr_range.py`: the range test.
+- `experiments/train_method/lr_range.py`: the range test.
 - Reduce-on-plateau mode, keyed on val half A only, added between runs only if a conditional launches.
 
 ## Order

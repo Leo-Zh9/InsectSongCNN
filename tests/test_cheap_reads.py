@@ -7,7 +7,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from model import cheap_reads as cr  # noqa: E402
+from experiments.cheap_reads import cheap_reads as cr  # noqa: E402
 
 
 def arr(logits, log_prior, species, names=("a", "b")):

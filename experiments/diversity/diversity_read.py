@@ -1,8 +1,8 @@
 """Recording quantity against recordist diversity, hierarchical sampling, and noise sources for background mixing.
 No training, CPU only, saved val predictions only; nothing here selects a model, pass, threshold or setting.
 
-    nice -n 10 uv run --offline python -m model.diversity_read noise-sim   # reads about 600 windows from the shards
-    nice -n 10 uv run --offline python -m model.diversity_read read        # writes experiments/diversity/
+    nice -n 10 uv run --offline python -m experiments.diversity.diversity_read noise-sim # about 600 shard windows
+    nice -n 10 uv run --offline python -m experiments.diversity.diversity_read read      # writes experiments/diversity/
 
 Populations and Part 1 rules (fixed before the read): experiments/diversity/README.md. Read sets: fold-1 train,
 ECO-train (every id checked against eco_part == train), fold-1 val (saved predictions in
@@ -34,7 +34,7 @@ import numpy as np
 
 from model import per_species_naming as psn
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 V3 = DATA / ".cache" / "v3"
 ECO = DATA / ".cache" / "eco"

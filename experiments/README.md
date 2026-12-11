@@ -24,7 +24,7 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `temp_posterior/` | Does a better species posterior lower temperature error? | No | N2 |
 | `sourcing/` | Where can more training audio come from? | iNaturalist and BioAcoustica first; open hosts now exhausted | D3, D4, D25, D46 |
 | `expand_data/` | Do iNaturalist, BioAcoustica and more xeno-canto recordings improve the networks? | Naming adopted (xd_N1), temperature rejected | D40, D39, E5 and others |
-| `next_runs/` | Checks on the expanded naming network: curves, averaging, errors, codec and loudness cues | Evidence for more seeds, the dev-set rule and noise mixing | R13, R14, D9 |
+| `naming_checks/` | Checks on the expanded naming network: curves, averaging, errors, codec and loudness cues | Evidence for more seeds, the dev-set rule and noise mixing | R13, R14, D9 |
 | `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists | N4, R15 |
 | `scope/` | Which group of species can both networks be good on? | All 203 stay; crickets are the headline group | N5 |
 | `noise_mix/` | Does mixing background noise into training help naming? | Seed 0: dev +0.9 (gate +1.0), val species-balanced +8.3; seed 1 decides | D9, R14, R18 |

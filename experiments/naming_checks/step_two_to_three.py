@@ -6,9 +6,9 @@ set (score_dev's predictions, under the prior named by --dev-prior, less the exc
 of the members' probability vectors, as experiments/ensembles does. Prints the count of further seeds R13's rule
 gives. Reads val and dev rows only.
 
-    uv run --offline python -I experiments/next_runs/step_two_to_three.py --runs xd_N1,xd_N1b,xd_N1c \
+    uv run --offline python -I experiments/naming_checks/step_two_to_three.py --runs xd_N1,xd_N1b,xd_N1c \
         --dev-names n1,n1b,n1c --dev-preds experiments/expand_data/dev_scores3.npz --dev-prior species_s0 \
-        --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt --out experiments/next_runs/step_expanded.json
+        --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt --out experiments/naming_checks/step_expanded.json
 """
 import argparse
 import itertools

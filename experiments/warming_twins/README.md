@@ -11,7 +11,7 @@ recordings, and the regularisation used alongside it makes things worse.
 - Data: fold-1 validation (794 recordings, 91 species, 59 recordists). Every validation recordist is absent from
   training (checked), so the whole set measures generalisation to new recordists. The test set stays locked.
 - Scoring: last pass, recording level, recordist bootstrap with shared draws across runs. Raw scores are in
-  `data/.cache/flagship/compare_val.json`, compared with `model.compare_runs` (v3_s0, ctrl_s0, warm_s0).
+  `data/.cache/flagship/compare_val.json`, compared with `experiments.warming_twins.compare_runs` (v3_s0, ctrl_s0, warm_s0).
 - Three runs:
   - **v3:** the main network, unchanged.
   - **Control:** v3 plus recordist-balanced sampling, dropout 0.2 and weight decay 0.05.

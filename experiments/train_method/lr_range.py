@@ -1,6 +1,6 @@
 """Learning-rate range test on the species setup (train_flagship --task naming --eco-cache), train loss only.
 
-    uv run --offline python -m model.lr_range --eco-cache data/.cache/eco/v3 \
+    uv run --offline python -m experiments.train_method.lr_range --eco-cache data/.cache/eco/v3 \
         --out experiments/train_method/lr_range.json
 
 The network, data and loss are train_flagship's for --task naming --eco-cache at its start: fold-1 train plus

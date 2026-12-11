@@ -1,6 +1,7 @@
 """Two CPU reads on saved fold-1 val predictions; no training, no inference, nothing here selects a model.
 
-    nice -n 10 uv run --offline python -m model.cheap_reads [--out experiments/cheap_reads/results.json]
+    nice -n 10 uv run --offline python -m experiments.cheap_reads.cheap_reads \
+        [--out experiments/cheap_reads/results.json]
 
 Read 1, strength of the species prior at decision time. Naming is argmax(logits + tau * log_prior); the trained
 networks use tau = 1. For tau in TAUS: pooled, species-balanced and recordist-balanced top-1 on the full val,
@@ -33,7 +34,7 @@ import numpy as np
 
 from model.train_flagship import POVEDA, recordist
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 NAMING = ROOT / "data" / ".cache" / "analysis" / "naming"
 TEMP_FILE = ROOT / "data" / ".cache" / "analysis" / "temp" / "v3_s0_val.npz"
 S1_FILE = ROOT / "data" / ".cache" / "flagship" / "tm_S1" / "passes" / "p17_val.npz"

@@ -19,7 +19,7 @@ safeguards override anything earlier in it.
 
 | Job | Network | What changes | Command flags | Baseline |
 |---|---|---|---|---|
-| lr_range | species | learning-rate range test, train loss only | `model.lr_range` | |
+| lr_range | species | learning-rate range test, train loss only | `experiments.train_method.lr_range` | |
 | T0 | temperature | v3 recipe, seed 1 (variability, baseline) | `--seed 1` | v3_s0 (seed gap) |
 | T1 | temperature | drop stage 2 | `--seed 1 --passes 4,0,10` | T0 |
 | T5 | temperature | adaptive learning rate in the joint stage | `--seed 1 --passes 4,0,10 --lr-plateau` | T0 and T1 |

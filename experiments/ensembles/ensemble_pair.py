@@ -1,7 +1,7 @@
 """Two seed-matched ensembles of naming networks read against each other on fold-1 val, CPU only.
 
-    nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
-        --out experiments/ensembles/pair_results.json \
+    nice -n 10 uv run --offline python -m experiments.ensembles.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b \
+        --device cpu --out experiments/ensembles/pair_results.json \
         [--dev-preds experiments/expand_data/dev_scores.npz --dev-a species_s0,c1 --dev-b n1,n1b \
          --dev-prior species_s0 --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt]
 
@@ -10,7 +10,7 @@ Rules: experiments/ensembles/README.md (matched two-seed ensembles). No training
 Inputs: --a and --b name run folders under data/.cache/flagship/ in seed order; member i of --a and of --b must
 carry the same settings.seed in run.json (--allow-seed-mismatch reads anyway and records it). A member is its
 final pass (the last history.jsonl line, read with select_pass.load, sha256-checked); species_s0's predictions are
-data/.cache/analysis/naming/species_s0_val.npz. Ensembles as model.ensemble_read; metrics
+data/.cache/analysis/naming/species_s0_val.npz. Ensembles as experiments.ensembles.ensemble_read; metrics
 score_split.naming_metrics; ranges score_flagship.boot_table (2,000 recordist draws, seed 0, paired); every table
 on all val and on val without Poveda.
 Contrasts: B - A (primary, species-balanced top-1), b[i] - a[i], mean_B - mean_A, each ensemble minus each of its
@@ -31,9 +31,9 @@ from pathlib import Path
 
 import numpy as np
 
-from model import ensemble_read as er
+from experiments.ensembles import ensemble_read as er
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "experiments" / "ensembles" / "pair_results.json"
 SAVED = {"species_s0": er.ANALYSIS / "naming" / "species_s0_val.npz"}    # members without a passes folder
 MEASURES = ("top1", "species_top1", "recordist_top1", "top5")
@@ -410,7 +410,7 @@ def main(argv=None):
     ap.add_argument("--dev-exclude-ids", default=None, help="a file of dev recording ids to leave out of the read")
     a = ap.parse_args(argv)
     if Path(a.out).resolve() == er.RESULTS.resolve():
-        ap.error("--out is the results file of model.ensemble_read; pick another file")
+        ap.error("--out is the results file of experiments.ensembles.ensemble_read; pick another file")
     ma, mb = parse_members(a.a, a.b)
     dev = None
     if a.dev_preds:

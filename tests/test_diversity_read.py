@@ -1,5 +1,6 @@
-"""Synthetic checks for model/diversity_read.py: coverage figures, the stratified contrast, the logistic fit, the
-label rule, draw probabilities and pass statistics, the noise pool, the ultrasound signature and the mixing maths."""
+"""Synthetic checks for experiments/diversity/diversity_read.py: coverage figures, the stratified contrast, the logistic
+fit, the label rule, draw probabilities and pass statistics, the noise pool, the ultrasound signature and the mixing
+maths."""
 import csv
 import sys
 from collections import Counter
@@ -9,7 +10,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model import diversity_read as dr  # noqa: E402
+from experiments.diversity import diversity_read as dr  # noqa: E402
 
 
 def row(species, recordist, sr=96000, date="2020-01-01", lat=1.0, lon=2.0):

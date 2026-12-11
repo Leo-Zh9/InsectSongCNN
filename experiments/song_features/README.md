@@ -23,7 +23,7 @@ cache.
   repetition rate in four bands from 0.4 to 250 Hz), timing (pulse and chirp duration, pause, pulses per chirp,
   duty, singing share), variability (rhythm regularity, period spread, window-to-window rate spread), spectrum
   (carrier, centroid, bandwidth, second harmonic) and amplitude (where a pulse peaks, level change in a chirp).
-- Code: `model/song_features.py`. Raw: `data/.cache/v3/song_eval.json`, predictions `song_cv_pred.npz`.
+- Code: `experiments/song_features/song_features.py`. Raw: `data/.cache/v3/song_eval.json`, predictions `song_cv_pred.npz`.
 
 ## 1. The other hand-made measures add little beyond pulse rate
 

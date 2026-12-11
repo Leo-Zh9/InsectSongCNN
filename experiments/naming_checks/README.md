@@ -1,4 +1,4 @@
-# experiments/next_runs
+# experiments/naming_checks
 
 This folder holds the scripts and raw outputs for a round of checks on the expanded naming network and its
 control runs: training curves, averaging, error patterns, codec and loudness cues, and audio not yet used. The
@@ -12,7 +12,7 @@ scripts and their raw outputs are beside it, and the scripts that sections 4, 6 
 
 From the repo root, CPU only (the forward-pass scripts set four torch threads):
 
-    nice -n 10 uv run --offline python -I experiments/next_runs/NAME.py > experiments/next_runs/NAME.out
+    nice -n 10 uv run --offline python -I experiments/naming_checks/NAME.py > experiments/naming_checks/NAME.out
 
 `python -I` leaves the script's folder off the import path, so each script adds the folder of `common.py` itself.
 Each script takes the repo root from its own file location. Order: `build_tables.py` first, then the scripts in
@@ -22,6 +22,8 @@ order satisfies every dependency below. `common.py` is the shared helper; do not
 - `d_swa.py` takes one run name: run it with `xd_N1` and again with `xd_N1b`. With `xd_C1` it stops on a field
   that run's `run.json` lacks (evidence section 2).
 - `b_curves.py` reads the per-pass curves; `b_curves.out` is its output.
+- `noise_probe.py` stands outside the run order: `python -m experiments.naming_checks.noise_probe` runs it (its
+  docstring gives the arguments), and it writes `noise_probe.json`.
 - Keep no `i_units.out`: one line of it prints recording ids. `i_units.py` is here.
 - `build_tables.py` and the five scripts that only make an intermediate (`d_swa`, `l_dev_p03`, `r_codec_probe`,
   `w_codec_ctrl`, `aa_gain_probe`) print progress and gate lines only and have no `.out` here.

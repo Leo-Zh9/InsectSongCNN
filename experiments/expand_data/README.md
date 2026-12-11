@@ -180,7 +180,7 @@ Ranges in brackets are recordist or species bootstraps.
   3.44), and its within-species slope on their labels is +0.053 (-0.015 to +0.134) against +0.239 (+0.140 to +0.329)
   on val and +0.285 on val recordings at 44.1 or 48 kHz. It is flat indoors (+0.079) and in the field (-0.095), and
   the labels spread as widely within a species as val's (3.26 °C both).
-- **A hand-measured pulse rate cannot say why.** The rate of `model/song_features.py` (autocorrelation peak in the
+- **A hand-measured pulse rate cannot say why.** The rate of `experiments/song_features/song_features.py` (autocorrelation peak in the
   species' band) is as repeatable on the tapes as on the originals: two halves of a recording agree at correlation
   0.68 against 0.73, median gap 2.6% against 1.9%. Over the 26 species with 8 or more museum and 15 or more original
   train recordings, its within-species slope on the label is +0.31% per °C on the originals (-0.68 to +1.19), -0.02

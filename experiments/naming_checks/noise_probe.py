@@ -1,12 +1,13 @@
 """Noise probe at scoring (notes/DECISIONS.md D9): whether added noise makes loud dev recordings read like faint ones.
 
-    OMP_NUM_THREADS=4 nice -n 10 uv run --offline python -m model.noise_probe --device cpu --choices FILE
+    OMP_NUM_THREADS=4 nice -n 10 uv run --offline python -m experiments.naming_checks.noise_probe --device cpu \
+        --choices FILE
 
 Fixed before the probe, nothing chosen here:
 - kinds: "stored", a window of the stored pool (data/noise_pool.py, (a)); "stationary", noise with a donor
   background's spectrum, envelope channels at the donor's median band levels (data/noise_pool.py, (b)). Donors
   are iNaturalist train rows only;
-- noise goes into the loud third of the dev recordings (thirds as experiments/next_runs/z_snr.py records them) so
+- noise goes into the loud third of the dev recordings (thirds as experiments/naming_checks/z_snr.py records them) so
   that each recording's song level (the 99th percentile of the cache's channel 0, median over its first four
   windows) falls to the faint third's median;
 - five draws from a fixed seed; the loud third's top-1 (species_s0's prior, D37's exclude list) averaged over the
@@ -19,7 +20,7 @@ Noise is mixed in power into every stored window of a loud recording at full res
 the recording is rebuilt as cache_v3 builds a cache; one gain per recording and draw puts its song level on the
 target.
 
-Writes --out (default experiments/next_runs/noise_probe.json): counts and rates only, no recording id or
+Writes --out (default experiments/naming_checks/noise_probe.json): counts and rates only, no recording id or
 recordist. Per-recording detail goes to probe_detail.npz in the pool folder (git-ignored). Reads no test row:
 baselines.check_lock and score_dev's dev-only prediction call.
 """
@@ -31,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "data"))
 import noise_pool as npool  # noqa: E402
@@ -46,7 +47,7 @@ EXPAND_DATA = ROOT / "experiments" / "expand_data"
 DEV_SCORES = EXPAND_DATA / "dev_scores.json"
 DEV_PREDS = EXPAND_DATA / "dev_scores.npz"
 EXCLUDE = EXPAND_DATA / "dev_exclude_ids.txt"
-OUT = ROOT / "experiments" / "next_runs" / "noise_probe.json"
+OUT = ROOT / "experiments" / "naming_checks" / "noise_probe.json"
 RUNS = (("xd_N1", "n1"), ("xd_N1b", "n1b"))      # run folder, its name in dev_scores
 PRIOR = "species_s0"
 RECORD_THIRDS = {"n1": (80.1, 87.1, 87.2), "n1b": (75.2, 88.6, 87.2)}   # faint, middle, loud (evidence.md 8)

@@ -1,6 +1,6 @@
 """Equal-weight ensembles of networks already trained, read on fold-1 val (no training, no inference, CPU only).
 
-    nice -n 10 uv run --offline python -m model.ensemble_read --device cpu \
+    nice -n 10 uv run --offline python -m experiments.ensembles.ensemble_read --device cpu \
         [--out experiments/ensembles/results.json]
 
 Inputs are saved val predictions in the pass-file format of train_flagship.val_arrays (ids, species, person, y, T,
@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FLAGSHIP = ROOT / "data" / ".cache" / "flagship"
 ANALYSIS = ROOT / "data" / ".cache" / "analysis"
 CACHE_OUT = ANALYSIS / "ensembles"

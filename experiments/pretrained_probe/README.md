@@ -64,10 +64,10 @@ without Poveda, and the same sign appears on ECO-train (part C, approximated inp
 - `Cnn14_mAP=0.431.pth`, 327,428,481 bytes, Zenodo record 3987831 (the official PANNs release, Kong et al. 2020).
   sha256 `0dc499e40e9761ef5ea061ffc77697697f277f6a960894903df3ada000e34b31`, md5
   `541141fa2ee191a88f24a3219fff024e`.
-- The file is a pickle, treated as untrusted. `model/panns_convert.py` loads it once with
+- The file is a pickle, treated as untrusted. `experiments/pretrained_probe/panns_convert.py` loads it once with
   `torch.load(..., weights_only=True)` under `python -I` and writes the 84 state-dict arrays to a plain `.npz`;
   everything else reads that with `allow_pickle=False`. It drops the only other entry (`iteration`).
-- `model/pretrained_probe.py` writes Cnn14 out with the checkpoint's key names; all 84 keys load with matching
+- `experiments/pretrained_probe/pretrained_probe.py` writes Cnn14 out with the checkpoint's key names; all 84 keys load with matching
   shapes (strict). Six blocks of two 3x3 convolutions with BatchNorm and ReLU; blocks 1 to 5 end in 2x2 average
   pooling, block 6 does not pool; mean over mel, max plus mean over time, fc1.
 - Frontend: the checkpoint's own STFT kernels (a periodic Hann window of 1,024 samples times cos and sin, to within
@@ -196,17 +196,17 @@ points above the frozen one, on recordists the fine-tuned networks never saw.
 
 ## Files and reproduction
 
-Code: `model/pretrained_probe.py`, `model/panns_convert.py`, `tests/test_pretrained_probe.py`. Numbers:
+Code: `experiments/pretrained_probe/pretrained_probe.py`, `experiments/pretrained_probe/panns_convert.py`, `tests/test_pretrained_probe.py`. Numbers:
 `results.json`. Tables: [tables.md](tables.md). Logs: `logs/`.
 
 ```
-uv run --offline python -I model/panns_convert.py "data/.cache/pretrained/panns/raw/Cnn14_mAP=0.431.pth" data/.cache/pretrained/panns/cnn14.npz
-uv run --offline python -m model.pretrained_probe calibrate
-uv run --offline python -m model.pretrained_probe check
-uv run --offline python -m model.pretrained_probe embed --pop fold1 --device mps
-uv run --offline python -m model.pretrained_probe embed --pop eco --device mps
-uv run --offline python -m model.pretrained_probe analyse
-uv run --offline python -m model.pretrained_probe converge
+uv run --offline python -I experiments/pretrained_probe/panns_convert.py "data/.cache/pretrained/panns/raw/Cnn14_mAP=0.431.pth" data/.cache/pretrained/panns/cnn14.npz
+uv run --offline python -m experiments.pretrained_probe.pretrained_probe calibrate
+uv run --offline python -m experiments.pretrained_probe.pretrained_probe check
+uv run --offline python -m experiments.pretrained_probe.pretrained_probe embed --pop fold1 --device mps
+uv run --offline python -m experiments.pretrained_probe.pretrained_probe embed --pop eco --device mps
+uv run --offline python -m experiments.pretrained_probe.pretrained_probe analyse
+uv run --offline python -m experiments.pretrained_probe.pretrained_probe converge
 uv run --offline --with pytest pytest tests/test_pretrained_probe.py
 ```
 

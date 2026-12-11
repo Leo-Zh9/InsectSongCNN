@@ -1,11 +1,12 @@
 """Frozen-feature probe: PANNs Cnn14 (AudioSet) against ImageNet ResNet-18, for naming species on new recordists.
 
-    uv run --offline python -m model.pretrained_probe check                      # port sanity check
-    uv run --offline python -m model.pretrained_probe calibrate                  # level offset, input scaling
-    uv run --offline python -m model.pretrained_probe embed --pop fold1 [--device mps] [--limit 50]
-    uv run --offline python -m model.pretrained_probe embed --pop eco [--device mps]
-    uv run --offline python -m model.pretrained_probe analyse                    # CPU: classifiers, tables
-    uv run --offline python -m model.pretrained_probe converge                   # CPU: fits that hit the limit
+    uv run --offline python -m experiments.pretrained_probe.pretrained_probe check      # port sanity check
+    uv run --offline python -m experiments.pretrained_probe.pretrained_probe calibrate  # level offset, input scaling
+    uv run --offline python -m experiments.pretrained_probe.pretrained_probe embed --pop fold1 [--device mps] \
+        [--limit 50]
+    uv run --offline python -m experiments.pretrained_probe.pretrained_probe embed --pop eco [--device mps]
+    uv run --offline python -m experiments.pretrained_probe.pretrained_probe analyse    # CPU: classifiers, tables
+    uv run --offline python -m experiments.pretrained_probe.pretrained_probe converge   # CPU: fits that hit the limit
 
 Design, results and caveats, including the weights' source and how the input is approximated:
 experiments/pretrained_probe/README.md. No network is trained here: frozen forward passes, then a linear
@@ -15,7 +16,7 @@ Populations: fold-1 train and val (score_flagship.populations, the v3 cache) and
 ECO-test recordings are never read: the fold-1 ids come from the train and val parts only and are checked
 against the split file; ECO rows whose eco_part is not train are skipped as the index files are read.
 
-Weights: data/.cache/pretrained/panns/cnn14.npz (written by model/panns_convert.py), read with
+Weights: data/.cache/pretrained/panns/cnn14.npz (written by experiments/pretrained_probe/panns_convert.py), read with
 allow_pickle=False; every checkpoint key must load (strict). Input: Cnn14's log-mel approximated from the saved
 linear spectrograms (fold-1 audio is not on disk). Segments: a recording's v3 song windows, adjacent ones joined
 in pairs for the log-mel models; a recording's embedding is the mean over its segments (or windows).
@@ -45,7 +46,7 @@ from model import score_flagship as sf
 from model import score_split as ss
 from model.train_flagship import POVEDA, recordist
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 PANNS_NPZ = DATA / ".cache" / "pretrained" / "panns" / "cnn14.npz"
 OUT = DATA / ".cache" / "analysis" / "pretrained_probe"

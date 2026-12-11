@@ -60,7 +60,7 @@ SOURCES = {
 }
 STRATUM = (9.5, 12.0)          # dB by the song rule's statistic: at or above the first, under the second
 PROM_MAX = 6.0
-PROM_HALF = 12                 # running-median half width in bins, about 2 kHz (model.diversity_read.PROM_HALF)
+PROM_HALF = 12                 # half width in bins, about 2 kHz (experiments.diversity.diversity_read.PROM_HALF)
 CAP = 30                       # windows a recordist
 LEVEL_WINDOWS = 4
 BAND = np.fft.rfftfreq(256, 1 / 44_100) >= 2_000     # the bins above 2 kHz, as the song rule reads them
@@ -128,7 +128,8 @@ def prominence_of(spectrum, half=PROM_HALF, band=BAND):
 
 
 def prominence(spec_db, half=PROM_HALF, band=BAND):
-    """Narrow-band prominence of a window (F x T dB), as model.diversity_read.prominence (float64 input)."""
+    """Narrow-band prominence of a window (F x T dB), as experiments.diversity.diversity_read.prominence (float64
+    input)."""
     return prominence_of(np.median(np.asarray(spec_db, np.float64), axis=1), half, band)
 
 

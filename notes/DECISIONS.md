@@ -262,7 +262,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
     from the start, half-weight temperature loss, one continuous schedule, species-tempered draws throughout) all have
     ranges including zero: inconclusive, not shown worse.
   - A network stopped after stage 1 scores like the final one on fold-1 val (+0.8 species-balanced, range -2.5 to
-    +4.5) but lower on the dev set (-1.9; two-seed averages -4.0, range -6.6 to -1.3; experiments/next_runs/evidence.md,
+    +4.5) but lower on the dev set (-1.9; two-seed averages -4.0, range -6.6 to -1.3; experiments/naming_checks/evidence.md,
     section 1), so the run length stays.
 - **Given up:** the possible small gains inside those ranges.
 - **Reopen if:** a variant passes R14, or the data or backbone changes enough to re-tune the schedule.
@@ -322,7 +322,7 @@ experiments/ensembles/README.md.
 ### R8. Not run in the expanded-data runs: hierarchical draws, temperature-balanced draws, ultrasound rate mix (9 Dec)
 
 - **Chosen:** none of these runs in the expanded-data runs; first evaluate the data alone against a control per
-  seed. D9 governs any draw added later. Evidence: experiments/next_runs/evidence.md, section 3.
+  seed. D9 governs any draw added later. Evidence: experiments/naming_checks/evidence.md, section 3.
   - **Hierarchical draws** (species, then recordist): worked out on 60 recordists; the expanded set has about 1,650.
     Reopen after recomputing the table on it.
   - **Temperature-balanced draws:** best case 0.16 °C, inside the 0.21 °C seed gap (E3). Reopen on a tighter
@@ -349,7 +349,7 @@ experiments/ensembles/README.md.
 ### R10. Two-seed average as a possible naming model (10 Dec)
 
 Superseded by R12 and R13 (the two-seed average misses its bar; xd_N1 stays, D40). Rule and results:
-experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experiments/next_runs/evidence.md.
+experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experiments/naming_checks/evidence.md.
 
 ### R11. Training stays on this machine (10 Dec)
 
@@ -400,7 +400,7 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
   - The larger average faces R12's bar again, recorded as a second evaluation of it, and must also not be lower than
     xd_N1 on dev (or than a current three-seed average on val and dev). If it misses: the seeds stay on disk, train
     no further seed, and record "not adopted: range includes zero".
-- **Result** (experiments/next_runs/step_expanded.json): the step is +1.46 species-balanced on val (range -0.96 to
+- **Result** (experiments/naming_checks/step_expanded.json): the step is +1.46 species-balanced on val (range -0.96 to
   +2.90; +1.70 without Poveda) and -0.72 unit-balanced on dev (range -2.05 to +0.54). Members score 86.1, 85.8 and
   87.0 on dev, the mean of the pairs 87.67 and the three together 86.94. The dev step is below zero, so no
   seed trains.
@@ -416,7 +416,7 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Given up:** six (or four) times the inference of one network; these runs for a recipe variant (R14); shorter
   members. A second seed stopped after stage 1 adds +3.1 and +0.8 on val and +1.5 and +0.7 on dev where a full one
   adds +3.5 and +2.4, +1.4 and +1.7, at the same inference cost.
-- **Evidence:** experiments/next_runs/evidence.md, sections 2 and 9.
+- **Evidence:** experiments/naming_checks/evidence.md, sections 2 and 9.
 - **Reopen if:** an average becomes the model or a release (then weigh distilling it); training runs become the
   scarce cost (then evaluate short members: two finals plus a third seed's stage-1 pass against two finals plus its
   final, three rotations, holding at half the full member's step on val and dev); or a seventh member comes under
@@ -436,7 +436,7 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
     and on val (R10's method); otherwise the model stays until the variant has as many seeds as the model has members.
   - Eligible: noise mixing (D9), if its probe passes, and nothing else (N3). A variant costs one run if it stops at
     seed 0 and three if it goes through.
-- **What the rule does** (experiments/next_runs/evidence.md, section 9; simulated from a dev pair sd of 1.16 and a val
+- **What the rule does** (experiments/naming_checks/evidence.md, section 9; simulated from a dev pair sd of 1.16 and a val
   three-pair sd of 1.93):
   - It adopts a true +2 variant 45 to 49% of the time, +1 14 to 15%, +0.75 9%, and no effect 1 to 2%.
   - Seed 0 stops a variant with no effect four times in five and a true +2 variant one time in five.
@@ -577,7 +577,7 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 ### D4. New audio from iNaturalist and BioAcoustica first (9 Dec)
 
 Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new observers) and BioAcoustica (about
-1,100 tapes) come first. Survey: experiments/sourcing/ and experiments/next_runs/evidence.md.
+1,100 tapes) come first. Survey: experiments/sourcing/ and experiments/naming_checks/evidence.md.
 
 ### D5. Licences allowed for training data (9 Dec)
 
@@ -595,7 +595,7 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
   It gets a measurement instead; no simulated cut-off on lossless training recordings exists.
 - **Why:** three quarters of iNaturalist's files are lossy, and phone recordings are what the network meets in use.
   E5's "kept" needs the gain on the lossless dev files, about a fifth of the dev set, where a codec cue cannot act.
-- **Measured** (experiments/next_runs/evidence.md, section 7): the dev gain is +34.1 points on lossy files against
+- **Measured** (experiments/naming_checks/evidence.md, section 7): the dev gain is +34.1 points on lossy files against
   +16.2 on lossless (D40). Imposing a 16 kHz edge on lossless dev recordings at scoring finds a cue of at most 1 to 2
   points on the 141 lossless dev files (+1.9 and +0.5 for the two seeds; 15 recordings change), under what those files
   can show.
@@ -630,7 +630,7 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
   1 (experiments/diversity, experiments/temp_labels).
 - **Given up:** the full-balance variants.
 - **Noise mixing** (rules fixed before looking at any result; full rules and counts in
-  experiments/next_runs/evidence.md, sections 8 and 9):
+  experiments/naming_checks/evidence.md, sections 8 and 9):
   - Reason: both seeds miss the same 51 dev and 166 val recordings, 47% and 42% of them in the faint third by song
     level, and the networks still name a loud song turned down 12 dB at scoring like a loud one. What a faint recording holds
     besides the song may be the lever.
@@ -641,7 +641,7 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
     rows, so xeno-canto train rows with a build line and no song window give no donor, and the pool pass only prints
     their stratum count.
   - The built kind is the second, stationary noise with the spectrum of a train donor's background.
-- **Probe at scoring** (experiments/next_runs/noise_probe.json; model/noise_probe.py, data/noise_pool.py): noise brings
+- **Probe at scoring** (experiments/naming_checks/noise_probe.json; experiments/naming_checks/noise_probe.py, data/noise_pool.py): noise brings
   the loud third of the dev set to the faint third's median song level. A kind passes if the loud third's top-1 falls
   at least half way to the faint third's in both seeds (from 87.2 to 83.7 and to 81.2).
   - The stationary kind passes: 70.1 (xd_N1) and 68.9 (xd_N1b). The pool keeps 239 windows (15.8% cut by prominence).

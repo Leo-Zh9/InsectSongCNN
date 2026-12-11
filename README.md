@@ -247,8 +247,8 @@ each recording twice in one pass:
 | Folder | What's in it |
 |---|---|
 | `data/` | Download, split and preprocessing scripts; recording lists, splits and checksums; provenance in [`data/README.md`](data/README.md) |
-| `model/` | Networks, training, scoring and analysis. `cnn.py`, `train.py` and `evaluate.py` are earlier versions |
-| `experiments/` | One folder per experiment: question, answer, logs and raw scores; index in [`experiments/README.md`](experiments/README.md) |
+| `model/` | Networks, trainers, caches and scorers that the pipeline or several experiments share. `cnn.py`, `train.py` and `evaluate.py` are earlier versions |
+| `experiments/` | One folder per experiment: question, answer, the scripts that answer it, logs and raw scores; index in [`experiments/README.md`](experiments/README.md) |
 | `notes/` | Method (`METHOD.md`), decision log, research questions and the dated progress log |
 | `tests/` | Tests that run on synthetic data |
 

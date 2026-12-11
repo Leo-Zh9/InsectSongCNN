@@ -59,9 +59,9 @@ ranges.
 - **Noise probe passes (stationary kind).** The loud third of dev falls from 87.2 to 70.1 (xd_N1) and 68.9
   (xd_N1b), against marks of 83.7 and 81.2. Control 10 dB lower: 77.5 and 77.6 against 87.1 and 88.6 for real
   middle-third recordings. The training variant runs under R14. D9, R14; `ba87054`,
-  `experiments/next_runs/noise_probe.json`.
+  `experiments/naming_checks/noise_probe.json`.
 - **No further naming seed.** The step from two members to three is +1.46 on val (range −0.96 to +2.90) and −0.72
-  on dev (range −2.05 to +0.54). R13; `f3ec7de`, `experiments/next_runs/step_expanded.json`.
+  on dev (range −2.05 to +0.54). R13; `f3ec7de`, `experiments/naming_checks/step_expanded.json`.
 - **Thin-class survey: floor not reached.** 143 fetchable recordings by new names on 24 thin classes, 1 class at
   20; no data retrain. D4, E5; `d0ff1c3`, `experiments/sourcing/thin_class_survey.md`.
 - **Temperature through xd_N1's posterior: no gain.** v3_s0's recordist-balanced error 3.134 against 3.059

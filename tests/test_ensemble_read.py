@@ -1,5 +1,5 @@
-"""Synthetic checks for model/ensemble_read.py: an ensemble of one member equals that member, alignment by recording
-id survives a shuffled row order, and members that disagree on recordings or labels are refused."""
+"""Synthetic checks for experiments/ensembles/ensemble_read.py: an ensemble of one member equals that member, alignment
+by recording id survives a shuffled row order, and members that disagree on recordings or labels are refused."""
 import sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model import ensemble_read as er  # noqa: E402
+from experiments.ensembles import ensemble_read as er  # noqa: E402
 from model.train_flagship import correct  # noqa: E402
 
 

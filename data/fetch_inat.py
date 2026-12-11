@@ -1,7 +1,7 @@
 """Raw audio and a manifest for iNaturalist research-grade sound observations of the class species.
 
 The listing is the GBIF copy of iNaturalist (dataset 50c9509d-22c7-4a22-a47d-8c48425ef4a7) that
-data/source_survey.py cached under data/.cache/sourcing/gbif_occ/. Nothing is listed again from GBIF.
+experiments/sourcing/source_survey.py cached under data/.cache/sourcing/gbif_occ/. Nothing is listed again from GBIF.
 
     uv run --offline python -I data/fetch_inat.py list       # GBIF cache + iNaturalist API details -> listing.csv
     uv run --offline python -I data/fetch_inat.py size       # HEAD a sample of the files, estimate the total

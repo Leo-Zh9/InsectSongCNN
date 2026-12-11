@@ -1,6 +1,6 @@
-"""Checks model/noise_probe.py (D9's probe at scoring) on small synthetic inputs: the power arithmetic of mixing,
-that a mixed recording's song level lands on the target, the stationary kind's shape, determinism of the draws,
-the recordist-weighted draw, and that no val, test, dev, locked or non-iNaturalist row can be a donor.
+"""Checks experiments/naming_checks/noise_probe.py (D9's probe at scoring) on small synthetic inputs: the power
+arithmetic of mixing, that a mixed recording's song level lands on the target, the stationary kind's shape, determinism
+of the draws, the recordist-weighted draw, and that no val, test, dev, locked or non-iNaturalist row can be a donor.
 
     uv run --offline --with pytest pytest tests/test_noise_probe.py
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "data"))
 import prepare_data  # noqa: E402
 from model import cache_v3  # noqa: E402
-from model import noise_probe as nprobe  # noqa: E402
+from experiments.naming_checks import noise_probe as nprobe  # noqa: E402
 
 F, T, L = 129, 344, 200
 

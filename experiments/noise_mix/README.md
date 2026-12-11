@@ -28,7 +28,7 @@ experiments/expand_data/dev_exclude_ids.txt`. xd_N1 reproduces its 86.1 (R12).
 
 ## Val (794 recordings, 59 recordists)
 
-Final pass of each run (`passes/p17_val.npz`), read with `model/ensemble_pair.py`'s loading, checks and gate (one
+Final pass of each run (`passes/p17_val.npz`), read with `experiments/ensembles/ensemble_pair.py`'s loading, checks and gate (one
 member a side; both reproduce their history.jsonl top-1) and `score_flagship.boot_table`. xd_N1 reproduces 63.6 (R12).
 
 | Top-1 | xd_N1 | xd_NZ0 | d | range | without Poveda (351, 58) |

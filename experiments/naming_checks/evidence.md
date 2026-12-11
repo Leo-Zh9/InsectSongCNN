@@ -326,7 +326,7 @@ of the 99th percentile of channel 0 (dB above the recording's background).
   recording that really is faint (65 to 80%). So the level this augmentation controls is not what makes faint recordings
   hard. Only the already faint dev recordings lose (5 to 6 points) when pushed further. A wider gain range is therefore
   a weak option. What real faint recordings contain besides the song (D9's noise mixing) is the open lever.
-- Noise probe (`model/noise_probe.py`; D9 fixes what follows each outcome). Donors come from iNaturalist train rows
+- Noise probe (`experiments/naming_checks/noise_probe.py`; D9 fixes what follows each outcome). Donors come from iNaturalist train rows
   only. The stored kind draws one of that source's kept pool windows uniformly. The stationary kind draws a recordist
   with weight proportional to the square root of their recordings, then uniformly one of their cached recordings with
   background prominence under 6 dB. The thirds are the dev thirds above (`z_snr.py`, cuts at 23 and 29 dB). Before

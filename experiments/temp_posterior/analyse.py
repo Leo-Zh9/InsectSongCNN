@@ -3,7 +3,7 @@ Reads groups_<run>.npz (extract.py). No training, no forward pass here. Scorers 
 metrics.mae / balanced_mae / within_species_slope and score_flagship.boot_table (2,000 recordist draws, seed 0,
 one set of draws for all columns, paired differences); naming by score_split.naming_metrics. Run with -I.
 
-    nice -n 10 uv run --offline python -I analyze.py > analyze_out.txt
+    nice -n 10 uv run --offline python -I analyse.py > analyse_out.txt
 """
 import os, sys
 os.environ["OMP_NUM_THREADS"] = "4"; os.environ["MKL_NUM_THREADS"] = "4"; os.environ["VECLIB_MAXIMUM_THREADS"] = "4"

@@ -2,15 +2,17 @@
 
 Metadata only: no audio is fetched. Subcommands:
 
-    uv run --offline python data/source_survey.py pool     # Part 1: rows of data/records.csv not in the split
-    uv run --offline python data/source_survey.py gbif         # Part 2: GBIF sound datasets (pulls metadata pages)
-    uv run --offline python data/source_survey.py gbifdetail   # Part 2: the same pages by format, licence, new names
-    uv run --offline python data/source_survey.py inat         # Part 2: iNaturalist counts per species (its API)
-    uv run --offline python data/source_survey.py insectset    # Part 2: InsectSet459 and InsectSet66 annotation files
-    uv run --offline python data/source_survey.py ecoonline    # Part 2: ECOSoundSet's list of recordings elsewhere
-    uv run --offline python data/source_survey.py xcgap        # Part 2: what the GBIF copy of xeno-canto lacks
-    uv run --offline python data/source_survey.py bioacoustica # Part 2: BioAcoustica tables
-    uv run --offline python data/source_survey.py write        # merge all into experiments/sourcing/results.json
+    uv run --offline python -m experiments.sourcing.source_survey SUBCOMMAND
+
+    pool         Part 1: rows of data/records.csv not in the split
+    gbif         Part 2: GBIF sound datasets (pulls metadata pages)
+    gbifdetail   Part 2: the same pages by format, licence, new names
+    inat         Part 2: iNaturalist counts per species (its API)
+    insectset    Part 2: InsectSet459 and InsectSet66 annotation files
+    ecoonline    Part 2: ECOSoundSet's list of recordings elsewhere
+    xcgap        Part 2: what the GBIF copy of xeno-canto lacks
+    bioacoustica Part 2: BioAcoustica tables
+    write        merge all into experiments/sourcing/results.json
 
 insectset, ecoonline, xcgap and bioacoustica read metadata files that were fetched by hand into
 data/.cache/sourcing/ (the URLs are in experiments/sourcing/README.md).
@@ -32,13 +34,13 @@ from collections import Counter, defaultdict
 from contextlib import redirect_stdout
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-sys.path.insert(0, str(HERE))
+REPO = Path(__file__).resolve().parents[2]
+DATA = REPO / "data"
+sys.path.insert(0, str(DATA))
 import create_splits as cs  # noqa: E402
 
 OUT = REPO / "experiments" / "sourcing"
-CACHE = HERE / ".cache" / "sourcing"
+CACHE = DATA / ".cache" / "sourcing"
 UA = "orthoptera-audio-survey/0.1 (metadata counts only)"
 POVEDA = "Poveda"            # model/train_flagship.py: every credit holding this name is one recordist
 MIN_DURATION_S = 6
@@ -97,8 +99,8 @@ def write_csv(path, header, rows):
 # ----------------------------------------------------------------------------- Part 1
 
 def load_state():
-    rows = list(csv.DictReader(open(HERE / "records.csv", newline="", encoding="utf-8")))
-    split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(HERE / "splits" / "exp1_fold1.csv"))}
+    rows = list(csv.DictReader(open(DATA / "records.csv", newline="", encoding="utf-8")))
+    split = {r["recording_id"]: r["split"] for r in csv.DictReader(open(DATA / "splits" / "exp1_fold1.csv"))}
     log = io.StringIO()
     with redirect_stdout(log):
         person = cs.people(sorted({r["recordist"] for r in rows}))
@@ -123,18 +125,18 @@ def pool():
     held_units = {r["unit"] for r in held}
     held_surnames = {s for r in held for p in cs.JOINT.split(r["recordist"]) if (s := surname(p))}
     eco_test = set()
-    eco_path = HERE / ".cache" / "eco" / "records.csv"
+    eco_path = DATA / ".cache" / "eco" / "records.csv"
     if eco_path.exists():
         for r in csv.DictReader(open(eco_path, newline="", encoding="utf-8")):
             if r["eco_part"] == "test":
                 eco_test.add(cs.name_key(r["recordist"]))
 
-    altered = {r["recording_id"] for r in csv.DictReader(open(HERE / "altered_recordings.csv", encoding="utf-8"))}
-    override_excl = {r["recording_id"] for r in csv.DictReader(open(HERE / "flag_overrides.csv"))
+    altered = {r["recording_id"] for r in csv.DictReader(open(DATA / "altered_recordings.csv", encoding="utf-8"))}
+    override_excl = {r["recording_id"] for r in csv.DictReader(open(DATA / "flag_overrides.csv"))
                      if r["action"] == "exclude"}
 
     # decoded.csv statistics, used for the native rate and the bytes a 60 s stream costs
-    dec = {d["recording_id"]: d for d in csv.DictReader(open(HERE / "decoded.csv"))}
+    dec = {d["recording_id"]: d for d in csv.DictReader(open(DATA / "decoded.csv"))}
     by_pd, by_p = defaultdict(list), defaultdict(list)
     for k, d in dec.items():
         r = by_id[k]
@@ -307,7 +309,7 @@ def pool():
     never_trained = {r["unit"] for r in addable} - {r["unit"] for r in train}
     other_folds = defaultdict(set)
     for f in range(2, 6):
-        for x in csv.DictReader(open(HERE / "splits" / f"exp1_fold{f}.csv")):
+        for x in csv.DictReader(open(DATA / "splits" / f"exp1_fold{f}.csv")):
             if x["split"] in ("val", "test") and x["recording_id"] in by_id:
                 other_folds[f].add(by_id[x["recording_id"]]["unit"])
     fold_clean = {f"fold{f}": sum(r["unit"] not in u for r in addable) for f, u in other_folds.items()}
@@ -474,7 +476,7 @@ def gbif():
     xc_meta = get_json(f"{GBIF}/dataset/{XC_DATASET}")
     res = {"orthoptera_sound_occurrences": n,
            "xeno_canto": {"gbif_count_now": xc_now, "gbif_orthoptera_sound_now": ds.get(XC_DATASET),
-                          "records_csv": sum(1 for _ in csv.DictReader(open(HERE / "records.csv", encoding="utf-8"))),
+                          "records_csv": sum(1 for _ in csv.DictReader(open(DATA / "records.csv", encoding="utf-8"))),
                           "gbif_modified": xc_meta.get("modified"), "gbif_pubDate": xc_meta.get("pubDate"),
                           "gbif_dataset_licence": xc_meta.get("license"), "doi": xc_meta.get("doi")}}
     table, per_sp = [], []
@@ -752,7 +754,7 @@ def bioacoustica():
     """BioAcoustica (bio.acousti.ca), from the public tables of github.com/BioAcoustica/audioblast_ingest."""
     D = CACHE / "bioacoustica"
     hk, hs, ak, asur, tr, tru, va = held_people()
-    all_sp = {r["species"] for r in csv.DictReader(open(HERE / "records.csv", encoding="utf-8"))}
+    all_sp = {r["species"] for r in csv.DictReader(open(DATA / "records.csv", encoding="utf-8"))}
     taxa = {t["taxon"]: t for t in csv.DictReader(open(D / "taxa.txt", encoding="utf-8"))}
 
     def in_orthoptera(name):
@@ -873,7 +875,7 @@ def gbifdetail():
     """From the cached GBIF pages: per dataset, what is left on the 203 train species after the name rule, split
     by lossless or lossy file and by licence class; and the temperature notes two archives carry."""
     hk, hs, ak, asur, tr, tru, va = held_people()
-    all_sp = {r["species"] for r in csv.DictReader(open(HERE / "records.csv", encoding="utf-8"))}
+    all_sp = {r["species"] for r in csv.DictReader(open(DATA / "records.csv", encoding="utf-8"))}
     occ = defaultdict(list)
     for p in sorted((CACHE / "gbif_occ").glob("*.json")):
         for x in json.loads(p.read_text()):
@@ -1000,7 +1002,7 @@ def xcgap():
     """How complete is the GBIF copy of xeno-canto? ECOSoundSet listed xeno-canto recordings straight from the
     site (species of north-west and central Europe only), so its list shows what the GBIF copy lacks."""
     hk, hs, ak, asur, tr, tru, va = held_people()
-    ours = {r["recording_id"] for r in csv.DictReader(open(HERE / "records.csv", encoding="utf-8"))}
+    ours = {r["recording_id"] for r in csv.DictReader(open(DATA / "records.csv", encoding="utf-8"))}
     on = [x for x in csv.DictReader(open(CACHE / "zenodo" / "eco_online_recordings_metadata.csv", newline="",
                                          encoding="utf-8-sig")) if x["online_platform"] == "Xeno-canto"]
     for x in on:

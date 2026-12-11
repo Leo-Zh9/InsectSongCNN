@@ -1,8 +1,8 @@
 """Training-method investigation: the trainer's new flags (defaults unchanged, single schedule, tempered draws,
 lr and temperature-loss scales, the plateau and its resume), the atomic per-pass saves and their hash check,
 the fixed val halves, model.select_pass (segment-bound smoothing, live stopping, the cross-fit, the half
-reports) and model.lr_range (edge detection, a tiny run), on the small synthetic caches of test_flagship and
-test_finetune_eco."""
+reports) and experiments.train_method.lr_range (edge detection, a tiny run), on the small synthetic caches of
+test_flagship and test_finetune_eco."""
 import json
 import math
 import shutil
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 from model import flagship as fl  # noqa: E402
-from model import lr_range as lr  # noqa: E402
+from experiments.train_method import lr_range as lr  # noqa: E402
 from model import select_pass as sel  # noqa: E402
 from model import train_flagship as tf  # noqa: E402
 import test_finetune_eco as eco  # noqa: E402

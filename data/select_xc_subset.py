@@ -3,7 +3,7 @@
     uv run --offline python data/select_xc_subset.py             # write the selection
     uv run --offline python -I data/select_xc_subset.py prepare  # spectrogram shards of the selection
 
-Pool (the usable pool of data/source_survey.py `pool`, rebuilt here and compared with
+Pool (the usable pool of experiments/sourcing/source_survey.py `pool`, rebuilt here and compared with
 experiments/sourcing/pool_addable_ids.csv): rows of data/records.csv that are in no part of
 data/splits/exp1_fold1.csv, name a fold-1 train species, are not time-expanded, altered or excluded by
 an override, last 6 s or more, are wav, are not by a fold-1 val or test recordist, and share no leak
@@ -45,7 +45,7 @@ OUT = HERE / ".cache" / "expand" / "xc"
 SUMMARY = REPO / "experiments" / "expand_data" / "xc_subset.csv"
 
 POVEDA = "Poveda"            # model/train_flagship.py `recordist`
-MIN_DURATION_S = 6           # data/source_survey.py
+MIN_DURATION_S = 6           # experiments/sourcing/source_survey.py
 SKIP_FORMAT = "audio/mpeg"   # data/prepare_data.py SKIP_FORMATS
 FEW_TRAIN = 50               # clause 2: species with fewer fold-1 train recordings than this
 LICENCES = ("cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa")

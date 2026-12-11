@@ -12,7 +12,7 @@ species: L1(T(p_true)) + 0.5 L1(adj) + 1e-3 penalty), each recording weighted eq
 draws weight it), Adam, STEPS steps at LR, both fixed before any result. Never reads val.
 
 Writes to --out: last.pt (the naming run's weights with the fitted readout, in both model and ema; scored by
-model.compare_runs like any run), run.json, fit.json (loss every 100 steps).
+experiments.warming_twins.compare_runs like any run), run.json, fit.json (loss every 100 steps).
 """
 import argparse
 import json

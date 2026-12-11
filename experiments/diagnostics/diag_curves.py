@@ -1,6 +1,7 @@
 """Training curves of every finished run, side by side (diagnostics item 4b). CPU only, reads history.jsonl files.
 
-    uv run --offline python -m model.diag_curves --device mps --out experiments/diagnostics/curves.json
+    uv run --offline python -m experiments.diagnostics.diag_curves --device mps \
+        --out experiments/diagnostics/curves.json
 
 Rules and reasons: experiments/diagnostics/README.md (item 4b). Estimated runtime: under 5 seconds on CPU
 (--device is accepted for a uniform command line and not used: nothing here touches a network).
@@ -21,7 +22,7 @@ from pathlib import Path
 
 from model import baselines
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FLAGSHIP = ROOT / "data/.cache/flagship"
 RUNS = {"v3": "v3_s0", "naming": "naming_s0", "temp": "temp_s0", "ctrl": "ctrl_s0", "warm": "warm_s0",
         "eco": "eco_s0", "eco_ctrl": "eco_ctrl_s0"}

@@ -60,7 +60,7 @@ def _window(rng, tone_db=None, tone_bin=40):
 
 
 def test_prominence_is_diversity_reads_and_sees_a_carrier():
-    from model import diversity_read as dr
+    from experiments.diversity import diversity_read as dr
     rng = np.random.default_rng(1)
     for x in (_window(rng), _window(rng, 15.0), _window(rng, 5.0, 90)):
         assert npool.prominence(x) == pytest.approx(dr.prominence(np.asarray(x, np.float64), dr.band_mask()),
