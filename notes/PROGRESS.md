@@ -14,12 +14,10 @@ ranges.
   to +0.35), +0.03 without Poveda; seed 1 -0.25, seed 0 +0.31, so the pairs disagree in sign. True species -0.17
   (-0.43 to +0.08); residual slope -0.01 (-0.06 to +0.08). Temperature keeps T0's recipe.
   `experiments/weather_labels/scores_TW_pairs.json`.
-- **History cleaned.** Every commit now carries one author, with no co-author trailers; cited commit ids point at
-  the rewritten commits.
 - **Weather-station labels, seed 1: continues to seed 0.** xd_TW against tm_T0, recordist-balanced error d -0.25 degC
   (range -0.71 to +0.19), -0.25 without Poveda; pooled -0.05; true species -0.35 (-0.71 to +0.00). Within-species
   slope 0.21 against 0.19; the residual slope on month, latitude and hour does not move (+0.02, -0.06 to +0.12).
-  R15 stops only at d of 0 or above, so seed 0 (xd_TW0) runs; adoption is not yet met. R15;
+  R15 stops only at d of 0 or above, so seed 0 (xd_TW0) runs; adoption stays unmet. R15;
   `experiments/weather_labels/scores_TW.json`.
 
 ## 10 Dec
@@ -29,20 +27,20 @@ ranges.
   without Poveda; pooled +2.4 (-0.6 to +5.8). Seed 1 (xd_NZ1) decides under R18. D9, R18;
   `experiments/noise_mix/scores_NZ0.json`.
 
-- **Sourcing recorded; open data is exhausted under D41.** 621 late training recordings in three caches of their
+- **Sourcing recorded; open data runs out under D41.** 621 late training recordings in three caches of their
   own (xeno-canto 340, iNaturalist 94, GBIF 187), used by no network yet. Every host passes a D41 gate before any
-  fetch, and every remaining host is blocked, so continuous sourcing stops. A duplicate filter runs before caching;
+  fetch, and every remaining host fails it, so continuous sourcing stops. A duplicate filter runs before caching;
   the audit of 24,379 held rows finds no id match across a split and 44 cross-split fingerprint hits (0.083 to
   0.148), and removes nothing. In-house temperature labels sit in `meta_rows.csv`, unread by training. D42 to D46;
   `experiments/sourcing/DOWNLOADS.md`, `data/.cache/dedup/audit/summary.json`.
 - **Locked-test read, guarded.** During the audit, `dedup.read_cols` read one fold-1 test row's species,
-  recordist, date and place from data/records.csv, outside data/TEST_LOCK's guarded path. No temperature was read,
-  nothing trained or chosen used it, and the claim made from it was withdrawn. `dedup.guard_locked` now refuses
-  data/records.csv before it is opened when a locked id is asked for or no id list is given; tests in
+  recordist, date and place from data/records.csv, outside data/TEST_LOCK's guarded path. It read no temperature,
+  nothing trained or chosen used it, and the claim made from it no longer stands. `dedup.guard_locked` now refuses
+  data/records.csv before opening it when a caller asks for a locked id or gives no id list; tests in
   `tests/test_dedup.py`. D44.
-- **Three seed pairs:** the expanded naming data is shown better; xd_N1 stays. d over three pairs +4.3 points
+- **Three seed pairs:** the expanded naming data meets E5's "shown better"; xd_N1 stays. d over three pairs +4.3 points
   (range +0.9 to +8.5), all pairs positive (+2.8, +4.3, +5.8), +5.6 without Poveda. The three-seed average scores
-  67.8 against xd_N1's 63.6 (+4.3, range −0.6 to +5.0), so its bar is not met; on dev 86.9 against 86.1. R12, D40;
+  67.8 against xd_N1's 63.6 (+4.3, range −0.6 to +5.0), so it misses its bar; on dev 86.9 against 86.1. R12, D40;
   `3d72fd6`, `experiments/ensembles/pair_results3.json`.
 - **Scope:** all 203 classes stay, crickets are the headline group. Crickets (30 classes): xd_N1 78.4 on val and
   81.3 on dev species-balanced (all classes 63.6 and 75.9); v3_s0 2.71 °C against the species mean's 2.82
@@ -54,7 +52,7 @@ ranges.
   Station labels built for 647 recordings (539 iNaturalist, 108 xeno-canto) for one temperature arm. N4, R15;
   `d17fadb`, `experiments/weather_labels/results.json`, `experiments/weather_labels/r15_labels.json`.
 - **New audio only from sources that allow AI training.** Nothing further from inaturalist.org, xeno-canto.org or
-  observation.org; 386 listed xeno-canto rows are not fetched. D41; `0af1fb4`.
+  observation.org; 386 listed xeno-canto rows stay unfetched. D41; `0af1fb4`.
 - **Noise probe passes (stationary kind).** The loud third of dev falls from 87.2 to 70.1 (xd_N1) and 68.9
   (xd_N1b), against marks of 83.7 and 81.2. Control 10 dB lower: 77.5 and 77.6 against 87.1 and 88.6 for real
   middle-third recordings. The training variant runs under R14. D9, R14; `ba87054`,
@@ -67,7 +65,7 @@ ranges.
   (+0.075, range −0.175 to +0.373). N2; `5833389`, `experiments/temp_posterior/`.
 - **Expanded data adopted; xd_N1 is the naming network.** 63.6 against species_s0's 60.7; d over two pairs +3.6
   (range +0.1 to +8.0). Dev recordist-balanced 86.1 against 54.1 (+32.0, range +25.9 to +38.0). Two-seed average
-  67.0 against xd_N1's 63.6, bar not met. D40, R10; `8320aa1`, `experiments/expand_data/screen_N1.json`,
+  67.0 against xd_N1's 63.6, short of its bar. D40, R10; `8320aa1`, `experiments/expand_data/screen_N1.json`,
   `experiments/ensembles/pair_results.json`.
 - **Museum thermometer labels rejected for temperature.** TB 3.700 °C against its control T0's 3.264 (+0.436,
   range +0.118 to +0.776). D39; `ddc2be7`, `experiments/expand_data/screen_TB.json`.
