@@ -10,6 +10,10 @@ ranges.
 
 ## 11 Dec
 
+- **Naming backbone for temperature, seed 1: continues.** xd_TI1 against tm_T0, recordist-balanced
+  error 3.121 against 3.264 degC, d -0.144 (range -0.512 to +0.200), -0.146 without Poveda; pooled -0.102 (-0.399 to
+  -0.007); true species -0.244. Training takes 2.0 hours instead of 2.5, since stage 1 comes from xd_N1b. R16;
+  `experiments/temp_init/scores_TI1.json`.
 - **Noise mixing, seed 1: continues to seed 2.** xd_NZ1 against xd_N1b: fold-1 val species-balanced 69.7 against
   64.6, d +5.0 points (range +0.9 to +8.5), +7.4 without Poveda; pooled +1.3, recordist-balanced +5.3; dev +0.9 (range
   -1.7 to +3.5). Adoption rests on the mean of seeds 1 and 2 (xd_NZ2). R18; `experiments/noise_mix/scores_NZ1.json`.
