@@ -13,7 +13,7 @@ Background and reasons: `notes/DATASET_FEASIBILITY.md` (why ECOSoundSet), `notes
 ## Design (fixed before any scoring)
 
 - **Recordings** (`data/eco_records.py`, list in `selection.csv`): one species per recording, a species v3
-  names, sample rate at least 44.1 kHz, recordist not in our data (name and surname checks), not on the same
+  names, sample rate at least 44.1 kHz, recordist not in the project's data (name and surname checks), not on the same
   date and species within 5 km of one of ours. 3,853 recordings.
 - **Split by recordist:** ECO-train 3,228 recordings from 38 people (744 with air temperature); ECO-test 625
   from 13 people (298 with air temperature; the largest air-temperature recordist of ECOSoundSet plus a seeded

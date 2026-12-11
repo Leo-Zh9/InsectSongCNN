@@ -13,11 +13,11 @@ each network keeps the current 4/4/10 recipe. species_s0 is evaluated first, und
   - A new recipe is adopted only on a fresh matched-seed pair, run after screening, never on the screening run
     itself.
   - Inconclusive keeps the current recipe and is reported as "not shown better", never as "equal".
-- **Every comparison pair is scored under the same pass policy and the same seed.** The baselines v3_s0 and
+- **Pairs:** every comparison pair is scored under the same pass policy and the same seed. The baselines v3_s0 and
   species_s0 have only their final pass. So:
   - species candidates screen at seed 0 against species_s0, final pass against final pass;
   - temperature candidates screen at seed 1 against T0 (v3 seed 1, the variability run), which saves every pass.
-- **A free replay of the existing curves points at checkpoint selection for temperature.** Every new run saves a
+- **Replay:** a free replay of the existing curves points at checkpoint selection for temperature. Every new run saves a
   checkpoint and the per-recording val predictions at each pass, so stopping and selection are tested on every run
   without extra training.
 - **Runs:**
@@ -251,7 +251,7 @@ land before T0. No run is ever resumed across a code change.
 10. Confirmations: one species pair and one temperature pair.
 11. Conditionals, when their triggers fire.
 
-## When we keep the current recipe
+## When the current recipe is kept
 
 - **Each network keeps 4/4/10** unless a candidate passes confirmation on its fresh pair.
 - **Checkpoint selection** is adopted or not on its own rule. It can improve the current recipe even if no new
@@ -263,7 +263,7 @@ land before T0. No run is ever resumed across a code change.
    temperature pass.
 2. **Temperature screening runs at seed 1,** so T0 is the matched baseline. Confirmation uses seed 2 for
    temperature and seed 1 for species.
-3. **Naming selection is cross-fitted on recordist-balanced top-1,** because the halves cannot support
+3. Naming selection is cross-fitted on recordist-balanced top-1, because the halves cannot support
    species-balanced selection.
 4. **S4 changes dropout and weight decay together;** S3 uses the existing square-root species tempering.
 5. **One finalist per network.**

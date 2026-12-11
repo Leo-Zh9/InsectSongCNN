@@ -1,13 +1,13 @@
 # Equal-weight ensembles of networks already trained (fold-1 val)
 
-This file reports whether averaging networks we already have beats the best single network on fold-1 val, and
+This file reports whether averaging networks already trained beats the best single network on fold-1 val, and
 then whether the expanded-data naming gain holds when both sides are two-seed ensembles. For temperature, no
 ensemble beats v3_s0. For naming, only the three-network ensemble's pooled top-1 clears zero (+2.1 [0.2, 3.7]).
 The two-seed average of the expanded-data networks does not become the current naming model (D40).
 
 ## Averaging networks already trained
 
-Question: does averaging networks we already have beat the best single network on fold-1 val? No training, no
+Question: does averaging networks already trained beat the best single network on fold-1 val? No training, no
 inference: every number comes from saved val predictions, on CPU.
 
     nice -n 10 uv run --offline python -m model.ensemble_read --device cpu
@@ -176,7 +176,7 @@ network).
 
 Differences:
 
-- **B - A on species-balanced top-1, all val: the primary contrast.** Its sign without Poveda is reported beside
+- **Primary contrast:** B - A on species-balanced top-1, all val. Its sign without Poveda is reported beside
   it.
 - xd_N1 - species_s0 and xd_N1b - xd_C1: each matched seed alone.
 - mean_B - mean_A: the mean single-network difference, to set beside B - A.
@@ -255,11 +255,11 @@ the order pooled / species-balanced / recordist-balanced / top-5):
 | xd_N1 - species_s0 | +2.8 [-2.2, 8.2] description | +2.8 [-1.2, 10.0] description | **+8.3 [0.6, 16.6] finding** | +3.7 [-0.5, 5.2] description | + / + / + / + |
 | xd_N1b - xd_C1 | +3.7 [-8.0, 7.7] description | +4.3 [-1.4, 8.6] description | +2.8 [-3.4, 9.1] description | +2.3 [-1.1, 4.5] description | + / + / + / + |
 | mean_B - mean_A | +3.2 [-5.1, 7.4] description | **+3.6 [0.1, 8.0] finding** | +5.6 [-0.1, 10.8] description | +3.0 [-0.7, 4.7] description | + / + / + / + |
-| A - species_s0 (R10) | **+1.9 [0.9, 5.3] finding** | **+3.6 [0.8, 6.4] finding** | +1.9 [-4.7, 8.2] description | **+2.5 [1.3, 5.3] finding** | + / + / + / + |
+| A - species_s0 (R10) | +1.9 [0.9, 5.3] finding | **+3.6 [0.8, 6.4] finding** | +1.9 [-4.7, 8.2] description | +2.5 [1.3, 5.3] finding | + / + / + / + |
 | A - xd_C1 (R10) | +2.4 [0.0, 5.5] description | +4.0 [-0.7, 6.1] description | +0.4 [-4.6, 5.5] description | +0.8 [-0.6, 2.2] description | + / + / + / + |
 | B - xd_N1 (R10) | +2.4 [-1.0, 3.4] description | +3.5 [-1.7, 4.1] description | -2.2 [-6.7, 0.7] description | **+2.1 [1.3, 3.9] finding** | + / + / - / + |
 | B - xd_N1b (R10) | **+2.0 [0.4, 5.4] finding** | +2.4 [-0.8, 4.4] description | +1.7 [-0.8, 5.6] description | +1.8 [-0.6, 2.6] description | + / + / + / + |
-| A - mean_A | **+2.1 [1.2, 4.5] finding** | **+3.8 [1.3, 5.0] finding** | +1.2 [-2.8, 5.0] description | **+1.6 [0.5, 3.7] finding** | + / + / + / + |
+| A - mean_A | +2.1 [1.2, 4.5] finding | **+3.8 [1.3, 5.0] finding** | +1.2 [-2.8, 5.0] description | +1.6 [0.5, 3.7] finding | + / + / + / + |
 | B - mean_B | +2.2 [0.0, 3.3] description | +2.9 [-0.5, 3.8] description | -0.3 [-2.9, 2.2] description | **+2.0 [0.8, 2.5] finding** | + / + / - / + |
 
 **The same differences without Poveda** (points, with ranges):

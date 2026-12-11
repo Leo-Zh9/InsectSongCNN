@@ -108,6 +108,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [P1](#p1-docs-are-technical-only-standing) | Docs are technical only (standing) |
 | [P2](#p2-online-account-to-person-outputs-stay-out-of-the-repository-9-dec) | Online-account-to-person outputs stay out of the repository (9 Dec) |
 | [P3](#p3-invented-names-in-tests-comments-and-examples-10-dec) | Invented names in tests, comments and examples (10 Dec) |
+| [P4](#p4-writing-style-checked-in-the-test-suite-10-dec) | Writing style, checked in the test suite (10 Dec) |
 
 ## Evaluation
 
@@ -239,9 +240,9 @@ The outcomes are shown better, kept for coverage, or rejected.
 
 ### N3. Backbone: the ImageNet ResNet-18 stays (9 Dec)
 
-- **Chosen:** keep the ImageNet ResNet-18 on our own 0 to 22 kHz input. PANNs Cnn14 (pretrained on AudioSet) is not
+- **Chosen:** keep the ImageNet ResNet-18 on the project's own 0 to 22 kHz input. PANNs Cnn14 (pretrained on AudioSet) is not
   fine-tuned, and fold-1 raw audio is not downloaded again for a native-audio backbone.
-- **Excluded on purpose:** models pretrained on xeno-canto (BirdNET, Perch, BioLingual). Their pretraining saw our val
+- **Excluded on purpose:** models pretrained on xeno-canto (BirdNET, Perch, BioLingual). Their pretraining saw the project's val
   and test recordings, so their val accuracy would not measure accuracy on new recordists.
 - **Given up:** knowing whether a fine-tuned Cnn14 would beat the fine-tuned ResNet-18. That was not tested, and a
   frozen probe cannot show it either way.
@@ -250,15 +251,15 @@ The outcomes are shown better, kept for coverage, or rejected.
   - On equal input (the log-mel Cnn14 takes) the two are not told apart. Cnn14 minus ResNet-18 is +0.3 points pooled
     top-1 (range -5.1 to +2.9), -2.6 species-balanced (range -7.4 to +0.7) and -7.0 recordist-balanced (range -16.9
     to +1.8).
-  - Cnn14's input stops at 14 kHz. Against the ResNet-18 on our own input it is 9.7 points lower pooled (range -14.3
+  - Cnn14's input stops at 14 kHz. Against the ResNet-18 on the project's input it is 9.7 points lower pooled (range -14.3
     to -4.9) and 12.7 lower species-balanced (range -17.3 to -8.9). On the 34 val species that sing mainly above 14
     kHz it names 5.3% of recordings against 33.5%.
   - With native audio on ECO-train it shows no advantage either: 21.3% against 23.7% pooled (difference -2.4, range
     -5.3 to +1.7). Using it natively on fold-1 would need audio that is not on disk (D1).
-  - AudioSet comes from YouTube and cannot be checked for copies of our recordings; any overlap would have favoured
+  - AudioSet comes from YouTube and cannot be checked for copies of the project's recordings; any overlap would have favoured
     Cnn14.
 - **Reopen if:** an audio-pretrained model appears whose input reaches 22 kHz or more and whose training data can be
-  shown to exclude our val and test recordings; or, after the data expansion, the naming gap to new recordists is
+  shown to exclude the project's val and test recordings; or, after the data expansion, the naming gap to new recordists is
   unchanged and a backbone change is the next untested lever.
 - **Update, 10 Dec:** the second reopen clause has fired. After the expansion 99% of training recordings are named
   against 73.2% pooled on val (99.9% against 70.4% before).
@@ -699,7 +700,7 @@ model.
   waveform (for example a pretrained model's own front end) for fold-1.
 - **Why:** disk space, and a clean recorder cue (mp3 encoders cut the top band).
 - **Reopen if:** a model that needs the waveform becomes the chosen backbone.
-  - The frozen probe measured the cost of approximating a pretrained front end from our spectrograms at about
+  - The frozen probe measured the cost of approximating a pretrained front end from the project's spectrograms at about
     2 points, and found no advantage for that model even on native audio (N3), so fold-1 audio is not
     re-downloaded.
 
@@ -723,12 +724,12 @@ model.
 ### D4. New audio from iNaturalist and BioAcoustica first (9 Dec)
 
 - **Chosen:** new audio comes from iNaturalist and BioAcoustica first. The survey is in experiments/sourcing.
-  - iNaturalist research-grade sound observations hold about 13,600 recordings of our species from about 3,500
-    observers new to us. Most are phone recordings at 44.1 or 48 kHz, which is how 71% of val was recorded.
+  - iNaturalist research-grade sound observations hold about 13,600 recordings of the class species from about 3,500
+    observers new to the project. Most are phone recordings at 44.1 or 48 kHz, which is how 71% of val was recorded.
   - BioAcoustica holds about 1,100 usable museum tape recordings, most with a thermometer reading.
 - **Given up for now:**
   - observation.org (84% no-derivatives licence, mostly mp3).
-  - InsectSet459 (a subset of the iNaturalist material plus xeno-canto files that include 1,032 of our val and test
+  - InsectSet459 (a subset of the iNaturalist material plus xeno-canto files that include 1,032 of the project's val and test
     recordings).
   - Sources that need an account, a key or a request form (xeno-canto's own API, Macaulay Library, Orthoptera Species
     File, Borror Lab, DORSA while its hosts are down).
@@ -745,7 +746,7 @@ model.
   - A retrain on them is not proposed (E5, 10 Dec line).
   - No request is made to ZFMK and no xeno-canto API key is obtained. Neither can reach E5's floor: the listing behind
     the key is at least 369 recordings from 45 new names, most under a no-derivatives licence (D5).
-- **Update, 10 Dec (survey plan for the thin classes, with a fixed list and end):**
+- **Update, 10 Dec:** survey plan for the thin classes, with a fixed list and end:
   - Sources to check: an iNaturalist query for uploads since the frozen selection (D31); Orthoptera Species File
     through the audioBlast listing; Tierstimmenarchiv; FonoZoo; the MNHN sound library; the British Library catalogue;
     Freesound; Wikimedia Commons; Zenodo, Dryad and Figshare by species name; and Macaulay Library.
@@ -753,7 +754,7 @@ model.
     as a blocker that needs an account only if it cannot be obtained that way.
   - The survey ends when every source has, in one table under experiments/sourcing, a count on thin classes by new
     names or a recorded blocker. A retrain waits for E5's floor.
-- **Update, 10 Dec (survey result, experiments/sourcing/thin_class_survey.md):** E5's floor is not reached under any
+- **Update, 10 Dec:** survey result (experiments/sourcing/thin_class_survey.md): E5's floor is not reached under any
   way of counting.
   - Fetchable at the survey with a licence that allows derivatives: 143 recordings by new names on 24 thin classes,
     with 1 class at 20.
@@ -784,7 +785,7 @@ model.
   use.
 - **Guard:** the cut-off is simulated on lossless training recordings too, so the encoder band edge is not tied to a
   species (reopened in the next update).
-- **Update, 9 Dec (guard reopened, experiments/expand_data/PLAN.md):** the simulated cut-off is not built now.
+- **Update, 9 Dec:** guard reopened (experiments/expand_data/PLAN.md): the simulated cut-off is not built now.
   - The result on the lossless files of the iNaturalist dev set (D11, about a fifth of it) stands in for it. A codec
     cue cannot act there, "kept" (E5) needs the gain on those files, and the lossy-minus-lossless gain is reported.
   - Given up: the promise that the band edge is never a cue. It is measured instead.
@@ -804,7 +805,7 @@ model.
 - **Chosen:** the class list stays at the current 203 species while the data grows.
 - **Given up:** 16 to 47 further species that would become trainable for naming without the temperature rule, and
   iNaturalist's other Orthoptera.
-- **Why:** one change at a time. The measured weakness is recordist transfer on the species we already have.
+- **Why:** one change at a time. The measured weakness is recordist transfer on the species already in the class list.
 - **Reopen when:** the expanded-data networks are trained. Out-of-list recordings are also the natural material for
   rejecting unknown input.
 
@@ -831,7 +832,7 @@ model.
   recordings 49 to 89 times per pass, and fully temperature-balanced draws 39 times. The tempered versions stay at or
   under what stage 1 already does (14 times).
 - **Given up:** the full-balance variants.
-- **Not used yet:** background-noise mixing from our own low-song windows. Two recordists supply 85% of that pool, and
+- **Not used yet:** background-noise mixing from the project's own low-song windows. Two recordists supply 85% of that pool, and
   about 18% of its windows still carry a steady song.
 - **Reopen if:** new recordists' recordings enlarge the pool.
 - **Update, 10 Dec (noise mixing reopened in a fixed order; the rules below were fixed before any result was looked
@@ -885,7 +886,7 @@ model.
       windows from 70 or more recordists (noise in a quarter of a pass at 14 draws a window). That needs noise from
       outside the training sources and an entry of its own.
     - Neither passes: nothing is built, and noise is recorded as not the lever at this level.
-- **Update, 10 Dec (result, experiments/next_runs/noise_probe.json; model/noise_probe.py, data/noise_pool.py):** the
+- **Update, 10 Dec:** result (experiments/next_runs/noise_probe.json; model/noise_probe.py, data/noise_pool.py): the
   stationary kind passes in both networks.
   - The loud third falls from 87.2 to 70.1 (xd_N1) and 68.9 (xd_N1b), against marks of 83.7 and 81.2.
   - The pool keeps 239 windows (15.8% cut by prominence).
@@ -1009,7 +1010,7 @@ model.
 - **Why:** a probe of a naive fingerprint on ECO-train audio gave a median score of 0.81 for mp3 at 64k and 0.95 or
   more for the other encodings, so 99% recall on every encoding is not assured. Each result of the gate has a set
   consequence, fixed before it is measured.
-- **Update, 9 Dec (measured; experiments/expand_data/fingerprint_gate.json, leak_report.json; fingerprint of D18):**
+- **Update, 9 Dec:** measured (experiments/expand_data/fingerprint_gate.json, leak_report.json; fingerprint of D18):
   - **Recall on the held-back half:** 150 of 150 for mp3 at 64k, for aac at 48k and for the copy 6 dB quieter and
     trimmed by 11.7 s. 149 of 150 for the copy at 22.05 kHz trimmed by 3.3 s.
     - r is 0.9933, so the screen runs as designed. One recording in 150 decides which side of 0.99 r falls on.
@@ -1535,7 +1536,7 @@ What is already held stays.
 - **Finding:** three sources the project uses say otherwise.
   - www.inaturalist.org's robots.txt sets `Content-Signal: search=yes,ai-train=no` for every agent as a rights reservation (its API and file hosts carry no such line).
   - xeno-canto.org's robots.txt disallows AI crawler user agents from the whole site.
-  - observation.org's robots.txt disallows the same agents and its file host serves a bot check.
+  - observation.org's robots.txt disallows the same AI crawler user agents and its file host serves a bot check.
   - The recordings themselves carry their recordists' licences, most of which allow reuse.
 - **Chosen:**
   - Every recording already downloaded and cached stays, including the 94 iNaturalist uploads listed through the API since the 23 Nov export and the late xeno-canto rows already on disk.
@@ -1587,7 +1588,7 @@ What is already held stays.
 - **Chosen:** `data/source_policy.check_host` runs before any request to a host beyond its robots.txt and terms
   pages. Verdicts are appended to `data/.cache/policy/verdicts.jsonl`. A host is blocked when any of these holds:
   - it is under a domain D41 shuts;
-  - its robots.txt disallows the path for ClaudeBot, Claude-Web, anthropic-ai or `*` (RFC 9309: an agent line is
+  - its robots.txt disallows the path for ClaudeBot, Claude-Web, anthropic-ai or `*` (RFC 9309: a User-agent line is
     matched on its product token; up to 5 redirects are followed and one still unresolved blocks; a robots.txt
     that answers 4xx has no rules, a 5xx or no answer blocks);
   - robots.txt, a header, a page meta tag or `/.well-known/tdmrep.json` reserves AI training or text and data
@@ -1705,7 +1706,7 @@ What is already held stays.
     list. Nothing trains on it.
 - **Not decided:** whether the 57 tapes of *Chorthippus yersini* and *Euchorthippus pulvinatus* already on disk
   may enter a candidate cache, since D41 keeps held data but their file host fails it.
-- **Why:** the owner cannot record data himself, so new audio comes only from open hosts, and the open hosts have
+- **Why:** no audio is recorded in-house, so new audio comes only from open hosts, and the open hosts have
   been read through. The out-of-class rows on allowed hosts are ANSP tapes by one recordist, mostly named to genus
   only.
 - **Reopen if:** a host that passes D41 lists class-species or out-of-class recordings from several recordists;
@@ -1715,7 +1716,7 @@ What is already held stays.
 
 ### P1. Docs are technical only (standing)
 
-No clock times, compute hours, run durations, budgets, sign-off, review or approval wording, no person or account names other than Poveda, the collector cleared in D14, the dataset-citation authors a licence requires, the authors of cited published work and the licence holder in LICENSE, no em dashes and no step numbers.
+No clock times, compute hours, run durations or budgets, and no person or account names other than Poveda, the collector cleared in D14, the dataset-citation authors a licence requires, the authors of cited published work and the licence holder in LICENSE. Writing style is P4.
 
 - Decisions and their reasons go here.
 - Results go in each experiment's README.
@@ -1743,3 +1744,23 @@ Tests, comments and examples use invented names and logins. Lines that act on a 
 - **Given up:** fixtures that a reader can trace to the real case that prompted them.
 - **Why:** a credit published with a recording is attribution, and a rule that acts on it has to name it. A real login beside a real name in a test is the pairing P2 keeps out, and a real name in a fixture adds nothing the invented one does not.
 - **Reopen if:** a rule that names a credited recordist can be driven from a data file instead of code.
+
+### P4. Writing style, checked in the test suite (10 Dec)
+
+Docs state what was done and what it showed: "Trained xd_N1 at seed 0. Scored 73.2% top-1 (range ...)."
+
+- **Chosen:**
+  - No first person (`I`, `we`, `our`) and no third person: no sentence about who decided, asked or cleared a step.
+  - Nothing about how the work was organised or checked.
+  - No em dashes and no step numbers.
+  - No stock filler words or hedging filler. `robust` only in its statistical sense.
+  - Bold marks a template label or one key number, never a sentence. A first line does not restate its header.
+  - Robots.txt facts stay as written: the tokens `ClaudeBot`, `Claude-Web` and `anthropic-ai`, and `agent` after
+    `generic`, `every`, `Claude` or `user`.
+  - `tools/check_docs.py` checks the mechanical part, including that every backticked repository path and markdown
+    link exists. `tests/test_docs.py` runs it in the test suite.
+- **Given up:** a few phrasings that read naturally but match a rule (a dataset name containing a pronoun goes in
+  backticks).
+- **Why:** the docs are read by people new to the project; direct statements carry the result, and a check keeps
+  later edits to the same standard.
+- **Reopen if:** a rule's false positives cost more edits than its true hits.

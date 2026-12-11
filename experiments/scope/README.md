@@ -139,7 +139,7 @@ Mediterranean): 30 classes.** This is the "all crickets" option, not "crickets o
 - Plausible path to more data: under D41, BioAcoustica and DORSA-type archives (thin-class survey, D4) only.
   Crickets already have the most new recordists (908).
 
-**Scope B, nested and not a separate network: tree crickets (Oecanthus) as the headline temperature subset inside A.**
+**Scope B:** nested and not a separate network: tree crickets (Oecanthus) as the headline temperature subset inside A.
 It has the physics (Dolbear) and the current best numbers, but too few val species and recordists to stand alone.
 
 **Not recommended:** North America (4 classes, 2 native; needs a new class list under D7 and a source allowed under

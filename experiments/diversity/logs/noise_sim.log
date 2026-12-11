@@ -1,9 +1,0 @@
-leak groups: 1963, 233 same-individual links, 12 duplicate-audio links
-50/200 song windows mixed
-100/200 song windows mixed
-150/200 song windows mixed
-200/200 song windows mixed
-score gate passed: max |recomputed - clips.csv| 0.00005 dB over 600 windows
-ultra channels: 76 recordings checked, 1 differ from the rate rule
-  differs: ('fold1', 96000, 'XC967299', (True, False, False), (True, True, False))
-wrote data/.cache/analysis/diversity/noise_sim.npz

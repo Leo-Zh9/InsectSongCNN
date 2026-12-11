@@ -11,7 +11,7 @@ so most questions are Inconclusive, Open or Untested, and few are answered.
   otherwise.
 - Ranges are 95% recordist-bootstrap intervals.
 - The locked test set and ECO-test have not been used for any choice.
-- Each question lists **Status**, **Evidence** and **What would change the status**.
+- Each question lists Status, Evidence and What would change the status.
 
 Current networks: xd_N1 for naming (D40), v3_s0 for temperature (D39).
 
@@ -80,7 +80,7 @@ The training-method investigation is concluded (`experiments/train_method/README
   the current recipe is kept because nothing beat it.
 - S2, S4 and the learning-rate variant were not run.
 
-### Q1.1. How do we determine the optimal number of training passes for each CNN?
+### Q1.1. How is the optimal number of training passes for each CNN determined?
 
 - **Status:** Inconclusive
 - **Evidence:**
@@ -108,7 +108,7 @@ The training-method investigation is concluded (`experiments/train_method/README
   - No run compared durations on their own: T1 (stage 2 dropped, 14 passes) and T4 (8 joint passes) change the stages as well as the length, and both are inconclusive against T0 (Q3.2, Q3.3).
 - **What would change the status:** A shorter or longer schedule against the current one, each in its own matched run
 
-### Q1.4. Is adaptive early stopping more effective than a predetermined training duration for our dataset?
+### Q1.4. Is adaptive early stopping more effective than a predetermined training duration on this dataset?
 
 - **Status:** Inconclusive
 - **Evidence:**
@@ -118,7 +118,7 @@ The training-method investigation is concluded (`experiments/train_method/README
   - One seed per run, no ranges on the gains.
 - **What would change the status:** The same comparison over several seeds of one recipe; a run that stops live instead of in simulation
 
-### Q1.5. How can we distinguish genuine convergence from random fluctuations in validation performance?
+### Q1.5. How can genuine convergence be told apart from random fluctuations in validation performance?
 
 - **Status:** Open
 - **Evidence:**
@@ -126,7 +126,7 @@ The training-method investigation is concluded (`experiments/train_method/README
   - Known noise: same-computation stage-1 gaps of 2.1, 2.7, 1.0 and 0.3 points per pass (v3_s0 against naming_s0).
 - **What would change the status:** Per-pass spread across two or more seeds of one recipe
 
-### Q1.6. Should we retain the best-performing checkpoint, the final checkpoint, or averaged weights?
+### Q1.6. Which weights should be kept: the best-performing checkpoint, the final checkpoint, or averaged weights?
 
 - **Status:** Inconclusive
 - **Evidence:**
@@ -140,7 +140,7 @@ The training-method investigation is concluded (`experiments/train_method/README
 
 ## 2. Learning rate and optimization
 
-### Q2.1. How do we determine the optimal initial learning rate?
+### Q2.1. How is the optimal initial learning rate determined?
 
 - **Status:** Untested
 - **Evidence:**
@@ -151,7 +151,7 @@ The training-method investigation is concluded (`experiments/train_method/README
   - The range test measures training stability, not generalisation, so it does not show that a higher rate would be more accurate.
 - **What would change the status:** The learning-rate variant (deferred): S1 at 6.25 times the current rate against S1
 
-### Q2.2. Is a continuous learning-rate decay better than our current stage-based restarts?
+### Q2.2. Is a continuous learning-rate decay better than the current stage-based restarts?
 
 - **Status:** Inconclusive
 - **Evidence:**
@@ -290,7 +290,7 @@ Current sampling:
 - Two alpha schedules have been compared on the species network, one seed each: 0.5 then uniform (S1) and 0.5
   throughout (S3). Every other alpha value is untested, not rejected.
 
-### Q4.1. How do we determine the optimal alpha for our dataset?
+### Q4.1. How is the optimal alpha for this dataset determined?
 
 - **Status:** Open
 - **Evidence:**
@@ -298,7 +298,7 @@ Current sampling:
   - Two schedules compared (Q4.5), inconclusive; every other value is untested, not rejected.
 - **What would change the status:** An alpha sweep with a rule fixed before it runs (deferred)
 
-### Q4.2. Is our current alpha of 0.5 the best compromise between learning common and rare species?
+### Q4.2. Is the current alpha of 0.5 the best compromise between learning common and rare species?
 
 - **Status:** Open
 - **Evidence:**
@@ -349,7 +349,7 @@ Current sampling:
   - Draw arithmetic only, no training: species-then-recordist draws on the combined train set (Q5.3) and temperature-bin draws inside species on fold-1 train (Q7.5).
 - **What would change the status:** A matched sampling run on each network
 
-### Q4.8. Can we balance training based on data diversity rather than simply recording count?
+### Q4.8. Can training be balanced on data diversity rather than simply recording count?
 
 - **Status:** Open
 - **Evidence:**
@@ -393,7 +393,7 @@ Diversity analysis (`experiments/diversity/README.md`, no training):
   - Earlier description: v3_s0's val naming rises with train recordists per species, 26% with 1, 66% with 5 to 7 (`notes/v3_val_naming_by_species.csv`).
 - **What would change the status:** A training run varying one count with the other held fixed; the same analysis on a larger recordist-disjoint val
 
-### Q5.2. How should we balance a species with hundreds of recordings from two recordists against one with fewer recordings from many recordists?
+### Q5.2. How should a species with hundreds of recordings from two recordists be balanced be balanced against one with fewer recordings from many recordists?
 
 - **Status:** Open
 - **Evidence:**
@@ -415,7 +415,7 @@ Diversity analysis (`experiments/diversity/README.md`, no training):
   - The tempered version is in the next round; the full-balance versions are not (`notes/DECISIONS.md` D9).
 - **What would change the status:** A tempered species-then-recordist hierarchical-draws run against the current recipe
 
-### Q5.4. How can we prevent oversampling recordings from underrepresented recordists?
+### Q5.4. How can oversampling of recordings from underrepresented recordists be prevented?
 
 - **Status:** Open
 - **Evidence:**
@@ -436,7 +436,7 @@ Diversity analysis (`experiments/diversity/README.md`, no training):
   - Synthetic warming is a different question (Q7.4).
 - **What would change the status:** An augmentation ablation; a low-rate simulation run (Q5.7); the noise-mixing variant under R14; each evaluated per recordist
 
-### Q5.6. How much additional independent data do we need to meaningfully improve accuracy?
+### Q5.6. How much additional independent data is needed to meaningfully improve accuracy?
 
 - **Status:** Open
 - **Evidence:**
@@ -462,13 +462,13 @@ Diversity analysis (`experiments/diversity/README.md`, no training):
   - The ultrasound cut-off is the only augmentation that simulates a low-rate recorder; it does not touch the spectrogram or narrow the 16 to 32 kHz channel, and its 16 kHz cut gives an input no val recording has, in 10.0% of draws.
 - **What would change the status:** A training run with low-rate simulation in augmentation against the current recipe, evaluated by rate group; the same comparisons after low-rate recordings from new recordists are added
 
-### Q5.8. How much more suitable audio exists for our species, from which recordists, and under what licence?
+### Q5.8. How much more suitable audio exists for the class species, from which recordists, and under what licence?
 
 - **Status:** Preliminary
 - **Evidence:**
   - Since downloaded, screened and trained on (`experiments/expand_data/`, `experiments/sourcing/DOWNLOADS.md`); the survey numbers below are the pre-download estimate from metadata (`experiments/sourcing/README.md`).
   - Unused xeno-canto rows in `data/records.csv`: 9,659 rows of train species, 4,215 usable wav after the length, held-out-recordist and leak-group rules; 3,880 of those are by two recordists already in train, 771 come from a recordist new to the species, and 94 species gain at least one new recordist.
-  - That pool is for naming only (5 of the 4,215 carry a recordist temperature). iNaturalist: 12,938 research-grade, licensed sound records on 130 train species under 3,498 names new to us; 96 species gain three or more names; 2,779 are wav and the rest m4a or mp3; 81% CC BY-NC; field recordings, mostly phones, 91% at 44.1 or 48 kHz and 7% under 44.1 kHz; no temperatures.
+  - That pool is for naming only (5 of the 4,215 carry a recordist temperature). iNaturalist: 12,938 research-grade, licensed sound records on 130 train species under 3,498 names new to the project; 96 species gain three or more names; 2,779 are wav and the rest m4a or mp3; 81% CC BY-NC; field recordings, mostly phones, 91% at 44.1 or 48 kHz and 7% under 44.1 kHz; no temperatures.
   - BioAcoustica: 1,090 usable wav recordings on 136 train species, and 1,163 usable recordings with a thermometer reading at the start, 688 of them on 93 train species (15 train species have 10 or more labelled recordings spanning 8 °C or more).
   - The species with the least data gain the least: of the 79 with under 20 train recordings, 24 gain three or more new recordists from any surveyed source and 25 gain none.
   - Downloaded, screened and cached since (`experiments/expand_data/README.md`; a removed file is counted under the first rule that hits it). iNaturalist: 14,536 files on disk for 14,796 class-species rows.
@@ -494,7 +494,7 @@ Per-species results (`experiments/per_species/`):
 - Calibration: species_s0 is underconfident below 0.7 confidence by 8 to 14 points. On its most confident half,
   recordist-balanced top-1 is 90.9%.
 
-### Q6.1. How accurately can our model recognize known species from completely unfamiliar recordings?
+### Q6.1. How accurately can the model recognize known species from completely unfamiliar recordings?
 
 - **Status:** Preliminary
 - **Evidence:**
@@ -547,7 +547,7 @@ Per-species results (`experiments/per_species/`):
   - Train-only cross-validation with 25 hand-made song measures: 18 of 87 species gain over 0.5 °C over their species average, mostly crickets and a few katydids; grasshoppers gain nothing from those measures (`notes/SONG_FEATURES_REPORT.md`). v3_s0's within-species slope on val: crickets 0.40, grasshoppers -0.06 (`notes/THERMAL_TWINS_RESULTS.md`).
 - **What would change the status:** Per-species temperature results on val from two seeds (per-species analysis), then a support rule fixed before the locked test
 
-### Q6.7. What minimum amount of data is necessary before we can reliably support a species?
+### Q6.7. What minimum amount of data is necessary before a species can be reliably supported?
 
 - **Status:** Open
 - **Evidence:**
@@ -615,7 +615,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - Candidate reason, not tested: naming gains do not reach v3's existing reader (Q7.3).
 - **What would change the status:** Labels from more new recordists than two
 
-### Q7.2. Is our temperature accuracy limited by data quality, acoustic representations, architecture or training methodology?
+### Q7.2. Is temperature accuracy limited by data quality, acoustic representations, architecture or training methodology?
 
 - **Status:** Open
 - **Evidence:**
@@ -643,7 +643,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - Temperature error by naming confidence: under 0.5 minus 0.5 or more is +0.92 °C for v3_s0 (range -0.05 to +1.97) and +1.05 for T0 (range +0.08 to +2.17), but measured against the species-mean baseline it vanishes (-0.07, range -0.91 to +0.85; +0.18, range -0.80 to +1.09): the recordings the namer is unsure of are far from their species' mean, so the gradient is not the cost of naming errors.
 - **What would change the status:** A reader trained with the probabilities it will receive (Q7.8)
 
-### Q7.4. How can we prevent the model from relying excessively on average temperatures associated with each species?
+### Q7.4. How can the model be kept from relying excessively on average temperatures associated with each species?
 
 - **Status:** Inconclusive
 - **Evidence:**
@@ -654,7 +654,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - Description (`experiments/temp_labels/README.md`): species whose train temperatures are already spread evenly do not get a steeper slope (even minus uneven tertile -0.10, range -0.44 to +0.31, sign flips without Poveda), and in the bins a balanced draw would weight up v3_s0 still leaves about 60% of the distance to the species' train median uncovered.
 - **What would change the status:** A method that raises the within-species slope on real recordings with a range excluding zero
 
-### Q7.5. Can we better balance recordings across temperature ranges within each species?
+### Q7.5. Can recordings be better balanced across temperature ranges within each species?
 
 - **Status:** Open
 - **Evidence:**
@@ -665,7 +665,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - Only the tempered version is planned (`notes/DECISIONS.md` D9).
 - **What would change the status:** A tempered temperature-balanced draw run against the current recipe at the same seed, evaluated on the within-species slope and on the error in the bins it weights up
 
-### Q7.6. Can we learn more accurate temperature relationships by emphasizing recordings with reliable temperature measurements?
+### Q7.6. Can more accurate temperature relationships be learned by emphasizing recordings with reliable temperature measurements?
 
 - **Status:** Open
 - **Evidence:**
@@ -680,7 +680,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - Handling chosen for the next run: `notes/DECISIONS.md` D8.
 - **What would change the status:** A network run that drops the labels that are not measurements and down-weights the lamp-heated ones, against the current recipe at the same seed, evaluated on val error and within-species slope
 
-### Q7.7. Which species possess sufficient acoustic temperature information to achieve our target accuracy?
+### Q7.7. Which species possess sufficient acoustic temperature information to reach the target accuracy?
 
 - **Status:** Preliminary
 - **Evidence:**
@@ -700,7 +700,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
 
 ## 8. Evaluation and experimental methodology
 
-### Q8.1. Should species-balanced accuracy remain our primary classification metric?
+### Q8.1. Should species-balanced accuracy remain the primary classification metric?
 
 - **Status:** Method
 - **Evidence:**
@@ -708,7 +708,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - It is noisy: 22 val species have one recording, each worth about 1.1 points.
 - **What would change the status:** A metric that tracks performance on new recordists better, shown on held-out data
 
-### Q8.2. How do we ensure improvements are consistent across recordists rather than concentrated within one population?
+### Q8.2. How can improvements be shown consistent across recordists rather than concentrated within one population?
 
 - **Status:** Method
 - **Evidence:**
@@ -738,7 +738,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - PLAN.md estimates, from a preliminary run-pair spread of about 2.5 points, that one fresh pair detects a real 3-point gain about half the time.
 - **What would change the status:** A power estimate from a measured seed distribution
 
-### Q8.5. How can we optimize hyperparameters efficiently within our available compute?
+### Q8.5. How can hyperparameters be optimized efficiently within the available compute?
 
 - **Status:** Method
 - **Evidence:**
@@ -747,7 +747,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - Grid, random, Bayesian and successive-halving search not used.
 - **What would change the status:** A cheaper procedure shown to pick the same winners
 
-### Q8.6. How do we prevent repeated experimentation from overfitting our validation set?
+### Q8.6. How can repeated experimentation be kept from overfitting the validation set?
 
 - **Status:** Method
 - **Evidence:**
@@ -756,7 +756,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
   - The ensemble analysis alone adds 18 naming and 18 temperature differences on val (`experiments/ensembles/README.md`).
 - **What would change the status:** One evaluation on the locked test set at the end
 
-### Q8.7. How do we determine whether we have genuinely reached the limitations of our dataset?
+### Q8.7. How can it be shown that the limits of the dataset are genuinely reached?
 
 - **Status:** Open
 - **Evidence:**

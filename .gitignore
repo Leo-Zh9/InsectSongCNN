@@ -38,3 +38,6 @@ experiments/expand_data/logs/screen_N1c.log
 experiments/expand_data/dev_scores6.npz
 experiments/expand_data/logs/dev_scores6.log
 experiments/ensembles/pair_results3.log
+
+# cache build progress logs (timestamps only)
+experiments/*/logs/cache_*.log

@@ -63,7 +63,7 @@ sets, and in `tables.md` for the 91 val species.
 Over the 91 val species, combined train set (fold-1 alone in brackets): median 60 (44) train recordings, 6 (3)
 recordists, 2.75 (1.98) effective recordists; the largest effective number is 7.08 (3.90).
 
-**The two cannot be separated with these data, and collinearity is not the reason.**
+The two cannot be separated with these data, and collinearity is not the reason.
 
 - The predictors are only moderately tied: over the val species the correlation of log recordings with log
   effective recordists is 0.53 (combined) and 0.25 (fold-1); with the raw recordist count it is 0.77 and 0.58,

@@ -53,13 +53,9 @@ species-balanced and recordist-balanced, and top-5.
 
 - **Training:** 18 passes, no val evaluation during training. Train loss flattened at the end (0.919 then 0.914
   over the last two passes; train top-1 99.2%). Logs: logs/1_history.jsonl, logs/1_train.log.
-- **A discarded evaluation:** the first evaluation in the chain (logs/2_score.log) labelled this run `species`.
-  `score_split` copies each run's predictions into the scored rows under its label, so the label overwrote every
-  row's species field. The species-balanced figures then silently equalled pooled top-1, and that evaluation is
-  discarded.
-- **The fix:** `score_split` now refuses labels that match a record field (`check_labels`, with a test). The
-  evaluation was redone with the label `specialist` (logs/3_rescore.log, scores.json). Pooled and
-  recordist-balanced figures were unaffected; only the species-balanced columns change.
+- **Scoring:** scored under the label `specialist` (logs/3_rescore.log, scores.json). A first scoring under the
+  label `species` overwrote each row's species field and was discarded; `score_split` now refuses a label that
+  matches a record field (`check_labels`, with a test).
 
 ## Results
 
@@ -70,7 +66,7 @@ paired.
 |---|---|---|---|---|
 | v3 (seed 0) | 54.7% | 44.4% | 55.2% | 78.6% |
 | naming_s0 | 65.2% | 55.7% | 67.9% | 83.5% |
-| species_s0 | **70.4%** | **60.7%** | **70.5%** | **84.3%** |
+| species_s0 | 70.4% | **60.7%** | 70.5% | 84.3% |
 | species_s0 minus naming_s0 | +5.2 [+2.2, +7.8] | +5.0 [+1.2, +6.6] | +2.5 [-5.0, +10.0] | +0.8 [-2.9, +2.9] |
 
 **Verdict by the rule:** `species_s0` replaces `naming_s0` as the species network (itself replaced by xd_N1,

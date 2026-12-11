@@ -31,7 +31,7 @@ was added, how leakage is controlled, the dev set, the measured seed gap and the
 
 ## Results
 
-**Naming: adopted, shown better under the rule. Temperature: rejected.** The two naming networks trained on
+**Outcome:** naming adopted, shown better under the rule; temperature rejected. The two naming networks trained on
 the expanded set (N1 at seed 0, N1b at seed 1) are each above their matched control on the main measure. The mean of
 the two differences meets the conditions of "shown better" with the lower end of its range on the bar (a third seed
 pair has since lifted it off the bar: R12), and the
@@ -176,7 +176,7 @@ two runs' final weights, nothing fitted. A range in brackets is a recordist or s
   first one that trains temperature. In the last stage TB's error outside stays at 5.05 to 5.40 while T0's settles
   near 4.5, and TB's error inside rises from 2.16 to 2.53, which takes it to 3.700. Pooled, TB is below T0 at 15 of
   the 18 passes.
-- **It sits where TB names the species wrong, half in the posterior and half in the readings.** Recordings TB names
+- **Where:** it sits where TB names the species wrong, half in the posterior and half in the readings. Recordings TB names
   wrong carry +0.332 of the +0.436. Recordings whose top species differs between the two networks (310) go from 4.088
   to 4.262 °C pooled; the other 484 do not change (3.340 to 3.345). With the true species given TB is not worse
   (-0.144), and the posterior-mean base alone does not differ (-0.015). What degrades is the adjustment from the
@@ -210,7 +210,7 @@ two runs' final weights, nothing fitted. A range in brackets is a recordist or s
   species level, species that gained only other tapes (24, 247) by -0.083, species that gained none (31, 282) by
   -0.043. The lamp group's excess rests on two species with two val recordings each (+0.061 without them), and TB does
   not predict lamp species lower, as it would if a lamp had warmed the insect above the thermometer.
-- **TB fitted the museum labels; the control's temperature estimate does not follow them.** TB's error on the 767 is 1.02 °C (0.74 on
+- **Fit:** TB fitted the museum labels; the control's temperature estimate does not follow them. TB's error on the 767 is 1.02 °C (0.74 on
   400 original train recordings; the species base alone gives 3.46). T0 never saw them. It names them as well as val
   (top-1 0.567 against 0.545), but its temperature estimate is no better than the species base (3.57 with the true
   species given, base 3.44), and its within-species slope on their labels is +0.053 (-0.015 to +0.134) against +0.239
@@ -401,7 +401,7 @@ The screen stops unless each of these counts is 0 on the written selection. All 
   tape speed. 1,153 held-out recordings are longer than 60 s (235 val, 886 test, 32 ECO-test). 214 held-out recordings
   have no fingerprint (61 val, 26 test, 127 ECO-test); for those only the name, same-outing and margin rules
   act.
-- **A held-out recordist who posts other recordings under a login.** No copy rule can find this. What stands against
+- **Login posts:** a held-out recordist who posts other recordings under a login. No copy rule can find this. What stands against
   it: the name rule, the same-outing rule, the home-range rule and the file margin. The exposed set is the
   selected files of accounts with no user name: 1,576 accounts, 2,816 files, of which 2,307 train and 439 dev files
   are on val species.

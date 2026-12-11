@@ -1,6 +1,6 @@
 # Audio fingerprint for the leak screen
 
-`data/fingerprint.py` answers one question: is this file a copy of a recording we already hold? It keeps
+`data/fingerprint.py` answers one question: is this file a copy of a recording already held? It keeps
 copies of held-out recordings (fold-1 val and test, ECO-test) out of training, and second copies of training
 recordings out of the expanded set. It reads audio and ids only, never a label.
 
@@ -134,7 +134,7 @@ Recall on the re-encoded copies does not move until the threshold passes 0.23.
 **A natural check.** 175 downloaded BioAcoustica tapes by a recordist who is also in training were scored
 against fold-1 train and ECO-train (77,432 pairs). 55 tapes matched, 60 pairs in all. Every match is a
 training recording by the same recordist of the same species. Scores run from 0.083 to 0.840 with a median
-of 0.43, lower than the re-encoded copies, and three sit under 0.16. Copies that reach us through a
+of 0.43, lower than the re-encoded copies, and three sit under 0.16. Copies that arrive through a
 separate digitisation of a tape are weaker than a re-encoding, so raising the threshold costs more on them
 than the table above shows.
 

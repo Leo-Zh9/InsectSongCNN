@@ -65,7 +65,7 @@ Without the largest validation recordist (351 recordings left): 3.22 °C, a tie 
 
 ## What the diagnostics say
 
-1. **Feeding this network the true species barely moves its temperature error.** The pooled error improves by
+1. Feeding this network the true species barely moves its temperature error. The pooled error improves by
    only 0.17 °C (range includes zero), to about 3.2 °C, and the recordist-balanced error does not improve (3.06
    to 3.18). So naming mistakes aren't what limits this network's temperature. A network trained with better
    naming, or a reader trained on other probabilities, could still do differently.

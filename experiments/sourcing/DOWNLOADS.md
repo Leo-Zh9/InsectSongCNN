@@ -28,7 +28,7 @@ download attempt), `download.log`, and the cached name matches and API pages. Al
 
 ## What is not finished
 
-- **260 BioAcoustica files (20.69 GB) are listed but not fetched.**
+- **Not fetched:** 260 BioAcoustica files (20.69 GB) are listed but not fetched.
   - The first pass took every recording that has a thermometer reading and maps to a class species, then the
     smallest of the rest, so that both sources stayed under 60 GB together (they hold 57.56 GB).
   - The 260 files left are the largest of the rest (39 MB and up): 178 with a thermometer reading on a species
@@ -89,14 +89,14 @@ Held rows are listed and not downloaded. `held_match` names the held recordist a
   downloaded rows carry `possible_held`** (319 in the whole listing). Most are first-name coincidences.
   `held_match` gives the rule so a later audio check can rank them.
 - **BioAcoustica** checks every person of the author and rights-holder credits.
-- **A recordist who shares a surname with a held recordist is kept** (222 downloaded, flag
+- **Shared surname:** a recordist who shares a surname with a held recordist is kept (222 downloaded, flag
   `held_surname_other_person`). The given names differ, so the surname rule does not call them one person. The
   dates point to two people: the BioAcoustica recordings are from 1986 to 1989, with a natural history museum as
   rights holder, and every xeno-canto recording of the held recordist in `records.csv` is from 2024 or 2025.
 - **The held list covers fold 1 val and test only.** Recordists of the ECO test set are a second held group.
   `held_match`, `held_recordist` and `possible_held` do not cover them, so a later leak screen has to.
 - `known_recordist` names a recordist of `records.csv` that the row matches, with its fold-1 role. Train
-  recordists are downloaded and may repeat audio we already have: one recordist with 185 BioAcoustica files,
+  recordists are downloaded and may repeat audio already held: one recordist with 185 BioAcoustica files,
   and 189 iNaturalist files by several recordists.
 
 ## Species mapping
@@ -172,7 +172,7 @@ keys, no clashes. Three columns record the result: `species_source` is the name 
 ## Safety of the files
 
 Files are untrusted:
-- Names are built from our ids and a fixed list of extensions.
+- Names are built from the project's ids and a fixed list of extensions.
 - Media hosts are checked against a list, and redirects elsewhere are refused.
 - Partial files are `.part` until size and length agree.
 - Only `ffprobe` and `ffmpeg` opened them, with the local-file protocol only.
@@ -204,7 +204,7 @@ train only (notes/DECISIONS.md D31). Nothing held before was rewritten.
 - **iNaturalist:** 682 files had no licence or a no-derivatives licence, and 9 were by held recordists. 74 were
   under 44.1 kHz and 5 under 4.9 s. The screen removed 75 by the home range and 12 by other rules.
 - **GBIF datasets in the cache:**
-  - PlutoF My naturesounds (`cb6e66f1`): 114.
+  - PlutoF `My naturesounds` (`cb6e66f1`): 114.
   - Estonian Naturalists' Society (`f1c4df18`): 36.
   - ANSP Entomology (`20524cf7`): 27.
   - PlutoF reference-based (`ca9b1ee0`): 10.

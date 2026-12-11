@@ -34,7 +34,7 @@ cache.
 | M2 all 25 measures, ridge regression | 4.49 | 0.02 |
 | M3 nearest same-species recordings | 4.47 | 0.05 |
 | M4 reference templates, family-shared changes per °C | 4.45 | 0.04 |
-| **M5 reference templates, species-specific changes per °C** | **4.37** | **0.07** |
+| M5 reference templates, species-specific changes per °C | **4.37** | 0.07 |
 
 - M5 vs species average: -0.17 °C [-0.26, -0.04]. A real but small gain.
 - M5 vs pulse rate only: -0.07 °C [-0.17, +0.03]. **A tie.** The 24 other measures together are worth
@@ -94,7 +94,7 @@ case where the measurement may be at fault, though it could apply to the others 
 - **Rounding:** 84% are whole degrees; 25% are multiples of 5 (about 17% expected), so many are rounded.
 - **Consistency:** same person, place and hour: 68% of pairs carry the identical value, mean difference 0.6 °C.
   Recordists log one value per session.
-- **Labels that are not the insect's temperature (train only; none in val):**
+- **Not the insect's temperature** (train only; none in val):
   - 402 recordings warmed under a lamp ("60 W bulb for heat"), 350 of them from the third-largest train recordist's
     1988-89 tapes;
   - 44 with "Temperature unknown" in the remarks but a value in the field (the fourth-largest train recordist);

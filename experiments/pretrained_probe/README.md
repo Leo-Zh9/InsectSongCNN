@@ -12,7 +12,7 @@ Code: `model/pretrained_probe.py`, `model/panns_convert.py`, `tests/test_pretrai
 
 **No.** Frozen Cnn14 features are not better than frozen ImageNet ResNet-18 features on any population here.
 
-- Against the ResNet-18 fed our network's own input, Cnn14 is lower on fold-1 val by 9.7 points pooled top-1
+- Against the ResNet-18 fed this project's network input, Cnn14 is lower on fold-1 val by 9.7 points pooled top-1
   [range -14.3, -4.9] and 12.7 points species-balanced [-17.3, -8.9]. **Finding** (range excludes zero, same
   sign without Poveda, same sign on ECO-train). Recordist-balanced: -9.6 [-21.9, +3.5], **description**.
 - Against the same ResNet-18 fed the same log-mel as Cnn14, the difference is +0.3 [-5.1, +2.9] pooled,
@@ -24,9 +24,9 @@ Code: `model/pretrained_probe.py`, `model/panns_convert.py`, `tests/test_pretrai
 - With native audio (ECO-train, cross-validated by recordist, no approximation anywhere) Cnn14 reaches 21.3%
   pooled and the v3-input ResNet-18 23.7%: -2.4 [-5.3, +1.7]. Description, and again no advantage for Cnn14.
 
-A frozen probe can't tell us whether fine-tuning Cnn14 would work, in either direction. What it does show is that,
+A frozen probe can't show whether fine-tuning Cnn14 would work, in either direction. What it does show is that,
 as frozen features, Cnn14's AudioSet weights gave no head start over ImageNet weights here, and that its 32 kHz
-input discards the band that separates many of our species.
+input discards the band that separates many of the class species.
 
 For scale, the fully fine-tuned networks reach 70.4 / 60.7 / 70.5 (species_s0, trained on fold-1 train plus
 ECO-train) and 65.2 / 55.7 / 67.9 (naming_s0, fold-1 train only) pooled / species-balanced / recordist-balanced
@@ -113,10 +113,10 @@ Fold-1 audio is not on disk, so Cnn14's log-mel is rebuilt from the saved spectr
 64, 129 linear bins 172 Hz apart, dB with a -100 dB floor):
 
 1. dB to power.
-2. Frequency: the checkpoint's 64 x 513 mel filterbank is applied to our power spectrum after linear
-   interpolation from our 129 bin centres onto PANNs' 513 bin centres (31.25 Hz apart). As one matrix:
+2. Frequency: the checkpoint's 64 x 513 mel filterbank is applied to this pipeline's power spectrum after linear
+   interpolation from its 129 bin centres onto PANNs' 513 bin centres (31.25 Hz apart). As one matrix:
    `melW^T L`, 64 x 129, with `L` the 513 x 129 interpolation matrix.
-3. Time: PANNs frame k is centred at 10 k ms. It gets the average of our frames (centres (64 t + 128) / 44,100 s)
+3. Time: PANNs frame k is centred at 10 k ms. It gets the average of this pipeline's frames (centres (64 t + 128) / 44,100 s)
    weighted by the squared PANNs Hann window (32 ms) at their centre times, weights normalised to sum 1.
 4. Level: one scalar offset, the median of (native log-mel minus approximated log-mel) over all frames and mel
    bins of 300 seeded ECO-train recordings: **+40.03 dB**. Band energy theory (Parseval, the two window sizes and
@@ -132,7 +132,7 @@ them recoverable from the saved spectrograms:
 - **Texture.** A real log-mel has frame-to-frame speckle in its narrow filters that a smoothed spectrum cannot
   reproduce. After each filter's mean error is removed, native and approximated frames still differ by 3.3 dB
   (standard deviation) at 94 Hz, 2.2 dB at 1.5 kHz, 0.5 dB at 5.8 kHz and 0.2 dB at 11 kHz.
-- **Floor.** Our -100 dB floor is about -75 dB in log-mel units; quieter native values are clipped.
+- **Floor.** The pipeline's -100 dB floor is about -75 dB in log-mel units; quieter native values are clipped.
 
 Cnn14 is sensitive to this. On 40 ECO-train recordings the AudioSet head puts Insect or Cricket in its top five for 31 with
 native audio and 21 with the approximated input; the top class agrees for 13 of 40, and the approximated input's
@@ -306,9 +306,9 @@ networks never saw.
 ## Caveats
 
 - **Possible overlap with AudioSet.** AudioSet is drawn from YouTube and has Insect and Cricket classes. Whether
-  any of our recordings, or near copies, are in it cannot be checked from here. If some were, it would favour
+  any of the project's recordings, or near copies, are in it cannot be checked from here. If some were, it would favour
   Cnn14, which still did not come out ahead.
-- **Band.** Cnn14 keeps 50 Hz to 14 kHz. Our spectrogram keeps up to 22.05 kHz and v3 also gets ultrasound
+- **Band.** Cnn14 keeps 50 Hz to 14 kHz. This pipeline's spectrogram keeps up to 22.05 kHz and v3 also gets ultrasound
   envelopes (not used by any probe here). Species singing mostly above 14 kHz are close to invisible to Cnn14,
   as the subset table shows.
 - **The approximated input** is coarse below 1 kHz, smoother than a real log-mel, and floored. Part A puts its

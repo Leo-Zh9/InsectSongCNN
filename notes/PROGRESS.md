@@ -21,11 +21,11 @@ ranges.
   nothing trained or chosen used it, and the claim made from it was withdrawn. `dedup.guard_locked` now refuses
   data/records.csv before it is opened when a locked id is asked for or no id list is given; tests in
   `tests/test_dedup.py`. D44.
-- **Three seed pairs: the expanded naming data is shown better; xd_N1 stays.** d over three pairs +4.3 points
+- **Three seed pairs:** the expanded naming data is shown better; xd_N1 stays. d over three pairs +4.3 points
   (range +0.9 to +8.5), all pairs positive (+2.8, +4.3, +5.8), +5.6 without Poveda. The three-seed average scores
   67.8 against xd_N1's 63.6 (+4.3, range −0.6 to +5.0), so its bar is not met; on dev 86.9 against 86.1. R12, D40;
   `b88a0d9`, `experiments/ensembles/pair_results3.json`.
-- **Scope: all 203 classes stay, crickets are the headline group.** Crickets (30 classes): xd_N1 78.4 on val and
+- **Scope:** all 203 classes stay, crickets are the headline group. Crickets (30 classes): xd_N1 78.4 on val and
   81.3 on dev species-balanced (all classes 63.6 and 75.9); v3_s0 2.71 °C against the species mean's 2.82
   (range includes zero). Oecanthus: 2.12 °C against 2.84 (-0.72, range -1.39 to +0.01, includes zero;
   `experiments/scope/temperature_mask.json`). N5; `c3197d2`;

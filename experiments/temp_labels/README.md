@@ -44,11 +44,11 @@ Code: `model/temp_labels.py` (`predict`, then `read`); tests: `tests/test_temp_l
 No recording carries two of the three (all overlaps 0; 527 in total). Two corrections to the earlier note:
 
 - **Caged recordings are in val**: 7 (two val recordists, 6 and 1). The note said none.
-- **23 of the 402 "lamp" recordings say the lamp was absent or remote**: the 2nd-largest train recordist's Dutch
+- **Lamp absent:** 23 of the 402 "lamp" recordings say the lamp was absent or remote: the 2nd-largest train recordist's Dutch
   "z.lamp" (zonder, without; 16), "geen lamp" (3), "niet onder lamp" (2), and the 3rd-largest's "bulb but sitting
   remote from it" (2).
 
-I went through every distinct phrasing (templates with numbers masked):
+Every distinct phrasing was read (templates with numbers masked):
 
 - Lamp or bulb. 3rd-largest: "light: 60 W bulb for heat" (348), "light: 60 W bulb but sitting remote from it"
   (2). 2nd-largest, lamp present (31): "onder lamp", "in bak+lamp", "in kooitje+lamp", "bakje m.lamp", "bakje met lamp",
@@ -101,14 +101,14 @@ Five examples per tier:
 
 1. **Tier A is "nothing said", not "measured".** No train remark names a thermometer; one names a measuring
    height ("temp. op 1,50m"). One val remark names a device ("Temperature taken with Garmin Tempe").
-2. **"capt" in the largest train recordist's file names (742) is taken to mean a captured animal.** The data don't
+2. "capt" in the largest train recordist's file names (742) is taken to mean a captured animal. The data don't
    define the tag. It marks a different condition: that recordist's tagged labels are 1.9 °C cooler than the
    untagged ones for the same species (range over 64 species −2.9 to −0.9). It is placed in B, not excluded.
 3. **"z." taken as "zonder"** (2nd-largest, 16 recordings), supported by the paired "m.lamp" (met). If wrong, 16 move B
    to C.
 4. **Lamp just switched off** ("lamp net uit", "lamp 5 min. uit"; 2) and **"na opwarmen"** (after warming; 11)
    are kept in C.
-5. **The 2nd-largest's lamp recordings carry a decimal temperature in the remark that equals the field** (for example
+5. The 2nd-largest's lamp recordings carry a decimal temperature in the remark that equals the field (for example
    "na opwarmen onder lamp, 12cm, 26,7°C"), so the air in the box was probably measured. They are in C because
    a lamp heats the body above the air, not because the air value is wrong. The 3rd-largest's bulb labels are whole or
    half degrees in a 21 to 33 °C band, which also looks like a measured room value.
@@ -143,7 +143,7 @@ fill most cells with three others.
 
 ### Does a tier matter?
 
-**Val side (v3_s0, with T0 as the second seed): nothing reaches a finding.** Val holds 9 non-A recordings, so the
+**Val side** (v3_s0, with T0 as the second seed): nothing reaches a finding. Val holds 9 non-A recordings, so the
 tiers themselves can't be evaluated there.
 
 | Contrast (recordist-balanced \|error\|, °C) | n | v3_s0 | T0 | B1 | Label |
@@ -158,7 +158,7 @@ tiers themselves can't be evaluated there.
 B1 moves the same way as v3_s0 in every row, so the differences follow which recordings sit in each class, not
 how the network treats them. Without Poveda no range excludes zero either.
 
-**Train side: label minus the species' train mean computed without the recording's own recordist** (needs 3
+**Train side:** label minus the species' train mean computed without the recording's own recordist (needs 3
 recordings from others; 6,727 of 7,594 have one):
 
 | Group | n | Mean | Median | SD | Mean of species means [range over species] |
@@ -322,7 +322,7 @@ sign pooled and species-balanced; against the seed-0 network it is +0.04.
   between −0.29 and −0.15. Table: `t4_by_recordist.csv`.
 - **Much of it comes from T0 doing poorly with the true species.** T0 with the true species is 0.29 °C worse than v3_s0 with the
   true species [+0.02, +0.58], the same recipe at another seed. T4's 3.22 equals v3_s0's 3.18.
-- **Not concentrated in a few species, and not a species-level gain.** 50 species favour T4, 41 favour T0; summed
+- **Spread:** not concentrated in a few species, and not a species-level gain. 50 species favour T4, 41 favour T0; summed
   over recordings T4 is worse (+108 °C in total: gains −212, losses +321). The five largest gains are 34% of
   the gains (Polionemobius taprobanense, Pteronemobius lineolatus, Eugryllodes escalerae, Acheta hispanicus,
   Euchorthippus elegantulus). The largest losses are Svercus palmetorum, Dociostaurus jagoi, Natula averni,

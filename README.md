@@ -23,7 +23,7 @@ random files.
 - **Scope:** all 203 species stay in both networks, and crickets are the headline group: 78.4% species-balanced
   naming on validation and 81.3% on held-out iNaturalist observers, and 2.71 °C against 2.82 °C for the species mean (range includes zero).
 - **Compared with published models:** the closest public benchmark, InsectSet459, reports 72.2% top-1 on 459
-  species with files split at random. I found no published ML model for temperature from insect song.
+  species with files split at random. A literature search found no published ML model for temperature from insect song.
 - **Status:** validation results on one split. The test sets are still locked. What is being tested now is under
   [In progress](#in-progress); a dated log of results is in [`notes/PROGRESS.md`](notes/PROGRESS.md).
 
@@ -259,12 +259,12 @@ site, often the same insect) can be in both training and test. Here every test r
 
 InsectSet459 is the closest match: it draws on the same sources (xeno-canto, iNaturalist, BioAcoustica) and
 reports top-1 accuracy. It covers five times as many species, which is harder, but splits by file, which is easier.
-BirdNET and Perch include some insects, but I found no published accuracy for them on Orthoptera beyond the probe
+BirdNET and Perch include some insects, but no published accuracy was found for them on Orthoptera beyond the probe
 above. ECOSoundSet publishes no baseline model.
 
 ### Temperature
 
-I found no published machine-learning model that estimates air temperature from insect song. The standard method is
+A literature search found no published machine-learning model that estimates air temperature from insect song. The standard method is
 a chirp-rate formula per species (Dolbear's law and its successors), which is the baseline used here: 3.35 °C mean
 error against the CNN's 3.38 °C. A weather-station lookup is a stronger reference where a station matches (2.35 °C
 against the CNN's 3.00 °C on 43 recordists), but it reads place and hour, not the song.

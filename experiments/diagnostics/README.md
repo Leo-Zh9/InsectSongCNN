@@ -311,7 +311,7 @@ gradient and probe outcome reported below is re-derived under the fixed code (`-
 - **temp_s0 probes and a raw-y temperature target:** no decision rule leads to an action.
 - **Other methods:** Adam-preconditioned cosines; MLP probes (overfit 59 recordists); probes on ctrl / warm /
   eco runs.
-- **Val evaluations of tau-scaled temperature or a refitted frozen readout:** these are candidate systems, for
+- **Val evaluations:** tau-scaled temperature or a refitted frozen readout: these are candidate systems, for
   the design check's single evaluation.
 
 ## Commands (in this order)
@@ -334,8 +334,7 @@ Features are saved in data/.cache/diag/ (git-ignored); `diag_probes --reuse` rer
 ## Results (fixed rules, 0758c01)
 
 Rule outcomes below are the ones the code computed (`gradients.json`, `probes.json`, `curves.json`). Anything
-marked "description" is not a rule outcome and drives nothing. The pre-fix outputs are kept in
-`logs/*_before_rule_fix.json`.
+marked "description" is not a rule outcome and drives nothing.
 
 ### Gradient conflict
 
