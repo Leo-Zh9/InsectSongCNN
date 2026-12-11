@@ -10,6 +10,17 @@ ranges.
 
 ## 10 Dec
 
+- **Sourcing recorded; open data is exhausted under D41.** 621 late training recordings in three caches of their
+  own (xeno-canto 340, iNaturalist 94, GBIF 187), used by no network yet. Every host passes a D41 gate before any
+  fetch, and every remaining host is blocked, so continuous sourcing stops. A duplicate filter runs before caching;
+  the audit of 24,379 held rows finds no id match across a split and 44 cross-split fingerprint hits (0.083 to
+  0.148), and removes nothing. In-house temperature labels sit in `meta_rows.csv`, unread by training. D42 to D46;
+  `experiments/sourcing/DOWNLOADS.md`, `data/.cache/dedup/audit/summary.json`.
+- **Locked-test read, guarded.** During the audit, `dedup.read_cols` read one fold-1 test row's species,
+  recordist, date and place from data/records.csv, outside data/TEST_LOCK's guarded path. No temperature was read,
+  nothing trained or chosen used it, and the claim made from it was withdrawn. `dedup.guard_locked` now refuses
+  data/records.csv before it is opened when a locked id is asked for or no id list is given; tests in
+  `tests/test_dedup.py`. D44.
 - **Three seed pairs: the expanded naming data is shown better; xd_N1 stays.** d over three pairs +4.3 points
   (range +0.9 to +8.5), all pairs positive (+2.8, +4.3, +5.8), +5.6 without Poveda. The three-seed average scores
   67.8 against xd_N1's 63.6 (+4.3, range −0.6 to +5.0), so its bar is not met; on dev 86.9 against 86.1. R12, D40;

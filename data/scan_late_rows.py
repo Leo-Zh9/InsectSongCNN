@@ -57,7 +57,7 @@ import fingerprint as fp  # noqa: E402
 
 # the store and the key of a row's fingerprint, as build_expansion's inat_candidates, ba_candidates and
 # xc_candidates set them
-STORE = {be.INAT: "new_inat", be.BA: "new_bioacoustica", be.XC: "new_xc"}
+STORE = {be.INAT: "new_inat", be.BA: "new_bioacoustica", be.XC: "new_xc", be.GBIF: "new_gbif", be.COMMONS: "new_commons"}
 HELD_STORE, ECO_STORE = "held_xc", "eco_test"       # as build_expansion.load_project names them
 VAL, TEST, ECO, DEV = "val", "test", "ECO-test", "frozen dev"
 GROUPS = (VAL, TEST, ECO, DEV)
@@ -115,10 +115,11 @@ def live_keys(root, store):
     return {s.rows[i]["key"] for i in s.live()}
 
 
-def fingerprints(rows, inat, bioacoustica, spans):
+def fingerprints(rows, inat, bioacoustica, spans, gbif=None, commons=None):
     """{recording id: [(store, key)]} for selection rows: every fingerprint the screen asks of the row.
     inat, bioacoustica: the manifests (read only when a row of that source is there). spans: the prepare
-    step's spans.csv of the BioAcoustica tapes, or a path that does not exist."""
+    step's spans.csv of the BioAcoustica tapes, or a path that does not exist. gbif: the manifest of the GBIF
+    sound datasets (data/fetch_more.py), read only when a row of that source is there."""
     names, starts = {}, None
     out = {}
     for r in rows:
@@ -129,7 +130,10 @@ def fingerprints(rows, inat, bioacoustica, spans):
         if source not in STORE:
             raise SystemExit(f"{rid}: no fingerprint store is known for the source {source}")
         if source not in names:
-            names[source] = column(inat if source == be.INAT else bioacoustica, "recording_id", "file_name")
+            if (source == be.GBIF and gbif is None) or (source == be.COMMONS and commons is None):
+                raise SystemExit(f"{rid}: a {source} row, and no --{source} manifest")
+            manifest = {be.INAT: inat, be.GBIF: gbif, be.COMMONS: commons}.get(source, bioacoustica)
+            names[source] = column(manifest, "recording_id", "file_name")
         name = names[source].get(rid, "")
         out[rid] = [(STORE[source], name)] if name else []
         if source == be.BA:
@@ -238,6 +242,10 @@ def parse(argv=None):
                     help="iNaturalist manifest: only the id and the file name of a row are read")
     ap.add_argument("--bioacoustica", type=Path, default=be.HERE / ".cache" / "bioacoustica" / "records.csv",
                     help="BioAcoustica manifest: only the id and the file name of a row are read")
+    ap.add_argument("--gbif", type=Path, help="manifest of the GBIF sound datasets (data/fetch_more.py): only "
+                                              "the id and the file name of a row are read")
+    ap.add_argument("--commons", type=Path, help="manifest of the Wikimedia Commons files (data/fetch_more.py): "
+                                                 "only the id and the file name of a row are read")
     ap.add_argument("--bioacoustica-shards", type=Path, default=be.HERE / ".cache" / "expand" / "bioacoustica",
                     help="where spans.csv of the prepared BioAcoustica tapes is")
     return ap.parse_args(argv)
@@ -251,7 +259,7 @@ def main(argv=None):
     selection = read_selection(a.selection)
     spans = a.bioacoustica_shards / "spans.csv"
     late_rows = [r for rid, r in selection.items() if rid not in frozen]
-    late = fingerprints(late_rows, a.inat, a.bioacoustica, spans)
+    late = fingerprints(late_rows, a.inat, a.bioacoustica, spans, a.gbif, a.commons)
     refs, held_bare, dev_bare, other = references(frozen, a.split, a.fp_root, a.inat, a.bioacoustica, spans)
     hits, close, pairs, scored, missing = scan(late, refs, a.fp_root, a.threshold, max(1, a.workers), max(0, a.near))
 

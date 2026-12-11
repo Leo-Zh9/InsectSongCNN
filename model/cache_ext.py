@@ -21,6 +21,11 @@ recordings of the species are in. A recording with no song window or a decode fa
 cap or the limit. Only the cache named "inat" may hold dev recordings; any other name stops on a dev row. A
 selected id that is listed in the fold-1 split file, or a species outside fold-1 train's list, stops the build.
 
+--cap-used FILE [FILE ...] names the used.csv of caches built earlier from the same source: their used train
+recordings count toward --train-cap per species before any of this selection's, so a cache of late rows keeps the
+cap of the source as a whole (DECISIONS D10: a late row comes after the frozen rows of its species, which the earlier
+cache already took). A species whose earlier count reaches the cap takes nothing here.
+
 --drop-windows FILE names a csv with the columns recording_id, start_s, flag (data/speech_flag.py writes one
 per source as speech_windows.csv). A stored window whose recording and start are listed with flag 1 is a
 flagged window. With a list:
@@ -58,6 +63,10 @@ Writes --out (default <shards>/v3):
   and the reason: used, no song window, no usable window (song windows, none of them left), over the cap,
   over the dev limit, decode failure (detail: the failure's name), or not prepared. detail is
   "rule_failed=N" for a recording with N song windows that fail the rule against the unflagged background.
+
+--dedup-pass FILE: every selected row of the source that --out does not already hold must be in the pass file
+data/dedup.py check wrote, with verdict pass; without it the build stops before anything is read. Only a rebuild
+whose selected ids are exactly the ids --out holds needs none.
 
 The same inputs give the same index.csv, records.csv and used.csv, byte for byte. A recording that is neither
 in clips.csv nor in prepare_failures.csv was not prepared; the build stops on one unless --allow-unprepared.
@@ -324,16 +333,31 @@ def check_recompute(folder, ids, rule=None):
 
 # ---------- the choice ----------
 
-def choose(selection, song_count, failed, train_cap=None, dev_limit=None, dropped=None, rule_failed=None):
+def read_cap_used(paths):
+    """species -> train recordings used, over the used.csv files of earlier caches (used 1, part train)."""
+    n = Counter()
+    for path in paths or ():
+        with open(path, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            missing = [c for c in ("species", "part", "used") if c not in (reader.fieldnames or [])]
+            if missing:
+                raise SystemExit(f"{path} lacks the columns {missing}")
+            n.update(r["species"] for r in reader if r["used"] == "1" and r["part"] == "train")
+    return n
+
+
+def choose(selection, song_count, failed, train_cap=None, dev_limit=None, dropped=None, rule_failed=None,
+           taken_before=None):
     """One used.csv row per selected recording. song_count: recording_id -> song windows (after the drop
     list), for every recording in clips.csv; failed: recording_id -> failure name; dropped: recording_id ->
     song windows the drop list left out; rule_failed: recording_id -> song windows that fail the rule against
     the unflagged background. The cap and the limit are counted per species over the recordings taken, in
-    priority order (ties by id), so a recording without a song window uses none of them."""
+    priority order (ties by id), so a recording without a song window uses none of them. taken_before: species
+    -> train recordings an earlier cache of the source used, counted toward the cap first (--cap-used)."""
     dropped, rule_failed = dropped or {}, rule_failed or {}
     limit = {"train": train_cap, "dev": dev_limit}
     full = {"train": OVER_CAP, "dev": OVER_LIMIT}
-    taken, out = Counter(), []
+    taken, out = Counter({("train", s): n for s, n in (taken_before or {}).items()}), []
     for r in sorted(selection, key=lambda r: (r["part"], r["species"], r["priority"], r["recording_id"])):
         k, group = r["recording_id"], (r["part"], r["species"])
         detail = f"rule_failed={rule_failed[k]}" if rule_failed.get(k) else ""
@@ -454,7 +478,7 @@ def check(out, name, species=None, spec_shape=SPEC_SHAPE, env_shape=ENV_SHAPE, v
 
 def build(name, shards, selection, out, source, train_cap=None, dev_limit=None, temperature_column=None,
           temperature_lossless_only=False, allow_unprepared=False, species=None, held_ids=(),
-          v3_meta=V3_META, drop_windows=None, allow_unmatched_drops=False, **build_kw):
+          v3_meta=V3_META, drop_windows=None, allow_unmatched_drops=False, cap_used=None, **build_kw):
     """Write the extra cache `name` into `out`. Returns check()'s counts plus the used.csv reason counts and,
     with a drop list, what it did: over the used recordings, the song windows it left out (dropped_windows),
     the flagged stored windows left out of the backgrounds, and the recordings whose backgrounds fell back to
@@ -483,8 +507,11 @@ def build(name, shards, selection, out, source, train_cap=None, dev_limit=None, 
     rule_failed = {}
     if drop_windows:
         sh["song"], rule_failed = recheck_song(shards, sh, ids={r["recording_id"] for r in sel})
+    if cap_used and train_cap is None:
+        raise SystemExit("--cap-used counts toward --train-cap; give the cap")
+    before = read_cap_used(cap_used)
     used = choose(sel, {k: len(v) for k, v in sh["song"].items()}, sh["failed"], train_cap, dev_limit,
-                  sh["dropped"], rule_failed)
+                  sh["dropped"], rule_failed, before)
     reasons = Counter(r["reason"] for r in used)
     if reasons[NOT_PREPARED] and not allow_unprepared:
         ids = [r["recording_id"] for r in used if r["reason"] == NOT_PREPARED]
@@ -497,6 +524,10 @@ def build(name, shards, selection, out, source, train_cap=None, dev_limit=None, 
     used_text = csv_text(USED_COLUMNS, used)
     about = {"name": name, "source": source, "train_cap": train_cap, "dev_limit": dev_limit,
              "plan_sha256": _sha(json.dumps(plan, sort_keys=True))}
+    if cap_used:
+        about["cap_used"] = [{"file": str(p), "sha256": hashlib.sha256(Path(p).read_bytes()).hexdigest()}
+                             for p in cap_used]
+        about["cap_used_species"] = dict(sorted(before.items()))
     drop_counts = {}
     if drop_windows:
         about["drop_windows_sha256"] = _sha(json.dumps(flagged_pairs(drops)))
@@ -536,6 +567,24 @@ def _shapes(out):
     return {"spec_shape": tuple(meta["spec_shape"][1:]), "env_shape": tuple(meta["env_shape"][1:])}
 
 
+def require_dedup(out, selection, source, pass_file):
+    """Every selected row of the source that --out does not already hold must have passed the duplicate filter
+    (data/dedup.py check). The check is skipped only when the selected ids are exactly the ids --out's records.csv
+    holds: those rows were audited with the held caches (data/dedup.py audit). A selection that adds even one row
+    to an existing cache needs the pass file for the rows it adds."""
+    with open(selection, newline="", encoding="utf-8") as f:
+        ids = [r["recording_id"] for r in csv.DictReader(f) if r.get("source") == source]
+    held = set()
+    rec = Path(out) / "records.csv"
+    if rec.exists():
+        with open(rec, newline="", encoding="utf-8") as f:
+            held = {r["recording_id"] for r in csv.DictReader(f)}
+        if set(ids) == held:
+            return
+    import dedup
+    dedup.require_pass([i for i in ids if i not in held], pass_file)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--name", required=True, help="the cache's name in the trainer (inat, bioacoustica, xc)")
@@ -551,19 +600,24 @@ def main(argv=None):
                     help="leave temperature_c blank on lossy rows")
     ap.add_argument("--allow-unprepared", action="store_true",
                     help="list selected recordings that were never prepared in used.csv and go on")
+    ap.add_argument("--cap-used", type=Path, nargs="+",
+                    help="used.csv of earlier caches of the source: their used train recordings count toward the cap")
     ap.add_argument("--drop-windows", type=Path,
                     help="csv of recording_id, start_s, flag: song windows flagged 1 are left out")
     ap.add_argument("--allow-unmatched-drops", action="store_true",
                     help="go on when rows of the drop list name no stored window of their recording")
     ap.add_argument("--workers", type=int, default=cache_v3.WORKERS)
+    ap.add_argument("--dedup-pass", type=Path,
+                    help="data/dedup.py's pass file; required unless the selected ids are exactly those --out holds")
     a = ap.parse_args(argv)
     shards = a.shards or EXPAND / a.name
     out = a.out or shards / "v3"
+    require_dedup(out, a.selection, a.source or a.name, a.dedup_pass)
     species = class_species()
     res = build(a.name, shards, a.selection, out, a.source or a.name, a.train_cap, a.dev_limit,
                 a.temperature_column, a.temperature_lossless_only, a.allow_unprepared,
                 species=species, held_ids=split_ids(), drop_windows=a.drop_windows,
-                allow_unmatched_drops=a.allow_unmatched_drops, workers=a.workers)
+                allow_unmatched_drops=a.allow_unmatched_drops, cap_used=a.cap_used, workers=a.workers)
     check(out, a.name, species)        # with the real window shapes
     print(json.dumps(res, indent=1))
 

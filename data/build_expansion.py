@@ -182,9 +182,11 @@ TRANSIENT = ("not_downloaded", "no_fingerprint")
 SET_ASIDE = ("new_row_held_hit", "new_row_species_conflict", "would_link_frozen_dev")
 ALTERED_FLAG = "altered_audio_mentioned"
 LOSSLESS = re.compile(r"^(pcm_|flac$|alac$)")
-INAT, BA, XC = "inaturalist", "bioacoustica", "xeno-canto"
-SOURCES = (INAT, BA, XC)
-LOGIN_SOURCES = (INAT,)           # sources whose uploader is a login: rule d and the home range apply to them
+INAT, BA, XC, GBIF, COMMONS = "inaturalist", "bioacoustica", "xeno-canto", "gbif", "commons"
+SOURCES = (INAT, BA, XC, GBIF, COMMONS)
+# sources whose uploader is a login: rule d and the home range apply to them. GBIF sound datasets
+# (data/fetch_more.py) are screened as one: several credit a platform user id, not a name
+LOGIN_SOURCES = (INAT, GBIF, COMMONS)          # Wikimedia Commons credits uploaders, often by user name
 # "two (b) hits against one held recordist": "recordings" = two files of one account match two different
 # recordings of one held recordist; "files" = two files are enough, even against one held recording.
 # An xeno-canto account that is itself an existing training recordist is never taken out by this clause:
@@ -206,7 +208,8 @@ LEAK_RULES = ("a_name", "c_outing", "c_margin", "b_fingerprint", "account_c_outi
               "account_home_range", "new_row_held_hit")
 # the stretch of audio a fingerprint covers, per source
 COVERAGE = {INAT: "the first 60 s of the file", XC: "the first 60 s of the file",
-            BA: "the first 60 s of the tape, and the chosen 60 s span when that span does not start the tape"}
+            BA: "the first 60 s of the tape, and the chosen 60 s span when that span does not start the tape",
+            GBIF: "the first 60 s of the file", COMMONS: "the first 60 s of the file"}
 SELECTION_COLUMNS = ["recording_id", "source", "part", "priority", "species", "unit", "licence", "rights_holder",
                      "url", "lossless", "temp_start_c", "temp_end_c", "temp_mean_c", "temp_parsed", "lamp_lit", "sun",
                      "caged"]
@@ -550,6 +553,23 @@ def inat_candidates(rows):
     return out
 
 
+def gbif_candidates(rows, source=GBIF, store="new_gbif"):
+    """Rows of a GBIF sound-dataset manifest (data/fetch_more.py). The account is the dataset and the person
+    credited for the file (the media creator, else recordedBy); a file that credits nobody is its own account."""
+    out = []
+    for r in rows:
+        if not r["species_mapped"]:
+            continue
+        c = _common(r, source)
+        names = [r["recordist"], r["rights_holder"], r.get("recorded_by") or "", r.get("creator") or ""]
+        named = bool((r["recordist"] or "").strip()) and not re.fullmatch(r"user \d+", r["recordist"].strip(), re.I)
+        c.update(account=r["recordist_key"] or f"{source}:none/{c['id']}", login="",
+                 names=[n for n in names if n], persons=fc.split_credit(r["recordist"]) if named else [],
+                 has_user_name=named, obscured=False, store=store)
+        out.append(c)
+    return out
+
+
 def no_person(r):
     """A BioAcoustica row that names no person: no author and no rights holder, an organisation, or a
     citation of a published work (a year in the credit)."""
@@ -684,13 +704,17 @@ def update_stores(cands, audio_dirs, xc_dir, fp_root=FP_ROOT, work=WORK, workers
             log(f"fingerprints, {BA} spans:")
             fp.build(fp.Store(Path(fp_root) / SPAN_STORE), jobs, (str(Path(ba_dir) / "spectrograms"), str(snap)),
                      workers, log=log)
-    for source, name in ((INAT, "new_inat"), (BA, "new_bioacoustica")):
+    for source, name in ((INAT, "new_inat"), (BA, "new_bioacoustica"), (GBIF, "new_gbif"), (COMMONS, "new_commons")):
         paths = []
+        dirs = audio_dirs.get(source) or []
+        dirs = [dirs] if isinstance(dirs, (str, Path)) else list(dirs)
         for c in cands:
             if c["source"] == source and c["status"] == "ok" and c["file_name"]:
-                p = Path(audio_dirs[source]) / c["file_name"]
-                if p.is_file() and str(p.stat().st_size) == str(c["bytes"]):
-                    paths.append(p)
+                for d in dirs:                       # several folders: the first that holds the file
+                    p = Path(d) / c["file_name"]
+                    if p.is_file() and str(p.stat().st_size) == str(c["bytes"]):
+                        paths.append(p)
+                        break
         if paths:
             log(f"fingerprints, {source}:")
             fp.build(fp.Store(Path(fp_root) / name), fp.audio_jobs(paths), None, workers, log=log)
@@ -2533,13 +2557,19 @@ def load_candidates(a):
     spans = {r["recording_id"]: r["span_start_s"] for r in read_csv(spans)} if spans.exists() else None
     failed = a.xc_dir / "prepare_failures.csv"
     failed = {r["recording_id"] for r in read_csv(failed)} if failed.exists() else set()
+    gbif = load_manifest(a.gbif) if a.gbif else []
+    commons = load_manifest(a.commons) if a.commons else []
     seen = {INAT: {"path": str(a.inat), "rows": len(inat), "downloaded": sum(r["status"] == "ok" for r in inat)},
+            GBIF: {"path": str(a.gbif or ""), "rows": len(gbif), "downloaded": sum(r["status"] == "ok" for r in gbif)},
+            COMMONS: {"path": str(a.commons or ""), "rows": len(commons),
+                      "downloaded": sum(r["status"] == "ok" for r in commons)},
             BA: {"path": str(a.bioacoustica), "rows": len(ba), "downloaded": sum(r["status"] == "ok" for r in ba)},
             XC: {"path": str(a.xc), "rows": len(xc), "downloaded": sum(r["recording_id"] in done for r in xc)}}
     for s in SOURCES:
         log(f"{s}: {seen[s]['rows']} rows in {seen[s]['path']}, {seen[s]['downloaded']} on disk")
     return (inat_candidates(inat) + ba_candidates(ba, spans)
-            + xc_candidates(xc, done, rate, failed, decoded_hashes(a.xc_dir))), seen
+            + xc_candidates(xc, done, rate, failed, decoded_hashes(a.xc_dir)) + gbif_candidates(gbif)
+            + gbif_candidates(commons, COMMONS, "new_commons")), seen
 
 
 def still_to_arrive(cands, classes):
@@ -2602,7 +2632,8 @@ def parse(argv=None):
     ap.add_argument("--inat", type=Path, default=HERE / ".cache" / "inat" / "records.csv",
                     help="iNaturalist manifest (or listing.csv with --inat-state)")
     ap.add_argument("--inat-state", type=Path, help="state.jsonl, when --inat is a listing.csv")
-    ap.add_argument("--inat-audio", type=Path, default=HERE / ".cache" / "inat" / "audio")
+    ap.add_argument("--inat-audio", type=Path, nargs="+", default=[HERE / ".cache" / "inat" / "audio"],
+                    help="one or more folders of the iNaturalist files (a late fetch keeps its own folder)")
     ap.add_argument("--bioacoustica", type=Path, default=HERE / ".cache" / "bioacoustica" / "records.csv")
     ap.add_argument("--bioacoustica-state", type=Path)
     ap.add_argument("--bioacoustica-audio", type=Path, default=HERE / ".cache" / "bioacoustica" / "audio")
@@ -2612,6 +2643,12 @@ def parse(argv=None):
                     help="records of the xeno-canto subset (data/select_xc_subset.py)")
     ap.add_argument("--xc-dir", type=Path, default=HERE / ".cache" / "expand" / "xc",
                     help="where its clips.csv, decoded.csv and spectrograms/ are")
+    ap.add_argument("--gbif", type=Path, help="manifest of the GBIF sound datasets (data/fetch_more.py gbif); "
+                                              "none by default")
+    ap.add_argument("--gbif-audio", type=Path, default=HERE / ".cache" / "gbif_media" / "audio")
+    ap.add_argument("--commons", type=Path, help="manifest of the Wikimedia Commons files (data/fetch_more.py "
+                                                 "commons); none by default")
+    ap.add_argument("--commons-audio", type=Path, default=HERE / ".cache" / "commons" / "audio")
     ap.add_argument("--records", type=Path, default=HERE / "records.csv")
     ap.add_argument("--split", type=Path, default=HERE / "splits" / "exp1_fold1.csv")
     ap.add_argument("--eco-records", type=Path, default=HERE / ".cache" / "eco" / "records.csv")
@@ -2721,7 +2758,9 @@ def main(argv=None):
     project = load_project(a.records, a.split, a.eco_records, a.eco_meta)
     cands, seen = load_candidates(a)
     a.work.mkdir(parents=True, exist_ok=True)
-    update_stores(cands, {INAT: a.inat_audio, BA: a.bioacoustica_audio}, a.xc_dir, a.fp_root, a.work, workers,
+    update_stores(cands, {INAT: a.inat_audio, BA: a.bioacoustica_audio, GBIF: a.gbif_audio,
+                                COMMONS: a.commons_audio}, a.xc_dir, a.fp_root,
+                  a.work, workers,
                   a.bioacoustica_shards)
     fingerprint_state(cands, a.fp_root)
     matches = all_matches(cands, project, a.fp_root, a.work, workers)
@@ -2737,7 +2776,8 @@ def main(argv=None):
     if min(step["threshold"] for step in gate["halving_rule"]) < fp.THRESHOLD:
         raise SystemExit(f"{a.gate} asks for a threshold under the {fp.THRESHOLD} the pairs were scored at")
     waiting = still_to_arrive(cands, set(project["classes"]))
-    complete = tuple(s for s in SOURCES if not waiting[s])
+    complete = tuple(s for s in SOURCES if not waiting[s] and (s != GBIF or a.gbif)
+                     and (s != COMMONS or a.commons))     # no --gbif: no GBIF source
     log("the ceiling on lone hits looks at: " + (", ".join(complete) or "no source")
         + "".join(f"; {s} still has {n} rows to arrive" for s, n in sorted(waiting.items())))
     res = screen(cands, project, matches, gate, complete=complete, frozen=frozen, gone=gone, fixed=fixed,

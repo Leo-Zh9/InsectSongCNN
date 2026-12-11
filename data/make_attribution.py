@@ -73,25 +73,27 @@ SOURCES = {
 }
 
 
-def read_columns(path, columns):
-    """The rows of a csv file with the named columns only. Any other column is dropped as the row is read."""
+def read_columns(path, columns, ids=None):
+    """The rows of a csv file with the named columns only. Any other column is dropped as the row is read; with
+    ids, so is every row whose recording_id is not in ids."""
     csv.field_size_limit(sys.maxsize)
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         missing = [c for c in columns if c not in (reader.fieldnames or [])]
         if missing:
             raise ValueError(f"{path}: no column {', '.join(missing)}")
-        return [{c: r[c] or "" for c in columns} for r in reader]
+        return [{c: r[c] or "" for c in columns} for r in reader if ids is None or r["recording_id"] in ids]
 
 
 def source_rows(source, cache_records, metadata):
     """One attribution row per recording of one cache. A recording the metadata does not list keeps its id,
     species and part, and its other fields stay empty."""
     _, _, columns, credit = SOURCES[source]
-    meta = {m["recording_id"]: m for m in read_columns(metadata, columns)}
+    cached = read_columns(cache_records, CACHE_COLUMNS)
+    meta = {m["recording_id"]: m for m in read_columns(metadata, columns, {r["recording_id"] for r in cached})}
     blank = {c: "" for c in columns}
     rows, seen = [], set()
-    for r in read_columns(cache_records, CACHE_COLUMNS):
+    for r in cached:
         rid = r["recording_id"]
         if r["source"] != source:
             raise ValueError(f"{cache_records}: {rid} has source {r['source']!r}, not {source!r}")

@@ -61,8 +61,11 @@ sys.path.insert(0, str(HERE))
 
 CACHE = HERE / ".cache"
 EXPAND = CACHE / "expand"
-SOURCES = ("bioacoustica", "inat")
-ID_OK = {"bioacoustica": re.compile(r"BA[0-9]+$"), "inat": re.compile(r"INAT[0-9]+_[0-9]+$")}
+# inat_late and gbif_media are the second sourcing round (data/fetch_more.py): their own folders, their own shards
+SOURCES = ("bioacoustica", "inat", "inat_late", "gbif_media", "commons")
+ID_OK = {"bioacoustica": re.compile(r"BA[0-9]+$"), "inat": re.compile(r"INAT[0-9]+_[0-9]+$"),
+         "inat_late": re.compile(r"INAT[0-9]+_[0-9]+$"), "gbif_media": re.compile(r"GBIF[0-9]+_[0-9]+$"),
+         "commons": re.compile(r"WMC[0-9]+$")}
 MIN_SR = 44_100
 MIN_DURATION_S = 4.9
 PCM = ("pcm_u8", "pcm_s16le", "pcm_s24le", "pcm_s32le", "pcm_f32le", "pcm_f64le")

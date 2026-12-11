@@ -95,6 +95,11 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [D39](#d39-bioacoustica-thermometer-recordings-not-used-for-temperature-10-dec) | BioAcoustica thermometer recordings not used for temperature (10 Dec) |
 | [D40](#d40-expanded-set-and-xd_n1-are-the-current-naming-data-and-network-10-dec) | Expanded set and xd_N1 are the current naming data and network (10 Dec) |
 | [D41](#d41-new-audio-only-from-sources-that-allow-ai-training-10-dec) | New audio only from sources that allow AI training (10 Dec) |
+| [D42](#d42-late-rows-go-in-caches-of-their-own-unused-by-any-network-yet-10-dec) | Late rows go in caches of their own, unused by any network yet (10 Dec) |
+| [D43](#d43-d41-in-code-a-host-passes-a-gate-before-any-fetch-10-dec) | D41 in code: a host passes a gate before any fetch (10 Dec) |
+| [D44](#d44-a-duplicate-filter-for-new-data-held-training-data-is-left-unchanged-10-dec) | A duplicate filter for new data; held training data is left unchanged (10 Dec) |
+| [D45](#d45-in-house-temperature-labels-sit-beside-the-typed-column-unread-by-training-10-dec) | In-house temperature labels sit beside the typed column, unread by training (10 Dec) |
+| [D46](#d46-sourcing-stops-open-data-is-exhausted-under-d41-10-dec) | Sourcing stops: open data is exhausted under D41 (10 Dec) |
 
 **Documentation**
 
@@ -1544,6 +1549,167 @@ What is already held stays.
 - **Given up:** the remaining xeno-canto rows (386 listed, not fetched), further iNaturalist uploads and observation.org records. Fold-1 val and test and the iNaturalist dev set are unchanged.
 - **Why:** the platforms have stated they do not want their sites used for AI training. Data held before the reservation was read is kept so the current networks and their evaluation sets stay comparable.
 - **Reopen if:** a platform publishes an AI-training permission or a data release for this use, or the reservation is withdrawn.
+- **Update, 10 Dec:** enforced in code by a gate every host passes before any fetch (D43).
+
+### D42. Late rows go in caches of their own, unused by any network yet (10 Dec)
+
+- **Chosen:**
+  - 621 training recordings sit in three caches beside the v3 caches, each its own extra cache:
+    - `xc/v4_late`: 340, xeno-canto rows on disk that the N1 rerun had listed as not downloaded (held under D41);
+    - `inat_late/v4`: 94, iNaturalist uploads listed through the API since the 23 Nov export (held under D41);
+    - `gbif_media/v4`: 187, from GBIF sound datasets.
+  - The v3 caches and their shards are untouched. Every new row is train (D31).
+  - D10's cap of 200 counts across caches: `model/cache_ext.py --cap-used` counts the v3 cache's used iNaturalist
+    train rows first, so the 9 species already at 200 take no late row.
+  - GBIF sound datasets are screened as a login source (rule d and the home range apply). The account is the
+    dataset and the person credited for the file. The licence is the file's own (D5), the species is the backbone
+    key (D25), and altered-audio words in a media description or remark flag the file (D19).
+  - No speech drop list on the late iNaturalist and GBIF caches: they are field clips, as iNaturalist's are under
+    D20.
+  - A late file with a held-out fingerprint hit goes on the D38 hand list: INAT53587861_122424, 0.0879 against an
+    ECO-test recording.
+  - Date, time, place and any thermometer value sit in each cache's `meta_rows.csv` (`data/cache_meta.py`), not
+    in records.csv.
+- **Given up:**
+  - 682 late iNaturalist files with no licence or a no-derivatives licence.
+  - GBIF datasets whose files are not served on https from their own host (Tierstimmenarchiv, both ZFMK sets),
+    and the 1,139 ZFMK DORSA files credited to held recordists.
+  - One cache per source.
+- **Why:**
+  - The networks of record trained on the v3 caches. Caches of their own leave those byte-identical and let a run
+    add the late rows as one arm.
+  - D10 is a cap per source, so two caches of one source must not double it.
+  - The trainer reads records.csv. A sidecar adds fields without changing its contract.
+- **Reopen if:** a run adds the late caches (E5 then judges them); or D10 is reopened.
+
+### D43. D41 in code: a host passes a gate before any fetch (10 Dec)
+
+- **Chosen:** `data/source_policy.check_host` runs before any request to a host beyond its robots.txt and terms
+  pages. Verdicts are appended to `data/.cache/policy/verdicts.jsonl`. A host is blocked when any of these holds:
+  - it is under a domain D41 shuts;
+  - its robots.txt disallows the path for ClaudeBot, Claude-Web, anthropic-ai or `*` (RFC 9309: an agent line is
+    matched on its product token; up to 5 redirects are followed and one still unresolved blocks; a robots.txt
+    that answers 4xx has no rules, a 5xx or no answer blocks);
+  - robots.txt, a header, a page meta tag or `/.well-known/tdmrep.json` reserves AI training or text and data
+    mining (Content-Signal `ai-train=no`, X-Robots-Tag `noai`, `tdm-reservation` 1);
+  - it answers a generic agent with a bot check or filter: a challenge page or header (Cloudflare, AWS WAF), a
+    Mod_Security refusal, or a file answer of 401, 403, 406 or 429;
+  - its terms have not been read, or they forbid automated download or machine-learning use (the TERMS table,
+    read by hand).
+  - The licence is checked per file (D5).
+- **Allowed:** api.gbif.org, s3.hpc.ut.ee (PlutoF), ans-images.ansp.org (ANSP), datadryad.org (one request every
+  5 s), and data.meteostat.net for station temperatures only (CC BY 4.0; its terms bar only automated account
+  creation).
+- **Given up,** each host blocked:
+  - Wikimedia Commons: its User-Agent policy asks automated clients for a contact address. The 2 files fetched
+    before its 429s are deleted.
+  - Further BioAcoustica files, the 260 deferred ones included: files.audioblast.org disallows the Claude agents
+    and sets `ai-train=no`.
+  - By robots.txt: OSF, the NHM data portal, ScienceBase, the ALA biocache, Mendeley Data, and six Dataverse
+    installations (`/api/` disallowed for every agent).
+  - By terms: Figshare (no robots or scripts without written authorisation), DataCite (asks for a contact user
+    agent), songsofinsects.com (all rights reserved), Mendeley Data (no bot-like system; text and data mining and
+    AI training reserved).
+  - By a bot check or filter: Zenodo (a bot check page), Harvard Dataverse and figshare.com (AWS WAF), and SINA
+    (Mod_Security answers 406), although SINA's CC BY-SA 4.0 licence and its per-recording air temperatures
+    would pass.
+  - With no route or unread terms: Internet Archive, Tierstimmenarchiv, ZFMK. iDigBio's API is retired and its
+    data is served through the GBIF API, so nothing is lost there.
+- **Why:** a host passes only on evidence, so an unread term or an unanswered robots.txt is a block. The requests
+  carry a generic user agent, which is not changed to get past a filter or to add a contact address.
+- **Reopen if:** a host publishes a permission for automated or machine-learning use, or drops its bot check; or
+  a decision allows a contact address in the user agent.
+
+### D44. A duplicate filter for new data; held training data is left unchanged (10 Dec)
+
+- **Chosen:**
+  - `data/dedup.py check` runs before caching, and `model/cache_ext.py --dedup-pass` refuses to build a cache
+    unless every row it adds passed. A candidate is a duplicate of a held recording when it has:
+    - the same id: the same recording id, file sha256 or decoded audio (sha256 and sample count), or a URL or
+      text that names a held recording of another source;
+    - the same content: a fingerprint score at the threshold (0.0825) against a held-out recording, or against a
+      training recording by D30's copy rule (a score of 0.30, or dates within 3 days, or places within 30 km, 55
+      km when an iNaturalist place is obscured);
+    - the same session: the same recordist, date, species and place (within 1 km), with a fingerprint score of
+      0.30 (with no fingerprint, the same start minute and a length within 2 s).
+  - The held copy is kept, so a duplicate never enters as a new recordist. `dedup register` adds a built cache.
+  - The audit (`data/dedup.py audit`, `data/.cache/dedup/audit/`) removes nothing. Training data stays as it is.
+- **As run:** 24,379 held rows: fold-1 train 7,594, val 856 and test 4,353; ECO train 2,913 and ECO-test 521; the
+  expansion caches' 7,690 train and 452 dev rows. Held-out rows are read as ids, decoded-audio hashes and
+  fingerprints only.
+  - No id match crosses a split. 44 fingerprint hits do, all scoring 0.083 to 0.148, and are listed as
+    `held_out_hit` in `split_crossing.csv`: 20 ECO-test and 11 fold-1 val or test against fold-1 train, 9 ECO-test,
+    3 fold-1 val or test and 1 dev against ECO train.
+  - 358 removals of train rows are proposed in `proposed_removals.csv`, by direct hits only (a row linked only
+    through a removed row stays). 315 pair two training rows (70 by id, 245 by content) and 43 are training rows
+    with a `held_out_hit`. By cache: ECO train 179, fold-1 train 125, xeno-canto 26, iNaturalist 23,
+    BioAcoustica 5.
+- **Given up:**
+  - 315 duplicate training rows are still drawn, and 43 training rows with a lone held-out hit stay, although
+    D38's rule b would remove such a row if it arrived new.
+  - Against training, a new copy that scores under 0.30 and agrees in neither date nor place passes the filter.
+- **Why:**
+  - A duplicate within training only wastes training. It puts no held-out recording into training.
+  - Removing rows would change the data of the networks of record (xd_N1, v3_s0) and of results already reported
+    (D31, D36).
+  - The 44 hits score under D30's copy level of 0.30, in the range a regular song gives between different
+    recordings (D18).
+- **Locked rows:** data/records.csv holds the locked test rows.
+  - During the audit, `dedup.read_cols` read one fold-1 test row's species, recordist, date and place from it,
+    outside data/TEST_LOCK's guarded path. No temperature was read, nothing trained or chosen used it, and the
+    claim made from it was withdrawn.
+  - `dedup.guard_locked` now stops before data/records.csv is opened when a locked id is asked for or no id list
+    is given. `data/make_attribution_more.py` and `data/inhouse_labels.py` read it through the guard, and
+    `make_attribution.read_columns` can keep only a cache's own ids. tests/test_dedup.py proves the refusal.
+- **Reopen if:** a training set is rebuilt from scratch (the proposed removals then apply); or a hand listening
+  check finds a real copy among the 44 split-crossing hits.
+
+### D45. In-house temperature labels sit beside the typed column, unread by training (10 Dec)
+
+- **Chosen:** `data/inhouse_labels.py` writes `label_kind`, `label_c` and `label_detail` into each cache's
+  `meta_rows.csv`, never into `temperature_c`. A row's label is the first kind that gives one:
+  - typed_field: an iNaturalist observation field for air temperature;
+  - remark_explicit: one number with a unit in the recordist's text, or a range of at most 5 °C (its mean);
+    Fahrenheit is converted;
+  - remark_read: a stated number read by hand (`data/.cache/labels/remark_read.csv`, 18 rows);
+  - station: R15's rule unchanged, the v3 caches taking R15's labels as built; 16 more station-years came from
+    data.meteostat.net through the D43 gate;
+  - paper_table: a temperature per recording id from a published table. None was found, so it is empty.
+  - A row with a typed `temperature_c` gets none, and no label comes from the song.
+  - A bare "degrees" on one American collector's ANSP tapes is read as °F from 61 to 76 and as °C from 20 to 30.6.
+- **As run:** inat (v3) 6 typed_field, 22 remark_explicit, 6 remark_read, 519 station; xc (v3) 107 station;
+  inat_late 6 station; gbif 5 remark_explicit, 12 remark_read, 17 station.
+- **Given up:** vague phrases ("warm evening") and numbers outside 0 to 50 °C.
+- **Why:**
+  - The parser agrees with the typed value on 946 fold-1 and xeno-canto train remarks (mean absolute error
+    0.04 °C, 2 of them over 2 °C off).
+  - Kinds stay apart so that a later decision can admit them one at a time, and the trainer does not read them
+    until one does.
+  - On the ANSP tapes, a reading of 20 to 30.6 as °F would be below freezing, so it is °C; one above 50 as °C
+    would be outside the range, so it is °F.
+- **Reopen if:** a decision admits a kind into training.
+
+### D46. Sourcing stops: open data is exhausted under D41 (10 Dec)
+
+- **Finding:**
+  - Every remaining host read is blocked under D41 (D43). Each host that holds class-species song audio with open
+    files is already in use or blocked.
+  - Dryad: 409 datasets from 45 song and temperature queries, 6 with audio (46 files), none of a class species
+    and none with a temperature per recording.
+  - Out-of-class species against a bar of 20 recordings from 3 recordists (D7 states none): 0 species on hosts
+    that pass D41; 2 grasshoppers (57 recordings) with the BioAcoustica tapes already on disk; 85 species (43 of
+    them crickets) only when rows on blocked hosts count, 6,733 of their 6,968 recordings being there.
+- **Chosen:**
+  - Continuous sourcing stops. The allowed hosts are re-scanned only occasionally for new files.
+  - The class list stays (D7, N5). `data/.cache/expand/candidates/v1/` holds the species table and an empty fetch
+    list. Nothing trains on it.
+- **Not decided:** whether the 57 tapes of *Chorthippus yersini* and *Euchorthippus pulvinatus* already on disk
+  may enter a candidate cache, since D41 keeps held data but their file host fails it.
+- **Why:** the owner cannot record data himself, so new audio comes only from open hosts, and the open hosts have
+  been read through. The out-of-class rows on allowed hosts are ANSP tapes by one recordist, mostly named to genus
+  only.
+- **Reopen if:** a host that passes D41 lists class-species or out-of-class recordings from several recordists;
+  or a blocked host publishes a permission (SINA is the nearest source for N5's North American widening).
 
 ## Documentation
 
