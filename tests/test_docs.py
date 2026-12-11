@@ -19,6 +19,7 @@ def rules(line, prev=""):
     ("a reviewer read it", "process"), ("the agents agreed", "process"), ("asked ChatGPT", "process"),
     ("a robust result", "stock"), ("in order to fit", "hedge"), ("fast — slow", "em dash"),
     ("**" + "x" * 61 + "**", "bold"), ("**a** **b** **c**", "bold"),
+    ("No test label was read.", "passive"), ("S1 is not run.", "passive"), ("has been fixed", "passive"),
 ])
 def test_rule_hits(line, rule):
     assert rule in rules(line)
@@ -26,11 +27,13 @@ def test_rule_hits(line, rule):
 
 @pytest.mark.parametrize("line, prev", [
     ("Trained xd_N1 at seed 0. Scored 73.2% top-1.", ""),
-    ("robots.txt disallows Claude agents", ""), ("a generic agent is answered 429", ""),
+    ("robots.txt disallows Claude agents", ""), ("a generic agent gets a 429", ""),
     ("User-agent: ClaudeBot, Claude-Web and anthropic-ai", ""), ("blocks every agent", ""),
     ("agents from the site", "its robots.txt disallows Claude"),
     ("hosted at idigbio.gbif.us", ""), ("3 robust SDs from its median", ""),
     ("`we` in code and https://example.org/our/page", ""), ("US 8885 recordings", ""),
+    ("xd_N1 scores 73.2% top-1.", ""), ("Train xd_NZ0 at seed 0.", ""), ("the test set is locked", ""),
+    ("a wasp", ""), ("was 3.4 °C", ""),
 ])
 def test_clean_lines_pass(line, prev):
     assert rules(line, prev) == []
@@ -39,6 +42,20 @@ def test_clean_lines_pass(line, prev):
 def test_code_blocks_are_not_prose():
     text = "We ran\n```\nwe run\n```\nsome text\n\n    our code\n- item\n    continued our\n"
     assert [i for i, _ in cd.prose_lines(text)] == [1, 5, 6, 8, 9, 10]
+
+
+def test_slug_follows_github():
+    assert cd.slug("D31. The selection stays frozen (9 Dec)") == "d31-the-selection-stays-frozen-9-dec"
+    assert cd.slug("Pilot (`pilot/`)") == "pilot-pilot"
+    assert cd.anchors("# A\n## A\n```\n# B\n```\n") == {"a", "a-1"}
+
+
+def test_anchor_follows_its_heading():
+    link = "See [D1](#d1-old-title) and [x](OTHER.md#top).\n"
+    other = {"notes/OTHER.md": "# Top\n"}
+    assert list(cd.anchor_hits("notes/X.md", "## D1. Old title\n" + link, other.get)) == []
+    hits = list(cd.anchor_hits("notes/X.md", "## D1. New title\n" + link, other.get))
+    assert hits == [(2, "#d1-old-title")]
 
 
 def test_path_refs():

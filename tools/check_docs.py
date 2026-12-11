@@ -4,8 +4,10 @@
 
 Word rules read prose only: fenced and indented code, inline code, URLs and dotted tokens (hostnames, file names)
 are removed first. The tokens ClaudeBot, Claude-Web and anthropic-ai, and "agent" after generic, every, Claude or
-user, are robots.txt facts and pass. Paths: markdown link targets and backticked tokens under a top-level folder
-must be tracked, unless git ignores them. Not checked: a first line restating its header, person names, anchors.
+user, are robots.txt facts and pass. A passive (a form of "be" with a participle) hits unless the participle is an
+adjective of PASSIVE_OK. Paths: markdown link targets and backticked tokens under a top-level folder must be tracked,
+unless git ignores them; a link's #anchor must name a heading of its file, by GitHub's slug rule. Not checked: a
+first line restating its header, person names.
 """
 import os
 import re
@@ -27,12 +29,18 @@ WORDS = [
                          r"worth noting|robust(?!\s+(?:SDs?|standard|regression|estimat|statistic|z)))\b")),
     ("hedge", re.compile(r"(?i)\b(it should be noted|it is important to|needless to say|in order to)\b")),
 ]
+PASSIVE = re.compile(r"(?i)\b(is|are|was|were|be|been|being)\s+(?:(?:not|never|also|then|first|only|later|still|"
+                     r"already|each|all)\s+)?(\w+ed|built|chosen|done|drawn|given|held|kept|left|made|met|put|read|"
+                     r"run|seen|set|shown|split|taken|told|written|found|cut|lost|known|frozen|begun)\b")
+PASSIVE_OK = {"unchanged", "untested", "unused", "unknown", "unlabelled", "locked", "balanced"}
 AGENT = re.compile(r"\bagents?\b")
 AGENT_OK = re.compile(r"(?:\bgeneric|\bevery|\bClaude|\b[Uu]ser)[\s-]+$")
 STRIP = [re.compile(p) for p in (r"`[^`]*`", r"https?://\S+", r"\bClaudeBot\b|\bClaude-Web\b|\banthropic-ai\b",
                                  r"\b[\w-]+(?:\.[\w-]+)+\b")]
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
 LINK = re.compile(r"\]\(([^)#\s]+)[^)]*\)")
+ANCHOR = re.compile(r"\]\(([^)#\s]*)#([^)\s]+)\)")
+HEADING = re.compile(r"^#{1,6}\s+(.*?)(?:\s+#+)?\s*$")
 TICK = re.compile(r"`([A-Za-z0-9_./-]+)`")
 SCRATCH = re.compile(r"(?i)(^|[_./-])(draft|scratch|tmp|wip|untitled|backup|bak|old|copy)([_./-]|$)")
 
@@ -64,6 +72,7 @@ def word_hits(line, prev=""):
     """Rule hits on one prose line; prev is the line before, so a wrapped "Claude agents" still passes."""
     bare = strip(line)
     out = [(rule, m.group(0)) for rule, p in WORDS for m in p.finditer(bare)]
+    out += [("passive", m.group(0)) for m in PASSIVE.finditer(bare) if m.group(2).lower() not in PASSIVE_OK]
     out += [("process", m.group(0)) for m in AGENT.finditer(bare)
             if not AGENT_OK.search(strip(prev).rstrip() + " " + bare[:m.start()])]
     spans = BOLD.findall(line)
@@ -71,6 +80,34 @@ def word_hits(line, prev=""):
     if len(spans) >= 3:
         out.append(("bold", f"{len(spans)} bold spans"))
     return out
+
+
+def slug(heading):
+    """GitHub's anchor for a heading: markup dropped, lower case, punctuation bar - and _ removed, spaces to -."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading).replace("`", "").replace("*", "")
+    return re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
+
+
+def anchors(text):
+    """The anchors of a markdown file's headings; a repeated slug gets -1, -2 and so on, as on GitHub."""
+    seen, out = {}, set()
+    for _, line in prose_lines(text):
+        m = HEADING.match(line)
+        if m:
+            s = slug(m.group(1))
+            out.add(f"{s}-{seen[s]}" if s in seen else s)
+            seen[s] = seen.get(s, 0) + 1
+    return out
+
+
+def anchor_hits(md, text, read):
+    """(line, link) for each #anchor link of md that names no heading of its target; read(path) gives a file's text."""
+    for i, line in prose_lines(text):
+        for m in ANCHOR.finditer(line):
+            target = os.path.normpath(str(Path(md).parent / m.group(1))).replace("\\", "/") if m.group(1) else md
+            body = text if target == md else read(target)
+            if body is not None and target.endswith(".md") and m.group(2) not in anchors(body):
+                yield i, m.group(0)[2:-1]
 
 
 def path_refs(md, line):
@@ -90,9 +127,14 @@ def check():
     dirs = {str(p) for f in tracked for p in Path(f).parents}
     hits = [(f, 0, "filename", f) for f in sorted(tracked) if SCRATCH.search(f)]
     refs = []
+
+    def read(path):
+        return (ROOT / path).read_text(encoding="utf-8") if path in tracked else None
+
     for md in sorted(f for f in tracked if f.endswith(".md")):
-        prev = ""
-        for i, line in prose_lines((ROOT / md).read_text(encoding="utf-8")):
+        prev, text = "", (ROOT / md).read_text(encoding="utf-8")
+        hits += [(md, i, "anchor", link) for i, link in anchor_hits(md, text, read)]
+        for i, line in prose_lines(text):
             hits += [(md, i, rule, match) for rule, match in word_hits(line, prev)]
             prev = line
             for shown, rel in path_refs(md, line):
