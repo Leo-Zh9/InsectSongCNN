@@ -39,6 +39,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R16](#r16-temperature-from-the-expanded-naming-backbone-in-one-arm-10-dec) | Temperature from the expanded naming backbone, in one arm |
 | [R17](#r17-a-cricket-readings-head-for-temperature-judged-on-cricket-val-with-an-all-class-guard-10-dec) | A cricket readings head for temperature, judged on cricket val with an all-class guard |
 | [R18](#r18-noise-mixing-reopened-on-fold-1-val-after-its-seed-0-stop-post-hoc-10-dec) | Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc |
+| [R19](#r19-noise-mixing-one-deciding-seed-judged-alone-11-dec) | Noise mixing, one deciding seed judged alone |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -546,6 +547,26 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Result** (experiments/noise_mix/scores_NZ1.json): seed 1 meets every condition, so xd_NZ2 runs. Val
   species-balanced d +5.0 points (range +0.9 to +8.5), +7.4 without Poveda; pooled +1.3 (-0.4 to +6.6);
   recordist-balanced +5.3 (+0.7 to +11.5); dev +0.9 (-1.7 to +3.5).
+- **Result, seed 2** (experiments/noise_mix/scores_NZ2.json, scores_NZ_pairs.json): xd_NZ2 against xd_N1c, val
+  species-balanced d +3.9 (range -0.4 to +6.5), so seed 2 alone does not count. The E5 mean of seeds 1 and 2 is +4.4
+  (+0.7 to +7.1), both pairs positive, +5.3 without Poveda. R19 settles the two readings.
+
+### R19. Noise mixing, one deciding seed judged alone (11 Dec)
+
+- **Read before:** all three seeds favour noise mixing (+8.3, +5.0, +3.9 points species-balanced), and the mean of
+  seeds 1 and 2 meets R18's adoption bullet. R18 reads two ways: that bullet sets the two-seed mean as the bar, while
+  its stated false-adopt rate (about 0.1%) holds only if each seed counts alone, and seed 2 alone does not.
+- **Chosen:** one deciding seed, fixed before it runs. xd_N1d is xd_N1b's launch line at seed 3; xd_NZ3 is the same
+  line plus `--noise-mix data/.cache/noise_d9`. Adopt noise mixing if both hold: xd_NZ3 against xd_N1d has val
+  species-balanced d above zero, with the same sign without Poveda; and the E5 mean of seeds 1 to 3 is +2.0 or more
+  with a range excluding zero. Its four-seed average then replaces xd_N1 under R14's third bullet. Otherwise noise
+  mixing closes.
+- **What the rule does:** with no effect, the whole R18 and R19 path adopts under 1% of the time (seed 1 counts about
+  3% of the time, then seeds 2 and 3 must both come out positive and the three-seed mean must clear zero). A true +4
+  passes about 75% of the time; judging seed 3 alone under R18's seed-1 conditions would pass it only about 40% of
+  the time, since the range binds near +4.5 with a seed-gap sd of about 2.5.
+- **Given up:** the lenient reading of R18, which adopts now; about 9.5 GPU hours for the pair.
+- **Reopen if:** never for this variant; seed 3 is the last.
 
 ## Data
 

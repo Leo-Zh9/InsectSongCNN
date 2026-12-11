@@ -10,6 +10,10 @@ ranges.
 
 ## 11 Dec
 
+- **Noise mixing, seed 2: one deciding seed.** xd_NZ2 against xd_N1c, species-balanced d +3.9 (range -0.4 to
+  +6.5); the mean of seeds 1 and 2 is +4.4 (+0.7 to +7.1). Seed 2 alone falls short, so R19 runs one deciding seed (xd_N1d
+  and xd_NZ3). The three-seed noise average scores 72.0 on val and 89.5 on dev, against xd_N1's 63.6 and 86.1.
+  R18, R19; `experiments/noise_mix/scores_NZ_pairs.json`.
 - **Naming backbone for temperature, seed 1: continues.** xd_TI1 against tm_T0, recordist-balanced
   error 3.121 against 3.264 degC, d -0.144 (range -0.512 to +0.200), -0.146 without Poveda; pooled -0.102 (-0.399 to
   -0.007); true species -0.244. Training takes 2.0 hours instead of 2.5, since stage 1 comes from xd_N1b. R16;
