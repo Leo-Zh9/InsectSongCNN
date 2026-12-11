@@ -1,62 +1,51 @@
 # Spoken announcements: the speech flag, the tape spans and the window drop lists
 
-This file describes how spoken announcements were found and kept out of the BioAcoustica data. A speech flag per
-5 s window is precise on the museum tapes (31 of 31 speech windows flagged on the test half, no false flag) but
-not on iNaturalist (precision 0.04), so the drop list is used for BioAcoustica only. Moving each tape's 60 s span
-cut the first-song-window speech count in the 30-tape check from 20 to 2.
+**Question.** Most BioAcoustica tapes of the Natural History Museum Sound Archive open with a spoken announcement of
+the species, the place and the thermometer reading, and `data/prepare_data.py` reads the first 60 s. In a check of
+the first song window of 30 tapes (seed 0), 20 showed clear speech and 1 was unclear. How can speech be kept out of
+both networks?
 
-## Why it was needed
+**Answer.** Three parts, all in `data/speech_flag.py`, `data/prepare_ext.py` and `model/cache_ext.py`:
 
-Most BioAcoustica tapes of the Natural History Museum Sound Archive open with a spoken announcement of the
-species, the place and the thermometer reading. `data/prepare_data.py` reads the first 60 s of a recording, so
-the first version of the BioAcoustica shards was largely speech: in a check of the first song window of 30
-tapes (seed 0), 20 showed clear speech and 1 was unclear. Speech must not reach either network, so three
-things were built:
+1. a speech flag per 5 s window, computed from the audio;
+2. for every BioAcoustica tape, a 60 s span chosen to avoid flagged windows, from which the shards are prepared again
+   (`prepare_ext.py respan`);
+3. a window drop list per source and a `--drop-windows` option in `model/cache_ext.py` that leaves the listed song
+   windows out of a cache, takes a recording's backgrounds from its unflagged windows, and applies the song rule again
+   against that background.
 
-1. a speech flag per 5 s window, computed from the audio (`data/speech_flag.py`);
-2. for every BioAcoustica tape, a 60 s span chosen to avoid flagged windows, from which the shards were
-   prepared again (`data/prepare_ext.py respan`);
-3. a window drop list per source and a `--drop-windows` option in `model/cache_ext.py` that leaves the
-   listed song windows out of a cache, takes a recording's backgrounds from its windows that are not flagged,
-   and applies the song rule again against that background.
-
-All numbers below are for the 1,271 BioAcoustica tapes and 12,407 iNaturalist recordings of the records files
-under `data/.cache/expand/`.
+The flag is precise on the museum tapes (31 of 31 speech windows flagged on the test half, no false flag) but not on
+iNaturalist (precision 0.04), so the drop list is used for BioAcoustica only. The spans cut the first-song-window
+speech count in the 30-tape check from 20 to 2. Numbers are for the 1,271 BioAcoustica tapes and 12,407 iNaturalist
+recordings of the records files under `data/.cache/expand/`.
 
 ## The flag
 
-The audio is decoded by ffmpeg to mono at 8 kHz and band-passed to 300 to 1000 Hz (Butterworth, order 10,
-zero phase). Nothing above about 1.2 kHz can therefore set the flag. Orthoptera song has almost no energy in
-that band; voiced speech always has, because the harmonics of the voice pitch fill it.
+ffmpeg decodes the audio to mono at 8 kHz, band-passed to 300 to 1000 Hz (Butterworth, order 10, zero phase), so
+nothing above about 1.2 kHz can set the flag. Orthoptera song has almost no energy in that band; voiced speech always
+has, because the harmonics of the voice pitch fill it. Frames are 48 ms every 16 ms. A frame is voiced when its
+normalised autocorrelation peaks at a lag between 1/300 s and 1/70 s (a voice pitch) and its level is 6 dB or more
+above the window's quiet level, the 10th percentile of its frame levels (digital silence left out). The level
+condition removes periodic sounds that hold one level, such as mains hum and steady tones.
 
-The signal is cut into frames of 48 ms every 16 ms. A frame is voiced when
-
-- its normalised autocorrelation has a peak at a lag between 1/300 s and 1/70 s, the range of a voice
-  pitch, and
-- its level is 6 dB or more above the window's quiet level, the 10th percentile of the levels of the
-  window's frames (frames of digital silence are left out of the percentile).
-
-The second condition removes sounds that are periodic but hold one level, such as mains hum and steady
-tones. Each 5 s window gets two numbers, both a share of its frames lying in runs of voiced frames:
+Each 5 s window gets two numbers, both the share of its frames lying in runs of voiced frames:
 
 | number | autocorrelation peak | shortest run |
 |---|---|---|
 | `score` | 0.7 | 3 frames |
 | `loose` | 0.5 | 2 frames |
 
-A window is flagged when its `score` is 0.0817 or more, or when the window before or after it reaches that
-score and its own `loose` is 0.03045 or more. The second clause catches speech that runs a fraction of a
-second over a window edge. The two thresholds are in `experiments/expand_data/speech_rule.json`.
+A window is flagged when its `score` is 0.0817 or more, or when a neighbouring window reaches that score and its own
+`loose` is 0.03045 or more; the second clause catches speech that runs a fraction of a second over a window edge. The
+thresholds are in `experiments/expand_data/speech_rule.json`.
 
 ## Validation
 
-### Labels
-
-Three samples of windows were rendered as narrow-band spectrogram images (0 to 2.5 kHz, 32 ms frames, each
-bin minus its median over the window) and labelled speech, not speech or unsure by eye. The images carry no
-score; in samples 2 and 3 every window is known to be flagged. Uncertain tiles were looked at again
-enlarged. The labels are in
-`experiments/expand_data/speech_labels.csv` (column `stage` is the sample).
+Three samples of windows were rendered as narrow-band spectrogram images (0 to 2.5 kHz, 32 ms frames, each bin minus
+its median over the window) and labelled speech, not speech or unsure by eye, uncertain tiles again enlarged. The
+images carry no score; in samples 2 and 3 every window is flagged, because speech outside the announcements is too
+rare for sample 1 to measure precision (sample 1 has no speech window from iNaturalist or the other BioAcoustica
+projects). Labels: `experiments/expand_data/speech_labels.csv` (column `stage` is the sample).
 
 | sample | drawn from | windows | speech | not speech | unsure |
 |---|---|---|---|---|---|
@@ -67,20 +56,14 @@ enlarged. The labels are in
 | 2 | flagged BioAcoustica windows that start 60 s or more into the tape | 36 | 6 | 26 | 4 |
 | 3 | flagged windows inside the chosen BioAcoustica spans | 48 | 42 | 4 | 2 |
 
-Samples 2 and 3 hold flagged windows only. They exist because speech is too rare outside the announcements
-for sample 1 to measure precision there: sample 1 has no speech window at all from iNaturalist or from the
-other BioAcoustica projects.
+**Choice of the rule.** Sample 1 was split in two by a hash of the recording id, so no tape has windows on both sides.
+The band, the two voicing settings and the two thresholds were chosen on the fit half of the BioAcoustica windows
+only, without the unsure windows. A first version (band 200 to 900 Hz, peak 0.6) flagged fit windows holding a pulsed
+hum near 240 Hz and missed short ends of speech; the 300 to 1000 Hz band, the 0.7 peak and the neighbour clause came
+from that. The thresholds are the pair with the fewest errors among those with recall 0.95 or more, taken in the
+middle of the range of equally good values.
 
-### Choice of the rule
-
-Sample 1 was split in two by recording (a hash of the recording id), so no tape has windows on both sides.
-The band, the two voicing settings and the two thresholds were chosen on the fit half of the BioAcoustica
-windows only. A first version with a band of 200 to 900 Hz and a peak of 0.6 flagged fit windows that held
-a pulsed hum near 240 Hz and missed short ends of speech; the band of 300 to 1000 Hz, the peak of 0.7 and
-the neighbour clause came from that. The thresholds are the pair with the fewest errors among those with a
-recall of 0.95 or more, taken in the middle of the range of equally good values. Windows labelled unsure took no part.
-
-### Result on the other half
+**Result on the other half.**
 
 | half | source | windows | speech | flagged | true | false | missed | precision | recall |
 |---|---|---|---|---|---|---|---|---|---|
@@ -91,16 +74,13 @@ recall of 0.95 or more, taken in the middle of the range of equally good values.
 | test | other BioAcoustica projects | 20 | 0 | 0 | 0 | 0 | 0 | none flagged | no speech |
 | test | iNaturalist | 27 | 0 | 2 | 0 | 2 | 0 | 0.00 | no speech |
 
-On the tapes the target (recall 0.95 or more with precision 0.85 or more) is met on the test half: 31 of 31
-speech windows flagged, no false flag among 106 other windows. With 31 windows the one-sided 95 % lower
-bound on recall is 0.91, so the measured 1.00 does not prove 0.95. Without the neighbour clause the fit half
-misses 3 of its 33 speech windows and the test half 1 of its 31; in three of the four the speech takes
-2 s or less at one edge of the window.
+On the tapes the target (recall 0.95 or more, precision 0.85 or more) is met on the test half: 31 of 31 speech
+windows flagged, no false flag among 106 others. With 31 windows the one-sided 95 % lower bound on recall is 0.91, so
+the measured 1.00 does not prove 0.95. Without the neighbour clause the fit half misses 3 of its 33 speech windows and
+the test half 1 of 31; in three of the four the speech takes 2 s or less at one window edge. Of the 12 unsure windows
+of sample 1, 3 are flagged (two short harmonic calls on tape BA9349, one held tone on an iNaturalist recording).
 
-Of the 12 unsure windows of sample 1, 3 are flagged (two short harmonic calls on one tape, BA9349, and one
-held tone on an iNaturalist recording).
-
-### Precision where speech is rare
+**Precision where speech is rare.** Far below 0.85 on iNaturalist, so its drop list is written but not used:
 
 | population | flagged share | sample | speech | not speech | unsure | precision | precision if every unsure window were speech |
 |---|---|---|---|---|---|---|---|
@@ -108,13 +88,7 @@ held tone on an iNaturalist recording).
 | BioAcoustica, 60 s or more into the tape | 289 of 31,818 (0.9 %) | 36 | 6 | 26 | 4 | 0.19 | 0.28 |
 | BioAcoustica, inside the chosen spans | 668 of 12,985 (5.1 %) | 48 | 42 | 4 | 2 | 0.91 | 0.92 |
 
-The flag is precise where announcements are (the first minute of the museum tapes and the spans that could
-not be moved clear of them) and imprecise elsewhere. On iNaturalist it is far below 0.85, so the iNaturalist
-drop list is written but not used.
-
-### Confusions
-
-What the flag takes for speech, from the notes on the not-speech windows of samples 2 and 3 (80 windows):
+**Confusions.** What the flag takes for speech, from the notes on the 80 not-speech windows of samples 2 and 3:
 
 | what the window holds | iNaturalist | BioAcoustica, late in the tape | BioAcoustica, chosen spans |
 |---|---|---|---|
@@ -126,58 +100,39 @@ What the flag takes for speech, from the notes on the not-speech windows of samp
 | music, codec artefact | 2 | 0 | 0 |
 | nothing recognisable | 12 | 6 | 1 |
 
-Wind and handling noise: none of the 12 such windows of sample 1 is flagged; in sample 2 they are 8 of the
-76 false flags. Low-pitched singers: none of the 8 windows of sample 1 noted as a low-pitched pulse train is
-flagged. The one clear case of song taken for speech is BA52192 (*Roeseliana roeselii*, not a museum tape,
-25 s long): a dense pulse train with energy between 400 and 1000 Hz, flagged in 3 of its 5 windows.
+None of the 12 wind or handling windows of sample 1 is flagged; in sample 2 they are 8 of the 76 false flags. None of
+the 8 windows of sample 1 noted as a low-pitched pulse train is flagged. The one clear case of song taken for speech is
+BA52192 (*Roeseliana roeselii*, not a museum tape, 25 s long): a dense pulse train with energy between 400 and
+1000 Hz, flagged in 3 of its 5 windows.
 
-### Species flagged most
+**Species flagged most** (10 windows or more; flagged windows, then recordings with a flag). No BioAcoustica species
+has a flagged window in every recording or every window flagged, so the drop list removes no species wholesale.
 
-In BioAcoustica no species has a flagged window in every one of its recordings, and none has every window
-flagged, so the drop list removes no species wholesale. Species with the largest share of flagged windows
-(10 windows or more):
+| BioAcoustica, chosen spans | | | iNaturalist, first 60 s | | |
+|---|---|---|---|---|---|
+| *Yersinella beybienkoi* | 7 of 15 | 1 of 2 | *Eugryllodes escalerae* | 9 of 34 | 2 of 8 |
+| *Ducetia japonica* | 5 of 20 | 2 of 3 | *Lluciapomaresius asturiensis* | 4 of 17 | 1 of 3 |
+| *Pholidoptera femorata* | 6 of 25 | 2 of 4 | *Loxoblemmus equestris* | 8 of 47 | 3 of 11 |
+| *Parasteropleurus martorellii* | 4 of 17 | 1 of 2 | *Tettigonia caudata* | 36 of 216 | 6 of 34 |
+| *Barbitistes serricauda* | 6 of 27 | 1 of 4 | *Natula averni* | 13 of 89 | 6 of 38 |
+| *Metrioptera brachyptera* | 11 of 50 | 2 of 6 | *Oecanthus euryelytra* | 6 of 42 | 2 of 14 |
+| *Tettigonia caudata* | 6 of 28 | 2 of 4 | *Ducetia japonica* | 7 of 50 | 1 of 12 |
+| *Stenobothrus nigromaculatus* | 26 of 131 | 5 of 12 | *Ephippiger diurnus* | 7 of 50 | 3 of 18 |
+| *Poecilimon jonicus* | 7 of 37 | 2 of 4 | *Gryllodes sigillatus* | 36 of 297 | 14 of 101 |
+| *Antaxius spinibrachius* | 17 of 93 | 2 of 8 | *Platycleis sabulosa* | 5 of 42 | 1 of 13 |
 
-| BioAcoustica, chosen spans | flagged windows | recordings with a flag |
-|---|---|---|
-| *Yersinella beybienkoi* | 7 of 15 | 1 of 2 |
-| *Ducetia japonica* | 5 of 20 | 2 of 3 |
-| *Pholidoptera femorata* | 6 of 25 | 2 of 4 |
-| *Parasteropleurus martorellii* | 4 of 17 | 1 of 2 |
-| *Barbitistes serricauda* | 6 of 27 | 1 of 4 |
-| *Metrioptera brachyptera* | 11 of 50 | 2 of 6 |
-| *Tettigonia caudata* | 6 of 28 | 2 of 4 |
-| *Stenobothrus nigromaculatus* | 26 of 131 | 5 of 12 |
-| *Poecilimon jonicus* | 7 of 37 | 2 of 4 |
-| *Antaxius spinibrachius* | 17 of 93 | 2 of 8 |
-
-| iNaturalist, first 60 s | flagged windows | recordings with a flag |
-|---|---|---|
-| *Eugryllodes escalerae* | 9 of 34 | 2 of 8 |
-| *Lluciapomaresius asturiensis* | 4 of 17 | 1 of 3 |
-| *Loxoblemmus equestris* | 8 of 47 | 3 of 11 |
-| *Tettigonia caudata* | 36 of 216 | 6 of 34 |
-| *Natula averni* | 13 of 89 | 6 of 38 |
-| *Oecanthus euryelytra* | 6 of 42 | 2 of 14 |
-| *Ducetia japonica* | 7 of 50 | 1 of 12 |
-| *Ephippiger diurnus* | 7 of 50 | 3 of 18 |
-| *Gryllodes sigillatus* | 36 of 297 | 14 of 101 |
-| *Platycleis sabulosa* | 5 of 42 | 1 of 13 |
-
-In iNaturalist three species have a single recording and that recording has a flagged window
-(*Ephippiger persicarius*, every window flagged; *Polysarcus scutatus*; *Saga hellenica*). The iNaturalist
-list is not applied, so nothing is removed there.
-
-After the first minute the 289 flagged BioAcoustica windows lie in 89 tapes; the most in BA10810
-(*Pycnogaster inermis*, 16 of 46 windows), BA9835 (*Platycleis albopunctata*, 14 of 175), BA9338
-(*Chorthippus vagans*, 11 of 72), BA9484 (*Platycleis affinis*, 11 of 56) and BA9349 (*Myrmeleotettix
-maculatus*, 11 of 33). These windows are outside the chosen spans unless the tape has no clean 60 s.
+In iNaturalist three species have a single recording with a flagged window (*Ephippiger persicarius*, every window
+flagged; *Polysarcus scutatus*; *Saga hellenica*); the list is not applied there, so nothing is removed. After the
+first minute the 289 flagged BioAcoustica windows lie in 89 tapes, most in BA10810 (*Pycnogaster inermis*, 16 of 46
+windows), BA9835 (*Platycleis albopunctata*, 14 of 175), BA9338 (*Chorthippus vagans*, 11 of 72), BA9484 (*Platycleis
+affinis*, 11 of 56) and BA9349 (*Myrmeleotettix maculatus*, 11 of 33). These lie outside the chosen spans unless the
+tape has no clean 60 s.
 
 ## Spans
 
-For each BioAcoustica tape the flag was computed over every whole 5 s window of the first 20 minutes (6 tapes
-are longer), 44,803 windows in all. One 60 s span on the 5 s grid was then chosen: the earliest span with no
-flagged window, or, when there is none, the span with the fewest flagged windows (the earliest of those). A
-tape with 12 whole windows or fewer keeps its start.
+The flag was computed over every whole 5 s window of the first 20 minutes of each BioAcoustica tape (6 tapes are
+longer), 44,803 windows in all. One 60 s span on the 5 s grid was then chosen: the earliest with no flagged window,
+or else the one with the fewest (the earliest of those). A tape with 12 whole windows or fewer keeps its start.
 
 | | tapes | |
 |---|---|---|
@@ -188,18 +143,17 @@ tape with 12 whole windows or fewer keeps its start.
 | span moved | 837 | all museum tapes; start 5 to 215 s, median 35 s, 90th percentile 50 s |
 | a flagged window left in the span | 178 | 668 windows; 88 tapes have 12 windows or fewer, 90 have no clean 60 s |
 
-`data/.cache/expand/bioacoustica/spans.csv` lists, per tape: `recording_id`, `tape_s` (length),
-`windows_scanned`, `span_start_s`, `speech_windows_tape`, `speech_windows_span`.
+`data/.cache/expand/bioacoustica/spans.csv` lists, per tape: `recording_id`, `tape_s` (length), `windows_scanned`,
+`span_start_s`, `speech_windows_tape`, `speech_windows_span`.
 
 ## The shards prepared from the spans
 
-A tape whose span starts at 0 is read from its own file. Any other is cut by ffmpeg from the span's start,
-62 s long (the 60 s that `prepare_data.py` reads plus 2 s, so the last window is whole whatever the
-rounding), into a wav at the tape's rate, channel count and sample format; a check on real tapes showed the
-cut's samples equal to the tape's. `prepare_data.py` ran unchanged on the cuts under the tape's own id, in
-batches of 200 tapes, and each batch's cuts were deleted after it. `prepare_records.csv` keeps the rows that
-were read. In `clips.csv`, `start_s` counts from the span's start; `spans.csv` gives the offset. The first
-version's `clips.csv`, `decoded.csv` and failure files are kept under `first60/`.
+A tape whose span starts at 0 is read from its own file. Any other is cut by ffmpeg from the span's start, 62 s long
+(the 60 s `prepare_data.py` reads plus 2 s, so the last window is whole whatever the rounding), into a wav at the
+tape's rate, channel count and sample format; on real tapes the cut's samples equal the tape's. `prepare_data.py` ran
+unchanged on the cuts under the tape's own id, in batches of 200 tapes, deleting each batch's cuts after it.
+`prepare_records.csv` keeps the rows read. In `clips.csv`, `start_s` counts from the span's start; `spans.csv` gives
+the offset. The first version's `clips.csv`, `decoded.csv` and failure files are kept under `first60/`.
 
 | BioAcoustica | first 60 s | chosen span |
 |---|---|---|
@@ -216,26 +170,22 @@ version's `clips.csv`, `decoded.csv` and failure files are kept under `first60/`
 Of the first version's song windows 5,819 (49 %) were flagged. The spans give 3,101 more clean song windows (679 tapes
 gain 3,259, 71 tapes lose 158).
 
-Thirty-six tapes had a song window in the first version and have none now; 19 of them had a song window
-that was not flagged. Those 36 tapes had 313 song windows before: 251 are flagged, and the other 62 were
-looked at as images (0 to 2.5 kHz) and hold steady noise with no speech: a silent gap after the
-announcement, then noise that sets in and stays. These 62 windows measured 13.1 to 36.9 dB of `excess_p99_db`
-in the first version (median 22.0); the 59 of them inside the chosen span measured 7.5 to 12.7 dB now, nearly
-the same value in every window of a tape, which is what steady noise gives against its own background. In
-the first version the recording's background came mostly from the announcement, which has a lower noise
-level than the field recording after it, so the field noise alone passed the song rule's 13 dB.
-The count of song windows in the first version was inflated by this as well as by the speech itself. Over
-all moved tapes the same window measures a median of 2.2 dB less than before (90th percentile 14.1 dB).
+Thirty-six tapes had a song window in the first version and have none now; 19 of them had an unflagged one. Of their
+313 former song windows, 251 are flagged; the other 62, viewed as images (0 to 2.5 kHz), hold steady noise and no
+speech: a silent gap after the announcement, then noise that sets in and stays. They measured 13.1 to 36.9 dB of
+`excess_p99_db` in the first version (median 22.0); the 59 inside the chosen span now measure 7.5 to 12.7 dB, nearly
+the same in every window of a tape, as steady noise gives against its own background. In the first version the
+background came mostly from the announcement, quieter than the field recording after it, so field noise alone passed
+the song rule's 13 dB: the first version's song-window count was inflated by this as well as by the speech. Over all
+moved tapes the same window measures a median of 2.2 dB less than before (90th percentile 14.1 dB).
 
-Whether these 36 tapes hold a quiet song under the noise was not examined; the song rule sees none in the
-span. Seven of the 19 are *Leptophyes* tapes (*L. albovittata* 3, *L. punctatissima* 2, *L. boscii* 2),
-quiet singers. *Leptophyes boscii* (2 tapes with an unflagged song window before) has none now, the only
-species of 148 to drop out. The 19 are BA8999, BA9184, BA9190, BA9194, BA9198, BA9199, BA9300, BA9406,
-BA9411, BA9416, BA9678, BA9754, BA9768, BA9787, BA9824, BA9825, BA9829, BA9840, BA9880.
+Whether these 36 tapes hold a quiet song under the noise was not examined; the song rule sees none in the span. Seven
+of the 19 are *Leptophyes* tapes (*L. albovittata* 3, *L. punctatissima* 2, *L. boscii* 2), quiet singers.
+*Leptophyes boscii* (2 tapes with an unflagged song window before) has none now, the only species of 148 to drop out.
+The 19 are BA8999, BA9184, BA9190, BA9194, BA9198, BA9199, BA9300, BA9406, BA9411, BA9416, BA9678, BA9754, BA9768,
+BA9787, BA9824, BA9825, BA9829, BA9840, BA9880.
 
-### The 30-tape check again
-
-The same 30 tapes (seed 0), first song window of each in the new shards:
+**The 30-tape check again** (same 30 tapes, seed 0, first song window of each in the new shards):
 
 | | first 60 s | chosen span |
 |---|---|---|
@@ -244,11 +194,11 @@ The same 30 tapes (seed 0), first song window of each in the new shards:
 | unclear | 1 | 1 (BA9945) |
 | insect song or noise only | 9 | 24 |
 
-BA10819 and BA9945 are 61 s long and cannot move; BA9565 is 87 s long with speech in 7 of its windows. All
-three windows are flagged, so the drop list removes them, and the first window that is song and not flagged
-shows no speech in BA10819 and BA9565 and a faint trace under 0.5 s in BA9945. Two of the 24 hold the end of
-the last spoken word at the very start of the window and are not flagged: about 0.2 s in BA9879 and under
-0.1 s in BA10744. Tails this short are below what the neighbour clause catches.
+BA10819 and BA9945 are 61 s long and cannot move; BA9565 is 87 s long with speech in 7 of its windows. All three
+windows are flagged, so the drop list removes them, and the first unflagged song window shows no speech in BA10819 and
+BA9565 and a faint trace under 0.5 s in BA9945. Two of the 24 hold the end of the last spoken word at the very start
+of the window, unflagged: about 0.2 s in BA9879 and under 0.1 s in BA10744, tails below what the neighbour clause
+catches.
 
 ## Drop lists and the cache option
 
@@ -263,23 +213,21 @@ the last spoken word at the very start of the window and are not flagged: about 
 `model/cache_ext.py --drop-windows FILE` does three things before the cap and the dev limit are counted:
 
 - It leaves out every song window listed with flag 1.
-- It takes a recording's backgrounds (the 10th percentiles the cache subtracts from the spectrogram and the
-  envelopes) from its stored windows that are not flagged, song or not. An announcement has a lower noise
-  level than the field recording after it, so a background that includes it is too low and the field noise
-  is not subtracted. A recording whose every stored window is flagged would fall back to all of them; such
-  a recording has no window to cache (7 prepared tapes).
-- In a recording with a flagged window it keeps a song window only if the window still passes the song rule
-  against the background of the unflagged windows. The rule's background (each bin's median over the live
-  frames) and its statistic are recomputed from the stored windows with the functions of
-  `data/prepare_data.py` and `data/song_rule.py`. The shards hold float16 values and prepare took the
-  median before rounding, so the recomputed statistic can differ from prepare's: by at most 0.062 dB over
-  3,057 windows of 300 tapes checked, with no change of the rule's result.
+- It takes a recording's backgrounds (the 10th percentiles the cache subtracts from the spectrogram and the envelopes)
+  from its unflagged stored windows, song or not. An announcement is quieter than the field recording after it, so a
+  background that includes it is too low and the field noise is not subtracted. A recording whose every stored window
+  is flagged would fall back to all of them; such a recording has no window to cache (7 prepared tapes).
+- In a recording with a flagged window it keeps a song window only if it still passes the song rule against the
+  unflagged background. The rule's background (each bin's median over the live frames) and statistic are recomputed
+  from the stored windows with the functions of `data/prepare_data.py` and `data/song_rule.py`. The shards hold
+  float16 and prepare took the median before rounding, so the statistic can differ from prepare's: by at most
+  0.062 dB over 3,057 windows of 300 tapes checked, with no change of the rule's result.
 
-A recording with no song window left is written to `used.csv` as `no usable window` and uses none of the
-cap. `used.csv` has the column `dropped_windows`, and `detail` says `rule_failed=N` where N song windows
-fail the rule against the unflagged background. Every row of the list, flag 1 or 0, that names a prepared
-recording must name one of its stored windows; a row that does not is what a list on the tape's clock looks
-like, and the build stops on it unless `--allow-unmatched-drops` is given.
+A recording with no song window left is written to `used.csv` as `no usable window` and uses none of the cap.
+`used.csv` has the column `dropped_windows`, and `detail` says `rule_failed=N` where N song windows fail the rule
+against the unflagged background. Every row of the list, flag 1 or 0, that names a prepared recording must name one of
+its stored windows; a row that does not looks like a list on the tape's clock, and the build stops on it unless
+`--allow-unmatched-drops` is given.
 
 The BioAcoustica cache as built (frozen selection, 1,024 tapes, no cap):
 
@@ -297,30 +245,28 @@ The BioAcoustica cache as built (frozen selection, 1,024 tapes, no cap):
 | tapes whose backgrounds fall back to all stored windows | | 0 |
 | selected tapes with no song window / with none left | 37 / 6 | 37 / 6 |
 
-In the tapes where 25 to 50 % of the stored windows are flagged, the unflagged background above 2 kHz is a
-median of 7.9 dB higher than the one over all windows. The 84 and the 65, and the zeros beside them, were
-checked against each cache's arrays (the raw pooled window minus what the cache stored) and from the shards.
+In tapes where 25 to 50 % of the stored windows are flagged, the unflagged background above 2 kHz is a median of
+7.9 dB higher than the one over all windows. The 84 and the 65, and the zeros beside them, were checked against each
+cache's arrays (the raw pooled window minus what the cache stored) and from the shards.
 
-- BioAcoustica: the list is used. 137 species are in the cache.
-- iNaturalist: do not use the list. Its precision there is 0.04, so it would remove 2,133 song windows, nearly
-  all of them not speech, and leave 436 recordings with none.
-- xeno-canto: no flag pass. That source is streamed during prepare and has no local audio; a pass would mean
+- **BioAcoustica:** the list is used; 137 species are in the cache.
+- **iNaturalist:** the list is not used. At precision 0.04 it would remove 2,133 song windows, nearly all not speech,
+  and leave 436 recordings with none.
+- **xeno-canto:** no flag pass. The source is streamed during prepare and has no local audio; a pass would mean
   fetching every file again.
 
 ## Limits
 
-- The flag answers to any voiced sound with a pitch of 70 to 300 Hz and energy between 300 and 1000 Hz that
-  comes and goes: birds, mammals, horns and music are flagged like speech.
-- Whispered or unvoiced speech, and speech high-pass filtered above 1 kHz, would not be flagged. None was
-  seen in the samples.
-- A piece of speech shorter than about 0.2 s at a window edge is not flagged.
-- An insect whose pulse rate lies in the pitch range and whose pulses carry energy under 1 kHz is flagged
-  (one tape seen, BA52192).
-- The labels were made from images, not by listening. Twenty-six of the 500 labelled windows are unsure.
-- The span choice looks at speech only. It does not look for song, so a span can be clean and empty.
-- The song rule measures a window against the background of the 60 s that were prepared. With the
-  announcement gone that background is the field recording's own, which is why some tapes that had song
-  windows in the first version have none now.
+- The flag answers to any voiced sound with a pitch of 70 to 300 Hz and energy between 300 and 1000 Hz that comes and
+  goes: birds, mammals, horns and music are flagged like speech. An insect whose pulse rate lies in the pitch range
+  and whose pulses carry energy under 1 kHz is flagged too (one tape seen, BA52192).
+- Whispered or unvoiced speech, and speech high-pass filtered above 1 kHz, would not be flagged; none was seen in the
+  samples. Speech shorter than about 0.2 s at a window edge is not flagged.
+- The labels come from images, not listening; 26 of the 500 labelled windows are unsure.
+- The span choice looks at speech only, not for song, so a span can be clean and empty.
+- The song rule measures a window against the background of the 60 s prepared. With the announcement gone that
+  background is the field recording's own, which is why some tapes that had song windows in the first version have
+  none now.
 
 ## Files and commands
 

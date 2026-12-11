@@ -1,23 +1,14 @@
 # Plan: training on the expanded data (fixed before the runs)
 
-This is the plan for training on newly downloaded recordings, written before any run on the new audio. It sets how
-the downloads become training data without touching val or test, which runs use them, and the rules their results
-are judged under. It is a plan, not a result.
+Written before any run on the new audio and before the build: how the downloads become training data without
+touching val or test, which runs use them, and the rules their results are judged under. A plan, not a result
+(results: [`README.md`](README.md)). Where it disagrees with what was built, `README.md` and `notes/DECISIONS.md` are
+right: the fingerprint design (D18); the leak rules added during the build (D21 to D30); the frozen selection and its
+reruns (D31, D35, D36); 260 deferred BioAcoustica files, not 266 (D26); every count and estimate; the claims that
+spectrogram shards are already deleted (D34).
 
-It was written before the build. Where it disagrees with what was built, `README.md` in this folder and
-`notes/DECISIONS.md` are right. Known differences:
-
-- the fingerprint design (D18);
-- the leak rules added during the build (D21 to D30);
-- the frozen selection and its reruns (D31, D35, D36);
-- 260 deferred BioAcoustica files, not 266 (D26);
-- every count and estimate;
-- the claims that spectrogram shards are already deleted (D34).
-
-The control run of the species recipe at seed 1 (C1, `data/.cache/flagship/xd_C1`) was started before the data
-work because it needs no new code or data.
-
-The counts below come from the partial listings `data/.cache/{inat,bioacoustica}/listing.csv` and
+The control of the species recipe at seed 1 (C1, `data/.cache/flagship/xd_C1`) started before the data work, since
+it needs no new code or data. Counts come from the partial listings `data/.cache/{inat,bioacoustica}/listing.csv` and
 `state.jsonl`.
 
 ## What the listings show (drives the plan)
@@ -40,15 +31,12 @@ The counts below come from the partial listings `data/.cache/{inat,bioacoustica}
 
 ## Steps, in order
 
-One commit per step; each needs its tests green.
-
-No file the trainer imports is edited in the working tree while a GPU run is active (the loader's workers
-re-import the modules at every pass). The trainer change is written in a separate git worktree and merged between
-runs. A worktree has no `data/.cache`, so the golden test and the trainer tests take the cache root from one
-environment variable (default: the repo's own), set to the main tree's cache when run from the worktree; no
-symlink, and the worktree writes run output only under its own folder. The fetch scripts and their test stay
-untracked while the downloads run and are committed when the downloads finish; the leak screen, which imports
-`fetch_common`, is not written before that.
+One commit per step, each with its tests green. No file the trainer imports is edited in the working tree while a GPU
+run is active (the loader's workers re-import the modules at every pass), so the trainer change is written in a
+separate git worktree and merged between runs. The golden test and the trainer tests take the cache root from one
+environment variable (default: the repo's own; the main tree's cache from the worktree, which has no `data/.cache`),
+with no symlink, and the worktree writes run output only under its own folder. The fetch scripts and their test are
+committed when the downloads finish; the leak screen, which imports `fetch_common`, waits for that.
 
 | Step | What it does | Touches | Verified by |
 |---|---|---|---|
@@ -137,9 +125,9 @@ C1's saved val curve; it does not touch the decision, which is about which netwo
 | TB | temperature | adds about 820 BioAcoustica thermometer recordings (lossless files only, as D6 keeps for temperature); the 50 tier D labels left out | 1 | T0 | always |
 | TB0 | temperature | as TB | 0 | v3_s0 | unless TB alone is rejected |
 
-No screen stands between the first and second seed of a data variant. The three sources are bundled in N1 because they
-are one change, single-source runs would be three runs per seed in place of one, and the decision is the same for
-all three; if N1 is rejected, its change is examined per val species against what each source added.
+No screen stands between the first and second seed of a data variant. N1 bundles the three sources: they are one
+change, single-source runs would triple the runs per seed, and the decision is the same for all three. If N1 is
+rejected, its change is examined per val species against what each source added.
 
 ### Rules, fixed now
 
@@ -214,13 +202,12 @@ Each row is an entry in `notes/DECISIONS.md`.
 
 ## Blocked or not doable
 
-- Everything from the manifest check through the runs waits for the download manifests, and the leak screen's code
-  waits for the fetch scripts' commit. Pinning the control and the fingerprint do not wait; the trainer change
-  merges after C1 ends.
-- The xeno-canto subset has to be streamed before it can be prepared. 266 BioAcoustica files are not downloaded.
-- Val has no lamp-lit or "temperature unknown" recording, and temperature has no second dev set. No recording is
-  checked by ear: tape speech is checked by image, and wrong community labels on iNaturalist are not checked (they
-  lower the gain; they cannot inflate fold-1 val).
+- The manifest check through the runs waits for the download manifests, the leak screen's code for the fetch
+  scripts' commit. Pinning the control and the fingerprint do not wait; the trainer change merges after C1 ends.
+- The xeno-canto subset must be streamed before it is prepared. 266 BioAcoustica files are not downloaded.
+- Val has no lamp-lit or "temperature unknown" recording; temperature has no second dev set. No recording is checked
+  by ear: tape speech is checked by image, and wrong community labels on iNaturalist are not checked (they lower the
+  gain; they cannot inflate fold-1 val).
 
 ## Not in these runs
 

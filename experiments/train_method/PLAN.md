@@ -1,46 +1,36 @@
 # Plan: training chirp-thermometer's networks to be more accurate
 
-This is the plan for testing whether different training methods make the species and temperature networks more
-accurate on new recordists. It was fixed before the first run, and the amendments at the end override anything
-above them. The short answer it sets up: a new recipe is adopted only on a fresh matched-seed pair, and otherwise
-each network keeps the current 4/4/10 recipe. species_s0 is evaluated first, under its own pre-set rule.
+Rules for testing whether different training methods make the species and temperature networks more accurate on
+new recordists, fixed before the first run. The amendments at the end override anything above them. A new recipe
+is adopted only on a fresh matched-seed pair; otherwise each network keeps the current 4/4/10 recipe. species_s0 is
+evaluated first, under its own pre-set rule. Results: `README.md`.
 
-## The short version
+## Summary
 
-- **The goal is accuracy on new recordists.**
-  - Development metrics: species-balanced top-1 for the species network, recordist-balanced error (°C) for the
-    temperature network.
+- **Goal:** accuracy on new recordists. Development metrics: species-balanced top-1 for the species network,
+  recordist-balanced error (°C) for the temperature network.
   - A new recipe is adopted only on a fresh matched-seed pair, run after screening, never on the screening run
     itself.
   - Inconclusive keeps the current recipe and is reported as "not shown better", never as "equal".
 - **Pairs:** every comparison pair is scored under the same pass policy and the same seed. The baselines v3_s0 and
-  species_s0 have only their final pass. So:
-  - species candidates screen at seed 0 against species_s0, final pass against final pass;
-  - temperature candidates screen at seed 1 against T0 (v3 seed 1, the variability run), which saves every pass.
-- **Replay:** a free replay of the existing curves points at checkpoint selection for temperature. Every new run saves a
-  checkpoint and the per-recording val predictions at each pass, so stopping and selection are tested on every run
-  without extra training.
-- **Runs:**
-  - LR range test.
-  - Temperature: T0, T1 (drop stage 2), T4 (joint from initialisation), T3 (lower temperature-loss weight).
-  - Species: S1 (continuous cosine), S3 (species-tempered sampling), S4 (stronger regularisation).
-- **Conditional runs** (adaptive LR for naming or temperature, a longer species run, an LR variant) run only when
-  their trigger fires (see Conditionals).
+  species_s0 have only their final pass, so species candidates screen at seed 0 against species_s0, final pass
+  against final pass, and temperature candidates screen at seed 1 against T0 (v3 seed 1, the variability run),
+  which saves every pass.
+- **Every new run** saves a checkpoint and the per-recording val predictions at each pass, so stopping and selection
+  are tested on every run without extra training.
+- **Runs:** the LR range test; temperature T0, T1 (drop stage 2), T4 (joint from initialisation), T3 (lower
+  temperature-loss weight); species S1 (continuous cosine), S3 (species-tempered sampling), S4 (stronger
+  regularisation). Conditional runs (adaptive LR for naming or temperature, a longer species run, an LR variant)
+  run only when their trigger fires.
 
-## What the free replay of existing curves says
+## Replay of existing curves
 
-Everything here comes from the history.jsonl files on CPU.
+From the history.jsonl files on CPU. The per-pass val evaluation logs only pooled top-1 and pooled error, and
+fold-1 val is more than half one recordist (Poveda, 460 of 856 rows), so pooled numbers lean on Poveda.
 
-- The per-pass val evaluation logs only pooled top-1 and pooled error, not the development metrics.
-- Fold-1 val is also more than half one recordist (Poveda, 460 of 856 rows), so pooled numbers lean on Poveda.
-
-**Rules replayed:**
-
-- Trailing mean over 1, 2 or 3 passes.
-- Patience 2, 3 or 4.
-- Minimum improvement 0.5 or 1 point (naming) or 0.02 or 0.05 °C (temperature).
-- For temperature, the rule starts fresh at the first pass with the temperature loss. That reset matters: run over
-  the whole curve, the settings disagree, and patience 2 stops inside the species stage.
+Rules replayed: trailing mean over 1, 2 or 3 passes; patience 2, 3 or 4; minimum improvement 0.5 or 1 point
+(naming) or 0.02 or 0.05 °C (temperature). For temperature the rule starts fresh at the first pass with the
+temperature loss; run over the whole curve the settings disagree, and patience 2 stops inside the species stage.
 
 | Run, measure | Final pass | Best pass | What the rules do |
 |---|---|---|---|
@@ -50,46 +40,30 @@ Everything here comes from the history.jsonl files on CPU.
 | naming_s0, naming | 65.5% | 65.9% (pass 15) | Patience 2 or 3 without enough smoothing stops at pass 9 or 10 (63.2%), 2.3 points worse. Smoothing 3 with patience 3 or 4 and the 0.5-point minimum keeps going and finds 65.9%. |
 | v3_s0, naming | 51.0% | 57.8% (pass 3) | No smoothing picks pass 3; 3-pass smoothing picks the first joint pass (56.7%). Either way, v3's naming peaks before temperature training starts. |
 
-What this means:
-
-1. **Temperature:** the val optimum tends to come right after the temperature loss starts, followed by overfitting.
-   In v3 alone, the third stage climbed back as the cosine LR fell from about 5e-4 to 1e-5 (3.54 to 3.38). So a
-   falling learning rate helped there, and the evidence on adaptive LR for temperature is mixed, not against.
-2. **Naming:** picking a pass gains at most 0.4 points under the current recipe. Any rule must not stop at a
-   restart dip; S1 removes that dip.
-3. **Longer training:** no evidence yet. Naming was flat for its last three passes. The combined-data species run
-   has no val curve, so S1 is the first to show one.
+- **Temperature:** the val optimum tends to come right after the temperature loss starts, then overfitting. In v3
+  alone the third stage climbed back as the cosine LR fell from about 5e-4 to 1e-5 (3.54 to 3.38), so the evidence
+  on adaptive LR for temperature is mixed, not against.
+- **Naming:** picking a pass gains at most 0.4 points under the current recipe. A rule must not stop at a restart
+  dip; S1 removes that dip.
+- **Longer training:** no evidence yet. Naming was flat for its last three passes, and the combined-data species
+  run has no val curve, so S1 is the first to show one.
 
 ## Development data and metrics
 
-**Selection set: fold-1 val**, used openly for development and checkpoint selection.
-
-- The locked fold-1 test and ECO-test stay untouched.
-- No representative recordist-disjoint holdout exists inside fold-1 train (33 recordists, five holding 96%), and
-  folds 2 to 5 put fold-1 test recordings in their train sides.
-
-**Metrics:**
-
-- **Naming primary: species-balanced top-1.** Pooled and recordist-balanced top-1 are reported alongside. It is
-  noisy: 92 species, 22 with a single recording, each worth about 1.1 points.
-- **Temperature primary: recordist-balanced error.** Pooled error and within-species slope are reported alongside.
-
-**Split-half cross-fitting, for temperature:**
-
-- Val's recordists are split at random into two halves, with Poveda as one recordist.
-- The pass is chosen on half A and scored on half B, then swapped, averaged over 200 splits, on CPU from the saved
-  predictions.
-- This works for recordist-balanced error, where Poveda is 1 of about 30 per half.
-
-**Naming halves are too lopsided:**
-
-- Poveda is the only source of 13 val species. Across 200 random splits, the half without her holds 75 to 333 rows
-  (median 207).
-- Selecting on species-balanced top-1 in such a half is close to random.
-- So for naming, selection is judged on recordist-balanced top-1 in the cross-fit.
-- The outcome is close to decided in advance: the replay caps the naming gain at 0.4 points, under the 1-point
-  bar, so the species network will most likely keep final-pass weights. It is still measured on every species run
-  in case a continuous schedule behaves differently.
+- **Selection set: fold-1 val**, used openly for development and checkpoint selection. The locked fold-1 test and
+  ECO-test stay untouched. No representative recordist-disjoint holdout exists inside fold-1 train (33
+  recordists, five holding 96%), and folds 2 to 5 put fold-1 test recordings in their train sides.
+- **Naming primary: species-balanced top-1**, with pooled and recordist-balanced top-1 alongside. It is noisy: 92
+  species, 22 with a single recording, each worth about 1.1 points.
+- **Temperature primary: recordist-balanced error**, with pooled error and within-species slope alongside.
+- **Split-half cross-fitting, for temperature:** val's recordists are split at random into two halves, with Poveda
+  as one recordist. The pass is chosen on half A and scored on half B, then swapped, averaged over 200 splits, on
+  CPU from the saved predictions. This works for recordist-balanced error, where Poveda is 1 of about 30 per half.
+- **Naming halves are too lopsided:** Poveda is the only source of 13 val species, and across 200 random splits the
+  half without her holds 75 to 333 rows (median 207), so selecting on species-balanced top-1 there is close to
+  random. Naming selection is judged on recordist-balanced top-1 in the cross-fit. The replay caps the naming gain
+  at 0.4 points, under the 1-point bar, so the species network will most likely keep final-pass weights; it is
+  still measured on every species run in case a continuous schedule behaves differently.
 
 ## Checkpoint selection and early stopping
 
@@ -101,12 +75,9 @@ What this means:
 - the rule starts fresh at the first pass with the temperature loss (stage 3 for T1, pass 0 for T4);
 - selection: the best smoothed pass, restoring that pass's EMA weights, saved after the BatchNorm recompute.
 
-**Limits stated up front:**
-
-- At the first joint pass the 3-pass mean is a single evaluation, so only the cross-fit guards against noise
-  exactly where the rule tends to pick.
-- The settings were chosen by replaying on the same val they will be tested on. The test on new runs is therefore
-  not fully independent.
+**Limits:** at the first joint pass the 3-pass mean is a single evaluation, so only the cross-fit guards against
+noise exactly where the rule tends to pick. The settings were chosen by replaying on the same val they will be
+tested on, so the test on new runs is not fully independent.
 
 **Adoption of the rule, per network:**
 
@@ -115,11 +86,9 @@ What this means:
 - The adopted rule, or the final pass if it is not adopted, becomes that network's pass policy for confirmation.
 - Adopted rules stop live in later runs.
 
-**Adaptive learning rate:**
-
-- Naming: compared against cosine in S2 (conditional).
-- Temperature: a reduce-on-plateau variant is now a conditional too (see below). v3's stage 3 shows a falling
-  learning rate helping val; warm and ctrl do not.
+**Adaptive learning rate:** naming is compared against cosine in S2 (conditional). For temperature a
+reduce-on-plateau variant is a conditional too; v3's stage 3 shows a falling learning rate helping val, warm and
+ctrl do not.
 
 ## How decisions are made
 
@@ -129,7 +98,7 @@ What this means:
 - T0 against v3_s0 (both final pass) gives a whole-recipe seed gap for temperature and v3's naming. The 18 per-pass
   pooled gaps and the stage-1 replicate curves add detail for free.
 - Before any candidate is evaluated, the margins become the larger of the preset margin and the observed seed gap.
-  The error rates below are restated with T0's numbers.
+  The error rates below are restated with T0's numbers. (Amendment C replaces this margin rule.)
 
 ### Screening (one run per candidate, matched seed, same pass policy)
 
@@ -143,10 +112,8 @@ What this means:
 
 ### Confirmation (a fresh matched pair, scored under the network's pass policy)
 
-**Pairs:**
-
-- species: the candidate and the current species recipe (4/4/10, with per-pass saves) at seed 1;
-- temperature: the candidate and v3 at seed 2.
+Pairs: species, the candidate and the current species recipe (4/4/10, with per-pass saves) at seed 1;
+temperature, the candidate and v3 at seed 2.
 
 **Adopt only if, on that fresh pair alone:**
 
@@ -157,19 +124,19 @@ What this means:
 
 ### Error rates
 
-These are preliminary, with a run-pair gap SD of about 2.5 points for naming.
+Preliminary, with a run-pair gap SD of about 2.5 points for naming.
 
 - With no real gain, about 80% of networks still send a finalist forward, and about 1 in 5 of those fresh pairs
   clears 2 points. The range condition lowers that further, so false adoption is roughly 15% or less per network.
-- Power is about 50% for a real 3-point gain and about 30% for a real 2-point gain, end to end (entry screen and
-  range condition included). The fresh pair alone clears 2 points about 66% and 50% of the time.
+- Power is about 50% for a real 3-point gain and about 30% for a real 2-point gain, end to end. The fresh pair
+  alone clears 2 points about 66% and 50% of the time.
 - Temperature rates are stated after T0, once its seed gap is known.
-- Consequence: a real but small gain will often be reported as "not shown better", never as "equal". More power
-  would need more seeds per pair.
+- A real but small gain will often be reported as "not shown better", never as "equal". More power would need more
+  seeds per pair.
 
 ## Candidates, ranked by expected accuracy gain
 
-Scoring is on CPU from the saved predictions. Prior gains are estimates, not promises.
+Scored on CPU from the saved predictions. Prior gains are estimates.
 
 | Rank | Run | What changes | Why it may gain accuracy | Prior gain |
 |---|---|---|---|---|
@@ -184,56 +151,49 @@ Scoring is on CPU from the saved predictions. Prior gains are estimates, not pro
 | 9 | **T4**, joint from initialisation | `--passes 0,0,8`, seed 1; species and temperature losses from pass 0 | species supervision is present from the start, and with stopping the optimum may come before overfitting. Prior is mixed, because v3's naming fell once temperature started. | -0.2 to +0.2 °C |
 
 - T3's trigger would fire on every replayed run, so it is committed rather than conditional. Its parent is fixed at
-  screening as the better of A and T1, so it may start after T1.
+  screening as the better of A and T1.
 - T4 runs 8 joint passes rather than 10: the stopping rule picks its pass, and every replayed optimum came within
   the first joint pass.
 
 ### Conditionals, in priority order
 
-Each runs only when its trigger below fires, after the confirmations.
+Each runs only when its trigger fires, after the confirmations.
 
-1. **Temperature reduce-on-plateau:** runs if T1's half-A curve is still improving through the last third of its
-   cosine. Learning rate cut to 0.3x after 2 passes without gain, at most 2 cuts.
-2. **S2 or a longer S1 (one slot, decided by S1's half-A curve):**
-   - if it plateaus (less than 0.5 point gain over 3 passes) before pass 12: S2, reduce-on-plateau as above, at
-     most 24 passes;
-   - if it is still gaining at least 0.5 point over its last 3 passes: S1 at 24 passes.
-3. **Learning-rate variant.**
-   - The "edge" is the lowest rate at which smoothed train loss exceeds 1.5 times its running minimum.
-   - If the current rate is below a twentieth of the edge, run S1 at about a tenth of the edge. If it is above a
-     third of the edge, run at a tenth.
-   - `--lr-scale` multiplies both parameter groups (ResNet 1e-4, the rest 1e-3), keeping their 10x ratio.
-   - The test measures training stability, not generalisation, so it sets only the direction and size of one
-     variant.
+- **Temperature reduce-on-plateau:** runs if T1's half-A curve is still improving through the last third of its
+  cosine. Learning rate cut to 0.3x after 2 passes without gain, at most 2 cuts.
+- **S2 or a longer S1 (one slot, decided by S1's half-A curve):**
+  - if it plateaus (less than 0.5 point gain over 3 passes) before pass 12: S2, reduce-on-plateau as above, at
+    most 24 passes;
+  - if it is still gaining at least 0.5 point over its last 3 passes: S1 at 24 passes.
+- **Learning-rate variant:**
+  - The "edge" is the lowest rate at which smoothed train loss exceeds 1.5 times its running minimum.
+  - If the current rate is below a twentieth of the edge, run S1 at about a tenth of the edge. If it is above a
+    third of the edge, run at a tenth.
+  - `--lr-scale` multiplies both parameter groups (ResNet 1e-4, the rest 1e-3), keeping their 10x ratio.
+  - The test measures training stability, not generalisation, so it sets only the direction and size of one
+    variant.
 
 ### Not run
 
-- **Recordist-balanced sampling.**
-  - This rests on mechanism only. On v3 data, each small-recordist recording would be drawn about 12.5 times per
-    pass, against 1.76 on average.
-  - ctrl and warm's results are confounded, and combined data adds 34 ECO recordists, so the figure would differ
-    there.
-  - It is out of this round, not ruled out for good.
-- **Grid, random, Bayesian or successive-halving search.**
-- **Batch size.**
+- **Recordist-balanced sampling**, out of this round but not ruled out. It rests on mechanism only: on v3 data each
+  small-recordist recording would be drawn about 12.5 times per pass, against 1.76 on average. ctrl and warm's
+  results are confounded, and combined data adds 34 ECO recordists, so the figure would differ there.
+- Grid, random, Bayesian or successive-halving search.
+- Batch size.
 
 ## Code changes
 
-They land between runs, and the trainer refuses to resume after any code change. All are smoke-tested on CPU and
-land before T0. No run is ever resumed across a code change.
+All smoke-tested on CPU and in place before T0. The trainer refuses to resume after any code change.
 
-1. **Per pass:**
-   - EMA weights after the BatchNorm recompute (about 89 MB) and the per-recording val logits and temperatures;
-     about 1.6 GB per 18-pass run.
-   - Each file is written atomically (`save_atomic`), and its hash is recorded in history.jsonl.
-   - On resume, existing pass files are checked against those hashes, so a crash mid-save cannot leave a truncated
-     file for selection to use.
-   - Training itself is unchanged.
-2. `--schedule single`, `--draws tempered` for all stages, `--lr-scale`, `--temp-w`.
-3. `model/select_pass.py`: the frozen rule, the temperature reset, and the 200-split cross-fit (recordist-balanced
-   measures), CPU only.
-4. `model/lr_range.py`: the range test.
-5. Reduce-on-plateau mode, keyed on val half A only, landed between runs only if a conditional launches.
+- **Per pass:** EMA weights after the BatchNorm recompute (about 89 MB) and the per-recording val logits and
+  temperatures, about 1.6 GB per 18-pass run. Each file is written atomically (`save_atomic`) with its hash in
+  history.jsonl; on resume, existing pass files are checked against those hashes, so a crash mid-save cannot leave
+  a truncated file for selection. Training itself is unchanged.
+- `--schedule single`, `--draws tempered` for all stages, `--lr-scale`, `--temp-w`.
+- `model/select_pass.py`: the frozen rule, the temperature reset, and the 200-split cross-fit (recordist-balanced
+  measures), CPU only.
+- `model/lr_range.py`: the range test.
+- Reduce-on-plateau mode, keyed on val half A only, added between runs only if a conditional launches.
 
 ## Order
 
@@ -255,18 +215,10 @@ land before T0. No run is ever resumed across a code change.
 
 - **Each network keeps 4/4/10** unless a candidate passes confirmation on its fresh pair.
 - **Checkpoint selection** is adopted or not on its own rule. It can improve the current recipe even if no new
-  schedule wins; the most likely outcome is that temperature adopts it and naming does not.
-
-## Defaults
-
-1. **Stopping rule frozen now:** 3-pass smoothing, patience 4, 0.5 point or 0.02 °C, starting fresh at the first
-   temperature pass.
-2. **Temperature screening runs at seed 1,** so T0 is the matched baseline. Confirmation uses seed 2 for
-   temperature and seed 1 for species.
-3. Naming selection is cross-fitted on recordist-balanced top-1, because the halves cannot support
-   species-balanced selection.
-4. **S4 changes dropout and weight decay together;** S3 uses the existing square-root species tempering.
-5. **One finalist per network.**
+  schedule wins; the expected outcome is that temperature adopts it and naming does not.
+- Defaults: temperature screens at seed 1 so T0 is the matched baseline; confirmation uses seed 2 for temperature
+  and seed 1 for species. S4 changes dropout and weight decay together; S3 uses the existing square-root species
+  tempering. One finalist per network.
 
 ## Amendments (these override anything above)
 
@@ -275,18 +227,17 @@ land before T0. No run is ever resumed across a code change.
 - T5: passes 4,0,10 like T1, seed 1, but stage 3 holds the learning rate at its peak after warmup. It cuts the rate
   to 0.3x when the 3-pass mean of recordist-balanced error on a fixed half of val (half A, seeded, one split) has
   not improved by 0.02 °C for 2 passes; at most 2 cuts.
-- Compared with T0 like every temperature screen. Caveat: its schedule saw half A of val, so it is scored on the
-  full val with that noted.
-- The reduce-on-plateau code lands with the first code batch, so no code change is needed mid-sequence. The
-  species version (S2) stays conditional.
+- Compared with T0 like every temperature screen. Its schedule saw half A of val, so it is scored on the full val
+  with that noted.
+- The reduce-on-plateau code is in the first code batch, so no code change is needed mid-sequence. The species
+  version (S2) stays conditional.
 
 ### B. Retrospective selection and live early stopping are separate, and both respect stage boundaries
 
 - This round, no run stops early. Every run trains its full length and saves every pass.
-- **Retrospective selection:** the best pass over the whole run, any stage.
-  - The 3-pass mean never averages across a stage boundary or a learning-rate restart (it shrinks to the passes
-    inside the current stage).
-  - So v3's stage-2 dip and stage-3 recovery are both visible to it.
+- **Retrospective selection:** the best pass over the whole run, any stage. The 3-pass mean never averages across a
+  stage boundary or a learning-rate restart (it shrinks to the passes inside the current stage), so v3's stage-2
+  dip and stage-3 recovery are both visible to it.
 - **Live stopping** is simulated on the saved curves, not used.
   - Multi-stage schedules: armed only in the final stage, patience counted from that stage's start.
   - Single-stage schedules: ordinary patience (3-pass mean, patience 4, minimum 0.5 point or 0.02 °C) from the end
@@ -314,8 +265,6 @@ land before T0. No run is ever resumed across a code change.
   clean adaptive-vs-cosine comparison.
 - **T5 is also scored on half B alone,** the half of val its scheduler never watched. T0 and T1 are scored on the
   same half B for a like-for-like comparison.
-- **Variability is task-specific.**
-  - The temperature seed gap comes from T0 vs v3_s0.
-  - The species seed gap comes from the species confirmation baseline (current recipe, seed 1) vs species_s0
-    (seed 0), both at the final pass.
-  - One network's gap never sets the other's confidence.
+- **Variability is task-specific.** The temperature seed gap comes from T0 vs v3_s0. The species seed gap comes
+  from the species confirmation baseline (current recipe, seed 1) vs species_s0 (seed 0), both at the final pass.
+  One network's gap never sets the other's confidence.
