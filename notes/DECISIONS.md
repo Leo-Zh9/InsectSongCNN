@@ -38,6 +38,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R15](#r15-weather-station-temperatures-label-extra-rows-for-the-temperature-network-in-one-arm-10-dec) | Weather-station temperatures label extra rows for the temperature network, in one arm |
 | [R16](#r16-temperature-from-the-expanded-naming-backbone-in-one-arm-10-dec) | Temperature from the expanded naming backbone, in one arm |
 | [R17](#r17-a-cricket-readings-head-for-temperature-judged-on-cricket-val-with-an-all-class-guard-10-dec) | A cricket readings head for temperature, judged on cricket val with an all-class guard |
+| [R18](#r18-noise-mixing-reopened-on-fold-1-val-after-its-seed-0-stop-post-hoc-10-dec) | Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc |
 | [D1](#d1-raw-audio-is-not-stored-standing) | Raw audio is not stored |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -514,6 +515,28 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
   true -0.5 degC (N5's aim) 73 to 90%, a true -0.3 41 to 49%.
 - **Reopen if:** cricket val grows enough to resolve -0.3 degC more than half the time.
 
+### R18. Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc (10 Dec)
+
+- **Read before:** xd_NZ0 stopped under R14 (dev d +0.9 against a +1.0 gate), while its fold-1 val species-balanced
+  d was +8.3 (range +2.2 to +10.3), about 3.3 seed-gap standard deviations (E3). D9's reopen condition is met.
+  This rule is post hoc: written after seed 0's val result and triggered by it. No other variant stopped under R14
+  gets this path.
+- **Chosen:** xd_NZ1, xd_N1b's launch line at seed 1 plus `--noise-mix data/.cache/noise_d9`, against xd_N1b alone.
+  Seed 0 is not pooled in.
+  - Counts if fold-1 val species-balanced d has a range excluding zero, the same sign without Poveda and a point value
+    of +2.0 or more; pooled and recordist-balanced d are not wholly below zero; and dev d (R14's measure) is not
+    wholly below zero.
+  - If it counts, xd_NZ2 (seed 2, against xd_N1c) under the same conditions. Adopted on the E5 mean of seeds 1 and 2
+    (seed 0 left out): mean d +2.0 or more with a range excluding zero, both pairs positive. Replacement under R14's
+    third bullet.
+  - If it does not count, noise mixing closes.
+- **What the rule does** (seed-gap sd about 2.5 points per pair): the range condition binds, not +2.0, and needs a d
+  of about +4.5. With no effect, seed 1 counts about 3% of the time and seeds 1 and 2 together about 0.1%. Seed 1 is
+  independent of seed 0, so choosing the arm on seed 0 does not raise these rates. A true +3 passes seed 1 about 27%
+  of the time.
+- **Given up:** R14's dev-first judgement for this one variant; dev is a guard here, not the gate.
+- **Reopen if:** seed 1 is decided.
+
 ## Data
 
 ### D1. Raw audio is not stored (standing)
@@ -623,6 +646,9 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
   percentiles of training groups), fixed before any run. Noise is synthesised per window from a train donor's
   background through the project's spectrogram and envelope code; a mixed group loses its ultrasound channels as the
   trainer's 32 kHz cut does. The arm is xd_NZ0 under R14.
+- **xd_NZ0 under R14** (experiments/noise_mix): stopped at seed 0. Dev d +0.9 points (range -2.9 to +4.8) against the
+  +1.0 the gate needs. Fold-1 val species-balanced d +8.3 (+2.2 to +10.3), +8.6 without Poveda (+1.1 to +11.3);
+  pooled +2.4 (-0.6 to +5.8), recordist-balanced +1.9 (-5.5 to +9.5). Reopened through R18.
 - **Reopen if:** xd_NZ0 is decided under R14, or new recordists enlarge the stored-window pool.
 
 ### D10. iNaturalist capped at 200 files per species (9 Dec)

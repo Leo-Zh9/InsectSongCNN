@@ -10,6 +10,11 @@ ranges.
 
 ## 10 Dec
 
+- **Noise mixing, seed 0: stopped under R14, reopened under R18.** xd_NZ0 against xd_N1: dev +0.9 points (range
+  -2.9 to +4.8), under the +1.0 gate. Fold-1 val species-balanced 71.8 against 63.6, +8.3 (+2.2 to +10.3), +8.6
+  without Poveda; pooled +2.4 (-0.6 to +5.8). Seed 1 (xd_NZ1) decides under R18. D9, R18;
+  `experiments/noise_mix/scores_NZ0.json`.
+
 - **Sourcing recorded; open data is exhausted under D41.** 621 late training recordings in three caches of their
   own (xeno-canto 340, iNaturalist 94, GBIF 187), used by no network yet. Every host passes a D41 gate before any
   fetch, and every remaining host is blocked, so continuous sourcing stops. A duplicate filter runs before caching;
