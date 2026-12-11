@@ -69,7 +69,7 @@ over windows (`model/flagship.py`). Nothing was pretrained on audio.
 | Correlation after removing place, date and hour | 0.11 | **0.30** |
 
 The naming column is the current naming CNN (xd_N1); the temperature rows are the temperature CNN (v3_s0). Details
-of the first-to-current comparison: `notes/FLAGSHIP_V3_RESULTS.md`.
+of the first-to-current comparison: `notes/METHOD.md`.
 
 ### Temperature
 
@@ -210,7 +210,7 @@ less with a within-species slope of 0.6 or more (N5).
 - One split. The expanded recipe and its control have three seeds each; the temperature network has two, and the second moved the
   recordist-balanced error by 0.21 °C (3.26 vs 3.06).
 
-More detail: `notes/FLAGSHIP_V3_RESULTS.md`, `notes/THERMAL_TWINS_RESULTS.md`, `notes/SONG_FEATURES_REPORT.md`.
+More detail: `notes/METHOD.md`, `experiments/warming_twins/README.md`, `experiments/song_features/README.md`.
 Every research question with its status and evidence: `notes/RESEARCH_QUESTIONS.md`. Design decisions and their
 trade-offs: `notes/DECISIONS.md`. Every result in date order: `notes/PROGRESS.md`.
 
@@ -296,10 +296,10 @@ against the CNN's 3.00 °C on 43 recordists), but it reads place and hour, not t
 
 | Folder | What's in it |
 |---|---|
-| `data/` | Download, split and preprocessing scripts; recording lists, splits and checksums |
+| `data/` | Download, split and preprocessing scripts; recording lists, splits and checksums; provenance in [`data/README.md`](data/README.md) |
 | `model/` | Networks, training, scoring and analysis. `cnn.py`, `train.py` and `evaluate.py` are earlier versions |
-| `experiments/` | One folder per experiment: the plan fixed before it ran, logs and raw scores |
-| `notes/` | Results write-ups, research questions and the decision log |
+| `experiments/` | One folder per experiment: question, answer, logs and raw scores; index in [`experiments/README.md`](experiments/README.md) |
+| `notes/` | Method (`METHOD.md`), decision log, research questions and the dated progress log |
 | `tests/` | Tests that run on synthetic data |
 
 ## Reproduce

@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import defaultdict, Counter
 import numpy as np
 
-REPO = str(Path(__file__).resolve().parents[1])
+REPO = str(Path(__file__).resolve().parents[2])
 EXT = os.environ.get("CHIRP_EXTERNAL", REPO + "/external")
 sys.path.insert(0, REPO + "/data")
 import create_splits as cs  # name_key, JOINT, people

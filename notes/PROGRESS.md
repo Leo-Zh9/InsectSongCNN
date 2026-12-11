@@ -78,4 +78,4 @@ ranges.
   decision entry; `41b9ac9`, `experiments/eco_finetune/README.md`.
 - **Starting point: v3_s0.** Naming 54.7 top-1 (44.4 species-balanced); temperature 3.38 °C pooled, 3.06
   recordist-balanced, within-species slope 0.23. The first CNN, trained from scratch, named 19.5%. N2;
-  `notes/FLAGSHIP_V3_RESULTS.md`.
+  `notes/METHOD.md`.

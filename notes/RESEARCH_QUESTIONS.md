@@ -95,7 +95,7 @@ The training-method investigation is concluded (`experiments/train_method/README
 
 - **Status:** Preliminary
 - **Evidence:**
-  - Overfitting, not memorisation, is what is measured: v3_s0 train error 0.89 °C against 3.38 °C val; naming_s0 train top-1 99.7% against 65.5% val; v3_s0's val error rises through stage 2 (3.39 to 3.62 °C) while train error falls, then recovers to 3.38 in stage 3 (`notes/FLAGSHIP_V3_RESULTS.md`, `experiments/diagnostics/README.md`).
+  - Overfitting, not memorisation, is what is measured: v3_s0 train error 0.89 °C against 3.38 °C val; naming_s0 train top-1 99.7% against 65.5% val; v3_s0's val error rises through stage 2 (3.39 to 3.62 °C) while train error falls, then recovers to 3.38 in stage 3 (`notes/METHOD.md`, `experiments/diagnostics/README.md`).
   - Description from the training-method runs, one seed each: runs that hold a high learning rate or weight temperature less peak early and drift (T5 3.11 °C at pass 3 of the last stage, 3.40 at the end; T3 3.09 at pass 2, 3.48 at the end); T4 was best at pass 3 of 8 (3.24, then 3.37).
   - What the network stores is not measured.
 - **What would change the status:** Train and val curves from the per-pass saves across seeds; a test aimed at stored recordings (for example a held-out-recording probe) to say anything about memorisation
@@ -200,7 +200,7 @@ The training-method investigation is concluded (`experiments/train_method/README
 - **Status:** Untested
 - **Evidence:**
   - S4 (S1 plus dropout 0.2 and weight decay 0.05) was planned and not run.
-  - The only run with those settings was the joint network's control, which also changed the draws: pooled error +0.29 °C against v3 (range +0.08 to +0.51), worse (`notes/THERMAL_TWINS_RESULTS.md`).
+  - The only run with those settings was the joint network's control, which also changed the draws: pooled error +0.29 °C against v3 (range +0.08 to +0.51), worse (`experiments/warming_twins/README.md`).
   - That shows the bundle as configured cost the joint network accuracy; it does not isolate regularisation and says nothing about the species network.
 - **What would change the status:** S4 against S1 (deferred)
 
@@ -356,7 +356,7 @@ Current sampling:
   - Diversity-based sampling has not been run.
   - Draw arithmetic only (`experiments/diversity/README.md`, Q5.3): of the species-then-recordist versions, only the tempered one (species n^0.5, recordist m^0.5) adds recordist diversity inside a species without extreme repetition; it says nothing about accuracy.
   - Recordist-balanced sampling was left out of the training-method plan on mechanism only (PLAN.md).
-  - The one run with recordist draws also changed dropout and weight decay (+0.29 °C pooled, range +0.08 to +0.51, `notes/THERMAL_TWINS_RESULTS.md`), so it does not isolate draws.
+  - The one run with recordist draws also changed dropout and weight decay (+0.29 °C pooled, range +0.08 to +0.51, `experiments/warming_twins/README.md`), so it does not isolate draws.
 - **What would change the status:** A run changing only the draws to the tempered species-then-recordist version, against the current recipe
 
 
@@ -390,7 +390,7 @@ Diversity analysis (`experiments/diversity/README.md`, no training):
   - Effective recordists in the same model: +0.05 (range -0.34 to +0.67) weighted by recording, +0.76 (range -0.04 to +1.76) weighted by recordist.
   - The unstratified contrasts are about 46 points each and confounded with each other.
   - The analysis is observational and its resolution is set by val (a stratified cell holds 6 to 40 val recordists): a limit of this analysis, not of the data.
-  - Earlier description: v3_s0's val naming rises with train recordists per species, 26% with 1, 66% with 5 to 7 (`notes/v3_val_naming_by_species.csv`).
+  - Earlier description: v3_s0's val naming rises with train recordists per species, 26% with 1, 66% with 5 to 7 (`experiments/dataset_feasibility/v3_val_naming_by_species.csv`).
 - **What would change the status:** A training run varying one count with the other held fixed; the same analysis on a larger recordist-disjoint val
 
 ### Q5.2. How should a species with hundreds of recordings from two recordists be balanced be balanced against one with fewer recordings from many recordists?
@@ -518,7 +518,7 @@ Per-species results (`experiments/per_species/`):
 
 - **Status:** Preliminary
 - **Evidence:**
-  - v3_s0: 26% top-1 for species with 1 train recordist, 66% with 5 to 7 (`notes/v3_val_naming_by_species.csv`).
+  - v3_s0: 26% top-1 for species with 1 train recordist, 66% with 5 to 7 (`experiments/dataset_feasibility/v3_val_naming_by_species.csv`).
   - Description, one network.
   - By effective recordists (`experiments/diversity/README.md`): top minus bottom tertile +45.8 points recordist-balanced top-1 for species_s0 (range +20.8 to +69.2; without Poveda +47.2; naming_s0 +26.7, range +3.8 to +50.5), a finding by that analysis's rule but confounded with recording count; at fixed recordings the contrast is +13.4 (range -1.4 to +31.9) (Q5.1).
   - Two networks, one val population.
@@ -544,14 +544,14 @@ Per-species results (`experiments/per_species/`):
 
 - **Status:** Preliminary
 - **Evidence:**
-  - Train-only cross-validation with 25 hand-made song measures: 18 of 87 species gain over 0.5 °C over their species average, mostly crickets and a few katydids; grasshoppers gain nothing from those measures (`notes/SONG_FEATURES_REPORT.md`). v3_s0's within-species slope on val: crickets 0.40, grasshoppers -0.06 (`notes/THERMAL_TWINS_RESULTS.md`).
+  - Train-only cross-validation with 25 hand-made song measures: 18 of 87 species gain over 0.5 °C over their species average, mostly crickets and a few katydids; grasshoppers gain nothing from those measures (`experiments/song_features/README.md`). v3_s0's within-species slope on val: crickets 0.40, grasshoppers -0.06 (`experiments/warming_twins/README.md`).
 - **What would change the status:** Per-species temperature results on val from two seeds (per-species analysis), then a support rule fixed before the locked test
 
 ### Q6.7. What minimum amount of data is necessary before a species can be reliably supported?
 
 - **Status:** Open
 - **Evidence:**
-  - Description only: in train cross-validation the gain over the species average does not grow steadily with recordings (`notes/SONG_FEATURES_REPORT.md`).
+  - Description only: in train cross-validation the gain over the species average does not grow steadily with recordings (`experiments/song_features/README.md`).
 - **What would change the status:** The per-species analysis; a support rule tested on held-out data
 
 ### Q6.8. Would a different backbone, in particular an audio-pretrained one, generalise better than the ImageNet ResNet-18?
@@ -648,9 +648,9 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
 - **Status:** Inconclusive
 - **Evidence:**
   - Slope 0.23 means predictions are pulled to species means.
-  - Warming twins taught a response to sped-up copies (0.73) but no real-recording gain: slope +0.001 (range -0.07 to +0.05) (`notes/THERMAL_TWINS_RESULTS.md`).
+  - Warming twins taught a response to sped-up copies (0.73) but no real-recording gain: slope +0.001 (range -0.07 to +0.05) (`experiments/warming_twins/README.md`).
   - No training-method variant moved the slope beyond its range (T4 +0.04, range -0.03 to +0.11; T3 +0.00, range -0.05 to +0.03; T0 0.19).
-  - Species templates were tried only as hand-feature models (`notes/SONG_FEATURES_REPORT.md`), not in a network.
+  - Species templates were tried only as hand-feature models (`experiments/song_features/README.md`), not in a network.
   - Description (`experiments/temp_labels/README.md`): species whose train temperatures are already spread evenly do not get a steeper slope (even minus uneven tertile -0.10, range -0.44 to +0.31, sign flips without Poveda), and in the bins a balanced draw would weight up v3_s0 still leaves about 60% of the distance to the species' train median uncovered.
 - **What would change the status:** A method that raises the within-species slope on real recordings with a range excluding zero
 
@@ -671,7 +671,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
 - **Evidence:**
   - Not tested on the network.
   - Label tiers from the remark text (`experiments/temp_labels/README.md`), fold-1 train: no caveat stated 6,232; unusual condition with the label still describing the air around the insect 916 (742 carry one recordist's file-name tag, taken to mean a captured animal); label does not describe what the insect experienced 396 (382 heated by a lamp or bulb, 5 cooled, 9 held in stated sun); not a measurement 50 (44 marked temperature unknown).
-  - This corrects the earlier counts of 402 lamp, 81 cage and 44 unknown (`notes/SONG_FEATURES_REPORT.md`): none overlap, 23 of the 402 say the lamp was absent or remote, and 7 caged recordings are in val.
+  - This corrects the earlier counts of 402 lamp, 81 cage and 44 unknown (`experiments/song_features/README.md`): none overlap, 23 of the 402 say the lamp was absent or remote, and 7 caged recordings are in val.
   - Label comparisons inside one recordist, over species: the labels marked unknown hold only 15, 20 or 25 and sit 2.89 °C below that recordist's other labels (range over 11 species -5.90 to -0.41); cage words show no shift (+0.31, range -2.12 to +2.19); bulb labels +1.12 (range -0.14 to +2.48), and neither the labels nor a pulse-rate check can show whether bulb labels are shifted against the temperature the song reflects.
   - Val side: no contrast by label signal (multiple of 5, whole degree, one value per session, stated sun, tier) reaches a finding, and val holds 9 flagged recordings, none lamp-heated or marked unknown, so no val comparison can say what excluding or down-weighting a tier does.
   - Cost of exclusion: dropping the 50 takes at most 4 recordings from any species; dropping the 396 falls mostly on three grasshoppers (Chorthippus mollis 169 to 51, C. brunneus 96 to 38, C. biguttulus 221 to 117).
@@ -685,7 +685,7 @@ Temperature labels and balance (`experiments/temp_labels/README.md`, description
 - **Status:** Preliminary
 - **Evidence:**
   - None shown under 2 °C by any method tried.
-  - Closest: crickets from one careful recordist, 3.04 °C (median 2.3) from a measured pulse rate with the species known, train cross-validation (`notes/SONG_FEATURES_REPORT.md`).
+  - Closest: crickets from one careful recordist, 3.04 °C (median 2.3) from a measured pulse rate with the species known, train cross-validation (`experiments/song_features/README.md`).
   - That is what those measures reached, not what the song holds.
 - **What would change the status:** Per-species temperature results on val from two seeds
 

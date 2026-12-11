@@ -93,7 +93,7 @@ Without the largest validation recordist (351 recordings left): 3.22 °C, a tie 
 
 ## What followed
 
-Synthetic warming and cooling was run and gave no gain on real recordings (`THERMAL_TWINS_RESULTS.md`). Species
+Synthetic warming and cooling was run and gave no gain on real recordings (`experiments/warming_twins/README.md`). Species
 templates were not run. A bigger network, gradient balancing and an audio-pretrained backbone were not run as
 training runs; a frozen-feature probe of an AudioSet backbone is in `experiments/pretrained_probe/`.
 

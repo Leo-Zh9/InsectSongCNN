@@ -9,7 +9,7 @@ better temperature labels that the project's own data lacks. Only metadata was d
 No audio, no training. The project's test temperatures were not read; only recording ids, recordist names, species and
 dates of the project's records were compared.
 
-Files: `notes/dataset_feasibility.py` (the counting script; it loads the downloaded metadata from the folder in
+Files: `experiments/dataset_feasibility/dataset_feasibility.py` (the counting script; it loads the downloaded metadata from the folder in
 CHIRP_EXTERNAL, default `external/`).
 
 ## Decision rules (fixed before looking)
@@ -74,7 +74,7 @@ beetle wingbeats.
 ## What this means
 
 - ECOSoundSet is the first source of temperature labels from people outside the project's five big recordists. That is
-  the gap `SONG_FEATURES_REPORT.md` found.
+  the gap `experiments/song_features/README.md` found.
 - It is a small top-up, not a fix: 10 species clear the bar with 3 or 4 new people and 9 to 53 recordings each. Two
   people supply most labels, so their labelling habits will matter as much as fold-1's two largest recordists' do.
 - Its best use may be as an independent check rather than bulk training: score the existing v3 thermometer on

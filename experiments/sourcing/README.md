@@ -148,7 +148,7 @@ Notes:
 | Rank | Source | Labelled recordings | How measured | Class species | Format, licence | Blocker |
 |---|---|---|---|---|---|---|
 | 1 | BioAcoustica | 1,163 usable (213 species) | thermometer at start and end of the recording; cage or free insect noted; whole degrees | 688 on 93 train species; 15 species with 10+ over 8 C | wav 44.1 kHz from tape, CC BY | none |
-| 2 | ECOSoundSet | already downloaded | air and substrate | see `notes/DATASET_FEASIBILITY.md` | wav, CC BY-NC | none |
+| 2 | ECOSoundSet | already downloaded | air and substrate | see `experiments/dataset_feasibility/README.md` | wav, CC BY-NC | none |
 | 3 | Borror Lab | 1,441 (92 species) | per recording, 60% captive; two 1950s research series | 19 species with 10+ over 8 C, mostly Oecanthus; 1 of the 19 is a train species | mp3, rights unclear | host, rights, units |
 | 4 | Field cricket set | 138 | to 0.1 C, 48 marked males | none | wav, CC BY | none |
 | 5 | ANSP Otte | 37 usable of 2,034 | spoken on tape | none | mp3 clips, CC BY-NC | clip length |

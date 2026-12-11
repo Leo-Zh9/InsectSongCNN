@@ -7,7 +7,7 @@ Short answer: yes for naming, not for temperature. On the new ECO-test recordist
 clearly more recordings correctly than the matched control, and naming on the existing validation set is not worse.
 Temperature error did not change.
 
-Background and reasons: `notes/DATASET_FEASIBILITY.md` (why ECOSoundSet), `notes/v3_val_naming_by_species.csv`
+Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoundSet), `experiments/dataset_feasibility/v3_val_naming_by_species.csv`
 (naming accuracy rises with the number of recordists per species: 26% with 1, 66% with 5-7).
 
 ## Design (fixed before any scoring)
