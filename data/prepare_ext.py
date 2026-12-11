@@ -6,39 +6,22 @@
     uv run --offline python -I data/prepare_ext.py report bioacoustica    # counts of both steps
     uv run --offline python -I data/prepare_ext.py windows bioacoustica --out DIR --n 30   # first song windows as PNG
 
-`records` reads data/.cache/<source>/listing.csv (what was listed) and state.jsonl (what was downloaded and
-what ffprobe said about it) and writes data/.cache/expand/<source>/records.csv in the columns
-data/prepare_data.py reads, one row per downloaded file that could be used. A file is left out, and counted
-under the first rule it fails, when:
+`records` reads data/.cache/<source>/listing.csv and state.jsonl and writes data/.cache/expand/<source>/records.csv
+(prepare_data.py's columns), one row per usable downloaded file. A file is left out, counted under the first rule it
+fails, when it is not on disk at the downloaded size; its species is not a fold-1 train species (notes/DECISIONS.md
+D7); its licence is outside D5 (fetch_common.ALLOWED_LICENCES); its native rate is under 44.1 kHz or it lasts under
+4.9 s (D15); or its ffprobe container and codec (or a missing rate or duration) are not on the allow-list. No name,
+held-recordist, copy or cap rule applies. audio_format holds the ffprobe container name, so mp3 and m4a are not
+skipped (D6); audio_url is the local path. Round k of the rows holds each species' k-th file (ids sorted).
 
-  - its file is not on disk at the downloaded size;
-  - its species is not one of fold-1 train's species (DECISIONS D7);
-  - its licence is not CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA (D5);
-  - its native rate is under 44.1 kHz, or it lasts under 4.9 s (D15);
-  - its container and codec, as ffprobe named them at download, are not on the allow-list below (a file
-    with no rate or duration from ffprobe counts here too). The list also keeps out anything that is not
-    plain audio (a playlist, a video-only file).
-
-No rule about names, held recordists, copies or caps is applied here: a file that is prepared is not thereby
-selected. `audio_format` holds the ffprobe container name, so mp3 and m4a files are not skipped (D6);
-`audio_url` is the local path. Rows are ordered in rounds over the species (round k holds the k-th file of
-each species, ids sorted), so a run that stops early has covered every species to the same depth.
-
-`prepare` runs data/prepare_data.py as it is on that records file, with every output under
-data/.cache/expand/<source>/. Rerunning `records` and then `prepare` picks up files that arrived since; a
-recording that is already in clips.csv is not redone. The run ends itself when free disk space falls under
---stop-free-gb; rerunning resumes.
-
-`respan` prepares each recording from the 60 s span that data/speech_flag.py chose for it (spans.csv in the
-source's folder) instead of its first 60 s. A recording whose span starts at 0 is read from its own file.
-Any other is first cut by ffmpeg, from the span's start and SPAN_S + CUT_MARGIN_S seconds long, into a wav
-under <source>/cuts/ at the native rate, channel count and (for PCM) sample format, and prepare_data.py reads
-the cut under the recording's own id; the cuts are made and deleted a batch at a time. The rows prepare read
-are kept in prepare_records.csv (audio_url is the cut's path and duration_s its length for a cut recording).
-In clips.csv, start_s then counts from the span's start.
-
-Downloaded files are untrusted: this script reads their names and sizes only, and the audio is opened by
-ffmpeg alone (in prepare_data.py). Run it with python -I.
+`prepare` runs data/prepare_data.py as it is on that file, outputs under data/.cache/expand/<source>/; rerunning
+`records` then `prepare` picks up new files, not redoing a recording in clips.csv; the run ends when free disk space
+falls under --stop-free-gb; rerunning resumes. `respan` prepares each recording from the 60 s span
+data/speech_flag.py chose (spans.csv) instead of its first 60 s: a span starting at 0 is read from the file, any
+other is cut by ffmpeg from the span's start, SPAN_S + CUT_MARGIN_S seconds long, into a wav under <source>/cuts/ (a
+batch at a time) that prepare_data.py reads under the recording's own id. prepare_records.csv keeps the rows prepare
+read; clips.csv's start_s counts from the span. Downloaded files are untrusted: only names and sizes are read here;
+ffmpeg alone opens the audio. Run with python -I.
 """
 import argparse
 import csv

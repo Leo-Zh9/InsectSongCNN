@@ -1,13 +1,12 @@
-"""Paired comparison of flagship runs on fold-1 val (the thermal experiment: v3, its matched control, warming
-twins), each read once from last.pt.
+"""Paired comparison of flagship runs on fold-1 val, each run read once from last.pt.
 
     uv run --offline python -m model.compare_runs v3=data/.cache/flagship/v3_s0 \
         ctrl=data/.cache/flagship/ctrl_s0 warm=data/.cache/flagship/warm_s0 --device mps
 
-Same population, references, metrics and recordist bootstrap as model.score_flagship (one set of draws for all
-columns, so deltas are paired). Per run: the full network (column NAME) and with the true species fed in
-(NAME_true); naming for each run. Pairs: each run against the next one given, the first against the last, and
-B2 against each run. Extra views:
+Written for the thermal experiment: v3, its matched control, warming twins. Same population, references, metrics
+and recordist bootstrap as model.score_flagship (one set of draws for all columns, so deltas are paired). Per run:
+the full network (column NAME) and with the true species fed in (NAME_true); naming for each run. Pairs: each run
+against the next one given, the first against the last, and B2 against each run. Extra views:
 - per family (families with at least 30 val recordings): temperature metrics per run;
 - twin transfer: for every val recording's first group, a warm and a cool twin 3 °C apart (family coefficient
   from model.thermal, capped as in training) scored with the true species; the mean of

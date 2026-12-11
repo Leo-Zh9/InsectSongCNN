@@ -1,38 +1,27 @@
-"""Temperature labels, within-species temperature balance and the T4 true-species read: description of
-development data (fold-1 train and val). Nothing here selects a network, pass, threshold or setting, trains
-anything or reads a locked test label.
+"""Temperature labels, within-species temperature balance and the T4 true-species read on fold-1 train and val.
+Description of development data: nothing here selects a network, pass, threshold or setting, trains anything or
+reads a locked test label.
 
     uv run --offline python -m model.temp_labels predict     # CPU inference: tm_T0 and tm_T4, T and T with true species
     uv run --offline python -m model.temp_labels read        # every table; writes experiments/temp_labels/
 
-Part 1, labels. The label is xeno-canto's recordist-typed air temperature. Remark rules (regular expressions
-below) sort every recording into a tier, highest letter wins:
-  D  not a measurement: "temperature unknown", an estimate ("temp. wsch.", "approximately 22 degrees"), a bound
-     or drifting value (">25°C", "T=20 dropping to 15C"), a weather-report line ("Weather: 14° C, wind ...").
-  C  the label does not describe what the insect experienced: a heat source on the animal (bulb or lamp for heat,
-     "na opwarmen"), cooling ("ijsblok"), or a held animal in stated sun.
-  B  unusual condition, the label still describes the air around the insect: held in a cage, box or room, a
-     lamp set-up with the lamp stated absent or remote, a "capt" tag in the recordist's file name, reared from
-     nymphs.
-  A  no caveat stated (the method is not stated either; A is "nothing said", not "verified").
-The three earlier counts (lamp 402, caged 81, "Temperature unknown" 44; experiments/song_features/README.md) are
-reproduced by LEGACY. Other signals: rounding class, one value over a session, same place and hour pairs
-(model/song_features.py's rule), values far from other recordists' labels of the same month, latitude band and
-day part, one value over a recordist's whole output. Evidence: v3_s0's and T0's val error by val-side class;
-for train-side tiers the leave-own-recordist-out species-mean residual; the cost of each exclusion rule per
-species.
+Part 1, labels: xeno-canto's recordist-typed air temperature. Remark rules (regular expressions below) sort every
+recording into a tier, highest letter wins: D not a measurement; C the label does not describe what the insect
+experienced; B unusual condition, the label still describes the air around the insect; A no caveat stated. LEGACY
+reproduces the three earlier counts. Other signals: rounding class, one value over a session, same place and hour
+pairs (model/song_features.py's rule), values far from other recordists' labels of the same month, latitude band
+and day part, one value over a recordist's whole output. Evidence: v3_s0's and T0's val error by val-side class;
+for train-side tiers the leave-own-recordist-out species-mean residual; each exclusion rule's cost per species.
 
 Part 2, sampling. Per species: the fold-1 train temperature histogram in 2 °C bins, and what a within-species
-temperature-balanced draw would do (the species' share of draws unchanged; a bin with probability proportional
-to (its recordings) ** power, power 0 = balanced, 0.5 = tempered, 1 = today's recording-uniform draw; a
-recording uniformly inside its bin).
+temperature-balanced draw would do (species' share of draws unchanged; a bin with probability proportional to
+(its recordings) ** power, 0 balanced, 0.5 tempered, 1 today's recording-uniform draw; a recording uniform in it).
+Part 3, T4: per-recording temperature of tm_T0, tm_T4 (from predict) and v3_s0 with the true species fed in;
+where T4 with the true species beats T0 with it, and temperature error by naming confidence.
 
-Part 3, T4. Per-recording temperature of tm_T0, tm_T4 (from predict) and v3_s0 with the true species fed in:
-where T4 with the true species beats T0 with the true species, and temperature error by naming confidence.
-
-Rules shared with model/per_species_temp.py: recordist = person with every Poveda name as one; ranges from
-N_BOOT recordist draws, paired; every read with and without Poveda. A finding needs a range excluding zero,
-the same sign without Poveda and the same sign in a second network or seed; anything else is description.
+Rules shared with model/per_species_temp.py: recordist = person with every Poveda name as one; ranges from N_BOOT
+recordist draws, paired; every read with and without Poveda. A finding needs a range excluding zero, the same
+sign without Poveda and the same sign in a second network or seed; anything else is description.
 """
 import argparse
 import csv

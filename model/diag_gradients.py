@@ -5,26 +5,23 @@
 Rules and reasons: experiments/diagnostics/README.md (item 2). Estimated runtime on MPS: about 12 minutes for the
 two checkpoints (64 batches each, three gradients per batch), plus about 2 GB of CPU memory for the block means.
 
-Checkpoints (--runs NAME=FOLDER, read under the same rules): v3_s0 and frozen_s0, their "model" weights (the
-weights gradients were taken at in training), in train mode as in training (batch BatchNorm statistics, dropout
-on, the training augmentation). Batches: BATCHES fold-1 train batches from flagship.GroupBatches,
-recording-uniform draws (v3's stage 2-3 mode), 8 groups, key (SEED, stage 3, pass 0), the same for every
-checkpoint. Only fold-1 train recordings are read. Three gradients per batch from one forward pass
-(torch.autograd.grad with retain_graph), terms as train_flagship.stage_loss (stage 3):
+Checkpoints (--runs NAME=FOLDER, read under the same rules): v3_s0 and frozen_s0, their "model" weights, in train
+mode as in training (batch BatchNorm statistics, dropout on, the training augmentation). Batches: BATCHES fold-1
+train batches from flagship.GroupBatches, recording-uniform draws (v3's stage 2-3 mode), 8 groups, key (SEED,
+stage 3, pass 0), the same for every checkpoint; only fold-1 train recordings are read. Three gradients per batch
+from one forward pass (torch.autograd.grad with retain_graph), terms as train_flagship.stage_loss (stage 3):
   s = label-smoothed CE (weight CE_W[3]); t = true-species L1 + 0.5 adj (stage 2's temperature part, weight 1);
   p = posterior temperature L1 (stage 3's path through clf into h, weight 1). The penalty has no trunk gradient.
 Components: the depth chain (CHAIN) and rhythm; the ultrasound branch and the heads are left out.
-
 Ranges: the batches form BLOCKS blocks; per component the 3 x BLOCKS block-mean gradients give a Gram matrix,
-from which every number below follows, with a leave-one-block-out jackknife range (t with BLOCKS - 1 degrees of
-freedom: 2.36 for 95%, 4.03 for 99.5% at 8 blocks):
+from which every number below follows, with a leave-one-block-out jackknife range (t, BLOCKS - 1 df):
 - signal per gradient: the unbiased squared norm of its mean (mean of the off-diagonal block inner products);
 - cosine of the mean s and t gradients (95% and 99.5% ranges), and of s and p (description);
 - norms of the mean gradients, the weighted ratio w_t|t| / w_s|s|, stationarity
   R = |w_s s + w_t t + w_p p| / (w_s|s| + w_t|t| + w_p|p|) (description only);
 - per-batch conflict share (cosine of s and t below 0), description only.
-The reading rules are applied in code (read_component, read_chain, combine) and written with the numbers.
---rederive FILE re-applies the rules to a saved JSON on CPU in seconds (no network, no batches).
+Reading rules: read_component, read_chain, combine, written with the numbers; --rederive FILE re-applies them
+to a saved JSON on CPU in seconds (no network, no batches).
 """
 import argparse
 import hashlib

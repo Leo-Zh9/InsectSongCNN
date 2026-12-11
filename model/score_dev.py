@@ -6,30 +6,22 @@
     uv run --offline python -m model.score_dev --preds experiments/expand_data/dev_scores.npz \\
         --prior species_s0 --pair species_s0,n1 --out experiments/expand_data/dev_scores_again.json
 
-The dev part is the held part of the extra cache named inat (model.finetune_eco has the cache contract): the
-recordings whose records.csv part is dev. Each run is loaded from its weights by score_split.load_net (EMA
-weights, BatchNorm recomputed on the run's own train mix) and reads every dev recording once: all song windows
-in groups of 4, mean logits, v3's standardisation. Each run must have finished: its last.pt must be the last
-pass of the last stage its settings give (check_finished). A run that trained on the inat cache must have
-trained on this very build of it, and no run's train list may hold a dev recording. The per-recording logits (without any
-prior) go to the .npz beside --out; --preds recomputes every number from such a file without loading a network.
+The dev part: the recordings of the extra cache named inat whose records.csv part is dev (model.finetune_eco has
+the cache contract). Each run loads by score_split.load_net (EMA weights, BatchNorm recomputed on its own train
+mix), must have finished (check_finished), must have trained on this very build of the inat cache if it used
+it, and holds no dev recording in its train list. It reads every dev recording once: all song windows in groups
+of 4, mean logits, v3's standardisation. Per-recording logits (no prior) go to the .npz beside --out; --preds
+recomputes every number from such a file without loading a network.
 
-A recording is correct under a prior when the true species is the argmax of logits + log prior (the first
-index on an exact tie, as train_flagship.correct); logits that are not finite stop the read. Every read is made under each run's own prior ("own") and, per --prior NAME, with run NAME's prior applied to every
-run ("prior_of_NAME"), so two networks can be compared with the class counts of one of them.
-Measures, on all dev recordings, on the lossless files alone and on the lossy files alone:
-- recordist_top1: the mean over observer units of each unit's share of correct recordings;
-- species_top1: the mean over species of each species' share correct, over the species with MIN_RECORDINGS or
-  more recordings from MIN_OBSERVERS or more units in that subset (the list is fixed before any draw);
-- top1: the pooled share correct.
-Ranges: a recordist bootstrap, --boot draws of the observer units with replacement, the same draws for every
-run, prior and subset, so each difference is paired. --pair A,B reports B - A; with two or more pairs, also the
-mean of the pairs' differences. lossy_minus_lossless is a pair's difference on the lossy files minus its
-difference on the lossless files.
+Correct: the true species is the argmax of logits + log prior (first index on an exact tie); non-finite logits stop
+the read. Priors: each run's own ("own") and, per --prior NAME, run NAME's prior on every run ("prior_of_NAME").
+Measures on all dev, the lossless files and the lossy files: recordist_top1 (mean over observer units), species_top1
+(mean over species with MIN_RECORDINGS or more recordings from MIN_OBSERVERS or more units), top1 (pooled). Ranges:
+--boot recordist-bootstrap draws shared by every run, prior and subset (paired). --pair A,B reports B - A, and the
+mean over two or more pairs; lossy_minus_lossless is the lossy difference minus the lossless one.
 
-This module reads the iNaturalist dev part and nothing else: it calls baselines.check_lock, its view holds v3's
-cache (for the standardisation) and the inat cache only, a cache whose records carry an eco_part column is
-refused, and predict_dev refuses any recording that is not an inat dev recording.
+Reads the iNaturalist dev part and nothing else: baselines.check_lock; a view holding v3's cache and the inat
+cache only; a cache whose records carry an eco_part column is refused; predict_dev refuses non-dev recordings.
 """
 import argparse
 import hashlib

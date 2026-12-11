@@ -3,33 +3,24 @@
     uv run --offline python -m model.select_pass data/.cache/flagship/T0 [--splits 200] [--out sel.json] \
         [--half-from data/.cache/flagship/T5]
 
-Reads run.json, history.jsonl and every pass's val predictions, checking each file against the sha256 recorded
-in history.jsonl. Labels are the ones the trainer wrote beside its predictions, from the records it trained
-with, for the cache's val recordings only (the cache refuses a test part; no test row is ever read).
+Reads run.json, history.jsonl, every pass's val predictions (each checked against its sha256 in history.jsonl)
+and the trainer's labels beside them, for val recordings only (the cache refuses a test part; no test row is read).
 
-Primary measure, from the run's task: temperature (task both or temperature) = recordist-balanced error, lower
-is better; naming = recordist-balanced top-1, higher is better (species-balanced reported alongside). A
-recordist is a person, with every name holding "Poveda" counted as one (val's largest recordist).
-Top-1 is the argmax of the mean logits plus the log prior, as the scorer ranks.
+Primary measure, from the run's task: temperature (task both or temperature) = recordist-balanced error, lower is
+better; naming = recordist-balanced top-1, higher is better (species-balanced alongside). A recordist is a person,
+every name holding "Poveda" counted as one. Top-1 is the argmax of the mean logits plus the log prior.
 
-Frozen rule (train_method_plan.md, amendment B): trailing mean over SMOOTH_N passes that never reaches back
-across a stage boundary or a learning-rate restart (it shrinks to the passes inside the current stage);
-- retrospective selection: the pass with the best smoothed value over the whole run, any stage;
-- live stopping, simulated: armed in the final stage only for a multi-stage schedule (patience counted from
-  that stage's start), from the end of warmup (pass 0's end) for the single schedule; it stops when the
-  smoothed value has not improved by MIN_DELTA for PATIENCE passes, and restores the best smoothed pass seen
-  while armed. Without a stop it restores the same at the run's end.
-Cross-fit: SPLITS random halvings of val's recordists. A rule chooses a pass on one half's curve and is scored
-(unsmoothed) on the other half, then the halves swap. Rules: final pass, retrospective, live. Reported: the
-mean score per rule, the mean gain over the final pass (positive = better), the share of choices with a gain,
-and live stopping's cost against retrospective selection (positive = live is worse); the same cost on full val
-in "live".
-
-Fixed halves (for T5, whose --lr-plateau scheduler watched half A only): half A is the recordist list in run.json
-(settings half_a; --half-from takes it from another run, so T0 and T1 are read on T5's own halves), half B its
-complement among val's recordists. On each half: every measure at the final pass, and at the retrospective and
-live passes chosen on the full val and on the other half (so a half-B read never sees half B in selection).
-
+Frozen rule (experiments/train_method/PLAN.md, amendment B): a trailing mean over SMOOTH_N passes inside the current
+stage (never across a stage boundary or a learning-rate restart). Retrospective selection: the best smoothed pass of
+the run. Live stopping, simulated: armed in the final stage of a multi-stage schedule, or from the end of warmup for
+the single schedule; it stops after PATIENCE passes without a MIN_DELTA improvement and restores the best smoothed pass
+seen while armed (the same at the run's end without a stop).
+Cross-fit: SPLITS random halvings of val's recordists; a rule (final pass, retrospective, live) chooses on one
+half's curve and is scored unsmoothed on the other, then the halves swap. Reported: mean score per rule, mean gain
+over the final pass (positive = better), share of choices with a gain, live stopping's cost against retrospective
+(positive = live is worse; also on full val, in "live").
+Fixed halves: half A is run.json's settings half_a (--half-from takes it from another run), half B its complement;
+on each half, every measure at the final pass and at the passes chosen on full val and on the other half.
 Writes JSON to stdout, or to --out.
 """
 import argparse

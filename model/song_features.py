@@ -2,12 +2,11 @@
 
     uv run --offline python -m model.song_features            # features (cached) + evaluation + label audit
 
-Val is never read: every number here comes from recordist-disjoint cross-validation inside fold-1 train, so no
-choice is made on val. The test set is not in the v3 cache.
+Val is never read: all numbers come from recordist-disjoint folds inside fold-1 train. The v3 cache holds no test set.
 
 Measurements per stored 5 s window (up to 8 windows per recording, the v3 cache), then the median per recording:
-- rhythm: pulse rate (autocorrelation peak inside the species' own band, as B2), chirp rate (0.4 to 8 Hz), and
-  the strongest repetition rate and its strength in four bands (0.4-2, 2-10, 10-50, 50-250 Hz);
+- rhythm: pulse rate (autocorrelation peak inside the species' own band, as B2), chirp rate (0.4 to 8 Hz), the
+  strongest repetition rate and its strength in four bands (0.4-2, 2-10, 10-50, 50-250 Hz);
 - timing, from sound events cut at halfway (in dB) between the envelope's p10 and p99, on the envelope channel
   with the most contrast: pulse duration, pulse period, chirp duration, pause between chirps, pulses per chirp,
   duty (share of time sounding), singing share (chirp / (chirp + pause));
@@ -15,16 +14,14 @@ Measurements per stored 5 s window (up to 8 windows per recording, the v3 cache)
 - spectrum, from the loudest quarter of frames: carrier (interpolated peak, 1 to 22 kHz), centroid, bandwidth
   (width at -10 dB around the peak), second harmonic level;
 - amplitude: where in a pulse its peak falls (rise share), level change from a chirp's first to last pulse.
-
-Models, all given the true species, all fitted only on the training folds (5 recordist-disjoint folds; persons
-and leak groups kept whole; settings picked by 3 inner folds of the training part):
+Models, given the true species and fitted only on the training folds (5 recordist-disjoint folds, persons and leak
+groups whole; settings by 3 inner folds):
 - M0 species mean (genus, family, overall when the species is unseen);
 - M1 B2-style: species mean + per-family slope on the species-demeaned log pulse rate;
 - M2 ridge on every species-demeaned feature, family-specific coefficients for families with 100+ recordings;
 - M3 nearest neighbours inside the species, distance weighted by the ridge's coefficient sizes;
-- M4 reference template: each species' template is its mean song; a family-shared shift per °C for every feature
-  (forward model x = template + b T), inverted with the species' temperature spread as the prior;
-- M5 as M4 with species-specific shifts per °C, shrunk toward the family's.
+- M4 reference template (the species' mean song) plus a family-shared shift per °C per feature (x = template + b T),
+  inverted with the species' temperature spread as prior; M5 as M4, species-specific shifts shrunk to the family's.
 """
 import argparse
 import csv

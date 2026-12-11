@@ -1,15 +1,11 @@
-"""The attribution list of the caches of the second sourcing round (data/fetch_more.py): xc/v4_late (the late rows only), inat_late/v4 and
-gbif/v4 under data/.cache/expand/.
+"""The attribution list of the second sourcing round's caches xc/v4_late (late rows only), inat_late/v4 and gbif/v4.
 
     uv run --offline python -I data/make_attribution_more.py [--out FILE]
 
-The same rules and columns as data/make_attribution.py (DECISIONS D5, P2), which it imports: one row per recording
-in a cache, sorted by source and recording id; a licence outside D5 or a credit in the form of an account key stops
-the run; a field the source does not give stays empty. The GBIF credit is the file's rights holder as the dataset
-publishes it, else its creator, and the url is the GBIF occurrence page.
-
-The default output is git-ignored (data/.cache/expand2/attribution_v4.csv) because the credits are people's names;
-copy it beside experiments/expand_data/attribution.csv when the caches are published.
+The caches come from data/fetch_more.py. Rules and columns are those of data/make_attribution.py (notes/DECISIONS.md
+D5, P2), which it imports. The GBIF credit is the file's published rights holder, else its creator, and the url is
+the GBIF occurrence page. The default output is git-ignored because the credits are people's names; copy it beside
+experiments/expand_data/attribution.csv when the caches are published.
 """
 import argparse
 import re

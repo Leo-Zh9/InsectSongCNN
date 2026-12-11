@@ -7,24 +7,20 @@ Pool (the usable pool of data/source_survey.py `pool`, rebuilt here and compared
 experiments/sourcing/pool_addable_ids.csv): rows of data/records.csv that are in no part of
 data/splits/exp1_fold1.csv, name a fold-1 train species, are not time-expanded, altered or excluded by
 an override, last 6 s or more, are wav, are not by a fold-1 val or test recordist, and share no leak
-group with a val or test recording. Added here: the licence allows derived works (DECISIONS D5), and
+group with a val or test recording. Added here: the licence allows derived works (notes/DECISIONS.md D5), and
 the recordist is not an ECO-test recordist.
 
 Rule: a pool recording is taken when (1) its recordist has no fold-1 train recording of its species,
 or (2) its species has fewer than 50 fold-1 train recordings.
 
-Recordists are compared as people: create_splits.people merges spelling variants and joint credits,
-and every credit holding "Poveda" is one recordist, as in model/train_flagship.py.
+Recordists are compared as people: create_splits.people merges spelling variants and joint credits, and
+every credit holding "Poveda" is one recordist, as in model/train_flagship.py. Of a val or test row only the id,
+recordist, date, place and remarks stay in memory; its species and temperature are dropped when the file is read.
 
-Of a val or test row only the id, recordist, date, place and remarks are kept in memory (what the
-exclusions need); its species and temperature are dropped when the file is read.
-
-Writes data/.cache/expand/xc/records.csv (the columns of data/records.csv, with eligible set to True
-so data/prepare_data.py takes the rows) and experiments/expand_data/xc_subset.csv (one row per
-recording: id, species, recordist key, licence, clause).
-
-`prepare` runs data/prepare_data.py as it is on that records file, with every output under
-data/.cache/expand/xc/. Rerunning it resumes. Requests carry a generic client name.
+Writes data/.cache/expand/xc/records.csv (the columns of data/records.csv, with eligible set to True so
+data/prepare_data.py takes the rows) and experiments/expand_data/xc_subset.csv (one row per recording: id,
+species, recordist key, licence, clause). `prepare` runs data/prepare_data.py as it is on that records file,
+with every output under data/.cache/expand/xc/. Rerunning it resumes. Requests carry a generic client name.
 """
 import csv
 import io
@@ -52,7 +48,7 @@ POVEDA = "Poveda"            # model/train_flagship.py `recordist`
 MIN_DURATION_S = 6           # data/source_survey.py
 SKIP_FORMAT = "audio/mpeg"   # data/prepare_data.py SKIP_FORMATS
 FEW_TRAIN = 50               # clause 2: species with fewer fold-1 train recordings than this
-LICENCES = ("cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa")   # DECISIONS D5
+LICENCES = ("cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa")
 HELD = ("val", "test")
 HELD_KEEP = ("recording_id", "recordist", "date", "year", "month", "lat", "lon", "remarks")
 NEW_RECORDIST, FEW, BOTH = "new_recordist", "under_50", "both"

@@ -1,39 +1,27 @@
-"""The noise probe at scoring of notes/DECISIONS.md D9: does added noise make loud dev recordings
-read like faint ones?
+"""Noise probe at scoring (notes/DECISIONS.md D9): whether added noise makes loud dev recordings read like faint ones.
 
     OMP_NUM_THREADS=4 nice -n 10 uv run --offline python -m model.noise_probe --device cpu --choices FILE
 
-What D9 fixes, and nothing else is chosen here:
-- two kinds of noise: "stored", a window of the pool of stored windows (data/noise_pool.py, (a)); "stationary",
-  stationary noise with the spectrum of a donor recording's background, and the envelope channels at the donor's
-  median band levels (data/noise_pool.py, (b)). Donors are iNaturalist train rows only: the kept pool windows of
-  that source, uniformly; the cached iNaturalist train recordings whose background prominence is under 6 dB, a
-  recordist with weight proportional to the square root of their recordings, then one of their recordings
-  uniformly;
-- noise is added to the loud third of the dev recordings (the thirds as they stand on record:
-  experiments/next_runs/z_snr.py, cuts printed as 23 and 29 dB) so that each recording's song level (the 99th
-  percentile of the cache's channel 0, median over its first four windows) falls to the faint third's median;
-- five draws from a fixed seed; the loud third's top-1 (species_s0's prior, D37's exclude list) averaged over
-  the draws, in xd_N1 and xd_N1b; a kind passes when it falls to 83.7 or lower in xd_N1 and 81.2 or lower in
-  xd_N1b; what follows each outcome is D9's.
+Fixed before the probe, nothing chosen here:
+- kinds: "stored", a window of the stored pool (data/noise_pool.py, (a)); "stationary", noise with a donor
+  background's spectrum, envelope channels at the donor's median band levels (data/noise_pool.py, (b)). Donors
+  are iNaturalist train rows only;
+- noise goes into the loud third of the dev recordings (thirds as experiments/next_runs/z_snr.py records them) so
+  that each recording's song level (the 99th percentile of the cache's channel 0, median over its first four
+  windows) falls to the faint third's median;
+- five draws from a fixed seed; the loud third's top-1 (species_s0's prior, D37's exclude list) averaged over the
+  draws, in xd_N1 and xd_N1b; a kind passes at 83.7 or lower in xd_N1 and 81.2 or lower in xd_N1b.
+Gates, each stopping the probe before any noisy read: each network's dev read, recomputed from its weights as
+model.score_dev reads it, equals experiments/expand_data/dev_scores.json; the thirds' top-1 equal the record's;
+every loud recording rebuilt from its shards without noise equals its cache rows (cache_v3's tolerance) and song
+level. --choices is required and its hash recorded.
+Noise is mixed in power into every stored window of a loud recording at full resolution, rounded to float16, and
+the recording is rebuilt as cache_v3 builds a cache; one gain per recording and draw puts its song level on the
+target.
 
-Gates, before any noisy read, each stopping the probe: each network's dev read, recomputed from its weights as
-model.score_dev reads it (EMA weights, BatchNorm on the run's own train mix), equals what
-experiments/expand_data/dev_scores.json holds (every measure, subset and prior, value and range); the faint,
-middle and loud thirds' top-1 equal the record's (80.1, 87.1, 87.2 for xd_N1; 75.2, 88.6, 87.2 for xd_N1b); every
-loud recording rebuilt from its shards without noise equals its cache rows (cache_v3's tolerance) and has the
-cache's song level. The probe also refuses to start without the choices file (--choices), whose hash it records.
-
-How noise enters (the choices file has the reasons): every stored window of a loud dev recording is read from the
-shards and mixed with noise in power at full resolution (dB spectrogram, envelope, octave bands), rounded to
-float16 as the shards store windows, and the recording is then rebuilt exactly as cache_v3 builds a cache
-(backgrounds over all its stored windows); its cached windows are the ones scored. One noise gain per recording
-and draw is solved so that the rebuilt song level equals the target.
-
-Writes --out (default experiments/next_runs/noise_probe.json): counts and rates only, no recording id, no
-recordist. The per-recording detail (ids, gains, levels, correctness) goes to probe_detail.npz in the pool
-folder, which is git-ignored. Reads nothing else from the network and no test row: baselines.check_lock and
-score_dev's dev-only prediction call.
+Writes --out (default experiments/next_runs/noise_probe.json): counts and rates only, no recording id or
+recordist. Per-recording detail goes to probe_detail.npz in the pool folder (git-ignored). Reads no test row:
+baselines.check_lock and score_dev's dev-only prediction call.
 """
 import argparse
 import hashlib
@@ -232,7 +220,7 @@ def passes(mean_top1, mark):
 
 
 def verdict(kind_passes):
-    """D9's outcome from {"stationary": bool, "stored": bool} (a kind passes only in both networks)."""
+    """The probe's outcome from {"stationary": bool, "stored": bool} (a kind passes only in both networks)."""
     if kind_passes["stationary"]:
         return ("the stationary kind passes", "the input code is written for it, the mixing probability and "
                 "level range are fixed from the measured backgrounds before any run, and the arm runs under R14")

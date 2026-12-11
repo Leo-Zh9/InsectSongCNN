@@ -1,49 +1,26 @@
 """Raw audio and a manifest for the second sourcing round: late iNaturalist observations and GBIF sound datasets.
 
     uv run --offline python -I data/fetch_more.py inat manifest
-    uv run --offline python -I data/fetch_more.py gbif list
-    uv run --offline python -I data/fetch_more.py gbif download
-    uv run --offline python -I data/fetch_more.py gbif manifest
-    uv run --offline python -I data/fetch_more.py commons list
-    uv run --offline python -I data/fetch_more.py commons download
-    uv run --offline python -I data/fetch_more.py commons manifest
+    uv run --offline python -I data/fetch_more.py gbif list|download|manifest
+    uv run --offline python -I data/fetch_more.py commons list|download|manifest
 
-`--offline` is uv's flag (no package installs); the `list` and `download` steps use the network.
+`--offline` is uv's flag (no package installs); the `list` and `download` steps use the network. Every host passes
+data/source_policy.py before any request to it (notes/DECISIONS.md D41), a GBIF dataset's file host before its https
+probe; a blocked host's rows are left as they are (status skipped_d41 in a GBIF listing).
 
-D41 (10 Dec): nothing further is fetched from inaturalist.org; the code that listed it is deleted, `inat list` and
-`inat download` refuse to run, and only `inat manifest` (local) remains. Every host is checked by
-data/source_policy.py before any request to it (a GBIF dataset's file host before its https probe), and a blocked
-host's rows are left as they are (status skipped_d41 in a GBIF listing).
+inat: `inat list` and `inat download` refuse to run; `inat manifest` (local) rebuilds records.csv from the late
+observations held in data/.cache/inat_late/ (listing.csv, state.jsonl).
+gbif: every sound file of the DATASETS on an Orthoptera occurrence (api.gbif.org occurrence search), one row per
+file, recording_id GBIF<occurrence key>_<media index>. Licence: the file's own (D5); species: GBIF's backbone key
+(D25); held recordists are listed and not fetched; altered audio is flagged (ALTERED); a host that does not
+answer on https is skipped_http_only. Writes data/.cache/gbif_media/.
+commons: the audio files under COMMONS_ROOT and its subcategories, from /wiki/ pages only (robots.txt), one row per
+file page, recording_id WMC<page id>, most open allowed licence; copies of held or blocked sources are listed and
+not fetched. Writes data/.cache/commons/. Both Wikimedia hosts are blocked: `commons list` and `download` stop.
 
-inat: iNaturalist research-grade observations with sound of the class species that the project's listing
-(data/.cache/inat/listing.csv, the GBIF copy exported 23 Nov 2026) did not hold, listed from api.inaturalist.org/v1
-before D41 and held in data/.cache/inat_late/ (listing.csv, state.jsonl). `inat manifest` rebuilds records.csv from
-them; nothing is listed or fetched again.
-
-gbif: every sound file of the GBIF datasets named in DATASETS on an Orthoptera occurrence (api.gbif.org,
-occurrence search, today's state). One row per file: recording_id GBIF<occurrence key>_<media index>. The
-licence is the file's own (D5); the species is GBIF's backbone species key (D25); held recordists are listed
-and not fetched, as in fetch_inat; a media description or remark that says slowed down, time expanded,
-heterodyned or bat detector flags altered audio (D19). A file whose host does not answer on https is listed
-with status skipped_http_only. Writes data/.cache/gbif_media/.
-
-commons: the audio files filed under Category:Audio_files_of_Orthoptera on Wikimedia Commons and its subcategories,
-read from /wiki/ pages only (robots.txt disallows /w/ and the API to every agent). One row per file page:
-recording_id WMC<page id>. The species is the page's "Audio files of Genus species" category, else a binomial
-that starts the title, through the backbone match (D25). The licence is the most open D5 licence the file is
-offered under. Copies of BioAcoustica, xeno-canto, iNaturalist and observation.org files are listed and not
-fetched (held already, or D41). The credited author is the recordist. Writes data/.cache/commons/. Since 10 Dec
-both Wikimedia hosts are blocked (their User-Agent policy asks for a contact address), so `commons list` and
-`commons download` stop at the D41 check.
-
-Not fetched, with the reason: observation.org (its file host answers with a bot check, and its robots.txt shuts
-out Claude agents); xeno-canto (its robots.txt shuts out Claude agents); Borror (copyright, no open licence);
-DORSA (no media licence, host down); NatureMapr, IAvH-CSA, SINP (no class species, or no licence).
-
-Network use carries the user agent "Mozilla/5.0" and species names or public ids only; no account, key or
-token; at most one request a second per host; backoff on errors (fetch_common). Downloaded files are
-untrusted: names are built from our ids, only ffprobe opens them, hosts are on a list, redirects elsewhere are
-refused. Run with python -I.
+Network: user agent "Mozilla/5.0", species names or public ids only, no account, key or token, at most one request
+a second per host, backoff on errors (fetch_common). Downloaded files are untrusted: names are built from project
+ids, only ffprobe opens them, redirects elsewhere are refused. Run with python -I.
 """
 import argparse
 import csv
@@ -125,7 +102,6 @@ def licence_text(s):
     return code
 
 
-# ----------------------------------------------------------------------------- GBIF reverse geocoder
 
 def geocode(points, cache_path, lim):
     """(lat, lon) rounded to 4 places -> ISO country code or '' (GBIF reverse geocoder, cached)."""
@@ -145,8 +121,7 @@ def geocode(points, cache_path, lim):
 
 
 def allowed_hosts(hosts, listing, check=sp.check_host):
-    """D41: the hosts of `hosts` that pass source_policy.check_host for a file path they serve, and the slowest
-    interval they ask for. A blocked host is logged and left out, so its rows are not fetched."""
+    """(hosts of `hosts` that pass check for a path they serve, slowest interval asked); a blocked one is left out."""
     ok, interval = [], sp.MIN_INTERVAL_S
     for h in hosts:
         path = next((urllib.parse.urlsplit(r["media_url"]).path for r in listing if r["status"] == "pending"
@@ -160,8 +135,7 @@ def allowed_hosts(hosts, listing, check=sp.check_host):
 
 
 def cmd_download(out, hosts, columns, workers, interval, check=sp.check_host, downloader=fc.Downloader):
-    """Fetch the pending rows of out/listing.csv from the hosts that pass the D41 check; nothing is requested from
-    a host before its check (check and downloader are parameters so the tests can stub the network)."""
+    """Fetch the pending rows of out/listing.csv from the hosts that pass check, each checked before any request."""
     listing = read_csv(out / "listing.csv")
     hosts, asked = allowed_hosts(hosts, listing, check=check)
     interval = max(interval, asked)
@@ -186,7 +160,6 @@ def cmd_manifest(out, columns):
     return rows
 
 
-# ----------------------------------------------------------------------------- GBIF datasets
 
 def gbif_pages(dataset, out_dir, lim):
     """Every occurrence with sound media of the order Orthoptera in one dataset, today."""
@@ -215,8 +188,8 @@ def https_url(url, hosts):
 
 
 def gbif_rows(occs, dataset, classes, by_key, held, known, https_ok, blocked=frozenset()):
-    """One manifest row per sound file. Pure: no network, no disk. https_ok: host -> whether it answers on https;
-    blocked: hosts the D41 check refused (their rows are skipped_d41)."""
+    """One manifest row per sound file. Pure. https_ok: host -> whether it answers on https; blocked: hosts the
+    host check refused (their rows are skipped_d41)."""
     name, hosts = DATASETS[dataset]
     rows = []
     for occ in sorted(occs, key=lambda o: int(o["key"])):
@@ -301,9 +274,7 @@ def probe_https(host, sample_url):
 
 def cmd_gbif_list(a, out=None, check=sp.check_host, probe=probe_https, pages=gbif_pages, proj=project,
                   datasets=None):
-    """List every dataset's sound files. api.gbif.org is checked before it is asked; each dataset's file host is
-    checked before its https probe, and a blocked host is never probed (its rows are skipped_d41). The network
-    calls are parameters so the tests can stub them."""
+    """List every dataset's sound files; api.gbif.org and each file host are checked first, a blocked host unprobed."""
     out = out or GBIF_OUT
     out.mkdir(parents=True, exist_ok=True)
     (out / "api").mkdir(exist_ok=True)
@@ -342,7 +313,6 @@ def cmd_gbif_list(a, out=None, check=sp.check_host, probe=probe_https, pages=gbi
 
 
 
-# ----------------------------------------------------------------------------- Wikimedia Commons
 
 COMMONS_OUT = CACHE / "commons"
 COMMONS_WIKI = "https://commons.wikimedia.org/wiki/"
@@ -350,7 +320,7 @@ COMMONS_ROOT = "Category:Audio_files_of_Orthoptera"
 COMMONS_HOSTS = ("upload.wikimedia.org",)
 COMMONS_COLUMNS = fc.COMMON_COLUMNS + ["page_title", "page_id", "origin", "licences_offered", "description",
                                        "temperature_text", "recorded_by", "creator"]
-# Commons copies of sources this project already holds or may not fetch further from (D41): left out
+# Commons copies of sources this project already holds or may not fetch further from: left out
 ORIGINS = (("bioacoustica", re.compile(r"bioacoustica", re.I)),
            ("xeno-canto", re.compile(r"xeno-?canto", re.I)),
            ("inaturalist", re.compile(r"inaturalist\.org", re.I)),
@@ -375,7 +345,7 @@ def _cell(t, key):
 
 
 def commons_licence(short_names):
-    """The most open licence of D5 among those a file is offered under, as a code, or 'none'."""
+    """The most open LICENCE_ORDER licence a file is offered under, as a code, or 'none'."""
     codes = set()
     for n in short_names:
         n = n.strip().lower()
@@ -428,8 +398,7 @@ def parse_commons_page(text):
 
 
 def commons_species_name(page):
-    """The binomial a Commons file is filed under: its 'Audio files of Genus species' category, else the first two
-    words of the title when they look like one."""
+    """The binomial of a Commons file: its 'Audio files of Genus species' category, else a binomial title start."""
     for c in page["categories"]:
         m = re.fullmatch(r"Audio_files_of_([A-Z][a-z]+)_([a-z]+)(?:_[a-z]+)?", urllib.parse.unquote(c))
         if m:

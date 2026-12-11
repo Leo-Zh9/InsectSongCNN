@@ -7,42 +7,21 @@
     uv run --offline python -m model.pretrained_probe analyse                    # CPU: classifiers, tables
     uv run --offline python -m model.pretrained_probe converge                   # CPU: fits that hit the limit
 
-Design, results and caveats: experiments/pretrained_probe/README.md. No network is trained here: frozen forward
-passes, then a linear classifier (and a small MLP) on per-recording embeddings.
+Design, results and caveats, including the weights' source and how the input is approximated:
+experiments/pretrained_probe/README.md. No network is trained here: frozen forward passes, then a linear
+classifier (and a small MLP) on per-recording embeddings.
 
 Populations: fold-1 train and val (score_flagship.populations, the v3 cache) and ECO-train. Locked-test and
 ECO-test recordings are never read: the fold-1 ids come from the train and val parts only and are checked
 against the split file; ECO rows whose eco_part is not train are skipped as the index files are read.
 
-Weights: data/.cache/pretrained/panns/cnn14.npz, written by model/panns_convert.py from the official PANNs
-release (Kong et al. 2020, Zenodo record 3987831) and read here with allow_pickle=False. Cnn14 below mirrors
-the checkpoint's key names, so every key must load (strict). Its frontend is the checkpoint's own STFT kernels
-and mel filterbank: 32 kHz, window 1024, hop 320, centred with reflect padding, power 2, 64 mel bins 50 Hz to
-14 kHz, 10 log10 with ref 1 and amin 1e-10.
-
-Approximated input (fold-1 audio is not on disk). From the saved linear spectrograms (44.1 kHz, Hann 256,
-hop 64, 129 bins 172.27 Hz apart, dB re a full-scale sine, floor -100 dB, 5 s windows of 3,442 frames):
-- dB -> power;
-- frequency: mel_from_linear = melW^T L, where L (513 x 129) linearly interpolates a function sampled at our
-  129 bin centres onto PANNs' 513 bin centres (31.25 Hz apart; all lie below our top bin). That is the
-  checkpoint's mel filterbank applied to our power spectrum after linear interpolation in power;
-- time: PANNs frame k of a segment is centred at 10 k ms; it gets the mean of our frames (centres
-  (64 t + 128) / 44,100 s) weighted by the squared PANNs Hann window (32 ms) at their centre times, weights
-  normalised to sum 1 (so the edge frames use the half window that exists, as reflect padding would);
-- level: one scalar offset in dB, the median of (native log-mel - approximated log-mel) over frames and mel
-  bins of a seeded sample of ECO-train recordings (calibrate), then the floor of -100 dB as amin gives.
-
-Segments (the same audio for every model): a recording's song windows (the v3 cache rows, at most 12, from its
-first 60 s). The log-mel models get adjacent song windows joined in pairs to 10 s segments; a window without an
-adjacent partner is a 5 s segment. The v3-input ResNet-18 gets the same windows one by one, as v3 does. A
-recording's embedding is the mean over its segments (or windows).
-
-Models: panns (Cnn14, 2048-d fc1 output after ReLU), rand (Cnn14 with PANNs' initialisation, seed 0, BatchNorm
-at its initial statistics), r18mel (ImageNet ResNet-18 on the same log-mel, standardised by a scalar train mean
-and std, one channel with conv1's RGB filters summed, which equals repeating the channel; 512-d global average
-of layer4), r18v3 (ImageNet ResNet-18 exactly as flagship.Flagship builds it for an untrained v3: 2 channels,
-flagship.load_imagenet, the cache's centre crop and standardisation; 512-d global average of layer4). All
-BatchNorm layers use their stored statistics (eval mode).
+Weights: data/.cache/pretrained/panns/cnn14.npz (written by model/panns_convert.py), read with
+allow_pickle=False; every checkpoint key must load (strict). Input: Cnn14's log-mel approximated from the saved
+linear spectrograms (fold-1 audio is not on disk). Segments: a recording's v3 song windows, adjacent ones joined
+in pairs for the log-mel models; a recording's embedding is the mean over its segments (or windows).
+Models: panns (Cnn14, 2048-d fc1 output after ReLU), rand (Cnn14 with PANNs' initialisation, seed 0), r18mel
+(ImageNet ResNet-18 on the same log-mel; 512-d), r18v3 (ImageNet ResNet-18 as flagship.Flagship builds it for
+an untrained v3; 512-d). All BatchNorm layers use their stored statistics (eval mode).
 """
 import argparse
 import csv

@@ -124,6 +124,8 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   - top-5 +1.8 (86.0 against 84.3, range +0.8 to +4.0): two seeds of one recipe can give a range that excludes zero,
     which is what the second-seed condition is for.
   - This replaces a preliminary 2.9 points taken from two joint networks.
+  - A within-cell range whose cells come from fewer than 2 bootstrap units decides nothing: in the val dry run one
+    recordist holds every exp1_fold1 cell and the range collapses to a point.
 - **Reopen if:** more seeds measure the seed gaps more tightly.
 
 ### E4. Unsuccessful experiments show limits of the method, not the data (9 Dec)
@@ -632,6 +634,9 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
   - Stored low-song windows (9.5 to under 12 dB by the song rule, prominence under 6 dB, at most 30 per recordist)
     come mostly from two recordists (85% of the first pool, about 18% of its windows still carrying a steady song).
     About 290 windows stay, noise in 3.5% of training windows at 14 draws a window: too few for a training variant.
+    The uncached rows in that count are iNaturalist only: the xeno-canto count (883 stratum windows) is of cached
+    rows, so xeno-canto train rows with a build line and no song window give no donor, and the pool pass only prints
+    their stratum count.
   - The built kind is the second, stationary noise with the spectrum of a train donor's background.
 - **Probe at scoring** (experiments/next_runs/noise_probe.json; model/noise_probe.py, data/noise_pool.py): noise brings
   the loud third of the dev set to the faint third's median song level. A kind passes if the loud third's top-1 falls
@@ -658,7 +663,9 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
 
 - **Chosen:** at most 200 files with a song window per species, in a seeded order of observer rounds (one file per
   observer per round), frozen before any training (experiments/expand_data/selection.csv). Counted at cache build
-  (D33): 4,060 selected recordings fall over the cap and 9 species reach 200.
+  (D33): 4,060 selected recordings fall over the cap and 9 species reach 200. A cache of late rows keeps the cap of
+  the source as a whole (`model/cache_ext.py --cap-used`): a late row comes after the frozen rows of its species,
+  which the earlier cache already took.
 - **Given up:** the recordings over the cap (about 8,000 downloaded files before the screen removes 5,218), nearly all
   from 17 common species. Nothing tests sensitivity to the cap.
 - **Why:** 17 species have 200 or more files, and one (Pterophylla camellifolia, 19 train recordings) has 3,070,
@@ -698,6 +705,8 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
     the score that halves the ECO-train flag rate, and the recall measurement repeats.
   - Match new files against train and ECO-train (keeping the existing copy) and against each other (132
     observers in 175 linking pairs on the listing). Linked accounts are one recordist unit.
+  - GBIF sound datasets (data/fetch_more.py) and Wikimedia Commons also count as login sources: several GBIF datasets
+    credit a platform user id rather than a name, and Commons credits uploaders, often by user name.
 - **Given up:** a few hundred files by people who are probably not held-out recordists.
 - **Why:** D2. A login is not a name (1,714 iNaturalist accounts, 3,959 files, show no user name). A lone hit removes
   one file, so false hits cannot empty the largest accounts (1,033, 495 and 370 files).
@@ -741,7 +750,8 @@ Superseded by D41 and D46. iNaturalist (about 13,600 recordings, about 3,500 new
   recordist against train, keeping the existing copy (D12). As built: 323 candidate rows hit the rule (279 on a class
   species); the selection takes 109 Fer Willemse rows and, of the train recordist's 187, takes 118 and removes 55 as
   copies (experiments/expand_data/README.md).
-- **Why:** nothing can check a row with no person against held-out recordists (D2). Fer Willemse's tapes date from 1986
+- **Why:** nothing can check a row with no person against held-out recordists (D2), and each such row is an account of
+  its own: what one shows says nothing about the next. Fer Willemse's tapes date from 1986
   to 1989; the 4 xeno-canto rows of the held-out recordist who shares the surname are from 2024 to 2025, 35 years
   apart, with no shared date.
 - **Reopen if:** a Fer Willemse file matches a held-out recording, or the rows with no person gain a recordist.
@@ -797,6 +807,11 @@ new people, 242 lamp-lit, 378 caged, 94 species; as built in D32 and experiments
 - **Chosen** (experiments/expand_data/SPEECH.md): museum tapes train from a 60 s span chosen to avoid speech; drop
   windows flagged as speech (voiced frames in the 300 to 1000 Hz band). The iNaturalist drop list exists but stays
   unapplied (precision 0.04 on phone recordings).
+  - In a recording with a flagged window, a song window stays only if it still passes the song rule against the
+    background of the unflagged windows. A spoken announcement is quieter than the field recording after it, so
+    against prepare's all-window background steady field noise can pass. The cache recomputes the background (each
+    bin's median over the live frames) and `prepare_data.excess_p99` from the stored float16 windows; prepare takes
+    the median before rounding, so the two statistics can differ by the background's rounding.
 - **Given up:** the first minute of 837 tapes, 36 tapes with no song window left in the span, and song windows taken for
   speech (precision 0.91).
 - **Why:** most tapes open with a spoken announcement of the species, the place and the thermometer reading (915 of 975
@@ -811,8 +826,9 @@ new people, 242 lamp-lit, 378 caged, 94 species; as built in D32 and experiments
   ECO-train recordist. Agreement in date or place still confirms a copy for every account.
 - **Why:** several floor-level hits on one recording are one piece of evidence from a regular song (D18). Applied to any
   two files, the clause would remove 560 of 590 rows of one training recordist on floor-level scores (0.08 to 0.10).
-  Counts as run:
-  experiments/expand_data/README.md.
+  Counts as run: experiments/expand_data/README.md. The split keeps recordists apart, so a training recordist is never
+  a held-out one; that account's hit files still go by the fingerprint rule, and only the comparison against the
+  held-out set applies the clause, which the plan states for held-out recordists only.
 - **Reopen if:** a held-out recordist's account turns up whose files match one held-out recording only.
 
 ### D22. Same-outing rule falls back to the country (9 Dec)
@@ -841,7 +857,9 @@ new people, 242 lamp-lit, 378 caged, 94 species; as built in D32 and experiments
   one species the lowest id stays (165 removed), and so for fingerprint copies across accounts on D30's evidence (22).
   Counts: experiments/expand_data/README.md.
 - **Why:** one clip under two species is one input with two answers. A second copy adds no recording, counts twice
-  toward the cap (D33), and across the two parts would put a dev recording in training.
+  toward the cap (D33), and across the two parts would put a dev recording in training. Where a source gives no
+  sha256 (xeno-canto), the hash and length of the decoded audio stand in, because two uploads of one file decode to
+  the same samples.
 - **Reopen if:** the observations settle the species of the conflict groups.
 
 ### D25. Species names mapped through the GBIF backbone (9 Dec)
@@ -979,7 +997,8 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
 - **Given up:** the screen does not decide the frozen rows of such an account. It exits with code 3, and nothing
   trains on the output until the account gets a judgment by hand.
 - **Why:** reruns run unattended between training runs. The rerun tried at 1,400 of 2,035 xeno-canto files finds no
-  such account and adds 409 training rows.
+  such account and adds 409 training rows. No left-out link moves an account into or out of a group that holds a
+  frozen dev account, so which links the screen leaves out does not depend on the order it reads them in.
 - **Reopen if:** a run exits with code 3, or a rerun passes a threshold other than 0.0825 (a gate recall under 0.99
   switches on the widened outing rule).
 
@@ -1065,7 +1084,10 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
   check. The recordings carry their recordists' licences, most of which allow reuse.
 - **Chosen:** every recording already downloaded and cached stays, including the 94 iNaturalist uploads listed through
   the API since the 23 Nov export and the late xeno-canto rows on disk. Fetch nothing further from inaturalist.org,
-  xeno-canto.org or observation.org, by any host or route. Use a new source only if all hold:
+  xeno-canto.org or observation.org, by any host or route; the code that listed inaturalist.org is gone. The
+  iNaturalist listing (`data/.cache/inat/listing.csv`) is the GBIF copy exported 23 Nov 2026, and the late
+  uploads, listed from api.inaturalist.org/v1 before D41, sit in `data/.cache/inat_late/`. Use a new source only if
+  all hold:
   - its robots.txt allows the path for AI crawler user agents and for `*`;
   - it sends no `ai-train=no` content signal or equivalent reservation (robots.txt, HTTP headers, page meta, terms);
   - its terms do not forbid automated download or machine-learning use;
@@ -1141,7 +1163,10 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
   - content: a fingerprint score of 0.0825 against a held-out recording, or D30's copy rule against a training
     recording (0.30, or dates within 3 days, or places within 30 km, 55 km when iNaturalist obscures a place);
   - session: the same recordist, date, species and place (within 1 km) with a score of 0.30 (with no fingerprint, the
-    same start minute and a length within 2 s).
+    same start minute and a length within 2 s). Two cuts of one singer on one evening score like a regular song,
+    0.08 to 0.14, hence the copy level; the audit lists a lower same-session pair as `session_chance`. Clock overlap
+    alone does not show that the audio overlaps, since one evening's cuts share a start time. The screen never scores
+    two files of one account against each other, so only this rule catches a session one person uploads twice.
   - Keep the held copy, so a duplicate never enters as a new recordist. `dedup register` adds a built cache. The
     audit (`data/dedup.py audit`, `data/.cache/dedup/audit/`) removes nothing.
 - **As run:** 24,379 held rows (fold-1 train 7,594, val 856, test 4,353; ECO train 2,913, ECO-test 521; the expansion

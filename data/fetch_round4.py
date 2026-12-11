@@ -54,11 +54,11 @@ def log(*a):
 
 
 class Blocked(RuntimeError):
-    """The D41 check refused the host."""
+    """The source_policy check refused the host."""
 
 
 class Gate:
-    """One D41 check per host before its first request; requests to a blocked host raise Blocked."""
+    """One source_policy check per host before its first request; requests to a blocked host raise Blocked."""
 
     def __init__(self, check=sp.check_host, get=fc.get_json, log=log):
         self.check, self.get, self.log = check, get, log

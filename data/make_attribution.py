@@ -2,28 +2,13 @@
 
     uv run --offline python -I data/make_attribution.py
 
-Writes experiments/expand_data/attribution.csv (DECISIONS D5, P2): one row per recording that is in a cache
-under data/.cache/expand/<name>/v3, with exactly the columns of COLUMNS, sorted by source and recording id.
-The same inputs give the same bytes.
-
-What is read, and nothing else:
-  - of each cache's records.csv: recording_id, species, source and part. A recording is listed because it is
-    in a cache, not because it was selected;
-  - of the fetched metadata of each source, the columns named in SOURCES.
-
-rights_holder is the credit as the source publishes it for that file:
-  - iNaturalist: the attribution string of the sound file, as the API returned it. For a CC0 file that
-    string says that no rights are reserved and names nobody;
-  - BioAcoustica: the author and the rights holder of the recording, as listed, separated by "; " when both
-    are given and differ;
-  - xeno-canto: the credited recordist.
-
-The recordist unit of a cache, the account keys and logins of the manifests and the outputs of the leak
-screen (selection.csv, removed.csv, leak_report.json) are never read. read_columns keeps only the columns it
-is asked for, and a credit that has the form of an account key stops the run.
-
-A field the source does not give stays empty and is counted in the summary; nothing is filled in. A licence
-outside D5 stops the run, because such a recording must not be in a cache.
+Writes experiments/expand_data/attribution.csv (notes/DECISIONS.md D5, P2): one row per recording in a cache under
+data/.cache/expand/<name>/v3, the columns of COLUMNS, sorted by source and id; same inputs, same bytes. It reads
+each cache's records.csv and the SOURCES columns of each source's metadata, never a cache's recordist unit, the
+manifests' account keys and logins, or the leak screen's outputs. rights_holder is the credit the source publishes:
+iNaturalist's attribution string (a CC0 one names nobody), BioAcoustica's author and rights holder joined by "; "
+when they differ, xeno-canto's recordist. A missing field stays empty and is counted in the summary; a licence
+fetch_common.licence_ok refuses, or a credit in the form of an account key, stops the run.
 """
 import argparse
 import csv
@@ -42,7 +27,7 @@ CACHE_COLUMNS = ["recording_id", "species", "source", "part"]
 PARTS = ("train", "dev")
 EXPAND = HERE / ".cache" / "expand"
 OUT = REPO / "experiments" / "expand_data" / "attribution.csv"
-ACCOUNT_KEY = re.compile(r"(inat|ba|xc):\S*", re.I)   # the form of an account or unit key of the screen
+ACCOUNT_KEY = re.compile(r"(inat|ba|xc):\S*", re.I)
 XC_PAGE = "https://xeno-canto.org/{number}"            # the page of a recording, as data/build_expansion.py
 
 

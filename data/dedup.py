@@ -5,44 +5,21 @@
         [--store STORE] [--decoded DECODED.csv] [--out data/.cache/dedup/pass_NAME.csv]
     uv run --offline python -I data/dedup.py register --name NAME --cache DIR --kind KIND --manifest CSV [--store S]
 
-A candidate is a duplicate of a held recording when any one of these holds:
-- id: it shares a file id with a held recording (the same recording id, the same file sha256, or the same decoded
-  audio: sha256 and sample count of decoded.csv, the key build_expansion.decoded_hashes uses), or its URLs and text
-  name a held recording of another source (xeno-canto XC<n>, BioAcoustica node BA<n>, iNaturalist observation,
-  observation.org observation, GBIF occurrence), or a held row's text names it. A Commons or museum copy of a
-  xeno-canto or BioAcoustica file is caught here. A source's own ids in its own text (a xeno-canto remark citing
-  another XC number) and two sounds of one observation are not matches.
-- content: its fingerprint scores at or above the screen's threshold (data/fingerprint.py, 0.0825) against any
-  held-out recording (fold-1 val and test, ECO-test, frozen dev: every pair, as data/scan_late_rows.py scores them),
-  or against a held training recording with the screen's candidate search (same genus plus the 20 nearest spectra)
-  and D30's copy rule (build_expansion.agrees): a score of 0.30, or date within 3 days, or place within 30 km (55
-  km when an iNaturalist place is obscured). A lower pair that agrees in neither is chance for a regular song (D18,
-  D30); the audit lists it as content_chance.
-- session: same recordist (create_splits.name_key), same date, same species, places within 1 km, and the audio
-  overlaps: the two fingerprints score 0.30 or more (D30's copy level; two cuts of one singer on one evening score
-  like a regular song, 0.08 to 0.14, and the audit lists them as session_chance), or, with a fingerprint missing,
-  the same start minute and lengths within 2 s (clock overlap alone is not enough: one evening's cuts share a start
-  time). The screen never scores two files of one account against each other, so a
-  session uploaded twice by one person is caught here and nowhere else.
+A candidate is a duplicate of a held recording when one of these holds (rules: notes/DECISIONS.md D30, D38):
+- id: it shares a file id with a held recording (row_ids), or its URLs and text name a held recording of another
+  source (XC, BA, iNaturalist, observation.org, GBIF), or a held row's text names it.
+- content: its fingerprint scores at or above THRESHOLD against a held-out recording, or against a held training
+  recording found by the screen's candidate search that passes the copy rule (copy_evidence).
+- session: same recordist, date and species, places within PLACE_KM, and overlapping audio (session_match).
 The held copy is always the one kept: a duplicate candidate is refused, never admitted as a new recordist.
 
-Held: the training caches (fold-1 train in data/.cache/v3, ECO train, the expansion caches v3 and v4) plus every
-cache registered later (data/.cache/dedup/registry.csv). Fold-1 rows are read from data/records.csv through the
-split file, train ids only, and the temperature column is never read; ECO rows from the ECO train part only.
+Held: the training caches (HELD) plus every cache in data/.cache/dedup/registry.csv; fold-1 rows through the split
+file (train ids only, never the temperature column), ECO rows from the ECO train part only.
 
-check writes the pass file model/cache_ext.py requires (--dedup-pass) before it builds a new cache: one row per
-candidate, verdict pass or duplicate, with the match.
-
-audit scores every held recording against every other, within and across caches, the held-out sets included:
-fold-1 train, val and test; ECO train and ECO-test; the expansion caches' train and frozen dev rows. Held-out rows
-are read as ids, decoded-audio hashes and fingerprints only (no metadata, no label). Fingerprint pairs come from
-the screen's candidate search (build_expansion.score_stores: same genus plus the 20 nearest spectra) over every
-pair of stores, a store with itself included and no pair left out for sharing an account; they are cached under
-the audit folder. A pair with a held-out row needs no evidence beyond the threshold (D38 rule b). Pairs that cross
-a split boundary (train against val, test, dev or ECO-test, or two held-out sets) are reported apart. The proposed
-removals keep the held-out copy and then the copy held longest; the audit deletes nothing.
-
-Reads no audio: fingerprint stores and CSV tables only, so it runs with -I.
+check writes the pass file model/cache_ext.py requires (--dedup-pass): one row per candidate, verdict pass or
+duplicate, with the match. audit scores every held recording against every other, held-out sets included (ids,
+decoded-audio hashes and fingerprints only), reports split-crossing pairs apart and proposes removals; it deletes
+nothing. Reads no audio: fingerprint stores and CSV tables only, so it runs with -I.
 """
 import argparse
 import csv
@@ -69,7 +46,7 @@ MATCHES = CACHE / "expand2" / "work"           # the screen's match files of the
 SPLIT = HERE / "splits" / "exp1_fold1.csv"
 THRESHOLD = 0.0825                              # fingerprint.THRESHOLD, the screen's frozen value
 PLACE_KM = 1.0
-LINK_SCORE = 0.30                               # D30: a copy at 0.30, or a pair agreeing in date or in place
+LINK_SCORE = 0.30                               # a copy; a lower pair needs date or place agreement
 HELD_OUT = ("val", "test", "ECO-test", "frozen dev")     # scan_late_rows' groups: a lone hit at threshold removes
 SLACK_S = 120.0
 PASS_COLUMNS = ["recording_id", "verdict", "kind", "held_id", "held_cache", "detail"]
@@ -121,17 +98,14 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-# ----------------------------------------------------------------------------- records
 
 FAMILY = {"xc": "XC", "fold1": "XC", "ba": "BA", "inat": "INATOBS", "inat_late": "INATOBS", "gbif": "GBIFOCC"}
 
 
 def row_ids(rid, texts=(), sha="", kind="", pcm=""):
-    """(file ids, container ids, referenced ids) of a row. File ids: its own id, its file's sha256 and its decoded
-    audio's hash (pcm: sha256:samples; two uploads or re-wrappings of one file decode to the same samples). Container
-    ids: the iNaturalist observation or GBIF occurrence the file belongs to (two sounds of one observation are two
-    files, so containers never match each other). Referenced ids: the ids its URLs and text name, leaving out its
-    own source's ids (a xeno-canto remark that cites another XC number is a cross-reference, not a copy). Pure."""
+    """(file ids, container ids, referenced ids) of a row. File ids: its id, file sha256 and decoded-audio hash
+    (pcm: sha256:samples). Container ids: its iNaturalist observation or GBIF occurrence; containers never match
+    each other. Referenced ids: the ids its URLs and text name, leaving out its own source's ids. Pure."""
     files, containers, refs = {rid}, set(), set()
     m = re.fullmatch(r"INAT(\d+)_\d+", rid or "")
     if m:
@@ -175,8 +149,7 @@ def num(v):
 
 
 def make_rec(rid, cache, kind, m, store="", key="", pcm="", split="train"):
-    """A held or candidate recording from a manifest row m (a dict of META_COLS). pcm: the decoded audio's hash.
-    split: train, dev, val, test or ECO-test. Pure."""
+    """A recording from manifest row m (META_COLS), with pcm (decoded-audio hash) and split. Pure."""
     texts = [m.get(c, "") for c in ("audio_url", "media_url", "source_record_url", "notes", "remarks", "description",
                                     "media_description", "occurrence_id", "title")]
     date = (m.get("date") or "").strip()[:10]
@@ -193,8 +166,7 @@ RECORDS = HERE / "records.csv"                 # fold-1 records: it holds the lo
 
 
 def locked_ids():
-    """The locked test rows, from TEST_LOCK's own guarded path (model.baselines.locked_test_ids: the test rows of
-    LOCKED_SPLITS while a TEST_LOCK is in force). No second list is kept here."""
+    """The locked test rows, from model.baselines.locked_test_ids (TEST_LOCK's guarded path); no second list."""
     root = str(HERE.parent)
     if root not in sys.path:
         sys.path.insert(0, root)
@@ -203,8 +175,7 @@ def locked_ids():
 
 
 def guard_locked(path, want_ids):
-    """Stop before data/records.csv is opened unless every requested row is outside the locked test split: no
-    column beyond the id of a locked row is ever read. Reading data/records.csv needs an id list."""
+    """Stop before data/records.csv is opened unless an id list is given and every id is outside the locked split."""
     if Path(path).resolve() != RECORDS.resolve():
         return
     if want_ids is None:
@@ -216,9 +187,8 @@ def guard_locked(path, want_ids):
 
 
 def read_cols(path, want_ids=None, filt=None):
-    """{recording_id: {column: value}} for the META_COLS a CSV has; rows outside want_ids are skipped before
-    any other field is looked at. data/records.csv is read only for ids outside the locked test split
-    (guard_locked)."""
+    """{recording_id: {column: value}} for the META_COLS a CSV has; rows outside want_ids are skipped before any
+    other field is read. data/records.csv is read only for ids outside the locked test split (guard_locked)."""
     guard_locked(path, want_ids)
     csv.field_size_limit(sys.maxsize)
     out = {}
@@ -249,8 +219,7 @@ def cache_parts(folder):
 
 
 def pcm_hashes(path, want=None):
-    """{recording id: sha256:samples} of the decoded audio, from a decoded.csv (build_expansion.decoded_hashes'
-    key); only the id and the two hash columns are read."""
+    """{recording id: sha256:samples} from a decoded.csv; only the id and the two hash columns are read."""
     path = Path(path)
     if not path.exists():
         return {}
@@ -336,9 +305,8 @@ def store_keys(root, store):
 
 
 def held_out_recs(root=FP_ROOT, split=SPLIT):
-    """Fold-1 val and test and ECO-test as ids, decoded-audio hashes and fingerprints only: no metadata and no
-    label is read. Fold-1: the split file's val and test ids (store held_xc keyed by id). ECO-test: the keys of
-    the store eco_test (file names), named by their ECO id where records_prep's file_name column gives one."""
+    """Fold-1 val and test (store held_xc, by id) and ECO-test (store eco_test, by file name or ECO id) as ids,
+    decoded-audio hashes and fingerprints only: no metadata and no label is read."""
     recs = []
     with open(split, newline="", encoding="utf-8") as f:
         part = {r["recording_id"]: r["split"] for r in csv.DictReader(f) if r["split"] in ("val", "test")}
@@ -368,7 +336,6 @@ def held_out_recs(root=FP_ROOT, split=SPLIT):
     return recs
 
 
-# ----------------------------------------------------------------------------- matching
 
 def km(a, b):
     if None in (a["lat"], a["lon"], b["lat"], b["lon"]):
@@ -397,8 +364,7 @@ def same_session(a, b, km_max=PLACE_KM):
 
 
 def same_file_by_clock(a, b):
-    """Used only when a fingerprint is missing: the same start minute and lengths within 2 s. A clock overlap
-    alone does not say the audio overlaps (several cuts of one evening share a start time). Pure."""
+    """With a fingerprint missing: the same start minute and lengths within 2 s. Pure."""
     ta, tb = clock(a), clock(b)
     if ta is None or tb is None or a["duration"] is None or b["duration"] is None:
         return False
@@ -406,8 +372,7 @@ def same_file_by_clock(a, b):
 
 
 def session_match(a, b, score=None):
-    """The detail of a session duplicate of two rows already in one session, or None: the fingerprints score at
-    or above the threshold, or, with a fingerprint missing, the same start and length."""
+    """The detail of a session duplicate of two rows in one session, or None (session rule of the module doc)."""
     s = score(a, b) if score else None
     if s is not None:
         return f"same session, score {s:.4f}" if s >= LINK_SCORE else None
@@ -415,9 +380,8 @@ def session_match(a, b, score=None):
 
 
 def copy_evidence(a, b, s):
-    """D30's copy rule for a fingerprint pair at the threshold between two training recordings, as the screen
-    applies it (build_expansion.agrees): a score of 0.30, or the two agree in date (3 days) or in place (30 km,
-    55 km with an obscured iNaturalist place). The detail, or None. Pure."""
+    """The copy rule for a training pair at the threshold (build_expansion.agrees): LINK_SCORE, or dates within 3
+    days, or places within 30 km (55 km with an obscured iNaturalist place). The detail, or None. Pure."""
     if s >= LINK_SCORE:
         return f"score {s:.4f}"
     import build_expansion as be
@@ -452,8 +416,7 @@ class Index:
                 self.by_session[(r["person"], r["date"], r["species"])].append(r)
 
     def id_matches(self, cand):
-        """Held rows that share a file id with the candidate, that the candidate's text names, or whose text names
-        the candidate's file or container."""
+        """Held rows sharing a file id with the candidate, named by its text, or whose text names its ids."""
         files, containers, refs = cand["id_parts"]
         out = {}
         hits = [(i, h) for i in files for h in self.by_file.get(i, ())]
@@ -489,7 +452,6 @@ def decide(cand, index, content=(), score=None):
     return None
 
 
-# ----------------------------------------------------------------------------- fingerprints
 
 class Prints:
     """Fingerprint stores under one root, opened once; score(a, b) of two recs with a store key each."""
@@ -522,8 +484,7 @@ class Prints:
 
 
 def screen_hits(recs, matches=MATCHES, threshold=THRESHOLD):
-    """Pairs of held recordings the screen's match files score at or above the threshold: [(a, b, score)].
-    A match file names its two stores; keys map to recordings through each rec's (store, key)."""
+    """[(a, b, score)]: held recordings the screen's match files score at or above the threshold."""
     by_key = defaultdict(list)
     for r in recs:
         if r["store"] and r["key"]:
@@ -551,11 +512,9 @@ def screen_hits(recs, matches=MATCHES, threshold=THRESHOLD):
 
 
 def all_store_hits(recs, root=FP_ROOT, out=None, workers=4, threshold=THRESHOLD):
-    """Fingerprint pairs at or above the threshold between every two held recordings, within and across stores,
-    with the screen's candidate search (build_expansion.score_stores: every reference of the query's genus plus
-    its 20 nearest coarse spectra; a held-out row has no genus, so it is searched by spectrum alone). Two stores
-    are scored in both directions, a store against itself once; no pair is left out for sharing an account.
-    Results are cached per store pair under `out`. Returns [(rec, rec, score)], best score per pair."""
+    """[(rec, rec, score)], best score per pair, of every two held recordings at or above the threshold, with the
+    screen's candidate search (build_expansion.score_stores; held-out rows by spectrum alone) over every store
+    pair, a store with itself included. Cached per store pair under `out`."""
     import build_expansion as be
     from contextlib import redirect_stdout
     by = defaultdict(lambda: defaultdict(list))
@@ -584,7 +543,6 @@ def all_store_hits(recs, root=FP_ROOT, out=None, workers=4, threshold=THRESHOLD)
     return [(x, y, sc) for sc, x, y in best.values()]
 
 
-# ----------------------------------------------------------------------------- audit
 
 def group_pairs(pairs):
     """Connected groups of (cache, rid) over the pairs. Pure."""
@@ -619,10 +577,8 @@ def keep_first(group, split=None):
 
 
 def direct_removals(pairs, split=None):
-    """The rows to propose for removal from duplicate pairs [(a, b)], by direct hits only: rows are taken in
-    keep_first's order, and a row goes when it is directly paired with a row that stays; a row linked only through
-    a row that goes stays (a chain of pairs does not pull it in). A held-out row (val, test, ECO-test) always
-    stays. Returns {removed: kept partner}. Pure."""
+    """{removed: kept partner} from duplicate pairs [(a, b)], in keep_first's order: a row goes only when paired
+    directly with a row that stays. A held-out row (val, test, ECO-test) always stays. Pure."""
     split = split or {}
     nbr = defaultdict(set)
     for a, b in pairs:
@@ -643,16 +599,14 @@ def direct_removals(pairs, split=None):
 
 
 def crosses(sa, sb):
-    """True when a pair crosses a split boundary: train or dev against a held-out set, train against dev, or two
-    different held-out sets. Pure."""
+    """True when a pair's two splits differ (a split boundary). Pure."""
     return sa != sb
 
 
 def audit(recs, prints=None, matches=MATCHES, hits=None):
-    """{kind: [(a, b, detail)]} over the held recordings, a and b being (cache, rid). hits: fingerprint pairs
-    [(rec, rec, score)] (all_store_hits); without them the screen's match files are read. A pair with a row that
-    is not train (val, test, ECO-test, frozen dev) is content at the threshold alone (D38 rule b); two training
-    rows need D30's copy rule (copy_evidence), and a pair that fails it is content_chance."""
+    """{kind: [(a, b, detail)]} over the held recordings, a and b being (cache, rid). hits: all_store_hits pairs,
+    else the screen's match files. A pair with a non-train row is content at the threshold alone; two training
+    rows need copy_evidence, and a pair that fails it is content_chance."""
     index = Index(recs)
     found = defaultdict(dict)
     for r in recs:
@@ -670,7 +624,7 @@ def audit(recs, prints=None, matches=MATCHES, hits=None):
         d = copy_evidence(a, b, s)
         if d:
             found["content"][k] = d
-        else:                                  # D30: chance level for a regular song; listed, not a duplicate
+        else:                                  # chance level for a regular song; listed, not a duplicate
             found["content_chance"][k] = f"score {s:.4f}, date and place disagree"
     seen = set()
     for key, members in index.by_session.items():
@@ -689,7 +643,7 @@ def audit(recs, prints=None, matches=MATCHES, hits=None):
                 if s is not None and s >= THRESHOLD:   # two cuts of one singer score like a regular song
                     found["session_chance"][k] = f"same session, score {s:.4f} under {LINK_SCORE}"
     split = {(r["cache"], r["rid"]): r["split"] for r in recs}
-    for kind in ("id", "content"):               # a pair across a split boundary is reported as held_out_hit
+    for kind in ("id", "content"):
         for k in [k for k in found[kind] if crosses(split.get(k[0], "train"), split.get(k[1], "train"))]:
             found["held_out_hit"][k] = f"{kind}: {found[kind].pop(k)}"
     return {kind: [(a, b, d) for (a, b), d in sorted(v.items())] for kind, v in found.items() if v}
@@ -765,7 +719,6 @@ def cmd_audit(a):
     print(json.dumps(summary, indent=1, default=dict))
 
 
-# ----------------------------------------------------------------------------- check (before caching)
 
 def held_index_hash(recs):
     h = hashlib.sha256()

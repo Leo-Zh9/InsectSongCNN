@@ -131,14 +131,10 @@ class Held:
     def match(self, name, login=False):
         """('held' | 'possible' | '', held name, rule) for one person's name.
 
-        held:     the same name key; the same name tokens in any order; every token of one name present in
-                  the other, two or more tokens of two or more letters ('Alban Rodé Marchand' and
-                  'Rodé Alban'); or the same surname with compatible given names ('H.-G. Brandl' and
-                  'Hans-Georg Brandl').
-        possible: a shared first or last token of three letters or more (a surname in either position); a
-                  held one-word name that is a whole token of this name; or, for a login, a held surname or
-                  one-word name of six letters or more inside the login.
-        """
+        held: the same name key or name tokens in any order; every token of one name in the other (two or more
+        tokens of two or more letters); or the same surname with compatible given names ('H.-G.' and 'Hans-Georg').
+        possible: a shared first or last token of three letters or more; a held one-word name that is a token of
+        this name; or, for a login, a held surname or one-word name of six letters or more inside the login."""
         if not name or not name.strip():
             return "", "", ""
         k = cs.name_key(name)

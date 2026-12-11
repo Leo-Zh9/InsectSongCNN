@@ -40,7 +40,7 @@ fold-1 ids from the train and val parts only and skips every ECO index row that 
 | PANNs Cnn14 | Cnn14, AudioSet weights | log-mel, 64 bins, 50 Hz to 14 kHz | 2048, fc1 output after ReLU |
 | ResNet-18, v3 input | ImageNet ResNet-18, built as `flagship.Flagship` builds it | 2 x 129 x 410 pooled spectrogram windows, the cache's standardisation | 512, global average of layer4 |
 | ResNet-18, same log-mel | ImageNet ResNet-18, conv1's RGB filters summed (equal to repeating the channel) | the log-mel Cnn14 gets, standardised by one train mean and std | 512, global average of layer4 |
-| random Cnn14 | Cnn14 with PANNs' initialisation, seed 0 | the log-mel Cnn14 gets | 2048 |
+| random Cnn14 | Cnn14 with PANNs' initialisation, seed 0, BatchNorm at its initial statistics | the log-mel Cnn14 gets | 2048 |
 
 **Segments.** Every model sees a recording's song windows (the v3 cache rows, at most 12 windows of 5 s from its
 first 60 s). Log-mel models get adjacent windows joined in pairs into 10 s segments (a lone window is a 5 s
@@ -80,12 +80,14 @@ without Poveda, and the same sign appears on ECO-train (part C, approximated inp
 ### The approximated input
 
 Fold-1 audio is not on disk, so rebuild Cnn14's log-mel from the saved spectrograms (44.1 kHz, Hann 256, hop 64,
-129 linear bins 172 Hz apart, dB with a -100 dB floor): dB to power; the checkpoint's 64 x 513 mel filterbank applied
-after linear interpolation from 129 bin centres onto PANNs' 513 (31.25 Hz apart), as one matrix `melW^T L`, 64 x 129,
-with `L` the 513 x 129 interpolation matrix; PANNs frame k (centred at 10 k ms) gets the average of this pipeline's
-frames (centres (64 t + 128) / 44,100 s) weighted by the squared PANNs Hann window (32 ms), weights summing to 1;
-one level offset, the median of native minus approximated log-mel over 300 seeded ECO-train recordings, **+40.03 dB**
-(band-energy theory: +40.75 dB).
+129 linear bins 172.27 Hz apart, dB re a full-scale sine with a -100 dB floor, 5 s windows of 3,442 frames): dB to
+power; the checkpoint's 64 x 513 mel filterbank applied after linear interpolation from 129 bin centres onto PANNs'
+513 (31.25 Hz apart, all below the top bin), as one matrix `melW^T L`, 64 x 129, with `L` the 513 x 129
+interpolation matrix; PANNs frame k (centred at 10 k ms) gets the average of this pipeline's frames (centres
+(64 t + 128) / 44,100 s) weighted by the squared PANNs Hann window (32 ms), weights summing to 1, so edge frames use
+the half window that exists, as reflect padding would; one level offset, the median of native minus approximated
+log-mel over 300 seeded ECO-train recordings, **+40.03 dB** (band-energy theory: +40.75 dB); then the -100 dB floor,
+as amin gives.
 
 On synthetic band-limited noise the approximation matches a real STFT log-mel within 0.5 dB in the wide filters,
 with a 20 dB step landing on the same frame (a test). On real recordings the approximation loses three things:

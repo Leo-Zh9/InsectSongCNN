@@ -2,117 +2,37 @@
 
     uv run --offline python -I data/build_expansion.py [--inat CSV] [--bioacoustica CSV] [--xc CSV] [--workers 3]
 
-Its job: no recording by a held-out recordist, and no copy of a held-out recording, enters training. The
-held set is fold-1 val and test plus ECO-test. Rules: experiments/expand_data/PLAN.md ("The leak screen's
-rules") and notes/DECISIONS.md D2, D5, D10 to D16.
+No recording by a held-out recordist, and no copy of a held-out recording, enters training. The held set is
+fold-1 val and test plus ECO-test. Rules: experiments/expand_data/PLAN.md ("The leak screen's rules") and
+notes/DECISIONS.md D2, D5, D10, D12, D13, D16 and D19 to D38.
 
-Candidates are the rows of three sources that name a class species (a fold-1 train species): the
-iNaturalist and BioAcoustica download manifests (data/fetch_common.COMMON_COLUMNS; a listing.csv is taken
-too when its state.jsonl is given) and the unused xeno-canto rows of data/select_xc_subset.py. A file that
-is not on disk when the script runs is not selectable; running it again later takes it in.
+Candidates: the rows that name a class species (a fold-1 train species) in the iNaturalist and BioAcoustica
+download manifests (data/fetch_common.COMMON_COLUMNS; a listing.csv with its state.jsonl) and the unused
+xeno-canto rows of data/select_xc_subset.py. A file not on disk is not selectable; a later run takes it in.
 
-What happens to a candidate, in this order (the first rule that hits is the one reported):
+Rules (RULES; the first in that order that hits a candidate is the one reported): the leak rules a_name
+(rule a: a name or login matches a held recordist, exactly or possibly), b_fingerprint (rule b), c_outing
+and c_margin (rule c: the same outing; the file-level margin), d_no_place (rule d) and account_* (the whole
+account is out), plus rules for the source, copies, --freeze and the hand list (--drop-ids).
 
-  not_downloaded        the file is not here (for xeno-canto: its shards are not complete yet)
-  not_class_species     no fold-1 train species (BioAcoustica rows fetched for their thermometer reading)
-  licence               outside CC0, BY, BY-SA, BY-NC, BY-NC-SA (D5)
-  low_rate, short       native rate under 44.1 kHz; under 4.9 s (D15)
-  altered_audio         the description says bat detector, heterodyne or time expansion
-  no_person             a BioAcoustica row that names no person (D14)
-  byte_identical_species_conflict   the same bytes are filed under two species: every file of the group
-  a_name                name or login matches a held recordist, exactly or possibly, ECO-test included (rule a).
-                        A held person is every name of their group in create_splits.people. A login or name
-                        that is a held given name and a surname initial takes the account out when one of its
-                        files is in a country of that recordist, a country is not known, or one of its files
-                        matches a recording of the project by fingerprint. Any word of a held name of three
-                        letters or more can be the given name, so a name written surname first is read too
-  d_no_place            an iNaturalist file with no coordinates (rule d)
-  c_outing              same species and date within 5 km of a held recording, 30 km when obscured; 3 days
-                        and 30 km against held recordings longer than 60 s (rule c)
-  c_margin              the file alone: same species within 3 days and 30 km of any held recording; within
-                        1 day and by country where a place is missing
-  no_fingerprint        the file has no fingerprint (no whole 5 s window, or it did not decode), so rule b
-                        cannot see it
-  b_fingerprint         it fingerprint-matches a held recording (rule b)
-  account_*             its whole account is out: a rule c hit, a confirmed copy, an uncleared home range
-  copy_of_removed       byte-identical to a file one of the leak rules removed
-  copy_of_train         it fingerprint-matches a fold-1 train or ECO-train recording (the existing copy is kept)
-  byte_identical_copy   a second copy of a file already kept (the lowest id of a sha256 group stays; where
-                        a source gives no sha256, the hash of the decoded audio stands in for it)
-  copy_of_new           a fingerprint copy of a kept file of another account, on the evidence a link needs
-                        (the lowest id stays)
-  removed_before        with --freeze: a file the earlier run screened and removed, which no rule hits now
-  new_row_held_hit      with --freeze: a new file of an account with frozen rows, when new files alone are
-                        what takes the account out (a name, an outing, a confirmed copy, a home range)
-  new_row_species_conflict  with --freeze: a new file with the bytes of a frozen row and another species
-  would_link_frozen_dev with --freeze: a new file that would join or link to a dev unit of the frozen rows
-  dev_matches_train     a dev file that fingerprint-matches a selected training file of another unit
-  listed_by_hand        an id of the hand list (--drop-ids, experiments/expand_data/drop_ids.txt): removed
-                        whatever the rules say. A frozen selected row in the list stops the run.
+Accounts are linked into recordist units, 15% of the iNaturalist observer units go to the dev part by a
+seeded hash, and every (source, part, species) gets a seeded order of observer rounds; the cap per species
+and the dev limit are not applied here. A unit that is an existing fold-1 train or ECO-train recordist
+carries that person's name as the existing records have it and is never dev; any other unit carries its
+first account key. Two existing recordists are never one unit, and no unit has a held recordist's name key.
 
-Accounts are then linked into recordist units (a confirmed copy, a shared outing, a byte-identical file, a
-shared name, a joint credit), 15% of the iNaturalist observer units go to the dev part by a seeded hash,
-and every (source, part, species) gets a seeded order of observer rounds. The cap per species and the dev
-limit are not applied here.
-
-A fingerprint pair links two accounts, or names an account as an existing training recordist, only at a
-score of 0.30 or more or when date and place both agree: a wrong link merges two people. An account stays
-out of the dev part, without being linked, when its login or name may be a training recordist's or that of
-a person of the kept xeno-canto or BioAcoustica rows, and when one of its files shares a date and a place
-(5 km, any species) with a training recording; a dev unit that shares them with a selected training file
-moves to the training part. An iNaturalist account also stays out of the dev part, as its own unit, when
-two or more of its files match training recordings by fingerprint, whatever their date and place, or when
-one of its files has a lone hit against a held recording: too little to name its owner, enough not to
-measure on it.
-
-The unit column holds one string per linked unit. A unit that is an existing fold-1 train or ECO-train
-recordist carries that person's name exactly as the existing records have it, and is never in the dev
-part; any other unit carries its first account key (inat:<login>, ba:<key>, xc:<key>). Two existing
-recordists are never one unit: a link that would join them is refused and listed. No unit has the name
-key of a held recordist.
-
-A fingerprint pair is a confirmed copy when it agrees in date (3 days) or place (30 km). Against the held
-set alone, two files of one account that match recordings of one held recordist are confirmed copies too
-when those are two different held recordings (--two-hits files drops that last condition). An xeno-canto
-account that is itself an existing training recordist is exempt from this clause.
-
-A fingerprint covers the first 60 s of a file. A BioAcoustica tape that trains from a 60 s span further
-in has a second fingerprint, of that span, made from the span's stored windows; a hit on either counts.
-
---freeze FILE takes an earlier selection.csv, and --freeze-removed FILE the removed.csv written with it:
-the selected rows are written back as they are and are never removed or drawn again, the files that run
-screened and removed stay removed, and the run only adds files that run did not screen, none of them dev.
-A file whose reported rule there is not_downloaded or no_fingerprint was not screened: those two rules
-say what was on disk, not what the file is, so the file is screened afresh. The ceiling on lone
-fingerprint hits looks at a source only once all its files are on disk; with --freeze the threshold is
-the frozen run's (--freeze-threshold, 0.0825 unless given), the ceiling moves nothing, and the report
-says what it would have chosen.
-
-A frozen row is judged as its run judged it: by the rows that run acted on, with the name rule and the
-byte-identical test of that run. What new files alone say against a frozen row or its account takes out
-the new files and is reported; the frozen row stays, and the run goes on. Such files carry
-new_row_held_hit, new_row_species_conflict or would_link_frozen_dev in removed.csv, and a later run does
-not count their evidence against a frozen row either. What the rules of today would change in the frozen
-rows is listed in the report and not applied.
-
-When that happens (an account with frozen rows gains such evidence, a new file goes as new_row_held_hit, or
-a link is left out because only new files carry it) the three files are still written and the run ends
-with exit code 3, which nothing else here uses: a person looks before anything trains on the selection.
-
+--freeze and --freeze-removed take an earlier selection.csv and its removed.csv: frozen rows are written back
+as they are and never removed or drawn again, the files that run screened and removed stay removed (TRANSIENT
+rules excepted), new rows are never dev, and the fingerprint threshold is the frozen run's. What new files
+alone say against a frozen account takes out the new files; then, or when a link is left out because only
+new files carry it, the outputs are still written and the run ends with HOLD_EXIT for a person to look first.
 Reruns chain. The next rerun freezes the selection.csv and the removed.csv that the previous rerun wrote,
-the pair the caches were built from, and never an older pair: the rows a rerun added are frozen rows of
-the next one, and its removed.csv carries the marks above.
+never an older pair.
 
-Held rows are read for exclusion only: id, recordist, date, place, species, genus and duration. Their
-temperature is never read, and no held id, species or label is written to experiments/. Pair-level detail
-that names held ids stays under data/.cache/expand/screen/, which no trainer or scorer reads.
-
-Audio is untrusted. This script never opens an audio file: fingerprints come from the stores under
-data/.cache/expand/fp/, and a file missing from its store is fingerprinted by data/fingerprint.py (ffmpeg
-only, local files only), which is why the script is run with -I.
-
-Writes experiments/expand_data/leak_report.json, selection.csv and removed.csv. Two runs on the same
-inputs give the same bytes.
+Held rows are read for exclusion only, never their temperature; no held id, species or label is written to
+experiments/. Audio is untrusted: the script opens no audio file, and data/fingerprint.py (ffmpeg only, local
+files only) fingerprints what the stores under data/.cache/expand/fp/ lack, hence -I. Writes
+experiments/expand_data/leak_report.json, selection.csv and removed.csv; the same inputs give the same bytes.
 """
 import argparse
 import csv
@@ -146,16 +66,15 @@ WORK = HERE / ".cache" / "expand" / "screen"
 FP_ROOT = HERE / ".cache" / "expand" / "fp"
 GATE = OUT / "fingerprint_gate.json"
 DROP = OUT / "drop_ids.txt"       # the hand list: ids removed whatever the rules say
-# with --freeze: the report keys that say a late file brings evidence against a frozen row. The files are
-# written and the run ends with HOLD_EXIT, a code nothing else here uses, so that a person looks first.
+# with --freeze: report keys that end the run with HOLD_EXIT, a code nothing else here uses
 HOLD_KEYS = ("frozen_accounts_with_evidence_from_new_files", "new_files_removed_as_new_row_held_hit",
              "links_left_out_because_only_new_files_carry_them")
 HOLD_EXIT = 3
 
 SEED = 20261209
 DEV_SHARE = 0.15                  # D11
-MIN_RATE = 44_100                 # D15
-MIN_SECONDS = 4.9                 # D15
+MIN_RATE = 44_100                 # Hz; with MIN_SECONDS, D15
+MIN_SECONDS = 4.9
 OUTING_KM = 5.0                   # rule c
 WIDE_KM = 30.0                    # rule c against long held recordings; a copy's place agreement; a cleared range
 WIDE_DAYS = 3
@@ -175,29 +94,24 @@ TEMP_RANGE = (0.0, 50.0)          # a thermometer reading outside it is not take
 TEMP_SPREAD = 5.0                 # start and end further apart than this: no mean
 SPAN_STORE = "new_bioacoustica_span"
 FROZEN_THRESHOLD = 0.0825         # the fingerprint threshold of the published selection: --freeze keeps it
-# rules that say what was on disk, not what the file is: a file whose reported rule is one of them was not
-# screened, and a later run screens it afresh
+# rules that say what was on disk, not what the file is: a later run screens such a file afresh
 TRANSIENT = ("not_downloaded", "no_fingerprint")
-# rules of a run with frozen rows for a file whose evidence speaks against a frozen row: the file goes, the
-# frozen row stays, and no later run counts that evidence against a frozen row either
+# a new file whose evidence speaks against a frozen row: it goes, and no later run counts that evidence
 SET_ASIDE = ("new_row_held_hit", "new_row_species_conflict", "would_link_frozen_dev")
 ALTERED_FLAG = "altered_audio_mentioned"
 LOSSLESS = re.compile(r"^(pcm_|flac$|alac$)")
 INAT, BA, XC, GBIF, COMMONS = "inaturalist", "bioacoustica", "xeno-canto", "gbif", "commons"
 SOURCES = (INAT, BA, XC, GBIF, COMMONS)
-# sources whose uploader is a login: rule d and the home range apply to them. GBIF sound datasets
-# (data/fetch_more.py) are screened as one: several credit a platform user id, not a name
-LOGIN_SOURCES = (INAT, GBIF, COMMONS)          # Wikimedia Commons credits uploaders, often by user name
-# "two (b) hits against one held recordist": "recordings" = two files of one account match two different
-# recordings of one held recordist; "files" = two files are enough, even against one held recording.
-# An xeno-canto account that is itself an existing training recordist is never taken out by this clause:
-# the split keeps recordists apart, so that person is no held recordist. Its hit files still go by rule b.
+# sources whose uploader is a login: rule d and the home range apply to them
+LOGIN_SOURCES = (INAT, GBIF, COMMONS)
+# two rule b hits against one held recordist: "recordings" = two files of one account match two different
+# recordings; "files" = two files. An existing training recordist's xeno-canto account is exempt.
 TWO_HITS = "recordings"
 # links between accounts, strongest first: who an account is, then what it shares with another
 LINK_ORDER = ["name of a training recordist", "joint credit", "same name", "same display name",
               "byte-identical file", "confirmed copy of a training recording", "confirmed copy between accounts",
               "shared outing"]
-# D14: the tapes credited to Fer Willemse (1986 to 1989) are not the held Luc Willemse (2024 to 2025)
+# D14: the tapes credited to Fer Willemse are not the held Luc Willemse
 CLEARED_POSSIBLE = {("willemse_f", "Luc Willemse")}
 
 RULES = ["not_downloaded", "not_class_species", "licence", "low_rate", "short", "altered_audio", "no_person",
@@ -207,7 +121,6 @@ RULES = ["not_downloaded", "not_class_species", "licence", "low_rate", "short", 
          "new_row_species_conflict", "would_link_frozen_dev", "dev_matches_train", "listed_by_hand"]
 LEAK_RULES = ("a_name", "c_outing", "c_margin", "b_fingerprint", "account_c_outing", "account_confirmed_copy",
               "account_home_range", "new_row_held_hit")
-# the stretch of audio a fingerprint covers, per source
 COVERAGE = {INAT: "the first 60 s of the file", XC: "the first 60 s of the file",
             BA: "the first 60 s of the tape, and the chosen 60 s span when that span does not start the tape",
             GBIF: "the first 60 s of the file", COMMONS: "the first 60 s of the file"}
@@ -264,10 +177,8 @@ MARKED = "йёїў"                   # one letter each; taken apart they are и
 
 
 def latin(name, marked=True):
-    """A name with its Cyrillic and Greek letters written in Latin ones, by one fixed table ('Тимур Гаврилов'
-    gives 'timur gavrilov'). A name with no such letter comes back as it is. marked: й, ё, ї and ў are read by
-    the table (y, e, yi, u), which has to happen before the name is taken apart into letters and marks;
-    without it they are read as the bare letter (i, e, i, u), as the published selection read them."""
+    """A name in Latin letters by one fixed table ('Тимур Гаврилов' gives 'timur gavrilov'). marked: й, ё, ї
+    and ў by the table (y, e, yi, u); without it, as the bare letter, as the published selection read them."""
     text = name or ""
     if marked:
         whole = unicodedata.normalize("NFC", text)
@@ -280,16 +191,13 @@ def latin(name, marked=True):
 
 
 def readings(name, wide=True):
-    """The Latin readings of a name that the name rule compares: the table's and the bare-letter one
-    ('Сергей' is 'sergey' and 'sergei'). Without `wide`, the bare-letter reading alone: the rule as the
-    published selection was screened with it."""
+    """The Latin readings the name rule compares: the table's and the bare-letter one (alone without `wide`)."""
     bare = latin(name, marked=False)
     return [bare] if not wide or latin(name) == bare else [bare, latin(name)]
 
 
 def other_script(name):
-    """'latin' when latin() rewrote a letter of the name, 'unread' when a letter is left that the name
-    rule cannot read (another script), else ''."""
+    """'latin' when latin() rewrote a letter, 'unread' when a letter of another script is left, else ''."""
     text = unicodedata.normalize("NFD", name or "")
     rest = unicodedata.normalize("NFKD", latin(name).translate(cs.SPELL))
     if any(ch.isalpha() and not ch.isascii() for ch in rest):
@@ -326,11 +234,8 @@ def write_json(path, doc):
 
 
 class Links:
-    """Union-find over account keys that remembers why two were joined.
-
-    A node named 'train:<person>' is an existing training recordist. Two of those are two people, so a join
-    that would put two of them in one group is refused and listed: links are applied strongest first
-    (LINK_ORDER, then by name), which makes the result independent of the order they were proposed in."""
+    """Union-find over account keys that remembers why two were joined, strongest link first (LINK_ORDER, then
+    by name). A join that would group two 'train:<person>' nodes (training recordists) is refused and listed."""
 
     def __init__(self):
         self.parent, self.why, self.refused, self._done = {}, [], [], 0
@@ -340,8 +245,7 @@ class Links:
         self.parent.setdefault(a, a)
 
     def join(self, a, b, reason, by=()):
-        """by: with frozen rows, the new files that carry this link. A link that a row of the frozen run
-        carries too is given without it, and then it is that run's link whatever else carries it."""
+        """by: with frozen rows, the new files that carry this link; empty when a frozen row carries it too."""
         self.add(a)
         self.add(b)
         if a != b:
@@ -353,11 +257,8 @@ class Links:
                 self.by[w] = self.by.get(w, set()) | set(by)
 
     def set_aside(self, guarded):
-        """With frozen rows: a link that only new files carry may not reach a guarded account (one of a
-        frozen dev unit). Such a link is left out of the groups; returns {link: the files that carry it}.
-        A link is left out when, by the links of the frozen run's rows alone, its two ends are in two
-        groups and one of the two holds a guarded account. No left-out link moves an account into or out
-        of such a group, so which links go does not depend on the order they are looked at in."""
+        """Leave out a link only new files carry whose two ends, by the frozen run's links alone, are in two
+        groups, one holding a guarded account (of a frozen dev unit). Returns {link: the files that carry it}."""
         fresh = {w: ids for w, ids in self.by.items() if ids}
         self.left, self._done = fresh, -1
         roots = {self.find(a) for a in guarded}
@@ -418,13 +319,10 @@ def trainer_unit(person):
 def load_project(records=HERE / "records.csv", split_path=HERE / "splits" / "exp1_fold1.csv",
                  eco_records=HERE / ".cache" / "eco" / "records.csv",
                  eco_meta=HERE / ".cache" / "eco" / "meta" / "recording_metadata.csv"):
-    """The held set, the training set and the ids no selection may hold.
-
-    held: one dict per fold-1 val or test row and per ECO-test row, with HELD_KEEP only (never a
-    temperature), plus `set` (val, test, eco_test), `unit` (the recordist as the scorer groups them), `day`,
-    `place`, `long` (over 60 s) and `fp` (store name, key). train: one dict per fold-1 train and ECO-train
-    row with id, person (the string the trainer's records carry), species, genus, day, place and fp.
-    """
+    """The held set, the training set and the ids no selection may hold. held: per fold-1 val, test and
+    ECO-test row, HELD_KEEP only (never a temperature) plus set, unit (as the scorer groups them), day, place,
+    long (over 60 s) and fp (store, key). train: per fold-1 train and ECO-train row, id, person (as the
+    trainer's records carry it), species, genus, day, place and fp."""
     split = {r["recording_id"]: r["split"] for r in read_csv(split_path)}
     held, train, eligible_names, all_names = [], [], set(), set()
     raw_train = []
@@ -435,7 +333,7 @@ def load_project(records=HERE / "records.csv", split_path=HERE / "splits" / "exp
                 eligible_names.add(r["recordist"])
             s = split.get(r["recording_id"], "")
             if s in ("val", "test"):
-                r = {k: r[k] for k in HELD_KEEP}             # nothing else of a held row is kept
+                r = {k: r[k] for k in HELD_KEEP}
                 r["set"] = s
                 held.append(r)
             elif s == "train":
@@ -450,8 +348,7 @@ def load_project(records=HERE / "records.csv", split_path=HERE / "splits" / "exp
     held_names = {r["recordist"] for r in held}
     if any(fc.POVEDA in n for n in held_names):
         held_names |= {n for n in all_names if fc.POVEDA in n}
-    # a held person is every name of their group: a spelling or a joint credit that only dropped rows
-    # carry is that person too
+    # a held person is every name of their group, including names only dropped rows carry
     held_labels = {label(n) for n in held_names}
     held_names |= {n for n in all_names if label(n) in held_labels}
     for r in held:
@@ -464,8 +361,8 @@ def load_project(records=HERE / "records.csv", split_path=HERE / "splits" / "exp
                       "set": "fold1_train",
                       "fp": ("xc_train", r["recording_id"])})
     eco_ids, eco_country = set(), {}
-    if eco_meta and Path(eco_meta).exists():                  # the country of an ECO recording: its place when
-        with open(eco_meta, newline="", encoding="utf-8-sig") as f:      # it has no coordinates
+    if eco_meta and Path(eco_meta).exists():                  # a country stands in for missing coordinates
+        with open(eco_meta, newline="", encoding="utf-8-sig") as f:
             eco_country = {"ECO" + r["recording_id"]: r["country_code"] for r in csv.DictReader(f)}
     if eco_records and Path(eco_records).exists():
         with open(eco_records, newline="", encoding="utf-8") as f:
@@ -503,8 +400,7 @@ def load_project(records=HERE / "records.csv", split_path=HERE / "splits" / "exp
 # ----------------------------------------------------------------------------- candidates
 
 def load_manifest(path, state=None):
-    """Rows of a download manifest. A listing.csv becomes a manifest when its state.jsonl is given
-    (fetch_common.merge_state, as the fetch scripts' own `manifest` step)."""
+    """Rows of a download manifest; a listing.csv with its state.jsonl becomes one (fetch_common.merge_state)."""
     rows = read_csv(path)
     missing = [c for c in fc.COMMON_COLUMNS if rows and c not in rows[0]]
     if missing:
@@ -550,8 +446,7 @@ def inat_candidates(rows):
 
 
 def gbif_candidates(rows, source=GBIF, store="new_gbif"):
-    """Rows of a GBIF sound-dataset manifest (data/fetch_more.py). The account is the dataset and the person
-    credited for the file (the media creator, else recordedBy); a file that credits nobody is its own account."""
+    """GBIF sound-dataset rows (data/fetch_more.py); account: dataset and credited person, else the file."""
     out = []
     for r in rows:
         if not r["species_mapped"]:
@@ -567,17 +462,14 @@ def gbif_candidates(rows, source=GBIF, store="new_gbif"):
 
 
 def no_person(r):
-    """A BioAcoustica row that names no person: no author and no rights holder, an organisation, or a
-    citation of a published work (a year in the credit)."""
+    """No author and no rights holder, an organisation, or a citation of a published work (a year)."""
     who = r["recordist"]
     return not who.strip() or bool(fb.ORGANISATION.search(who)) or bool(re.search(r"\d{4}", who))
 
 
 def ba_candidates(rows, spans=None):
-    """Every BioAcoustica row on a class species, and every downloaded row (some were fetched for their
-    thermometer reading alone). spans: recording id -> where the 60 s span that trains starts in the tape,
-    in seconds (the prepare step's spans.csv). span_key is '' when the span starts the tape, the key of
-    the span's own fingerprint when it does not, None when the tape has no span on record."""
+    """BioAcoustica rows on a class species or downloaded. spans: id -> start in s of the 60 s span that trains.
+    span_key: '' when it starts the tape, else the span fingerprint's key; None with no span on record."""
     out = []
     for r in rows:
         if not r["species_mapped"] and r["status"] != "ok":
@@ -586,7 +478,6 @@ def ba_candidates(rows, spans=None):
         people = [p for credit in (r.get("author") or "", r["rights_holder"]) for p in fc.split_credit(credit)
                   if not fb.ORGANISATION.search(p)]
         nobody = no_person(r) or not r["recordist_key"]
-        # a row with no person is its own account: what one such row does says nothing about the next
         c.update(account=f"ba:none/{c['id']}" if nobody else "ba:" + r["recordist_key"], login="", names=people,
                  persons=[] if nobody else fc.split_credit(r["recordist"]),
                  has_user_name=True, obscured=False, store="new_bioacoustica", no_person=nobody, span_key="")
@@ -621,8 +512,7 @@ def xc_complete(xc_dir, window=None, max_windows=None):
 
 
 def decoded_hashes(xc_dir):
-    """id -> the sha256 and the length of the decoded audio (decoded.csv). It stands in for the sha256 of
-    the file where the source gives none: two uploads of one file decode to the same samples."""
+    """id -> the sha256 and the length of the decoded audio (decoded.csv), the stand-in for a file's sha256."""
     import prepare_data as pd
     return {d["recording_id"]: f"{d['sha256_native']}:{d['n_samples_native']}"
             for d in pd.read_appended(Path(xc_dir) / "decoded.csv")
@@ -630,8 +520,7 @@ def decoded_hashes(xc_dir):
 
 
 def xc_candidates(rows, done=(), rate=None, failed=(), decoded=None):
-    """failed: ids the prepare step gave up on. They are settled, as the finished ones are.
-    decoded: decoded_hashes of the finished ones."""
+    """failed: ids the prepare step gave up on, settled as finished ones are; decoded: decoded_hashes."""
     out = []
     for r in rows:
         rid = r["recording_id"]
@@ -655,8 +544,7 @@ def xc_candidates(rows, done=(), rate=None, failed=(), decoded=None):
 
 def fingerprint_state(cands, fp_root=FP_ROOT):
     """Set c['fp'] on every candidate: 'ok', 'none' (not in its store, or stored for another file size),
-    'too_short' (no whole 5 s window) or 'failed'. A tape whose training span does not start the tape
-    needs the fingerprint of that span as well; a tape with no span on record has none."""
+    'too_short' (no whole 5 s window) or 'failed'. A tape with a span_key needs that span's fingerprint too."""
     import fingerprint as fp
     stores = {}
 
@@ -685,10 +573,8 @@ def fingerprint_state(cands, fp_root=FP_ROOT):
 
 
 def update_stores(cands, audio_dirs, xc_dir, fp_root=FP_ROOT, work=WORK, workers=3, ba_dir=None):
-    """Fingerprint every downloaded candidate that its store does not hold yet. Audio goes through
-    data/fingerprint.py (ffmpeg only); the xeno-canto subset comes from its finished shards. A BioAcoustica
-    span that does not start its tape is fingerprinted from its finished shards too: they hold the very
-    windows that train, and fingerprint.py reads a file from its start only."""
+    """Fingerprint every downloaded candidate its store lacks: audio through data/fingerprint.py (ffmpeg
+    only); the xeno-canto subset, and a BioAcoustica span that does not start its tape, from finished shards."""
     import fingerprint as fp
     moved = sorted((c for c in cands if c.get("span_key")), key=lambda c: natural(c["id"]))
     if moved and ba_dir:
@@ -730,15 +616,9 @@ CHUNK_PAIRS = 1_500_000
 
 def score_stores(q_path, r_path, q_keys, r_keys, q_genus, r_genus, q_group=None, r_group=None, same=False,
                  threshold=None, workers=3, cache=None):
-    """Pairs of (query key, reference key, score, lag in seconds) at or above the threshold.
-
-    Queries are the live entries of the query store named in q_keys, references likewise. A query is
-    scored against every reference of its genus plus the 20 nearest by coarse spectrum
-    (fingerprint.candidates). q_group and r_group map a key to a group (an account): a pair inside one group
-    is not scored. same=True says the two stores are one: each unordered pair is scored once and a file is
-    never scored against itself. The result is kept in `cache` and reused while the entries, the threshold
-    and the fingerprint's settings are the same.
-    """
+    """Pairs (query key, reference key, score, lag in s) at or above the threshold: each query against the
+    references of its genus plus the 20 nearest by coarse spectrum, never inside one q_group/r_group group.
+    same: one store, each unordered pair once. `cache` holds the result while its inputs stay the same."""
     import fingerprint as fp
     from dataclasses import asdict
     threshold = fp.THRESHOLD if threshold is None else threshold
@@ -815,12 +695,8 @@ def score_stores(q_path, r_path, q_keys, r_keys, q_genus, r_genus, q_group=None,
 
 
 def all_matches(cands, project, fp_root=FP_ROOT, work=WORK, workers=3):
-    """Every fingerprint pair at or above the gate's threshold, as recording ids:
-    {'held': [(new id, held id, score)], 'train': [(new id, train id, score)], 'new': [(new id, new id, score)]}.
-    Scored: every candidate with a fingerprint, whatever the other rules say about it, so an account's
-    evidence is complete. A tape with a span fingerprint is scored through both of its fingerprints: a pair
-    found by either counts, at the higher score, and 'span_only' holds, per kind, the pairs that the span
-    alone found."""
+    """Every fingerprint pair at or above the gate's threshold: {'held'|'train'|'new': [(new id, other id,
+    score)]}, at the higher score of a span tape's two fingerprints; 'span_only': pairs the span alone found."""
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     by_store = defaultdict(list)
@@ -832,7 +708,7 @@ def all_matches(cands, project, fp_root=FP_ROOT, work=WORK, workers=3):
     new = {s: {"keys": {k for k, _ in v}, "genus": {k: c["genus"] for k, c in v},
                "group": {k: c["account"] for k, c in v}, "id": {k: c["id"] for k, c in v}}
            for s, v in by_store.items()}
-    found = {"held": {}, "train": {}, "new": {}}              # pair -> [score by the first 60 s, score by a span]
+    found = {"held": {}, "train": {}, "new": {}}              # pair -> [score by the first 60 s, by a span]
 
     def note(kind, a, b, score, span):
         if kind == "new":
@@ -872,9 +748,8 @@ def all_matches(cands, project, fp_root=FP_ROOT, work=WORK, workers=3):
 # ----------------------------------------------------------------------------- rule a: names
 
 def name_verdict(c, held, wide=True):
-    """('held' | 'possible' | '', held name, rule) for a candidate: the strongest reading over its names
-    and login, and over what its listing already said. D14's cleared pair is not a match. Cyrillic and
-    Greek names are read in Latin letters, in each of their readings (`wide`, see readings)."""
+    """('held' | 'possible' | '', held name, rule): the strongest reading over the candidate's names, login
+    and listing, each name in each Latin reading (`wide`). A CLEARED_POSSIBLE pair is not a match."""
     names = [r for n in c["names"] for r in readings(n, wide)]
     if c["source"] == INAT:
         v = fi.observer_check(held, names, c["login"])
@@ -910,10 +785,8 @@ def held_countries(project, wide=True):
 
 
 def by_given(people, wide=True):
-    """Given name of three letters or more -> (the words that can be the surname, name) of each person of
-    two words or more. The first word is the given name, and the surname is the word after it or the last
-    one. With `wide` every other word of three letters or more can be the given name as well, with any of
-    the rest as the surname: a held name written surname first ('Vandenberg Tomas') is found too."""
+    """Given name of three letters or more -> (possible surnames, name) per person of two words or more: the
+    first word, surname the next or the last; with `wide` any other word of three letters or more too."""
     out = defaultdict(list)
     for tokens, name in people:
         if len(tokens) < 2:
@@ -927,9 +800,8 @@ def by_given(people, wide=True):
 
 
 def given_and_initial(text, index, wide=True):
-    """Names of `index` (by_given) that `text` can be short for: the given name, then the initial of a
-    surname, then either no more than INITIALS_MAX letters in all or more of that surname. 'marta_fp' and
-    'tomasvini' read as 'Marta Fischer' and 'Tomas Vandenberg' this way."""
+    """Names of `index` (by_given) that `text` can be short for: the given name, a surname initial, then at
+    most INITIALS_MAX letters in all or more of that surname ('tomasvini' reads as 'Tomas Vandenberg')."""
     found = set()
     for k in {"".join(fc.tokens(r)) for r in readings(text or "", wide)}:
         for n in range(3, len(k)):
@@ -947,11 +819,8 @@ def copied_accounts(cands, matches):
 
 
 def initials_rule(cands, people, countries, copied=(), wide=True):
-    """The given-name-and-initial clause of rule a, by account: {account: {held_names, out, why}}. Such a
-    match is weak, so a second fact decides: the account is out when one of its files is in a country where
-    that held recordist has rows, when the country of a file or of a held row is not known, or when a file
-    of the account matches a recording of the project by fingerprint (`copied`): its owner had a hand in
-    the project's recordings, whatever the country."""
+    """Rule a's given-name-and-initial clause: {account: {held_names, out, why}}; out on a country the held
+    recordist has rows in, an unknown country, or membership of `copied` (a project fingerprint match)."""
     index = by_given(people, wide)
     by_acc = defaultdict(list)
     for c in cands:
@@ -982,11 +851,8 @@ def initials_rule(cands, people, countries, copied=(), wide=True):
 
 
 def fingerprint_doubt(by_id, train_ids, lone_ids):
-    """iNaturalist accounts whose audio touches the project's recordings: {account: set of reasons}.
-    train_ids: the new files that match a training recording at the threshold, whatever their date and
-    place; DEV_TRAIN_FILES of them in one account count. lone_ids: the new files with a lone hit against a
-    held recording; one counts. Neither names the owner of the account, so it is not linked to anyone;
-    it is kept out of the dev part."""
+    """iNaturalist accounts kept out of dev: {account: reasons}, on DEV_TRAIN_FILES of train_ids (files matching
+    training, whatever date and place) or one of lone_ids (lone hits against a held recording)."""
     out = defaultdict(set)
     per = Counter(by_id[i]["account"] for i in train_ids if i in by_id and by_id[i]["source"] == INAT)
     for acc, n in per.items():
@@ -999,10 +865,8 @@ def fingerprint_doubt(by_id, train_ids, lone_ids):
 
 
 def loose_train_names(cands, train_matcher, wide=True):
-    """Login accounts whose login or name may be a training recordist's: any reading of the name test,
-    exact or possible, or a given name followed by a surname initial. Such an account stays out of the dev
-    part. It is not made one unit with that recordist: that takes a real link. train_matcher: the name
-    test over the people to compare with, the existing training recordists or the people of the new rows."""
+    """Login accounts whose login or name may be a person of train_matcher (training recordists, or the new
+    rows' people): exact, possible, or given name and surname initial. Kept out of dev, not linked."""
     index = by_given(train_matcher.people, wide)
     by_acc = defaultdict(list)
     for c in cands:
@@ -1023,17 +887,15 @@ def loose_train_names(cands, train_matcher, wide=True):
 # ----------------------------------------------------------------------------- rule c: the same outing
 
 def near(c, h, km):
-    """True when candidate c and row h can be within km of each other. With coordinates on both sides it is
-    the distance (an obscured place gets OBSCURED_EXTRA_KM more). Without them the countries decide: the
-    same country, or one unknown, counts as near."""
+    """True when c and h can be within km: by distance with coordinates on both sides (OBSCURED_EXTRA_KM more
+    for an obscured place), else by country (the same one, or one unknown)."""
     if c["place"] and h["place"]:
         return cs.km(c["place"], h["place"]) <= km + (OBSCURED_EXTRA_KM if c.get("obscured") else 0.0)
     return not c.get("country") or not h.get("country") or c["country"] == h["country"]
 
 
 def same_place(x, y):
-    """Two rows with coordinates, within OUTING_KM of each other (OBSCURED_EXTRA_KM more when a place is
-    obscured)."""
+    """Two rows with coordinates within OUTING_KM (OBSCURED_EXTRA_KM more when a place is obscured)."""
     return bool(x["place"] and y["place"] and cs.km(x["place"], y["place"]) <= OUTING_KM + (
         OBSCURED_EXTRA_KM if x.get("obscured") or y.get("obscured") else 0.0))
 
@@ -1049,8 +911,7 @@ class Outings:
                 self.wide[h["species"]].append(h)
 
     def hit(self, c, widen_all=False, located_only=False):
-        """The first row that makes c a same-outing hit, with the clause, or (None, '').
-        located_only: only pairs with coordinates on both sides count."""
+        """(first row making c a same-outing hit, clause), or (None, ''); located_only: coordinates on both."""
         if c["day"] is None or not c["species"]:
             return None, ""
         for h in self.same.get((c["species"], c["day"]), ()):
@@ -1063,9 +924,8 @@ class Outings:
         return None, ""
 
     def margin(self, c):
-        """The first row inside the file-level margin of c, with the clause, or (None, ''): the same species
-        within WIDE_DAYS and WIDE_KM of any row, long or not; where a place is missing, within MARGIN_DAYS
-        and by country as near() reads it."""
+        """The first row inside c's file-level margin, with the clause, or (None, ''): the same species within
+        WIDE_DAYS and WIDE_KM of any row; where a place is missing, within MARGIN_DAYS and by country."""
         if c["day"] is None or not c["species"]:
             return None, ""
         for h in self.wide.get(c["species"], ()):
@@ -1090,11 +950,9 @@ def haversine(a, b):
 
 
 def home_ranges(cands, held):
-    """One row per (login account, held recordist) where the account covers RANGE_SHARE or more of the
-    recordist's located rows, RANGE_MIN_ROWS at least: a held row is covered when a file of the account lies
-    within OUTING_KM of it, on any date. The pair is cleared when on some date both recorded and even their
-    two nearest places that day are more than WIDE_KM apart (obscured files get OBSCURED_EXTRA_KM more in
-    both tests)."""
+    """One row per (login account, held recordist) where files of the account lie within OUTING_KM of
+    RANGE_SHARE or more of the recordist's located rows, RANGE_MIN_ROWS at least, on any date. Cleared when on
+    a shared date their nearest places are more than WIDE_KM apart (OBSCURED_EXTRA_KM more if obscured)."""
     hrows = [h for h in held if h["place"]]
     if not hrows:
         return []
@@ -1151,22 +1009,17 @@ def agrees(c, x):
 
 
 def strong(c, x, score):
-    """The evidence a link between two accounts needs, and the naming of an account as a training
-    recordist: a score of LINK_SCORE or more, or a pair that agrees in date and in place. Against the held
-    set agrees() is enough, because there the cautious side is to remove."""
+    """The evidence a link between accounts, or naming an account as a training recordist, needs: a score of
+    LINK_SCORE or more, or agreement in date and in place. Against the held set agrees() is enough."""
     return score >= LINK_SCORE or (agree_date(c, x) and agree_place(c, x))
 
 
 def copies(pairs, threshold, by_id, other, owner, two=None, exempt=()):
-    """Sort fingerprint pairs at or above the threshold into confirmed copies and lone hits.
-
-    pairs: (new id, other id, score). other: id -> row with day and place. owner: other id -> the recordist
-    (or account) that holds it. A new file is a confirmed copy when one of its pairs agrees in date or
-    place. With two='files' it is one too when its account has two files matching recordings of one owner;
-    with two='recordings' those must also be two different recordings. The plan states that second clause
-    for held recordists, so only the comparison against the held set passes `two`. An account in `exempt`
-    is never confirmed by that clause. Returns
-    (confirmed: new id -> owners, lone: new id -> best score, best: new id -> best score)."""
+    """Sort pairs (new id, other id, score) at or above the threshold into confirmed copies and lone hits.
+    other: id -> row; owner: other id -> recordist or account. A pair agreeing in date or place confirms. With
+    two='files', so do two files of an account not in `exempt` matching one owner; two='recordings' needs two
+    different recordings of that owner. Only the comparison against the held set passes `two`.
+    Returns (confirmed: new id -> owners, lone: new id -> best score, best: new id -> best score)."""
     best, agree, per, refs = {}, defaultdict(set), defaultdict(set), defaultdict(set)
     for a, b, s in pairs:
         if s < threshold or a not in by_id or b not in other:
@@ -1200,16 +1053,10 @@ NOT_CAGED = re.compile(r"outside (the )?cage|not in cage", re.IGNORECASE)
 
 
 def temperature_fields(r):
-    """(fields, parse rules that fired) for a BioAcoustica manifest row.
-
-    temp_start_c, temp_end_c: the thermometer readings as numbers, when the unit is degrees Celsius and
-    both lie in TEMP_RANGE. temp_mean_c: their mean (D17), or the one reading given; empty when the two are
-    more than TEMP_SPREAD apart, because no one temperature describes that recording. temp_parsed: 1 when
-    a mean was written, 0 when a reading is given but the unit, the range or the spread rules it out, empty
-    when the row gives none. lamp_lit: the light field names a lamp or a bulb (not a street lamp), or is a
-    bare wattage, or the thermometer note or the biotic-factors note names a lamp. sun: the light field
-    names sun (not 'no sun' or 'sunset'). caged: the substrate field names a cage (not 'outside the cage').
-    Flags are 1, 0, or empty when the fields they are read from say nothing."""
+    """(fields, parse rules that fired) for a BioAcoustica row. temp_start_c, temp_end_c: °C readings inside
+    TEMP_RANGE. temp_mean_c: their mean or the one reading, empty past TEMP_SPREAD. temp_parsed: 1 with a
+    mean, 0 for a reading ruled out, empty with none. lamp_lit, sun, caged: 1, 0, or empty when their fields
+    say nothing."""
     out = {k: "" for k in SELECTION_COLUMNS[10:]}
     rules = []
     unit = (r.get("temperature_unit") or "").strip()
@@ -1258,17 +1105,14 @@ def temperature_fields(r):
 
 
 def exempt_accounts(cands, train):
-    """xeno-canto accounts that are existing training recordists: the recordist field is, to the letter,
-    the recordist of a fold-1 train or ECO-train row."""
+    """xeno-canto accounts whose recordist field is, to the letter, that of a fold-1 train or ECO-train row."""
     names = {t["name"] for t in train}
     return {c["account"] for c in cands if c["source"] == XC and c["names"] and c["names"][0] in names}
 
 
 def sha_groups(cands, decoded=True):
-    """Downloaded files with the same bytes, two or more: {key: files by id}. The key is the sha256 and the
-    size of the file. Where the source gives no sha256 (xeno-canto) and `decoded` is set, it is the hash
-    and the length of the decoded audio; without `decoded` such files are in no group, as in the published
-    selection."""
+    """Downloaded files with the same bytes, two or more: {key: files by id}, keyed by sha256 and size, or
+    (with `decoded`, where the source gives no sha256) by the decoded audio's hash and length."""
     sha = defaultdict(list)
     for c in cands:
         if c["status"] == "ok" and c["sha256"]:
@@ -1292,8 +1136,7 @@ def names_out(cands, project, matches, wide=True):
 
 
 def accounts_out(cands, project, matches, threshold, widen_all=False):
-    """The accounts that each whole-account rule takes out, from these candidates alone, and their
-    confirmed copies of held recordings: ({rule: accounts}, confirmed)."""
+    """({whole-account rule: accounts out}, confirmed copies of held recordings), from these candidates alone."""
     by_id = {c["id"]: c for c in cands}
     held = project["held"]
     outings = Outings(held)
@@ -1307,8 +1150,7 @@ def accounts_out(cands, project, matches, threshold, widen_all=False):
 
 
 def two_hit_groups(pairs, threshold, by_id, held_by_id, exempt):
-    """What the two-hits clause sees: one row per (account, held recordist) with two or more files that hit.
-    No held id is named."""
+    """One row per (account, held recordist) with two or more files that hit; no held id is named."""
     per = defaultdict(dict)
     refs = defaultdict(set)
     for a, b, s in pairs:
@@ -1338,20 +1180,11 @@ def natural(rid):
 
 def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, frozen=None, gone=None, fixed=None,
            drop=()):
-    """Apply every rule. Pure: no disk, no clock. Returns a dict with `selection` (rows of selection.csv),
-    `removed` (rows of removed.csv) and the pieces the report and the checks use.
-
-    complete: the sources whose files are all on disk. The ceiling on lone hits looks at those alone: the
-    lone hits of a source still arriving remove files and cannot move the threshold.
-    frozen: the rows of an earlier selection.csv by id. They are written back as they are; a rule that hits
-    one is noted and the checks decide. Every other row is new: never dev, placed after the frozen rows of
-    its cell, and removed when it would link to a frozen dev unit.
-    gone: the rows of the removed.csv written with that selection, by id, for the files that run screened
-    (read_removed). They stay removed and are written back as they are, so a rerun adds only files that
-    were not on disk before.
-    fixed: the fingerprint threshold of the frozen run. It is used as it is; what the ceiling on lone hits
-    would have chosen is worked out and reported, and decides nothing.
-    drop: the ids of the hand list. Each is removed as listed_by_hand; one that is a frozen row stops the run."""
+    """Apply every rule; pure (no disk, no clock). Returns `selection`, `removed` and what report and checks use.
+    complete: sources all on disk, the only ones the lone-hit ceiling sees. frozen: earlier selection rows by
+    id, written back; other rows are new (never dev, after the frozen rows of the cell). gone: read_removed
+    rows, written back and kept removed. fixed: the frozen threshold, used as it is (the ceiling's choice is
+    reported only). drop: hand-list ids, removed as listed_by_hand; a frozen one stops the run."""
     frozen, gone, drop = frozen or {}, gone or {}, set(drop)
     listed = sorted(drop & set(frozen), key=natural)
     if listed:
@@ -1370,9 +1203,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     by_account = defaultdict(list)
     for c in cands:
         by_account[c["account"]].append(c)
-    # with frozen rows: `old` are the rows whose evidence the frozen run acted on, and every other candidate
-    # is new. What new files alone say against an account with frozen rows takes out the new files of that
-    # account (new_row_held_hit) and is reported (`news`); the frozen rows stay.
+    # with frozen rows: `old` holds the ids the frozen run acted on; `news`, the frozen accounts new files hit
     old = settled(frozen, gone) if frozen else None
     past_cands = [c for c in cands if c["id"] in old] if frozen else []
     has_frozen = {by_id[i]["account"] for i in frozen}
@@ -1388,8 +1219,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         return [i for i in ids if old is not None and i not in old]
 
     def shown(acc, names):
-        """The new files that alone show one of these names for the account: none when a row of the frozen
-        run shows one too."""
+        """The account's new files that alone show one of these names: none if a frozen-run row shows one."""
         files = [f for f in by_account[acc] if set(f["persons"]) & set(names)] if old is not None else []
         return [] if any(f["id"] in old for f in files) else [f["id"] for f in files]
 
@@ -1399,10 +1229,8 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                 for f in by_account[acc]]
 
     def account_out(acc, rule, before):
-        """Take the files of an account out by a whole-account rule. before: the accounts the rule takes
-        out on the rows of the frozen run alone. An account with frozen rows that is not among them is out
-        on the word of new files: those go, the frozen rows stay, and the account is reported. (With no
-        new file of its own it is the rule that changed, which not_applied reports.)"""
+        """Take an account's files out by a whole-account rule. before: the accounts the rule takes out on the
+        frozen run's rows alone. A frozen account not among them loses only its new files, and is reported."""
         aside = acc in has_frozen and acc not in before
         if aside and any(c["id"] not in old for c in by_account[acc]):
             news[acc].add(rule)
@@ -1433,12 +1261,12 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             out(c, "no_person")
     sha = sha_groups(cands)
     past_mixed = mixed_species(past_cands, decoded=False)
-    for group in sha.values():                                # one file, two species: the label is not reliable
+    for group in sha.values():
         if len({c["species"] for c in group}) > 1:
             for c in group:
                 out(c, "byte_identical_species_conflict")
             if any(c["id"] in frozen and c["id"] not in past_mixed for c in group):
-                for c in group:                               # a frozen row stays; what speaks against it goes
+                for c in group:
                     if c["id"] not in old:
                         out(c, "new_row_species_conflict")
 
@@ -1627,8 +1455,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                             links.join(acc, other, "same name", shown(acc, [p]) + shown(other, [m[1]]))
             if by_account[acc][0]["source"] in LOGIN_SOURCES and len(fc.tokens(p)) >= 2:
                 by_display[cs.name_key(p)][acc].add(p)
-    # the first of a group is joined to each other one: with frozen rows it is one that a row of the frozen
-    # run puts in the group, so that the links of that run do not hang on a new file
+    # the first of a group is joined to each other one; with frozen rows, one the frozen run puts there
     for accs in by_display.values():
         first, *rest = sorted(accs, key=lambda a: (bool(shown(a, accs[a])), a))
         for other in rest:
@@ -1638,8 +1465,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         for c in people[1:]:
             if c["account"] != people[0]["account"]:
                 links.join(people[0]["account"], c["account"], "byte-identical file", new(people[0]["id"], c["id"]))
-    # a fingerprint pair links two accounts, or names an account as a training recordist, on strong
-    # evidence only (LINK_SCORE, or date and place both): a wrong link merges two people for good
+    # a fingerprint pair links accounts, or names a training recordist, on strong evidence only
     for a, b, s in matches["train"]:
         if s >= threshold and a in by_id and b in train_by_id and strong(by_id[a], train_by_id[b], s):
             links.join(by_id[a]["account"], tnode[train_owner[b]], "confirmed copy of a training recording", new(a))
@@ -1662,9 +1488,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             for y in group[i + 1:]:
                 if x["account"] != y["account"] and same_place(x, y):
                     links.join(x["account"], y["account"], "shared outing", new(x["id"], y["id"]))
-    # what keeps an account out of the dev part without making it one unit with anybody: a shared outing
-    # with a training recording (same species; or any species on the same date and place), and a login or
-    # name that may be a training recordist's
+    # out of dev, unlinked: an outing with a training recording, or a login or name that may be a trainer's
     train_outings = Outings(train)
     train_day = defaultdict(list)
     for t in train:
@@ -1680,8 +1504,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
     loose = loose_train_names(cands, train_matcher)
     for acc in loose:
         never_dev[acc].add("possible name match to a training recordist")
-    # the people of the kept rows that are not login accounts train as well, so the same holds for them
-    # (those rows are settled here: nothing below removes one, save for a link to a frozen dev unit)
+    # likewise for the people of the kept rows that are not login accounts: they train too
     people = {p for c in cands if c["source"] not in LOGIN_SOURCES and c["status"] == "ok" and not hits[c["id"]]
               for p in c["persons"] if p and p.strip()}
     loose_new = loose_train_names(cands, fc.Held(people)) if people else set()
@@ -1713,17 +1536,14 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
         persons = sorted(m[6:] for m in members if m.startswith("train:"))
         accounts = sorted(m for m in members if not m.startswith("train:"))
         assert len(persons) <= 1, f"two training recordists in one unit: {persons}"
-        # one string per unit: the existing person's own, else a frozen training unit of the group, else
-        # the first account of the group
+        # the unit: the existing person's, else a frozen training unit of the group, else its first account
         kept = sorted({frozen_unit[m] for m in accounts if m in frozen_unit and frozen_part[frozen_unit[m]] == "train"})
         name = persons[0] if persons else kept[0] if kept else (accounts[0] if accounts else root)
         for m in accounts:
             unit_of[m] = frozen_unit.get(m, name)
         if persons:
             unit_train[name] = persons
-        # a new file may not join a frozen dev unit: neither by its own account nor through a link, made
-        # or left out. An account with frozen training rows keeps its other new files: only the files
-        # that carry a left-out link went, above. Every such file is marked, whatever else removes it.
+        # a new file may not join a frozen dev unit by its account or by a link, made or left out
         if any(m in dev_accounts or m in ends for m in accounts):
             for m in accounts:
                 if m not in frozen_unit or m in dev_accounts:
@@ -1750,9 +1570,8 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             dev_pool.append(u)
         part_of[u] = "dev" if ok and seeded("dev", u) < DEV_SHARE else "train"
 
-    # ---- no dev unit shares a date and a place with a selected training file, whatever the species:
-    # the unit goes to the training part, and so on until nothing moves (a frozen dev unit stays, and
-    # the new file goes)
+    # ---- a dev unit sharing a date and place with a selected training file goes to training, until nothing
+    # moves; a frozen dev unit stays, and the new file goes
     by_day = defaultdict(list)
     for i in alive_ids:
         c = by_id[i]
@@ -1792,8 +1611,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
                     out(by_id[d], "dev_matches_train")
     alive_ids = {c["id"] for c in cands if not hits[c["id"]]}
 
-    # ---- priority: observer rounds, seeded, inside each (source, part, species); new rows come after the
-    # frozen rows of their cell
+    # ---- priority: seeded observer rounds per (source, part, species), new rows after the frozen ones
     last = Counter()
     for row in frozen.values():
         k = (row["source"], row["part"], row["species"])
@@ -1825,8 +1643,7 @@ def screen(cands, project, matches, gate, widen_all=False, complete=SOURCES, fro
             rnd += 1
     selection.sort(key=lambda r: (SOURCES.index(r["source"]), r["part"], r["species"], r["priority"]))
 
-    # ---- with frozen rows: what today's name rule and byte-identical test would change in them. Reported,
-    # not applied: a frozen row is judged as its run judged it.
+    # ---- with frozen rows: what today's name rule and byte-identical test would change in them, reported only
     not_applied = None
     if frozen:
         old_matcher = held_matcher(project, wide=False)
@@ -1887,15 +1704,11 @@ ZEROS = ["rule_a", "rule_b", "rule_c", "rule_d", "account_out", "held_or_dropped
 
 def violations(selection, cands, project, matches, threshold, links, widen_all=False, frozen=None, gone=None,
                drop=()):
-    """Count what must be zero, from the selection rows and the inputs alone: nothing the screen wrote down
-    about its own decisions is trusted here, save for the links it left out, and those are checked against
-    the rows. Returns {check: [recording ids]}.
-
-    A row's own name, fingerprint, outing and place are checked on every row. What other files say about a
-    row's account or its bytes is taken from all candidates for a new row. For a frozen row it must also
-    follow from the rows the frozen run acted on (settled), under the name rule and the byte-identical
-    test of that run: the screen never removes a frozen row, so one that those rows speak against stops
-    the run here, and what only new files say is not held against it."""
+    """Count what must be zero from the selection rows and the inputs alone (of the screen's own records,
+    only the links it left out, checked against the rows). Returns {check: [recording ids]}. What other
+    files say about a row's account or bytes comes from all candidates; for a frozen row it must also follow
+    from the rows the frozen run acted on (settled), under that run's name rule and byte-identical test.
+    A frozen-row hit stops the run (D31)."""
     by_id = {c["id"]: c for c in cands}
     bad = {k: [] for k in ZEROS}
     frozen = frozen or {}
@@ -1952,8 +1765,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
     for rid, r in rows.items():                               # one priority, one row, in each cell
         if cells[(r["source"], r["part"], r["species"], str(r["priority"]))] > 1:
             bad["other_rule"].append(rid)
-    # the unit column: never a held person's name; an account that is an existing training recordist by
-    # name carries that person's string; one account has one unit
+    # the unit column: no held name, a training recordist's own string, one per account
     held_keys = {cs.name_key(n) for n in project["held_names"]} | {cs.name_key(h["unit"]) for h in project["held"]}
     person_of_name = {t["name"]: t["person"] for t in project["train"]}
     by_key = defaultdict(set)
@@ -1978,7 +1790,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
         if len(unit_of_account[by_id[rid]["account"]]) > 1:
             bad["unit_of_an_account_differs"].append(rid)
     part = {rid: r["part"] for rid, r in rows.items()}
-    for a, b, s in matches["new"]:                            # two selected files that are one recording
+    for a, b, s in matches["new"]:
         if s >= threshold and a in part and b in part and by_id[a]["account"] != by_id[b]["account"] \
                 and strong(by_id[a], by_id[b], s):
             bad["copy_between_selected_files"] += [a, b]
@@ -1994,8 +1806,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
     for w in links.why:
         _, a, b = w
         if w in links.left:
-            # a link the screen did not make, because only new files carry it and it reaches a frozen dev
-            # unit: then none of those files is selected, and no file of an end that has no frozen row
+            # a left-out link: none of its files is selected, nor a new file of an end with no frozen row
             bare = {x for x in (a, b) if x not in with_frozen}
             bad["dev_linked_to_training"] += [rid for rid in rows if rid in links.left[w]
                                               or (rid not in frozen and by_id[rid]["account"] in bare)]
@@ -2006,9 +1817,7 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
     train_keys = set()
     for t in project["train"]:
         train_keys |= {k for k in name_keys(t["name"]) if len(k) >= 2}
-    # a dev account may not have the login or name of somebody who trains: an existing training recordist,
-    # or a person of the selected rows that are not login accounts. A frozen dev row is held to the first
-    # only, under the name rule of its run.
+    # no dev login or name of a training recordist or selected non-login person (frozen rows: the first only)
     dev_cands = [by_id[r["recording_id"]] for r in dev]
     trainers = fc.Held(set(person_of_name))
     people = {p for r in trn if r["source"] not in LOGIN_SOURCES
@@ -2048,9 +1857,9 @@ def violations(selection, cands, project, matches, threshold, links, widen_all=F
     for a, b, s in matches["new"]:
         if s >= threshold and part.get(a) and part.get(b) and part[a] != part[b]:
             bad["dev_fingerprint_match_with_training"].append(a if part[a] == "dev" else b)
-    for a in train_hit & set(part):                           # a selected copy of a training recording
+    for a in train_hit & set(part):
         bad["other_rule"].append(a)
-    for rid, was in frozen.items():                           # a published row is there, unchanged
+    for rid, was in frozen.items():
         if rid not in rows or any(str(rows[rid][k]) != str(was[k]) for k in SELECTION_COLUMNS):
             bad["frozen_row_changed"].append(rid)
     if frozen:
@@ -2172,8 +1981,7 @@ def report(res, cands, project, seen, zeros):
         "files": len(res["m_hit"]),
         "files_no_other_rule_removes": sum(hits[i] == ["c_margin"] for i in res["m_hit"]),
         "by_source_clause_and_held_set": {f"{s} | {cl} | {hs}": n for (s, cl, hs), n in sorted(margin.items())}}
-    # what the country fallback costs: accounts whose every rule c hit is against a held row with no
-    # coordinates, and their files that no other rule removes
+    # accounts whose every rule c hit is through the country, and their files no other rule removes
     by_country = ({by_id[i]["account"] for i in res["c_hit"]}
                   - {by_id[i]["account"] for i, (_, cl) in res["c_hit"].items() if "country" not in cl})
     c_rules = {"c_outing", "account_c_outing"}
@@ -2354,7 +2162,7 @@ def report(res, cands, project, seen, zeros):
                "copies_between_selected_files_of_two_accounts": res["copy_pairs"],
                "files_removed_as_copy_of_new": dict(Counter(by_id[i]["source"] for i, v in hits.items()
                                                             if "copy_of_new" in v))}
-    # the plan links such accounts for the draw; it does not pass a removal on along a link
+    # selected accounts that share a unit with a removed account
     acc_rules = ("a_name", "account_c_outing", "account_confirmed_copy", "account_home_range")
     gone_units = {res["unit_of"][c["account"]] for c in cands if set(hits[c["id"]]) & set(acc_rules)}
     gone_accounts = {c["account"] for c in cands if set(hits[c["id"]]) & set(acc_rules)}
@@ -2569,8 +2377,7 @@ def load_candidates(a):
 
 
 def still_to_arrive(cands, classes):
-    """Class-species rows per source that are not on disk and may still come: a source with none is
-    complete, and only then does the ceiling on lone hits look at it."""
+    """Class-species rows per source that are not on disk and may still come; a source with none is complete."""
     return Counter(c["source"] for c in cands
                    if c["species"] in classes and (c["status"] == "pending" or c["status"].startswith("deferred")))
 
@@ -2581,8 +2388,7 @@ def on_hold(doc):
 
 
 def read_drop(path):
-    """The hand list of ids to remove: one id per line, '#' starts a comment. Returns the ids and what the
-    report says of the file. No file, no ids."""
+    """The hand list (one id per line, '#' starts a comment): the ids and the report's entry. No file, no ids."""
     path = Path(path)
     if not path.exists():
         return set(), {"file": str(path), "sha256": "", "ids_listed": 0}
@@ -2606,9 +2412,7 @@ def read_frozen(path):
 
 
 def read_removed(path):
-    """The rows of the removed.csv written with a frozen selection, by id, for the files that run screened.
-    A row whose reported rule is one of TRANSIENT is left out: the file was not on disk then, or had no
-    fingerprint yet, so no rule was the last word on it and this run screens it afresh."""
+    """The frozen selection's removed.csv rows by id, less those with a TRANSIENT rule (screened afresh)."""
     rows = read_csv(path)
     missing = [c for c in REMOVED_COLUMNS if rows and c not in rows[0]]
     if missing:
@@ -2617,9 +2421,8 @@ def read_removed(path):
 
 
 def settled(frozen, gone):
-    """With frozen rows: the ids whose evidence the earlier run acted on. They are its selected rows and
-    the files it screened and removed, less the files it set aside (SET_ASIDE): what such a file says
-    against a frozen row was reported then and is not counted now. Every other candidate is new."""
+    """With frozen rows: the ids whose evidence the earlier run acted on: its selected rows and the files it
+    removed, less those it set aside (SET_ASIDE). Every other candidate is new."""
     return set(frozen) | {i for i, r in (gone or {}).items() if not set(r["all_rules"].split(";")) & set(SET_ASIDE)}
 
 
@@ -2698,8 +2501,7 @@ def uncaught_copies(res):
 
 
 def write_details(res, project, work):
-    """Pair-level detail for a reader, under the work folder. It names held ids, so it stays out of
-    experiments/."""
+    """Pair-level detail under the work folder: it names held ids, so never under experiments/."""
     by_id = res["by_id"]
     held = {h["id"]: h for h in project["held"]}
     t = res["threshold"]

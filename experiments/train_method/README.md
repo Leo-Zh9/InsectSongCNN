@@ -85,8 +85,9 @@ builds on T0's recipe (`--seed 1 --temp-w 0.5`).
 ### T5: adaptive learning rate on T1's recipe (seed 1)
 
 In the final stage the rate holds at its peak; the half-A rule cuts it 0.3x after pass 7 of 10 and again after pass
-9 (both cuts used). Recordist-balanced MAE (`screen_T5.json`, `select_T5.json`, `select_T0_halfT5.json`,
-`select_T1_halfT5.json`):
+9 (both cuts used). The fixed halves exist because T5's `--lr-plateau` scheduler watches half A only; `--half-from`
+reads T0 and T1 on T5's own halves, and a half-B read never sees half B in selection. Recordist-balanced MAE
+(`screen_T5.json`, `select_T5.json`, `select_T0_halfT5.json`, `select_T1_halfT5.json`):
 
 | | Full val, final pass | T5 minus T0 (range) | Half B (T5 never watched it), final pass | Half B, pass picked on half A |
 |---|---|---|---|---|

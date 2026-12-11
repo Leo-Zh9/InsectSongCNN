@@ -107,7 +107,8 @@ features at the candidate split hold the temperature information as well as v3's
   output, and h. Average features over real windows, then over the recording's groups, as the scorer does.
 - **Species probe** (names the split point, no val): ECO-train, 2,887 recordings, five folds by recordist (seeded,
   balanced by count); multinomial logistic regression on standardised features, L2 fixed at 1e-3, LBFGS 200 steps;
-  recordist-balanced top-1 on held-out recordists, anchored by each network's own clf.
+  recordist-balanced top-1 on held-out recordists, anchored by each network's own clf; 80 logistic fits over both
+  checkpoints.
 - **Temperature probe** (yes or no, on val): fold-1 val, five folds by recordist; target y minus the B1 species mean
   (train labels, true species); ridge on standardised features, alpha from 1e-2 to 1e4 by inner recordist-grouped
   CV inside the fit folds; recordist-balanced MAE of B1 + probe. Fitted only at the named split point's read point

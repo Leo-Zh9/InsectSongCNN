@@ -1,40 +1,25 @@
 """An audio fingerprint that survives re-encoding, resampling, gain and trimming.
 
-It answers one question: is this file a copy of a recording we already hold? It is used to keep copies of
-held-out recordings (fold-1 val and test, ECO-test) out of training, and second copies of training
-recordings out of the expanded set. It reads no labels.
+Answers whether a file copies a recording already held: keeps copies of held-out recordings (fold-1 val and test,
+ECO-test) out of training and second copies of training recordings out of the expanded set. Reads no labels. Design,
+settings and threshold (measured by data/fingerprint_gate.py): experiments/expand_data/FINGERPRINT.md.
 
-What is compared. A recording is the dB spectrogram prepare_data.py stores (5 s windows, the first 60 s,
-whole windows only). The bins of each of 44 bands (344 Hz wide, 1.0 to 16.2 kHz) are summed as power and
-averaged over 23 ms; that band power is what a store holds. The fingerprint is one sign per band edge and
-frame: band energy in dB over 46 ms frames, differenced in time (a frame against the next frame that does
-not overlap it) and then across neighbouring bands, and only the sign kept. Gain, a tilted frequency
-response and a steady hum all drop out of a double difference; a codec changes few signs. New audio is
-decoded by ffmpeg and goes through prepare_data.Spec and the same float16 dB values as a stored shard, so
-a fingerprint from a file and one from that file's shard are the same array.
-
-Score. Two fingerprints are slid against each other. At every lag where they overlap by at least 4 s, the
-score is the normalised cross-correlation of the overlapping parts (one correlation over all bands and
-frames, the mean over the overlap taken off each side). The pair's score is the largest over lags, and the
-lag says where the second recording starts inside the first. Unrelated recordings score near 0.03, an
-untouched copy 1.0.
-
-Candidates. A recording is compared with every reference recording of its genus plus the 20 references
-nearest by a coarse spectrum (the mean spectrum in dB of each 5 s stretch), so a wrong genus label does not
-hide a copy.
-
-Store. A folder: index.csv (key, bytes, frames, start, note), power.f32 (frames x bands float32, band power,
-all recordings end to end) and meta.json (the layout). The key is a
+Input: the dB spectrogram prepare_data.py stores (5 s windows, the first 60 s, whole windows only); new audio passes
+through ffmpeg and prepare_data.Spec to the same float16 dB values, so a file and its shard give the same array.
+Store: a folder with index.csv (key, bytes, frames, start, note), power.f32 (frames x bands float32 band power of 44
+bands, 344 Hz wide, 1.0 to 16.2 kHz, 23 ms rows, all recordings end to end) and meta.json (the layout). The key is a
 recording id for shards and a file name for audio files; a file is redone only when its name or size changes.
+Fingerprint: per band edge and 46 ms frame, the sign of band energy in dB differenced in time (against the next frame
+that does not overlap it), then across neighbouring bands. Score: the largest normalised cross-correlation over lags
+with at least 4 s of overlap; the lag is where the second recording starts inside the first; an untouched copy scores
+1.0. Candidates: every reference of the query's genus plus the 20 nearest by a coarse spectrum (each 5 s stretch).
 
     uv run --offline python -I data/fingerprint.py fingerprint --out data/.cache/expand/fp/NAME \\
         (--audio-dir DIR | --files LIST | --shards DIR --clips CSV --ids LIST) [--workers 4]
     uv run --offline python -I data/fingerprint.py score --query STORE --ref STORE --out matches.csv \\
         [--query-genus CSV --ref-genus CSV] [--threshold T] [--workers 4]
 
-Audio files are untrusted: only ffmpeg opens them (local-file protocol only), and this script is run with
--I from the repo. The settings below were chosen and the threshold measured by data/fingerprint_gate.py;
-see experiments/expand_data/FINGERPRINT.md.
+Audio files are untrusted: only ffmpeg opens them (local-file protocol only); this script runs with -I from the repo.
 """
 import argparse
 import csv
@@ -230,15 +215,11 @@ def scale_energy(power, scale):
 
 
 def fingerprint(power, settings=SETTINGS):
-    """Stored band power -> fingerprint, frames x bands float64.
+    """Stored band power -> fingerprint, frames x bands float64; empty when too short for one value.
 
-    A fingerprint frame is the mean power of `taps` stored frames, on the energy scale. With diff "tf" each
-    value is the sign of a double difference: how the step from one band to the next changed between a
-    frame and the frame right after it (the two frames do not overlap, and a value is given at every
-    stored frame). The sign is +1, -1, or 0 where nothing changed. A level change, a steady hum and the
-    slow shape of the song all drop out; what is left is the fine grain of the recording. With diff "t"
-    the difference is in time only. With diff "" there are no differences: the energy, each band minus its
-    median. Empty when the recording is too short for one value."""
+    A frame is the mean power of `taps` stored frames (energy scale), one value per stored frame. diff "tf": the sign
+    (+1, -1, or 0 where nothing changed) of how the band-to-band step changes from a frame to the next one that does
+    not overlap it; "t": in time only; "": no differences, the energy with each band's median taken off."""
     p = np.asarray(power, dtype=np.float64)
     k = settings.taps
     need = k if settings.diff == "" else 2 * k

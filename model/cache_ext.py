@@ -1,75 +1,40 @@
-"""Build an extra cache (the v3 cache layout plus records.csv) from one source's spectrogram shards and the
-selection file.
+"""Build an extra cache (the v3 layout plus records.csv) from one source's spectrogram shards and the selection file.
 
     uv run --offline python -I model/cache_ext.py --name inat --source inaturalist --train-cap 200 --dev-limit 30
 
-Input: a prepare folder (--shards, default data/.cache/expand/<name>/) holding spectrograms/, clips.csv and
-prepare_failures.csv as data/prepare_data.py wrote them, and the selection file (--selection) with one row per
-selected recording and the columns recording_id, source, part (train or dev), priority (an integer, lowest
-first), species, unit, licence, lossless (1 or 0), and optionally a temperature column named by
---temperature-column. Only the rows whose source equals --source are read. With --temperature-column the
-file must also have the column temp_parsed, and a row of the source that has a temperature must have
-temp_parsed 1 and a value from 0 to 50 (degrees Celsius), or the build stops. --selection defaults to the
-frozen file, experiments/expand_data/frozen/selection.csv.
+Input: a prepare folder (--shards, default data/.cache/expand/<name>/) with spectrograms/, clips.csv and
+prepare_failures.csv from data/prepare_data.py, and the rows of --source in the selection file (--selection, default
+experiments/expand_data/frozen/selection.csv) with the columns recording_id, source, part (train or dev), priority
+(an integer, lowest first), species, unit, licence, lossless (1 or 0); with --temperature-column also that column and
+temp_parsed, and a row with a temperature needs temp_parsed 1 and a value from 0 to 50 degrees Celsius.
 
-clips.csv must list each recording once: its rows together, in one shard, each start once. A recording that
-comes back after another one, sits in two shards or repeats a start stops the build.
+The build stops when clips.csv lists a recording twice, in two shards or with a repeated start; on a dev row in a
+cache other than "inat"; on a selected id in the fold-1 split file or a species outside fold-1 train's list; on a
+selected recording in neither clips.csv nor prepare_failures.csv (unless --allow-unprepared); on a drop-list row that
+names a recording of clips.csv but none of its stored windows (unless --allow-unmatched-drops); and, before reading
+anything, when a selected row --out does not hold lacks verdict pass in --dedup-pass (data/dedup.py check). A rebuild
+whose selected ids are exactly the ids --out holds needs no pass file.
 
-What is taken, per species and part, in priority order (ties by recording id): a recording that has at least one
-song window (the song rule of data/song_rule.py, as v3), until --train-cap train recordings or --dev-limit dev
-recordings of the species are in. A recording with no song window or a decode failure does not count toward the
-cap or the limit. Only the cache named "inat" may hold dev recordings; any other name stops on a dev row. A
-selected id that is listed in the fold-1 split file, or a species outside fold-1 train's list, stops the build.
+Choice, per species and part in priority order (ties by recording id): recordings with a song window (data/song_rule.py)
+until --train-cap train or --dev-limit dev recordings of the species are in; no song window or a decode failure counts
+toward neither. --cap-used names the used.csv of earlier caches of the source; their used train recordings count
+toward --train-cap first (notes/DECISIONS.md D10).
 
---cap-used FILE [FILE ...] names the used.csv of caches built earlier from the same source: their used train
-recordings count toward --train-cap per species before any of this selection's, so a cache of late rows keeps the
-cap of the source as a whole (DECISIONS D10: a late row comes after the frozen rows of its species, which the earlier
-cache already took). A species whose earlier count reaches the cap takes nothing here.
+--drop-windows: a csv of recording_id, start_s, flag (data/speech_flag.py writes speech_windows.csv); a stored window
+listed with flag 1 is flagged (notes/DECISIONS.md D20). A flagged song window is never cached. Backgrounds (the 10th
+percentiles the cache subtracts) come from the unflagged stored windows, or all of them when every one is flagged. In a
+recording with a flagged window a song window stays only if it passes the song rule against the unflagged background,
+recomputed from the stored float16 windows, so it can differ from prepare's by the rounding (check_recompute).
 
---drop-windows FILE names a csv with the columns recording_id, start_s, flag (data/speech_flag.py writes one
-per source as speech_windows.csv). A stored window whose recording and start are listed with flag 1 is a
-flagged window. With a list:
-- a flagged song window is left out before anything is counted, so it is never cached;
-- a recording's backgrounds (the 10th percentiles the cache subtracts) come from its stored windows that are
-  not flagged. Only a recording whose every stored window is flagged would fall back to all of them, and
-  such a recording has no window to cache;
-- in a recording with a flagged window, a song window stays only if it still passes the song rule against the
-  background of the windows that are not flagged: the rule's statistic was measured by prepare_data.py
-  against a background over all windows, and a spoken announcement has a lower noise level than the field
-  recording after it, so steady field noise can pass. The background (each bin's median over the live
-  frames) and the statistic (prepare_data.excess_p99) are recomputed from the stored float16 windows;
-  prepare took the median before rounding to float16, so the recomputed statistic can differ from
-  prepare's by the rounding of the background (see check_recompute);
-- a recording left with no song window counts as "no usable window", not toward the cap or the limit;
-- every row of the list (flag 1 or 0) that names a recording of clips.csv must name one of its stored
-  windows. A row that does not is unmatched, which is what a list on another clock looks like (the tape's
-  time where clips.csv counts from the span's start), and the build stops unless --allow-unmatched-drops.
-  Rows of recordings that are not in clips.csv are ignored.
-Without a list nothing of this applies and the files are as before.
-
-Writes --out (default <shards>/v3):
-- index.csv, spec.npy, env.npy, meta.json: as model.cache_v3.build writes them, song windows only, every
-  window minus backgrounds taken over all of the recording's stored windows (with a drop list: over those
-  that are not flagged). index.csv's part is "train" for a
-  train recording and "val" for a dev recording; train recordings come first, each part sorted by id.
-  meta.json's standardisation is replaced by v3's (the cache's own is kept under "norm_own"). meta.json
-  also holds selection_sha256 (the source's selection rows as read) and options (the temperature column,
-  the lossless-only switch, the drop list's name and hash, and whether unmatched rows were allowed).
-- records.csv: one row per recording of index.csv, in index order, with the columns recording_id, species,
-  unit, part (train or dev), source, lossless, temperature_c. temperature_c is blank unless
-  --temperature-column is given; with --temperature-lossless-only it is also blank on lossy rows.
-- used.csv: every selected recording of the source with used (1 or 0), song_windows (after the drop list
-  and the song rule against the unflagged background), dropped_windows (song windows the drop list left out)
-  and the reason: used, no song window, no usable window (song windows, none of them left), over the cap,
-  over the dev limit, decode failure (detail: the failure's name), or not prepared. detail is
-  "rule_failed=N" for a recording with N song windows that fail the rule against the unflagged background.
-
---dedup-pass FILE: every selected row of the source that --out does not already hold must be in the pass file
-data/dedup.py check wrote, with verdict pass; without it the build stops before anything is read. Only a rebuild
-whose selected ids are exactly the ids --out holds needs none.
-
-The same inputs give the same index.csv, records.csv and used.csv, byte for byte. A recording that is neither
-in clips.csv nor in prepare_failures.csv was not prepared; the build stops on one unless --allow-unprepared.
+Writes --out (default <shards>/v3); the same inputs give the same index.csv, records.csv and used.csv, byte for byte:
+- index.csv, spec.npy, env.npy, meta.json as model.cache_v3.build writes them: song windows only, minus backgrounds;
+  part "train" for a train recording, "val" for a dev one; train first, each part sorted by id. meta.json holds v3's
+  standardisation (the cache's own under "norm_own"), selection_sha256 and options (the switches and drop list hash).
+- records.csv: one row per recording in index order: recording_id, species, unit, part (train or dev), source,
+  lossless, temperature_c (blank without --temperature-column, and on lossy rows with --temperature-lossless-only).
+- used.csv: every selected recording with song_windows, dropped_windows, used (1 or 0), reason (used, no song window,
+  no usable window when none of its song windows is left, over the cap, over the dev limit, decode failure, not
+  prepared) and detail (the failure's name, or rule_failed=N for N song windows that fail the rule).
 """
 import argparse
 import csv
@@ -178,8 +143,7 @@ def read_selection(path, source, temperature_column=None):
 
 
 def read_drops(path):
-    """A drop list: (recording_id, start in ms) -> 1 for a flagged window, 0 for a listed one that is not.
-    A window listed twice stops."""
+    """A drop list: (recording_id, start in ms) -> flag, 1 for a flagged window or 0; a window listed twice stops."""
     with open(path, newline="") as f:
         reader = csv.DictReader(f)
         missing = [c for c in DROP_COLUMNS if c not in (reader.fieldnames or [])]
@@ -201,22 +165,18 @@ def flagged_pairs(drops):
 
 
 def background_windows(stored, flagged):
-    """The stored windows a recording's backgrounds are taken over: those that are not flagged, or all of
-    them when every one is flagged. -> (windows, whether it fell back)."""
+    """Backgrounds' windows: the unflagged stored ones, or all when every one is flagged. -> (windows, fell back)."""
     flagged = set(flagged)
     clean = [x for x in stored if x not in flagged]
     return (clean, False) if clean else (list(stored), True)
 
 
 def read_shards(folder, drops=None):
-    """What prepare_data.py left in a prepare folder: recording_id -> its stored windows, its song windows
-    (both as (shard, index), in clips.csv order; song windows in `drops` left out), the number of song windows
-    left out, and its native rate; and recording_id -> failure name for the recordings that never decoded.
-    `drops` is what read_drops gives. `unmatched` counts its rows (flag 1 or 0) that name a recording of
-    clips.csv but none of its stored windows. `flagged`: recording_id -> its stored windows with flag 1 in
-    `drops`, of any kind; `background`: recording_id -> the windows its
-    backgrounds are taken over (background_windows); `fallback`: the recordings whose every stored window is
-    flagged; `song_rows`: recording_id -> the clips.csv rows of its song windows, in the same order."""
+    """What prepare_data.py left in a prepare folder, per recording_id: stored, song (both (shard, index) in clips.csv
+    order, flagged song windows left out), dropped (their count), native (rate), failed (failure name, never decoded),
+    flagged (stored windows with flag 1 in `drops`, from read_drops), background (background_windows), song_rows
+    (clips.csv rows of song windows); fallback: recordings whose every stored window is flagged; unmatched: rows of
+    `drops` (flag 1 or 0) that name a recording of clips.csv but none of its stored windows."""
     folder, drops = Path(folder), drops or {}
     with open(folder / "clips.csv", newline="") as f:
         clips = list(csv.DictReader(f))
@@ -269,8 +229,7 @@ def read_shards(folder, drops=None):
 
 def rule_background(specs):
     """Each bin's median over the live frames of the given windows (m x F x T, as stored), as
-    prepare_data.features takes it over all of a recording's windows, rounded to float16 as prepare stores
-    it."""
+    prepare_data.features takes it, rounded to float16 as prepare stores it."""
     import prepare_data as pd
     frames = np.concatenate([np.asarray(x, dtype=np.float32) for x in specs], axis=1)
     live = frames.max(axis=0) > pd.FLOOR_DB
@@ -279,9 +238,8 @@ def rule_background(specs):
 
 
 def rule_statistics(spectro, background, windows):
-    """The song rule's statistic of each of `windows`, against the rule's background taken over the windows
-    `background` (both lists of (shard, index)): what prepare_data.py would have written had it stored only
-    the background windows."""
+    """The song rule's statistic of each of `windows` against the background taken over `background` (both lists of
+    (shard, index)), as prepare_data.py would write it had it stored only the background windows."""
     import prepare_data as pd
     sh = cache_v3.Shards(spectro)
     bg = rule_background([sh.get("spec", s)[i] for s, i in background])
@@ -311,9 +269,8 @@ def recheck_song(folder, sh, rule=None, ids=None):
 
 
 def check_recompute(folder, ids, rule=None):
-    """How far the recomputed statistic is from the one in clips.csv when the background is taken over all
-    stored windows, for the given recordings: the largest absolute difference in dB, and the number of
-    windows whose song rule result differs. It measures what the float16 rounding costs."""
+    """For the given recordings, the recomputed statistic (background over all stored windows) against clips.csv's:
+    the largest absolute difference in dB and the windows whose song rule result differs (the float16 rounding)."""
     rule = rule or song_rule.load_rule()
     folder = Path(folder)
     with open(folder / "clips.csv", newline="") as f:
@@ -348,12 +305,10 @@ def read_cap_used(paths):
 
 def choose(selection, song_count, failed, train_cap=None, dev_limit=None, dropped=None, rule_failed=None,
            taken_before=None):
-    """One used.csv row per selected recording. song_count: recording_id -> song windows (after the drop
-    list), for every recording in clips.csv; failed: recording_id -> failure name; dropped: recording_id ->
-    song windows the drop list left out; rule_failed: recording_id -> song windows that fail the rule against
-    the unflagged background. The cap and the limit are counted per species over the recordings taken, in
-    priority order (ties by id), so a recording without a song window uses none of them. taken_before: species
-    -> train recordings an earlier cache of the source used, counted toward the cap first (--cap-used)."""
+    """One used.csv row per selected recording, sorted by id. Per recording_id: song_count (song windows after the
+    drop list, every recording in clips.csv), failed (failure name), dropped (song windows the list left out),
+    rule_failed (song windows failing the rule against the unflagged background). Cap and limit count per species
+    in priority order (ties by id); taken_before: species -> earlier caches' train recordings, counted first."""
     dropped, rule_failed = dropped or {}, rule_failed or {}
     limit = {"train": train_cap, "dev": dev_limit}
     full = {"train": OVER_CAP, "dev": OVER_LIMIT}
@@ -381,9 +336,8 @@ def choose(selection, song_count, failed, train_cap=None, dev_limit=None, droppe
 
 
 def make_plan(used, shards):
-    """The plan model.cache_v3.build takes: train recordings, then dev recordings (index part "val"), each
-    sorted by id. A plan row's "stored" is what cache_v3 takes the backgrounds over: the recording's stored
-    windows, without the flagged ones when there is a drop list."""
+    """The plan model.cache_v3.build takes: train, then dev recordings (part "val"), each sorted by id. A row's
+    "stored" is what cache_v3 takes the backgrounds over (read_shards' background)."""
     plan = []
     for part in ("train", "dev"):
         for r in used:
@@ -479,11 +433,9 @@ def check(out, name, species=None, spec_shape=SPEC_SHAPE, env_shape=ENV_SHAPE, v
 def build(name, shards, selection, out, source, train_cap=None, dev_limit=None, temperature_column=None,
           temperature_lossless_only=False, allow_unprepared=False, species=None, held_ids=(),
           v3_meta=V3_META, drop_windows=None, allow_unmatched_drops=False, cap_used=None, **build_kw):
-    """Write the extra cache `name` into `out`. Returns check()'s counts plus the used.csv reason counts and,
-    with a drop list, what it did: over the used recordings, the song windows it left out (dropped_windows),
-    the flagged stored windows left out of the backgrounds, and the recordings whose backgrounds fell back to
-    all stored windows; over the selected recordings, the song windows that fail the rule against the
-    unflagged background, the recordings they are in, and how many of those lost every song window."""
+    """Write the extra cache `name` into `out`. Returns check()'s counts, the used.csv reason counts and, with a
+    drop list, its counts: dropped song windows, flagged windows out of backgrounds and background fallbacks (used
+    recordings); windows failing the rule, their recordings, and those left with no song window (selected ones)."""
     shards, out = Path(shards), Path(out)
     if not NAME.match(name) or name in RESERVED:
         raise SystemExit(f"cache name {name!r}: lower case, and not one of {RESERVED}")
@@ -568,10 +520,8 @@ def _shapes(out):
 
 
 def require_dedup(out, selection, source, pass_file):
-    """Every selected row of the source that --out does not already hold must have passed the duplicate filter
-    (data/dedup.py check). The check is skipped only when the selected ids are exactly the ids --out's records.csv
-    holds: those rows were audited with the held caches (data/dedup.py audit). A selection that adds even one row
-    to an existing cache needs the pass file for the rows it adds."""
+    """Stop unless every selected row of the source that --out does not hold passed data/dedup.py check. Skipped
+    only when the selected ids are exactly those of --out's records.csv (audited by data/dedup.py audit)."""
     with open(selection, newline="", encoding="utf-8") as f:
         ids = [r["recording_id"] for r in csv.DictReader(f) if r.get("source") == source]
     held = set()

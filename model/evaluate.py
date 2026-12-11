@@ -4,29 +4,24 @@
     uv run python model/evaluate.py report --eval val [--runs DIR] [--smoke]
     uv run python model/evaluate.py lists          # build the "both" lists and the judged families
 
-predict scores one run's windows under every needed condition and writes <run>/pred_<eval>.csv,
-from last.pt (the last pass) unless --checkpoint best is given.
-report joins those with baselines.py's predictions and writes data/.cache/eval/<eval>/
-tables.json, claims.json, exploratory.json and within_species.csv. --eval test is refused
-while data/TEST_LOCK exists.
+predict scores one run's windows under every needed condition into <run>/pred_<eval>.csv, from last.pt (the last
+pass) unless --checkpoint best. report joins those with baselines.py's predictions into data/.cache/eval/<eval>/
+(tables.json, claims.json, exploratory.json, within_species.csv); --eval test is refused while data/TEST_LOCK exists.
 
-Populations: test and val = the rows marked test and val in the scored list of each
-file, with a song window (as baselines.py and training). Every main table scores every model on exactly the
-same recordings. The background controls and the inference-only probe are scored only on
-the recordings with both song and low-song windows ("both").
+Populations: test and val = the rows marked test and val in the scored list of each file, with a song window (as
+baselines.py and training); every main table scores every model on exactly the same recordings. The background
+controls and the inference-only probe are scored only on recordings with both song and low-song windows ("both").
 
 Claims (fixed before scoring, judged as written):
 - claim 1: paired pooled MAE, A minus B3, CI entirely below 0;
 - claim 2a: paired within-cell MAE, A minus B1 and A minus B3, both CIs below 0;
-- claim 2b: time stretch, per judged family, mean shift monotone over 0.9 to 1.1 in the
-  expected direction and observed / expected at 1.1 within [0.5, 2] (point estimates);
-- claim 2c: within-cell MAE, matched song CNN minus low-song CNN, CI below 0, on "both",
-  averaged over 20 fixed window draws; it counts only if the matched CNN beats B1 there.
-- a within-cell CI whose cells come from fewer than 2 bootstrap units decides nothing: 2a is
-  then "not established" and 2c "inconclusive, control too small" (found in the val dry run,
-  where one recordist held every exp1_fold1 cell and the CI collapsed to a point).
-A gated run that is missing or has no usable checkpoint makes every claim that uses it
-"not established".
+- claim 2b: time stretch, per judged family, mean shift monotone over 0.9 to 1.1 in the expected direction and
+  observed / expected at 1.1 within [0.5, 2] (point estimates);
+- claim 2c: within-cell MAE, matched song CNN minus low-song CNN, CI below 0, on "both", averaged over 20 fixed
+  window draws; it counts only if the matched CNN beats B1 there.
+- a within-cell CI with cells from fewer than 2 bootstrap units decides nothing (2a "not established", 2c
+  "inconclusive, control too small").
+A gated run that is missing or has no usable checkpoint makes every claim that uses it "not established".
 """
 import argparse
 import csv

@@ -31,6 +31,14 @@ ultrasound and low bands; augmentation (time shift, song gain, frequency masks, 
 
 ## Results
 
+The within-species slope is the prediction change per true degree, over species with 3 or more recordings.
+Calibration reads the softmax of the recording's mean logits; expected calibration error uses 15 equal-width
+confidence bins. The subset without Poveda, val's largest recordist, serves as a second development view, since a
+new recordist-disjoint dev split would need its own training run. Well-represented species, fixed from train before
+scoring, have at least 4 independent outings (person plus date) and at least a 6 °C range. A full-band group is the
+highest octave band the native rate (`data/decoded.csv`) holds entirely; a band that Nyquist cuts counts as
+unavailable.
+
 ### Naming (big gain)
 
 | | v1 | Flagship | Flagship, no ultrasound | Flagship, rhythm off |

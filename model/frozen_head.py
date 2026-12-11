@@ -1,5 +1,6 @@
-"""Frozen listener: the naming-only network's trunk and naming head stay fixed; only the temperature readout
-(r, A, Bfam, Boff) is fitted, on features read once.
+"""Frozen listener: the naming-only network's trunk and naming head stay fixed; only the temperature readout is fitted.
+
+The readout (r, A, Bfam, Boff) is fitted on features read once.
 
     uv run --offline python -m model.frozen_head --run data/.cache/flagship/naming_s0 \
         --out data/.cache/flagship/frozen_s0

@@ -3,30 +3,23 @@
     uv run --offline python -m model.diag_probes --device mps --gradients experiments/diagnostics/gradients.json \
         --out experiments/diagnostics/probes.json
 
-Rules and reasons: experiments/diagnostics/README.md (items 3 and 4a). Estimated runtime: features about
-16 minutes on MPS (two checkpoints, each: BatchNorm recompute, fold-1 val 794 recordings, ECO-train 2,913
-recordings), then about 25 minutes of CPU (species probes 80 logistic fits, ridge probes, bootstraps). With
---reuse, saved features (data/.cache/diag/) are loaded and only the CPU part runs.
+Rules and reasons: experiments/diagnostics/README.md (items 3 and 4a). Runtime: features about 16 minutes on MPS,
+then about 25 minutes of CPU; --reuse loads saved features (data/.cache/diag/) and runs only the CPU part.
 
-Checkpoints: v3_s0 and naming_s0, loaded with flagship.load_for_scoring (EMA weights, BatchNorm recomputed on
-fold-1 train). Both trained on fold-1 train only. Guards (all refuse with SystemExit): an ECOSoundSet run; a
-probe recording among the run's train recordings; a probe person among the train persons; a hidden (locked)
+Checkpoints: v3_s0 and naming_s0 via flagship.load_for_scoring (EMA weights, BatchNorm recomputed on fold-1
+train), both trained on fold-1 train only. Guards (all refuse with SystemExit): an ECOSoundSet run; a probe
+recording among the run's train recordings; a probe person among the train persons; a hidden (locked)
 temperature in the val population; a fold that shares a recordist between fit and evaluation.
-
 Probe points (POINTS, the depth chain; RHYTHM read on its own): S1-S4 = mean and std over time per (channel,
-frequency row) of the ResNet stage map, parameter-free, captured by forward pre-hooks on keep[0], keep[1],
-pools[0], pools[1] (for stages 1-2 exactly FreqKeepPool's input, before its learned projection); rhythm =
-rhythm_norm output; projection = embed output; T0 = transformer layer 0 output; h. Each is averaged over the
-group's real windows, then over the recording's groups (score_flagship.recording_groups), as the scorer does.
-
+frequency row) of the ResNet stage map, from forward pre-hooks on keep[0], keep[1], pools[0], pools[1];
+rhythm = rhythm_norm output; projection = embed output; T0 = transformer layer 0 output; h. Each is averaged over
+the group's real windows, then over the recording's groups (score_flagship.recording_groups).
 Species probes (ECO-train, species with 2+ ECO-train recordists): five folds by recordist; multinomial logistic
-regression on fit-fold standardised features, L2 1e-3, LBFGS 200 steps. Metric: recordist-balanced top-1 of
-the out-of-fold predictions; anchor: each network's own clf on the same recordings.
-Temperature probes (fold-1 val, the scored population): five folds by recordist; target y minus B1 (the
-baselines' species-mean prediction); ridge on fit-fold standardised features, alpha from ALPHAS by inner
-recordist-grouped CV inside the fit folds. Metric: recordist-balanced MAE of B1 + probe. Fitted only at the
-read points the rules name (the split range's first probe point, and h).
-Ranges: score_flagship.boot_table, recordist draws shared by every column of a pool (paired).
+regression on fit-fold standardised features, L2 1e-3, LBFGS 200 steps. Metric: recordist-balanced top-1 out of
+fold; anchor: each network's own clf on the same recordings. Temperature probes (fold-1 val): five folds by
+recordist; target y minus B1; ridge on fit-fold standardised features, alpha from ALPHAS by inner
+recordist-grouped CV. Metric: recordist-balanced MAE of B1 + probe, only at the split range's first probe point
+and h. Ranges: score_flagship.boot_table, recordist draws shared by every column of a pool (paired).
 Calibration (4a): ECO-train, p = softmax((logits + log_prior) / tau); NLL, Brier, recordist-balanced mean entropy;
 the NLL-best tau cross-fitted by recordist; the tau matching naming's recordist-balanced mean entropy to v3's.
 """

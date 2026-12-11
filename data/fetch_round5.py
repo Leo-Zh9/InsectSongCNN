@@ -12,9 +12,9 @@ data/.cache/policy/verdicts.jsonl.
 candidates: every out-of-class Orthoptera recording the project has listed, counted per species against the class
 bar (D7 gives none, so: at least MIN_RECORDINGS recordings from at least MIN_RECORDISTS recordists). Rows come from
 three listings, each row in one tier:
-- fetchable: a GBIF sound file on a host that passed D41 (ALLOWED_AUDIO_HOSTS);
-- held: a BioAcoustica tape downloaded before D41 (its file host is blocked; the audio is on disk);
-- blocked: listed only, on a host D41 blocks (iNaturalist's file bucket, ZFMK, Tierstimmenarchiv).
+- fetchable: a GBIF sound file on a host that passed the check (ALLOWED_AUDIO_HOSTS);
+- held: a BioAcoustica tape downloaded before its file host was blocked (the audio is on disk);
+- blocked: listed only, on a host the check blocks (iNaturalist's file bucket, ZFMK, Tierstimmenarchiv).
 Only rows with an open licence (D5), a binomial species name and a recordist count. A species is reported three
 ways: on fetchable rows, on fetchable and held rows, and on every listed row. Writes data/.cache/expand/candidates/v1/
 candidates.csv (one row per species, crickets first), summary.json (counts by family and region) and to_cache.csv
@@ -48,7 +48,7 @@ MIN_RECORDISTS = 3
 CRICKETS = ("Gryllidae", "Trigonidiidae", "Gryllotalpidae")            # N5's headline group
 CRICKET_KIN = ("Mogoplistidae", "Phalangopsidae", "Myrmecophilidae", "Nemobiidae", "Oecanthidae", "Podoscirtidae",
                "Eneopteridae")                                         # crickets in other classifications
-ALLOWED_AUDIO_HOSTS = ("ans-images.ansp.org", "s3.hpc.ut.ee")          # passed D41 in the third round
+ALLOWED_AUDIO_HOSTS = ("ans-images.ansp.org", "s3.hpc.ut.ee")          # passed the host check in the third round
 
 # host -> (terms verdict, what was read, date): read by hand this round, added to source_policy.TERMS.
 ROUND5_TERMS = {

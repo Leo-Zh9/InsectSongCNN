@@ -1,55 +1,27 @@
-"""Two ensembles of naming networks, matched by seed, read against each other on fold-1 val (no training, no
-inference, CPU only).
+"""Two seed-matched ensembles of naming networks read against each other on fold-1 val, CPU only.
 
     nice -n 10 uv run --offline python -m model.ensemble_pair --a species_s0,xd_C1 --b xd_N1,xd_N1b --device cpu \
         --out experiments/ensembles/pair_results.json \
         [--dev-preds experiments/expand_data/dev_scores.npz --dev-a species_s0,c1 --dev-b n1,n1b \
          --dev-prior species_s0 --dev-exclude-ids experiments/expand_data/dev_exclude_ids.txt]
 
-Question: is the expanded data's gain still there when both sides are ensembles of the same size? --a names the
-networks of one training-data condition and --b those of the other, in seed order: member i of --a and member i of
---b must carry the same settings.seed in their run.json, or the read stops (--allow-seed-mismatch reads anyway and
-records it, for trial runs with other members). A single network against an ensemble mixes the gain from averaging
-with the gain from data; here both sides average the same number of seeds.
+Rules: experiments/ensembles/README.md (matched two-seed ensembles). No training, no inference.
 
-Inputs are saved val predictions in the pass-file format of train_flagship.val_arrays. A member name is a run
-folder under data/.cache/flagship/: its final pass is the last line of history.jsonl, read with select_pass.load
-(every file checked against the sha256 in history.jsonl). species_s0 has no saved passes; its predictions are
-data/.cache/analysis/naming/species_s0_val.npz, as in model.ensemble_read, and its seed and train count come from
-data/.cache/flagship/species_s0/run.json.
-
-Method, as model.ensemble_read (experiments/ensembles/README.md): a member's species probabilities are
-softmax(mean logits + log prior) per recording, an ensemble's are the plain mean of its members' probabilities
-aligned by recording id, each member keeping its own prior. Metrics are score_split.naming_metrics (pooled,
-species- and recordist-balanced top-1, top-5); ranges are score_flagship.boot_table (2,000 recordist draws, seed 0,
-one set of draws for every column, paired differences). Every table is read on all val and on val without Poveda.
-
-Columns: every member, A and B (the two ensembles), mean_A and mean_B (the mean of the members' metrics, which is
-not a network). Differences:
-- B - A, the primary contrast, on species-balanced top-1;
-- b[i] - a[i] for each matched seed, and mean_B - mean_A;
-- each ensemble minus each of its own members (A - a[0], A - a[1], B - b[0], B - b[1]): the differences the rule
-  for the naming model of record is read on (notes/DECISIONS.md R10: the ensemble against its seed-0 member, and
-  against its seed-1 member);
-- A - mean_A and B - mean_B, what averaging adds on average. A description; R10 is not read from these.
-
-Checks before any number, or the read stops: all members hold the same val recordings (each once), labels and
-species list, with finite logits; matched members share a seed. Gate: a run must have every pass its settings
-give, and its final pass file must reproduce the val_top1 of its last history.jsonl line (the trainer's number:
-argmax of the mean logits without the prior); species_s0 must reproduce its reference (ensemble_read.GATE_NAMING,
-with the prior). A failed gate leaves --out alone and writes what failed to NAME.failed.json beside it.
-
-Per-source tables are read only when the val records carry a source or origin column.
-
---dev-preds reads the same columns and differences on the iNaturalist dev part from the .npz model.score_dev saved
-beside its --out (per-recording logits without a prior and each run's log prior; no network is loaded). --dev-a
-and --dev-b give the members' names in that file, in the order of --a and --b (default: the same names). Each dev
-member must carry its val member's log prior and species list, and, when score_dev's .json beside the .npz names
-the run folders, the folder of that val member; so the two reads cannot be made on different networks unnoticed.
-The dev file is checked before the val bootstrap. The measures and the bootstrap are score_dev's:
-recordist-balanced, species-balanced and pooled top-1 on all, lossless and lossy files, draws of the observer
-units shared by every column. Each read is made under the members' own priors and, per --dev-prior NAME (at least
-one), with run NAME's prior applied to every member.
+Inputs: --a and --b name run folders under data/.cache/flagship/ in seed order; member i of --a and of --b must
+carry the same settings.seed in run.json (--allow-seed-mismatch reads anyway and records it). A member is its
+final pass (the last history.jsonl line, read with select_pass.load, sha256-checked); species_s0's predictions are
+data/.cache/analysis/naming/species_s0_val.npz. Ensembles as model.ensemble_read; metrics
+score_split.naming_metrics; ranges score_flagship.boot_table (2,000 recordist draws, seed 0, paired); every table
+on all val and on val without Poveda.
+Contrasts: B - A (primary, species-balanced top-1), b[i] - a[i], mean_B - mean_A, each ensemble minus each of its
+members (notes/DECISIONS.md R10 is read on these), A - mean_A and B - mean_B (description only).
+Checks, or the read stops: same val recordings (each once), labels and species list, finite logits, matched seeds;
+each run has every pass its settings give and its final pass reproduces its last val_top1; species_s0 reproduces
+ensemble_read.GATE_NAMING. A failed gate leaves --out alone and writes NAME.failed.json beside it.
+Per-source tables need a source or origin column in the val records. --dev-preds repeats the read on the
+iNaturalist dev part from model.score_dev's .npz with score_dev's measures and bootstrap, under the members' own
+priors and each --dev-prior run's prior; --dev-a and --dev-b name the dev members in the order of --a and --b, each
+checked against its val member's log prior, species list and (when named) run folder before the val bootstrap.
 """
 import argparse
 import json
@@ -210,7 +182,7 @@ def column_metrics(means):
 
 def contrasts(a, b):
     """(x, y) pairs, each reported as y - x: B - A, the matched seeds, the means, each ensemble against each of
-    its own members (R10 is read on these), and each ensemble against the mean of its members."""
+    its own members, and each ensemble against the mean of its members."""
     return [("A", "B"), *zip(a, b), ("mean_A", "mean_B"), *((m, "A") for m in a), *((m, "B") for m in b),
             ("mean_A", "A"), ("mean_B", "B")]
 

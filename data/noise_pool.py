@@ -1,55 +1,26 @@
-"""The noise pool pass of notes/DECISIONS.md D9: one pass over the fold-1, iNaturalist and
-xeno-canto shards, written beside the caches before the shards go (D34).
+"""One pass over the fold-1, iNaturalist and xeno-canto shards that builds the noise pool of notes/DECISIONS.md D9.
 
     nice -n 10 uv run --offline python data/noise_pool.py            # writes data/.cache/noise_d9/
 
-Nothing here chooses a rule: the stratum, the prominence cut, the cap and the donor lists are D9's.
+Donors (donor_kind; donor lists, stratum, cut and cap are the decision's): train rows with a cache-build line, never
+val, test, dev, BioAcoustica or ECOSoundSet: fold-1 v3 index rows the split calls train; iNaturalist used.csv rows
+used, over the cap or with no song window; added xeno-canto rows used (other train rows' stratum windows: printed).
 
-Donor recordings (donor_kind). A recording is a donor only through the line the cache build has for it:
-- fold-1: a recording of the v3 cache's index with part train, which the split file must also call train;
-- iNaturalist: a used.csv row with part train and the reason "used" (cached), "over the cap" or "no song window";
-- the added xeno-canto rows: a used.csv row with part train and the reason "used" (cached).
-Never a val, test or dev row, a row without a build line, a BioAcoustica tape or an ECOSoundSet recording. D9
-names the uncached iNaturalist rows and no uncached xeno-canto row, and its own count for xeno-canto (883
-windows) is of the cached rows, so the xeno-canto train rows that have a build line and no song window are not
-donors; the pass counts their stratum windows and prints the count.
+(a) Pool: donor windows at STRATUM[0] to under STRATUM[1] dB by the song rule (clips.csv), not mostly digital silence,
+prominence under PROM_MAX; at most CAP a recordist (recordists), least prominent first (ties: source, id, start).
+(b) Per cached donor: bg (shard background spectrum), song_level (as the record defines it, recomputed), p10 and level
+(cache_v3.spec_background; cached window plus level is absolute), env_p10, env_median (per envelope channel: 0 is 20
+log10 of the broadband envelope, 1-7 octave bands) and bg's prominence (eligible under PROM_MAX).
+Stops unless fold-1's clips.csv is the v3 cache's, recomputed scores equal clips.csv's (SCORE_ATOL), and p10 minus
+level equals channel 1 minus channel 0 of the first cached window (CACHE_ATOL).
 
-(a) The pool of stored windows. Candidates: every stored window of a donor that scores STRATUM[0] to under
-STRATUM[1] dB by the song rule's statistic (clips.csv) and is not mostly digital silence (the rule's
-silence_max). For every candidate the narrow-band prominence of experiments/diversity is computed from the
-shard (model.diversity_read.prominence: the window's time-median spectrum minus its own running median over
-+-PROM_HALF bins, largest value above 2 kHz); a window at PROM_MAX dB or more is out. Of what is left at most
-CAP windows a recordist stay, the least prominent first (ties: source, recording id, start). A recordist is the
-trainer's: a fold-1 person as written, every name holding "Poveda" one recordist (train_flagship.recordist);
-an extra cache's unit as written, or the fold-1 train person it links to by create_splits.name_key
-(finetune_eco.link_units, against fold-1 train only).
-
-(b) Backgrounds for the second kind of noise, for every cached donor (fold-1 train, iNaturalist train, the added
-xeno-canto rows): bg, the shard's background spectrum (each bin's median over the recording's live frames, dB
-relative to full scale, as prepare_data wrote it); song_level, the recording's song level as the record
-defines it (the 99th percentile of the cache's channel 0, median over the recording's first four cached
-windows), recomputed from the shards; p10 and level, the two values the cache subtracted (each bin's 10th
-percentile over the live frames of all stored windows, and its mean over bins, cache_v3's spec_background), so
-a cached window plus level is on the absolute scale again; env_p10, the envelope backgrounds the cache
-subtracted; env_median, the median band levels (per envelope channel, the median over the live samples of all
-stored windows, dB relative to full scale; channel 0 is 20 log10 of the broadband envelope, channels 1-7 the
-octave bands); prominence, the prominence of bg. A background at PROM_MAX dB or more is marked not eligible.
-
-Checks made on the way, each stopping the pass: fold-1's clips.csv is the one the v3 cache was built from; every
-candidate's score recomputed from the shard equals clips.csv's (SCORE_ATOL); p10 minus level equals channel 1
-minus channel 0 of the recording's first cached window (CACHE_ATOL).
-
-Files (OUT, git-ignored, a new folder beside the caches that this pass alone writes; recordists appear only as
-numbers, in the sorted order of their keys):
+Writes only OUT (git-ignored, beside the caches before the shards go, D34; recordists as numbers in sorted key order),
+the same files for the same inputs; prints counts only; reads nothing from the network:
 - candidates.csv: every candidate with its score, prominence and fate (kept, prominence, cap);
-- pool.csv, pool_spec.npy, pool_env.npy, pool_oenv.npy, pool_bg.npy: the kept windows as the shards hold them
-  (float16: 129 x 3442 dB spectrogram, 10000 envelope samples, 8 x 10000 octave-band dB) and their recordings'
-  background spectra, rows in pool.csv's order;
+- pool.csv, pool_spec.npy, pool_env.npy, pool_oenv.npy, pool_bg.npy: the kept windows as stored (float16: 129 x 3442
+  dB, 10000 envelope samples, 8 x 10000 octave-band dB) and their recordings' background spectra, in pool.csv's order;
 - donors.npz: the arrays of (b), one row per cached donor, sorted by source and recording id;
-- meta.json: the counts printed, the rule's numbers and the hashes of the inputs. Present only when complete.
-- parts/: one file per source, so a rerun does not read a finished source again.
-The same inputs give the same files. Only counts are printed. Nothing is read from the network and nothing is
-written outside OUT.
+- meta.json (only when complete): counts, the rule's numbers, input hashes; parts/: one file per source, for reruns.
 """
 import argparse
 import contextlib
@@ -88,10 +59,10 @@ SOURCES = {
            "shards": EXPAND / "xc" / "spectrograms", "cache": EXPAND / "xc" / "v3"},
 }
 STRATUM = (9.5, 12.0)          # dB by the song rule's statistic: at or above the first, under the second
-PROM_MAX = 6.0                 # a window or a background at this prominence or more is out
+PROM_MAX = 6.0
 PROM_HALF = 12                 # running-median half width in bins, about 2 kHz (model.diversity_read.PROM_HALF)
 CAP = 30                       # windows a recordist
-LEVEL_WINDOWS = 4              # song level: median over a recording's first four cached windows
+LEVEL_WINDOWS = 4
 BAND = np.fft.rfftfreq(256, 1 / 44_100) >= 2_000     # the bins above 2 kHz, as the song rule reads them
 CACHED, UNCACHED = "cached", "uncached"
 UNCACHED_REASONS = {"inat": ("over the cap", "no song window")}
@@ -110,8 +81,6 @@ def rel(path):
     return str(p.relative_to(ROOT)) if ROOT in p.parents else str(p)
 
 
-# ---------- the rule ----------
-
 def recordist(person):
     """train_flagship.recordist: every name holding "Poveda" is one recordist; others as written."""
     return POVEDA if POVEDA in person else person
@@ -124,9 +93,8 @@ def unit_key(name):
 
 
 def recordists(fold1_people, extra_units):
-    """recording -> recordist, as the trainer counts them. fold1_people: every fold-1 train recording -> person;
-    extra_units: every extra-cache donor -> unit. An extra unit whose unit_key is a fold-1 train person's is that
-    person (the first in sorted order on a tie, as finetune_eco.link_units); otherwise the unit as written."""
+    """recording -> recordist as the trainer counts them, from fold-1 train recording -> person and extra donor ->
+    unit. A unit whose unit_key is a fold-1 train person's is that person (first sorted, as finetune_eco.link_units)."""
     keyed = {}
     for p in fold1_people.values():
         keyed.setdefault(unit_key(p), set()).add(p)
@@ -138,8 +106,7 @@ def recordists(fold1_people, extra_units):
 
 
 def donor_kind(source, line):
-    """CACHED, UNCACHED or None for a recording, from the line the cache build has for it ({"part", "reason"},
-    or None when it has none). None: not a donor."""
+    """CACHED, UNCACHED or None (not a donor), from a recording's cache-build line ({"part", "reason"} or None)."""
     if source not in SOURCES or line is None or line.get("part") != "train":
         return None
     if line.get("reason") == "used":
@@ -154,8 +121,7 @@ def in_stratum(score, silence, rule):
 
 
 def prominence_of(spectrum, half=PROM_HALF, band=BAND):
-    """Narrow-band prominence of a dB spectrum: the spectrum minus its running median over +-half bins, largest
-    value over the band bins."""
+    """Narrow-band prominence of a dB spectrum: largest value over `band` of it minus its +-half bins running median."""
     from scipy.ndimage import median_filter
     med = np.asarray(spectrum, np.float64)
     return float((med - median_filter(med, size=2 * half + 1, mode="nearest"))[band].max())
@@ -181,8 +147,7 @@ def select(cands):
 
 
 def env_median(raw):
-    """raw: m x C x L envelope dB of all stored windows -> per channel the median over live samples (finite and
-    above the floor); NaN for a channel with none."""
+    """raw: m x C x L envelope dB -> per channel the median over live samples (finite, above the floor), else NaN."""
     out = np.full(raw.shape[1], np.nan, np.float32)
     for c in range(raw.shape[1]):
         v = raw[:, c].ravel()
@@ -193,9 +158,8 @@ def env_median(raw):
 
 
 def song_level(specs, p10, song):
-    """The record's song level from full-resolution windows: per window in `song` (positions among specs, the
-    first LEVEL_WINDOWS cached windows) the 99th percentile of channel 0 as the cache stores it (pooled, minus
-    p10, float16), then the median."""
+    """The record's song level: median over the first LEVEL_WINDOWS of `song` (positions among specs) of the 99th
+    percentile of channel 0 as the cache stores it (pooled, minus p10, float16)."""
     vals = []
     for j in song[:LEVEL_WINDOWS]:
         ch0 = (cache_v3.pool_time(np.asarray(specs[j], np.float32)) - p10[:, None]).astype(np.float16)
@@ -212,8 +176,6 @@ def background_stats(specs, env, oenv, song):
             "env_p10": cache_v3.env_background(raw), "env_median": env_median(raw)}
 
 
-# ---------- inputs ----------
-
 def _sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -224,8 +186,7 @@ def _rows(path):
 
 
 def fold1_lines(cache, split=SPLIT):
-    """recording -> build line of the v3 cache: its index part. A train row the split file does not call train
-    stops the pass."""
+    """recording -> build line of the v3 cache (its index part); a train row the split does not call train stops."""
     part_of = {r["recording_id"]: r["split"] for r in _rows(split)}
     lines = {}
     for r in _rows(Path(cache) / "index.csv"):
@@ -237,8 +198,7 @@ def fold1_lines(cache, split=SPLIT):
 
 
 def extra_lines(cache):
-    """recording -> build line of an extra cache: its used.csv row (part, reason). A row marked used that the
-    cache's records do not list as that part stops the pass."""
+    """recording -> used.csv row (part, reason) of an extra cache; a used row records.csv lacks as that part stops."""
     rows = _rows(Path(cache) / "used.csv")
     if any((r["used"] == "1") != (r["reason"] == "used") for r in rows):
         raise SystemExit(f"refused: used.csv of {rel(cache)} marks a row used without the reason used, or the reverse")
@@ -307,10 +267,9 @@ def cache_windows(cache):
 
 
 def source_plan(source, clips_rows, lines, rule, cache_rows=None):
-    """One task per donor recording of a source: {"source", "id", "kind", "line", "windows" (all stored),
-    "cand" (positions of the candidates among them), "cache_row" (first cached row), "song" (positions of the
-    cached windows among the stored ones, cached donors)}; and the count of stratum windows in train rows with a
-    build line that are not donors."""
+    """(one task per donor: {"source", "id", "kind", "line", "windows" (all stored), "cand" and "song" (positions of
+    candidates and of cached windows among them), "cache_row" (first cached row)}, reason -> stratum windows of
+    train rows with a build line that are not donors)."""
     tasks, outside = [], Counter()
     for rid, wins in sorted(stored_windows(clips_rows).items()):
         line = lines.get(rid)
@@ -336,8 +295,6 @@ def source_plan(source, clips_rows, lines, rule, cache_rows=None):
     return tasks, dict(outside)
 
 
-# ---------- the pass ----------
-
 _MAPS = {}
 
 
@@ -348,9 +305,8 @@ def _cache_spec(cache):
 
 
 def measure(task, shards, cache=None):
-    """Everything the pass reads from the shards for one donor: its candidates' prominence, the largest
-    difference between a candidate's recomputed score and clips.csv's, and for a cached donor the values of (b)
-    with the difference between p10 minus level and the cache's channel 1 minus channel 0."""
+    """One donor's candidate prominences, largest recomputed-score gap to clips.csv, and for a cached donor the
+    values of (b) with the gap between p10 minus level and the cache's channel 1 minus channel 0."""
     sh = cache_v3.Shards(shards)
     wins = task["windows"]
     bg = np.asarray(sh.get("bg", wins[0]["shard"])[wins[0]["bg_index"]])
@@ -401,9 +357,7 @@ def _write_csv(path, columns, rows):
 
 
 def check_out(out, cache_root=OWN_CACHE):
-    """OUT must be a folder directly under this checkout's data/.cache that is new or was made by this pass
-    (it holds MARK). Every other folder, the caches and an earlier pass's folder without the mark among them,
-    is refused, so the pass cannot write into a cache."""
+    """OUT: a new folder directly under this checkout's data/.cache, or one holding MARK; any other is refused."""
     out, root = Path(out).resolve(), Path(cache_root).resolve()
     paths.refuse_foreign_output(out)
     if out.parent != root:
@@ -548,7 +502,7 @@ def run(out=OUT, workers=WORKERS, limit=0, cache_root=OWN_CACHE):
 
 
 def report(cands, kept, donors, outside, gaps):
-    """Print the counts D9 quotes beside D9's own, and return them. Counts only."""
+    """Print the counts beside the decision's own (D9_COUNTS) and return them. Counts only."""
     counts = {"stratum": {}, "outside": outside, "gaps_db": gaps}
     print("stratum: stored windows of donors scoring 9.5 to under 12 dB, not mostly silent, before the "
           "prominence cut")
@@ -598,11 +552,8 @@ def report(cands, kept, donors, outside, gaps):
     return counts
 
 
-# ---------- readers ----------
-
 def load_pool(out=OUT):
-    """(pool.csv rows, {"spec", "env", "oenv", "bg"} memory maps in the rows' order, meta). Stops unless the pass
-    finished and its files are the ones it wrote."""
+    """(pool.csv rows, {spec, env, oenv, bg} memory maps, row order, meta); stops unless a finished pass wrote them."""
     out = Path(out)
     if not (out / "meta.json").exists():
         raise SystemExit(f"{rel(out)} holds no finished pool pass")

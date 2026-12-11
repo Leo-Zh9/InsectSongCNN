@@ -1,5 +1,5 @@
-"""Per-species naming analysis of existing networks (no training, CPU): fold-1 val, a capped fold-1 train subsample,
-and ECO-train as a second population for the networks that never trained on it.
+"""Per-species naming read of existing networks (no training, CPU) on fold-1 val and a capped fold-1 train subsample.
+ECO-train is a second population, read for the networks that never trained on it.
 
     nice -n 10 uv run --offline python -m model.per_species_naming predict --device cpu      # val + reproduction gate
     nice -n 10 uv run --offline python -m model.per_species_naming train-side --device cpu   # capped train subsample

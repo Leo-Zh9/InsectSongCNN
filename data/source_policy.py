@@ -7,7 +7,7 @@ and the interval in seconds to keep between requests (one second, or the robots.
 data/fetch_more.py calls it before any request to a host beyond robots.txt and terms pages.
 
 A host is blocked when any of these holds:
-- it is, or is under, a domain D41 shuts (inaturalist.org with its open-data bucket, xeno-canto.org,
+- it is, or is under, a domain in SHUT (inaturalist.org with its open-data bucket, xeno-canto.org,
   observation.org);
 - its robots.txt disallows one of the paths for ClaudeBot, Claude-Web, anthropic-ai or `*` (RFC 9309: the group
   of the agent, else `*`, an agent line matched on its product token so `ClaudeBot/1.0` names ClaudeBot; longest
@@ -35,7 +35,7 @@ from pathlib import Path
 
 UA = "Mozilla/5.0"
 AGENTS = ("ClaudeBot", "Claude-Web", "anthropic-ai", "*")
-SHUT = {        # D41: nothing further from these, by any host or route
+SHUT = {        # nothing further from these, by any host or route
     "inaturalist.org": "D41: inaturalist.org reserves AI training (Content-Signal ai-train=no)",
     "inaturalist-open-data.s3.amazonaws.com": "D41: the iNaturalist open-data bucket",
     "xeno-canto.org": "D41: xeno-canto.org's robots.txt disallows Claude agents",
@@ -267,7 +267,7 @@ def robots_answer(host, get=fetch, pause=MIN_INTERVAL_S):
 
 
 def check_host(host, paths=("/",), get=fetch, pause=MIN_INTERVAL_S, terms=TERMS):
-    """The D41 verdict for a host and the paths to be fetched from it (robots.txt, tdmrep.json, one HEAD)."""
+    """The verdict for a host and the paths to be fetched from it (robots.txt, tdmrep.json, one HEAD)."""
     host = host.lower()
     v = Verdict(host, True)
     why = shut_reason(host)

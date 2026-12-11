@@ -26,12 +26,14 @@ is in `experiments/expand_data/fingerprint_gate.json`.
   Gain, a tilted frequency response and a steady hum drop out of the double difference; a codec changes a minority of
   the signs.
 - **Score.** The two fingerprints slide against each other. At every lag with 4 s or more of overlap the score is the
-  normalised cross-correlation of the overlapping parts; the pair's score is the largest over lags. The lag says
+  normalised cross-correlation of the overlapping parts; the pair's score is the largest over lags. Unrelated
+  recordings score near 0.03, an untouched copy 1.0. The lag says
   where one recording starts inside the other, and is right to within 0.002 s for every recalled copy.
 - **Candidates.** Score a file against every reference of its genus plus the 20 references nearest by a coarse
-  spectrum (the mean dB spectrum of each 5 s stretch; two recordings are as far apart as their two closest
-  stretches, so a trimmed copy stays near its original). When the top of a file's band is empty (a low sample rate or
-  a codec cut-off), the comparison stops 2 kHz under the highest band that still holds energy.
+  spectrum, so a wrong genus label does not hide a copy (the mean dB spectrum of each 5 s stretch; two recordings
+  are as far apart as their two closest stretches, so a trimmed copy stays near its original). When the top of a
+  file's band is empty (a low sample rate or a codec cut-off), the comparison stops 2 kHz under the highest band that
+  still holds energy.
 
 ## Why these settings
 

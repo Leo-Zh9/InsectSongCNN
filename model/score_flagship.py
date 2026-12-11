@@ -3,41 +3,25 @@
     uv run --offline python -m model.score_flagship --run data/.cache/v3/runs/<name>   # last.pt + references
     uv run --offline python -m model.score_flagship --references                        # references only
 
-Population: the fold-1 val recordings with a song window in the frozen clips snapshot (as model/data.py),
-which must equal the cache's val recordings and the recordings in every reference file. Every column is
-scored on exactly these recordings with the same metrics.
+Population: the fold-1 val recordings with a song window in the frozen clips snapshot (as model/data.py); it must
+equal the cache's val recordings and every reference file's, and every column is scored on it with the same metrics.
+Flagship predictions: song windows in consecutive groups of 4 (a shorter last group masked), mean over groups of
+temperature and logits. Conditions: full; ultrasound off; rhythm off; true species fed in.
+Metrics, each with a recordist-bootstrap 95% range (metrics.resample, one set of draws for every column, paired):
+temperature MAE pooled, species- and recordist-balanced, within-species slope, across-outing correlation and
+partial correlation given the kNN place / day / hour control (metrics.across_outing, fitted on train labels only);
+naming (flagship only) top-1, species-balanced top-1, top-5, mean top-1 confidence, expected calibration error.
+Subsets: all val; without Poveda; well-represented species (fixed from TRAIN before scoring); full-band groups
+(prepare_data.band_top); naming with and without ultrasound in each. References: v1 = model A last pass (A_last),
+probe = periodic probe head (H), B1 = species mean, B2 = per-species rate formula (given the true name).
 
-Flagship predictions: each val recording's song windows in consecutive groups of 4 (by position; the last
-group may be shorter and is masked), and the recording's prediction is the mean over its groups of the
-temperature and of the logits. Conditions: full; ultrasound off; rhythm off; true species fed in.
-
-Metrics, each with a recordist-bootstrap 95% range (metrics.resample by person, one set of draws for every
-column, so deltas are paired):
-- temperature: MAE pooled, species-balanced, recordist-balanced; within-species slope (prediction change per
-  true degree, species with 3 or more recordings); across-outing correlation and partial correlation given
-  the kNN place / day / hour control (metrics.across_outing; the control is fitted on train labels only);
-- naming (flagship only): top-1, species-balanced top-1, top-5 at recording level, and calibration of the
-  species probabilities (softmax of the recording's mean logits): mean top-1 confidence beside top-1
-  accuracy, and expected calibration error over 15 equal-width confidence bins.
-Subsets: all val; without Poveda (val's largest recordist; a second development view, since a new
-recordist-disjoint dev split would need its own training run); the well-represented species (fixed from
-TRAIN before scoring: at least 4 independent outings, person plus date, and at least a 6 degC range);
-full-band groups: the highest octave band the native rate (data/decoded.csv) holds entirely, by
-prepare_data.band_top (a band cut by Nyquist counts as unavailable). Naming is reported with and
-without ultrasound in every subset.
-
-References (columns): v1 = model A last pass (A_last), probe = the periodic probe head (H), B1 = species
-mean (baselines.py), B2 = the per-species rate formula (B2 is known-species: it is given the true name).
-
-Interface the network module must provide (model/flagship.py):
-- load_for_scoring(path, device) -> torch module in eval mode holding the EMA weights with BatchNorm
-  statistics recomputed on train windows (stored that way in last.pt, or recomputed by this call);
+Interface model/flagship.py provides:
+- load_for_scoring(path, device) -> eval-mode module holding the EMA weights, BatchNorm statistics from train windows;
 - module.species: species names in logit order;
 - module(spec, env, mask, rhythm=True, ultrasound=True, species=None) -> (temperature [B], logits [B, S],
-  readings [B, K]); spec B x W x 2 x 129 x 430 and env B x W x 8 x 10000 are float32 cache values as
-  stored (the module standardises and centre-crops itself), mask B x W bool (True = a real window),
-  species a LongTensor [B] of indices into module.species or None (predicted). logits are the posterior
-  logits (log prior included), so their ranking is the naming.
+  readings [B, K]); spec B x W x 2 x 129 x 430 and env B x W x 8 x 10000 float32 cache values as stored (the module
+  standardises and centre-crops), mask B x W bool (True = a real window), species a LongTensor [B] of indices into
+  module.species or None (predicted); logits include the log prior, so their ranking is the naming.
 """
 import argparse
 import csv

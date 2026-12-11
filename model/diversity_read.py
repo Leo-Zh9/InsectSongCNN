@@ -4,37 +4,24 @@ No training, CPU only, saved val predictions only; nothing here selects a model,
     nice -n 10 uv run --offline python -m model.diversity_read noise-sim   # reads about 600 windows from the shards
     nice -n 10 uv run --offline python -m model.diversity_read read        # writes experiments/diversity/
 
-Populations: fold-1 train (the v3 cache's train part), ECO-train (the ECO cache's train part, every id checked
-against eco_part == train), fold-1 val (saved predictions in data/.cache/analysis/naming/). ECO rows other than
-eco_part == train, fold-1 test rows and every locked label are skipped as they are read.
+Populations and Part 1 rules (fixed before the read): experiments/diversity/README.md. Read sets: fold-1 train,
+ECO-train (every id checked against eco_part == train), fold-1 val (saved predictions in
+data/.cache/analysis/naming/); other ECO rows, fold-1 test rows and every locked label are skipped as they are read.
 
-Part 1 rules (fixed before the read):
-- species_s0 is read against the train set it saw (fold-1 train plus ECO-train), naming_s0 (the second network)
-  against fold-1 train, its own train set.
-- A recordist is a person, every name holding "Poveda" counted as one. The effective number of recordists of a
-  species is the inverse Simpson index of its recordings per recordist: (sum n_r)^2 / sum n_r^2.
-- Native-rate class: "low" is 44.1 or 48 kHz (a rate up to 48 kHz), "high" anything above.
-- Stratified contrast D (diversity at fixed quantity): inside each band of train recordings (<20, 20-49, 50-99,
-  100+), val species strictly above that band's median effective recordists minus the rest; the contrast is the
-  mean of the band differences over bands with both sides. Contrast Q (quantity at fixed diversity): inside each
-  tertile band of effective recordists (tertiles over the val species), species strictly above the band's median
-  train recordings minus the rest. Cell value: recordist-balanced top-1 over the cell's val recordings (all 91
-  species). A second version uses only species with >= 5 val recordings and >= 2 val recordists and averages
-  per-species top-1 (species-balanced).
-- Logistic model, one row per val recording: named correctly ~ log2(train recordings) + log2(effective
-  recordists) + rate_common, where rate_common = 1 when at least half of the species' train recordings share the
-  val recording's native-rate class. Coefficients are log-odds per doubling (or per 0/1 step).
-- Ranges: 95%, 2,000 recordist-bootstrap draws (seed 0), on all val and on val without Poveda.
-- A result is a "finding" only if its range excludes zero, it has the same sign without Poveda, and it has the
-  same sign in the second network; otherwise "description".
-
+Part 1: species_s0 is read against fold-1 train plus ECO-train, naming_s0 against fold-1 train. Effective
+recordists of a species: (sum n_r)^2 / sum n_r^2 over its recordings per recordist, "Poveda" names one recordist.
+Contrast D (diversity inside bands of train recordings <20, 20-49, 50-99, 100+) and contrast Q (quantity inside
+tertile bands of effective recordists) on recordist-balanced top-1 over all 91 species; a second version,
+species-balanced, on species with >= 5 val recordings and >= 2 val recordists. Logistic model per val recording:
+correct ~ log2(train recordings) + log2(effective recordists) + rate_common ("low" rate = 44.1 or 48 kHz).
+Ranges: 95%, 2,000 recordist-bootstrap draws (seed 0), on all val and without Poveda. A "finding" needs a range
+excluding zero and the same sign without Poveda and in the second network; otherwise "description".
 Part 2: closed-form draw probabilities for species-then-recordist-then-recording sampling on the train set
 (species weight n^a, recordist weight m^b inside the species, a recording uniformly inside the recordist), a
 pass being as many draws as the trainer makes (train windows / 4 groups, rounded up to whole batches of 8).
-
 Part 3: the noise pool is every stored window of a training recording that fails the song rule and is not
-mostly digital silence (model.data.clip_windows' "low_song"), read from clips.csv with the rule in config.json.
-The mixing simulation adds a pool window to a song window in the power domain and re-applies the rule.
+mostly digital silence (model.data.clip_windows' "low_song"), read from clips.csv with the rule in config.json;
+the mixing simulation adds a pool window to a song window in the power domain and re-applies the rule.
 """
 import argparse
 import csv

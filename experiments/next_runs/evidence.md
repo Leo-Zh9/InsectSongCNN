@@ -11,9 +11,9 @@ caches' index and records files. Where a line says so, it also uses forward pass
 2 and 7), each checked against the saved predictions first. Read no test label and score no ECO-test.
 
 Scoring follows the scorer: argmax of mean logits + log prior per recording. Reloading the final passes gives
-73.2 / 63.6 / 78.8 / 87.9 for xd_N1 and 73.6 / 64.6 / 74.8 / 88.3 for xd_N1b, matching the saved results. Ranges are
-paired recordist bootstraps (2,000 draws unless stated). This analysis draws them, not the scorer, so their ends
-differ from the logged ranges by a few tenths. Scripts and raw outputs are beside this file (`a_val` to
+73.2 / 63.6 / 78.8 / 87.9 for xd_N1 and 73.6 / 64.6 / 74.8 / 88.3 for xd_N1b, matching the saved results. Ranges
+come from paired recordist bootstraps (2,000 draws unless stated). This analysis draws them, not the scorer, so
+their ends differ from the logged ranges by a few tenths. Scripts and raw outputs are beside this file (`a_val` to
 `y_codec_power`, `.py` and `.out`). Columns "P / S / R / T5" give pooled, species-balanced, recordist-balanced top-1
 and pooled top-5, in %.
 
@@ -326,6 +326,15 @@ of the 99th percentile of channel 0 (dB above the recording's background).
   recording that really is faint (65 to 80%). So the level this augmentation controls is not what makes faint recordings
   hard. Only the already faint dev recordings lose (5 to 6 points) when pushed further. A wider gain range is therefore
   a weak option. What real faint recordings contain besides the song (D9's noise mixing) is the open lever.
+- Noise probe (`model/noise_probe.py`; D9 fixes what follows each outcome). Donors come from iNaturalist train rows
+  only. The stored kind draws one of that source's kept pool windows uniformly. The stationary kind draws a recordist
+  with weight proportional to the square root of their recordings, then uniformly one of their cached recordings with
+  background prominence under 6 dB. The thirds are the dev thirds above (`z_snr.py`, cuts at 23 and 29 dB). Before
+  any noisy read the probe recomputes each network's dev read from its weights as `model.score_dev` does (EMA
+  weights, BatchNorm on the run's own train mix) and checks every measure, subset and prior, value and range,
+  against `experiments/expand_data/dev_scores.json`, the plain thirds above included. Noise enters the dB
+  spectrogram, the envelope and the octave bands; the rebuild computes backgrounds over all of a recording's stored
+  windows, and the probe scores the rebuilt recording's cached windows.
 
 ## 9. Member count, the bar on larger averages, the dev rule's rates, and the low-song pool
 

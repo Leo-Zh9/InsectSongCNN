@@ -26,7 +26,9 @@ The repository stores no audio (DECISIONS D1). Caches, spectrogram shards and do
 
 ## Pilot (`pilot/`)
 
-The 200-recording pilot that fixes the spectrogram settings (`pilot.py`, `pilot_repr.py`).
+The 200-recording pilot that fixes the spectrogram settings (`pilot.py`, `pilot_repr.py`). The song rule's statistic
+takes the 99th percentile, not the 95th, of the smoothed per-frame excess above 2 kHz over a window: a short syllable
+fills only a few percent of a window, so a 95th percentile can miss it.
 
 - Inputs other code reads: `ids.txt` (the pilot recordings, kept out of every test list), `excluded.csv` (their
   leak groups, rewritten by `create_splits.py`; the first list is `excluded_v1.csv`), `labels.csv` (hand labels of

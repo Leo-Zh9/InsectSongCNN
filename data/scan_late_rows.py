@@ -3,44 +3,20 @@
     uv run --offline python -I data/scan_late_rows.py --freeze BASE_SELECTION.csv [--selection CSV]
         [--fp-root DIR] [--threshold 0.0825] [--workers 2] [--out JSON]
 
-A late row is a row of --selection (the selection.csv a rerun of data/build_expansion.py wrote) whose id is
-not in --freeze (the selection.csv that rerun froze). Each late row is scored against every fingerprint of
-four reference groups: fold-1 val, fold-1 test, ECO-test, and the dev rows of the frozen selection.
+A late row is a row of --selection (a rerun's selection.csv) whose id is not in --freeze (the selection.csv
+that rerun froze). Each is scored against every fingerprint of four reference groups (GROUPS: fold-1 val, fold-1
+test, ECO-test, the frozen dev rows) with the screen's own scorer and no candidate search (notes/DECISIONS.md
+D38). A hit is an unrounded score at or above the threshold. A late row with a fingerprint missing is listed and
+not counted as scored.
 
-Why: the screen scores a new file only against the held recordings of its own genus and the 20 held
-recordings with the nearest coarse spectrum (fingerprint.candidates). A pair outside that candidate search
-is never scored, so a file can sit at or above the threshold against a held recording and still be
-selected. notes/DECISIONS.md D38: after a rerun every added row is scored against every held fingerprint,
-and an id at or above the threshold goes into experiments/expand_data/drop_ids.txt.
+Held rows are read for their id alone: no species or temperature of a held row is read. A held recording is
+named by short(), a frozen dev row by its id.
 
-The score is the screen's own: build_expansion.score_stores is called with one genus for every query and
-every reference, which makes its candidate search return every reference. Nothing is cached. A pair is a
-hit when its unrounded score is at or above the threshold, as in the screen; scores are written with four
-decimals, as in the screen's match files.
+Writes --out, the JSON report (fields in main). Prints the late ids at or above the threshold, one per line,
+for experiments/expand_data/drop_ids.txt; progress goes to standard error. Exit code: 0 when no pair reaches the
+threshold; 3 when one does; 2 when none does and a late row could not be scored for want of a fingerprint.
 
-Which fingerprint a row has: a xeno-canto row is keyed by its id in the store new_xc; an iNaturalist or
-BioAcoustica row by the file name its manifest gives, in new_inat or new_bioacoustica; a BioAcoustica tape
-whose training span does not start the tape has a second fingerprint in new_bioacoustica_span, and both are
-scored. A late row with a fingerprint missing is listed and not counted as scored.
-
-Held rows are read for their id alone. The val and test ids come from the split file (id and split, no
-label); the ECO-test references are every fingerprint of the store eco_test. No records table of the held
-sets is opened, so no species or temperature of a held row is read. In the output a held recording is
-named by the first 8 hex digits of the sha256 of its id, a frozen dev row by its id.
-
-Writes --out, a JSON with: the threshold; the late rows counted, scored and by source; the late rows with
-no fingerprint; the reference fingerprints per group; the val and test recordings with no fingerprint; the
-pairs scored; every pair at or above the threshold (late id, reference group, reference, score); and the
-highest scores below it (--near, default 5, among the pairs at 0.75 of the threshold or more).
-
-Prints to standard output the late ids at or above the threshold, one per line, which is what
-drop_ids.txt takes. Progress goes to standard error.
-
-Exit code: 0 when no pair reaches the threshold; 3 when one does; 2 when none does and a late row could
-not be scored for want of a fingerprint.
-
-Audio is untrusted. This script opens no audio file: it reads fingerprint stores and CSV tables, which is
-why it is run with -I.
+Opens no audio file: it reads fingerprint stores and CSV tables only, so it runs with -I.
 """
 import argparse
 import csv
@@ -55,10 +31,9 @@ sys.path.insert(0, str(HERE))
 import build_expansion as be  # noqa: E402
 import fingerprint as fp  # noqa: E402
 
-# the store and the key of a row's fingerprint, as build_expansion's inat_candidates, ba_candidates and
-# xc_candidates set them
+# a row's fingerprint store, as build_expansion's *_candidates set it
 STORE = {be.INAT: "new_inat", be.BA: "new_bioacoustica", be.XC: "new_xc", be.GBIF: "new_gbif", be.COMMONS: "new_commons"}
-HELD_STORE, ECO_STORE = "held_xc", "eco_test"       # as build_expansion.load_project names them
+HELD_STORE, ECO_STORE = "held_xc", "eco_test"
 VAL, TEST, ECO, DEV = "val", "test", "ECO-test", "frozen dev"
 GROUPS = (VAL, TEST, ECO, DEV)
 NEAR_SHARE = 0.75                                    # the scores below the threshold that are kept for --near
@@ -106,8 +81,7 @@ def column(path, key, value):
 
 
 def live_keys(root, store):
-    """The keys of a store that hold a fingerprint, or None when the store is not there. A store that is
-    not there is never made here."""
+    """The keys of a store that hold a fingerprint, or None when the store is not there (never made here)."""
     path = Path(root) / store
     if not (path / "meta.json").exists():
         return None
@@ -116,10 +90,9 @@ def live_keys(root, store):
 
 
 def fingerprints(rows, inat, bioacoustica, spans, gbif=None, commons=None):
-    """{recording id: [(store, key)]} for selection rows: every fingerprint the screen asks of the row.
-    inat, bioacoustica: the manifests (read only when a row of that source is there). spans: the prepare
-    step's spans.csv of the BioAcoustica tapes, or a path that does not exist. gbif: the manifest of the GBIF
-    sound datasets (data/fetch_more.py), read only when a row of that source is there."""
+    """{recording id: [(store, key)]}: every fingerprint the screen asks of each selection row. inat,
+    bioacoustica, gbif, commons: manifests, read only for a row of that source. spans: the BioAcoustica
+    spans.csv, or a path that does not exist."""
     names, starts = {}, None
     out = {}
     for r in rows:
@@ -145,10 +118,9 @@ def fingerprints(rows, inat, bioacoustica, spans, gbif=None, commons=None):
 
 
 def references(frozen, split, root, inat, bioacoustica, spans):
-    """({(store, key): (group, name)}, the val and test recordings with no fingerprint by group, the frozen
-    dev rows with no fingerprint, the fingerprints of the store held_xc that are neither val nor test and
-    are not scored). Val and test: the ids of the split file that the store held_xc holds. ECO-test: every
-    fingerprint of the store eco_test. Frozen dev: the dev rows of the frozen selection."""
+    """({(store, key): (group, name)}, val and test recordings with no fingerprint by group, frozen dev rows with
+    no fingerprint, held_xc fingerprints neither val nor test). Val and test: split-file ids in held_xc; ECO-test:
+    every eco_test fingerprint; frozen dev: the frozen selection's dev rows."""
     refs, bare = {}, Counter()
     held = live_keys(root, HELD_STORE)
     eco = live_keys(root, ECO_STORE)
@@ -180,12 +152,9 @@ def references(frozen, split, root, inat, bioacoustica, spans):
 
 
 def scan(late, refs, root, threshold, workers=2, near=5, log=None):
-    """Score every late fingerprint against every reference fingerprint.
-
-    late: {recording id: [(store, key)]}. refs: {(store, key): (group, name)}. Returns (hits, close,
-    pairs scored, scored ids, ids with a fingerprint missing): hits and close are rows of (late id, group,
-    name, score), a hit at or above the threshold on the unrounded score, close the `near` highest below
-    it. A pair is one late fingerprint and one reference fingerprint."""
+    """Score every late fingerprint (late: {rid: [(store, key)]}) against every reference (refs: {(store, key):
+    (group, name)}). Returns (hits, close, pairs scored, scored ids, ids missing a fingerprint); hits and close
+    are (late id, group, name, score) rows: at or above the threshold, and the `near` highest below it."""
     log = log or say
     floor = threshold * NEAR_SHARE if near else threshold
     live, missing, queries = {}, [], defaultdict(dict)

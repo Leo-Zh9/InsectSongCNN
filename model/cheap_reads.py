@@ -1,4 +1,4 @@
-"""Two CPU reads on saved fold-1 val predictions (no training, no inference, nothing here selects a model):
+"""Two CPU reads on saved fold-1 val predictions; no training, no inference, nothing here selects a model.
 
     nice -n 10 uv run --offline python -m model.cheap_reads [--out experiments/cheap_reads/results.json]
 
@@ -8,10 +8,8 @@ with paired recordist-bootstrap ranges of each tau minus tau = 1. Then a cross-f
 SPLITS random halvings of val's recordists; tau is chosen on one half (by species-balanced, or separately by
 recordist-balanced top-1; ties go to the tau nearest 1) and scored on the other half, then the halves swap. Per
 split the two gains over tau = 1 are averaged; reported: the mean gain and the share of splits with a positive
-gain. Networks: species_s0, naming_s0 and tm_S1's final pass (p17).
-The temperature network cannot be re-read under another tau from the saved files: T = p @ A + ((p @ slope) * r)
-per group of song windows, then averaged over the recording's groups, and the files hold neither r nor the
-per-group logits (only T, T_true and the group-averaged logits). That part is skipped.
+gain. Networks: species_s0, naming_s0 and tm_S1's final pass (p17). The temperature network is not re-read under
+another tau: the saved files hold neither r nor the per-group logits.
 
 Read 2, native sample rate. Shares at 44.1 or 48 kHz among the recordings of the v3 cache's train and val parts
 (data/.cache/v3/index.csv, checked against data/decoded.csv). On val: species_s0 naming (tau = 1) and v3_s0

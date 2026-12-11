@@ -13,17 +13,14 @@ temperature_c (the typed column data/cache_meta.py writes). The trainer does not
   observation field named for air temperature). BioAcoustica's thermometer (D32) is the typed column of its cache.
 - remark_explicit: one number with a unit (C or F, with or without a degree sign) in the recordist's free text, or
   a range of at most 5 degrees (its mean). parse_remark below; Fahrenheit is converted.
-- remark_read: a remark read by hand (data/.cache/labels/remark_read.csv: recording_id, label_c, reading). Only a
-  stated number is read, with its unit settled from the text (for example "65 degrees" on an American collector's
-  tape is Fahrenheit). Vague words ("warm evening") stay unlabelled.
+- remark_read: a remark read by hand (data/.cache/labels/remark_read.csv: recording_id, label_c, reading): a stated
+  number only ("warm evening" stays unlabelled), unit settled from the text ("65 degrees" on an American tape is F).
 - station: R15's weather-station rule (notes/DECISIONS.md): the nearest Meteostat station within 50 km with an
   observed hour, station value minus 0.40 degC, train-part lossless rows only, not a fold-1 train recordist, not
-  obscured or captive, xeno-canto rows tier A. The matching is experiments/weather_labels' own, imported unchanged.
-  The v3 iNaturalist and xeno-canto caches take R15's labels as built (expand/<name>/wx/records.csv).
-- paper_table: a temperature per recording id from a paper's or dataset's table (data/.cache/labels/paper_table.csv:
-  recording_id, label_c, source).
+  obscured or captive, xeno-canto rows tier A (experiments/weather_labels' matching, imported unchanged); the v3
+  iNaturalist and xeno-canto caches take these labels as built (expand/<name>/wx/records.csv).
+- paper_table: a temperature per recording id from a paper's or dataset's table (data/.cache/labels/paper_table.csv).
 A row's label is the first kind that gives one, in the order above. Rows with a typed temperature_c get none.
-
 No song is read: no chirp rate, no network output, no listening. Reads CSV tables and station files only (-I).
 """
 import argparse
@@ -46,7 +43,7 @@ PAPER_TABLE = LABELS / "paper_table.csv"
 LABEL_COLUMNS = ["label_kind", "label_c", "label_detail"]
 KIND_ORDER = ("typed_field", "remark_explicit", "remark_read", "station", "paper_table")
 RANGE_C = (0.0, 50.0)
-MAX_SPREAD_C = 5.0                     # D32: readings further apart give no one temperature
+MAX_SPREAD_C = 5.0                     # readings further apart give no one temperature
 
 # cache name -> (folder, meta kind for data/cache_meta.py, manifest)
 CACHES = {
@@ -166,7 +163,7 @@ def inat_field_temperature(fields_json):
 
 
 def ba_thermometer(m):
-    """D32: the mean of start and end in degC (or the one given), none if apart by more than 5 or out of range."""
+    """The mean of start and end in degC (or the one given), none if apart by more than 5 or out of range."""
     if (m.get("temperature_unit") or "").strip().lower() not in ("°c", "c", "degc", "celsius", "degrees celsius"):
         return None
     vals = []
@@ -228,17 +225,17 @@ def label_row(meta_row, m, kind, read=None, station=None, paper=None):
     return empty
 
 
-# ----------------------------------------------------------------------------- R15 station labels
+# ----------------------------------------------------------------------------- station labels
 
 def _wx():
     sys.path.insert(0, str(ROOT / "experiments" / "weather_labels"))
-    import build_wx as bw                        # imported unchanged: R15's rules and matching
+    import build_wx as bw                        # imported unchanged: the station rules and matching
     import common as wc
     return bw, wc
 
 
 def r15_existing(name):
-    """{id: (label, detail)} from the R15 cache of a v3 cache, as built (expand/<name>/wx/records.csv)."""
+    """{id: (label, detail)} from the station-label cache of a v3 cache, as built (expand/<name>/wx/records.csv)."""
     p = EXP / name / "wx" / "records.csv"
     if not p.exists():
         return {}
@@ -247,7 +244,7 @@ def r15_existing(name):
 
 
 def r15_candidates(name, folder, kind, manifest):
-    """R15's candidate rows of a v4 cache, in build_wx.label's form (cache 'inat' reads utc, 'xc' a local hour)."""
+    """Station-label candidates of a v4 cache, in build_wx.label's form (cache 'inat' reads utc, 'xc' a local hour)."""
     bw, wc = _wx()
     from model import temp_labels as tl
     raw = {r["recording_id"]: r for r in read_csv(manifest)}
@@ -297,7 +294,7 @@ def ensure_meta(name, folder, kind, manifest):
     p = Path(folder) / "meta_rows.csv"
     if p.exists():
         return read_csv(p)
-    if kind == "ba":                           # cache_meta has no BioAcoustica kind: the thermometer is typed (D32)
+    if kind == "ba":                           # cache_meta has no BioAcoustica kind: the thermometer is typed
         ids = [r["recording_id"] for r in read_csv(Path(folder) / "records.csv")]
         raw = {r["recording_id"]: r for r in read_csv(manifest)}
         out = []
@@ -411,7 +408,7 @@ def cmd_compare(a):
 
 
 def cmd_fetch_stations(a):
-    """Station-years data/.cache/labels/fetch_stations.txt lists, from data.meteostat.net behind the D41 gate."""
+    """Station-years data/.cache/labels/fetch_stations.txt lists, from data.meteostat.net behind the host check."""
     import fetch_common as fc
     import source_policy as sp
     todo = [x.split() for x in (LABELS / "fetch_stations.txt").read_text().splitlines() if x.strip()]

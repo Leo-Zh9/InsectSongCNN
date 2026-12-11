@@ -1,5 +1,4 @@
-"""A speech flag per 5 s window of a recording, and what is built on it: the validation sample, the choice of
-a 60 s span per BioAcoustica tape, and the window drop lists.
+"""A speech flag per 5 s window, with the validation sample, BioAcoustica 60 s spans and drop lists built on it.
 
     uv run --offline python -I data/speech_flag.py scan bioacoustica     # features of every window (whole tape)
     uv run --offline python -I data/speech_flag.py scan inat             # features of the prepared windows
@@ -10,19 +9,16 @@ a 60 s span per BioAcoustica tape, and the window drop lists.
     uv run --offline python -I data/speech_flag.py sample2 --out DIR     # flagged windows as image sheets
     uv run --offline python -I data/speech_flag.py sample3 --out DIR     # flagged windows of the chosen spans
 
-The flag (experiments/expand_data/SPEECH.md has the reasons and the validation). Audio is decoded by ffmpeg
-to mono at 8 kHz and band-passed to 300-1000 Hz, so nothing above about 1.2 kHz can set the flag: Orthoptera
-song has almost no energy there, voiced speech always has, and mains hum is strongest below the band. In
-frames of 48 ms every 16 ms, a frame is voiced when its autocorrelation has a peak at a lag of 1/300 to
-1/70 s (a pitch) and its level is GATE_DB or more above the window's quiet level (the 10th percentile of its
-frame levels), which leaves out steady hum however periodic it is. A window has two numbers, each the share
-of its frames that lie in runs of voiced frames: `score` (peak of 0.7 or more, runs of 3 frames or more) and
-`loose` (0.5, 2). The window is flagged when score reaches the rule's threshold, or when a window next to it
-does and its own loose reaches the rule's neighbour threshold (speech that runs over a window edge). The
-rule is experiments/expand_data/speech_rule.json, chosen on half of the hand-labelled windows.
+The flag (reasons and validation: experiments/expand_data/SPEECH.md): ffmpeg decodes audio to mono at 8 kHz, then a
+band-pass to 300-1000 Hz. In frames of 48 ms every 16 ms, a frame is voiced when its autocorrelation has a peak at a
+lag of 1/300 to 1/70 s (a pitch) and its level is GATE_DB or more above the window's quiet level (the 10th percentile
+of its frame levels). Per window, the share of frames in runs of voiced frames: `score` (peak of 0.7 or more, runs of
+3 frames or more) and `loose` (0.5, 2). A window is flagged when its score reaches the rule's threshold, or when a
+neighbouring window's does and its own loose reaches the rule's neighbour threshold. The rule is
+experiments/expand_data/speech_rule.json, chosen on half of the hand-labelled windows.
 
-Spans: a tape of 60 s or less keeps its start. Otherwise the 60 s span on the 5 s grid that starts earliest
-among those with the fewest flagged windows, over the first SCAN_S seconds of the tape.
+Spans: a tape of 60 s or less keeps its start. Otherwise the 60 s span on the 5 s grid that starts earliest among
+those with the fewest flagged windows, over the first SCAN_S seconds of the tape.
 
 Downloaded files are untrusted: only ffmpeg opens them, with the file protocol alone. Run with python -I.
 """
