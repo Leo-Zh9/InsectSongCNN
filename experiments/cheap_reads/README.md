@@ -1,7 +1,7 @@
 # Cheap checks: prior strength at decision time, and native sample rate
 
 Two quick checks on saved validation predictions. First question: would a weaker species prior at decision
-time help naming? Short answer: no reliable gain, because once the prior strength is chosen on held-out recordists
+time help naming? Short answer: no reliable gain, because once the prior strength comes from held-out recordists
 the gain is under one point. Second question: does the recording's native sample rate matter? No effect is visible,
 since every contrast range spans zero.
 
@@ -13,11 +13,11 @@ Numbers: `results.json`.
 
 Population: fold-1 val, 794 recordings, 59 recordists (every "Poveda" name counted as one; Poveda holds 443
 recordings), 91 species. Ranges are 95% from 2,000 recordist-bootstrap draws (seed 0), paired within a table.
-The locked test set and ECO-test are never used.
+Use neither the locked test set nor ECO-test.
 
 ## Gate
 
-Reproduced before either check (tolerance half a rounding step):
+Both checks first reproduce these (tolerance half a rounding step):
 
 | network | measure | reference | got |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Reproduced before either check (tolerance half a rounding step):
 
 ## Check 1: strength of the species prior at decision time
 
-Naming is argmax(logits + tau * log_prior); the networks are trained and scored at tau = 1. Full val, top-1 in
+Naming is argmax(logits + tau * log_prior); the networks train and score at tau = 1. Full val, top-1 in
 points, the difference from tau = 1 in brackets with its paired range.
 
 species_s0:
@@ -66,7 +66,7 @@ random halvings of val's recordists; tau chosen on one half (ties go to the tau 
 halves swapped, the two gains averaged per split. Gain over tau = 1 in points, share of splits with a positive
 gain.
 
-| network | tau chosen by | gain, measure it was chosen by | share positive | most chosen tau |
+| network | tau chosen by | gain, measure that chose it | share positive | most chosen tau |
 |---|---|---|---|---|
 | species_s0 | species-balanced | +0.36 | 60% | 0.5 (55%), 0.75 (38%) |
 | species_s0 | recordist-balanced | +0.88 | 52% | 0.75 (75%) |
@@ -76,13 +76,13 @@ gain.
 | S1 p17 | recordist-balanced | -0.22 | 32% | 0.5 (55%) |
 
 Summary: tau = 0 (no prior) is clearly worse for species_s0 and S1 on pooled and species-balanced top-1. Between
-0.5 and 1 the curve is flat within its ranges for every network. Once tau is chosen on held-out recordists, the
+0.5 and 1 the curve is flat within its ranges for every network. Once tau comes from held-out recordists, the
 gain is under one point: positive for species_s0, mixed for naming_s0 and negative for S1. A weaker prior does
 not give a reliable species-balanced gain. This is description only.
 
-Temperature (v3_s0) is skipped: T = p @ A + ((p @ slope) * r) per group of song windows, then averaged over the
+Skip temperature (v3_s0): T = p @ A + ((p @ slope) * r) per group of song windows, then averaged over the
 recording's groups. The saved file holds only T, T_true and the group-averaged logits (no r, no per-group
-logits), so T cannot be recomputed at another tau without running the network again.
+logits), so recomputing T at another tau needs the network to run again.
 
 ## Check 2: native sample rate, train vs val
 
@@ -94,7 +94,7 @@ Shares by recording, from the v3 cache index (the networks' train and val parts)
 | train | 7,594 | 1,175 | 15.5% |
 | val | 794 | 564 | 71.0% |
 
-Both reported shares are confirmed. Poveda's 443 val recordings are all low-rate (440 at 44.1, 3 at 48 kHz), so
+Both reported shares hold. Poveda's 443 val recordings are all low-rate (440 at 44.1, 3 at 48 kHz), so
 Poveda makes up 79% of val's low-rate group.
 
 On val, species_s0 naming (tau = 1) and v3_s0 temperature by group (low = 44.1/48 kHz, high = above 48 kHz):
@@ -125,10 +125,10 @@ description only (range includes zero; sign differs within species).
 
 - One fold, one val set; the cross-fit removes the selection bias of choosing tau on val but not the dependence
   on this val's 59 recordists.
-- Rate is tangled with recordist and species: Poveda alone is 79% of the low group, and only 8 recordists span
+- Rate tangles with recordist and species: Poveda alone is 79% of the low group, and only 8 recordists span
   both groups. The within-species contrast controls species, not recordist, and its ranges are wide.
-- The rate groups are by native rate only. The v3 network's ultrasound envelope channels (16 to 128 kHz) cannot
-  be filled by a 44.1 or 48 kHz recording, so a group difference could come from that input, from recorder kind,
+- The rate groups are by native rate only. A 44.1 or 48 kHz recording cannot fill the v3 network's ultrasound
+  envelope channels (16 to 128 kHz), so a group difference could come from that input, from recorder kind,
   or from who recorded what; this check cannot separate them.
-- The tau check changes only the decision; the networks were trained with the full prior in their posterior.
-- Temperature under another tau needs inference and was not checked.
+- The tau check changes only the decision; the networks train with the full prior in their posterior.
+- Temperature under another tau needs inference; this check skips it.

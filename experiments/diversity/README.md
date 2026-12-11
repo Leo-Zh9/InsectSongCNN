@@ -1,22 +1,22 @@
 # Diversity analysis: recording quantity against recordist diversity, hierarchical sampling, noise sources
 
-Three questions, answered without training or network inference (saved val predictions, the split and metadata
+Three questions, with no training or network inference (saved val predictions, the split and metadata
 tables, and about 600 stored spectrogram windows):
 
 1. Does a species' naming accuracy on new recordists depend on how many train recordings it has, or on how many
    different recordists made them?
-2. What would species-then-recordist-then-recording sampling do to how often each train recording is drawn?
+2. What would species-then-recordist-then-recording sampling do to how often each train recording comes up?
 3. What in the existing data could serve as noise for background-mixing augmentation, how clean and diverse is it,
    and what does mixing need?
 
-**Answers.** With these data quantity and diversity cannot be separated. The one finding is the recording count,
+**Answers.** These data cannot separate quantity from diversity. The one finding is the recording count,
 and it is marginal; every recordist-diversity range includes zero. Of the sampling schemes, only the tempered
 middle adds recordist diversity without extreme repetition. The noise pool exists but is mostly two recordists,
 and the cache would need an absolute level stored before mixing. Nothing here selects a model, pass, threshold or
 sampling setting.
 
-It extends `experiments/per_species/naming/`, which found val species with 100+ train recordings far above
-species with under 20 and left the recordist count as description.
+It extends `experiments/per_species/naming/`, which finds val species with 100+ train recordings far above
+species with under 20 and leaves the recordist count as description.
 
 - Code: `model/diversity_read.py` (tests: `tests/test_diversity_read.py`).
 - Numbers: `results.json` (headline block under `summary`). Full tables, written by the code: `tables.md`. Logs:
@@ -34,8 +34,8 @@ species with under 20 and left the recordist count as description.
 
 - The combined set has 71,891 song windows. The five largest recordists hold 96.9% of fold-1 train and 73.9% of
   the combined set.
-- No val recordist is in either train set (checked on every run). ECO rows are used only where
-  `eco_part == train`. Fold-1 test and ECO-test are never used.
+- No val recordist is in either train set (every run checks this). Use ECO rows only where
+  `eco_part == train`. Use neither fold-1 test nor ECO-test.
 
 ## Rules (fixed before the analysis)
 
@@ -44,7 +44,7 @@ species with under 20 and left the recordist count as description.
   recordists give 5; one recordist holding nearly everything gives about 1).
 - Native-rate class: "low" is 44.1 or 48 kHz, "high" anything above. A site is latitude and longitude rounded to
   0.01 degree; recordings without usable coordinates (353 in fold-1 train, 1,059 in ECO-train) have no site.
-- species_s0 is read against the combined train set, naming_s0 (the second network) against fold-1 train.
+- Read species_s0 against the combined train set, naming_s0 (the second network) against fold-1 train.
 - **Contrast D** (diversity at fixed quantity): inside each band of train recordings (<20, 20-49, 50-99, 100+),
   val species strictly above the band's median effective recordists minus the rest, averaged over bands.
   **Contrast Q** (quantity at fixed diversity): the same inside tertile bands of effective recordists, split at
@@ -66,7 +66,7 @@ recordists, 2.75 (1.98) effective recordists; the largest effective number is 7.
 
 Collinearity is not what blocks the separation. The correlation of log recordings with log effective recordists
 is 0.53 (combined) and 0.25 (fold-1); with the raw recordist count it is 0.77 and 0.58, which is why the earlier
-analysis could not split them. A median split fills both off-diagonal cells (30 / 15 / 15 / 31 species) and
+analysis cannot split them. A median split fills both off-diagonal cells (30 / 15 / 15 / 31 species) and
 variance inflation is 1.57. The limit is val: 59 recordists, 48 of the 91 species with one val recordist, and 6 to
 40 val recordists per cell, so ranges are about as wide as the estimates.
 
@@ -84,7 +84,7 @@ variance inflation is 1.57. The limit is val: 59 recordists, 48 of the 91 specie
 | unstratified: top minus bottom tertile of effective recordists | +45.8 [+20.8, +69.2] | +47.2 [+20.7, +71.3] | +26.7 [+3.8, +50.5] | finding, confounded with quantity |
 | unstratified: recordings 100+ minus <20 | +47.0 [+15.7, +77.5] | +51.3 [+16.4, +80.2] | +38.7 [+11.0, +66.1] | finding, confounded with diversity |
 
-- **Stratification held.** D compares 1.07 doublings of effective recordists at 0.13 doubling of recordings; Q
+- **Stratification holds.** D compares 1.07 doublings of effective recordists at 0.13 doubling of recordings; Q
   compares 1.93 doublings of recordings at 0.08 of effective recordists. Per doubling that is about 12.5 points
   for diversity and about 8 for quantity, neither range clear of zero.
 - **Quantity:** the finding is the recording count in the recording-weighted logistic model (odds of a correct
@@ -114,7 +114,7 @@ passes (chance gives 87 over 5 under uniform draws). The full table, eight schem
   over 10, and gives small recordists 12.6% of draws (2.3 each).
 - **Recordist-uniform inside a species** raises effective recordists behind a val species from 2.75 to 6.00, but
   240 recordings expect over 10 draws a pass (up to 49), the 9.2% small-recordist recordings take 43.9% of draws (8.1 each),
-  and a pass sees 57.5% of recordings: the repetition the existing "recordist" mode was set aside for.
+  and a pass sees 57.5% of recordings: the repetition that rules out the existing "recordist" mode.
 - **Species-uniform** puts 88.5 draws a pass on each single-recording species whatever the recordist rule; with
   recordist-uniform draws too, small recordists take 45.8% of draws (8.5 each) and a pass sees 48.7%.
 - **The existing "recordist" mode** (recordist n^0.5) reaches 42.0 draws a pass, sees 69.0% of recordings, and
@@ -126,7 +126,7 @@ passes (chance gives 87 over 5 under uniform draws). The full table, eight schem
   because five recordists hold 73.9% of the combined set; the diversity gained is inside species.
 - **Earlier figure** (12.5 draws per small-recordist recording against 1.76): the existing recordist mode gives
   13.0 on fold-1 train for recordists under 100 recordings and 28.1 under 10, and 10.0 and 20.3 on the combined
-  set. The earlier definition of "small" is not recorded.
+  set. No record keeps the earlier definition of "small".
 
 This is sampling arithmetic; it says nothing about whether accuracy follows.
 
@@ -137,8 +137,8 @@ This is sampling arithmetic; it says nothing about whether accuracy follows.
 - `bg_NNNNN.npy` (fold-1 in `data/spectrograms/`, ECO in `data/.cache/eco/spectrograms/`): per recording, 129
   bins from 0 to 22.05 kHz (172 Hz each), dB re full scale, float16, each bin's median over live frames. It is the
   song rule's reference and has no time axis.
-- The v3 cache's background (10th percentile per bin over live frames of the stored windows) and its level are
-  computed during the build and not stored. Channel 1 minus channel 0 of a cached window is that background minus
+- The v3 cache build computes the background (10th percentile per bin over live frames of the stored windows) and
+  its level, and does not store them. Channel 1 minus channel 0 of a cached window is that background minus
   the level (on 76 recordings: constant over time within 0.015 dB, mean over bins within 0.002 dB), so the cache
   holds the background's shape but no absolute level.
 - Low-song windows: stored windows that fail the song rule (`excess_p99_db` under 13) and are not mostly digital
@@ -168,13 +168,13 @@ This is sampling arithmetic; it says nothing about whether accuracy follows.
   than their recording's median background, which happens when something louder, often the song, fills most of
   the recording. A cut at 12 leaves 7,810 windows from 25 recordists (2.89 effective), at 11 6,175 from
   17 (2.59), and 9.5 to under 12 6,441 from 24 (2.95); pool size by threshold is in `tables.md`.
-- The score cannot see a steady song, which sits in the median it is measured against. Narrow-band prominence
+- The score cannot see a steady song, which sits in the median it measures against. Narrow-band prominence
   (time-median spectrum above its running median over about 2 kHz, above 2 kHz) on 400 pool windows, one per
   recording: 18% reach 6 dB and 10% reach 10 dB, against 34% and 18% of 200 song windows. Scoring 12 to 13: 31%
   and 21%, like song windows; 9.5 to 12: 16% and 9%; under 9.5: 6% and 2%.
 - So about one pool window in six carries a steady narrow-band component above 2 kHz (continuous song or tonal
-  interference; not checked by ear). Dropping the 12 to 13 dB stratum removes the most song-like part at a cost
-  of 6 recordists. Every pool window comes from a labelled recording, so any faint song's label is known.
+  interference; no listening check). Dropping the 12 to 13 dB stratum removes the most song-like part at a cost
+  of 6 recordists. Every pool window comes from a labelled recording, so any faint song's label is on record.
 
 ### Mixing in the network's input space
 
@@ -185,7 +185,7 @@ This is sampling arithmetic; it says nothing about whether accuracy follows.
 - Mixing pooled dB values is close: on 200 train song windows the mean absolute error is 0.2 to 0.5 dB at
   signal-to-noise ratios from 30 to -10 dB (95th percentile up to 1.6 dB), biased low by the same 0.2 to 0.5 dB.
   The gain augmentation already spans 6 dB either way.
-- Both normalisers move when noise is added; the simulation uses the power sum of the song recording's
+- Both normalisers move when noise goes in; the simulation uses the power sum of the song recording's
   background and the scaled noise spectrum.
 - The eight envelope channels need the same noise, or the two branches see different recordings. A noise window
   from a 44.1 or 48 kHz recording has nothing in the 32-64k and 64-128k channels.
@@ -213,12 +213,12 @@ This is sampling arithmetic; it says nothing about whether accuracy follows.
 
 - Part 1 is observational: species with many recordists differ in other ways (genus, how common and loud), and
   the val species are one fold's draw.
-- Effective recordists count people, not conditions; ECO-train's are concentrated (three hold 72%).
+- Effective recordists count people, not conditions; ECO-train's concentrate (three hold 72%).
 - species_s0 and naming_s0 differ in train set, so their predictors differ.
 - Part 2 assumes independent draws and ignores that a draw takes up to 4 consecutive windows, so an often-drawn
   long recording still shows different windows.
-- Part 3's prominence sees steady narrow-band carriers only; broadband or intermittent song under 13 dB is not
-  measured. The simulation approximates the mixed background on 200 windows and bounds what the rule calls song,
+- Part 3's prominence sees steady narrow-band carriers only; it does not measure broadband or intermittent
+  song under 13 dB. The simulation approximates the mixed background on 200 windows and bounds what the rule calls song,
   not what the network can still name.
 
 ## Reproduce

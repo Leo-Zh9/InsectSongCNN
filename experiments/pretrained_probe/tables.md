@@ -1,13 +1,13 @@
 # Frozen-feature probe: tables
 
 Top-1 in percent with 95% recordist-bootstrap ranges (2,000 draws, the same draws for every model, Poveda as one
-recordist). Cells are pooled, species-balanced and recordist-balanced top-1. Models and parts are defined in
-[README.md](README.md).
+recordist). Cells give pooled, species-balanced and recordist-balanced top-1. [README.md](README.md) defines the models
+and parts.
 
 ## Port check with the AudioSet head
 
-527 classes; the checkpoint stores no class names. The names follow the published AudioSet class index and were
-not checked against a file: 126 Insect, 127 Cricket, 137 Music, 500 Silence, 501 Sine wave.
+527 classes; the checkpoint stores no class names. The names follow the published AudioSet class index, with no
+check against a file: 126 Insect, 127 Cricket, 137 Music, 500 Silence, 501 Sine wave.
 
 | Input (first 10 s, native audio) | Top classes by index (probability) |
 |---|---|
@@ -84,7 +84,7 @@ MLP probe (one hidden layer of 512, same l2), PANNs minus ResNet-18 on fold-1 va
 
 ## Part C: the fold-1 train classifiers on ECO-train, no refit
 
-Approximated input (the input the classifiers were fitted on), plain cross-entropy:
+Approximated input (the input the classifiers learn from), plain cross-entropy:
 
 | Model | Pooled | Species-balanced | Recordist-balanced |
 |---|---|---|---|

@@ -1,15 +1,15 @@
 # Warming twins vs a matched control
 
-**Question:** if the network is shown a song sped up as though it were warmer, does it learn to read
+**Question:** if the network sees a song sped up as though it were warmer, does it learn to read
 temperature better on real recordings?
 
-**Answer:** no. The network learned to respond to the sped-up copies, but nothing carried over to real
-recordings, and the regularisation used alongside it made things worse.
+**Answer:** no. The network learns to respond to the sped-up copies, but nothing carries over to real
+recordings, and the regularisation used alongside it makes things worse.
 
 ## Setup
 
 - Data: fold-1 validation (794 recordings, 91 species, 59 recordists). Every validation recordist is absent from
-  training (checked), so the whole set measures generalisation to new recordists. The test set stayed locked.
+  training (checked), so the whole set measures generalisation to new recordists. The test set stays locked.
 - Scoring: last pass, recording level, recordist bootstrap with shared draws across runs. Raw scores are in
   `data/.cache/flagship/compare_val.json`, compared with `model.compare_runs` (v3_s0, ctrl_s0, warm_s0).
 - Three runs:
@@ -21,9 +21,9 @@ recordings, and the regularisation used alongside it made things worse.
 
 ## Results
 
-The twins made the network respond to artificial warming at 0.73 of the expected size (v3: 0.09, control: 0.07),
+The twins make the network respond to artificial warming at 0.73 of the expected size (v3: 0.09, control: 0.07),
 but twins and control tie on every real metric: within-species slope +0.001 [−0.07, +0.05]. The regularisation
-cost 0.29 °C of pooled error [+0.08, +0.51]. v3 stays the best network.
+costs 0.29 °C of pooled error [+0.08, +0.51]. v3 stays the best network.
 
 | | v3 | Control | Twins | Chirp formula (B2) |
 |---|---|---|---|---|
@@ -48,12 +48,12 @@ Paired differences (* = range excludes zero):
 | Katydids, Tettigoniidae (261) | 0.24 / 0.16 / 0.17 | 0.59 | 3.44 / 3.83 / 3.82 |
 | Grasshoppers, Acrididae (208) | −0.06 / −0.10 / −0.11 | 0.75 | 3.91 / 4.17 / 3.75 |
 
-Crickets didn't gain more than grasshoppers, and no family gained in slope.
+Crickets gain no more than grasshoppers, and no family gains in slope.
 
 ## A possible reason: measured pulse rate predicts little temperature
 
 A training-set-only check. For each species with at least 10 measured training recordings spanning 4 °C,
-temperature was predicted leave-one-out from the measured pulse rate alone, and compared with just using the
+predict temperature leave-one-out from the measured pulse rate alone, and compare with just using the
 species' mean temperature:
 
 | Family | Species mean °C | Pulse-rate fit °C | Median R² |
@@ -67,18 +67,18 @@ species' mean temperature:
 Chirp rate (the slower rhythm) does even less (3.64 → 3.53).
 
 Within a species, measured song speed varies much more with other things than with the temperature label.
-Candidates, none of them tested yet: individual differences, body vs air temperature, how the label was taken, and
+Candidates, none of them tested yet: individual differences, body vs air temperature, how the recordist took the label, and
 measurement noise. If the same is true of the speed the network reads, responding fully to speed adds noise as
-often as signal. That would fit the twin result (the network responded, real error didn't improve, and cricket
-error rose), but the link wasn't tested. These numbers come from a simple envelope-autocorrelation rate fitted per
+often as signal. That would fit the twin result (the network responds, real error does not improve, and cricket
+error rises), but the link stays untested. These numbers come from a simple envelope-autocorrelation rate fitted per
 species, so they aren't a ceiling on what the song or a network could give.
 
 ## What this rules in and out
 
 - **Out:** stronger or more elaborate warming of the same kind. The network already responds at 0.73 and no real
-  metric moved, so there's no reason to expect a stronger response to help. This doesn't measure how much speed
+  metric moves, so there's no reason to expect a stronger response to help. This doesn't measure how much speed
   tells about air temperature in real data.
-- **Out:** this regularisation recipe (recordist sampling, dropout and weight decay as configured). It cost 0.29 °C.
+- **Out:** this regularisation recipe (recordist sampling, dropout and weight decay as configured). It costs 0.29 °C.
 - **Open:** whether the labels themselves (air temperature typed in by the recordist, method unknown) allow under
   2 °C from song rate. Small crickets reach 2.95 °C from measured rate alone on training data, the best case found.
-- Under 2 °C isn't ruled out. Only one measuring method and one training change were tried.
+- Nothing here rules out under 2 °C. This tries only one measuring method and one training change.

@@ -2,7 +2,7 @@
 
 Where does the temperature network beat a species-mean baseline (B1), and does it follow temperature within a
 species? Its recordist-balanced MAE is lower than B1's (by 0.35 °C for v3_s0), but the range of the gap includes
-zero; its within-species slope is above zero. Per species the picture is mixed: clearly better than B1 in a handful
+zero; its within-species slope is above zero. Per species the results split: clearly better than B1 in a handful
 of species, clearly worse in one. Errors fall far below B1's outside a species' train range, but most of that drop
 also appears for shuffled predictions. Nothing here selects a network, pass, threshold or setting.
 
@@ -12,8 +12,8 @@ also appears for shuffled predictions. Nothing here selects a network, pass, thr
 ## Inputs
 
 - **Seed 0:** v3_s0, run on CPU through the scorer's own path (`score_split.load_run`, `score_flagship.predict`,
-  groups of 4 windows, recording mean), full network and with the true species fed in. Saved in the pass-file
-  format to `data/.cache/analysis/temp/v3_s0_val.npz` (git-ignored).
+  groups of 4 windows, recording mean), full network and with the true species fed in. Save the predictions in the
+  pass-file format to `data/.cache/analysis/temp/v3_s0_val.npz` (git-ignored).
 - **Seed 1:** tm_T0's final pass, `passes/p17_val.npz` (no inference).
 - **B1:** the species mean of fold-1 train (`data/.cache/baselines/exp1_fold1_val_predictions.csv`). It equals the
   species mean of the scorer's train population exactly (largest difference 0.0), so the coverage analysis uses
@@ -27,8 +27,8 @@ also appears for shuffled predictions. Nothing here selects a network, pass, thr
 
 - Recordist = person, every name holding "Poveda" as one (`train_flagship.recordist`); val has one Poveda name, so
   the merge changes nothing here.
-- Ranges: 2,000 recordist-bootstrap draws, 95% percentile range, one set of draws per population, so every
-  difference in a table is paired. Every result is computed with and without Poveda.
+- Ranges: 2,000 recordist-bootstrap draws, 95% percentile range, one set of draws per population, so the draws
+  pair every difference in a table. Compute every result with and without Poveda.
 - Per species: a point only, unless the species has at least 5 val recordings and 2 recordists; then a range from
   draws over that species' own recordists. Per-species MAE is the plain mean over the species' recordings.
 - Per-species within-species slope (prediction on truth, both centred on the species' val means): only species
@@ -36,7 +36,7 @@ also appears for shuffled predictions. Nothing here selects a network, pass, thr
 - Coverage: for each val recording, its species' fold-1 train temperatures give outings (recordist plus date),
   recordings, spread (90th minus 10th percentile, linear interpolation), whether y lies inside the 10th to 90th
   percentile and how far outside. Measure: |model − y| − |B1 − y|, recordist-balanced. Named contrast: outside
-  minus inside. Tertiles of train spread and of train outings are cut over val species, so a species stays whole.
+  minus inside. Cut tertiles of train spread and of train outings over val species, so a species stays whole.
 - A finding needs all four: a named contrast; range excludes zero; same sign without Poveda; same sign for the
   second seed (T0). Anything else is description. No single species is ever a finding.
 
@@ -110,9 +110,9 @@ recordists): 120 by up to 2 °C, 51 by 2 to 4 °C, 39 by more. Without Poveda: 2
 
 The planned measure turns negative outside the interval for any prediction that is not exactly B1, even one
 unrelated to y: inside, B1's error is small and any spread adds error; outside, it is large and a spread prediction
-loses little or gains. So each contrast is shown beside the same measure for the model's own val predictions dealt
+loses little or gains. So show each contrast beside the same measure for the model's own val predictions dealt
 out at random inside each species (the exact mean over within-species shuffles), and the excess over that. This
-reference was added after the rules were set, so the planned contrast keeps its label.
+reference postdates the rules, so the planned contrast keeps its label.
 
 | Recordist-balanced, °C | v3_s0 | T0 | v3_s0, true species |
 |---|---|---|---|

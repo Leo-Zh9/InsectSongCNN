@@ -5,38 +5,38 @@
 **Answer.** Sharing helps temperature and hurts naming. A naming-only network names 65.2% of fold-1 val recordings
 (v3: 54.7%). Temperature is best from the shared network v3 (3.38 °C pooled, 3.06 °C recordist-balanced).
 
-## Why it was asked
+## Why this question
 
-v3's fold-1 val naming peaked at 57.8% in the naming stage and slid to about 51% once temperature training began
+v3's fold-1 val naming peaks at 57.8% in the naming stage and slides to about 51% once temperature training begins
 (per-pass evaluations in v3's `history.jsonl`, never used for choices). The earlier test runs ctrl_s0 and warm_s0
 drop 8 to 10 points at the same switch. Three things change at that moment: the temperature loss switches on (the
 two jobs may pull the shared weights apart), draws switch from species-balanced to recording-uniform (rare species
 seen less often), and the learning rate restarts at its peak (learned features disturbed).
 
-## What was run
+## Runs
 
 All runs: fold-1, seed 0, v3's cache, sampler, 4/4/10 schedule and restarts, lengths fixed in advance.
 
 - **`naming_s0`:** v3's trainer with the temperature loss off in every stage (`--task naming`). Only the loss
   differs from v3, so a naming gain isolates the first row above.
-- **`frozen_s0`** (the frozen listener): the naming network frozen (eval mode, the scorer's BatchNorm); only a
-  temperature readout is fitted on its train features: 16 readings, species bases and slopes, 3,000 Adam steps at
+- **`frozen_s0`** (the frozen listener): the naming network frozen (eval mode, the scorer's BatchNorm); fit only a
+  temperature readout on its train features: 16 readings, species bases and slopes, 3,000 Adam steps at
   0.01, v3's true-species loss (`model/frozen_head.py`).
 - **`temp_s0`:** a second network with the naming loss off (`--task temperature`), combined at scoring with
   `naming_s0`'s species probabilities.
 
 Scoring: one paired evaluation of fold-1 val (794 recordings, 59 recordists), final pass, recordist bootstrap
-(`model/score_split.py`). The locked test set and ECO-test are untouched. Margins fixed before results: a naming
+(`model/score_split.py`). Touch neither the locked test set nor ECO-test. Margins fixed before results: a naming
 gain needs top-1 up at least 2 points with a range excluding zero; a temperature gain needs the recordist-balanced
 error (primary) down at least 0.10 °C with a range excluding zero. Fixed outcomes: naming-only ahead means the
 temperature task hurts naming and a split design is a candidate, a tie points to the draw switch and restart; the
 frozen listener ahead on temperature means a light split, a tie or loss means running `temp_s0`.
 
-**Reproduction.** `naming_s0`'s 4 naming passes run v3's computation, so its stage-1 history had to match v3's
+**Reproduction.** `naming_s0`'s 4 naming passes run v3's computation, so its stage-1 history has to match v3's
 within 1 point per pass. Stage 1 pass 0 misses: val naming 37.7% against 35.6%, train loss 3.7018 against 3.6961.
 v3's trainer (fad584a) and the current one give identical losses to 15 digits on 3 batches, yet the current trainer
-run twice differs from itself as much as from the old one (max relative weight difference 0.20 against 0.05). The
-cause is run-to-run floating-point non-determinism, not code drift, and the 2-point margin stands. One seed per
+run twice differs from itself as much as from the old one (max relative weight difference 0.20 against 0.05). Run-to-run
+floating-point non-determinism causes it, not code drift, and the 2-point margin stands. One seed per
 variant says nothing about seed-to-seed spread.
 
 ## Results
@@ -65,7 +65,7 @@ training (v3 falls to about 52%, naming-only rises to about 65%).
 The readout fits the train recordings to 1.25 °C but loses to the species-mean baseline on val (3.73). The naming
 network fits its own train recordings far better than new ones (train naming 99.7%), so a readout fitted on its
 train features learns those recordings, not temperature. With the true species it is worse still, because each
-species' fitted slope applies at full strength. A frozen readout fitted on held-out recordings was not tested.
+species' fitted slope applies at full strength. A frozen readout fitted on held-out recordings stays untested.
 
 ### Temperature: the dedicated network is worse
 
@@ -91,7 +91,7 @@ structure that temperature then uses; without it the features are weaker, not ju
 
 "X+Y" feeds X's species probabilities into Y's own temperature reader (Y's features, readings and slopes), one
 paired evaluation of fold-1 val (`scores_combos.json`, `logs/4_combos.log`). The ECOSoundSet run loads as
-`model/score_eco.py` loads it (`score_split.load_run`). Every run first reproduced its earlier score: v3 54.7% /
+`model/score_eco.py` loads it (`score_split.load_run`). Every run first reproduces its earlier score: v3 54.7% /
 3.38 °C, naming-only 65.2%, ECOSoundSet 57.2% / 3.42 °C. Same 0.10 °C margin.
 
 | Error, °C | Recordist-balanced (primary) | Pooled | Species-balanced |
@@ -113,9 +113,9 @@ paired evaluation of fold-1 val (`scores_combos.json`, `logs/4_combos.log`). The
 - Better species guesses do not make v3 a better thermometer. Naming-only names 10.6 points more recordings
   correctly, yet in v3's reader the pooled error does not move and the recordist-balanced error gets worse. Even
   true labels lower the pooled error by only 0.17 °C and not the recordist-balanced one. A candidate reason: v3's
-  reader is tuned to its own probability distribution. A reader trained on the new probabilities was not tested,
+  reader fits its own probability distribution. A reader trained on the new probabilities stays untested,
   so this does not show that naming accuracy cannot limit temperature.
-- ECOSoundSet did not improve the temperature features: its reader and v3's give the same error with the same
+- ECOSoundSet does not improve the temperature features: its reader and v3's give the same error with the same
   species guesses.
 - Expected calibration error at the top choice: 0.051 (v3), 0.060 (naming-only), 0.055 (ECOSoundSet).
 
@@ -124,18 +124,18 @@ paired evaluation of fold-1 val (`scores_combos.json`, `logs/4_combos.log`). The
 The interference runs one way. Temperature training hurts naming (+10.6 points top-1 without it). Naming training
 helps temperature: a temperature-only network is worse (pooled +0.23 to +0.28 °C, ranges exclude zero) and a
 frozen naming network worse still (+1.11 °C recordist-balanced). Neither fully shared nor fully independent wins
-both jobs; the best measured system takes species from naming-only and temperature from v3. A species specialist's
-probabilities should not be swapped into an existing temperature reader: the temperature side keeps its own, or
-is trained with the ones it will receive.
+both jobs; the best measured system takes species from naming-only and temperature from v3. Do not swap a species
+specialist's probabilities into an existing temperature reader: the temperature side keeps its own, or trains
+with the ones it will receive.
 
-What followed:
+What follows:
 - **Naming:** naming-only training on v3's data plus ECOSoundSet. Two gains are on record: +10.6 points on fold-1
   val from separation, and +9.2 points on ECO-test from adding ECOSoundSet to a fine-tune of v3 (+1.5, range -1.3
   to +6.0, on fold-1 val). The combined run, `experiments/species_specialist/`, scores 70.4% on fold-1 val (+5.2
   over naming-only) with more steps per pass and a combined prior. Its recipe on expanded data is xd_N1
   (`experiments/expand_data/`).
 - **Temperature:** v3-style shared training, naming as a helper task.
-- **Not tested:** a partly shared network (shared early layers, separate later ones), a frozen readout fitted on
+- **Untested:** a partly shared network (shared early layers, separate later ones), a frozen readout fitted on
   held-out recordings, and the draw switch and restart on their own.
 
 ## Files

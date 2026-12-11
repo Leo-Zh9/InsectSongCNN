@@ -2,9 +2,9 @@
 
 Description of development data only. No training, no downloads, CPU. Rows read: xd_N1's 17,576 train recordings,
 fold-1 val (794, xd_N1 pass p17 and v3_s0's saved val predictions), iNaturalist dev (422 after D37 exclusions,
-`dev_scores3.npz`, n1 with its own prior), R15 `wx` caches, N4 station matches, v4 `meta_rows.csv`. Locked test rows
-and ECO-test are not read, not even to count them (species is a test label). Code `analyse.py`, numbers
-`results.json`. Recordists are counted, never named.
+`dev_scores3.npz`, n1 with its own prior), R15 `wx` caches, N4 station matches, v4 `meta_rows.csv`. Read no locked test
+row and no ECO-test row, not even to count them (species is a test label). Code `analyse.py`, numbers
+`results.json`. Count recordists, never name them.
 
 Anchors reproduced: val top-1 73.2, species-balanced 63.6; dev unit-balanced 86.0 (dev_scores3; 86.1 in D40);
 v3_s0 recordist-balanced MAE 3.059, within-species slope 0.225; N4 station read 5,204 train rows, slope 0.58, val Wcal
@@ -124,18 +124,18 @@ Mediterranean): 30 classes.** This is the "all crickets" option, not "crickets o
   - Naming: a 30-class head plus one "other Orthoptera" class trained on the other 173 classes' 13,289 train
     recordings. Rejection is on p(other) or on top-probability, with the threshold set on cricket val. Masking xd_N1's
     logits costs nothing and is the baseline it must beat.
-  - Gap: open-set rejection can be measured only against the 173 known non-cricket classes. No audio of truly
-    unlisted species is held.
+  - Gap: open-set rejection is measurable only against the 173 known non-cricket classes. The project holds no
+    audio of truly unlisted species.
   - Temperature: a cricket-only N2 readout (30 species), so the posterior no longer hedges across 203 classes. Train it
-    on the 1,280 typed cricket rows (16 recordists) plus the 274 R15 station rows (127 units), if xd_TW is not
-    rejected.
+    on the 1,280 typed cricket rows (16 recordists). The 274 R15 station rows (127 units) stay out: R15 rejects
+    xd_TW.
 - Development and test sets:
   - Development: fold-1 val restricted to crickets (325 recordings, 28 recordists; 129 without Poveda) and iNaturalist
     dev restricted to crickets (229 recordings, 133 units).
   - A second temperature dev set: station labels for the 198 cricket dev rows with date, time and place, built with
     the N4/R15 code. This gives E5 its reopen condition, but needs a Meteostat fetch.
-  - Test: record the scope in DECISIONS before anything is read. Then read the fold-1 test and ECO-test rows of the 30
-    classes once, at the end (E1). Test rows were not counted here.
+  - Test: record the scope in DECISIONS before reading anything. Then read the fold-1 test and ECO-test rows of the 30
+    classes once, at the end (E1). This study counts no test row.
 - Plausible path to more data: under D41, BioAcoustica and DORSA-type archives (thin-class survey, D4) only.
   Crickets already have the most new recordists (908).
 
@@ -147,16 +147,16 @@ D41); Acrididae for temperature (the labels themselves fail the station check); 
 
 **Cheapest first experiment:**
 - CPU, no training: run v3_s0 on cricket val with its species posterior masked to the 30 classes (score_split
-   `--combo` path; the readings are not saved, so 325 recordings need inference). Read MAE and slope against 2.71
+   `--combo` path; the readings do not exist on disk, so 325 recordings need inference). Read MAE and slope against 2.71
    and 0.39.
 - Then one GPU arm: the v3 recipe on cricket rows with a 30-class readout, seed 1 then seed 0, read on cricket
    val. Stop if d ≥ 0 after seed 1.
 
 ## First experiment: v3_s0's species posterior limited to the 30 cricket classes
 
-No training and no forward pass. v3_s0's per-group logits, 16 readings, A and slope were already saved by
-experiments/temp_posterior/extract.py (`groups_v3_s0.npz`, git-ignored; the line above that says the readings are not
-saved is wrong). Code `temperature_mask.py`, numbers `temperature_mask.json`. Readouts per group of 4 song windows,
+No training and no forward pass. experiments/temp_posterior/extract.py already saves v3_s0's per-group logits, 16
+readings, A and slope (`groups_v3_s0.npz`, git-ignored; the line above that says the readings do not exist on disk
+is wrong). Code `temperature_mask.py`, numbers `temperature_mask.json`. Readouts per group of 4 song windows,
 then the recording mean, as v3_s0 predicts (N2): as is; posterior masked to the 30 cricket classes and renormalised;
 true species fed in (one-hot). Scorers are the project's: recordist-balanced MAE, within-species slope (species with
 3 or more rows), `score_flagship.boot_table` (2,000 recordist draws, seed 0, paired). Gates: the rebuilt as-is and
@@ -185,8 +185,8 @@ Readings (description, E3 not met anywhere):
   classes is not what holds cricket temperature at 2.71.
 - Even the true species does not help on crickets (+0.08, worse, as in N2 on all val). On Oecanthus it gives the
   largest gain (−0.13), but the range includes zero. The slope stays near 0.4 on crickets in every readout, against
-  the 0.6 target. The species posterior does not limit the slope. It is set by the readings and per-species slopes
-  v3_s0 learned.
+  the 0.6 target. The species posterior does not limit the slope. v3_s0's learned readings and per-species slopes
+  set it.
 - A cricket-scoped readout on today's readings is therefore worth about nothing. The 2.2 target needs readings
   trained for the cricket readout (the GPU arm in the recommendation), not a mask.
 - Ranges here come from the project's bootstrap, where a recordist drawn twice counts twice. `analyse.py`'s `boot`

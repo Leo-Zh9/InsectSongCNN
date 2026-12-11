@@ -15,14 +15,14 @@ From the repo root, CPU only (the forward-pass scripts set four torch threads):
     nice -n 10 uv run --offline python -I experiments/next_runs/NAME.py > experiments/next_runs/NAME.out
 
 `python -I` leaves the script's folder off the import path, so each script adds the folder of `common.py` itself.
-The repo root is taken from the file's own location. Order: `build_tables.py` first, then the scripts in
+Each script takes the repo root from its own file location. Order: `build_tables.py` first, then the scripts in
 alphabetical order (`a_val` to `z_snr`, then `aa_gain_probe` to `af_pool_all`), then `B/` in number order. That
-order satisfies every dependency below. `common.py` is the shared helper and is not run.
+order satisfies every dependency below. `common.py` is the shared helper; do not run it.
 
 - `d_swa.py` takes one run name: run it with `xd_N1` and again with `xd_N1b`. With `xd_C1` it stops on a field
   that run's `run.json` lacks (evidence section 2).
 - `b_curves.py` reads the per-pass curves; `b_curves.out` is its output.
-- `i_units.out` is not kept: one line of it prints recording ids. `i_units.py` is here.
+- Keep no `i_units.out`: one line of it prints recording ids. `i_units.py` is here.
 - `build_tables.py` and the five scripts that only make an intermediate (`d_swa`, `l_dev_p03`, `r_codec_probe`,
   `w_codec_ctrl`, `aa_gain_probe`) print progress and gate lines only and have no `.out` here.
 
@@ -53,28 +53,28 @@ Inputs outside this folder: `data/.cache/` (caches, run folders, `analysis/namin
 
 ## What data the scripts touch
 
-Train, fold-1 val and iNaturalist dev rows. No script scores a test part or uses a test temperature, and ECO-test
-is not scored. Each kind of script keeps to that in its own way:
+Train, fold-1 val and iNaturalist dev rows. No script scores a test part, ECO-test included, or uses a test
+temperature. Each kind of script keeps to that in its own way:
 
-- Saved predictions (`common.load_pass` and the dev scores): only `passes/pNN_val.npz` of a run,
-  `species_s0_val.npz` and `dev_scores.npz` less `dev_exclude_ids.txt` are opened. All hold val or dev rows only.
+- Saved predictions (`common.load_pass` and the dev scores): the scripts open only `passes/pNN_val.npz` of
+  a run, `species_s0_val.npz` and `dev_scores.npz` less `dev_exclude_ids.txt`. All hold val or dev rows only.
 - `build_tables.py` keeps index rows whose part is `train` or `val`, and of the ECO and added caches the part
   `train` only. Its records come from `baselines.load_rows()`, which sets the temperature of every locked test row
   to None while `data/TEST_LOCK` exists (`baselines.locked_test_ids`). It keeps no temperature in `tables.pkl`.
 - Forward passes (`d_swa`, `l_dev_p03`, `r_codec_probe`, `w_codec_ctrl`, `aa_gain_probe`) ask
   `finetune_eco.Joint.recordings` for the parts `val` and `inat_dev` only (`d_swa` also `train`, for BatchNorm
-  statistics). ECO-test is the part `eco_test` of that view and is never asked for. `z_snr.py` reads cache windows
-  for the ids of the saved val and dev predictions. `q_codec` and `r_codec_probe` take their per-bin statistics
+  statistics). ECO-test is the part `eco_test` of that view, and no script ever asks for it. `z_snr.py` reads cache
+  windows for the ids of the saved val and dev predictions. `q_codec` and `r_codec_probe` take their per-bin statistics
   from train recordings.
 - No script reaches `baselines.check_lock`: that check guards a scorer's `--eval test`, which nothing here calls.
 
 Three scripts touch more than train, val and dev rows. None prints a value of a test row:
 
 - `k_mp3.py` and `B/b5_short.py` open `data/splits/exp1_fold1.csv` and `data/records.csv` whole, not through
-  `load_rows()`. Of val and test rows they use the split value and the recordist name, to leave those recordists
-  out of the candidate pool (`B/b5_short.py` also prints the number of rows per split value). The candidate rows
-  are xeno-canto rows in no split part; only of those is a temperature used (a count in `k_mp3.py`, the commonest
-  values in `B/b5_short.py`).
+  `load_rows()`. Of val and test rows they use the split value and the recordist name, to leave those recordists out of
+  the candidate pool (`B/b5_short.py` also prints the number of rows per split value). The candidate rows are xeno-canto
+  rows in no split part; only of those do the scripts use a temperature (a count in `k_mp3.py`, the commonest values in
+  `B/b5_short.py`).
 - `a_val.py` takes the species to family table from every row of `data/records.csv`.
 - `b_curves.py` opens `history.jsonl` of xd_N1c (the trainer's own `val_top1`) and prints passes 0 to 2 only, the
-  passes section 1 used.
+  passes section 1 uses.

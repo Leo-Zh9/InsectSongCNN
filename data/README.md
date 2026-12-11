@@ -1,7 +1,7 @@
 # Data: where each file comes from
 
-Audio is never stored in the repository (DECISIONS D1). Caches, spectrogram shards and downloads live under
-`data/.cache/` and are git-ignored. Licences and citations are in the top-level README, "Data and licences".
+The repository stores no audio (DECISIONS D1). Caches, spectrogram shards and downloads live under
+`data/.cache/`, which git ignores. Licences and citations are in the top-level README, "Data and licences".
 
 ## Recording lists and checksums
 
@@ -12,7 +12,7 @@ Audio is never stored in the repository (DECISIONS D1). Caches, spectrogram shar
 | `altered_recordings.csv` | by hand, with a reason per row | Recordings described as altered audio (for example heterodyne output), left out (D19) |
 | `duplicates.csv` | `find_duplicates.py` | Recordings that hold the same audio under different ids; `create_splits.py` keeps each set on one side |
 | `clips.csv` | `prepare_data.py` | One row per stored 5 s window: shard, index, background index |
-| `decoded.csv` | `prepare_data.py` | SHA-256 of both decoded signals per recording, so an upstream change is caught |
+| `decoded.csv` | `prepare_data.py` | SHA-256 of both decoded signals per recording, so a check catches an upstream change |
 
 ## Splits
 
@@ -21,12 +21,12 @@ Audio is never stored in the repository (DECISIONS D1). Caches, spectrogram shar
 | `splits/` | `create_splits.py` | The current splits, one file per variant: `exp1_fold1` to `exp1_fold5`, `exp2_draw0` to `exp2_draw2`, `exp3_<family>` (columns recording_id, split, drop_reason) |
 | `splits/CHANGES.csv` | `create_splits.py` | Every recording whose side or drop reason differs from `splits_v1/` |
 | `splits/scored/` | per-split lists committed as fixed; `*_both.csv` and `judged_families.json` by `model/evaluate.py lists` | The val and test recordings scored per split (read by `model/data.py` and `model/baselines.py`) |
-| `splits_v1/` | the first `create_splits.py` run | The first splits. Kept because `create_splits.py` diffs against them and `tests/test_splits.py` asserts every recording keeps its side or is dropped |
+| `splits_v1/` | the first `create_splits.py` run | The first splits. Keep them: `create_splits.py` diffs against them and `tests/test_splits.py` asserts every recording keeps its side or drops out |
 | `TEST_LOCK` | by hand | While it exists, no code computes a test prediction or metric (`model/baselines.py` checks it) |
 
 ## Pilot (`pilot/`)
 
-The 200-recording pilot that fixed the spectrogram settings (`pilot.py`, `pilot_repr.py`).
+The 200-recording pilot that fixes the spectrogram settings (`pilot.py`, `pilot_repr.py`).
 
 - Inputs other code reads: `ids.txt` (the pilot recordings, kept out of every test list), `excluded.csv` (their
   leak groups, rewritten by `create_splits.py`; the first list is `excluded_v1.csv`), `labels.csv` (hand labels of

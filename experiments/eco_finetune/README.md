@@ -5,7 +5,7 @@ better, especially at naming insects recorded by people it has never heard?
 
 Short answer: yes for naming, not for temperature. On the new ECO-test recordists the fine-tuned network names
 clearly more recordings correctly than the matched control, and naming on the existing validation set is not worse.
-Temperature error did not change.
+Temperature error does not change.
 
 Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoundSet), `experiments/dataset_feasibility/v3_val_naming_by_species.csv`
 (naming accuracy rises with the number of recordists per species: 26% with 1, 66% with 5-7).
@@ -21,7 +21,7 @@ Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoun
 - **Runs**, both from v3's weights, identical steps (3 passes, learning rate x0.3, stage 3 joint loss):
   - `eco`: fold-1 train + ECO-train, species prior from the combined set;
   - `ctrl`: fold-1 train only (separates "new data" from "more training").
-- Temperature loss only on recordings with an air temperature; substrate temperatures are not used.
+- Temperature loss only on recordings with an air temperature; leave substrate temperatures unused.
 - **Scoring** (`model/score_eco.py`), once, all three together: naming on ECO-test and fold-1 val (pooled,
   species-balanced, recordist-balanced, top-5); temperature on fold-1 val; ECO-test temperature per recordist as
   description only (too few labelled people for a verdict).
@@ -39,24 +39,24 @@ Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoun
 
 ## Run notes
 
-3,853 of 3,853 recordings downloaded, every archive MD5-checked. The 311 recordings under 4.9 s, which cannot
-hold a 5 s window, are left out before preparation (prepare_data stops after 10 failures in a row, a rule built for
-download errors), and the 301 five-second ones are spread through the list. Spectrograms: 3,450 recordings, 21,104
+All 3,853 of 3,853 recordings download, every archive MD5-checked. The 311 recordings under 4.9 s, which cannot
+hold a 5 s window, stay out before preparation (prepare_data stops after 10 failures in a row, a rule built for
+download errors), and the 301 five-second ones spread through the list. Spectrograms: 3,450 recordings, 21,104
 windows; cache: 2,913 ECO-train and 491 ECO-test recordings with song (`logs/3_cache_meta.json`). Per-pass losses:
 `logs/4_eco_history.jsonl`, `logs/5_ctrl_history.jsonl`.
 
 ## Results
 
-All three networks were scored together: v3, the matched control (`ctrl`: v3's data only, same steps) and the
+Score all three networks together: v3, the matched control (`ctrl`: v3's data only, same steps) and the
 fine-tune (`eco`: v3's data plus ECO-train). Every number has a recordist-bootstrap 95% range, and a difference
-counts only if its range excludes zero. Raw numbers: `scores.json`. The scoring path reproduced v3 exactly (54.7%,
-3.38 °C). The locked test set was not touched.
+counts only if its range excludes zero. Raw numbers: `scores.json`. The scoring path reproduces v3 exactly (54.7%,
+3.38 °C). Touch no part of the locked test set.
 
-Data that went in: 2,913 ECO-train and 491 ECO-test recordings with song (from 3,853 selected: 402 were too
-short for a 5 s window, 1 would not decode, 46 had no song window). ECO-test holds 12 recordists the model
+Data that goes in: 2,913 ECO-train and 491 ECO-test recordings with song (from 3,853 selected: 402 are too
+short for a 5 s window, 1 does not decode, 46 have no song window). ECO-test holds 12 recordists the model
 has never heard.
 
-### Verdict: success (the rule set in advance is met)
+### Verdict: success (meets the rule set in advance)
 
 | Rule | Result |
 |---|---|
@@ -73,7 +73,7 @@ has never heard.
 | Recordist-balanced | 46.4% | 43.2% | **50.8%** | +7.6 [+3.4, +12.2] |
 | Top-5 | 74.9% | 73.7% | **81.3%** | +7.5 [+5.7, +12.9] |
 
-The control (more training on the same data) gained nothing (-0.8 points), so the gain is the new data.
+The control (more training on the same data) gains nothing (-0.8 points), so the gain is the new data.
 
 ### Naming on fold-1 val (xeno-canto, unchanged population)
 
@@ -99,15 +99,15 @@ eco against 4.58 for the species-mean baseline; the second (28) 5.02 / 4.89 / 5.
 
 ## What it means
 
-- More recordists help naming, as the per-species table predicted: a large gain on the new recordists and a
+- More recordists help naming, as the per-species table predicts: a large gain on the new recordists and a
   smaller one on xeno-canto, mostly for species-balanced accuracy (rarer species).
-- Temperature did not move in this fine-tune (eco minus ctrl: pooled +0.01 [-0.19, +0.11], recordist-balanced
+- Temperature does not move in this fine-tune (eco minus ctrl: pooled +0.01 [-0.19, +0.11], recordist-balanced
   -0.09 [-0.39, +0.20]). That is inconclusive, not a demonstration that more data cannot help temperature: only
-  744 ECO-train recordings carry an air temperature. An earlier experiment showed that feeding the true species
-  into v3's temperature reader changed its error little. A reader trained on better probabilities was not
-  tested.
-- The split-network experiment (`experiments/split_networks/`) found a second, larger naming lever: removing the
-  temperature loss from the shared network gave +10.6 points on fold-1 val. Whether the two gains add up was
-  not tested here. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reached
-  70.4% on fold-1 val, +5.2 points over naming-only alone. That run also had more steps per pass, a combined
+  744 ECO-train recordings carry an air temperature. An earlier experiment shows that feeding the true species
+  into v3's temperature reader changes its error little. A reader trained on better probabilities stays
+  untested.
+- The split-network experiment (`experiments/split_networks/`) finds a second, larger naming lever: removing the
+  temperature loss from the shared network gives +10.6 points on fold-1 val. Whether the two gains add up stays
+  untested here. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reaches
+  70.4% on fold-1 val, +5.2 points over naming-only alone. That run also has more steps per pass, a combined
   prior and BatchNorm statistics from the combined mix, and one seed each.

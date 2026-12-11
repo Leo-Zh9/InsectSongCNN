@@ -6,10 +6,10 @@ the recording, and can station values label recordings that carry no typed tempe
 **Answer.** Station and typed label differ by MAE 3.64 °C (r 0.70) on 5,422 fold-1 recordings with a clock time.
 On fold-1 val the station value alone (W) scores 2.67 °C recordist-balanced against v3_s0's 3.00 on the same 218
 recordings, a description (range includes zero). A blend of station and species mean (Wblend) scores 2.35, -0.65
-(-1.21 to -0.11) against v3_s0. It reads place and hour, not the song, and is recorded in DECISIONS N4 as a
+(-1.21 to -0.11) against v3_s0. It reads place and hour, not the song, and DECISIONS N4 records it as a
 reference line on that subset. The same station read builds the labels of training arm xd_TW (R15).
 
-Development data only (fold-1 train and val). No network is trained; locked test rows and ECO-test are not read.
+Development data only (fold-1 train and val). Train no network; read no locked test row and no ECO-test row.
 
 ## Source
 
@@ -23,9 +23,9 @@ the user agent "Mozilla/5.0". Not used: Open-Meteo, whose API hosts (`archive-ap
 
 Values are 2 m air temperature at the station, not a reanalysis grid. A dump mixes sources per hour; only station
 observations count (`isd_lite`, `dwd_hourly`, `dwd_poi`, `metar`, `ghcnh`, `eccc_hourly`, `gsa_hourly`,
-`gsa_synop`). Model values (`dwd_mosmix` and `metno_forecast` forecasts, `reanalysis` and `era5`, ERA5-Land) are
-skipped and pass to the next station, up to three. An earlier version counted `metno_forecast` and `reanalysis` as
-observations; 734 train rows then carried a model value, MAE 4.09 against the typed label. All numbers below are
+`gsa_synop`). Skip model values (`dwd_mosmix` and `metno_forecast` forecasts, `reanalysis` and `era5`, ERA5-Land) and pass
+to the next station, up to three. An earlier version counted `metno_forecast` and `reanalysis` as
+observations; there 734 train rows carry a model value, MAE 4.09 against the typed label. All numbers below come
 after the fix.
 
 ## Method
@@ -34,8 +34,8 @@ after the fix.
   `model/temp_labels.py`. Recordist = person, every Poveda name as one.
 - **Station:** the nearest within 100 km whose hourly inventory covers the date and has an observed value at the
   hour.
-- **Time:** xeno-canto clock times are local, converted to UTC with the station's IANA zone, and the value is
-  interpolated between the two whole UTC hours. Reading them as UTC gives MAE 3.88 against 3.64, which supports
+- **Time:** xeno-canto clock times are local; convert them to UTC with the station's IANA zone and interpolate the
+  value between the two whole UTC hours. Reading them as UTC gives MAE 3.88 against 3.64, which supports
   the local reading. A recording with a date and no time gets the mean of its local day's 24 hours (at least 18
   present).
 - **Within species:** typed and station values centred on their species mean (or species and recordist mean);
@@ -118,15 +118,15 @@ the same sign without Poveda, but has no second seed or population and covers 43
 
 Label = station value minus 0.40 °C, no slope. The 0.40 is the train mean difference in `results.json`, rounded to
 2 decimals; `build_wx.py` stops if the two disagree. Candidates are the rows the temperature trainer draws from an
-extra cache (part `train` and lossless, `model.finetune_eco.train_recordings`). A candidate is labelled only if:
+extra cache (part `train` and lossless, `model.finetune_eco.train_recordings`). Label a candidate only if:
 - its unit is not a fold-1 train recordist, since the trainer would draw it as that recordist
   (`model.finetune_eco.link_units`) and add no recordist; checked with `finetune_eco.unit_key` on every fold-1 train
   person, each Poveda name as one (`train_flagship.recordist`);
 - the station is within 50 km and the hour is an observation;
 - the label is within 0 to 50 °C;
-- iNaturalist times carry their own UTC offset (rows without one are left out); xeno-canto subset times are local,
+- iNaturalist times carry their own UTC offset (leave out rows without one); xeno-canto subset times are local,
   converted with the station's zone;
-- the iNaturalist location is not obscured and the observation is not captive; xeno-canto subset rows are tier A.
+- iNaturalist does not obscure the location and the observation is not captive; xeno-canto subset rows are tier A.
 
 The caches `data/.cache/expand/inat/wx` and `data/.cache/expand/xc/wx` link `index.csv`, `meta.json`, `spec.npy` and
 `env.npy` to the `v3` cache beside them, with a `records.csv` equal to `v3`'s except `temperature_c`: the label on
@@ -187,7 +187,7 @@ v3_s0). Adoption still needs E5's "shown better" over both pairs and a residual 
 
 xd_TW0 is xd_TW's launch at seed 0 (settings equal apart from the seed; the code fingerprint differs from xd_TW's).
 Pairs: xd_TW minus tm_T0 (seed 1) and xd_TW0 minus v3_s0 (seed 0), final passes, the same scorer and population as
-above. One set of 2,000 recordist draws scores all four runs, so both pairs and their mean (E5's d) are paired. The
+above. One set of 2,000 recordist draws scores all four runs, so both pairs and their mean (E5's d) share one pairing. The
 scored v3_s0 and xd_TW0 predictions match their saved val files within 2e-5 °C.
 
 | Measure | Seed 1: TW minus T0 | Seed 0: TW0 minus v3_s0 | Mean d (E5) |
@@ -209,10 +209,10 @@ scored v3_s0 and xd_TW0 predictions match their saved val files within 2e-5 °C.
 - Error on month, latitude and hour, mean of the two pairs' differences: +0.11 (-0.32 to +0.29), +0.02 (-0.02 to
   +0.07), -0.01 (-0.05 to +0.05).
 
-**Reading (R15, E5).** Not adopted. Every condition fails: the mean d is +0.029, not -0.10 or lower; its range
+**Reading (R15, E5).** The arm stays unadopted. Every condition fails: the mean d is +0.029, not -0.10 or lower; its range
 includes zero; the seed-0 pair is positive (+0.306) where seed 1 is negative; the mean without Poveda is +0.030, of
 the opposite sign to the improvement; and the residual slope range includes zero. The seed-1 gain does not repeat at
-seed 0, which matches E3's seed gap of about 0.21 °C. The arm is rejected; the v3 recipe stays the
+seed 0, which matches E3's seed gap of about 0.21 °C. E5 rejects the arm; the v3 recipe stays the
 temperature recipe. The `wx` caches stay on disk.
 
 ## Files
@@ -234,7 +234,7 @@ model):
 Order: `population.py`, `plan.py`, `fetch.sh data/.cache/weather/work/fetch_plan.txt`, `analyse.py`, then
 `fetch.sh data/.cache/weather/work/fetch_more.txt` and `analyse.py` again until `fetch_more.txt` is empty,
 `checks.py`, `results.py`. The read uses every station-year in `raw/`, including those fetched for `build_wx.py`,
-because a later fetch can give a recording a nearer station; `results.json` is reproduced from the files on disk.
+because a later fetch can give a recording a nearer station; the files on disk reproduce `results.json`.
 
 Git-ignored, under `data/.cache/weather/`: the downloaded files (`raw/`), the request log (`raw/fetch.log`), and
 every table that holds coordinates or a station per recording (`work/`).

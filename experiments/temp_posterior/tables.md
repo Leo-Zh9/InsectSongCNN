@@ -135,7 +135,7 @@ v3_s0's predictions, the true species minus own (cells split by v3_s0's and xd_N
 
 ## Per-recordist parts of the difference
 
-Printed by `extra.py` (not stored in `results.json`):
+`extra.py` prints these and does not store them in `results.json`:
 
 ```
 v3_s0 readings, xd_N1 posterior minus own: total +0.075 over 59 recordists; 28 recordists worse, 31 better

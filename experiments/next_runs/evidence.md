@@ -2,19 +2,19 @@
 
 Question: can cheaper or different training choices (shorter runs, averaging, more audio) improve the expanded
 naming network? Short answer: on the validation split the main measure is flat from the end of the first stage, but the
-dev set says the later stages still help, so runs are not shortened. Averaging passes or weights is not stable
+dev set says the later stages still help, so runs keep their full length. Averaging passes or weights is not stable
 across seeds, and all the audio listed but not yet used is worth only a small gain.
 
 Everything here runs on CPU. It uses saved files: the per-pass val predictions
 (`data/.cache/flagship/<run>/passes/pNN_val.npz`), `history.jsonl`, `experiments/expand_data/dev_scores.npz`, and the
 caches' index and records files. Where a line says so, it also uses forward passes of saved pass files (sections 1,
-2 and 7), each checked against the saved predictions first. No test label was read, and ECO-test was not scored.
+2 and 7), each checked against the saved predictions first. Read no test label and score no ECO-test.
 
 Scoring follows the scorer: argmax of mean logits + log prior per recording. Reloading the final passes gives
 73.2 / 63.6 / 78.8 / 87.9 for xd_N1 and 73.6 / 64.6 / 74.8 / 88.3 for xd_N1b, matching the saved results. Ranges are
-paired recordist bootstraps (2,000 draws unless stated). They are drawn here, not by the scorer, so their ends
+paired recordist bootstraps (2,000 draws unless stated). This analysis draws them, not the scorer, so their ends
 differ from the logged ranges by a few tenths. Scripts and raw outputs are beside this file (`a_val` to
-`y_codec_power`, `.py` and `.out`). Columns "P / S / R / T5" are pooled, species-balanced, recordist-balanced top-1
+`y_codec_power`, `.py` and `.out`). Columns "P / S / R / T5" give pooled, species-balanced, recordist-balanced top-1
 and pooled top-5, in %.
 
 Used: every pass of xd_N1, xd_N1b, xd_C1. Not used: any pass of xd_N1c after its third (only the trainer's
@@ -62,15 +62,15 @@ The probabilities are better at the end of stage 1 in all three runs: the specie
 the true species is higher at p03 than at the final pass by 0.21, 0.26 and 0.17 nats (value over sd 2.9, 3.1 and
 3.1). The later passes make the networks more confident without making them more often right.
 
-(This was checked before the dev-set result ruled out shorter runs.) A run launched with `--passes 4,0,0` is stage 1
+(This check comes before the dev-set result rules out shorter runs.) A run launched with `--passes 4,0,0` is stage 1
 alone. The stage has its own warmup and cosine (`train_flagship.lr_factor`), its own draws and its own loss. The
 draws depend on seed, stage and pass only (`flagship.GroupBatches`). So it is the same recipe as p03, though not
 byte-identical: two runs of one seed already differ at p00 on this GPU (tm_T0 against tm_T1, `pass_sha`). Four
 passes are 22% of a run.
 
-The dev set does not agree that the later stages are idle (`l_dev_p03.py`, `n_dev_p03_read.out`). This used forward
+The dev set does not agree that the later stages are idle (`l_dev_p03.py`, `n_dev_p03_read.out`). This uses forward
 passes of p03 and p17 on the dev part, with species_s0's prior and the exclude list applied (422 recordings). As a
-check, p17 reproduces dev_scores.npz to 2.4e-5. The guard for "a 4-pass network is as good" was written before this
+check, p17 reproduces dev_scores.npz to 2.4e-5. The guard for "a 4-pass network is as good" predates this
 comparison: a unit-balanced difference of -1.5 or more.
 
 | dev set, p03 minus final | unit-balanced | species-balanced | pooled | lossless files |
@@ -82,9 +82,9 @@ comparison: a unit-balanced difference of -1.5 or more.
 
 So stage 1 (species-tempered draws) settles the species-balanced result on fold-1 val, and stages 2 and 3
 (recording-uniform draws) add on common species, which shows in the dev set and pooled val. The guard fails, so runs
-are not shortened.
+keep their full length.
 
-R6 named a confound: the expanded runs took more optimiser steps. Comparing the expanded networks at the end of
+R6 names a confound: the expanded runs take more optimiser steps. Comparing the expanded networks at the end of
 stage 1 (13,188 batches) with the controls' final passes (40,446 batches) gives +3.7 (-1.2 to +12.5) at seed 0 and
 +5.0 (-1.1 to +9.7) at seed 1, species-balanced, mean +4.4 (+0.1 to +9.9). The data gain is there with a third of
 the controls' steps.
@@ -112,13 +112,13 @@ Reference: xd_N1 final (73.2 / 63.6 / 78.8 / 87.9). "vs ref" is species-balanced
   +3.6; +1.4 top-5; -1.3 pooled) but not on the dev set (-4.0, -6.6 to -1.3; section 1).
 - Averaging passes inside a run is not stable: +2.0 and +3.4 for the 10 passes of stage 3 in the two expanded runs,
   but stacked on two seeds it falls below the two final passes (65.1 against 67.0). Every two-seed variant lies
-  between 65.1 and 67.9, so none can be told apart from the plain two-seed average.
+  between 65.1 and 67.9, so the ranges cannot tell any of them from the plain two-seed average.
 - Top-1 agreement: xd_N1 against xd_N1b 81.9% of recordings; p17 against p16 of one run 98.0%, against p12 88.5%.
   91 of 794 recordings change between right and wrong from one seed to the other (100 for the two controls).
 
 Averaged weights, one network (R10's reopen clause; `d_swa.py`, `m_swa_read.py`, `u_swa_stack.py`, `v_swa_dev.py`).
-The sets were fixed before looking at results. W10 is the mean of the weights of p08 to p17 (all of stage 3) and W5
-is the mean of p13 to p17. BatchNorm statistics are recomputed the trainer's way. As a check, the reloaded final pass
+Fix the sets before looking at results. W10 is the mean of the weights of p08 to p17 (all of stage 3) and W5
+is the mean of p13 to p17. Recompute BatchNorm statistics the trainer's way. As a check, the reloaded final pass
 matches the saved predictions (largest logit difference 2.5e-5).
 
 | comparison (species-balanced on val; unit-balanced on dev) | W5 minus final | W10 minus final |
@@ -131,9 +131,9 @@ matches the saved predictions (largest logit difference 2.5e-5).
 | xd_N1b, dev | -0.7 (-2.0 to +0.6) | +1.0 (-0.6 to +2.5) |
 | two-seed average, dev | -0.4 (-1.0 to +0.4) | +1.0 (-0.2 to +1.8) |
 
-No range excludes zero, and the two sets disagree in sign once two seeds are averaged (W10: +1.2 on single runs,
--1.7 on the pair). xd_C1 was not analysed: the script stops on a missing field of that run, and this was not
-pursued.
+No range excludes zero, and the two sets disagree in sign in the two-seed average (W10: +1.2 on single runs,
+-1.7 on the pair). xd_C1 stays out: the script stops on a missing field of that run, and the analysis goes no
+further.
 
 Stage-end snapshots and mixed-length members (`t_mixed.out`). The three stage-end passes of one run averaged
 (p03, p07, p17) against its final pass: +0.5, +2.5, +2.2 (xd_N1, xd_N1b, xd_C1; ranges include zero); on top of
@@ -143,7 +143,7 @@ replaced by its p03: -0.3 (-2.0 to +2.9) and -1.6 (-3.1 to +0.6).
 ## 3. Where xd_N1 fails on fold-1 val
 
 Scripts: `a_val.py` (the val table and family map), `g_rate.py` and `h_fam.py` (by native rate and family), and
-`i_units.py` (the regression over val species; its output is not kept because one line prints recording ids).
+`i_units.py` (the regression over val species; keep no output, because one line prints recording ids).
 
 Shape of val: 794 recordings, 91 species, 59 recordists. 22 species have one val recording and 34 have one or two;
 48 have one recordist. One recording of a one-recording species is 1.1 points of the main measure; those 22 species
@@ -167,25 +167,25 @@ By train recordings of the species in the expanded set (species-balanced inside 
   them at 73% or more; 16 species (23 recordings) are at 0%, 12 of them at 0% in both seeds; 24 species are at 100%.
   By val recordings of the species: one recording 45.5%, two or three 63.7%, four to nine 62.8%, ten or more 76.4%.
 - Errors (213): the named species is in the true genus in 23% and in the true family in 69%; the true species is in
-  the top 5 in 55% (top-5 is 87.9 pooled, 80.3 species-balanced). In 67% of errors the named species has more train
+  the top 5 in 55% (top-5: 87.9 pooled, 80.3 species-balanced). In 67% of errors the named species has more train
   recordings than the true one (median 136 against 76). 68 of 91 val species have a congener among the classes.
 - Families (mean of the two seeds, species-balanced): Tettigoniidae 53.8 (45 species, median 91 train recordings),
   Acrididae 69.5 (24), Trigonidiidae 67.7 (5), Gryllidae 79.7 (14), Gryllotalpidae 96.7 (3). At equal train count
   Tettigoniidae are lower: under 50, 32.8 (11 species) against 63.8 (7); 50 to 99, 45.9 (14) against 69.8 (14); 100
   to 199, 61.7 against 72.6; 200 and over, 79.9 against 84.2. Regression over the 91 species: +8.6 points per
   doubling of train recordings (+2.8 to +14.3), Tettigoniidae -14.9 (-27.4 to -1.7), effective recordists +3.0 per
-  doubling (-5.4 to +9.3; correlated 0.68 with count, so not separated).
+  doubling (-5.4 to +9.3; correlation 0.68 with count, so the two do not separate).
 - Concentration inside a species (`ac_conc.out`): under 100 train recordings, the 22 val species where one recordist
   unit holds over half of the train
   recordings score 46.1%, the other 24 score 59.0%; difference -12.9, species-bootstrap range -33.9 to +8.3. They
   also have fewer recordings (median 46 against 70) and fewer units (4 against 12). 100 of the 203 classes are of
-  the first kind. Not told from zero, and not separated from count.
+  the first kind. The range cannot tell it from zero, nor separate it from count.
 - Native rate (R8's clause asks whether low-rate recordings score lower; they do not): 44.1 or 48 kHz 75.0% (564
   recordings; without Poveda 81.0%, 121), 96 kHz 84.7% (85), above 96 kHz 59.3% (145 recordings, 14 recordists, 52
-  species). The last group did not gain from the expansion (57.2 expanded against 61.0 control, mean of two seeds;
-  the rest without Poveda 82.0 against 76.7), and for the 32 species recorded in val at both kinds of rate it is
-  61.0% against 84.1%. Two recordists hold 116 of the 145, so rate and recordist are not separated; one of them (45
-  recordings, 4 species, median 21 train recordings) fell from 80% to 56%.
+  species). The last group does not gain from the expansion (57.2 expanded against 61.0 control, mean of two seeds; the
+  rest without Poveda 82.0 against 76.7), and for the 32 species recorded in val at both kinds of rate it is 61.0%
+  against 84.1%. Two recordists hold 116 of the 145, so these data cannot separate rate from recordist; one of them (45
+  recordings, 4 species, median 21 train recordings) falls from 80% to 56%.
 - Short recordings (xd_N1): 1 to 3 song windows 66.6% (204 recordings), 4 or more 75.4% (590). At equal train
   count, mean of the two seeds: under 100, 47.7% against 63.1%; 100 and over, 78.6% against 85.0%.
 - Prior at decision time (R5 holds for the expanded networks): full / half / none gives 63.6 / 63.6 / 61.2 for
@@ -226,7 +226,7 @@ Script: `j_power.py` (`j_power.out`).
   3, 3.5 / 5.0 with 4, 3.0 / 4.3 with 8. The 0.20 comes from one contrast; R12's third pair re-estimates it.
 - A network compared with an average that contains it gets a tighter range (R10: A minus mean of A +3.8, range +1.3
   to +5.0; B minus xd_N1 +3.5, range -1.7 to +4.1).
-- Other measures are no sharper. Over 12 contrasts whose sign is known (a later stage-1 pass against an
+- Other measures are no sharper. Over 12 contrasts with a known sign (a later stage-1 pass against an
   earlier one in three runs, expanded against control in two seeds, a two-seed average against each member), value
   over bootstrap sd averages 2.5 for species-balanced top-1 and 2.6 for species-balanced mean reciprocal rank; top-3
   and log-probability are lower or erratic (`o_measure.out`). Reciprocal rank is ahead only on the data contrast
@@ -236,7 +236,7 @@ Script: `j_power.py` (`j_power.out`).
   the val kind. By the square root (arithmetic only, no script) the smallest detectable effect would be about 3.5
   points for four cases of five, at a cost of four more runs per recipe.
 
-## 6. Audio that is listed and not trained on
+## 6. Listed audio outside training
 
 Script: `k_mp3.py` (`k_mp3.out`) for the unused mp3 rows.
 
@@ -250,12 +250,12 @@ Script: `k_mp3.py` (`k_mp3.out`) for the unused mp3 rows.
 | DORSA, ZFMK DORSA, ZFMK Sound Laboratory (survey listing) | 2,449 on class species, every recordist; 618 by names new to the project (590 / 28 / 0) | 426 listed; 102 to 106 by new names | (`b2_sources.out`, `b7_dorsa_upper.out`): thin classes reaching 20 or more recordings are 20 of 149 with no screen and 2 by new names; thin val species 5 of 46 and 1. One host no longer resolves; the files need a request to the institution |
 | observation.org (survey listing) | 3,535 | 370 | 456 on thin classes, 78 of them with derivatives allowed (D5) |
 
-- Unused xeno-canto wav rows of 4.9 to 6 s are out because the pool used a 6 s floor where D15 uses 4.9 s. There are
+- Unused xeno-canto wav rows of 4.9 to 6 s fall out because the pool uses a 6 s floor where D15 uses 4.9 s. There are
   1,122 on thin val species, on 2 species (573 and 522 rows) by two train recordists (`b5_short.out`).
 - By the formula of section 3 (val species gaining 20 or more x 7 / 91) everything listed together is worth about
   +0.5 to +0.8 on the main measure. No listed source reaches the thin classes.
 - Of the 46 thin val species, 13 have no iNaturalist train recording and 38 have under 10. iNaturalist lists 831
-  recordings on the 149 thin classes and 461 are already trained on.
+  recordings on the 149 thin classes and training already uses 461.
 
 ## 7. Is the codec band edge a cue? (D6's guard)
 
@@ -269,10 +269,10 @@ A direct probe on CPU, final passes of xd_N1 and xd_N1b (`q_codec.out`, `r_codec
 
 - The edge is in the input. Of the lossy iNaturalist train files, 33% have a band ending under 20 kHz and 25% under
   17 kHz; of the lossless ones 6% and 2%; of fold-1 train none.
-- Probe, fixed before looking at results: at scoring, bins from 16.0 kHz upward (the median edge of the cut lossy files) are
-  replaced on lossless recordings by the values cut lossy files have there ("codec look"). Control: the same bins
-  replaced by the value the training-time frequency mask uses ("mask"): the same information removed, without the
-  look of a codec.
+- Probe, fixed before looking at results: at scoring, replace bins from 16.0 kHz upward (the median edge of the cut
+  lossy files) on lossless recordings with the values cut lossy files have there ("codec look"). Control: the same bins
+  replaced by the value the training-time frequency mask uses ("mask"): the same information removed, without the look
+  of a codec.
 
 | fold-1 val (794 recordings, all lossless) | P / S / R / T5 | expected lossy share of the predicted species |
 |---|---|---|
@@ -284,15 +284,15 @@ A direct probe on CPU, final passes of xd_N1 and xd_N1b (`q_codec.out`, `r_codec
 | xd_N1b mask | 64.7 / 56.2 / 73.9 / 83.9 | 23.0% |
 
 - Removing the top band moves predictions toward species whose train recordings are lossy (+2.8 and +2.9 points of
-  expected lossy share with the codec look, ranges excluding zero), but the mask moves them further (+3.1 and
-  +3.8; codec look minus mask -0.4 and -0.9, ranges excluding zero). So the shift comes from what is removed (a
+  expected lossy share with the codec look, ranges excluding zero), but the mask moves them further (+3.1 and +3.8;
+  codec look minus mask -0.4 and -0.9, ranges excluding zero). So the shift comes from what the removal takes away (a
   song without its top band looks like a species phones record), not from the look of the codec.
 - Accuracy with the codec look against plain: pooled -5.8 (-7.3 to -1.3) and -5.7 (-8.5 to +2.9); species-balanced
   -2.1 and -1.0, ranges including zero; without Poveda species-balanced +0.5 and +3.9. The loss sits in one
   recordist's recordings.
 - Lossless dev files (141 recordings): unit-balanced +1.9 (+0.0 to +3.3) and +0.5 (+0.0 to +0.8) with the codec
   look, 7 and 4 recordings gained, 3 and 1 lost; with the mask +1.1 and -0.7. Fifteen changed recordings in all.
-- Summary: there is no sign that the codec's look is used. The control is not perfect, because the mask is wider
+- Summary: no sign that the networks use the codec's look. The control is not perfect, because the mask is wider
   than any mask seen in training (36 bins against 8 at most). What a simulated cut-off could remove is at most the 1
   to 2 points seen on 141 dev files, and no evaluation here could detect that (same-recipe networks differ by sd 1.4
   to 2.4 on these comparisons).
@@ -314,18 +314,18 @@ of the 99th percentile of channel 0 (dB above the recording's background).
 
   47% of the dev recordings both seeds miss, and 42% of the val ones, are in the faint third. Recordings with 1 to
   3 windows: val 66.7 against 75.4 (xd_N1); on the dev set no difference (85.8 against 82.5).
-- Probe, fixed before looking at results: at scoring the trainer's own song gain at -12 dB on channel 0 (training used -6 to
-  +6 dB), nothing else changed.
+- Probe, fixed before looking at results: at scoring the trainer's own song gain at -12 dB on channel 0 (training uses
+  -6 to +6 dB), nothing else changes.
 
 | song 12 dB fainter | fold-1 val P / S | val by third, plain to fainter | dev unit-balanced | dev by third |
 |---|---|---|---|---|
 | xd_N1 | +0.5 / -1.4 (-2.0 to +0.1) | 66.4 to 68.7, 75.0 to 73.9, 78.1 to 78.5 | -1.0 (-2.4 to +0.4) | 80.1 to 73.8, 87.1 to 85.7, 87.2 to 87.2 |
 | xd_N1b | -0.8 / -1.4 (-2.6 to +0.0) | 64.9 to 64.2, 73.9 to 74.2, 81.9 to 80.0 | -2.9 (-4.7 to -1.0) | 75.2 to 70.2, 88.6 to 87.1, 87.2 to 84.4 |
 
-- Summary: a loud recording turned down by 12 dB is still named like a loud one (78 to 87%), not like a recording
-  that really is faint (65 to 80%). So the level this augmentation controls is not what makes faint recordings hard.
-  Only the already faint dev recordings lose (5 to 6 points) when pushed further. A wider gain range is therefore a
-  weak option. What real faint recordings contain besides the song (D9's noise mixing) is the open lever.
+- Summary: the networks still name a loud recording turned down by 12 dB like a loud one (78 to 87%), not like a
+  recording that really is faint (65 to 80%). So the level this augmentation controls is not what makes faint recordings
+  hard. Only the already faint dev recordings lose (5 to 6 points) when pushed further. A wider gain range is therefore
+  a weak option. What real faint recordings contain besides the song (D9's noise mixing) is the open lever.
 
 ## 9. Member count, the bar on larger averages, the dev rule's rates, and the low-song pool
 
@@ -366,14 +366,14 @@ Ranges here come from this analysis's own draws and differ from the logged ones 
 +6.4 and -1.7 to +4.1 for the two-seed rows).
 
 Rates of the dev rule (`b8_gate_sim.out`), simulated from a dev pair sd of 1.16 and a val three-pair sd of 1.93.
-Seed 0 goes on at +1.0 or more on dev. A variant is adopted if the three-pair dev range excludes zero with all three
+Seed 0 goes on at +1.0 or more on dev. Adopt a variant if the three-pair dev range excludes zero with all three
 positive and val d is -1.0 or more. Adopted: a true +2 variant 45 to 49%, +1 14 to 15%, +0.75 9%, no effect 1 to 2%.
 Seed 0 stops a variant with no effect four times in five and a true +2 variant one time in five. The val guard
 rejects 30% of variants that do nothing on val and passes a variant truly 2 points worse 30% of the time, 3 points
 15%.
 
-The low-song pool, counted from the index files (`ad_pool.out`, `ae_pool_check.out`, `af_pool_all.out`; no shard
-was opened). A pool window is a stored window of a cached train recording that fails the song rule (score under 13 dB)
+The low-song pool, counted from the index files (`ad_pool.out`, `ae_pool_check.out`, `af_pool_all.out`; open no
+shard). A pool window is a stored window of a cached train recording that fails the song rule (score under 13 dB)
 and is not mostly digital silence; the stratum is 9.5 to under 12 dB (experiments/diversity, Part 3).
 
 | source | stored windows of cached train recordings | score under 13 | recordists | two largest | score 9.5 to under 12 | recordists | two largest |
@@ -385,7 +385,7 @@ and is not mostly digital silence; the stratum is 9.5 to under 12 dB (experiment
 
 - iNaturalist recordings are short (median 2 stored windows) and nearly all song: 1.3% of the stored windows of
   cached train recordings score under 13, against 12.3% for fold-1 train and 10.9% for the xeno-canto rows.
-- Train rows of iNaturalist that are not cached add 71 windows under 13 from rows over the cap and 31 from rows
+- Uncached train rows of iNaturalist add 71 windows under 13 from rows over the cap and 31 from rows
   with no song window; in the stratum 28 and 13. So the stratum holds 131 iNaturalist windows of 81 recordings.
 - With at most 30 windows a recordist the stratum keeps 248 windows of cached rows (two largest 24.2%), about 290
   with the uncached train rows. At 14 draws of one window a pass and 117,000 windows a pass that is noise in 3.5%

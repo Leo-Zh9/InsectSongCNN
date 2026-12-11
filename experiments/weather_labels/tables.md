@@ -5,7 +5,7 @@ minus the typed label, °C. Method in [README.md](README.md).
 
 ## Per recordist, 10 or more matched recordings
 
-Described by train or val size.
+Recordists go by train or val size.
 
 | Train size | Matched | Mean difference | MAE | r | Within-species slope, typed on W | Labels within 0.5 °C of W |
 |---|---|---|---|---|---|---|

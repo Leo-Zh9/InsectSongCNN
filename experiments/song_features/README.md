@@ -8,12 +8,12 @@ cache.
 **Short answer:** almost all of the signal these measures find is in pulse rate, and mostly in crickets. The other
 24 measures together add under 0.1 °C.
 
-## How it was tested
+## Method
 
-- Fold-1 **training set only** (7,594 recordings). Validation wasn't used, so nothing here was tuned on it. The test
+- Fold-1 **training set only** (7,594 recordings). Validation stays unused, so nothing here tunes on it. The test
   set stays locked.
-- 5-fold cross-validation with whole recordists (and leak groups) held out. Every model is fitted only on the
-  training folds; settings are picked on inner folds of the training part.
+- 5-fold cross-validation with whole recordists (and leak groups) held out. Fit every model only on the
+  training folds; pick settings on inner folds of the training part.
 - **One caveat shapes every number:** train has only 26 recordists, and five of them hold 97% of it
   (3,137, 2,224, 791, 705 and 501 recordings; below "the largest" to "the fifth-largest" train recordist, in
   that order). The cross-validation is in effect
@@ -39,7 +39,7 @@ cache.
 - M5 vs species average: -0.17 °C [-0.26, -0.04]. A real but small gain.
 - M5 vs pulse rate only: -0.07 °C [-0.17, +0.03]. **A tie.** The 24 other measures together are worth
   under 0.1 °C in these models.
-- Settings picked on inner folds were stable (templates: shrinkage 1,000, inflation 4, in all five folds).
+- Settings picked on inner folds are stable (templates: shrinkage 1,000, inflation 4, in all five folds).
 
 ## 2. Which characteristics carry temperature
 
@@ -75,7 +75,7 @@ case where the measurement may be at fault, though it could apply to the others 
   Gryllus bimaculatus 4.7 -> 3.4 (pulse rate alone), Uromenus rugosicollis 5.3 -> 4.1.
 - Grasshoppers gain nothing from these measures.
 - Gain does not grow steadily with sample size (20-40 recordings: 0.14 °C; 40-80: 0.10; 80-160: 0.44; 160+: 0.17).
-  The gain follows the family (table below), not the recording count. No run varied the count for a fixed
+  The gain follows the family (table below), not the recording count. No run varies the count for a fixed
   species, so more recordings might still help.
 
 | Family | Species average | Best | Slope |
@@ -89,9 +89,9 @@ case where the measurement may be at fault, though it could apply to the others 
 ## 4. Where the labels come from, and how reliable they are
 
 - **Source:** xeno-canto's air-temperature field, typed in by the recordist. They are not weather-station
-  values. Records whose remarks name a weather-service look-up (4,100) were already excluded. How each
-  recordist measured is not recorded.
-- **Rounding:** 84% are whole degrees; 25% are multiples of 5 (about 17% expected), so many are rounded.
+  values. The data already exclude records whose remarks name a weather-service look-up (4,100). No
+  record says how each recordist measured.
+- **Rounding:** 84% are whole degrees; 25% are multiples of 5 (about 17% expected), so recordists round many.
 - **Consistency:** same person, place and hour: 68% of pairs carry the identical value, mean difference 0.6 °C.
   Recordists log one value per session.
 - **Not the insect's temperature** (train only; none in val):
@@ -110,22 +110,22 @@ case where the measurement may be at fault, though it could apply to the others 
 | Fifth | 501 | 69% | **-0.03** | too few |
 
   For two of the five big recordists, the labels show no correlation with the measured pulse rate.
-- **Removing them did not help these hand-feature models.** Dropping the flagged recordings plus the third- and
-  fifth-largest train recordists from fitting, then predicting each reliable recordist held out, gave the same or worse
-  error. For example, M5 on the second-largest went from 4.50 to 5.24 °C. A likely reason, not separated here, is that
+- **Removing them does not help these hand-feature models.** Dropping the flagged recordings plus the third- and
+  fifth-largest train recordists from fitting, then predicting each reliable recordist held out, gives the same or worse
+  error. For example, M5 on the second-largest goes from 4.50 to 5.24 °C. A likely reason, not separated here, is that
   losing their species coverage costs more than their noise: the drop removes two whole recordists along with the
-  flagged labels, so it does not test the flagged labels on their own. The network has never been trained without them.
+  flagged labels, so it does not test the flagged labels on their own. The network has never trained without them.
 - **Recordist offsets are small.** For the same species at the same pulse rate, the main recordists' labels differ
   by about ±1 °C. Allowing an offset per recordist cuts the remaining error only from 3.48 to 3.39 °C. With
-  species, this pulse-rate measure and a recordist offset in the model, about 3.4 °C of error is left. This
+  species, this pulse-rate measure and a recordist offset in the model, about 3.4 °C of error remains. This
   analysis does not separate how much of that is the insect (individual, body vs air temperature), how the
-  label was taken, or what this pulse-rate measure misses.
+  recordist took the label, or what this pulse-rate measure misses.
 
 ## 5. The best case found
 
 Inside one careful recordist's crickets (the largest train recordist, 550 recordings, leave-one-out per species), pulse
 rate gives **3.04 °C** mean error (median 2.3 °C) against 4.22 °C for the species average. The second- and
-fourth-largest give 3.00 and 2.96. This is the closest any of the measures tested here came to 2 °C, and it was reached
+fourth-largest give 3.00 and 2.96. This is the closest any of the measures tested here comes to 2 °C, and it gets there
 only with crickets, one recordist's consistent labels, and the species known.
 
 ## What this means
@@ -136,14 +136,14 @@ only with crickets, one recordist's consistent labels, and the species known.
   holding 97% of the recordings), the temperature signal found sits almost entirely in pulse rate, and mostly in
   crickets. A network could still find more.
 - Label problems are real (lamp-heated, "unknown", caged, two recordists whose labels do not correlate with
-  measured pulse rate), but dropping them did not help these hand-feature models, and fitted recordist offsets
-  are small. How much of the remaining error comes from the labels is not measured: about 3.4 °C is left
-  unattributed (section 4), and the effect of these labels on the network was not tested.
-- Under 2 °C isn't ruled out, but it was approached only for crickets with one recordist's consistent labels.
+  measured pulse rate), but dropping them does not help these hand-feature models, and fitted recordist offsets
+  are small. Nothing measures how much of the remaining error comes from the labels: about 3.4 °C of error has
+  no known cause (section 4), and the effect of these labels on the network is untested.
+- Nothing rules out under 2 °C, but only crickets with one recordist's consistent labels come near it.
 - Open: reporting temperature only for species with a measured signal (`notes/RESEARCH_QUESTIONS.md` Q6.6),
   duration measures from full-rate audio (the envelope already has 0.5 ms steps, so step size is not the limit;
-  the 5 s windows or the single threshold may be), and labels from a thermometer at the insect. BioAcoustica's
-  thermometer labels were tested and rejected for the temperature network (D39); its audio trains the naming
+  the 5 s windows or the single threshold may be), and labels from a thermometer at the insect. D39 tests
+  BioAcoustica's thermometer labels for the temperature network and rejects them; its audio trains the naming
   network xd_N1 (D40; `experiments/expand_data/`).
 - These train cross-validation numbers are not directly comparable with v3's val numbers (different population,
   harder held-out recordists). v3 remains the best temperature network.

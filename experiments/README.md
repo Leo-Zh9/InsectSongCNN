@@ -2,7 +2,7 @@
 
 One folder per experiment. Each README gives the question, the answer, the numbers with 95% recordist-bootstrap
 ranges, the method and how to reproduce it. All numbers are on fold-1 validation unless a README says otherwise;
-the locked test sets were not used. Decision IDs refer to `notes/DECISIONS.md`.
+none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 
 | Folder | Question | Answer | Decisions |
 |---|---|---|---|
@@ -14,13 +14,13 @@ the locked test sets were not used. Decision IDs refer to `notes/DECISIONS.md`.
 | `cheap_reads/` | Would a weaker species prior, or the native sample rate, change naming? | No reliable gain | R5 |
 | `eco_finetune/` | Does ECOSoundSet fine-tuning help v3? | Yes for naming, not for temperature | |
 | `species_specialist/` | Naming-only network on fold-1 train plus ECOSoundSet train | 70.4% top-1, 60.7% species-balanced | |
-| `train_method/` | Which training method gives the most accurate networks? | None of six candidates reached the entry bar; the recipe stays | R1 |
+| `train_method/` | Which training method gives the most accurate networks? | None of six candidates reaches the entry bar; the recipe stays | R1 |
 | `ensembles/` | Does averaging networks already trained beat the best single one? | Small naming gains; no ensemble adopted | R4, R10, R12, D40 |
-| `pretrained_probe/` | Are frozen AudioSet Cnn14 features better than ImageNet ResNet-18? | No | N3 |
-| `diversity/` | Does naming depend on recording count or recordist count? | The two cannot be separated with these data | D9, D16 |
+| `pretrained_probe/` | Do frozen AudioSet Cnn14 features beat ImageNet ResNet-18? | No | N3 |
+| `diversity/` | Does naming depend on recording count or recordist count? | These data cannot separate the two | D9, D16 |
 | `per_species/naming/` | Where do the naming networks miss? | Per-species tables of misses on new recordists | |
 | `per_species/temperature/` | Where does the temperature network beat the species mean? | Lower recordist-balanced error than the species mean, range includes zero | |
-| `temp_labels/` | How far can typed temperature labels be trusted? | Label tiers and balance; no change to training | D8, D9 |
+| `temp_labels/` | How far to trust typed temperature labels? | Label tiers and balance; no change to training | D8, D9 |
 | `temp_posterior/` | Does a better species posterior lower temperature error? | No | N2 |
 | `sourcing/` | Where can more training audio come from? | iNaturalist and BioAcoustica first; open hosts now exhausted | D3, D4, D25, D46 |
 | `expand_data/` | Do iNaturalist, BioAcoustica and more xeno-canto recordings improve the networks? | Naming adopted (xd_N1), temperature rejected | D40, D39, E5 and others |
@@ -31,28 +31,28 @@ the locked test sets were not used. Decision IDs refer to `notes/DECISIONS.md`.
 
 ## Settled research questions
 
-These left notes/RESEARCH_QUESTIONS.md: each is either a method already in use or a run deliberately not made.
+These leave notes/RESEARCH_QUESTIONS.md: each is either a method already in use or a run deliberately not made.
 
-- **Q2.1** How is the optimal initial learning rate determined? Untested. A 3,000-batch range test puts the edge at
+- **Q2.1** How to determine the optimal initial learning rate? Untested. A 3,000-batch range test puts the edge at
   62.5 times the current rates (the current rate is 1.6% of it, below the plan's one-twentieth trigger; a 500-batch
-  test found no edge). The variant it points to, S1 at 6.25 times the rate, was not run (`train_method/`).
+  test finds no edge). The variant it points to, S1 at 6.25 times the rate, stays unrun (`train_method/`).
 - **Q2.6** Can longer training at lower learning rates improve accuracy without increasing overfitting? Untested. The
-  one slot went to S2 (reduce-on-plateau, up to 24 passes), which was not run; v3_s0's stage 3 recovered from 3.54 to
-  3.38 °C as the cosine rate fell.
+  one slot goes to S2 (reduce-on-plateau, up to 24 passes), which stays unrun; v3_s0's stage 3 recovers from 3.54 to
+  3.38 °C as the cosine rate falls.
 - **Q2.7** Would stronger regularisation (dropout 0.2, weight decay 0.05) improve the species network? Untested. S4
-  was not run. The one run with those settings, the joint network's control, also changed the draws and was worse
+  stays unrun. The one run with those settings, the joint network's control, also changes the draws and scores worse
   (+0.29 °C pooled, range +0.08 to +0.51; `warming_twins/`).
 - **Q8.1** Should species-balanced accuracy remain the primary classification metric? Method, in use
   (`notes/DECISIONS.md` E2). It is noisy: 22 val species have one recording, each worth about 1.1 points.
-- **Q8.2** How can improvements be shown consistent across recordists? Method: recordist-disjoint val,
+- **Q8.2** How to show improvements consistent across recordists? Method: recordist-disjoint val,
   recordist-bootstrap ranges, recordist-balanced measures and results without Poveda, who holds 460 of 856 val rows
   (`notes/DECISIONS.md` E3). Val is 71.0% recordings at 44.1 or 48 kHz against 15.5% of train, and Poveda is 79% of
-  val's low-rate group, so rate and recordist are tangled (`cheap_reads/`).
-- **Q8.5** How can hyperparameters be optimized efficiently within the available compute? Method: one screening run
+  val's low-rate group, so rate confounds recordist (`cheap_reads/`).
+- **Q8.5** How to optimize hyperparameters efficiently within the available compute? Method: one screening run
   per candidate at a matched seed, an entry bar of half the threshold, then a fresh confirmation pair; per-pass saves
-  replay selection on CPU. Six candidates were screened and none passed. Grid, random, Bayesian and
-  successive-halving search are not used.
-- **Q8.6** How can repeated experimentation be kept from overfitting the validation set? Method: rules fixed before
+  replay selection on CPU. Six candidates face the screen; none passes. Use no grid, random, Bayesian or
+  successive-halving search.
+- **Q8.6** How to keep repeated experimentation from overfitting the validation set? Method: rules fixed before
   each evaluation, a second development set (`notes/DECISIONS.md` E1, R14), and the locked fold-1 test and ECO-test
-  untouched. Fold-1 val is development data; the ensemble analysis alone added 18 naming and 18 temperature
+  untouched. Fold-1 val is development data; the ensemble analysis alone adds 18 naming and 18 temperature
   differences on it (`ensembles/`).

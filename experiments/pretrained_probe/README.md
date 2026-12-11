@@ -10,27 +10,27 @@ here.
   [-14.3, -4.9] and 12.7 points species-balanced [-17.3, -8.9]: a **finding** (range excludes zero, same sign
   without Poveda and on ECO-train). Recordist-balanced -9.6 [-21.9, +3.5] is description.
 - Against the same ResNet-18 fed the same log-mel as Cnn14: +0.3 [-5.1, +2.9] pooled, -2.6 [-7.4, +0.7]
-  species-balanced, -7.0 [-16.9, +1.8] recordist-balanced. On equal input the backbones are not told apart.
+  species-balanced, -7.0 [-16.9, +1.8] recordist-balanced. On equal input the ranges cannot tell the backbones apart.
 - So the first gap is mostly the input. Cnn14's input stops at 14 kHz: on the 34 val species that sing mainly above
   it Cnn14 names 5.3% of recordings and the v3-input ResNet-18 33.5%; on the other 57 species the gap is -3.2
   [-9.8, +0.6] pooled.
 - With native audio (ECO-train, cross-validated by recordist, no approximation) Cnn14 reaches 21.3% pooled and the
   v3-input ResNet-18 23.7%: -2.4 [-5.3, +1.7], description.
 
-A frozen probe cannot show whether fine-tuning Cnn14 would work. It does show that Cnn14's AudioSet weights gave no
+A frozen probe cannot show whether fine-tuning Cnn14 would work. It does show that Cnn14's AudioSet weights give no
 head start over ImageNet weights as frozen features, and that its 32 kHz input discards the band that separates
 many of the class species. For scale, the fine-tuned networks reach 70.4 / 60.7 / 70.5 (species_s0, fold-1 train
 plus ECO-train) and 65.2 / 55.7 / 67.9 (naming_s0, fold-1 train only) pooled / species-balanced /
 recordist-balanced top-1 on fold-1 val; every frozen probe is 20 points or more under them.
 
-## What was run
+## Runs
 
-No network is trained. Each model runs once, frozen (BatchNorm at its stored statistics), over every recording, and
-a classifier is fitted on the per-recording embeddings.
+Train no network. Each model runs once, frozen (BatchNorm at its stored statistics), over every recording; then fit
+a classifier on the per-recording embeddings.
 
 **Populations.** Fold-1 train (7,594 recordings, 203 species, 26 recordists), fold-1 val (794 recordings, 91
 species, 59 recordists; Poveda has 443), ECO-train (2,913 recordings with a song window, 99 species all in fold-1
-train, 34 recordists, none in fold-1 train). Locked-test and ECO-test recordings are never used: the code takes
+train, 34 recordists, none in fold-1 train). Never use locked-test or ECO-test recordings: the code takes
 fold-1 ids from the train and val parts only and skips every ECO index row that is not ECO-train.
 
 **Models.**
@@ -52,7 +52,7 @@ l2 x |W|^2, L-BFGS from zeros (float32, at most 500 iterations). l2 from 1e-6 ..
 grouped by recordist inside the fit rows, on species-balanced top-1 of the out-of-fold predictions (ties to the
 stronger; the grid grows while the best sits at an end). Two losses per model: plain and class-balanced
 cross-entropy (every species present shares the loss equally). A second classifier (MLP) has one hidden layer of
-512 ReLU units, the same l2 on both layers, Adam for 100 passes, no early stopping. Nothing was chosen on val.
+512 ReLU units, the same l2 on both layers, Adam for 100 passes, no early stopping. Choose nothing on val.
 
 **Scores.** Pooled, species-balanced and recordist-balanced top-1 over all 203 train species, percent, with a 95%
 recordist bootstrap (2,000 draws, the same for every model, Poveda as one recordist; `score_flagship.boot_table`,
@@ -66,8 +66,8 @@ without Poveda, and the same sign appears on ECO-train (part C, approximated inp
   `541141fa2ee191a88f24a3219fff024e`.
 - The file is a pickle, treated as untrusted. `model/panns_convert.py` loads it once with
   `torch.load(..., weights_only=True)` under `python -I` and writes the 84 state-dict arrays to a plain `.npz`;
-  everything else reads that with `allow_pickle=False`. The only other entry (`iteration`) is dropped.
-- Cnn14 is written out in `model/pretrained_probe.py` with the checkpoint's key names; all 84 keys load with matching
+  everything else reads that with `allow_pickle=False`. It drops the only other entry (`iteration`).
+- `model/pretrained_probe.py` writes Cnn14 out with the checkpoint's key names; all 84 keys load with matching
   shapes (strict). Six blocks of two 3x3 convolutions with BatchNorm and ReLU; blocks 1 to 5 end in 2x2 average
   pooling, block 6 does not pool; mean over mel, max plus mean over time, fc1.
 - Frontend: the checkpoint's own STFT kernels (a periodic Hann window of 1,024 samples times cos and sin, to within
@@ -79,7 +79,7 @@ without Poveda, and the same sign appears on ECO-train (part C, approximated inp
 
 ### The approximated input
 
-Fold-1 audio is not on disk, so Cnn14's log-mel is rebuilt from the saved spectrograms (44.1 kHz, Hann 256, hop 64,
+Fold-1 audio is not on disk, so rebuild Cnn14's log-mel from the saved spectrograms (44.1 kHz, Hann 256, hop 64,
 129 linear bins 172 Hz apart, dB with a -100 dB floor): dB to power; the checkpoint's 64 x 513 mel filterbank applied
 after linear interpolation from 129 bin centres onto PANNs' 513 (31.25 Hz apart), as one matrix `melW^T L`, 64 x 129,
 with `L` the 513 x 129 interpolation matrix; PANNs frame k (centred at 10 k ms) gets the average of this pipeline's
@@ -88,14 +88,14 @@ one level offset, the median of native minus approximated log-mel over 300 seede
 (band-energy theory: +40.75 dB).
 
 On synthetic band-limited noise the approximation matches a real STFT log-mel within 0.5 dB in the wide filters,
-with a 20 dB step landing on the same frame (a test). On real recordings three things are lost:
+with a 20 dB step landing on the same frame (a test). On real recordings the approximation loses three things:
 - **Low frequency.** PANNs' filters below about 1 kHz are 50 to 110 Hz apart; this pipeline's bins are 172 Hz apart
   with a 689 Hz main lobe. The approximation is 2 to 10 dB too high below 450 Hz (median per filter) and within
   1 dB above 1.1 kHz.
-- **Texture.** A smoothed spectrum cannot reproduce the frame-to-frame speckle of narrow filters. After each
-  filter's mean error is removed, frames still differ by 3.3 dB (SD) at 94 Hz, 2.2 dB at 1.5 kHz, 0.5 dB at
+- **Texture.** A smoothed spectrum cannot reproduce the frame-to-frame speckle of narrow filters. After removing
+  each filter's mean error, frames still differ by 3.3 dB (SD) at 94 Hz, 2.2 dB at 1.5 kHz, 0.5 dB at
   5.8 kHz and 0.2 dB at 11 kHz.
-- **Floor.** The -100 dB floor is about -75 dB in log-mel units; quieter native values are clipped.
+- **Floor.** The -100 dB floor is about -75 dB in log-mel units; it clips quieter native values.
 
 Cnn14 is sensitive to this: on 40 ECO-train recordings the AudioSet head puts Insect or Cricket in its top five for
 31 with native audio and 21 approximated; the top class agrees for 13 of 40, and the approximated input's most
@@ -137,7 +137,7 @@ The labels hold for the class-balanced loss, without Poveda (351 recordings, 58 
 pooled and species-balanced, description on recordist-balanced; same log-mel, description throughout. The one
 exception is recordist-balanced under the balanced MLP, also a finding (PANNs lower than the v3-input ResNet-18).
 
-Three linear fits stopped at the 500-iteration limit. Run on for 4,000 more iterations in float64 (`converge`,
+Three linear fits stop at the 500-iteration limit. They run on for 4,000 more iterations in float64 (`converge`,
 `convergence_check` in `results.json`): Cnn14 plain moves from 25.2 / 14.8 / 29.1 to 24.9 / 14.5 / 29.1; random
 Cnn14 from 15.0 / 8.7 / 14.7 to 15.9 / 9.0 / 14.7 (plain) and from 14.7 / 8.1 / 13.2 to 16.1 / 10.3 / 15.4
 (balanced). The random floor is 1 to 2 points higher than tabulated; no ResNet-18 comparison depends on it.
@@ -169,25 +169,25 @@ to 18.0% while Cnn14 holds 28.0%. One of eight classifier variants, not seen in 
 
 ### Against the fine-tuned layer4 probes
 
-`experiments/diagnostics/README.md` probed the fine-tuned v3_s0 and naming_s0 on ECO-train with the protocol part A
-copies (the same 2,887 recordings, 5 recordist folds, l2 1e-3). Their layer4 probe scored 34.3 (v3) and 43.6
+`experiments/diagnostics/README.md` probes the fine-tuned v3_s0 and naming_s0 on ECO-train with the protocol part A
+copies (the same 2,887 recordings, 5 recordist folds, l2 1e-3). Their layer4 probe scores 34.3 (v3) and 43.6
 (naming) pooled, 28.4 and 37.6 recordist-balanced; the frozen ImageNet ResNet-18 here scores 23.7 and 19.3. The
-diagnostics probe kept the mean and std over time for every channel and frequency row of layer4, and this one
+diagnostics probe keeps the mean and std over time for every channel and frequency row of layer4, and this one
 averages layer4 to 512 numbers, so they are not like for like. With that caveat, the fine-tuned probes sit 9 to 20
 points above the frozen one, on recordists the fine-tuned networks never saw.
 
 ## Caveats
 
-- **Possible overlap with AudioSet.** AudioSet is drawn from YouTube and has Insect and Cricket classes. Whether any
-  recordings here, or near copies, are in it cannot be checked. Overlap would favour Cnn14, which still did not come
+- **Possible overlap with AudioSet.** AudioSet comes from YouTube and has Insect and Cricket classes. No check can
+  tell whether any recordings here, or near copies, are in it. Overlap would favour Cnn14, which still does not come
   out ahead.
 - **Band.** Cnn14 keeps 50 Hz to 14 kHz; this pipeline keeps up to 22.05 kHz and v3 also gets ultrasound envelopes
-  (not used by any probe here).
+  (no probe here uses them).
 - **The approximated input** is coarse below 1 kHz, smoother than a real log-mel, and floored. Fold-1 has no native
-  audio, so part B cannot be repeated with native input.
+  audio, so part B cannot run again with native input.
 - **Rate shift.** Val is 71% recordings at 44.1 or 48 kHz against 15% of train; every model faces it.
 - **Probe choices.** One embedding per network; the global average of layer4 discards frequency position, which the
-  fine-tuned v3 keeps. Other layers were not probed. The random Cnn14 keeps BatchNorm's initial statistics: a floor,
+  fine-tuned v3 keeps. No other layer has a probe. The random Cnn14 keeps BatchNorm's initial statistics: a floor,
   not a tuned baseline.
 - **Cross-validation inside fold-1 train** has 26 recordists, two of them 71% of the recordings, so the held-out
   scores used to choose l2 are low (0.04 to 0.13) and flat across two or three decades of l2.
@@ -210,4 +210,4 @@ uv run --offline --with pytest pytest tests/test_pretrained_probe.py
 
 The forward passes give the same embeddings on CPU and MPS (largest difference 2e-5 on 12 recordings). Weights,
 embeddings and intermediate files live under `data/.cache/pretrained/panns/` and
-`data/.cache/analysis/pretrained_probe/` and are not committed.
+`data/.cache/analysis/pretrained_probe/` and stay out of git.

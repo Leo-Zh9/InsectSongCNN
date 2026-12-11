@@ -1,9 +1,9 @@
 # Training method: which way of training gives the most accurate networks
 
-Would a different way of training make the species and temperature networks more accurate on new recordists?
-Six candidates were screened against the current recipe (T1, T5, T4, T3 for temperature; S1, S3 for species).
-None reached the entry bar, so the current recipe is kept for both networks. S2, S4 and the learning-rate
-variant were not run. Every rule was fixed before the first run in `PLAN.md`; its amendments and final
+Does a different way of training make the species and temperature networks more accurate on new recordists?
+Six candidates face the current recipe (T1, T5, T4, T3 for temperature; S1, S3 for species).
+None reaches the entry bar, so the current recipe stays for both networks. S2, S4 and the learning-rate
+variant stay unrun. `PLAN.md` fixes every rule before the first run; its amendments and final
 safeguards override anything earlier in it.
 
 ## Ground rules
@@ -13,7 +13,7 @@ safeguards override anything earlier in it.
 - Every run saves each pass's evaluated weights and per-recording val predictions (`passes/`).
 - Checkpoint selection, the cross-fit and the live-stop simulation come from `model/select_pass.py`, never from
   the `val_top1` field in history.jsonl, which ignores the species prior.
-- The locked fold-1 test and ECO-test are untouched.
+- No run touches the locked fold-1 test or ECO-test.
 
 ## Runs
 
@@ -43,7 +43,7 @@ Each run's screening comparison is against its baseline, final passes, scored on
 ### Learning-rate range tests
 
 - **500 batches** (rate ramped 0.01x to 100x of the current, 1e-5 to 1e-1 for the non-ResNet group): no answer.
-  The smoothed loss stayed at chance (about 5.4, the log of the number of species) and drifted only to 1.09x its
+  The smoothed loss stays at chance (about 5.4, the log of the number of species) and drifts only to 1.09x its
   minimum at the top. The network learns too little in 500 batches for a rise to show.
 - **3,000 batches** (`lr_range_long.json`): the edge (smoothed train loss 1.5 times its running minimum) is at
   62.5 times the current rates (the rest 6.3e-2, the ResNet 6.3e-3). The current rate is 1.6% of the edge, below
@@ -62,12 +62,12 @@ T0 against v3_s0, same recipe, seeds 1 and 0 (`seed_gap_temp.json`):
 | Species-balanced top-1 | 44.4% | 47.3% | +2.9 (-3.4 to +6.5) |
 | Recordist-balanced top-1 | 55.2% | 60.9% | +5.7 (-3.3 to +15.0) |
 
-- The seed alone moved the main temperature measure 0.21 °C, twice the 0.10 °C threshold. The threshold stays
-  fixed (amendment C), but a temperature candidate is called better only if its gain also beats 0.21 °C; a gain
+- The seed alone moves the main temperature measure 0.21 °C, twice the 0.10 °C threshold. The threshold stays
+  fixed (amendment C), but a temperature candidate counts as better only if its gain also beats 0.21 °C; a gain
   between 0.10 and 0.21 °C is inconclusive and keeps the current recipe.
-- Naming moved 2.9 points species-balanced, about the 2-point threshold. The species seed gap for verdicts comes
+- Naming moves 2.9 points species-balanced, about the 2-point threshold. The species seed gap for verdicts comes
   from the species confirmation pair.
-- Pass selection (`select_T0.json`): over 200 recordist splits the final pass beat the best pass in hindsight
+- Pass selection (`select_T0.json`): over 200 recordist splits the final pass beats the best pass in hindsight
   (0.18 °C worse) and simulated early stopping (0.06 °C worse).
 
 ### T1: stage 2 dropped (passes 4,0,10, seed 1)
@@ -79,12 +79,12 @@ T0 against v3_s0, same recipe, seeds 1 and 0 (`seed_gap_temp.json`):
 | Species-balanced top-1 | 47.3% | 48.0% | +0.6 (-3.1 to +5.3) |
 
 A gain of -0.007 °C, short of the 0.05 °C entry bar: no confirmation (`screen_T1.json`, `select_T1.json`). The
-final pass was again best: hindsight 0.10 °C worse, early stopping 0.07 °C worse. Since T1 was not better, T3 is
-built on T0's recipe (`--seed 1 --temp-w 0.5`).
+final pass is again best: hindsight 0.10 °C worse, early stopping 0.07 °C worse. Since T1 is not better, T3
+builds on T0's recipe (`--seed 1 --temp-w 0.5`).
 
 ### T5: adaptive learning rate on T1's recipe (seed 1)
 
-In the final stage the rate held at its peak; the half-A rule cut it 0.3x after pass 7 of 10 and again after pass
+In the final stage the rate holds at its peak; the half-A rule cuts it 0.3x after pass 7 of 10 and again after pass
 9 (both cuts used). Recordist-balanced MAE (`screen_T5.json`, `select_T5.json`, `select_T0_halfT5.json`,
 `select_T1_halfT5.json`):
 
@@ -95,12 +95,12 @@ In the final stage the rate held at its peak; the half-A rule cut it 0.3x after 
 | T5 | 3.402 °C | +0.137 (-0.25 to +0.51) | 3.283 °C | 3.068 °C |
 
 - At the final pass T5 is worse than T0 and T1 on full val and on the half it never watched: no confirmation.
-  Pooled MAE went the other way (3.52 against 3.63, -0.11, range -0.21 to +0.07); species-balanced top-1 was flat
+  Pooled MAE goes the other way (3.52 against 3.63, -0.11, range -0.21 to +0.07); species-balanced top-1 is flat
   (47.6% against 47.3%).
-- Holding the rate high gave the best single passes of the screen (3.11 °C at pass 3 of the last stage), then
-  drifted to 3.40 °C; the half-A rule reacted too late.
+- Holding the rate high gives the best single passes of the screen (3.11 °C at pass 3 of the last stage), then
+  drifts to 3.40 °C; the half-A rule reacts too late.
 - Unlike T0 and T1, T5 gains from stopping: 3.257 °C against its final 3.402 °C (better in 82% of 200 splits); on
-  half B the pass picked on half A scored 3.068 °C. Even so it only ties T0's final pass (3.264 °C), a gain of
+  half B the pass picked on half A scores 3.068 °C. Even so it only ties T0's final pass (3.264 °C), a gain of
   0.007 °C, far under the 0.05 °C bar and the 0.21 °C seed gap.
 - Half B is small (30 recordists, 160 recordings), so its numbers are points only.
 - Open question, not in the plan and not run: a faster-reacting variant (cut on the first flat pass, or deeper).
@@ -115,14 +115,14 @@ In the final stage the rate held at its peak; the half-A rule cut it 0.3x after 
 
 - 1.3 points lower on the main measure, short of the 1-point entry gain: no confirmation (`screen_S1.json`,
   `select_S1.json`).
-- No restart dip, but a mid-run dip instead: half-A recordist-balanced top-1 fell from 72.6% at pass 6 to 64.7%
-  at pass 10 while the rate was high, and recovered as it fell.
-- In the first species run with a val curve, early stopping beat the final pass by 1.5 points recordist-balanced
-  (better in 65% of 200 splits); hindsight gained 0.1.
-- **Conditional slot:** S1's half-A curve (recordist-balanced, 3-pass mean) fires both triggers. It stopped
-  gaining before pass 12 (passes 8 to 10, -1.7 to -2.3 points over 3 passes), and the 3-pass mean still rose 1.4
-  points over the last 3 passes while the single passes sat flat at 71.5% each. The slot goes to S2
-  (reduce-on-plateau for naming), the trigger that fired first.
+- No restart dip, but a mid-run dip instead: half-A recordist-balanced top-1 falls from 72.6% at pass 6 to 64.7%
+  at pass 10 while the rate is high, and recovers as it falls.
+- In the first species run with a val curve, early stopping beats the final pass by 1.5 points recordist-balanced
+  (better in 65% of 200 splits); hindsight gains 0.1.
+- **Conditional slot:** S1's half-A curve (recordist-balanced, 3-pass mean) fires both triggers. It stops
+  gaining before pass 12 (passes 8 to 10, -1.7 to -2.3 points over 3 passes), and the 3-pass mean still rises 1.4
+  points over the last 3 passes while the single passes sit flat at 71.5% each. The slot goes to S2
+  (reduce-on-plateau for naming), the trigger that fires first.
 
 ### S3: species-tempered draws in every pass (S1's schedule, seed 0)
 
@@ -133,9 +133,9 @@ In the final stage the rate held at its peak; the half-A rule cut it 0.3x after 
 | Recordist-balanced top-1 | 70.5% | 71.9% | 70.0% | -0.5 (-7.6 to +6.6) |
 
 - 1.8 points below species_s0 and 0.5 below S1: no confirmation (`screen_S3.json`, `select_S3.json`).
-  Species-balanced draws did not lift the species-balanced score at the final pass; the curve peaked at 62.1% at
-  pass 9 (one evaluation) and drifted to 58.9% as the rate fell.
-- Early stopping was 1.2 points worse than the final pass (better in 41% of splits); hindsight 0.7 worse.
+  Species-balanced draws do not lift the species-balanced score at the final pass; the curve peaks at 62.1% at
+  pass 9 (one evaluation) and drifts to 58.9% as the rate falls.
+- Early stopping is 1.2 points worse than the final pass (better in 41% of splits); hindsight 0.7 worse.
 
 ### T4: joint from the start (passes 0,0,8, seed 1)
 
@@ -185,23 +185,23 @@ Cross-fitted live stop minus final pass:
 | species | S3 | -1.2 points | 41% |
 
 - Temperature: positive in 2 of 5 runs, mean +0.045 °C; adoption needs most runs positive and a mean of at least
-  0.05 °C. Stopping helps runs that overfit late (T5 held its rate high, T3 weighted temperature less) and costs
+  0.05 °C. Stopping helps runs that overfit late (T5 holds its rate high, T3 weights temperature less) and costs
   the rest.
 - Species: one gain, one loss, mean +0.15 points; adoption needs a mean gain of 1 point over three or more runs.
 - Both networks keep final-pass weights.
 
 ## Outcome
 
-No candidate reached the entry bar and no confirmation pair was run. Every screening range on the main measure
+No candidate reaches the entry bar and no confirmation pair runs. Every screening range on the main measure
 includes zero, so the alternatives are inconclusive, not shown worse; the current recipe stays because nothing
-beat it.
+beats it.
 
 - Naming: species_s0's recipe. The current naming network is xd_N1, the same recipe on expanded data
   (notes/DECISIONS.md D40).
 - Temperature: v3_s0's recipe.
 - Untested, not rejected: S2 (reduce-on-plateau for naming); the learning-rate variant (S1 at 6.25 times the
-  current rate), whose trigger fired but whose range test measures training stability, not generalisation; S4
+  current rate), whose trigger fires but whose range test measures training stability, not generalisation; S4
   (dropout 0.2, weight decay 0.05).
 
-The species seed gap was later measured as C1 minus species_s0 (`experiments/expand_data/seed_gap_naming.json`).
+A later run measures the species seed gap as C1 minus species_s0 (`experiments/expand_data/seed_gap_naming.json`).
 Status of every question: `notes/RESEARCH_QUESTIONS.md`.

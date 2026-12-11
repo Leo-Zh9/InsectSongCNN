@@ -1,7 +1,7 @@
 # Noise mixing at seed 0 (xd_NZ0)
 
 xd_NZ0 is xd_N1c's launch line at seed 0 with stationary noise mixed into training windows (D9: `--noise-mix`, P_MIX
-0.35, target song level 14.7 to 23.0 dB). It is read against xd_N1 under R14's seed-0 gate. **Verdict: STOP.** The dev
+0.35, target song level 14.7 to 23.0 dB). Read it against xd_N1 under R14's seed-0 gate. **Verdict: STOP.** The dev
 difference is +0.9 points, under the +1.0 the gate needs.
 
 ## Rule (notes/DECISIONS.md R14)
@@ -14,8 +14,8 @@ difference is +0.9 points, under the +1.0 the gate needs.
 ## Dev (422 recordings, 203 units, 52 species)
 
 xd_N1's and species_s0's per-recording logits come from `experiments/expand_data/dev_scores6.npz` (same last.pt, same
-inat cache fingerprints). xd_NZ0 was read once by `model/score_dev.py` on CPU, joined to them after a check that ids,
-labels, units and species list match, and scored with `--preds --prior species_s0 --pair n1,nz0 --exclude-ids
+inat cache fingerprints). Read xd_NZ0 once with `model/score_dev.py` on CPU, join it to them after a check that ids,
+labels, units and species list match, and score with `--preds --prior species_s0 --pair n1,nz0 --exclude-ids
 experiments/expand_data/dev_exclude_ids.txt`. xd_N1 reproduces its 86.1 (R12).
 
 | species_s0's prior | xd_N1 | xd_NZ0 | d | range |
@@ -41,7 +41,7 @@ member a side; both reproduce their history.jsonl top-1) and `score_flagship.boo
 
 - Dev d +0.9 (range -2.9 to +4.8): under +1.0. Not met.
 - Val d +8.3 (range +2.2 to +10.3), +8.6 without Poveda: not wholly below zero. Met.
-- R14 stops the variant at seed 0. Seeds 1 and 2 are not trained. The val gain is one seed pair on the main measure
+- R14 stops the variant at seed 0. Seeds 1 and 2 stay untrained. The val gain is one seed pair on the main measure
   and stays description (E3): R14 judges a recipe variant on the dev set.
 
 ## Files

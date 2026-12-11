@@ -1,8 +1,8 @@
 # Temperature labels, within-species temperature balance, and the T4 true-species comparison
 
-**Questions.** How far can the recordist-typed air temperature labels be trusted? Would balancing temperature inside
-each species change what the network sees? Does the newer training variant T4 beat the baseline when the true
-species is fed in?
+**Questions.** How far to trust the recordist-typed air temperature labels? Would balancing temperature inside
+each species change what the network sees? Does the newer training variant T4 beat the baseline with the true
+species fed in?
 
 **Answers.** The labels fall into four tiers, A to D, and 82.1% of train recordings carry no caveat. Full balancing
 would cut the effective train size to 44%. T4 is not reliably better than the baseline with the true species
@@ -14,7 +14,7 @@ setting, or uses a locked test label.
 ## Inputs and rules
 
 - **Population:** the scorer's fold-1 train (7,594 recordings, 203 species, 26 recordists) and val (794 recordings,
-  91 species, 59 recordists). Five recordists hold 7,358 of the train recordings and are named by train size: the
+  91 species, 59 recordists). Five recordists hold 7,358 of the train recordings; name them by train size: the
   largest (3,137), 2nd-largest (2,224), 3rd-largest (791), 4th-largest (705) and 5th-largest (501).
 - **Label:** xeno-canto's `airTemperatureInCelsius`, typed by the recordist. Remark text from `data/records.csv`.
 - **Val predictions:** v3_s0 (seed 0, `data/.cache/analysis/temp/v3_s0_val.npz`); tm_T0 and tm_T4 (seed 1), run on
@@ -35,7 +35,7 @@ setting, or uses a locked test label.
 
 `lamp|bulb` (402 train), `cage` (81 train, 7 val) and `temperature unknown` (44 train) reproduce; no recording
 carries two of them (527 in total). Two corrections: caged recordings are in val (7, from two val recordists), and
-23 of the 402 "lamp" recordings say the lamp was absent or remote. The word rules miss most held-animal phrasings,
+23 of the 402 "lamp" recordings say the lamp is absent or remote. The word rules miss most held-animal phrasings,
 such as the 2nd-largest's "kooitje" (29) and the largest's file-name tag "capt" (742). Rules, phrasings and
 examples: [tables.md](tables.md).
 
@@ -60,15 +60,15 @@ Five examples per tier, with remark text: [tables.md](tables.md).
 Choices behind the tiers:
 - **Tier A:** "nothing said", not "measured". No train remark names a thermometer; one names a measuring height
   ("temp. op 1,50m"); one val remark names a device ("Temperature taken with Garmin Tempe").
-- **"capt"** (742) is read as a captured animal; the data do not define the tag. That recordist's tagged labels are
-  1.9 °C cooler than the untagged ones for the same species (range over 64 species −2.9 to −0.9). Placed in B.
+- **"capt"** (742): read it as a captured animal; the data do not define the tag. That recordist's tagged labels are
+  1.9 °C cooler than the untagged ones for the same species (range over 64 species −2.9 to −0.9). Place it in B.
 - **"z.":** read as "zonder" (16), supported by the paired "m.lamp" (met). If wrong, 16 move from B to C.
 - **Lamp just off** (2) and **"na opwarmen"** (11) stay in C. The 2nd-largest's lamp remarks carry a decimal
-  temperature equal to the field (for example "na opwarmen onder lamp, 12cm, 26,7°C"), so the box air was probably
-  measured; they are C because a lamp heats the body above the air. The 3rd-largest's bulb labels are whole or half
+  temperature equal to the field (for example "na opwarmen onder lamp, 12cm, 26,7°C"), so the recordist probably
+  measured the box air; they are C because a lamp heats the body above the air. The 3rd-largest's bulb labels are whole or half
   degrees in a 21 to 33 °C band, also like a measured room value.
 - **Sun:** a signal, not a tier (train 179: 3rd-largest "light: sunshine" 112, largest "in the sun" 34,
-  2nd-largest "zon" 33; val 36, one val recordist 33). Sun is the normal field condition for recordists who wrote
+  2nd-largest "zon" 33; val 36, one val recordist 33). Sun is the normal field condition for recordists who write
   nothing; it is C only together with held or "capt" (9, all the largest's).
 - **Bounds and drift:** D (">25°C" twice, ">30°C", "T=20 dropping to 15C"): the field holds an end point.
   "27,5->28°C" (0.5 °C drift) stays A. The weather-report line (1) is D because it reads like a copied report.
@@ -82,7 +82,7 @@ Choices behind the tiers:
 18% of train) hold one value across 3 or more recordings. 3,115 of 9,602 same person, place and hour pairs differ,
 178 by 5 °C or more. 7 labels lie under 5 or over 40 °C. 49 of the 3,010 train recordings with a reference sit far
 from other recordists' labels (val 0 of 154). The temperature typed in the text matches the field for 4,057 of
-4,061. No outside weather data was used here. The far rule has a reference for 40% of train because 26 recordists
+4,061. Use no outside weather data here. The far rule has a reference for 40% of train because 26 recordists
 cannot fill most cells with three others.
 
 ### Does a tier matter?
@@ -135,8 +135,8 @@ one recordist, per species holding both, the 4th-largest's "unknown" labels minu
 
 ## Part 2: within-species temperature-balanced sampling
 
-Simulated scheme: each species keeps its current share of draws (recording-uniform); inside a species a 2 °C bin
-([0, 2), [2, 4), ...) is drawn with probability proportional to its recordings to a power, then a recording uniformly
+Simulated scheme: each species keeps its current share of draws (recording-uniform); inside a species, draw a 2 °C bin
+([0, 2), [2, 4), ...) with probability proportional to its recordings to a power, then a recording uniformly
 inside the bin. Power 1 is the current draw, 0.5 "tempered", 0 "balanced". A pass is 13,352 draws over 7,594
 recordings (1.8 per recording). Per species: `species_sampling_train.csv`.
 
@@ -147,7 +147,7 @@ single recordist, 525 (38%) a single session and 317 (23%) a single recording; t
 average bin and the top session 72%. Between-recordist differences carry 20% of the label variance inside species.
 
 Effective sample size, all train: 7,594 uniform, 6,411 (84%) tempered, 3,367 (44%) balanced. Under the balanced
-draw the largest draw ratio for one recording is 22.1 (38.9 draws per pass), 116 recordings are drawn 5 times as
+draw the largest draw ratio for one recording is 22.1 (38.9 draws per pass), 116 recordings come up 5 times as
 often or more, 2,207 under half as often, and the draw share on bins of one recordist rises from 38.1% to 55.3%.
 Full comparison of the three schemes: [tables.md](tables.md).
 
@@ -167,7 +167,7 @@ against 1.98.
   without Poveda. Description.
 
 **Effect of a balanced run.** The pull toward the species median in the 129 val recordings (16%) whose bins
-would be drawn at least twice as often, where v3_s0's error is 3.87 °C against 2.11 in dense bins. A 1 °C gain there
+the balanced draw would pick at least twice as often, where v3_s0's error is 3.87 °C against 2.11 in dense bins. A 1 °C gain there
 with no loss elsewhere moves the pooled error about 0.16 °C, the size of the gap between the current recipe's two
 seeds (3.06 and 3.26 °C). It cannot reach the 115 val recordings (14%) in bins with no train recording of their
 species, the 18 species with fewer than 3 bins, or label noise (rounding, one value per session), which balancing
@@ -181,7 +181,7 @@ the same seed.
 
 ## Part 3: T4 with the true species
 
-The screen had T4 with the true species 0.24 °C better than T0 with the true species (recordist-balanced, range
+The screen has T4 with the true species 0.24 °C better than T0 with the true species (recordist-balanced, range
 −0.63 to +0.15). The same rows, per recording:
 
 | True species fed in | Recordist-balanced | Pooled | Species-balanced | Within-species slope |
@@ -230,7 +230,7 @@ their species' mean, hard for B1 too. With the true species the error in the low
   down-weighting a tier would do: val holds 9 non-A recordings and no lamp or "unknown" recording. Only a training
   run can.
 - Train has 26 recordists and each tier is mostly one of them (C: 3rd-largest 88%; D: 4th-largest 88%; B: largest
-  80%), so a tier effect cannot be separated from a recordist effect.
+  80%), so nothing separates a tier effect from a recordist effect.
 - The sampling numbers are arithmetic on draw probabilities, not a training result. Bin edges at even degrees and a
   2 °C width are choices; whole-degree labels make the histograms sensitive to them.
 - T4 exists at one seed; the second-network check varies only the baseline (T0 and v3_s0).

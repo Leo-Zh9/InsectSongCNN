@@ -2,9 +2,9 @@
 
 The data-provenance record for raw audio fetched after the survey in `README.md`: every source, licence, count and
 host verdict. The first round holds 14,536 iNaturalist files (11.49 GB) and 1,714 BioAcoustica files (46.07 GB);
-260 BioAcoustica files (20.69 GB) are listed but not fetched. A second round added 621 training recordings; the
-third to fifth rounds checked every other host under D41 and added none. Nothing in the first round was
-preprocessed, capped or split, and locked-test temperatures were not read.
+260 BioAcoustica files (20.69 GB) sit in the listing, unfetched. A second round adds 621 training recordings; the
+third to fifth rounds check every other host under D41 and add none. The first round does not preprocess, cap or
+split anything, and reads no locked-test temperature.
 
 ## Summary
 
@@ -24,21 +24,21 @@ Shared code: `data/fetch_common.py`. Tests of the pure parts: `tests/test_fetch_
 source folder also holds `listing.csv` (the manifest before any download), `state.jsonl` (one line per attempt),
 `download.log`, and the cached name matches and API pages, all git-ignored.
 
-## What is not finished
+## Still open
 
-- **260 BioAcoustica files (20.69 GB) are not fetched.** The first pass took every recording with a thermometer
+- **260 BioAcoustica files (20.69 GB) stay unfetched.** The first pass takes every recording with a thermometer
   reading that maps to a class species, then the smallest of the rest, keeping both sources under 60 GB together
   (they hold 57.56 GB). The 260 left are the largest of the rest (39 MB and up): 178 with a reading on a species
   outside the class list, 82 on a class species without one. Ids: `data/.cache/bioacoustica/deferred.json`.
   - The class list stays at 203 (notes/DECISIONS.md D7), so the 178 cannot train either network, and the 82 would
     add naming recordings only, from the same few tape recordists.
   - D41 bars fetching them: files.audioblast.org disallows Claude agents and sets `ai-train=no`.
-- **4 BioAcoustica files over 1 GB are listed and skipped** (`skipped_over_1gb`): `BA47355` to `BA47358`, 2.15 GB
+- **List and skip 4 BioAcoustica files over 1 GB** (`skipped_over_1gb`): `BA47355` to `BA47358`, 2.15 GB
   each, 11,179 s at 96 kHz, Leptophyes punctatissima, each with a thermometer reading.
 
 ## Filters
 
-A file was fetched only when every rule held. Every other row is in the manifest with its reason in `status`.
+Fetch a file only when every rule holds. Every other row is in the manifest with its reason in `status`.
 
 | Rule | iNaturalist | BioAcoustica |
 |---|---|---|
@@ -61,7 +61,7 @@ licence, then class (BioAcoustica). So a held recordist's unlicensed file counts
 | CC BY-SA | 110 | 271 |
 | CC BY-NC-SA | 43 | 4 |
 
-The licence is the sound file's own (iNaturalist: the current API value, which agreed with the GBIF copy on every
+The licence is the sound file's own (iNaturalist: the current API value, which agrees with the GBIF copy on every
 class row). `licence`, `licence_url`, `rights_holder`, `source_record_url` and, for iNaturalist, `attribution`
 carry what attribution needs. 99 downloaded BioAcoustica recordings state a licence but no author and no rights
 holder.
@@ -77,29 +77,29 @@ Held names are the recordists of fold-1 val and test rows (`data/splits/exp1_fol
 - every token of one name is inside the other (two or more tokens);
 - it has the same surname with compatible given names (initials against the spelled-out given names).
 
-Held rows are listed and not downloaded; `held_match` names the held recordist and the rule.
+List held rows but do not download them; `held_match` names the held recordist and the rule.
 
-- **iNaturalist** checks the display name, the login, and the GBIF `recordedBy` and `rightsHolder`. Looser matches
-  are flagged `possible_held` and still downloaded: a shared first or last name token, a held one-word name as a
+- **iNaturalist** checks the display name, the login, and the GBIF `recordedBy` and `rightsHolder`. Flag looser
+  matches `possible_held` and still download them: a shared first or last name token, a held one-word name as a
   token, a login containing a held surname or one-word name of six letters or more. **178 downloaded rows** carry
   it (319 in the whole listing), mostly first-name coincidences; `held_match` gives the rule so a later audio check
   can rank them.
 - **BioAcoustica** checks every person of the author and rights-holder credits.
-- **Shared surname:** a recordist sharing a surname with a held recordist is kept (222 downloaded, flag
+- **Shared surname:** keep a recordist sharing a surname with a held recordist (222 downloaded, flag
   `held_surname_other_person`). The given names differ, and the dates point to two people: the BioAcoustica
   recordings are from 1986 to 1989 with a natural history museum as rights holder, and every xeno-canto recording
   of the held recordist in `records.csv` is from 2024 or 2025.
 - **Fold 1 only.** ECO-test recordists are a second held group that `held_match`, `held_recordist` and
   `possible_held` do not cover, so a later leak screen has to.
-- `known_recordist` names a matching recordist of `records.csv` with its fold-1 role. Train recordists are
-  downloaded and may repeat audio already held: one recordist with 185 BioAcoustica files, and 189 iNaturalist
+- `known_recordist` names a matching recordist of `records.csv` with its fold-1 role. Download train
+  recordists' files too; they may repeat audio already held: one recordist with 185 BioAcoustica files, and 189 iNaturalist
   files by several recordists.
 
 ## Species mapping
 
-The 203 class names were matched to the GBIF backbone (`/v1/species/match`, order Orthoptera as a hint): 203 keys,
-no clashes. `species_source` is the name as the source gives it, `species_mapped` the class name or empty, and
-`species_match` how it was matched.
+The 203 class names match the GBIF backbone (`/v1/species/match`, order Orthoptera as a hint): 203 keys, no
+clashes. `species_source` is the name as the source gives it, `species_mapped` the class name or empty, and
+`species_match` the match method.
 
 - **iNaturalist:** all 14,796 class rows matched by the backbone species key GBIF already carries
   (`gbif species key`). 134 class species listed, 132 downloaded.
@@ -109,22 +109,22 @@ no clashes. `species_source` is the name as the source gives it, `species_mapped
   `gbif accepted name` 2.
 - Four synonym mappings merge names some authors keep apart: Ephippiger cunii and E. cruciger to E. diurnus,
   Omocestus kaestneri to O. viridulus, Polionemobius mikado to P. taprobanense, Bicolorana kuntzeni to B. kraussi.
-  58 downloaded rows are flagged `uncertain_id` (a question mark, cf. or sp. in the source name).
+  58 downloaded rows carry the flag `uncertain_id` (a question mark, cf. or sp. in the source name).
 
 ## iNaturalist
 
 - **Listing:** the GBIF pages cached by the survey, not listed again. Details for the 13,639 class observations
-  came from `api.inaturalist.org/v2`, 200 per request, 69 requests, one a second: login, display name,
+  come from `api.inaturalist.org/v2`, 200 per request, 69 requests, one a second: login, display name,
   description, observation fields, current grade, agreements, photos, app and sound licences.
 - **Rows:** one per sound file. `recording_id` is `INAT<observation id>_<sound id>`, with `media_index` and
-  `sounds_in_observation`. 13,391 observations were downloaded; 948 have more than one sound.
+  `sounds_in_observation`. The download holds 13,391 observations; 948 have more than one sound.
 - **Files:** m4a/AAC 7,674 (53%), mp3 3,619 (25%), wav 3,067 (21%), AAC under an mp3 name 176 (1%). Sample rate:
   44.1 or 48 kHz 12,727 (88%), under 44.1 kHz 1,595 (11%, mostly 32 kHz), higher 214 (1%). Duration: median
   13.9 s, 7.6% under 6 s, 2.7% over 60 s. Mono 9,362, stereo 5,174.
 - **Grade:** all rows are still research grade. Agreeing identifications: one on 67% of observations, two on 29%.
 - **Text kept:** `description`, `observation_fields` (JSON), `temperature_text` (299 rows mention a temperature,
   in free text and in either unit), `device_text`, `app`, `tags`.
-- **Rate:** media were fetched 4 at a time under a cap of 4 GB an hour, since iNaturalist asks for under 5 GB an
+- **Rate:** fetch media 4 at a time under a cap of 4 GB an hour, since iNaturalist asks for under 5 GB an
   hour.
 
 For later steps:
@@ -132,9 +132,9 @@ For later steps:
 - **Levels are low.** In a random 300 files the median peak is -16 dBFS; 41% peak under -20 dBFS and 14% under
   -30 dBFS (BioAcoustica: median peak -6 dBFS, 5% under -20 dBFS).
 - **The identification may not come from the sound.** 2,047 downloaded rows belong to observations that also have
-  photos (`photos:N`), and 752 carry `vision_id` (the observer took the app's suggestion).
-- **134 downloaded rows say the audio was altered** (`altered_audio_mentioned`: bat detector, heterodyne, time
-  expansion). The whole listing has 136; the other 2 are held recordists' rows, not downloaded. Only iNaturalist
+  photos (`photos:N`), and 752 carry `vision_id` (the observer accepts the app's suggestion).
+- **134 downloaded rows describe the audio as altered** (`altered_audio_mentioned`: bat detector, heterodyne, time
+  expansion). The whole listing has 136; the other 2 come from held recordists, so the download skips them. Only iNaturalist
   rows carry the flag, so 136 is also the count over all sources in the screen's report (notes/DECISIONS.md D19).
 - **573 files are byte-identical copies in 268 groups**; 113 groups span different observations, so one clip can
   carry two species labels. `sha256` finds them.
@@ -143,9 +143,9 @@ For later steps:
 
 ## BioAcoustica
 
-- **Listing:** the tables the survey copied from `github.com/BioAcoustica/audioblast_ingest`; `bio.acousti.ca` was
-  not called. Files came from `files.audioblast.org`, two streams, one request start a second.
-- **Rows:** `recording_id` is `BA<node id>`. Listed size, sample rate and duration agreed with the files (one
+- **Listing:** the tables the survey copies from `github.com/BioAcoustica/audioblast_ingest`; no call goes to
+  `bio.acousti.ca`. Files come from `files.audioblast.org`, two streams, one request start a second.
+- **Rows:** `recording_id` is `BA<node id>`. Listed size, sample rate and duration agree with the files (one
   duration differs by more than 2 s).
 - **Files:** wav 1,706, mp3 7, ogg 1. Sample rate: 44.1 or 48 kHz 1,461, higher (96 kHz) 205, under 44.1 kHz 48.
   Duration: median 114.6 s, 1.5% under 6 s, 70.6% over 60 s. 18 files are byte-identical copies in 8 groups.
@@ -159,26 +159,26 @@ For later steps:
 
 ## Safety of the files
 
-Files are untrusted. Names are built from the project's ids and a fixed list of extensions. Media hosts are checked
-against a list and redirects elsewhere refused. Partial files stay `.part` until size and length agree. Only
-`ffprobe` and `ffmpeg` opened them, with the local-file protocol only. No account, key or sign-in was used, and
-requests carried a generic user agent and public ids only.
+Treat every file as untrusted. Build names from the project's ids and a fixed list of extensions. Check media hosts
+against a list and refuse redirects elsewhere. Partial files stay `.part` until size and length agree. Only
+`ffprobe` and `ffmpeg` open them, with the local-file protocol only. Use no account, key or sign-in; requests carry
+a generic user agent and public ids only.
 
 ## Second round: late iNaturalist, GBIF sound datasets and late xeno-canto rows
 
-Added 621 training recordings in three caches of their own (`data/fetch_more.py`). Every new row is train only
-(notes/DECISIONS.md D31); nothing held before was rewritten.
+This round adds 621 training recordings in three caches of their own (`data/fetch_more.py`). Every new row is train only
+(notes/DECISIONS.md D31); nothing held before changes.
 
-- **Screen:** one frozen rerun of `data/build_expansion.py` with a fourth source, `gbif`, froze
+- **Screen:** one frozen rerun of `data/build_expansion.py` with a fourth source, `gbif`, freezes
   `data/.cache/expand/snap/selection_for_N1.csv` and `removed_for_N1.csv`.
-- **Late scan:** `data/scan_late_rows.py` scored every late row against every held fingerprint. One late
-  iNaturalist file scored 0.0879 against an ECO-test fingerprint. It is on `data/.cache/expand2/drop_ids.txt` (the
-  existing hand list plus that id), which the rerun applied, and on the tracked D38 list,
+- **Late scan:** `data/scan_late_rows.py` scores every late row against every held fingerprint. One late
+  iNaturalist file scores 0.0879 against an ECO-test fingerprint. It is on `data/.cache/expand2/drop_ids.txt` (the
+  existing hand list plus that id), which the rerun applies, and on the tracked D38 list,
   `experiments/expand_data/drop_ids.txt`, so a rerun with the default list removes it too.
 - **Cap:** `model/cache_ext.py --cap-used` counts v3's used iNaturalist rows first, so no species passes 200 (D10).
 - **Attribution:** `data/make_attribution_more.py` writes `data/.cache/expand2/attribution_v4.csv`, git-ignored
   because it holds credits.
-- **Raw audio:** deleted once the caches were built and checked. Listings, state and API pages are kept.
+- **Raw audio:** gone once the caches exist and pass their checks. Listings, state and API pages stay.
 
 | Source | Read on 10 Dec | Listed | Downloaded | Prepared (D15) | Kept by the screen | In cache |
 |---|---|---|---|---|---|---|
@@ -186,8 +186,8 @@ Added 621 training recordings in three caches of their own (`data/fetch_more.py`
 | iNaturalist uploads the 23 Nov export lacks | api.inaturalist.org/v1, research grade with sound, 128 class taxa under the cap | 951 files | 260 | 181 | 94 | 94, `inat_late/v4` |
 | GBIF sound datasets | api.gbif.org occurrence search, order Orthoptera, media type Sound | 7,101 files | 271 | 233 | 188 | 187, `gbif_media/v4` |
 
-- **iNaturalist:** 682 files had no licence or a no-derivatives licence, and 9 were by held recordists. 74 were
-  under 44.1 kHz and 5 under 4.9 s. The screen removed 75 by the home range and 12 by other rules.
+- **iNaturalist:** 682 files have no licence or a no-derivatives licence, and 9 are by held recordists. 74 are
+  under 44.1 kHz and 5 under 4.9 s. The screen removes 75 by the home range and 12 by other rules.
 - **GBIF datasets in the cache:** PlutoF `My naturesounds` (`cb6e66f1`) 114; Estonian Naturalists' Society
   (`f1c4df18`) 36; ANSP Entomology (`20524cf7`) 27; PlutoF reference-based (`ca9b1ee0`) 10.
 - **GBIF datasets with nothing in the cache:** IBF Orthoptera monitoring (`6454fdd4`), all 18 removed by the
@@ -196,7 +196,7 @@ Added 621 training recordings in three caches of their own (`data/fetch_more.py`
 - **Licences in the caches:** xeno-canto CC BY-NC-SA 335, CC BY-SA 5. iNaturalist CC BY-NC-SA 57, CC BY-NC 25,
   CC BY 6, CC BY-SA 5, CC0 1. GBIF CC BY-NC 117, CC BY-SA 70.
 - **Thin classes (under 100 train recordings):** 269 of the 621 recordings, on 38 thin classes. 58 are by
-  recordist names the project did not hold (15 names, 15 classes); the xeno-canto rows are all by known names.
+  recordist names new to the project (15 names, 15 classes); the xeno-canto rows are all by known names.
 - **Date, time and place:** each cache folder holds `meta_rows.csv` (`data/cache_meta.py`) with date, time,
   coordinates, country and any thermometer value. The GBIF dates include 14 that give only a year or a month.
 
@@ -217,8 +217,8 @@ D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of th
 - each file carries an open licence.
 
 `data/source_policy.py` checks a host before `data/fetch_more.py` fetches from it: robots.txt,
-`/.well-known/tdmrep.json`, the headers of one file, and a table of terms read by hand. Verdicts are appended to
-`data/.cache/policy/verdicts.jsonl`. No new recording reached a cache in this round.
+`/.well-known/tdmrep.json`, the headers of one file, and a table of terms read by hand. It appends each verdict to
+`data/.cache/policy/verdicts.jsonl`. No new recording reaches a cache in this round.
 
 | Host | Verdict | Why |
 |---|---|---|
@@ -227,7 +227,7 @@ D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of th
 | ans-images.ansp.org (ANSP) | allowed | robots.txt answers 404; no terms page |
 | datadryad.org | allowed, one request every 5 s | Crawl-delay 5; CC0 data |
 | commons.wikimedia.org | blocked | the Wikimedia User-Agent policy (contact address) covers every Wikimedia host; robots.txt also disallows /w/ and the API for every agent |
-| upload.wikimedia.org | blocked | its User-Agent policy asks for a contact address the project does not send; a generic agent is answered 429 |
+| upload.wikimedia.org | blocked | its User-Agent policy asks for a contact address the project does not send; it answers a generic agent with 429 |
 | files.audioblast.org (BioAcoustica files) | blocked | robots.txt disallows Claude agents and sets `ai-train=no` |
 | zenodo.org | blocked | answers 403 "unusual traffic" |
 | archive.org | blocked | terms page not readable |
@@ -236,49 +236,49 @@ D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of th
 | biocase.zfmk.de, media.snsb.info | blocked | terms not read; ZFMK files answer 404 on https |
 | inaturalist.org (every host), xeno-canto.org, observation.org | blocked | D41 |
 
-- **Held data stays (D41).** The three hosts behind the second-round GBIF cache pass. What is held from
-  BioAcoustica stays, but nothing more is fetched from its file host, including the 260 deferred files above.
+- **Held data stays (D41).** The three hosts behind the second-round GBIF cache pass. The BioAcoustica
+  audio already on disk stays, but fetch nothing more from its file host, including the 260 deferred files above.
 - **GBIF:** a facet over every Orthoptera sound occurrence lists 18 datasets. Beyond those read in the second
   round, none adds class-species files under D41: xeno-canto's copy (`ecce3417`) is under D41; Borror
   (`f11db245`) is under copyright; DORSA (`8ea44a78`) and three SINP datasets carry no media licence; IAvH-CSA and
   NatureMapr have no class species.
-- **Wikimedia Commons:** 507 file pages under Category:Audio_files_of_Orthoptera were read. 414 are copies of
+- **Wikimedia Commons:** the survey reads 507 file pages under Category:Audio_files_of_Orthoptera. 414 are copies of
   BioAcoustica and 1 of an iNaturalist file (listed, not fetched). 58 are on class species with an open licence:
-  23 species, 11 credited authors, 8 slowed or time-expanded. 2 files were fetched before the 429s (`WMC4651458`,
-  `WMC16233816`); both are deleted, with their download lines in `data/.cache/commons/state.jsonl`, and nothing
-  went to a cache.
+  23 species, 11 credited authors, 8 slowed or time-expanded. 2 files arrive before the 429s (`WMC4651458`,
+  `WMC16233816`); both are gone, their download lines stay in `data/.cache/commons/state.jsonl`, and nothing
+  goes to a cache.
 - **Dryad:** 84 datasets found by Orthoptera song queries, all CC0. The six with large file sets hold tables,
   models and laser data; none holds song audio.
 - **Figshare:** the one class-species audio set has no licence.
 
 ## Fourth round: duplicate filter, in-house temperature labels, more hosts
 
-No new recording reached a cache. Every host holding class-species song audio with open files is either already in
-use or blocked by D41.
+No new recording reaches a cache. Every host holding class-species song audio with open files is either
+already in use or fails D41.
 
 ### Duplicate filter (`data/dedup.py`)
 
 It runs before caching; `model/cache_ext.py --dedup-pass` refuses to build a new cache unless every selected id
-passed `dedup check`. A candidate duplicates a held recording when any of these hold, and the held copy is kept:
+passes `dedup check`. A candidate duplicates a held recording when any of these hold, and the held copy stays:
 
 - **same file:** the same file id on another mirror, or the same content hash;
 - **same audio:** a fingerprint match. Against val, dev or locked rows the threshold alone is enough. Against
   training rows it also needs D30 evidence (a score of 0.30, or dates within 3 days, or places within 30 km, 55 km
-  when an iNaturalist place is obscured);
+  when iNaturalist obscures a place);
 - **same session:** the same recordist, date, place (within 1 km) and species, with a score of 0.30 (with no
   fingerprint, the same start minute and a length within 2 s).
 
 The audit covers 24,379 held rows, held-out sets included (read as ids, decoded-audio hashes and fingerprints
-only). It found no id match across a split; 44 fingerprint hits across a split, all 0.083 to 0.148, listed as
+only). It finds no id match across a split; 44 fingerprint hits across a split, all 0.083 to 0.148, listed as
 `held_out_hit` in `split_crossing.csv`; and 358 proposed removals of train rows by direct hits only (315 pair two
-training rows, 43 carry a `held_out_hit`). Nothing is removed: the filter applies to new data (notes/DECISIONS.md
+training rows, 43 carry a `held_out_hit`). Nothing drops out: the filter applies to new data (notes/DECISIONS.md
 D44). Proposed removals: `data/.cache/dedup/audit/proposed_removals.csv`, every pair in `pairs.csv`, counts in
-`summary.json`. `data/records.csv` holds the locked test rows, and `dedup.guard_locked` refuses it before it is
-opened when a locked id is asked for or no id list is given.
+`summary.json`. `data/records.csv` holds the locked test rows, and `dedup.guard_locked` refuses to open it
+when a call asks for a locked id or gives no id list.
 
 ### In-house temperature labels (`data/inhouse_labels.py`)
 
-No label is drawn from the song. Labels go in new columns `label_kind`, `label_c` and `label_detail` of each
+Draw no label from the song. Labels go in new columns `label_kind`, `label_c` and `label_detail` of each
 cache's `meta_rows.csv`, never in `temperature_c`, and the trainer does not read them. The v3 inat, xc and
 bioacoustica caches now have a `meta_rows.csv` too. Rows with a typed value get no label. The parser agrees with
 the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 degC; 2 rows are over 2 degC off).
@@ -290,11 +290,11 @@ the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 degC
 | inat_late | 0 | 0 | 0 | 6 |
 | gbif | 0 | 5 | 12 | 17 |
 
-- The 18 hand readings are in `data/.cache/labels/remark_read.csv`, each with its reason. A bare "degrees" on one
-  American collector's ANSP tapes is read as degF from 61 to 76 and as degC from 20 to 30.6.
-- Station labels for the v4 caches use `experiments/weather_labels` unchanged; 16 more station-years came from
+- The 18 hand readings are in `data/.cache/labels/remark_read.csv`, each with its reason. Read a bare "degrees" on one
+  American collector's ANSP tapes as degF from 61 to 76 and as degC from 20 to 30.6.
+- Station labels for the v4 caches use `experiments/weather_labels` unchanged; 16 more station-years come from
   data.meteostat.net through the gate (`inhouse_labels.py fetch-stations`).
-- No paper or dataset table gave a temperature per recording id, so `paper_table` is empty.
+- No paper or dataset table gives a temperature per recording id, so `paper_table` is empty.
 
 ### Hosts
 
@@ -316,41 +316,41 @@ the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 degC
 
 ## Fifth round: the unread hosts, SINA, and out-of-class species
 
-No audio was downloaded and nothing reached a cache. Every host read is blocked under D41, and no out-of-class
+No audio downloads; nothing reaches a cache. Every host read fails D41, and no out-of-class
 species reaches the class bar on hosts that pass it.
 
 - **Code:** `data/fetch_round5.py` (`hosts`, `candidates`), tests in `tests/test_fetch_round5.py` (no network).
   `hosts` runs `data/source_policy.check_host` with this round's terms added. It blocks a host that answers a
   generic agent with an AWS WAF challenge or a Mod_Security refusal, or whose file answers 401, 403, 406 or 429
-  (notes/DECISIONS.md D43). Verdicts are appended to `data/.cache/policy/verdicts.jsonl`.
+  (notes/DECISIONS.md D43). It appends verdicts to `data/.cache/policy/verdicts.jsonl`.
 
 | Host | Verdict | Deciding clause or answer |
 |---|---|---|
-| figshare.com, api.figshare.com, ndownloader.figshare.com | blocked | Acceptable Use bars "robots, scripts, or spiders" that "crawl, scrape, spider or mine" without written authorisation; figshare.com also answers an AWS WAF challenge, so its terms were read from a search index copy |
+| figshare.com, api.figshare.com, ndownloader.figshare.com | blocked | Acceptable Use bars "robots, scripts, or spiders" that "crawl, scrape, spider or mine" without written authorisation; figshare.com also answers an AWS WAF challenge, so read its terms from a search index copy |
 | dataverse.harvard.edu | blocked | AWS WAF challenge on every path; its terms pages answer 403 |
 | borealisdata.ca, dataverse.nl, dataverse.no, entrepot.recherche.data.gouv.fr, data.inrae.fr, edmond.mpg.de (Dataverse) | blocked | robots.txt disallows `/api/` for every agent (the allow-list pattern Dataverse recommends) |
 | data.mendeley.com | blocked | robots.txt disallows `/api/`; terms 3.5: no "spider- or bot-like system" without written permission; the footer reserves "text and data mining, AI training" |
-| api.idigbio.org, search.idigbio.org, idigbio.gbif.us (iDigBio) | blocked, nothing lost | the API answers 410: it is retired and the data is served through the GBIF API, which the earlier rounds already searched; the new portal's robots.txt disallows `/occurrence` |
+| api.idigbio.org, search.idigbio.org, idigbio.gbif.us (iDigBio) | blocked, nothing lost | the API answers 410: retired, with the data now on the GBIF API, which the earlier rounds already search; the new portal's robots.txt disallows `/occurrence` |
 | songsofinsects.com | blocked | footer "All Rights Reserved"; no licence on any file |
 | sina.orthsoc.org (SINA) | blocked | Mod_Security answers 406 to the generic agent on robots.txt and every path; licence and terms would pass |
 | orthsoc.org, entnemdept.ufl.edu, buzz.ifas.ufl.edu (other SINA routes) | blocked | orthsoc.org fails TLS; the old UF path redirects to orthsoc.org; buzz.ifas.ufl.edu no longer resolves |
 
-- **SINA is the one lead with temperatures.** Read with the built-in page reader, not through the gate:
+- **SINA is the one lead with temperatures.** The built-in page reader, not the gate, reads it:
   - its FAQ allows reuse of its images and sounds under CC BY-SA 4.0, the licence of the Orthoptera Species File;
   - each caption gives the place and the air temperature (for example four tree cricket recordings at 12.5, 18.3,
     24.8 and 30.3 degC, and a synchrony recording);
   - on class species it holds 1 each of *Acheta domesticus* and *Gryllodes sigillatus* and 2 of *Gryllus
-    assimilis*, each with a temperature (a third *G. assimilis* file is "used by permission" of another
+    assimilis*, each with a temperature (a third *G. assimilis* file appears "used by permission" of another
     recordist);
   - most recordings come from one tape library, so a species seldom has 3 recordists;
   - its full archive copies sit at the Macaulay Library behind an account.
 
-  Nothing was fetched. Using it needs the site to accept the generic agent or a decision on another route.
+  Fetch nothing. Using it needs the site to accept the generic agent or a decision on another route.
 - **Out-of-class species against the class bar** (`fetch_round5.py candidates`). D7 states no class criteria, so
   the bar is at least 20 recordings from at least 3 recordists, counting only open-licence rows with a binomial
   name. The rows: 3,982 on hosts that pass D41 (ANSP and PlutoF through GBIF), 424 BioAcoustica tapes already on
   disk (file host blocked), and 9,790 listed on blocked hosts (the iNaturalist bucket, ZFMK, Tierstimmenarchiv).
-  Of the 3,982, 3,949 are ANSP tapes by one recordist and 3,308 are named only to genus or above.
+  Of the 3,982, 3,949 are ANSP tapes by one recordist and 3,308 carry a name only to genus or above.
 
   | Rows counted | Species at the bar | Recordings | Cricket species | Cricket recordings |
   |---|---|---|---|---|
@@ -366,6 +366,6 @@ species reaches the class bar on hosts that pass it.
   - Near misses on hosts that pass D41: 4 ANSP grasshopper species have 24 to 55 recordings, all by one
     recordist, and *Barbitistes constrictus* has 23 from 2.
 - **Candidate cache:** `data/.cache/expand/candidates/v1/` holds `candidates.csv` (one row per species, crickets
-  first), `summary.json` and `to_cache.csv`, which is empty. With no species at the bar on an allowed host, no
-  audio was fetched, deduplicated, screened or cached, and no attribution rows were written.
+  first), `summary.json` and `to_cache.csv`, which is empty. With no species at the bar on an allowed host, fetch,
+  deduplicate, screen and cache no audio, and write no attribution rows.
 - **Temperature labels:** no new rows, so no new in-house labels. Disk: 40 GB free before and after.

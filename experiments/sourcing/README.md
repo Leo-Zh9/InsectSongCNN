@@ -3,16 +3,16 @@
 Where can more training audio come from, especially from recordists the project has never heard? The unused
 xeno-canto rows add many wav recordings, but most are by recordists already in train. iNaturalist is the largest
 pool of new recordists, and BioAcoustica is the best new temperature source. The weakest species stay weak
-whichever source is used.
+whatever the source.
 
-Metadata only: no audio was downloaded (file links were checked with HEAD requests), and locked-test temperatures
-were not read. Everything is measured against fold 1 (`data/splits/exp1_fold1.csv`): 7,766 train recordings of 203
+Metadata only: download no audio (HEAD requests check the file links), and read no locked-test temperatures.
+Measure everything against fold 1 (`data/splits/exp1_fold1.csv`): 7,766 train recordings of 203
 species by 32 recordists, and 108 recordists held out in val or test.
 
 - Script: `data/source_survey.py` (subcommands `pool`, `gbif`, `gbifdetail`, `inat`, `insectset`, `ecoonline`,
   `xcgap`, `bioacoustica`, `write`).
 - Numbers: `results.json`. Per-species tables: the `.csv` files in this folder. Raw metadata:
-  `data/.cache/sourcing/` (72 MB, git-ignored). What was then downloaded: `DOWNLOADS.md`.
+  `data/.cache/sourcing/` (72 MB, git-ignored). The download that follows: `DOWNLOADS.md`.
 
 ## Headline
 
@@ -84,7 +84,7 @@ Funnel for the 203 train species (`pool_train203_species.csv`, `pool_addable_ids
 | ZFMK DORSA, ZFMK Sound Laboratory | 1,634 + 1,069 | 638 + 246 | mp3 | lab and field | 66 "estimated" notes | CC BY-SA | links 404 | largest held-out recordist 1,139; 3rd-largest train recordist 1,167 | links dead |
 | Borror Lab (Ohio State) | 1,764 | 91 on 3 train species | mp3 | 60% captive | **1,441 with a temperature**, 92 species, 19 species with 10+ recordings over 8 C (1,199 recordings, mostly Oecanthus); units scrambled in the export | "Copyright Borror Lab" on media | host does not resolve | none (two research series, 1954 to 1957) | host, rights |
 | ANSP (Otte tapes) | 4,008 clips, median 5.2 s | 59 on 5 train species | mp3 | field | spoken on tape for 2,034 clips; 250 named to species, 37 of those 6 s or longer | CC BY-NC | per-file URLs, alive | none | clip length |
-| Tierstimmenarchiv | 145 on GBIF | 124 on 26 train species | mp3 "short" versions | field | none | CC BY-NC-SA | new host timed out | none | host |
+| Tierstimmenarchiv | 145 on GBIF | 124 on 26 train species | mp3 "short" versions | field | none | CC BY-NC-SA | new host times out | none | host |
 | PlutoF, Estonian Naturalists' Society, SNSB | 144 + 54 + 26 + 18 | about 210 | mp3 and wav | field | none | BY-SA, BY-NC | per-file URLs | none | none |
 | InsectSet459 (Zenodo 18554693) | 14,221 Orthoptera files, 310 species: xeno-canto 7,228, iNaturalist 6,985 | iNaturalist part: 4,947 on 100 train species, 1,411 contributors | wav 8,825, mp3 5,396 | field | 4,908, all copied from xeno-canto | record CC BY 4.0, but 52% of Orthoptera files are NC by their own licence column | 3 zips, 83.7 GB | **1,032** of its xeno-canto files are in the project's val or test; 2,363 are in its train | none |
 | InsectSet66 / 47 (Zenodo 8252141), InsectSet32 (7072196) | 2,887 files / 335 files, cut and resampled to 44.1 kHz mono | subset of the above plus the 2nd-largest train recordist's private files | wav | field | none | CC BY 4.0 | zips, 5.2 GB / 0.3 GB | edited copies of xeno-canto files: fingerprint check will not match | none |
@@ -130,7 +130,7 @@ Funnel for the 203 train species (`pool_train203_species.csv`, `pool_addable_ids
 | 1 | iNaturalist | 12,938 records, 3,498 new names, 96 species with 3+ | new fetch list from GBIF; roughly 10 GB (files are short); iNaturalist asks for throttled media downloads | 81% NC; 16 ND to drop | drop records whose name matches a val or test recordist (196); names are often logins, so also fingerprint against val and test audio; one observer can be many records: cap per observer and group by observer for any internal split | none |
 | 2 | xeno-canto pool (Part 1) | 4,215 wav, 771 from new recordists, 94 species gain one | existing pipeline; 82 GB streamed | as in the current set; 53 NC-ND | already applied: recordist rule, leak groups; after decoding rerun `find_duplicates.py` over old and new | none |
 | 3 | BioAcoustica | 1,090 usable on 136 species, about 30 recordists (the two tape collectors 358 and 255) | new fetch list; 10 GB for the first 60 s (47 GB whole) | CC BY, CC BY-SA | drop the largest held-out recordist by name; the 3rd-largest train recordist's files (173) likely repeat train audio: fingerprint, keep one | none |
-| 4 | observation.org | 3,535 records, 602 users; 556 allow derivatives; 800 wav | per-file | 84% NC-ND | user ids cannot be matched to names: fingerprint | licence |
+| 4 | observation.org | 3,535 records, 602 users; 556 allow derivatives; 800 wav | per-file | 84% NC-ND | no way to match user ids to names: fingerprint | licence |
 | 5 | InsectSet459 | the iNaturalist part is a filtered subset of rank 1 (6,985 files) | 83.7 GB in three zips | mixed per file | drop every file whose name holds an XC id in val or test (1,032) and every held-out recordist | none |
 | 6 | xeno-canto beyond GBIF | at least 369 records, 45 names | API | NC-ND mostly | as Part 1 | API key |
 | 7 | DORSA | 590 records by 53 new names on 119 species, wav | unknown | CC BY | drop the largest held-out recordist; fingerprint the 3rd-largest train recordist | hosts down |
@@ -162,7 +162,7 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
   `create_splits.name_key` (joint credits split, Poveda as one); drop every xeno-canto id present in val or test.
 - **Login sources** (iNaturalist, observation.org): the name rule cannot see a held-out recordist posting under a
   login. `find_duplicates.py` matches identical samples or truncated copies only, not re-encoded copies (m4a, mp3,
-  resampled), so a tolerant fingerprint is needed before these are trusted.
+  resampled), so trust these only after a tolerant fingerprint check.
 - **Re-publishers** of xeno-canto recordists (BioAcoustica, DORSA, OSF, InsectSet): the largest held-out recordist
   is a test recordist; the 2nd-, 3rd- and 5th-largest train recordists' files may be the same audio as train rows.
 - **Other folds:** the Part 1 pool is clean for fold 1 only.
@@ -174,23 +174,23 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
   train set already holds NC-SA recordings. Whether a published model trained on NC audio counts as non-commercial
   use is a legal question this survey does not settle.
 - **No-derivatives material.** observation.org is 84% NC-ND; 53 Part 1 rows and 16 iNaturalist rows are ND.
-  Whether training is a derivative is unsettled; storing spectrogram shards of ND audio is a closer case.
-- **Lossy files.** mp3 was skipped because the encoder cuts the top band, and 79% of the iNaturalist records are
+  Whether training is a derivative remains unsettled; storing spectrogram shards of ND audio is a closer case.
+- **Lossy files.** mp3 stays out because the encoder cuts the top band, and 79% of the iNaturalist records are
   m4a or mp3: wav only leaves 2,779 records, all formats 12,938.
 - **Share-alike.** CC BY-SA is the largest licence in the current train set and in BioAcoustica.
-- **Recordings under 6 s.** 3,755 rows of train species were dropped for length; 1,733 are 5 s long.
+- **Recordings under 6 s.** 3,755 rows of train species drop out for length; 1,733 are 5 s long.
 - **Class balance.** iNaturalist would add 2,860 records to one species that has 19 in train.
-- **Fer Willemse** (232 BioAcoustica recordings) was dropped by the surname rule because a held-out recordist
-  shares the surname; they are different people.
+- **Fer Willemse** (232 BioAcoustica recordings): the surname rule drops this recordist because a held-out
+  recordist shares the surname; they are different people.
 - **New species.** 16 xeno-canto species and 73 iNaturalist species outside the 203 pass a 20-recording bar.
 
 ## Blockers
 
 - **xeno-canto beyond GBIF:** the API v3 needs a key (expected gain about 3% more recordings, mostly NC-ND).
-- **xeno-canto web pages:** a proof-of-work visitor check answers scripted requests, so the site's own totals were
-  not used; file links under `/sounds/uploaded/` answer normally.
-- **Macaulay Library:** sign-in plus a media request; requests over 40,000 assets or 100 species are usually
-  refused.
+- **xeno-canto web pages:** a proof-of-work visitor check answers scripted requests, so leave the site's own totals
+  unused; file links under `/sounds/uploaded/` answer normally.
+- **Macaulay Library:** sign-in plus a media request; Macaulay usually refuses requests over 40,000 assets or 100
+  species.
 - **Borror Lab:** the mp3 host named in GBIF (`osuc.osu.edu`) does not resolve; files and terms need a request.
 - **DORSA:** the SysTax hosts are down and the ZFMK links return 404.
 - **Orthoptera Species File:** the TaxonWorks API needs a project token.
@@ -208,10 +208,10 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
 
 ## Limits of this survey
 
-- Species are matched by exact binomial, so synonyms (for example Metrioptera roeselii for Roeseliana roeselii)
-  are missed and class-species counts are lower bounds outside GBIF, where the backbone resolves names.
+- Match species by exact binomial, so the counts miss synonyms (for example Metrioptera roeselii for Roeseliana
+  roeselii) and class-species counts are lower bounds outside GBIF, where the backbone resolves names.
 - "New recordist name" means no name key or surname in common with any recordist in `records.csv`; a login is
   always new by this rule.
 - Durations and sample rates of iNaturalist files come from ECOSoundSet's list (9,251 files), not the files.
-- The xeno-canto gap (2.6%) is measured on the species ECOSoundSet covers and on recordings up to mid 2025.
+- The xeno-canto gap (2.6%) comes from the species ECOSoundSet covers and from recordings up to mid 2025.
 - The 82 GB estimate assumes new rows of a recordist have the bitrate of that recordist's decoded rows.

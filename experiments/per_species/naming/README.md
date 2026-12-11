@@ -7,7 +7,7 @@ is moderately well calibrated. No training; nothing here selects a model, pass, 
 
 - Questions: **A**, per species, how well does each network name fold-1 val, and does the species network fit
   that species' own train recordings? **B**, does val naming rise with the train recordings and recordists behind
-  a species? **C**, which species are confused with which, and do errors stay inside the genus? **F**, does
+  a species? **C**, which species does each network confuse with which, and do errors stay inside the genus? **F**, does
   confidence track accuracy?
 - Code: `model/per_species_naming.py` (tests: `tests/test_per_species_naming.py`). Numbers: `results.json`. Full
   tables: `logs/tables.md`. Run logs: `logs/`.
@@ -18,23 +18,23 @@ is moderately well calibrated. No training; nothing here selects a model, pass, 
   Without Poveda is 351 recordings: Poveda holds 443 of the 794 scored, and 460 of the 856 rows before the
   song-window filter.
 - **ECO-train** (second population, naming_s0 and v3_s0 only): the 2,887 recordings (89 species, 34 recordists)
-  whose species the networks name and that have 2 or more ECO-train recordists, as the feature probes used, with
-  the logits the diagnostics saved (`data/.cache/diag/*_eco.npz`, prior included). Neither network trained on it;
-  species_s0 did, so it has no second population. ECO-test and the locked test set are never used.
+  whose species the networks name and that have 2 or more ECO-train recordists, as the feature probes use, with
+  the logits the diagnostics save (`data/.cache/diag/*_eco.npz`, prior included). Neither network trains on it;
+  species_s0 does, so it has no second population. Use neither ECO-test nor the locked test set.
 - **Networks:** species_s0 (the species network), naming_s0 and v3_s0, each loaded as `model.score_split` loads it
   and run on CPU with `score_flagship.predict`. Predictions: `data/.cache/analysis/naming/` (git-ignored, pass-file
   format).
 - **Train side:** a capped fold-1 train subsample, up to 10 recordings per species, round-robin across recordists
-  (seeded), every song window scored in eval mode as the scorer scores val. Every train recording of a species
-  under 90% train top-1 in the subsample is then scored too. species_s0's ECO-train part is not scored.
+  (seeded), every song window scored in eval mode as the scorer scores val. Then score every train recording of a
+  species under 90% train top-1 in the subsample too. Leave species_s0's ECO-train part unscored.
 
 ## Rules (fixed before the analysis)
 
 - A recordist is a person; every name holding "Poveda" counts as one.
 - Ranges: 95%, 2,000 recordist-bootstrap draws (seed 0), one set of draws for every column of a population, so
-  differences are paired. ECO-train has its own draws over its own recordists.
+  the draws pair every difference. ECO-train has its own draws over its own recordists.
 - Per species: a range only with at least 5 val recordings and 2 recordists; one recordist gives a flagged point;
-  under 5 recordings gives no per-species value (the species still counts in bins). Every relationship is computed
+  under 5 recordings gives no per-species value (the species still counts in bins). Compute every relationship
   on all val and without Poveda.
 - A **finding** needs all four: a contrast named in the plan, a range excluding zero, the same sign without
   Poveda, and the same sign in the second population where one exists. Anything else is description; no single
@@ -64,8 +64,8 @@ recordist-bootstrap ranges, in points.
 - **species_s0 fits its train recordists.** It names 99.9% of its 1,890-recording train subsample (203 species, up
   to 10 each) with no species under 90%, so all its val errors are in species it fits on train: it fits its train
   recordists far better than new ones (overfitting, or no transfer to new recordists).
-- **v3_s0** names 96.0%; 22 species are under 90% in the subsample and 17 stay under after all their train
-  recordings are scored (2,088 in all). Those 17 hold 3.9% [1.5, 6.1] of its val errors and 3.8% of val recordings.
+- **v3_s0** names 96.0%; 22 species are under 90% in the subsample and 17 stay under once scoring covers all their
+  train recordings (2,088 in all). Those 17 hold 3.9% [1.5, 6.1] of its val errors and 3.8% of val recordings.
 - 43 of 91 val species have 5 or more val recordings, 30 of them with 2 or more recordists and a range. 48 of 91
   have one val recordist.
 - Per-species changes over the 43 species: naming_s0 against v3_s0 25 higher, 14 equal, 4 lower; species_s0
@@ -110,7 +110,7 @@ Weakest species_s0 species (train top-1 100% for every one):
 - species_s0 makes 235 val errors. Recordist-balanced top-1 is 70.5 [61.0, 80.1], at genus level 76.4 [67.2,
   85.4], at family level 87.3 [79.8, 94.1]. 18.7% [12.1, 22.9] of errors stay in the true genus and 71.9% [61.6,
   75.2] in the true family (naming_s0: 21.7% and 71.0%).
-- 13 species_s0 pairs are confused in 3 or more val recordings (naming_s0: 23), most from one recordist. Largest:
+- species_s0 confuses 13 pairs in 3 or more val recordings (naming_s0: 23), most from one recordist. Largest:
   Eugryllodes escalerae as E. pipiens 10 (1 recordist), as Gryllus bimaculatus 6 and G. campestris 6 (1);
   E. pipiens as Oecanthus pellucens 6 (1); Gryllus bimaculatus as G. campestris 6 (2 recordists).
 

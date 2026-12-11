@@ -1,7 +1,7 @@
 # Temperature labels: tables
 
 Fold-1 train and val. Ranges are 95% paired recordist-bootstrap ranges (2,000 draws) unless they say "over
-species". Recordists are named by train size as in [README.md](README.md).
+species". Recordists go by train size as in [README.md](README.md).
 
 ## The earlier word rules and the remark phrasings
 
@@ -12,11 +12,11 @@ species". Recordists are named by train size as in [README.md](README.md).
 | `temperature unknown` | 44 | 0 | 4th-largest 44 | 21; at most 4 per species |
 
 No recording carries two of the three (527 in total). Two corrections: caged recordings are in val (7, from two val
-recordists, 6 and 1), and 23 of the 402 "lamp" recordings say the lamp was absent or remote (the 2nd-largest's
+recordists, 6 and 1), and 23 of the 402 "lamp" recordings say the lamp is absent or remote (the 2nd-largest's
 Dutch "z.lamp", zonder, without, 16; "geen lamp" 3; "niet onder lamp" 2; the 3rd-largest's "bulb but sitting remote
 from it" 2).
 
-Every distinct phrasing was read, with numbers masked. The 3rd-largest writes "light: 60 W bulb for heat" (348) or
+Read every distinct phrasing, with numbers masked. The 3rd-largest writes "light: 60 W bulb for heat" (348) or
 "... but sitting remote from it" (2). The 2nd-largest's lamp-present phrasings (31) include "onder lamp", "in
 bak+lamp", "in kooitje+lamp", "bakje m.lamp", "na opwarmen onder lamp" (after warming), "warmer door lamp", "lamp
 net uit" (just off) and "lamp 5 min. uit"; lamp absent 21. The word "cage" misses the 2nd-largest's "kooitje" (29),
@@ -45,18 +45,18 @@ Train unless stated; per recordist in `recordist_signals_train.csv` and `recordi
 | One value over a session | recordist plus date with 3 or more recordings, a single label | 296 of 854 sessions (1,378 recordings, 18% of train); val 28 of 71 (203 recordings) |
 | The same, sessions spanning 3 h or more | clock times 3 h apart or more | 35 of 355 sessions (217 recordings: 2nd-largest 150, 4th-largest 36, largest 18). The 3rd-largest gives no times (58 of 116 sessions hold one value) |
 | Same person, place and hour, different values | `song_features.label_audit` rule | 3,115 of 9,602 pairs differ; 1,116 by 2 °C or more; 178 by 5 °C or more (128 recordings; 2nd-largest 131 pairs, 4th-largest 24, largest 17). Val: 98 of 488 differ, 1 by 5 °C or more |
-| Extreme | label under 5 or over 40 °C | 7 (2nd-largest 3 at 3.5 °C, largest 2, 4 and 42 °C, a small train recordist 3 °C); val 0. The 42 is repeated in the file name ("d42") |
+| Extreme | label under 5 or over 40 °C | 7 (2nd-largest 3 at 3.5 °C, largest 2, 4 and 42 °C, a small train recordist 3 °C); val 0. The file name repeats the 42 ("d42") |
 | Far from other recordists | same month (shifted 6 months south of the equator), 5° latitude band and day part (08 to 20 h, night, or no time); reference needs 30 labels from 3 other recordists; far = 10 °C and 3 robust SDs from its median | 49 of the 3,010 train recordings that have a reference (15 warm, 34 cool; largest 29, 4th-largest 11, 2nd-largest 7, 5th-largest 2); val 0 of 154. The 3rd-largest has no reference (no times) |
 | One value over a recordist's whole output | 5 or more recordings, one label | train none; val: one recordist (5). No train recordist with 10 or more has one value on half their recordings |
 | Temperature also in the text | remark or file-name number equals the field | 4,057 of 4,061 that carry one (largest 3,128, 2nd-largest 925). Mismatches: 2nd-largest 24,4 against 24.6; three of the largest's files "ds31" against 32 |
 
-No outside weather data was used here. The far rule has a reference for 40% of train because 26 recordists cannot
+Use no outside weather data here. The far rule has a reference for 40% of train because 26 recordists cannot
 fill most cells with three others.
 
 ## Does a tier matter?
 
-**Val side** (v3_s0, T0 as the second seed): nothing reaches a finding. Val holds 9 non-A recordings, so the tiers
-themselves cannot be evaluated there.
+**Val side** (v3_s0, T0 as the second seed): nothing reaches a finding. Val holds 9 non-A recordings, too few to
+evaluate the tiers themselves there.
 
 | Contrast (recordist-balanced \|error\|, °C) | n | v3_s0 | T0 | B1 | Label |
 |---|---|---|---|---|---|
