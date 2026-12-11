@@ -522,6 +522,9 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **What the rule does** (simulated, seed component included): it adopts an arm with no effect 2 to 9% of the time,
   a true -0.5 degC (N5's aim) 73 to 90%, a true -0.3 41 to 49%.
 - **Reopen if:** cricket val grows enough to resolve -0.3 degC more than half the time.
+- **Result, seed 1** (experiments/cricket_head/scores_CK1.json): neither stop fires, so xd_CK0 runs. Cricket d -0.031
+  degC (range -0.340 to +0.282); non-cricket +0.174 (-0.442 to +0.787); all val +0.086. Cricket within-species slope
+  0.389 against 0.339 (+0.050, range +0.028 to +0.223).
 
 ### R18. Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc (10 Dec)
 

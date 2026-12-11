@@ -10,6 +10,9 @@ ranges.
 
 ## 11 Dec
 
+- **Cricket readings head, seed 1: continues to seed 0.** xd_CK1 against tm_T0: cricket d -0.031 degC (range -0.340
+  to +0.282), non-cricket +0.174, all val +0.086; the cricket slope rises from 0.339 to 0.389. Far from R17's adoption
+  bar of -0.10. R17; `experiments/cricket_head/scores_CK1.json`.
 - **Noise mixing, seed 2: one deciding seed.** xd_NZ2 against xd_N1c, species-balanced d +3.9 (range -0.4 to
   +6.5); the mean of seeds 1 and 2 is +4.4 (+0.7 to +7.1). Seed 2 alone falls short, so R19 runs one deciding seed (xd_N1d
   and xd_NZ3). The three-seed noise average scores 72.0 on val and 89.5 on dev, against xd_N1's 63.6 and 86.1.
