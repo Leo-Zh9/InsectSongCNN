@@ -10,6 +10,9 @@ ranges.
 
 ## 12 Dec
 
+- **Cricket readings head: rejected.** xd_CK0 against v3_s0: cricket d +0.443 degC (range +0.013 to +0.908), all
+  val +0.484; the cricket mean over both seeds is +0.206 (-0.117 to +0.518). v3_s0 stays. R17;
+  `experiments/cricket_head/scores_CK_pairs.json`.
 - **Noise mixing adopted; NZ4 is the naming network.** Seed 3 (xd_NZ3 against xd_N1d) gives +1.2 points
   species-balanced (range -3.3 to +4.4) and +4.0 on dev; the mean of seeds 1 to 3 is +3.4 (+0.2 to +5.4). The average
   of xd_NZ0 to xd_NZ3 scores 72.6 species-balanced, 78.8 top-1 and 92.6 top-5 on val, and 89.3 on dev, against

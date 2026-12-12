@@ -159,6 +159,8 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
   R15, `experiments/weather_labels/`).
 - **Temperature network started from the naming network.** One seed gains 0.14 °C, the other loses 0.39 °C (range
   +0.07 to +0.74); the two-seed mean is +0.13 °C worse (R16, `experiments/temp_init/`).
+- **A cricket readings head for temperature.** Crickets get their own temperature readout: seed 1 −0.03 °C on
+  cricket validation, seed 0 +0.44 °C (range +0.01 to +0.91); mean +0.21 (R17, `experiments/cricket_head/`).
 - **Museum thermometer labels.** 767 BioAcoustica recordings with thermometer readings make temperature worse than
   the matched control (+0.44 °C recordist-balanced, range +0.12 to +0.78; D39).
 - **Averaging weights within a run.** The last five or ten passes move species-balanced top-1 by −0.4 to +2.5
@@ -180,14 +182,11 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 Fix each rule in `notes/DECISIONS.md` before reading its result.
 
-- **A cricket readings head for temperature** (R17, N5). Crickets get their own temperature readout. Seed 1 moves
-  cricket error by −0.03 °C (range −0.34 to +0.28), far from the −0.10 °C adoption bar; seed 0 decides
-  (`experiments/cricket_head/`).
-- **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a duplicate filter that refuses a recording already held in any
-  cache, by source id, by audio fingerprint, or from the same recordist, date and place with overlapping audio.
-  Temperature labels come only from a thermometer value the source states or from a weather station, never from the
-  song. A naming retrain waits until new audio reaches 20 thin species with 20 recordings each from recordists new
-  to the project, 10 of them from 3 or more recordists.
+- **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
+  duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
+  the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value
+  the source states or from a weather station, never from the song. A naming retrain waits until new audio reaches
+  20 thin species with 20 recordings each from recordists new to the project, 10 of them from 3 or more recordists.
 
 ## How this compares with published models
 

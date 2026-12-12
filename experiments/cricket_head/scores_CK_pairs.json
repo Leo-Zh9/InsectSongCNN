@@ -1,0 +1,3494 @@
+{
+ "runs": {
+  "T0": "data/.cache/flagship/tm_T0",
+  "CK": "data/.cache/flagship/xd_CK1",
+  "v3": "data/.cache/flagship/v3_s0",
+  "CK0": "data/.cache/flagship/xd_CK0"
+ },
+ "pairs": {
+  "seed 1 (CK - T0)": [
+   "T0",
+   "CK"
+  ],
+  "seed 0 (CK0 - v3_s0)": [
+   "v3",
+   "CK0"
+  ]
+ },
+ "pass": "final (p17)",
+ "scored_on": "cpu",
+ "boot": 2000,
+ "boot_unit": "recordist",
+ "seed": 0,
+ "draws": "one set of recordist draws for every column and pair",
+ "cricket_families": [
+  "Gryllidae",
+  "Gryllotalpidae",
+  "Trigonidiidae"
+ ],
+ "subsets": {
+  "all": {
+   "n_recordings": 794,
+   "n_recordists": 59,
+   "n_species": 91,
+   "posterior": {
+    "runs": {
+     "T0": {
+      "recordist_mae": {
+       "value": 3.264,
+       "ci": [
+        2.676,
+        3.939
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.632,
+       "ci": [
+        3.197,
+        4.02
+       ]
+      },
+      "species_mae": {
+       "value": 3.659,
+       "ci": [
+        3.214,
+        4.197
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.19,
+       "ci": [
+        0.073,
+        0.265
+       ]
+      }
+     },
+     "CK": {
+      "recordist_mae": {
+       "value": 3.351,
+       "ci": [
+        2.763,
+        3.996
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.593,
+       "ci": [
+        3.162,
+        3.938
+       ]
+      },
+      "species_mae": {
+       "value": 3.659,
+       "ci": [
+        3.278,
+        4.17
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.236,
+       "ci": [
+        0.108,
+        0.299
+       ]
+      }
+     },
+     "v3": {
+      "recordist_mae": {
+       "value": 3.059,
+       "ci": [
+        2.495,
+        3.703
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.383,
+       "ci": [
+        2.963,
+        3.579
+       ]
+      },
+      "species_mae": {
+       "value": 3.602,
+       "ci": [
+        3.119,
+        4.032
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.225,
+       "ci": [
+        0.111,
+        0.286
+       ]
+      }
+     },
+     "CK0": {
+      "recordist_mae": {
+       "value": 3.543,
+       "ci": [
+        2.97,
+        4.153
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.594,
+       "ci": [
+        3.207,
+        3.925
+       ]
+      },
+      "species_mae": {
+       "value": 3.742,
+       "ci": [
+        3.288,
+        4.227
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.207,
+       "ci": [
+        0.091,
+        0.269
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": 0.086,
+       "ci": [
+        -0.347,
+        0.516
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.039,
+       "ci": [
+        -0.179,
+        0.091
+       ]
+      },
+      "species_mae": {
+       "value": 0.001,
+       "ci": [
+        -0.162,
+        0.198
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.045,
+       "ci": [
+        -0.003,
+        0.081
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.484,
+       "ci": [
+        0.139,
+        0.862
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.211,
+       "ci": [
+        0.125,
+        0.462
+       ]
+      },
+      "species_mae": {
+       "value": 0.141,
+       "ci": [
+        0.037,
+        0.324
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.018,
+       "ci": [
+        -0.059,
+        0.041
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.285,
+      "ci": [
+       -0.006,
+       0.593
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.086,
+      "ci": [
+       0.034,
+       0.24
+      ]
+     },
+     "species_mae": {
+      "value": 0.071,
+      "ci": [
+       -0.011,
+       0.221
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.013,
+      "ci": [
+       -0.017,
+       0.047
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   },
+   "true_species": {
+    "runs": {
+     "T0_true": {
+      "recordist_mae": {
+       "value": 3.464,
+       "ci": [
+        2.914,
+        4.098
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.313,
+       "ci": [
+        3.115,
+        3.889
+       ]
+      },
+      "species_mae": {
+       "value": 3.592,
+       "ci": [
+        3.268,
+        4.152
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.239,
+       "ci": [
+        0.087,
+        0.322
+       ]
+      }
+     },
+     "CK_true": {
+      "recordist_mae": {
+       "value": 3.325,
+       "ci": [
+        2.785,
+        3.93
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.32,
+       "ci": [
+        3.051,
+        3.801
+       ]
+      },
+      "species_mae": {
+       "value": 3.653,
+       "ci": [
+        3.207,
+        4.164
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.289,
+       "ci": [
+        0.102,
+        0.374
+       ]
+      }
+     },
+     "v3_true": {
+      "recordist_mae": {
+       "value": 3.179,
+       "ci": [
+        2.663,
+        3.765
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.216,
+       "ci": [
+        2.921,
+        3.589
+       ]
+      },
+      "species_mae": {
+       "value": 3.475,
+       "ci": [
+        3.119,
+        3.981
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.245,
+       "ci": [
+        0.098,
+        0.329
+       ]
+      }
+     },
+     "CK0_true": {
+      "recordist_mae": {
+       "value": 3.382,
+       "ci": [
+        2.84,
+        3.967
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.297,
+       "ci": [
+        3.007,
+        3.772
+       ]
+      },
+      "species_mae": {
+       "value": 3.59,
+       "ci": [
+        3.169,
+        4.184
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.242,
+       "ci": [
+        0.073,
+        0.335
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.139,
+       "ci": [
+        -0.393,
+        0.139
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.007,
+       "ci": [
+        -0.196,
+        0.084
+       ]
+      },
+      "species_mae": {
+       "value": 0.061,
+       "ci": [
+        -0.15,
+        0.117
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.049,
+       "ci": [
+        -0.005,
+        0.097
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.203,
+       "ci": [
+        -0.143,
+        0.524
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.081,
+       "ci": [
+        0.01,
+        0.286
+       ]
+      },
+      "species_mae": {
+       "value": 0.115,
+       "ci": [
+        -0.031,
+        0.308
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.003,
+       "ci": [
+        -0.06,
+        0.038
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.032,
+      "ci": [
+       -0.183,
+       0.24
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.044,
+      "ci": [
+       -0.049,
+       0.097
+      ]
+     },
+     "species_mae": {
+      "value": 0.088,
+      "ci": [
+       -0.042,
+       0.158
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.023,
+      "ci": [
+       -0.021,
+       0.058
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   }
+  },
+  "without Poveda": {
+   "n_recordings": 351,
+   "n_recordists": 58,
+   "n_species": 76,
+   "posterior": {
+    "runs": {
+     "T0": {
+      "recordist_mae": {
+       "value": 3.258,
+       "ci": [
+        2.646,
+        3.96
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.598,
+       "ci": [
+        3.04,
+        4.118
+       ]
+      },
+      "species_mae": {
+       "value": 3.543,
+       "ci": [
+        3.048,
+        4.208
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.147,
+       "ci": [
+        0.05,
+        0.294
+       ]
+      }
+     },
+     "CK": {
+      "recordist_mae": {
+       "value": 3.346,
+       "ci": [
+        2.753,
+        3.997
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.542,
+       "ci": [
+        3.055,
+        4.066
+       ]
+      },
+      "species_mae": {
+       "value": 3.678,
+       "ci": [
+        3.134,
+        4.259
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.198,
+       "ci": [
+        0.089,
+        0.319
+       ]
+      }
+     },
+     "v3": {
+      "recordist_mae": {
+       "value": 3.051,
+       "ci": [
+        2.478,
+        3.698
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.224,
+       "ci": [
+        2.861,
+        3.651
+       ]
+      },
+      "species_mae": {
+       "value": 3.454,
+       "ci": [
+        2.904,
+        4.042
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.198,
+       "ci": [
+        0.092,
+        0.279
+       ]
+      }
+     },
+     "CK0": {
+      "recordist_mae": {
+       "value": 3.542,
+       "ci": [
+        2.975,
+        4.202
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.546,
+       "ci": [
+        3.083,
+        4.028
+       ]
+      },
+      "species_mae": {
+       "value": 3.631,
+       "ci": [
+        3.072,
+        4.252
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.173,
+       "ci": [
+        0.075,
+        0.287
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": 0.088,
+       "ci": [
+        -0.359,
+        0.511
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.056,
+       "ci": [
+        -0.219,
+        0.151
+       ]
+      },
+      "species_mae": {
+       "value": 0.134,
+       "ci": [
+        -0.125,
+        0.25
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.051,
+       "ci": [
+        -0.019,
+        0.097
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.49,
+       "ci": [
+        0.139,
+        0.876
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.322,
+       "ci": [
+        0.125,
+        0.525
+       ]
+      },
+      "species_mae": {
+       "value": 0.178,
+       "ci": [
+        0.03,
+        0.37
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.025,
+       "ci": [
+        -0.075,
+        0.073
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.289,
+      "ci": [
+       0.005,
+       0.604
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.133,
+      "ci": [
+       0.013,
+       0.29
+      ]
+     },
+     "species_mae": {
+      "value": 0.156,
+      "ci": [
+       0.008,
+       0.258
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.013,
+      "ci": [
+       -0.025,
+       0.066
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   },
+   "true_species": {
+    "runs": {
+     "T0_true": {
+      "recordist_mae": {
+       "value": 3.47,
+       "ci": [
+        2.917,
+        4.118
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.515,
+       "ci": [
+        3.065,
+        4.016
+       ]
+      },
+      "species_mae": {
+       "value": 3.682,
+       "ci": [
+        3.185,
+        4.242
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.16,
+       "ci": [
+        0.068,
+        0.332
+       ]
+      }
+     },
+     "CK_true": {
+      "recordist_mae": {
+       "value": 3.326,
+       "ci": [
+        2.779,
+        3.947
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.393,
+       "ci": [
+        2.924,
+        3.896
+       ]
+      },
+      "species_mae": {
+       "value": 3.706,
+       "ci": [
+        3.084,
+        4.263
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.214,
+       "ci": [
+        0.074,
+        0.4
+       ]
+      }
+     },
+     "v3_true": {
+      "recordist_mae": {
+       "value": 3.178,
+       "ci": [
+        2.683,
+        3.756
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.201,
+       "ci": [
+        2.846,
+        3.697
+       ]
+      },
+      "species_mae": {
+       "value": 3.528,
+       "ci": [
+        3.01,
+        4.087
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.193,
+       "ci": [
+        0.079,
+        0.323
+       ]
+      }
+     },
+     "CK0_true": {
+      "recordist_mae": {
+       "value": 3.384,
+       "ci": [
+        2.873,
+        3.971
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.359,
+       "ci": [
+        2.903,
+        3.933
+       ]
+      },
+      "species_mae": {
+       "value": 3.703,
+       "ci": [
+        3.077,
+        4.257
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.171,
+       "ci": [
+        0.055,
+        0.326
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.143,
+       "ci": [
+        -0.443,
+        0.131
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.122,
+       "ci": [
+        -0.227,
+        0.001
+       ]
+      },
+      "species_mae": {
+       "value": 0.024,
+       "ci": [
+        -0.201,
+        0.129
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.054,
+       "ci": [
+        -0.019,
+        0.116
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.206,
+       "ci": [
+        -0.143,
+        0.546
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.158,
+       "ci": [
+        -0.008,
+        0.323
+       ]
+      },
+      "species_mae": {
+       "value": 0.175,
+       "ci": [
+        -0.061,
+        0.352
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.022,
+       "ci": [
+        -0.083,
+        0.066
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.031,
+      "ci": [
+       -0.194,
+       0.248
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.018,
+      "ci": [
+       -0.079,
+       0.113
+      ]
+     },
+     "species_mae": {
+      "value": 0.099,
+      "ci": [
+       -0.078,
+       0.176
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.016,
+      "ci": [
+       -0.029,
+       0.074
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   }
+  },
+  "cricket": {
+   "n_recordings": 325,
+   "n_recordists": 28,
+   "n_species": 22,
+   "posterior": {
+    "runs": {
+     "T0": {
+      "recordist_mae": {
+       "value": 3.082,
+       "ci": [
+        2.36,
+        3.784
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.391,
+       "ci": [
+        2.881,
+        4.06
+       ]
+      },
+      "species_mae": {
+       "value": 3.5,
+       "ci": [
+        2.933,
+        3.775
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.339,
+       "ci": [
+        0.048,
+        0.414
+       ]
+      }
+     },
+     "CK": {
+      "recordist_mae": {
+       "value": 3.051,
+       "ci": [
+        2.454,
+        3.631
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.384,
+       "ci": [
+        2.767,
+        4.125
+       ]
+      },
+      "species_mae": {
+       "value": 3.462,
+       "ci": [
+        2.862,
+        3.829
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.389,
+       "ci": [
+        0.177,
+        0.602
+       ]
+      }
+     },
+     "v3": {
+      "recordist_mae": {
+       "value": 2.707,
+       "ci": [
+        2.094,
+        3.322
+       ]
+      },
+      "pooled_mae": {
+       "value": 2.996,
+       "ci": [
+        2.498,
+        3.129
+       ]
+      },
+      "species_mae": {
+       "value": 3.127,
+       "ci": [
+        2.498,
+        3.232
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.386,
+       "ci": [
+        0.124,
+        0.619
+       ]
+      }
+     },
+     "CK0": {
+      "recordist_mae": {
+       "value": 3.15,
+       "ci": [
+        2.546,
+        3.739
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.311,
+       "ci": [
+        2.897,
+        3.864
+       ]
+      },
+      "species_mae": {
+       "value": 3.365,
+       "ci": [
+        2.865,
+        3.611
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.354,
+       "ci": [
+        0.092,
+        0.541
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.031,
+       "ci": [
+        -0.34,
+        0.282
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.007,
+       "ci": [
+        -0.194,
+        0.126
+       ]
+      },
+      "species_mae": {
+       "value": -0.038,
+       "ci": [
+        -0.244,
+        0.205
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.05,
+       "ci": [
+        0.028,
+        0.223
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.443,
+       "ci": [
+        0.013,
+        0.908
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.316,
+       "ci": [
+        0.134,
+        0.841
+       ]
+      },
+      "species_mae": {
+       "value": 0.238,
+       "ci": [
+        0.026,
+        0.729
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.031,
+       "ci": [
+        -0.167,
+        0.055
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.206,
+      "ci": [
+       -0.117,
+       0.518
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.154,
+      "ci": [
+       0.037,
+       0.46
+      ]
+     },
+     "species_mae": {
+      "value": 0.1,
+      "ci": [
+       -0.048,
+       0.403
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.009,
+      "ci": [
+       -0.018,
+       0.12
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   },
+   "true_species": {
+    "runs": {
+     "T0_true": {
+      "recordist_mae": {
+       "value": 3.237,
+       "ci": [
+        2.471,
+        4.046
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.181,
+       "ci": [
+        2.773,
+        3.564
+       ]
+      },
+      "species_mae": {
+       "value": 3.332,
+       "ci": [
+        2.952,
+        3.926
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.358,
+       "ci": [
+        -0.018,
+        0.427
+       ]
+      }
+     },
+     "CK_true": {
+      "recordist_mae": {
+       "value": 3.22,
+       "ci": [
+        2.577,
+        3.92
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.181,
+       "ci": [
+        2.804,
+        3.503
+       ]
+      },
+      "species_mae": {
+       "value": 3.236,
+       "ci": [
+        2.995,
+        4.032
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.422,
+       "ci": [
+        0.031,
+        0.583
+       ]
+      }
+     },
+     "v3_true": {
+      "recordist_mae": {
+       "value": 2.782,
+       "ci": [
+        2.152,
+        3.417
+       ]
+      },
+      "pooled_mae": {
+       "value": 2.89,
+       "ci": [
+        2.451,
+        3.076
+       ]
+      },
+      "species_mae": {
+       "value": 3.091,
+       "ci": [
+        2.595,
+        3.373
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.399,
+       "ci": [
+        0.048,
+        0.617
+       ]
+      }
+     },
+     "CK0_true": {
+      "recordist_mae": {
+       "value": 3.2,
+       "ci": [
+        2.601,
+        3.883
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.02,
+       "ci": [
+        2.817,
+        3.57
+       ]
+      },
+      "species_mae": {
+       "value": 3.16,
+       "ci": [
+        2.83,
+        3.838
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.403,
+       "ci": [
+        0.023,
+        0.572
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.017,
+       "ci": [
+        -0.281,
+        0.255
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.0,
+       "ci": [
+        -0.19,
+        0.155
+       ]
+      },
+      "species_mae": {
+       "value": -0.096,
+       "ci": [
+        -0.193,
+        0.273
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.064,
+       "ci": [
+        -0.017,
+        0.22
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.418,
+       "ci": [
+        -0.076,
+        0.943
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.13,
+       "ci": [
+        0.001,
+        0.686
+       ]
+      },
+      "species_mae": {
+       "value": 0.07,
+       "ci": [
+        -0.134,
+        0.688
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.004,
+       "ci": [
+        -0.159,
+        0.086
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.2,
+      "ci": [
+       -0.134,
+       0.522
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.065,
+      "ci": [
+       -0.008,
+       0.386
+      ]
+     },
+     "species_mae": {
+      "value": -0.013,
+      "ci": [
+       -0.13,
+       0.432
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.034,
+      "ci": [
+       -0.066,
+       0.128
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   }
+  },
+  "cricket without Poveda": {
+   "n_recordings": 129,
+   "n_recordists": 27,
+   "n_species": 15,
+   "posterior": {
+    "runs": {
+     "T0": {
+      "recordist_mae": {
+       "value": 3.076,
+       "ci": [
+        2.324,
+        3.846
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.615,
+       "ci": [
+        2.72,
+        4.176
+       ]
+      },
+      "species_mae": {
+       "value": 3.334,
+       "ci": [
+        2.831,
+        3.942
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.266,
+       "ci": [
+        -0.044,
+        0.497
+       ]
+      }
+     },
+     "CK": {
+      "recordist_mae": {
+       "value": 3.044,
+       "ci": [
+        2.412,
+        3.689
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.596,
+       "ci": [
+        2.572,
+        4.237
+       ]
+      },
+      "species_mae": {
+       "value": 3.316,
+       "ci": [
+        2.653,
+        3.989
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.413,
+       "ci": [
+        0.09,
+        0.691
+       ]
+      }
+     },
+     "v3": {
+      "recordist_mae": {
+       "value": 2.693,
+       "ci": [
+        2.082,
+        3.317
+       ]
+      },
+      "pooled_mae": {
+       "value": 2.88,
+       "ci": [
+        2.379,
+        3.182
+       ]
+      },
+      "species_mae": {
+       "value": 2.771,
+       "ci": [
+        2.413,
+        3.197
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.425,
+       "ci": [
+        0.017,
+        0.712
+       ]
+      }
+     },
+     "CK0": {
+      "recordist_mae": {
+       "value": 3.149,
+       "ci": [
+        2.545,
+        3.777
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.505,
+       "ci": [
+        2.701,
+        4.005
+       ]
+      },
+      "species_mae": {
+       "value": 3.237,
+       "ci": [
+        2.732,
+        3.765
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.36,
+       "ci": [
+        -0.013,
+        0.625
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.032,
+       "ci": [
+        -0.371,
+        0.273
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.019,
+       "ci": [
+        -0.276,
+        0.158
+       ]
+      },
+      "species_mae": {
+       "value": -0.018,
+       "ci": [
+        -0.323,
+        0.248
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.147,
+       "ci": [
+        0.065,
+        0.244
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.456,
+       "ci": [
+        0.006,
+        0.955
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.625,
+       "ci": [
+        0.211,
+        0.928
+       ]
+      },
+      "species_mae": {
+       "value": 0.466,
+       "ci": [
+        0.127,
+        0.812
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.065,
+       "ci": [
+        -0.198,
+        0.102
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.212,
+      "ci": [
+       -0.101,
+       0.548
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.303,
+      "ci": [
+       0.004,
+       0.517
+      ]
+     },
+     "species_mae": {
+      "value": 0.224,
+      "ci": [
+       -0.011,
+       0.46
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.041,
+      "ci": [
+       -0.04,
+       0.142
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   },
+   "true_species": {
+    "runs": {
+     "T0_true": {
+      "recordist_mae": {
+       "value": 3.241,
+       "ci": [
+        2.44,
+        4.104
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.227,
+       "ci": [
+        2.566,
+        3.664
+       ]
+      },
+      "species_mae": {
+       "value": 3.412,
+       "ci": [
+        2.802,
+        4.2
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.213,
+       "ci": [
+        -0.123,
+        0.498
+       ]
+      }
+     },
+     "CK_true": {
+      "recordist_mae": {
+       "value": 3.221,
+       "ci": [
+        2.527,
+        3.967
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.174,
+       "ci": [
+        2.605,
+        3.598
+       ]
+      },
+      "species_mae": {
+       "value": 3.474,
+       "ci": [
+        2.927,
+        4.347
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.292,
+       "ci": [
+        -0.085,
+        0.679
+       ]
+      }
+     },
+     "v3_true": {
+      "recordist_mae": {
+       "value": 2.774,
+       "ci": [
+        2.123,
+        3.442
+       ]
+      },
+      "pooled_mae": {
+       "value": 2.738,
+       "ci": [
+        2.321,
+        3.169
+       ]
+      },
+      "species_mae": {
+       "value": 3.058,
+       "ci": [
+        2.484,
+        3.579
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.377,
+       "ci": [
+        -0.083,
+        0.712
+       ]
+      }
+     },
+     "CK0_true": {
+      "recordist_mae": {
+       "value": 3.209,
+       "ci": [
+        2.54,
+        3.881
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.126,
+       "ci": [
+        2.675,
+        3.78
+       ]
+      },
+      "species_mae": {
+       "value": 3.477,
+       "ci": [
+        2.777,
+        4.055
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.327,
+       "ci": [
+        -0.101,
+        0.684
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.019,
+       "ci": [
+        -0.293,
+        0.26
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.053,
+       "ci": [
+        -0.234,
+        0.212
+       ]
+      },
+      "species_mae": {
+       "value": 0.062,
+       "ci": [
+        -0.181,
+        0.334
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.079,
+       "ci": [
+        -0.05,
+        0.243
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.435,
+       "ci": [
+        -0.114,
+        0.979
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.388,
+       "ci": [
+        0.138,
+        0.795
+       ]
+      },
+      "species_mae": {
+       "value": 0.419,
+       "ci": [
+        -0.011,
+        0.779
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.05,
+       "ci": [
+        -0.182,
+        0.158
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.208,
+      "ci": [
+       -0.152,
+       0.565
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.168,
+      "ci": [
+       -0.018,
+       0.467
+      ]
+     },
+     "species_mae": {
+      "value": 0.24,
+      "ci": [
+       -0.007,
+       0.496
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.014,
+      "ci": [
+       -0.087,
+       0.159
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   }
+  },
+  "non-cricket": {
+   "n_recordings": 469,
+   "n_recordists": 43,
+   "n_species": 69,
+   "posterior": {
+    "runs": {
+     "T0": {
+      "recordist_mae": {
+       "value": 3.514,
+       "ci": [
+        2.735,
+        4.38
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.799,
+       "ci": [
+        3.035,
+        4.166
+       ]
+      },
+      "species_mae": {
+       "value": 3.709,
+       "ci": [
+        3.15,
+        4.411
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.101,
+       "ci": [
+        0.037,
+        0.257
+       ]
+      }
+     },
+     "CK": {
+      "recordist_mae": {
+       "value": 3.688,
+       "ci": [
+        2.955,
+        4.509
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.738,
+       "ci": [
+        3.02,
+        4.064
+       ]
+      },
+      "species_mae": {
+       "value": 3.722,
+       "ci": [
+        3.199,
+        4.359
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.144,
+       "ci": [
+        0.061,
+        0.268
+       ]
+      }
+     },
+     "v3": {
+      "recordist_mae": {
+       "value": 3.396,
+       "ci": [
+        2.658,
+        4.204
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.651,
+       "ci": [
+        3.016,
+        3.936
+       ]
+      },
+      "species_mae": {
+       "value": 3.753,
+       "ci": [
+        3.129,
+        4.324
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.129,
+       "ci": [
+        0.056,
+        0.24
+       ]
+      }
+     },
+     "CK0": {
+      "recordist_mae": {
+       "value": 3.741,
+       "ci": [
+        2.978,
+        4.575
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.789,
+       "ci": [
+        3.093,
+        4.126
+       ]
+      },
+      "species_mae": {
+       "value": 3.863,
+       "ci": [
+        3.186,
+        4.473
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.119,
+       "ci": [
+        0.047,
+        0.232
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": 0.174,
+       "ci": [
+        -0.442,
+        0.787
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.061,
+       "ci": [
+        -0.206,
+        0.118
+       ]
+      },
+      "species_mae": {
+       "value": 0.013,
+       "ci": [
+        -0.207,
+        0.26
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.043,
+       "ci": [
+        -0.043,
+        0.081
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.346,
+       "ci": [
+        -0.113,
+        0.852
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.138,
+       "ci": [
+        -0.037,
+        0.283
+       ]
+      },
+      "species_mae": {
+       "value": 0.11,
+       "ci": [
+        -0.051,
+        0.296
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.011,
+       "ci": [
+        -0.062,
+        0.059
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.26,
+      "ci": [
+       -0.106,
+       0.694
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.039,
+      "ci": [
+       -0.046,
+       0.125
+      ]
+     },
+     "species_mae": {
+      "value": 0.061,
+      "ci": [
+       -0.066,
+       0.221
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.016,
+      "ci": [
+       -0.028,
+       0.042
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   },
+   "true_species": {
+    "runs": {
+     "T0_true": {
+      "recordist_mae": {
+       "value": 3.662,
+       "ci": [
+        3.014,
+        4.394
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.405,
+       "ci": [
+        3.048,
+        4.186
+       ]
+      },
+      "species_mae": {
+       "value": 3.675,
+       "ci": [
+        3.167,
+        4.306
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.168,
+       "ci": [
+        0.078,
+        0.323
+       ]
+      }
+     },
+     "CK_true": {
+      "recordist_mae": {
+       "value": 3.496,
+       "ci": [
+        2.809,
+        4.235
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.416,
+       "ci": [
+        2.856,
+        4.078
+       ]
+      },
+      "species_mae": {
+       "value": 3.786,
+       "ci": [
+        3.067,
+        4.334
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.208,
+       "ci": [
+        0.085,
+        0.371
+       ]
+      }
+     },
+     "v3_true": {
+      "recordist_mae": {
+       "value": 3.446,
+       "ci": [
+        2.818,
+        4.135
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.441,
+       "ci": [
+        3.047,
+        3.927
+       ]
+      },
+      "species_mae": {
+       "value": 3.598,
+       "ci": [
+        3.102,
+        4.204
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.152,
+       "ci": [
+        0.036,
+        0.304
+       ]
+      }
+     },
+     "CK0_true": {
+      "recordist_mae": {
+       "value": 3.457,
+       "ci": [
+        2.743,
+        4.212
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.489,
+       "ci": [
+        2.921,
+        4.031
+       ]
+      },
+      "species_mae": {
+       "value": 3.728,
+       "ci": [
+        3.081,
+        4.33
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.145,
+       "ci": [
+        0.038,
+        0.293
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.166,
+       "ci": [
+        -0.536,
+        0.215
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.011,
+       "ci": [
+        -0.315,
+        0.133
+       ]
+      },
+      "species_mae": {
+       "value": 0.111,
+       "ci": [
+        -0.222,
+        0.188
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.041,
+       "ci": [
+        -0.02,
+        0.101
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.011,
+       "ci": [
+        -0.385,
+        0.379
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.048,
+       "ci": [
+        -0.229,
+        0.209
+       ]
+      },
+      "species_mae": {
+       "value": 0.129,
+       "ci": [
+        -0.137,
+        0.306
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.007,
+       "ci": [
+        -0.072,
+        0.041
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": -0.078,
+      "ci": [
+       -0.334,
+       0.16
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.029,
+      "ci": [
+       -0.237,
+       0.113
+      ]
+     },
+     "species_mae": {
+      "value": 0.12,
+      "ci": [
+       -0.131,
+       0.188
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.017,
+      "ci": [
+       -0.024,
+       0.055
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   }
+  },
+  "non-cricket without Poveda": {
+   "n_recordings": 222,
+   "n_recordists": 42,
+   "n_species": 61,
+   "posterior": {
+    "runs": {
+     "T0": {
+      "recordist_mae": {
+       "value": 3.503,
+       "ci": [
+        2.708,
+        4.387
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.589,
+       "ci": [
+        2.814,
+        4.33
+       ]
+      },
+      "species_mae": {
+       "value": 3.595,
+       "ci": [
+        2.935,
+        4.401
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.119,
+       "ci": [
+        0.013,
+        0.332
+       ]
+      }
+     },
+     "CK": {
+      "recordist_mae": {
+       "value": 3.682,
+       "ci": [
+        2.93,
+        4.508
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.511,
+       "ci": [
+        2.873,
+        4.193
+       ]
+      },
+      "species_mae": {
+       "value": 3.767,
+       "ci": [
+        3.059,
+        4.479
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.148,
+       "ci": [
+        0.02,
+        0.321
+       ]
+      }
+     },
+     "v3": {
+      "recordist_mae": {
+       "value": 3.385,
+       "ci": [
+        2.638,
+        4.204
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.424,
+       "ci": [
+        2.887,
+        4.026
+       ]
+      },
+      "species_mae": {
+       "value": 3.621,
+       "ci": [
+        2.979,
+        4.357
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.144,
+       "ci": [
+        0.028,
+        0.274
+       ]
+      }
+     },
+     "CK0": {
+      "recordist_mae": {
+       "value": 3.735,
+       "ci": [
+        2.957,
+        4.615
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.57,
+       "ci": [
+        2.888,
+        4.248
+       ]
+      },
+      "species_mae": {
+       "value": 3.728,
+       "ci": [
+        3.036,
+        4.48
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.129,
+       "ci": [
+        0.013,
+        0.283
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": 0.179,
+       "ci": [
+        -0.429,
+        0.767
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.078,
+       "ci": [
+        -0.255,
+        0.182
+       ]
+      },
+      "species_mae": {
+       "value": 0.171,
+       "ci": [
+        -0.142,
+        0.305
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.029,
+       "ci": [
+        -0.06,
+        0.081
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.351,
+       "ci": [
+        -0.095,
+        0.89
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.145,
+       "ci": [
+        -0.109,
+        0.346
+       ]
+      },
+      "species_mae": {
+       "value": 0.107,
+       "ci": [
+        -0.098,
+        0.337
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.015,
+       "ci": [
+        -0.074,
+        0.1
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": 0.265,
+      "ci": [
+       -0.108,
+       0.671
+      ]
+     },
+     "pooled_mae": {
+      "value": 0.034,
+      "ci": [
+       -0.081,
+       0.162
+      ]
+     },
+     "species_mae": {
+      "value": 0.139,
+      "ci": [
+       -0.067,
+       0.258
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.007,
+      "ci": [
+       -0.041,
+       0.061
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   },
+   "true_species": {
+    "runs": {
+     "T0_true": {
+      "recordist_mae": {
+       "value": 3.674,
+       "ci": [
+        2.978,
+        4.423
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.682,
+       "ci": [
+        2.927,
+        4.385
+       ]
+      },
+      "species_mae": {
+       "value": 3.749,
+       "ci": [
+        3.054,
+        4.414
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.147,
+       "ci": [
+        0.05,
+        0.374
+       ]
+      }
+     },
+     "CK_true": {
+      "recordist_mae": {
+       "value": 3.5,
+       "ci": [
+        2.826,
+        4.26
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.52,
+       "ci": [
+        2.679,
+        4.282
+       ]
+      },
+      "species_mae": {
+       "value": 3.763,
+       "ci": [
+        2.87,
+        4.442
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.195,
+       "ci": [
+        0.058,
+        0.425
+       ]
+      }
+     },
+     "v3_true": {
+      "recordist_mae": {
+       "value": 3.447,
+       "ci": [
+        2.819,
+        4.136
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.47,
+       "ci": [
+        2.923,
+        4.105
+       ]
+      },
+      "species_mae": {
+       "value": 3.644,
+       "ci": [
+        3.008,
+        4.328
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.15,
+       "ci": [
+        0.013,
+        0.336
+       ]
+      }
+     },
+     "CK0_true": {
+      "recordist_mae": {
+       "value": 3.456,
+       "ci": [
+        2.754,
+        4.224
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.495,
+       "ci": [
+        2.708,
+        4.229
+       ]
+      },
+      "species_mae": {
+       "value": 3.759,
+       "ci": [
+        2.946,
+        4.479
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.135,
+       "ci": [
+        0.01,
+        0.342
+       ]
+      }
+     }
+    },
+    "pairs": {
+     "seed 1 (CK - T0)": {
+      "recordist_mae": {
+       "value": -0.174,
+       "ci": [
+        -0.543,
+        0.204
+       ]
+      },
+      "pooled_mae": {
+       "value": -0.162,
+       "ci": [
+        -0.37,
+        0.013
+       ]
+      },
+      "species_mae": {
+       "value": 0.014,
+       "ci": [
+        -0.302,
+        0.132
+       ]
+      },
+      "within_species_slope": {
+       "value": 0.048,
+       "ci": [
+        -0.025,
+        0.124
+       ]
+      }
+     },
+     "seed 0 (CK0 - v3_s0)": {
+      "recordist_mae": {
+       "value": 0.009,
+       "ci": [
+        -0.417,
+        0.411
+       ]
+      },
+      "pooled_mae": {
+       "value": 0.024,
+       "ci": [
+        -0.294,
+        0.267
+       ]
+      },
+      "species_mae": {
+       "value": 0.115,
+       "ci": [
+        -0.212,
+        0.338
+       ]
+      },
+      "within_species_slope": {
+       "value": -0.015,
+       "ci": [
+        -0.092,
+        0.076
+       ]
+      }
+     }
+    },
+    "mean_d": {
+     "recordist_mae": {
+      "value": -0.082,
+      "ci": [
+       -0.353,
+       0.156
+      ]
+     },
+     "pooled_mae": {
+      "value": -0.069,
+      "ci": [
+       -0.286,
+       0.095
+      ]
+     },
+     "species_mae": {
+      "value": 0.065,
+      "ci": [
+       -0.174,
+       0.174
+      ]
+     },
+     "within_species_slope": {
+      "value": 0.017,
+      "ci": [
+       -0.031,
+       0.078
+      ]
+     }
+    },
+    "pairs_negative": {
+     "recordist_mae": false,
+     "pooled_mae": false,
+     "species_mae": false,
+     "within_species_slope": false
+    }
+   }
+  }
+ },
+ "adoption": {
+  "rule": "R17 (two pairs)",
+  "cricket_slope_pairs": [
+   0.05,
+   -0.031
+  ],
+  "conditions": {
+   "cricket_mean_d_at_most_minus_0.10": false,
+   "cricket_range_excludes_zero": false,
+   "cricket_both_pairs_negative": false,
+   "cricket_same_sign_without_Poveda": false,
+   "cricket_slope_not_lower": true,
+   "non_cricket_mean_range_not_wholly_above_zero": true,
+   "all_val_mean_d_at_most_zero": false
+  },
+  "adopted": false
+ },
+ "nz4_posterior_contrast": {
+  "posterior": "NZ4: mean of xd_NZ0..xd_NZ3 final-pass posteriors (softmax of mean logits + log prior), recording level",
+  "boot": 2000,
+  "seed": 0,
+  "subsets": {
+   "all": {
+    "n_recordings": 794,
+    "n_recordists": 59,
+    "temperature": {
+     "v3|own": {
+      "recordist_mae": {
+       "value": 3.059,
+       "ci": [
+        2.495,
+        3.703
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.383,
+       "ci": [
+        2.963,
+        3.579
+       ]
+      }
+     },
+     "v3|NZ4": {
+      "recordist_mae": {
+       "value": 3.036,
+       "ci": [
+        2.487,
+        3.687
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.311,
+       "ci": [
+        2.929,
+        3.686
+       ]
+      }
+     },
+     "v3|true": {
+      "recordist_mae": {
+       "value": 3.179,
+       "ci": [
+        2.663,
+        3.765
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.216,
+       "ci": [
+        2.921,
+        3.589
+       ]
+      }
+     },
+     "CK0|own": {
+      "recordist_mae": {
+       "value": 3.543,
+       "ci": [
+        2.97,
+        4.153
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.594,
+       "ci": [
+        3.207,
+        3.925
+       ]
+      }
+     },
+     "CK0|NZ4": {
+      "recordist_mae": {
+       "value": 3.263,
+       "ci": [
+        2.736,
+        3.841
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.404,
+       "ci": [
+        2.99,
+        3.843
+       ]
+      }
+     },
+     "CK0|true": {
+      "recordist_mae": {
+       "value": 3.382,
+       "ci": [
+        2.84,
+        3.967
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.297,
+       "ci": [
+        3.007,
+        3.772
+       ]
+      }
+     },
+     "delta": {
+      "CK0|own - v3|own": {
+       "recordist_mae": {
+        "value": 0.484,
+        "ci": [
+         0.139,
+         0.862
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.211,
+        "ci": [
+         0.125,
+         0.462
+        ]
+       }
+      },
+      "CK0|NZ4 - v3|NZ4": {
+       "recordist_mae": {
+        "value": 0.227,
+        "ci": [
+         -0.112,
+         0.558
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.093,
+        "ci": [
+         0.004,
+         0.222
+        ]
+       }
+      },
+      "v3|NZ4 - v3|own": {
+       "recordist_mae": {
+        "value": -0.023,
+        "ci": [
+         -0.281,
+         0.26
+        ]
+       },
+       "pooled_mae": {
+        "value": -0.072,
+        "ci": [
+         -0.171,
+         0.291
+        ]
+       }
+      },
+      "CK0|NZ4 - CK0|own": {
+       "recordist_mae": {
+        "value": -0.28,
+        "ci": [
+         -0.558,
+         -0.018
+        ]
+       },
+       "pooled_mae": {
+        "value": -0.19,
+        "ci": [
+         -0.285,
+         0.008
+        ]
+       }
+      },
+      "CK0|true - v3|true": {
+       "recordist_mae": {
+        "value": 0.203,
+        "ci": [
+         -0.143,
+         0.524
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.081,
+        "ci": [
+         0.01,
+         0.286
+        ]
+       }
+      }
+     }
+    }
+   },
+   "without Poveda": {
+    "n_recordings": 351,
+    "n_recordists": 58,
+    "temperature": {
+     "v3|own": {
+      "recordist_mae": {
+       "value": 3.051,
+       "ci": [
+        2.478,
+        3.698
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.224,
+       "ci": [
+        2.861,
+        3.651
+       ]
+      }
+     },
+     "v3|NZ4": {
+      "recordist_mae": {
+       "value": 3.031,
+       "ci": [
+        2.495,
+        3.656
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.293,
+       "ci": [
+        2.811,
+        3.81
+       ]
+      }
+     },
+     "v3|true": {
+      "recordist_mae": {
+       "value": 3.178,
+       "ci": [
+        2.683,
+        3.756
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.201,
+       "ci": [
+        2.846,
+        3.697
+       ]
+      }
+     },
+     "CK0|own": {
+      "recordist_mae": {
+       "value": 3.542,
+       "ci": [
+        2.975,
+        4.202
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.546,
+       "ci": [
+        3.083,
+        4.028
+       ]
+      }
+     },
+     "CK0|NZ4": {
+      "recordist_mae": {
+       "value": 3.261,
+       "ci": [
+        2.719,
+        3.842
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.406,
+       "ci": [
+        2.84,
+        3.98
+       ]
+      }
+     },
+     "CK0|true": {
+      "recordist_mae": {
+       "value": 3.384,
+       "ci": [
+        2.873,
+        3.971
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.359,
+       "ci": [
+        2.903,
+        3.933
+       ]
+      }
+     },
+     "delta": {
+      "CK0|own - v3|own": {
+       "recordist_mae": {
+        "value": 0.49,
+        "ci": [
+         0.139,
+         0.876
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.322,
+        "ci": [
+         0.125,
+         0.525
+        ]
+       }
+      },
+      "CK0|NZ4 - v3|NZ4": {
+       "recordist_mae": {
+        "value": 0.23,
+        "ci": [
+         -0.112,
+         0.573
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.113,
+        "ci": [
+         -0.037,
+         0.257
+        ]
+       }
+      },
+      "v3|NZ4 - v3|own": {
+       "recordist_mae": {
+        "value": -0.02,
+        "ci": [
+         -0.285,
+         0.3
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.068,
+        "ci": [
+         -0.149,
+         0.377
+        ]
+       }
+      },
+      "CK0|NZ4 - CK0|own": {
+       "recordist_mae": {
+        "value": -0.281,
+        "ci": [
+         -0.555,
+         -0.021
+        ]
+       },
+       "pooled_mae": {
+        "value": -0.14,
+        "ci": [
+         -0.307,
+         0.067
+        ]
+       }
+      },
+      "CK0|true - v3|true": {
+       "recordist_mae": {
+        "value": 0.206,
+        "ci": [
+         -0.143,
+         0.546
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.158,
+        "ci": [
+         -0.008,
+         0.323
+        ]
+       }
+      }
+     }
+    }
+   },
+   "cricket": {
+    "n_recordings": 325,
+    "n_recordists": 28,
+    "temperature": {
+     "v3|own": {
+      "recordist_mae": {
+       "value": 2.707,
+       "ci": [
+        2.094,
+        3.322
+       ]
+      },
+      "pooled_mae": {
+       "value": 2.996,
+       "ci": [
+        2.498,
+        3.129
+       ]
+      }
+     },
+     "v3|NZ4": {
+      "recordist_mae": {
+       "value": 2.751,
+       "ci": [
+        2.112,
+        3.361
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.134,
+       "ci": [
+        2.513,
+        3.745
+       ]
+      }
+     },
+     "v3|true": {
+      "recordist_mae": {
+       "value": 2.782,
+       "ci": [
+        2.152,
+        3.417
+       ]
+      },
+      "pooled_mae": {
+       "value": 2.89,
+       "ci": [
+        2.451,
+        3.076
+       ]
+      }
+     },
+     "CK0|own": {
+      "recordist_mae": {
+       "value": 3.15,
+       "ci": [
+        2.546,
+        3.739
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.311,
+       "ci": [
+        2.897,
+        3.864
+       ]
+      }
+     },
+     "CK0|NZ4": {
+      "recordist_mae": {
+       "value": 3.131,
+       "ci": [
+        2.542,
+        3.731
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.298,
+       "ci": [
+        2.925,
+        4.132
+       ]
+      }
+     },
+     "CK0|true": {
+      "recordist_mae": {
+       "value": 3.2,
+       "ci": [
+        2.601,
+        3.883
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.02,
+       "ci": [
+        2.817,
+        3.57
+       ]
+      }
+     },
+     "delta": {
+      "CK0|own - v3|own": {
+       "recordist_mae": {
+        "value": 0.443,
+        "ci": [
+         0.013,
+         0.908
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.316,
+        "ci": [
+         0.134,
+         0.841
+        ]
+       }
+      },
+      "CK0|NZ4 - v3|NZ4": {
+       "recordist_mae": {
+        "value": 0.38,
+        "ci": [
+         -0.076,
+         0.848
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.164,
+        "ci": [
+         0.038,
+         0.636
+        ]
+       }
+      },
+      "v3|NZ4 - v3|own": {
+       "recordist_mae": {
+        "value": 0.044,
+        "ci": [
+         -0.127,
+         0.23
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.138,
+        "ci": [
+         -0.051,
+         0.676
+        ]
+       }
+      },
+      "CK0|NZ4 - CK0|own": {
+       "recordist_mae": {
+        "value": -0.019,
+        "ci": [
+         -0.292,
+         0.228
+        ]
+       },
+       "pooled_mae": {
+        "value": -0.013,
+        "ci": [
+         -0.145,
+         0.343
+        ]
+       }
+      },
+      "CK0|true - v3|true": {
+       "recordist_mae": {
+        "value": 0.418,
+        "ci": [
+         -0.076,
+         0.943
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.13,
+        "ci": [
+         0.001,
+         0.686
+        ]
+       }
+      }
+     }
+    }
+   },
+   "non-cricket": {
+    "n_recordings": 469,
+    "n_recordists": 43,
+    "temperature": {
+     "v3|own": {
+      "recordist_mae": {
+       "value": 3.396,
+       "ci": [
+        2.658,
+        4.204
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.651,
+       "ci": [
+        3.016,
+        3.936
+       ]
+      }
+     },
+     "v3|NZ4": {
+      "recordist_mae": {
+       "value": 3.292,
+       "ci": [
+        2.586,
+        4.078
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.434,
+       "ci": [
+        2.897,
+        3.788
+       ]
+      }
+     },
+     "v3|true": {
+      "recordist_mae": {
+       "value": 3.446,
+       "ci": [
+        2.818,
+        4.135
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.441,
+       "ci": [
+        3.047,
+        3.927
+       ]
+      }
+     },
+     "CK0|own": {
+      "recordist_mae": {
+       "value": 3.741,
+       "ci": [
+        2.978,
+        4.575
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.789,
+       "ci": [
+        3.093,
+        4.126
+       ]
+      }
+     },
+     "CK0|NZ4": {
+      "recordist_mae": {
+       "value": 3.349,
+       "ci": [
+        2.654,
+        4.095
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.478,
+       "ci": [
+        2.737,
+        3.832
+       ]
+      }
+     },
+     "CK0|true": {
+      "recordist_mae": {
+       "value": 3.457,
+       "ci": [
+        2.743,
+        4.212
+       ]
+      },
+      "pooled_mae": {
+       "value": 3.489,
+       "ci": [
+        2.921,
+        4.031
+       ]
+      }
+     },
+     "delta": {
+      "CK0|own - v3|own": {
+       "recordist_mae": {
+        "value": 0.346,
+        "ci": [
+         -0.113,
+         0.852
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.138,
+        "ci": [
+         -0.037,
+         0.283
+        ]
+       }
+      },
+      "CK0|NZ4 - v3|NZ4": {
+       "recordist_mae": {
+        "value": 0.057,
+        "ci": [
+         -0.328,
+         0.446
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.044,
+        "ci": [
+         -0.23,
+         0.137
+        ]
+       }
+      },
+      "v3|NZ4 - v3|own": {
+       "recordist_mae": {
+        "value": -0.103,
+        "ci": [
+         -0.453,
+         0.308
+        ]
+       },
+       "pooled_mae": {
+        "value": -0.218,
+        "ci": [
+         -0.287,
+         0.014
+        ]
+       }
+      },
+      "CK0|NZ4 - CK0|own": {
+       "recordist_mae": {
+        "value": -0.392,
+        "ci": [
+         -0.74,
+         -0.052
+        ]
+       },
+       "pooled_mae": {
+        "value": -0.312,
+        "ci": [
+         -0.431,
+         -0.167
+        ]
+       }
+      },
+      "CK0|true - v3|true": {
+       "recordist_mae": {
+        "value": 0.011,
+        "ci": [
+         -0.385,
+         0.379
+        ]
+       },
+       "pooled_mae": {
+        "value": 0.048,
+        "ci": [
+         -0.229,
+         0.209
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "note": "description only, outside R17: seed-0 readers (v3_s0, xd_CK0) read through NZ4's posterior; own = each reader's own posterior per group, as scored",
+  "runs": {
+   "NZ4": [
+    "data/.cache/flagship/xd_NZ0",
+    "data/.cache/flagship/xd_NZ1",
+    "data/.cache/flagship/xd_NZ2",
+    "data/.cache/flagship/xd_NZ3"
+   ]
+  }
+ }
+}

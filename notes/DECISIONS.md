@@ -528,6 +528,10 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Result, seed 1** (experiments/cricket_head/scores_CK1.json): neither stop fires, so xd_CK0 runs. Cricket d -0.031
   degC (range -0.340 to +0.282); non-cricket +0.174 (-0.442 to +0.787); all val +0.086. Cricket within-species slope
   0.389 against 0.339 (+0.050, range +0.028 to +0.223).
+- **Result, seed 0** (experiments/cricket_head/scores_CK_pairs.json): NOT ADOPTED; v3_s0 stays the temperature
+  network. Seed 0 cricket d +0.443 degC (range +0.013 to +0.908), all val +0.484; the two-pair cricket mean is +0.206
+  (-0.117 to +0.518) with the pairs on opposite sides. Read through NZ4's posterior, CK0 is still +0.380 on cricket
+  val, so the loss sits in its cricket readings, not its naming.
 
 ### R18. Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc (10 Dec)
 
