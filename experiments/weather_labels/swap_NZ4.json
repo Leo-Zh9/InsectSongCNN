@@ -1,0 +1,2348 @@
+{
+ "n_boot": 2000,
+ "all": {
+  "T0|own_g": {
+   "recordist_mae": {
+    "value": 3.264,
+    "ci": [
+     2.676,
+     3.939
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.632,
+    "ci": [
+     3.197,
+     4.02
+    ]
+   }
+  },
+  "T0|own_r": {
+   "recordist_mae": {
+    "value": 3.276,
+    "ci": [
+     2.691,
+     3.955
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.622,
+    "ci": [
+     3.192,
+     4.018
+    ]
+   }
+  },
+  "T0|NZ4": {
+   "recordist_mae": {
+    "value": 3.283,
+    "ci": [
+     2.699,
+     3.94
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.42,
+    "ci": [
+     3.045,
+     3.966
+    ]
+   }
+  },
+  "T0|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.231,
+    "ci": [
+     2.644,
+     3.893
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.43,
+    "ci": [
+     2.994,
+     3.934
+    ]
+   }
+  },
+  "T0|true": {
+   "recordist_mae": {
+    "value": 3.464,
+    "ci": [
+     2.914,
+     4.098
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.313,
+    "ci": [
+     3.115,
+     3.889
+    ]
+   }
+  },
+  "v3|own_g": {
+   "recordist_mae": {
+    "value": 3.059,
+    "ci": [
+     2.495,
+     3.703
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.383,
+    "ci": [
+     2.963,
+     3.579
+    ]
+   }
+  },
+  "v3|own_r": {
+   "recordist_mae": {
+    "value": 3.094,
+    "ci": [
+     2.519,
+     3.757
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.385,
+    "ci": [
+     2.976,
+     3.583
+    ]
+   }
+  },
+  "v3|NZ4": {
+   "recordist_mae": {
+    "value": 3.036,
+    "ci": [
+     2.487,
+     3.687
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.311,
+    "ci": [
+     2.929,
+     3.686
+    ]
+   }
+  },
+  "v3|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.016,
+    "ci": [
+     2.465,
+     3.665
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.345,
+    "ci": [
+     2.911,
+     3.715
+    ]
+   }
+  },
+  "v3|true": {
+   "recordist_mae": {
+    "value": 3.179,
+    "ci": [
+     2.663,
+     3.765
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.216,
+    "ci": [
+     2.921,
+     3.589
+    ]
+   }
+  },
+  "TB|own_g": {
+   "recordist_mae": {
+    "value": 3.7,
+    "ci": [
+     3.077,
+     4.372
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.703,
+    "ci": [
+     3.308,
+     4.125
+    ]
+   }
+  },
+  "TB|own_r": {
+   "recordist_mae": {
+    "value": 3.713,
+    "ci": [
+     3.095,
+     4.383
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.699,
+    "ci": [
+     3.307,
+     4.125
+    ]
+   }
+  },
+  "TB|NZ4": {
+   "recordist_mae": {
+    "value": 3.309,
+    "ci": [
+     2.747,
+     3.917
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.414,
+    "ci": [
+     3.024,
+     3.902
+    ]
+   }
+  },
+  "TB|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.291,
+    "ci": [
+     2.735,
+     3.908
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.424,
+    "ci": [
+     2.99,
+     3.916
+    ]
+   }
+  },
+  "TB|true": {
+   "recordist_mae": {
+    "value": 3.32,
+    "ci": [
+     2.761,
+     3.944
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.256,
+    "ci": [
+     3.047,
+     3.783
+    ]
+   }
+  },
+  "TW|own_g": {
+   "recordist_mae": {
+    "value": 3.016,
+    "ci": [
+     2.481,
+     3.627
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.58,
+    "ci": [
+     3.117,
+     4.086
+    ]
+   }
+  },
+  "TW|own_r": {
+   "recordist_mae": {
+    "value": 3.033,
+    "ci": [
+     2.492,
+     3.654
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.574,
+    "ci": [
+     3.104,
+     4.086
+    ]
+   }
+  },
+  "TW|NZ4": {
+   "recordist_mae": {
+    "value": 2.982,
+    "ci": [
+     2.471,
+     3.584
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.359,
+    "ci": [
+     2.905,
+     3.896
+    ]
+   }
+  },
+  "TW|NZ4_rp": {
+   "recordist_mae": {
+    "value": 2.914,
+    "ci": [
+     2.388,
+     3.508
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.377,
+    "ci": [
+     2.862,
+     3.858
+    ]
+   }
+  },
+  "TW|true": {
+   "recordist_mae": {
+    "value": 3.119,
+    "ci": [
+     2.602,
+     3.702
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.35,
+    "ci": [
+     2.989,
+     3.846
+    ]
+   }
+  },
+  "TW0|own_g": {
+   "recordist_mae": {
+    "value": 3.365,
+    "ci": [
+     2.759,
+     4.006
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.716,
+    "ci": [
+     3.265,
+     4.43
+    ]
+   }
+  },
+  "TW0|own_r": {
+   "recordist_mae": {
+    "value": 3.379,
+    "ci": [
+     2.775,
+     4.022
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.726,
+    "ci": [
+     3.279,
+     4.439
+    ]
+   }
+  },
+  "TW0|NZ4": {
+   "recordist_mae": {
+    "value": 3.125,
+    "ci": [
+     2.635,
+     3.664
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.413,
+    "ci": [
+     3.039,
+     4.108
+    ]
+   }
+  },
+  "TW0|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.087,
+    "ci": [
+     2.578,
+     3.632
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.426,
+    "ci": [
+     3.007,
+     4.092
+    ]
+   }
+  },
+  "TW0|true": {
+   "recordist_mae": {
+    "value": 3.184,
+    "ci": [
+     2.703,
+     3.738
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.402,
+    "ci": [
+     3.092,
+     4.106
+    ]
+   }
+  },
+  "T0|TB_r": {
+   "recordist_mae": {
+    "value": 3.494,
+    "ci": [
+     2.864,
+     4.195
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.62,
+    "ci": [
+     3.16,
+     4.109
+    ]
+   }
+  },
+  "TB|T0_r": {
+   "recordist_mae": {
+    "value": 3.465,
+    "ci": [
+     2.879,
+     4.115
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.591,
+    "ci": [
+     3.2,
+     3.971
+    ]
+   }
+  },
+  "v3|TW0_r": {
+   "recordist_mae": {
+    "value": 3.137,
+    "ci": [
+     2.528,
+     3.843
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.473,
+    "ci": [
+     3.041,
+     3.898
+    ]
+   }
+  },
+  "TW0|v3_r": {
+   "recordist_mae": {
+    "value": 3.332,
+    "ci": [
+     2.803,
+     3.91
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.518,
+    "ci": [
+     3.197,
+     4.025
+    ]
+   }
+  },
+  "T0|TW_r": {
+   "recordist_mae": {
+    "value": 3.249,
+    "ci": [
+     2.665,
+     3.904
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.603,
+    "ci": [
+     3.155,
+     4.082
+    ]
+   }
+  },
+  "TW|T0_r": {
+   "recordist_mae": {
+    "value": 2.988,
+    "ci": [
+     2.461,
+     3.582
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.467,
+    "ci": [
+     3.041,
+     3.873
+    ]
+   }
+  },
+  "meanD|own_g": {
+   "recordist_mae": {
+    "value": 0.029,
+    "ci": [
+     -0.283,
+     0.352
+    ]
+   }
+  },
+  "meanD|own_r": {
+   "recordist_mae": {
+    "value": 0.021,
+    "ci": [
+     -0.293,
+     0.35
+    ]
+   }
+  },
+  "meanD|NZ4": {
+   "recordist_mae": {
+    "value": -0.106,
+    "ci": [
+     -0.383,
+     0.154
+    ]
+   }
+  },
+  "meanD|NZ4_rp": {
+   "recordist_mae": {
+    "value": -0.123,
+    "ci": [
+     -0.385,
+     0.134
+    ]
+   }
+  },
+  "meanD|true": {
+   "recordist_mae": {
+    "value": -0.17,
+    "ci": [
+     -0.426,
+     0.084
+    ]
+   }
+  },
+  "delta": {
+   "T0|NZ4 - T0|own_g": {
+    "recordist_mae": {
+     "value": 0.018,
+     "ci": [
+      -0.229,
+      0.26
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.212,
+     "ci": [
+      -0.276,
+      0.024
+     ]
+    }
+   },
+   "T0|NZ4 - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.007,
+     "ci": [
+      -0.243,
+      0.25
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.203,
+     "ci": [
+      -0.265,
+      0.024
+     ]
+    }
+   },
+   "T0|true - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.189,
+     "ci": [
+      -0.21,
+      0.584
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.309,
+     "ci": [
+      -0.449,
+      0.12
+     ]
+    }
+   },
+   "T0|own_r - T0|own_g": {
+    "recordist_mae": {
+     "value": 0.011,
+     "ci": [
+      -0.008,
+      0.034
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.01,
+     "ci": [
+      -0.016,
+      0.008
+     ]
+    }
+   },
+   "v3|NZ4 - v3|own_g": {
+    "recordist_mae": {
+     "value": -0.023,
+     "ci": [
+      -0.281,
+      0.26
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.072,
+     "ci": [
+      -0.171,
+      0.291
+     ]
+    }
+   },
+   "v3|NZ4 - v3|own_r": {
+    "recordist_mae": {
+     "value": -0.058,
+     "ci": [
+      -0.328,
+      0.232
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.074,
+     "ci": [
+      -0.172,
+      0.28
+     ]
+    }
+   },
+   "v3|true - v3|own_r": {
+    "recordist_mae": {
+     "value": 0.085,
+     "ci": [
+      -0.296,
+      0.451
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.17,
+     "ci": [
+      -0.255,
+      0.117
+     ]
+    }
+   },
+   "v3|own_r - v3|own_g": {
+    "recordist_mae": {
+     "value": 0.035,
+     "ci": [
+      0.004,
+      0.073
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.003,
+     "ci": [
+      -0.001,
+      0.017
+     ]
+    }
+   },
+   "TB|NZ4 - TB|own_g": {
+    "recordist_mae": {
+     "value": -0.392,
+     "ci": [
+      -0.661,
+      -0.145
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.289,
+     "ci": [
+      -0.347,
+      -0.171
+     ]
+    }
+   },
+   "TB|NZ4 - TB|own_r": {
+    "recordist_mae": {
+     "value": -0.404,
+     "ci": [
+      -0.665,
+      -0.17
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.286,
+     "ci": [
+      -0.344,
+      -0.173
+     ]
+    }
+   },
+   "TB|true - TB|own_r": {
+    "recordist_mae": {
+     "value": -0.393,
+     "ci": [
+      -0.761,
+      -0.058
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.443,
+     "ci": [
+      -0.58,
+      -0.098
+     ]
+    }
+   },
+   "TB|own_r - TB|own_g": {
+    "recordist_mae": {
+     "value": 0.013,
+     "ci": [
+      -0.019,
+      0.051
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.004,
+     "ci": [
+      -0.012,
+      0.009
+     ]
+    }
+   },
+   "TW|NZ4 - TW|own_g": {
+    "recordist_mae": {
+     "value": -0.034,
+     "ci": [
+      -0.237,
+      0.162
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.221,
+     "ci": [
+      -0.345,
+      -0.066
+     ]
+    }
+   },
+   "TW|NZ4 - TW|own_r": {
+    "recordist_mae": {
+     "value": -0.051,
+     "ci": [
+      -0.258,
+      0.147
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.215,
+     "ci": [
+      -0.335,
+      -0.07
+     ]
+    }
+   },
+   "TW|true - TW|own_r": {
+    "recordist_mae": {
+     "value": 0.085,
+     "ci": [
+      -0.197,
+      0.36
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.225,
+     "ci": [
+      -0.512,
+      0.071
+     ]
+    }
+   },
+   "TW|own_r - TW|own_g": {
+    "recordist_mae": {
+     "value": 0.018,
+     "ci": [
+      -0.007,
+      0.047
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.006,
+     "ci": [
+      -0.015,
+      0.009
+     ]
+    }
+   },
+   "TW0|NZ4 - TW0|own_g": {
+    "recordist_mae": {
+     "value": -0.24,
+     "ci": [
+      -0.599,
+      0.058
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.304,
+     "ci": [
+      -0.405,
+      -0.143
+     ]
+    }
+   },
+   "TW0|NZ4 - TW0|own_r": {
+    "recordist_mae": {
+     "value": -0.254,
+     "ci": [
+      -0.615,
+      0.05
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.314,
+     "ci": [
+      -0.417,
+      -0.154
+     ]
+    }
+   },
+   "TW0|true - TW0|own_r": {
+    "recordist_mae": {
+     "value": -0.195,
+     "ci": [
+      -0.725,
+      0.252
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.324,
+     "ci": [
+      -0.588,
+      0.027
+     ]
+    }
+   },
+   "TW0|own_r - TW0|own_g": {
+    "recordist_mae": {
+     "value": 0.014,
+     "ci": [
+      -0.008,
+      0.039
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.01,
+     "ci": [
+      0.005,
+      0.02
+     ]
+    }
+   },
+   "TB|own_g - T0|own_g": {
+    "recordist_mae": {
+     "value": 0.436,
+     "ci": [
+      0.118,
+      0.776
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.071,
+     "ci": [
+      -0.032,
+      0.28
+     ]
+    }
+   },
+   "TW|own_g - T0|own_g": {
+    "recordist_mae": {
+     "value": -0.249,
+     "ci": [
+      -0.706,
+      0.189
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.052,
+     "ci": [
+      -0.186,
+      0.181
+     ]
+    }
+   },
+   "TW0|own_g - v3|own_g": {
+    "recordist_mae": {
+     "value": 0.306,
+     "ci": [
+      -0.125,
+      0.846
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.333,
+     "ci": [
+      0.056,
+      1.059
+     ]
+    }
+   },
+   "TB|own_r - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.438,
+     "ci": [
+      0.12,
+      0.769
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.077,
+     "ci": [
+      -0.024,
+      0.283
+     ]
+    }
+   },
+   "TW|own_r - T0|own_r": {
+    "recordist_mae": {
+     "value": -0.242,
+     "ci": [
+      -0.709,
+      0.214
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.048,
+     "ci": [
+      -0.182,
+      0.189
+     ]
+    }
+   },
+   "TW0|own_r - v3|own_r": {
+    "recordist_mae": {
+     "value": 0.285,
+     "ci": [
+      -0.156,
+      0.827
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.341,
+     "ci": [
+      0.065,
+      1.061
+     ]
+    }
+   },
+   "TB|NZ4 - T0|NZ4": {
+    "recordist_mae": {
+     "value": 0.026,
+     "ci": [
+      -0.251,
+      0.306
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.006,
+     "ci": [
+      -0.161,
+      0.088
+     ]
+    }
+   },
+   "TW|NZ4 - T0|NZ4": {
+    "recordist_mae": {
+     "value": -0.301,
+     "ci": [
+      -0.687,
+      0.08
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.061,
+     "ci": [
+      -0.288,
+      0.098
+     ]
+    }
+   },
+   "TW0|NZ4 - v3|NZ4": {
+    "recordist_mae": {
+     "value": 0.089,
+     "ci": [
+      -0.22,
+      0.403
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.102,
+     "ci": [
+      -0.059,
+      0.49
+     ]
+    }
+   },
+   "TB|NZ4_rp - T0|NZ4_rp": {
+    "recordist_mae": {
+     "value": 0.06,
+     "ci": [
+      -0.207,
+      0.326
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.005,
+     "ci": [
+      -0.135,
+      0.097
+     ]
+    }
+   },
+   "TW|NZ4_rp - T0|NZ4_rp": {
+    "recordist_mae": {
+     "value": -0.318,
+     "ci": [
+      -0.695,
+      0.042
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.052,
+     "ci": [
+      -0.286,
+      0.093
+     ]
+    }
+   },
+   "TW0|NZ4_rp - v3|NZ4_rp": {
+    "recordist_mae": {
+     "value": 0.071,
+     "ci": [
+      -0.23,
+      0.372
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.081,
+     "ci": [
+      -0.077,
+      0.451
+     ]
+    }
+   },
+   "TB|true - T0|true": {
+    "recordist_mae": {
+     "value": -0.144,
+     "ci": [
+      -0.477,
+      0.185
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.057,
+     "ci": [
+      -0.232,
+      0.044
+     ]
+    }
+   },
+   "TW|true - T0|true": {
+    "recordist_mae": {
+     "value": -0.345,
+     "ci": [
+      -0.708,
+      0.001
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.036,
+     "ci": [
+      -0.355,
+      0.179
+     ]
+    }
+   },
+   "TW0|true - v3|true": {
+    "recordist_mae": {
+     "value": 0.004,
+     "ci": [
+      -0.331,
+      0.342
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.187,
+     "ci": [
+      -0.039,
+      0.722
+     ]
+    }
+   },
+   "T0|TB_r - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.219,
+     "ci": [
+      0.029,
+      0.445
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.002,
+     "ci": [
+      -0.081,
+      0.16
+     ]
+    }
+   },
+   "TB|T0_r - TB|own_r": {
+    "recordist_mae": {
+     "value": -0.248,
+     "ci": [
+      -0.487,
+      -0.04
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.109,
+     "ci": [
+      -0.234,
+      -0.045
+     ]
+    }
+   }
+  }
+ },
+ "without Poveda": {
+  "T0|own_g": {
+   "recordist_mae": {
+    "value": 3.258,
+    "ci": [
+     2.646,
+     3.96
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.598,
+    "ci": [
+     3.04,
+     4.118
+    ]
+   }
+  },
+  "T0|own_r": {
+   "recordist_mae": {
+    "value": 3.269,
+    "ci": [
+     2.667,
+     3.966
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.592,
+    "ci": [
+     3.037,
+     4.116
+    ]
+   }
+  },
+  "T0|NZ4": {
+   "recordist_mae": {
+    "value": 3.281,
+    "ci": [
+     2.701,
+     3.944
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.492,
+    "ci": [
+     2.889,
+     4.107
+    ]
+   }
+  },
+  "T0|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.229,
+    "ci": [
+     2.655,
+     3.891
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.464,
+    "ci": [
+     2.839,
+     4.099
+    ]
+   }
+  },
+  "T0|true": {
+   "recordist_mae": {
+    "value": 3.47,
+    "ci": [
+     2.917,
+     4.118
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.515,
+    "ci": [
+     3.065,
+     4.016
+    ]
+   }
+  },
+  "v3|own_g": {
+   "recordist_mae": {
+    "value": 3.051,
+    "ci": [
+     2.478,
+     3.698
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.224,
+    "ci": [
+     2.861,
+     3.651
+    ]
+   }
+  },
+  "v3|own_r": {
+   "recordist_mae": {
+    "value": 3.087,
+    "ci": [
+     2.506,
+     3.752
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.234,
+    "ci": [
+     2.874,
+     3.662
+    ]
+   }
+  },
+  "v3|NZ4": {
+   "recordist_mae": {
+    "value": 3.031,
+    "ci": [
+     2.495,
+     3.656
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.293,
+    "ci": [
+     2.811,
+     3.81
+    ]
+   }
+  },
+  "v3|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.01,
+    "ci": [
+     2.471,
+     3.633
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.295,
+    "ci": [
+     2.78,
+     3.851
+    ]
+   }
+  },
+  "v3|true": {
+   "recordist_mae": {
+    "value": 3.178,
+    "ci": [
+     2.683,
+     3.756
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.201,
+    "ci": [
+     2.846,
+     3.697
+    ]
+   }
+  },
+  "TB|own_g": {
+   "recordist_mae": {
+    "value": 3.701,
+    "ci": [
+     3.073,
+     4.405
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.72,
+    "ci": [
+     3.177,
+     4.272
+    ]
+   }
+  },
+  "TB|own_r": {
+   "recordist_mae": {
+    "value": 3.713,
+    "ci": [
+     3.076,
+     4.412
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.717,
+    "ci": [
+     3.181,
+     4.267
+    ]
+   }
+  },
+  "TB|NZ4": {
+   "recordist_mae": {
+    "value": 3.307,
+    "ci": [
+     2.747,
+     3.947
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.464,
+    "ci": [
+     2.881,
+     4.049
+    ]
+   }
+  },
+  "TB|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.29,
+    "ci": [
+     2.746,
+     3.922
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.458,
+    "ci": [
+     2.846,
+     4.065
+    ]
+   }
+  },
+  "TB|true": {
+   "recordist_mae": {
+    "value": 3.323,
+    "ci": [
+     2.755,
+     3.981
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.436,
+    "ci": [
+     2.961,
+     3.874
+    ]
+   }
+  },
+  "TW|own_g": {
+   "recordist_mae": {
+    "value": 3.006,
+    "ci": [
+     2.454,
+     3.621
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.615,
+    "ci": [
+     2.933,
+     4.212
+    ]
+   }
+  },
+  "TW|own_r": {
+   "recordist_mae": {
+    "value": 3.025,
+    "ci": [
+     2.471,
+     3.641
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.611,
+    "ci": [
+     2.921,
+     4.222
+    ]
+   }
+  },
+  "TW|NZ4": {
+   "recordist_mae": {
+    "value": 2.976,
+    "ci": [
+     2.425,
+     3.577
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.388,
+    "ci": [
+     2.784,
+     4.058
+    ]
+   }
+  },
+  "TW|NZ4_rp": {
+   "recordist_mae": {
+    "value": 2.906,
+    "ci": [
+     2.381,
+     3.499
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.357,
+    "ci": [
+     2.74,
+     4.024
+    ]
+   }
+  },
+  "TW|true": {
+   "recordist_mae": {
+    "value": 3.115,
+    "ci": [
+     2.564,
+     3.709
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.365,
+    "ci": [
+     2.87,
+     4.018
+    ]
+   }
+  },
+  "TW0|own_g": {
+   "recordist_mae": {
+    "value": 3.361,
+    "ci": [
+     2.763,
+     4.045
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.894,
+    "ci": [
+     3.067,
+     4.613
+    ]
+   }
+  },
+  "TW0|own_r": {
+   "recordist_mae": {
+    "value": 3.375,
+    "ci": [
+     2.773,
+     4.041
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.907,
+    "ci": [
+     3.077,
+     4.625
+    ]
+   }
+  },
+  "TW0|NZ4": {
+   "recordist_mae": {
+    "value": 3.122,
+    "ci": [
+     2.634,
+     3.654
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.593,
+    "ci": [
+     2.897,
+     4.262
+    ]
+   }
+  },
+  "TW0|NZ4_rp": {
+   "recordist_mae": {
+    "value": 3.083,
+    "ci": [
+     2.593,
+     3.625
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.572,
+    "ci": [
+     2.857,
+     4.26
+    ]
+   }
+  },
+  "TW0|true": {
+   "recordist_mae": {
+    "value": 3.183,
+    "ci": [
+     2.701,
+     3.728
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.642,
+    "ci": [
+     2.96,
+     4.26
+    ]
+   }
+  },
+  "T0|TB_r": {
+   "recordist_mae": {
+    "value": 3.492,
+    "ci": [
+     2.854,
+     4.241
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.621,
+    "ci": [
+     2.995,
+     4.268
+    ]
+   }
+  },
+  "TB|T0_r": {
+   "recordist_mae": {
+    "value": 3.462,
+    "ci": [
+     2.853,
+     4.151
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.578,
+    "ci": [
+     3.045,
+     4.09
+    ]
+   }
+  },
+  "v3|TW0_r": {
+   "recordist_mae": {
+    "value": 3.132,
+    "ci": [
+     2.541,
+     3.804
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.48,
+    "ci": [
+     2.92,
+     4.044
+    ]
+   }
+  },
+  "TW0|v3_r": {
+   "recordist_mae": {
+    "value": 3.331,
+    "ci": [
+     2.803,
+     3.922
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.627,
+    "ci": [
+     3.052,
+     4.152
+    ]
+   }
+  },
+  "T0|TW_r": {
+   "recordist_mae": {
+    "value": 3.243,
+    "ci": [
+     2.655,
+     3.919
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.622,
+    "ci": [
+     2.993,
+     4.209
+    ]
+   }
+  },
+  "TW|T0_r": {
+   "recordist_mae": {
+    "value": 2.98,
+    "ci": [
+     2.434,
+     3.558
+    ]
+   },
+   "pooled_mae": {
+    "value": 3.464,
+    "ci": [
+     2.868,
+     3.999
+    ]
+   }
+  },
+  "meanD|own_g": {
+   "recordist_mae": {
+    "value": 0.03,
+    "ci": [
+     -0.273,
+     0.344
+    ]
+   }
+  },
+  "meanD|own_r": {
+   "recordist_mae": {
+    "value": 0.022,
+    "ci": [
+     -0.281,
+     0.343
+    ]
+   }
+  },
+  "meanD|NZ4": {
+   "recordist_mae": {
+    "value": -0.107,
+    "ci": [
+     -0.385,
+     0.164
+    ]
+   }
+  },
+  "meanD|NZ4_rp": {
+   "recordist_mae": {
+    "value": -0.125,
+    "ci": [
+     -0.387,
+     0.139
+    ]
+   }
+  },
+  "meanD|true": {
+   "recordist_mae": {
+    "value": -0.175,
+    "ci": [
+     -0.451,
+     0.081
+    ]
+   }
+  },
+  "delta": {
+   "T0|NZ4 - T0|own_g": {
+    "recordist_mae": {
+     "value": 0.024,
+     "ci": [
+      -0.227,
+      0.269
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.107,
+     "ci": [
+      -0.237,
+      0.066
+     ]
+    }
+   },
+   "T0|NZ4 - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.012,
+     "ci": [
+      -0.238,
+      0.257
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.101,
+     "ci": [
+      -0.227,
+      0.067
+     ]
+    }
+   },
+   "T0|true - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.2,
+     "ci": [
+      -0.198,
+      0.608
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.078,
+     "ci": [
+      -0.344,
+      0.159
+     ]
+    }
+   },
+   "T0|own_r - T0|own_g": {
+    "recordist_mae": {
+     "value": 0.012,
+     "ci": [
+      -0.007,
+      0.035
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.006,
+     "ci": [
+      -0.018,
+      0.013
+     ]
+    }
+   },
+   "v3|NZ4 - v3|own_g": {
+    "recordist_mae": {
+     "value": -0.02,
+     "ci": [
+      -0.285,
+      0.3
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.068,
+     "ci": [
+      -0.149,
+      0.377
+     ]
+    }
+   },
+   "v3|NZ4 - v3|own_r": {
+    "recordist_mae": {
+     "value": -0.056,
+     "ci": [
+      -0.332,
+      0.274
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.059,
+     "ci": [
+      -0.16,
+      0.363
+     ]
+    }
+   },
+   "v3|true - v3|own_r": {
+    "recordist_mae": {
+     "value": 0.092,
+     "ci": [
+      -0.291,
+      0.493
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.032,
+     "ci": [
+      -0.219,
+      0.155
+     ]
+    }
+   },
+   "v3|own_r - v3|own_g": {
+    "recordist_mae": {
+     "value": 0.036,
+     "ci": [
+      0.005,
+      0.076
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.01,
+     "ci": [
+      0.002,
+      0.023
+     ]
+    }
+   },
+   "TB|NZ4 - TB|own_g": {
+    "recordist_mae": {
+     "value": -0.393,
+     "ci": [
+      -0.673,
+      -0.141
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.256,
+     "ci": [
+      -0.379,
+      -0.148
+     ]
+    }
+   },
+   "TB|NZ4 - TB|own_r": {
+    "recordist_mae": {
+     "value": -0.406,
+     "ci": [
+      -0.679,
+      -0.159
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.253,
+     "ci": [
+      -0.377,
+      -0.15
+     ]
+    }
+   },
+   "TB|true - TB|own_r": {
+    "recordist_mae": {
+     "value": -0.39,
+     "ci": [
+      -0.754,
+      -0.059
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.281,
+     "ci": [
+      -0.581,
+      -0.071
+     ]
+    }
+   },
+   "TB|own_r - TB|own_g": {
+    "recordist_mae": {
+     "value": 0.013,
+     "ci": [
+      -0.019,
+      0.053
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.003,
+     "ci": [
+      -0.016,
+      0.013
+     ]
+    }
+   },
+   "TW|NZ4 - TW|own_g": {
+    "recordist_mae": {
+     "value": -0.03,
+     "ci": [
+      -0.246,
+      0.174
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.227,
+     "ci": [
+      -0.384,
+      -0.025
+     ]
+    }
+   },
+   "TW|NZ4 - TW|own_r": {
+    "recordist_mae": {
+     "value": -0.049,
+     "ci": [
+      -0.264,
+      0.157
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.222,
+     "ci": [
+      -0.376,
+      -0.029
+     ]
+    }
+   },
+   "TW|true - TW|own_r": {
+    "recordist_mae": {
+     "value": 0.09,
+     "ci": [
+      -0.201,
+      0.371
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.246,
+     "ci": [
+      -0.634,
+      0.129
+     ]
+    }
+   },
+   "TW|own_r - TW|own_g": {
+    "recordist_mae": {
+     "value": 0.018,
+     "ci": [
+      -0.006,
+      0.048
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.005,
+     "ci": [
+      -0.018,
+      0.013
+     ]
+    }
+   },
+   "TW0|NZ4 - TW0|own_g": {
+    "recordist_mae": {
+     "value": -0.239,
+     "ci": [
+      -0.584,
+      0.062
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.3,
+     "ci": [
+      -0.436,
+      -0.104
+     ]
+    }
+   },
+   "TW0|NZ4 - TW0|own_r": {
+    "recordist_mae": {
+     "value": -0.253,
+     "ci": [
+      -0.601,
+      0.053
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.314,
+     "ci": [
+      -0.451,
+      -0.111
+     ]
+    }
+   },
+   "TW0|true - TW0|own_r": {
+    "recordist_mae": {
+     "value": -0.192,
+     "ci": [
+      -0.698,
+      0.248
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.265,
+     "ci": [
+      -0.702,
+      0.07
+     ]
+    }
+   },
+   "TW0|own_r - TW0|own_g": {
+    "recordist_mae": {
+     "value": 0.014,
+     "ci": [
+      -0.008,
+      0.04
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.014,
+     "ci": [
+      0.002,
+      0.023
+     ]
+    }
+   },
+   "TB|own_g - T0|own_g": {
+    "recordist_mae": {
+     "value": 0.443,
+     "ci": [
+      0.123,
+      0.787
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.121,
+     "ci": [
+      -0.078,
+      0.338
+     ]
+    }
+   },
+   "TW|own_g - T0|own_g": {
+    "recordist_mae": {
+     "value": -0.251,
+     "ci": [
+      -0.731,
+      0.21
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.017,
+     "ci": [
+      -0.225,
+      0.233
+     ]
+    }
+   },
+   "TW0|own_g - v3|own_g": {
+    "recordist_mae": {
+     "value": 0.31,
+     "ci": [
+      -0.133,
+      0.821
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.67,
+     "ci": [
+      0.077,
+      1.224
+     ]
+    }
+   },
+   "TB|own_r - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.444,
+     "ci": [
+      0.129,
+      0.775
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.125,
+     "ci": [
+      -0.071,
+      0.336
+     ]
+    }
+   },
+   "TW|own_r - T0|own_r": {
+    "recordist_mae": {
+     "value": -0.245,
+     "ci": [
+      -0.73,
+      0.222
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.018,
+     "ci": [
+      -0.228,
+      0.238
+     ]
+    }
+   },
+   "TW0|own_r - v3|own_r": {
+    "recordist_mae": {
+     "value": 0.289,
+     "ci": [
+      -0.156,
+      0.806
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.674,
+     "ci": [
+      0.069,
+      1.222
+     ]
+    }
+   },
+   "TB|NZ4 - T0|NZ4": {
+    "recordist_mae": {
+     "value": 0.026,
+     "ci": [
+      -0.271,
+      0.312
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.028,
+     "ci": [
+      -0.209,
+      0.108
+     ]
+    }
+   },
+   "TW|NZ4 - T0|NZ4": {
+    "recordist_mae": {
+     "value": -0.305,
+     "ci": [
+      -0.701,
+      0.073
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.103,
+     "ci": [
+      -0.34,
+      0.168
+     ]
+    }
+   },
+   "TW0|NZ4 - v3|NZ4": {
+    "recordist_mae": {
+     "value": 0.091,
+     "ci": [
+      -0.222,
+      0.413
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.301,
+     "ci": [
+      -0.037,
+      0.56
+     ]
+    }
+   },
+   "TB|NZ4_rp - T0|NZ4_rp": {
+    "recordist_mae": {
+     "value": 0.061,
+     "ci": [
+      -0.211,
+      0.333
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.006,
+     "ci": [
+      -0.173,
+      0.12
+     ]
+    }
+   },
+   "TW|NZ4_rp - T0|NZ4_rp": {
+    "recordist_mae": {
+     "value": -0.323,
+     "ci": [
+      -0.701,
+      0.049
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.107,
+     "ci": [
+      -0.33,
+      0.147
+     ]
+    }
+   },
+   "TW0|NZ4_rp - v3|NZ4_rp": {
+    "recordist_mae": {
+     "value": 0.073,
+     "ci": [
+      -0.231,
+      0.376
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.277,
+     "ci": [
+      -0.053,
+      0.513
+     ]
+    }
+   },
+   "TB|true - T0|true": {
+    "recordist_mae": {
+     "value": -0.146,
+     "ci": [
+      -0.491,
+      0.2
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.079,
+     "ci": [
+      -0.279,
+      0.082
+     ]
+    }
+   },
+   "TW|true - T0|true": {
+    "recordist_mae": {
+     "value": -0.355,
+     "ci": [
+      -0.742,
+      0.025
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.15,
+     "ci": [
+      -0.393,
+      0.161
+     ]
+    }
+   },
+   "TW0|true - v3|true": {
+    "recordist_mae": {
+     "value": 0.005,
+     "ci": [
+      -0.326,
+      0.35
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.44,
+     "ci": [
+      -0.069,
+      0.775
+     ]
+    }
+   },
+   "T0|TB_r - T0|own_r": {
+    "recordist_mae": {
+     "value": 0.223,
+     "ci": [
+      0.032,
+      0.458
+     ]
+    },
+    "pooled_mae": {
+     "value": 0.029,
+     "ci": [
+      -0.113,
+      0.213
+     ]
+    }
+   },
+   "TB|T0_r - TB|own_r": {
+    "recordist_mae": {
+     "value": -0.251,
+     "ci": [
+      -0.512,
+      -0.041
+     ]
+    },
+    "pooled_mae": {
+     "value": -0.139,
+     "ci": [
+      -0.276,
+      -0.012
+     ]
+    }
+   }
+  }
+ },
+ "band_parts": {
+  "TB-T0|own_r": {
+   "inside": 0.08888065408951691,
+   "outside": 0.34863079891691295
+  },
+  "TB-T0|NZ4": {
+   "inside": -0.039106643027467865,
+   "outside": 0.0650356588444925
+  },
+  "TB-T0|true": {
+   "inside": -0.1266603416264458,
+   "outside": -0.01771908048362497
+  },
+  "TW-T0|own_r": {
+   "inside": 0.08839014216070167,
+   "outside": -0.3305055126818057
+  },
+  "TW-T0|NZ4": {
+   "inside": -0.060789525037613576,
+   "outside": -0.23990097693399476
+  },
+  "TW-T0|true": {
+   "inside": -0.043330105731427274,
+   "outside": -0.3021536314867758
+  },
+  "TW0-v3|own_r": {
+   "inside": 0.0570424089347581,
+   "outside": 0.22796408234723098
+  },
+  "TW0-v3|NZ4": {
+   "inside": 0.030500320716050765,
+   "outside": 0.05826922861849256
+  },
+  "TW0-v3|true": {
+   "inside": 0.015212070774992995,
+   "outside": -0.010715353486369913
+  }
+ },
+ "recordist_weighted_slope_on_truth": {
+  "T0|own_g": 0.4150998485649547,
+  "T0|own_r": 0.41232902641918706,
+  "T0|NZ4": 0.439882332896274,
+  "T0|NZ4_rp": 0.40754534955085253,
+  "T0|true": 0.5391907894778382,
+  "v3|own_g": 0.42520175460471243,
+  "v3|own_r": 0.41223997525336215,
+  "v3|NZ4": 0.48498484433376426,
+  "v3|NZ4_rp": 0.4510834752749424,
+  "v3|true": 0.6004810955933787,
+  "TB|own_g": 0.28359050733760754,
+  "TB|own_r": 0.2847407476746025,
+  "TB|NZ4": 0.3972010188692723,
+  "TB|NZ4_rp": 0.3653864027029617,
+  "TB|true": 0.5000218299733598,
+  "TW|own_g": 0.4812824074881302,
+  "TW|own_r": 0.4812167152811148,
+  "TW|NZ4": 0.5076566030572541,
+  "TW|NZ4_rp": 0.47994408690352935,
+  "TW|true": 0.6129961495144375,
+  "TW0|own_g": 0.3531614804332907,
+  "TW0|own_r": 0.3502198768874962,
+  "TW0|NZ4": 0.460169405626032,
+  "TW0|NZ4_rp": 0.43316746982397375,
+  "TW0|true": 0.5606472275708518,
+  "T0|TB_r": 0.34517229066268884,
+  "TB|T0_r": 0.3295883693728662,
+  "v3|TW0_r": 0.384249665421293,
+  "TW0|v3_r": 0.3742044522751604,
+  "T0|TW_r": 0.42985850240939916,
+  "TW|T0_r": 0.4392620076721072
+ }
+}

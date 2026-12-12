@@ -40,6 +40,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R17](#r17-a-cricket-readings-head-for-temperature-judged-on-cricket-val-with-an-all-class-guard-10-dec) | A cricket readings head for temperature, judged on cricket val with an all-class guard |
 | [R18](#r18-noise-mixing-reopened-on-fold-1-val-after-its-seed-0-stop-post-hoc-10-dec) | Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc |
 | [R19](#r19-noise-mixing-one-deciding-seed-judged-alone-11-dec) | Noise mixing, one deciding seed judged alone |
+| [R20](#r20-weather-station-labels-read-through-nz4s-posterior-on-fresh-seeds-12-dec) | Weather-station labels read through NZ4's posterior, on fresh seeds |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -584,6 +585,28 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
   third bullet the average of xd_NZ0 to xd_NZ3 (NZ4) replaces xd_N1: val species-balanced 72.6 against 63.6 (+9.0,
   +3.8 to +10.9), dev 89.3 against 86.1 (+3.2, -0.0 to +6.7). Against the four plain networks averaged, noise gives
   +3.6 (-0.1 to +7.2); averaging gives the rest.
+
+### R20. Weather-station labels read through NZ4's posterior, on fresh seeds (12 Dec)
+
+- **Read before:** R15's two arms lose through their own species posterior. Through NZ4's posterior (the reader of
+  experiments/temp_posterior/analyse.py), xd_TW minus tm_T0 is -0.301 degC (range -0.687 to +0.080) and xd_TW0 minus
+  v3_s0 is +0.089 (-0.220 to +0.403); the mean is -0.106 (-0.383 to +0.154), against +0.029 through their own. The
+  museum arm of D39 moves from +0.436 to +0.026 (-0.251 to +0.306) the same way, so it shows no gain to test. These
+  reads follow the results they re-score: a reason to test, not evidence (experiments/weather_labels/swap_NZ4.json).
+- **Chosen:** a new experiment on fresh seeds, every temperature through NZ4's posterior. xd_TC2 is T0's launch line
+  at seed 2; xd_TW2 is the same line plus R15's two station caches. A seed-3 pair (xd_TC3, xd_TW3) runs only if seed 2
+  passes the stop.
+- **Read:** fold-1 val, recordist-balanced MAE, d = station arm minus its control, both through NZ4's posterior,
+  paired recordist bootstrap of 2,000 draws.
+- **Stop after seed 2:** if d is 0 or above, nothing further runs and station labels close.
+- **Adopt after seed 3:** mean d of the two fresh pairs -0.10 degC or lower with a range excluding zero; both pairs
+  negative; the same sign without Poveda. R15's pairs stay out of the mean. The average of xd_TW2 and xd_TW3 through
+  NZ4 then replaces v3_s0 only if its val error is not above v3_s0's 3.059.
+- **Given up:** power. Two pairs find a true -0.2 degC about one time in three, since the seed gap alone is 0.21
+  degC (E3). With no effect the path adopts under 3% of the time.
+- **Why:** station labels are the only added temperature labels from new recordists that D41 allows, and 26 train
+  recordists type all the others. No other run is ready for the GPU.
+- **Reopen if:** typed labels from new recordists arrive, or a reader trained on NZ4's posterior exists (N2).
 
 ### D1. Raw audio stays off disk (standing)
 

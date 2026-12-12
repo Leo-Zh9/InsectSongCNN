@@ -10,6 +10,10 @@ ranges.
 
 ## 12 Dec
 
+- **Why the added temperature labels lost: the arms' own naming.** Through NZ4's posterior the museum arm's loss
+  falls from +0.436 degC to +0.026 (range -0.251 to +0.306), and the station arms' mean moves from +0.029 to -0.106
+  (-0.383 to +0.154). Station labels get a fresh test under R20; the museum arm shows no gain to test.
+  `experiments/weather_labels/swap_NZ4.json`.
 - **Cricket readings head: rejected.** xd_CK0 against v3_s0: cricket d +0.443 degC (range +0.013 to +0.908), all
   val +0.484; the cricket mean over both seeds is +0.206 (-0.117 to +0.518). v3_s0 stays. R17;
   `experiments/cricket_head/scores_CK_pairs.json`.
