@@ -28,7 +28,7 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists | N4, R15 |
 | `scope/` | Which group of species can both networks be good on? | All 203 stay; crickets are the headline group | N5 |
 | `noise_mix/` | Does mixing background noise into training help naming? | Seed 0: dev +0.9 (gate +1.0), val species-balanced +8.3; seed 1 decides | D9, R14, R18 |
-| `temp_init/` | Does starting the temperature network from the expanded naming backbone help temperature? | Seed 1: d -0.14 °C (range -0.51 to +0.20); seed 0 decides | R16, E5 |
+| `temp_init/` | Does starting the temperature network from the expanded naming backbone help temperature? | No: seed 1 -0.14 °C, seed 0 +0.39; two-pair mean +0.13 (range -0.10 to +0.35), rejected | R16, E5 |
 | `cricket_head/` | Does a cricket readings head lower temperature error on cricket val? | Seed 1: cricket d -0.03 °C (range -0.34 to +0.28); seed 0 decides | R17, N5 |
 
 ## Settled research questions

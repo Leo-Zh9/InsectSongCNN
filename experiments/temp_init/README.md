@@ -1,13 +1,13 @@
-# Temperature from the expanded naming backbone, seed 1 (xd_TI1)
+# Temperature from the expanded naming backbone (xd_TI1, xd_TI0)
 
 **Question.** Does the temperature network predict air temperature better when its stages 2 and 3 start from the
 expanded naming network's stage-1 weights (1,480 recordists) in place of its own stage 1 (26 recordists)?
 
-**Answer at seed 1.** xd_TI1 scores 3.121 °C recordist-balanced against tm_T0's 3.264 on fold-1 val: d -0.144
-(-0.512 to +0.200), -0.146 without Poveda. The range includes zero, so the result stays description (E3). d lies
-below zero, so R16's stop does not fire. **Verdict: CONTINUE** to seed 0 (xd_TI0 against v3_s0).
+**Answer.** No. Seed 1 gains -0.144 °C recordist-balanced (range -0.512 to +0.200) and seed 0 loses +0.393 (+0.073
+to +0.737), a range wholly on the worse side. The two-pair mean d is +0.125 (-0.097 to +0.352), +0.126 without
+Poveda. **Verdict: REJECT.** v3_s0 stays the temperature model.
 
-## Arm (notes/DECISIONS.md R16)
+## Seed 1 arm (notes/DECISIONS.md R16)
 
 - xd_TI1: T0's launch line at seed 1 with `--init-from data/.cache/flagship/xd_N1b/passes/p03.pt --passes 0,4,10`.
   Stages 2 and 3 take xd_N1b's stage-1 end as their parameters, never its `fam`, `A0` or `log_prior` buffers.
@@ -16,7 +16,7 @@ below zero, so R16's stop does not fire. **Verdict: CONTINUE** to seed 0 (xd_TI0
   differs. R16 names three confounds it does not separate: EMA start weights, fresh AdamW moments and p03's
   recomputed BatchNorm statistics.
 
-## Read
+## Seed 1 read
 
 The method copies R15's seed-1 read (`experiments/weather_labels/README.md`, `scores_TW.json`), so the numbers compare
 directly:
@@ -30,7 +30,7 @@ directly:
 - the residual regression: each run's prediction on a place model fitted to fold-1 train typed labels (month,
   latitude, local hour) and on its residual.
 
-## Result (`scores_TI1.json`)
+## Seed 1 result (`scores_TI1.json`)
 
 | Population | Recordings, recordists | T0 recordist-balanced | TI1 recordist-balanced | d recordist-balanced | d pooled |
 |---|---|---|---|---|---|
@@ -61,6 +61,56 @@ not fire, so xd_TI0 runs: seed 0 from xd_N1's p03.pt against v3_s0. Adoption nee
 pairs: mean d -0.10 or lower, range excluding zero, both pairs negative, the same sign without Poveda. R15's seed-1
 d (-0.249) met the same stop and reversed at seed 0 (+0.306), a reminder of E3's seed gap of about 0.21 °C.
 
+## Seed 0 (`scores_TI0.json`)
+
+xd_TI0: v3_s0's line at seed 0 with `--init-from data/.cache/flagship/xd_N1/passes/p03.pt --passes 0,4,10`, against
+v3_s0. v3_s0's run.json predates most later settings keys; of the keys both carry, `passes` alone differs, and
+xd_TI0 adds `init_from`. The read repeats the seed-1 method; the v3_s0 predictions come from R15's seed-0 read and
+equal v3_s0's saved val file, and xd_TI0's match its p13 val file within 3e-5 °C.
+
+| Population | Recordings, recordists | v3_s0 recordist-balanced | TI0 recordist-balanced | d recordist-balanced | d pooled |
+|---|---|---|---|---|---|
+| all val | 794, 59 | 3.059 | 3.452 | +0.393 (+0.073 to +0.737) | +0.134 (+0.017 to +0.462) |
+| without Poveda | 351, 58 | 3.051 | 3.450 | +0.399 (+0.080 to +0.763) | +0.240 (-0.012 to +0.541) |
+| cricket val | 325, 28 | 2.707 | 3.160 | +0.454 (-0.027 to +0.983) | +0.094 (-0.140 to +0.801) |
+| non-cricket val | 469, 43 | 3.396 | 3.634 | +0.238 (-0.150 to +0.709) | +0.162 (-0.072 to +0.253) |
+
+- **True species:** v3_s0 3.179, TI0 3.337, d +0.158 (-0.133 to +0.472).
+- **Within-species slope:** v3_s0 0.225, TI0 0.239, d +0.014 (-0.051 to +0.067).
+- **Residual regression** (342 recordings, 55 recordists, the same place model): slope on the residual v3_s0 0.235,
+  TI0 0.260, d +0.024 (-0.040 to +0.084), +0.025 (-0.040 to +0.083) without Poveda; slope on the place model d
+  -0.059 (-0.121 to +0.092).
+
+## Adoption read: both seed pairs (`scores_TI_pairs.json`)
+
+One set of 2,000 recordist draws scores all four runs and the two-seed average, so both pairs and their mean share
+one pairing. The seed-1 pair reproduces `scores_TI1.json`.
+
+| Measure | Seed 1: TI1 minus T0 | Seed 0: TI0 minus v3_s0 | Mean d (E5) |
+|---|---|---|---|
+| recordist-balanced, all val | -0.144 (-0.512 to +0.200) | +0.393 (+0.073 to +0.737) | +0.125 (-0.097 to +0.352) |
+| recordist-balanced, without Poveda | -0.146 (-0.509 to +0.205) | +0.399 (+0.080 to +0.763) | +0.126 (-0.099 to +0.353) |
+| pooled | -0.102 (-0.399 to -0.007) | +0.134 (+0.017 to +0.462) | +0.016 (-0.096 to +0.077) |
+| recordist-balanced, true species | -0.244 (-0.573 to +0.069) | +0.158 (-0.133 to +0.472) | -0.043 (-0.312 to +0.213) |
+| within-species slope | +0.026 (-0.074 to +0.102) | +0.014 (-0.051 to +0.067) | +0.020 (-0.052 to +0.072) |
+| recordist-balanced, cricket val | -0.174 (-0.626 to +0.267) | +0.454 (-0.027 to +0.983) | +0.140 (-0.261 to +0.557) |
+| recordist-balanced, non-cricket val | -0.196 (-0.634 to +0.215) | +0.238 (-0.150 to +0.709) | +0.021 (-0.229 to +0.281) |
+| residual slope (342 recordings) | -0.004 (-0.054 to +0.079) | +0.024 (-0.040 to +0.084) | +0.010 (-0.026 to +0.058) |
+
+- **R14's third bullet** (R10's method: the plain mean of the two TI predictions per recording, against v3_s0). Val:
+  3.123 against 3.059 recordist-balanced, +0.064 (-0.207 to +0.329), higher in point value. Dev: no measure, because
+  the iNaturalist dev part carries no temperature label (D11: temperature has no second dev set).
+
+**Reading (R16, E5).** Every adoption condition fails. The mean d is +0.125, not -0.10 or lower; its range includes
+zero; the pairs take opposite signs (seed 1 -0.144, seed 0 +0.393); and the mean without Poveda is +0.126, on the
+worse side. The seed-0 range lies wholly above zero, E5's "wholly on the worse side" outcome. The two-seed average
+also scores above v3_s0 on val, so R14's replacement test fails as well. R16 rejects the arm, and v3_s0 stays the
+temperature model. As in R15, a seed-1 gain past -0.10 reverses at seed 0, in line with E3's seed gap of about
+0.21 °C.
+
 ## Files
 
-`scores_TI1.json`: counts and metrics for every population, measure and pair above, and the residual regression.
+- `scores_TI1.json`: seed 1, counts and metrics for every population, measure and pair, and the residual regression.
+- `scores_TI0.json`: seed 0, the same measures against v3_s0.
+- `scores_TI_pairs.json`: both pairs and their mean on one set of draws, the two-seed average against v3_s0, the
+  residual regression over both pairs, and the adoption conditions.

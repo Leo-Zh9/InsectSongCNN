@@ -10,6 +10,9 @@ ranges.
 
 ## 11 Dec
 
+- **Temperature from the naming network: rejected.** Seed 0 is worse than v3_s0 by +0.393 degC (range +0.073 to
+  +0.737); the two-seed mean is +0.125 with the seeds on opposite sides. v3_s0 stays at 3.06 degC. R16;
+  `experiments/temp_init/scores_TI_pairs.json`.
 - **Cricket readings head, seed 1: continues to seed 0.** xd_CK1 against tm_T0: cricket d -0.031 degC (range -0.340
   to +0.282), non-cricket +0.174, all val +0.086; the cricket slope rises from 0.339 to 0.389. Far from R17's adoption
   bar of -0.10. R17; `experiments/cricket_head/scores_CK1.json`.

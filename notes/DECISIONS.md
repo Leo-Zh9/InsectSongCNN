@@ -502,6 +502,9 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Reopen if:** the trainer saves a raw-weight stage-1 end, which would allow the exact control cheaply.
 - **Result** (experiments/temp_init/scores_TI1.json): seed 1 does not stop, so xd_TI0 runs. d -0.144 degC (range -0.512
   to +0.200), -0.146 without Poveda; pooled -0.102 (-0.399 to -0.007); true species -0.244; slope 0.216 against 0.190.
+- **Result, seed 0** (experiments/temp_init/scores_TI_pairs.json): NOT ADOPTED; v3_s0 stays the temperature network.
+  Seed 0 d +0.393 degC (range +0.073 to +0.737), worse; two-pair mean +0.125 (-0.097 to +0.352) with opposite signs
+  (seed 1 -0.144). The two-seed average reads 3.123 on val against v3_s0's 3.059.
 
 ### R17. A cricket readings head for temperature, judged on cricket val with an all-class guard (10 Dec)
 
