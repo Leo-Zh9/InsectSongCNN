@@ -8,6 +8,13 @@ Main measures (E2): species-balanced top-1 on fold-1 val for naming, recordist-b
 the held-out iNaturalist observers (422 recordings, 203 units; D11). Ranges are 95% paired recordist bootstrap
 ranges.
 
+## 12 Dec
+
+- **Noise mixing adopted; NZ4 is the naming network.** Seed 3 (xd_NZ3 against xd_N1d) gives +1.2 points
+  species-balanced (range -3.3 to +4.4) and +4.0 on dev; the mean of seeds 1 to 3 is +3.4 (+0.2 to +5.4). The average
+  of xd_NZ0 to xd_NZ3 scores 72.6 species-balanced, 78.8 top-1 and 92.6 top-5 on val, and 89.3 on dev, against
+  xd_N1's 63.6, 73.2, 87.9 and 86.1. R19; `experiments/noise_mix/scores_NZ_pairs.json`.
+
 ## 11 Dec
 
 - **Temperature from the naming network: rejected.** Seed 0 is worse than v3_s0 by +0.393 degC (range +0.073 to

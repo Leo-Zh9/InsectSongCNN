@@ -1,0 +1,977 @@
+{
+ "run": {
+  "name": "xd_NZ3",
+  "folder": "data/.cache/flagship/xd_NZ3",
+  "seed": 3,
+  "variant": "noise mixing (D9)",
+  "against": {
+   "name": "xd_N1d",
+   "folder": "data/.cache/flagship/xd_N1d",
+   "seed": 3
+  }
+ },
+ "rule": "notes/DECISIONS.md R19 (deciding seed), E5 (val pair), R14 (dev measure), D37 (dev exclude list)",
+ "dev": {
+  "measure": "recordist_top1 (unit-balanced top-1) under species_s0 prior, all files",
+  "names": {
+   "species_s0": "data/.cache/flagship/species_s0",
+   "n1d": "data/.cache/flagship/xd_N1d",
+   "nz3": "data/.cache/flagship/xd_NZ3"
+  },
+  "logits": {
+   "species_s0": "experiments/expand_data/dev_scores6.npz (reused)",
+   "n1d": "read by model/score_dev.py on CPU",
+   "nz3": "read by model/score_dev.py on CPU (same call as n1d)"
+  },
+  "dev_scores6_sha256": "883cb84e2445616a9a31b0785a44def66ac7ce46c3103f519b35c02e3b5cebf6",
+  "dev_cache": "data/.cache/expand/inat/v3",
+  "fingerprints": {
+   "inat_meta_sha": "2adfe63c9628085164d6c8f2acc42f7d251d6b99f5b944948dd6db22936279e0",
+   "inat_index_sha": "ac361ef3453b4f173761cf8d8a2df5eec492eedaea4dfa1951136a72cdfb4c8d",
+   "inat_records_sha": "3371e09461a4ab7b7670a6674a3873161442232a8af5239e348f8303aee11e9a"
+  },
+  "fingerprints_match_dev_scores6": true,
+  "excluded": {
+   "file": "experiments/expand_data/dev_exclude_ids.txt",
+   "sha256": "ad6aa501063d3dc7c6935e5d053c183ccdeab1f7f957e525fd8ee064ff834ff1",
+   "listed": 48,
+   "removed": 30
+  },
+  "n": {
+   "recordings": 422,
+   "units": 203,
+   "species": 52,
+   "all_recordings": 422,
+   "lossless_recordings": 141,
+   "lossy_recordings": 281,
+   "all_units": 203,
+   "lossless_units": 58,
+   "lossy_units": 159
+  },
+  "min_recordings": 5,
+  "min_observers": 3,
+  "boot": 2000,
+  "seed": 0,
+  "prior_of_species_s0": {
+   "all": {
+    "species_s0": {
+     "recordist_top1": {
+      "value": 0.541,
+      "ci": [
+       0.4804,
+       0.6004
+      ]
+     },
+     "species_top1": {
+      "value": 0.6319,
+      "ci": [
+       0.5731,
+       0.6813
+      ]
+     },
+     "top1": {
+      "value": 0.5782,
+      "ci": [
+       0.5314,
+       0.6242
+      ]
+     }
+    },
+    "n1d": {
+     "recordist_top1": {
+      "value": 0.8428,
+      "ci": [
+       0.7962,
+       0.8841
+      ]
+     },
+     "species_top1": {
+      "value": 0.8678,
+      "ci": [
+       0.8277,
+       0.9052
+      ]
+     },
+     "top1": {
+      "value": 0.8246,
+      "ci": [
+       0.7882,
+       0.8602
+      ]
+     }
+    },
+    "nz3": {
+     "recordist_top1": {
+      "value": 0.8827,
+      "ci": [
+       0.8447,
+       0.9215
+      ]
+     },
+     "species_top1": {
+      "value": 0.8799,
+      "ci": [
+       0.833,
+       0.9192
+      ]
+     },
+     "top1": {
+      "value": 0.8578,
+      "ci": [
+       0.8267,
+       0.8889
+      ]
+     }
+    },
+    "delta": {
+     "nz3 - n1d": {
+      "recordist_top1": {
+       "value": 0.0399,
+       "ci": [
+        0.0064,
+        0.076
+       ]
+      },
+      "species_top1": {
+       "value": 0.0121,
+       "ci": [
+        -0.014,
+        0.0393
+       ]
+      },
+      "top1": {
+       "value": 0.0332,
+       "ci": [
+        0.0112,
+        0.0576
+       ]
+      }
+     }
+    }
+   },
+   "lossless": {
+    "species_s0": {
+     "recordist_top1": {
+      "value": 0.6535,
+      "ci": [
+       0.5419,
+       0.7582
+      ]
+     },
+     "species_top1": {
+      "value": 0.658,
+      "ci": [
+       0.562,
+       0.7418
+      ]
+     },
+     "top1": {
+      "value": 0.6667,
+      "ci": [
+       0.5833,
+       0.75
+      ]
+     }
+    },
+    "n1d": {
+     "recordist_top1": {
+      "value": 0.8149,
+      "ci": [
+       0.7268,
+       0.8907
+      ]
+     },
+     "species_top1": {
+      "value": 0.7874,
+      "ci": [
+       0.7041,
+       0.8693
+      ]
+     },
+     "top1": {
+      "value": 0.773,
+      "ci": [
+       0.7117,
+       0.835
+      ]
+     }
+    },
+    "nz3": {
+     "recordist_top1": {
+      "value": 0.8151,
+      "ci": [
+       0.7328,
+       0.8924
+      ]
+     },
+     "species_top1": {
+      "value": 0.7979,
+      "ci": [
+       0.7109,
+       0.8818
+      ]
+     },
+     "top1": {
+      "value": 0.7801,
+      "ci": [
+       0.7211,
+       0.8427
+      ]
+     }
+    },
+    "delta": {
+     "nz3 - n1d": {
+      "recordist_top1": {
+       "value": 0.0002,
+       "ci": [
+        -0.069,
+        0.0714
+       ]
+      },
+      "species_top1": {
+       "value": 0.0105,
+       "ci": [
+        -0.0256,
+        0.0576
+       ]
+      },
+      "top1": {
+       "value": 0.0071,
+       "ci": [
+        -0.0331,
+        0.0417
+       ]
+      }
+     }
+    }
+   },
+   "lossy": {
+    "species_s0": {
+     "recordist_top1": {
+      "value": 0.5006,
+      "ci": [
+       0.431,
+       0.5704
+      ]
+     },
+     "species_top1": {
+      "value": 0.5697,
+      "ci": [
+       0.5099,
+       0.6392
+      ]
+     },
+     "top1": {
+      "value": 0.5338,
+      "ci": [
+       0.4757,
+       0.5902
+      ]
+     }
+    },
+    "n1d": {
+     "recordist_top1": {
+      "value": 0.8482,
+      "ci": [
+       0.796,
+       0.8944
+      ]
+     },
+     "species_top1": {
+      "value": 0.8796,
+      "ci": [
+       0.8359,
+       0.9175
+      ]
+     },
+     "top1": {
+      "value": 0.8505,
+      "ci": [
+       0.8107,
+       0.8877
+      ]
+     }
+    },
+    "nz3": {
+     "recordist_top1": {
+      "value": 0.9074,
+      "ci": [
+       0.867,
+       0.945
+      ]
+     },
+     "species_top1": {
+      "value": 0.9026,
+      "ci": [
+       0.8599,
+       0.9381
+      ]
+     },
+     "top1": {
+      "value": 0.8968,
+      "ci": [
+       0.8651,
+       0.9272
+      ]
+     }
+    },
+    "delta": {
+     "nz3 - n1d": {
+      "recordist_top1": {
+       "value": 0.0592,
+       "ci": [
+        0.0218,
+        0.1008
+       ]
+      },
+      "species_top1": {
+       "value": 0.023,
+       "ci": [
+        -0.0123,
+        0.0591
+       ]
+      },
+      "top1": {
+       "value": 0.0463,
+       "ci": [
+        0.0172,
+        0.0803
+       ]
+      }
+     }
+    }
+   },
+   "lossy_minus_lossless": {
+    "nz3 - n1d": {
+     "recordist_top1": {
+      "value": 0.059,
+      "ci": [
+       -0.0207,
+       0.1373
+      ]
+     },
+     "species_top1": {
+      "value": 0.0125,
+      "ci": [
+       -0.0439,
+       0.0641
+      ]
+     },
+     "top1": {
+      "value": 0.0392,
+      "ci": [
+       -0.0065,
+       0.0905
+      ]
+     }
+    }
+   }
+  },
+  "own_prior": {
+   "all": {
+    "species_s0": {
+     "recordist_top1": {
+      "value": 0.541,
+      "ci": [
+       0.4804,
+       0.6004
+      ]
+     },
+     "species_top1": {
+      "value": 0.6319,
+      "ci": [
+       0.5731,
+       0.6813
+      ]
+     },
+     "top1": {
+      "value": 0.5782,
+      "ci": [
+       0.5314,
+       0.6242
+      ]
+     }
+    },
+    "n1d": {
+     "recordist_top1": {
+      "value": 0.8512,
+      "ci": [
+       0.8059,
+       0.8929
+      ]
+     },
+     "species_top1": {
+      "value": 0.8752,
+      "ci": [
+       0.8344,
+       0.9112
+      ]
+     },
+     "top1": {
+      "value": 0.8341,
+      "ci": [
+       0.7986,
+       0.8679
+      ]
+     }
+    },
+    "nz3": {
+     "recordist_top1": {
+      "value": 0.8901,
+      "ci": [
+       0.8525,
+       0.9267
+      ]
+     },
+     "species_top1": {
+      "value": 0.8933,
+      "ci": [
+       0.8466,
+       0.9334
+      ]
+     },
+     "top1": {
+      "value": 0.872,
+      "ci": [
+       0.8399,
+       0.9043
+      ]
+     }
+    },
+    "delta": {
+     "nz3 - n1d": {
+      "recordist_top1": {
+       "value": 0.0388,
+       "ci": [
+        0.0065,
+        0.0733
+       ]
+      },
+      "species_top1": {
+       "value": 0.0181,
+       "ci": [
+        -0.0123,
+        0.0513
+       ]
+      },
+      "top1": {
+       "value": 0.0379,
+       "ci": [
+        0.0133,
+        0.0628
+       ]
+      }
+     }
+    }
+   },
+   "lossless": {
+    "species_s0": {
+     "recordist_top1": {
+      "value": 0.6535,
+      "ci": [
+       0.5419,
+       0.7582
+      ]
+     },
+     "species_top1": {
+      "value": 0.658,
+      "ci": [
+       0.562,
+       0.7418
+      ]
+     },
+     "top1": {
+      "value": 0.6667,
+      "ci": [
+       0.5833,
+       0.75
+      ]
+     }
+    },
+    "n1d": {
+     "recordist_top1": {
+      "value": 0.8178,
+      "ci": [
+       0.7304,
+       0.8934
+      ]
+     },
+     "species_top1": {
+      "value": 0.7984,
+      "ci": [
+       0.719,
+       0.8791
+      ]
+     },
+     "top1": {
+      "value": 0.7801,
+      "ci": [
+       0.717,
+       0.8417
+      ]
+     }
+    },
+    "nz3": {
+     "recordist_top1": {
+      "value": 0.8412,
+      "ci": [
+       0.7653,
+       0.9137
+      ]
+     },
+     "species_top1": {
+      "value": 0.8217,
+      "ci": [
+       0.7408,
+       0.9001
+      ]
+     },
+     "top1": {
+      "value": 0.8085,
+      "ci": [
+       0.7428,
+       0.8767
+      ]
+     }
+    },
+    "delta": {
+     "nz3 - n1d": {
+      "recordist_top1": {
+       "value": 0.0234,
+       "ci": [
+        -0.0542,
+        0.1048
+       ]
+      },
+      "species_top1": {
+       "value": 0.0233,
+       "ci": [
+        -0.0215,
+        0.0729
+       ]
+      },
+      "top1": {
+       "value": 0.0284,
+       "ci": [
+        -0.0242,
+        0.0721
+       ]
+      }
+     }
+    }
+   },
+   "lossy": {
+    "species_s0": {
+     "recordist_top1": {
+      "value": 0.5006,
+      "ci": [
+       0.431,
+       0.5704
+      ]
+     },
+     "species_top1": {
+      "value": 0.5697,
+      "ci": [
+       0.5099,
+       0.6392
+      ]
+     },
+     "top1": {
+      "value": 0.5338,
+      "ci": [
+       0.4757,
+       0.5902
+      ]
+     }
+    },
+    "n1d": {
+     "recordist_top1": {
+      "value": 0.8582,
+      "ci": [
+       0.8065,
+       0.9033
+      ]
+     },
+     "species_top1": {
+      "value": 0.8862,
+      "ci": [
+       0.845,
+       0.9225
+      ]
+     },
+     "top1": {
+      "value": 0.8612,
+      "ci": [
+       0.8229,
+       0.8964
+      ]
+     }
+    },
+    "nz3": {
+     "recordist_top1": {
+      "value": 0.9058,
+      "ci": [
+       0.8635,
+       0.9426
+      ]
+     },
+     "species_top1": {
+      "value": 0.9171,
+      "ci": [
+       0.8741,
+       0.9531
+      ]
+     },
+     "top1": {
+      "value": 0.9039,
+      "ci": [
+       0.871,
+       0.9324
+      ]
+     }
+    },
+    "delta": {
+     "nz3 - n1d": {
+      "recordist_top1": {
+       "value": 0.0476,
+       "ci": [
+        0.0129,
+        0.0859
+       ]
+      },
+      "species_top1": {
+       "value": 0.0309,
+       "ci": [
+        -0.006,
+        0.0759
+       ]
+      },
+      "top1": {
+       "value": 0.0427,
+       "ci": [
+        0.0171,
+        0.0725
+       ]
+      }
+     }
+    }
+   },
+   "lossy_minus_lossless": {
+    "nz3 - n1d": {
+     "recordist_top1": {
+      "value": 0.0242,
+      "ci": [
+       -0.0636,
+       0.1066
+      ]
+     },
+     "species_top1": {
+      "value": 0.0076,
+      "ci": [
+       -0.0535,
+       0.0701
+      ]
+     },
+     "top1": {
+      "value": 0.0143,
+      "ci": [
+       -0.0373,
+       0.0724
+      ]
+     }
+    }
+   }
+  }
+ },
+ "val": {
+  "population": "fold-1 val, final pass of each run (passes/p17_val.npz), experiments/ensembles/ensemble_pair.py method",
+  "members": {
+   "xd_N1d": {
+    "input": "xd_N1d/passes/p17_val.npz (final pass of 18)",
+    "seed": 3,
+    "train_recordings": 17576
+   },
+   "xd_NZ3": {
+    "input": "xd_NZ3/passes/p17_val.npz (final pass of 18)",
+    "seed": 3,
+    "train_recordings": 17576
+   }
+  },
+  "gate": {
+   "passed": true,
+   "values": {
+    "xd_N1d": {
+     "passes": [
+      18,
+      18
+     ],
+     "raw_top1": 0.724181,
+     "history_top1": 0.7241813602015114
+    },
+    "xd_NZ3": {
+     "passes": [
+      18,
+      18
+     ],
+     "raw_top1": 0.745592,
+     "history_top1": 0.7455919395465995
+    }
+   }
+  },
+  "seed_check": {
+   "matched": true,
+   "pairs": [
+    {
+     "a": "xd_N1d",
+     "b": "xd_NZ3",
+     "seed_a": 3,
+     "seed_b": 3
+    }
+   ]
+  },
+  "boot": 2000,
+  "bootstrap_seed": 0,
+  "seed": 3,
+  "subsets": {
+   "all": {
+    "n_recordings": 794,
+    "n_recordists": 59,
+    "naming": {
+     "xd_N1d": {
+      "top1": {
+       "value": 0.743,
+       "ci": [
+        0.685,
+        0.838
+       ]
+      },
+      "species_top1": {
+       "value": 0.669,
+       "ci": [
+        0.613,
+        0.772
+       ]
+      },
+      "recordist_top1": {
+       "value": 0.798,
+       "ci": [
+        0.712,
+        0.88
+       ]
+      },
+      "top5": {
+       "value": 0.885,
+       "ci": [
+        0.799,
+        0.921
+       ]
+      }
+     },
+     "xd_NZ3": {
+      "top1": {
+       "value": 0.746,
+       "ci": [
+        0.687,
+        0.827
+       ]
+      },
+      "species_top1": {
+       "value": 0.681,
+       "ci": [
+        0.625,
+        0.767
+       ]
+      },
+      "recordist_top1": {
+       "value": 0.824,
+       "ci": [
+        0.745,
+        0.896
+       ]
+      },
+      "top5": {
+       "value": 0.909,
+       "ci": [
+        0.848,
+        0.933
+       ]
+      }
+     },
+     "delta": {
+      "xd_NZ3 - xd_N1d": {
+       "top1": {
+        "value": 0.003,
+        "ci": [
+         -0.03,
+         0.02
+        ]
+       },
+       "species_top1": {
+        "value": 0.012,
+        "ci": [
+         -0.033,
+         0.044
+        ]
+       },
+       "recordist_top1": {
+        "value": 0.026,
+        "ci": [
+         -0.036,
+         0.089
+        ]
+       },
+       "top5": {
+        "value": 0.024,
+        "ci": [
+         -0.009,
+         0.061
+        ]
+       }
+      }
+     }
+    }
+   },
+   "without Poveda": {
+    "n_recordings": 351,
+    "n_recordists": 58,
+    "naming": {
+     "xd_N1d": {
+      "top1": {
+       "value": 0.758,
+       "ci": [
+        0.667,
+        0.856
+       ]
+      },
+      "species_top1": {
+       "value": 0.663,
+       "ci": [
+        0.604,
+        0.789
+       ]
+      },
+      "recordist_top1": {
+       "value": 0.799,
+       "ci": [
+        0.703,
+        0.883
+       ]
+      },
+      "top5": {
+       "value": 0.858,
+       "ci": [
+        0.786,
+        0.933
+       ]
+      }
+     },
+     "xd_NZ3": {
+      "top1": {
+       "value": 0.749,
+       "ci": [
+        0.669,
+        0.847
+       ]
+      },
+      "species_top1": {
+       "value": 0.664,
+       "ci": [
+        0.612,
+        0.781
+       ]
+      },
+      "recordist_top1": {
+       "value": 0.825,
+       "ci": [
+        0.743,
+        0.9
+       ]
+      },
+      "top5": {
+       "value": 0.883,
+       "ci": [
+        0.837,
+        0.936
+       ]
+      }
+     },
+     "delta": {
+      "xd_NZ3 - xd_N1d": {
+       "top1": {
+        "value": -0.009,
+        "ci": [
+         -0.037,
+         0.026
+        ]
+       },
+       "species_top1": {
+        "value": 0.001,
+        "ci": [
+         -0.044,
+         0.042
+        ]
+       },
+       "recordist_top1": {
+        "value": 0.027,
+        "ci": [
+         -0.038,
+         0.1
+        ]
+       },
+       "top5": {
+        "value": 0.026,
+        "ci": [
+         -0.014,
+         0.069
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "gate": {
+  "val_species_top1_d": {
+   "value": 0.012,
+   "ci": [
+    -0.033,
+    0.044
+   ]
+  },
+  "val_species_top1_d_without_Poveda": {
+   "value": 0.001,
+   "ci": [
+    -0.044,
+    0.042
+   ]
+  },
+  "val_species_top1_d_unrounded": {
+   "all": 0.01178360558958158,
+   "without Poveda": 0.001098974125290031
+  },
+  "val_species_needed": "above zero, same sign without Poveda (R19, seed 3)",
+  "val_pooled_top1_d": {
+   "value": 0.003,
+   "ci": [
+    -0.03,
+    0.02
+   ]
+  },
+  "val_recordist_top1_d": {
+   "value": 0.026,
+   "ci": [
+    -0.036,
+    0.089
+   ]
+  },
+  "dev_d": {
+   "value": 0.0399,
+   "ci": [
+    0.0064,
+    0.076
+   ]
+  },
+  "r19_seed_3_condition": true
+ }
+}

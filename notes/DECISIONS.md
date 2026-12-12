@@ -575,6 +575,11 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Reopen if:** never for this variant; seed 3 is the last.
 
 ## Data
+- **Result** (experiments/noise_mix/scores_NZ_pairs.json): ADOPTED. Seed 3 d +1.2 points species-balanced (range
+  -3.3 to +4.4), +0.1 without Poveda; the mean of seeds 1 to 3 is +3.4 (+0.2 to +5.4), +3.6 without Poveda. Under R14's
+  third bullet the average of xd_NZ0 to xd_NZ3 (NZ4) replaces xd_N1: val species-balanced 72.6 against 63.6 (+9.0,
+  +3.8 to +10.9), dev 89.3 against 86.1 (+3.2, -0.0 to +6.7). Against the four plain networks averaged, noise gives
+  +3.6 (-0.1 to +7.2); averaging gives the rest.
 
 ### D1. Raw audio stays off disk (standing)
 

@@ -2,8 +2,8 @@
 
 Each question has a status, its evidence and what would change the status. Numbers are fold-1 val (794
 recordings, 91 species, 59 recordists, none in training) unless stated, ranges are 95% recordist-bootstrap
-intervals, and the locked test set and ECO-test have guided no choice. Current networks: xd_N1 for naming
-(notes/DECISIONS.md D40), v3_s0 for temperature (D39). Read every difference against the seed gaps in
+intervals, and the locked test set and ECO-test have guided no choice. Current networks: NZ4 for naming
+(the average of xd_NZ0 to xd_NZ3, notes/DECISIONS.md R19), v3_s0 for temperature (D39). Read every difference against the seed gaps in
 notes/DECISIONS.md E3 (temperature 0.21 °C, range -0.13 to +0.59, `experiments/train_method/seed_gap_temp.json`;
 naming `experiments/expand_data/seed_gap_naming.json`). Settled questions (Untested or Method: Q2.1, Q2.6, Q2.7,
 Q8.1, Q8.2, Q8.5, Q8.6) are one line each in experiments/README.md.
@@ -39,7 +39,7 @@ recipe); S1 and S3 are species recipe runs at seed 0.
 | Q5.2 | Many recordings from two recordists against fewer from many? | the tempered hierarchical run and the sampling runs of section 4, scored per species | tempered draws raise the median effective recordists from 2.75 to 4.65 at the same maximum of 14.0 |
 | Q5.3 | Would hierarchical sampling help? | a tempered species-then-recordist run | recordist-uniform draws reach 6.00 effective recordists but repeat a recording 49.1 times a pass; the tempered version keeps 14.0 and shows 71.7% of recordings (experiments/diversity/README.md); not in the expanded-data runs (notes/DECISIONS.md R8) |
 | Q5.4 | What prevents oversampling of small recordists? | a capped or tempered recordist-draw run | the recordist mode repeats a recording up to 42.0 times a pass; tempering inside a species keeps 14.0 (experiments/diversity/README.md) |
-| Q5.5 | Can augmentation make up for low diversity? | an ablation; the noise-mixing arm xd_NZ0 under R14 | augmentation never ablated; 98% of song windows still pass the song rule at 5 dB signal-to-noise; the noise probe passes (experiments/diversity/README.md; D9) |
+| Q5.5 | Can augmentation make up for low diversity? | an ablation; the noise-mixing arms xd_NZ0 to xd_NZ3 | noise mixing wins four seed pairs, mean of seeds 1 to 3 +3.4 species-balanced (+0.2 to +5.4; R19); 98% of song windows still pass the song rule at 5 dB signal-to-noise; the noise probe passes (experiments/diversity/README.md; D9) |
 | Q5.6 | How much more data does training need? | runs on nested fractions of train recordists | one step each: ECO fine-tune +9.2 on ECO-test (+7.3 to +12.5; experiments/eco_finetune/README.md); expanded data d +4.3 over three seed pairs (R12, experiments/expand_data/README.md); species_s0 against naming_s0 +5.2 (+2.2 to +7.8) with more steps bundled in; museum thermometer labels worse (+0.44 °C, +0.12 to +0.78; D39); across species, recording count at fixed recordists in Q5.1 (experiments/diversity/README.md); the 54.7 to 65.2% step comes from splitting the networks (N1) |
 | Q6.4 | Does the network transfer to related unseen species? | a leave-species-out run, scored by genus and family | every val species is in training |
 | Q6.5 | Should the networks reject unfamiliar insects? | a rejection test on species held out of training | calibration error 0.051 to 0.063 on known species; no unknown-species test; 16 xeno-canto and 73 iNaturalist species outside the 203 pass a 20-recording bar (experiments/sourcing/README.md) |

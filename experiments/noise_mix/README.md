@@ -4,6 +4,15 @@ xd_NZ0 is xd_N1c's launch line at seed 0 with stationary noise mixed into traini
 0.35, target song level 14.7 to 23.0 dB). Read it against xd_N1 under R14's seed-0 gate. **Verdict: STOP.** The dev
 difference is +0.9 points, under the +1.0 the gate needs.
 
+## Result
+
+**Verdict: ADOPT** under R19, and the four-seed noise-mix average replaces xd_N1 under R14's third bullet. The deciding
+pair (xd_NZ3 against xd_N1d, seed 3) has val species-balanced d +1.2 points (range -3.3 to +4.4), +0.1 without
+Poveda: above zero, same sign. The E5 mean of seeds 1 to 3 is +3.4 (range +0.2 to +5.4), past +2.0 with a range
+excluding zero. The four-seed average scores 72.6 species-balanced on val against xd_N1's 63.6, and 89.3
+unit-balanced on dev against 86.1. Seed 3 shows the smallest val gain of the four seeds and the largest dev gain.
+Details: "Seed 3 and the R19 verdict" below.
+
 ## Rule (notes/DECISIONS.md R14)
 
 - Dev: unit-balanced top-1 (score_dev's `recordist_top1`) on the iNaturalist dev part, species_s0's prior on both
@@ -150,9 +159,79 @@ The noise-mix average is not lower on val or on dev. It replaces xd_N1 only if R
 three-seed average it gains +4.2 species-balanced on val (range +0.9 to +7.4) and +2.6 unit-balanced on dev (range -0.3 to +5.5). The
 average of xd_NZ1 and xd_NZ2 alone scores 71.4 on val and 88.2 on dev, also above xd_N1.
 
+## Seed 3 and the R19 verdict (xd_NZ3)
+
+xd_N1d is xd_N1b's launch line at seed 3; xd_NZ3 is the same line plus `--noise-mix data/.cache/noise_d9`. The two
+run.json settings differ in the noise mix alone, and both runs share one code_sha. R19 fixes the bar before the runs:
+adopt if seed 3's val species-balanced d is above zero with the same sign without Poveda, and the E5 mean of seeds 1
+to 3 is +2.0 or more with a range excluding zero. **Verdict: ADOPT.**
+
+### Seed-3 pair, read as xd_NZ2
+
+Val (794 recordings, 59 recordists; xd_N1d reproduces its history.jsonl top-1 of 72.4, xd_NZ3 its 74.6):
+
+| Top-1 | xd_N1d | xd_NZ3 | d | range | without Poveda (351, 58) |
+|---|---|---|---|---|---|
+| Species-balanced | 66.9 | 68.1 | **+1.2** | -3.3 to +4.4 | +0.1 (-4.4 to +4.2) |
+| Pooled | 74.3 | 74.6 | +0.3 | -3.0 to +2.0 | -0.9 (-3.7 to +2.6) |
+| Recordist-balanced | 79.8 | 82.4 | +2.6 | -3.6 to +8.9 | +2.7 (-3.8 to +10.0) |
+
+Unrounded, the species-balanced d is +1.18 points, and +0.11 without Poveda.
+
+Dev (422 recordings, 203 units; species_s0's prior). One CPU read of `model/score_dev.py` covers both networks; its
+inat cache fingerprints match `experiments/expand_data/dev_scores6.npz`, and the two runs' log priors match exactly.
+
+| species_s0's prior | xd_N1d | xd_NZ3 | d | range |
+|---|---|---|---|---|
+| Unit-balanced top-1, all files | 84.3 | 88.3 | **+4.0** | +0.6 to +7.6 |
+| Lossless (141 recordings, 58 units) | 81.5 | 81.5 | 0.0 | -6.9 to +7.1 |
+| Lossy (281 recordings, 159 units) | 84.8 | 90.7 | +5.9 | +2.2 to +10.1 |
+
+xd_N1d scores the lowest dev value of the four controls (xd_N1 86.1, xd_N1b 85.9, xd_N1c 87.0).
+
+### E5 mean of seeds 1 to 3
+
+`experiments/ensembles/ensemble_pair.py` with `--a xd_N1b,xd_N1c,xd_N1d --b xd_NZ1,xd_NZ2,xd_NZ3`, as the two-pair
+read: one set of 2,000 recordist draws, d is mean_B minus mean_A. The dev read joins `dev_scores6.npz` (species_s0,
+xd_N1, xd_N1b, xd_N1c), the earlier xd_NZ0 to xd_NZ2 reads and the fresh xd_N1d and xd_NZ3 read, after checks that
+ids, labels, units, species list and run folders match.
+
+| Measure | Seed 1 | Seed 2 | Seed 3 | Mean d | range | without Poveda |
+|---|---|---|---|---|---|---|
+| Val species-balanced | +5.0 | +3.9 | +1.2 | **+3.4** | +0.2 to +5.4 | +3.6 (-0.1 to +5.9) |
+| Val pooled | +1.3 | +2.8 | +0.3 | +1.4 | +0.5 to +3.7 | +2.1 (+0.1 to +4.2) |
+| Val recordist-balanced | +5.3 | +6.5 | +2.6 | +4.8 | +1.3 to +9.1 | +4.9 (+1.3 to +9.5) |
+| Dev unit-balanced | +0.9 | +1.8 | +4.0 | +2.2 | +0.3 to +4.4 | |
+
+- Seed 3: d +1.2, above zero; +0.1 without Poveda, the same sign. Met.
+- Mean of seeds 1 to 3: +3.4, past +2.0; the range (+0.2 to +5.4) excludes zero. Met.
+- Both hold, so R19 adopts noise mixing. The val gain shrinks seed by seed (+5.0, +3.9, +1.2), and the mean's range
+  without Poveda reaches -0.1; R19 reads neither.
+
+### Replacement (R14, third bullet)
+
+The four-seed average of xd_NZ0 to xd_NZ3 (the plain mean of probabilities, `ensemble_pair.py --a
+xd_N1,xd_N1b,xd_N1c,xd_N1d --b xd_NZ0,xd_NZ1,xd_NZ2,xd_NZ3`) against xd_N1. A wrapper adds one contrast to the
+script's list, the average minus xd_N1, from the same draws.
+
+| | xd_N1 | Expanded four-seed average | Noise-mix four-seed average | d against xd_N1 | range |
+|---|---|---|---|---|---|
+| Val species-balanced top-1 | 63.6 | 69.0 | **72.6** | +9.0 | +3.8 to +10.9 |
+| Val pooled top-1 | 73.2 | 77.2 | 78.8 | +5.7 | +2.6 to +9.9 |
+| Val top-5 | 87.9 | 91.3 | 92.6 | +4.7 | +2.4 to +7.5 |
+| Val recordist-balanced top-1 | 78.8 | 79.0 | 84.8 | +6.0 | +1.3 to +12.1 |
+| Dev unit-balanced top-1 | 86.1 | 87.9 | **89.3** | +3.2 | -0.0 to +6.7 |
+
+- Not lower than xd_N1 on val or on dev, so the noise-mix four-seed average replaces xd_N1 as the current naming model.
+- Without Poveda the average scores 70.9 species-balanced against xd_N1's 62.0 (+8.8, range +2.4 to +11.6).
+- Against the expanded four-seed average it gains +3.6 species-balanced on val (range -0.1 to +7.2) and +1.4
+  unit-balanced on dev (range -1.1 to +4.2).
+
 ## Files
 
 - `scores_NZ0.json`: counts, measures and ranges for both reads, the gate values and the verdict.
 - `scores_NZ1.json`: the same for xd_NZ1 against xd_N1b, with R18's three conditions.
 - `scores_NZ2.json`: the same for xd_NZ2 against xd_N1c.
-- `scores_NZ_pairs.json`: the two-pair adoption read, its conditions, and the three-seed replacement read.
+- `scores_NZ3.json`: the same for xd_NZ3 against xd_N1d, with R19's seed-3 condition and the unrounded d.
+- `scores_NZ_pairs.json`: the three-pair adoption read and R19's conditions, the four-seed replacement read, and
+  under `r18` the two-pair adoption read and three-seed replacement read.
