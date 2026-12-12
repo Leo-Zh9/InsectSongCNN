@@ -2,7 +2,7 @@
 
 The readout (r, A, Bfam, Boff) is fitted on features read once.
 
-    uv run --offline python -m model.frozen_head --run data/.cache/flagship/naming_s0 \
+    uv run --offline python -m experiments.split_networks.frozen_head --run data/.cache/flagship/naming_s0 \
         --out data/.cache/flagship/frozen_s0
 
 The trunk is read in eval mode with load_for_scoring's recomputed BatchNorm (the statistics the scorer will use),

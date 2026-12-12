@@ -1,52 +1,24 @@
 """Train one model on one split file. Train and val only; this script never scores test.
 
-    uv run python model/train.py --split exp1_fold1 --model A --seed 0
-    uv run python model/train.py --split exp1_fold1 --model A --seed 0 --shuffle-labels
+    uv run python model/train.py --split exp1_fold1 --model A --seed 0 [--shuffle-labels]
     uv run python model/train.py --split exp1_fold1 --model A --seed 0 --rerun          # after a failed run
     uv run python model/train.py --split exp1_fold1 --model B --max-batches 50 --epochs 1 --out /tmp/smoke
 
-Models:
-- A: ChirpCNN on spectrograms, L1 loss.
-- B: ChirpCNN on spectrograms; each batch of 32 is 16 balanced draws plus 8 pairs from one
-  (species, recordist) cell and different leak groups; loss = L1 on all 32 + lam x L1 of
-  (predicted difference - true difference) over the pairs, lam = 1.
-- C: EnvCNN on envelope traces, L1 loss.
-- R: RhythmCNN (CNN v2) on spectrograms, L1 loss. --init-from loads a trained ChirpCNN's listener
-  (its checkpoint's "model" weights) and --init-head a trained RhythmHead; --lr sets the peak rate.
-- S: SpeciesRhythmCNN (species-aware CNN v2), same init options. Loss = L1 + CE_W x species cross-entropy +
-  PEN x head penalty (species slope adjustments to zero, baselines to train means shrunk SHRINK recordings
-  toward the family mean). Species and families are the sorted train ones, saved in run.json.
-- Background controls for evaluate.py's claim 2c (--control bg | matched, model A only): A trained on the recordings with
-  both song and low-song windows, k matched windows each, low-song (bg) or song (matched);
-  early stopping on the val recordings with both kinds, matched the same way.
-All: Adam from lr 3e-4 with cosine decay to 1e-5 over the epoch cap (set once per epoch, from the
-epoch number), batch 32, recording-balanced draws (an epoch = as many draws as there are train song
-windows), every run trained to the config's epoch cap (patience 20), keeping the epoch with the best val
-species-balanced recording-level MAE. A recording's prediction is the mean over its song
-windows. --shuffle-labels permutes temperatures across train recordings (seed 0); val keeps
-true labels.
-
-Safeguards:
-- A non-finite batch loss or val metric stops the run at once (status "diverged"); an
-  epoch-mean train loss above 1.5 times the lowest earlier epoch mean stops it too
-  ("unstable"). Single batches are never compared. The checkpoints keep the last good epoch;
-  nothing from the failed epoch is saved.
-- The one response is --rerun: a single fresh run named <run>_r1 with seed + 100, which
-  replaces the original by rule. The failed run's folder and manifest line stay.
-- Checkpoints are written atomically; last.pt carries the best weights too, best.pt is
-  rewritten from it, and on resume history.jsonl is cut to the epochs last.pt holds.
-- run.json holds fingerprints (code, consumed inputs, records, clips, split file with its scored
-  list, config without its budget block) and settings. Resume refuses if code, inputs, config,
-  split or any setting
-  (--epochs, --patience, --max-batches, lr, lr_min, batch, lam) changed. A fresh start clears what a
-  run that never saved left behind. A formal start refuses if records, clips or config differ
-  from any other formal run in --out. Smoke settings are refused in the formal folder.
-  No edits to the CODE files while formal runs are in flight.
-- <out>/manifest.jsonl gets one line per finished run. "done" only for the fixed settings
-  (the config's epoch cap, patience 20, lr 3e-4 to 1e-5, batch 32, no --max-batches); anything else is
-  "smoke", which never blocks a run name. A name marked done, diverged or unstable cannot be
-  started or resumed again.
-
+Models: A ChirpCNN on spectrograms; B the same, each batch 16 balanced draws plus N_PAIRS pairs from one (species,
+recordist) cell and different leak groups, loss + LAM x L1 of the pairs' predicted minus true difference; C EnvCNN
+on envelope traces; R RhythmCNN (--init-from a ChirpCNN's "model" weights, --init-head a RhythmHead); S
+SpeciesRhythmCNN, loss L1 + CE_W x CE + PEN x head penalty, baselines from species_table. --control bg | matched
+(model A only): train and early-stop on recordings with both song and low-song windows, k matched windows each.
+All: L1 loss, Adam with cosine from LR to LR_MIN (lr_at), batch BATCH, recording-balanced draws (an epoch holds as
+many draws as train song windows), the config's epoch cap, the epoch with the best val species-balanced
+recording-level MAE kept. A prediction is the mean over a recording's song windows. --shuffle-labels permutes train
+temperatures (seed 0).
+Safeguards: a non-finite loss or val metric stops the run ("diverged"); an epoch-mean train loss above U2_RISE x
+the lowest earlier one stops it too ("unstable"); checkpoints keep the last good epoch. The only response is
+--rerun: one fresh run <run>_r1 at seed + RERUN_SEED. Checkpoints are atomic; on resume history.jsonl is cut to
+last.pt's epochs. Resume refuses a change of code, inputs, config, split or setting (run.json fingerprints); a
+formal start refuses records, clips or config that differ from another formal run in --out. <out>/manifest.jsonl
+gets one line per finished run: "done" only for the fixed settings, else "smoke"; a BLOCKING name never runs again.
 Writes to <out>/<split>_<model>_s<seed>[_shuffled][_bg|_matched][_r1]/: clips.csv (the frozen snapshot),
 norm.npz, run.json, history.jsonl, best.pt and last.pt.
 """
@@ -82,8 +54,6 @@ RECORD_KEYS = ("recording_id", "y", "species", "genus", "family", "person", "gro
                "month", "country", "time", "native_sr")
 
 
-# ---------- fingerprints ----------
-
 def _sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -111,8 +81,7 @@ def records_sha(records):
 
 
 def inputs_sha(index, y):
-    """What training consumes: train and val ids with label, species, person and group, and
-    each recording's window items."""
+    """What training consumes: train and val ids with label, species, person, group and window items."""
     rows = [[part, r["recording_id"], y[r["recording_id"]], r["species"], r["person"], r["group"],
              [list(index.items[i]) for i in index.rec_items[r["recording_id"]]]]
             for part in ("train", "val") for r in index.records[part]]
@@ -124,12 +93,9 @@ def file_sha(path):
 
 
 def split_sha(name):
-    """The split file and its scored list together (training reads its val rows; evaluation its
-    val and test rows). baselines.py records the same value."""
+    """The split file and its scored list together; baselines.py records the same value."""
     return _sha((file_sha(md.SPLITS / f"{name}.csv") + file_sha(md.SPLITS / "scored" / f"{name}.csv")).encode())
 
-
-# ---------- manifest ----------
 
 def read_manifest(out):
     p = Path(out) / "manifest.jsonl"
@@ -162,8 +128,7 @@ SHARED_FPS = ("records_sha", "clips_sha", "config_sha")
 
 
 def check_formal(out, run, fp, split):
-    """A formal run must start on the same data snapshot as every other formal run in `out`
-    (finished or still running), or evaluate would refuse it after hours of training."""
+    """Refuse a formal run whose data snapshot differs from any other formal run's in `out`."""
     for p in sorted(Path(out).glob("*/run.json")):
         if p.parent == run:
             continue
@@ -177,16 +142,13 @@ def check_formal(out, run, fp, split):
             raise SystemExit(f"split file {split} differs from formal run {other['run']}; refusing to start")
 
 
-# ---------- instability ----------
-
 def u2(train_losses):
     """The last epoch-mean train loss is above U2_RISE times the lowest earlier epoch mean."""
     return len(train_losses) > 1 and train_losses[-1] > U2_RISE * min(train_losses[:-1])
 
 
 def flags(history):
-    """Reported for every run: best epoch, val swing (median |val(e) - val(e-1)| over the
-    best val), and whether the best epoch came at 2 or earlier."""
+    """Best epoch, val swing (median |val(e) - val(e-1)| over the best val), and best epoch at 2 or earlier."""
     v = [h["val_species_mae"] for h in history]
     if not v:
         return {"best_epoch": None, "val_swing": None, "early_best": None}
@@ -194,8 +156,6 @@ def flags(history):
     swing = float(np.median(np.abs(np.diff(v))) / v[best]) if len(v) > 1 else 0.0
     return {"best_epoch": best, "val_swing": swing, "early_best": best <= 2}
 
-
-# ---------- pieces ----------
 
 def lr_at(e, cap, peak=LR):
     """Cosine from the peak at epoch 0 to LR_MIN at the last epoch (cap - 1); e is 0-based."""
@@ -208,8 +168,7 @@ def run_name(a):
 
 
 def labels(index, records, shuffle):
-    """recording_id -> training label. Shuffled: train temperatures permuted across train
-    recordings (seed 0), val untouched."""
+    """recording_id -> training label; shuffle permutes train temperatures (seed 0), never val's."""
     y = {r["recording_id"]: r["y"] for part in ("train", "val") for r in index.records[part]}
     if shuffle:
         ids = [r["recording_id"] for r in index.records["train"]]
@@ -221,8 +180,8 @@ def labels(index, records, shuffle):
 
 
 def species_table(train_rows, y):
-    """Sorted train species and families; each species' baseline is its train mean temperature shrunk
-    toward its family's mean as if the family added SHRINK recordings (rare species lean on the family)."""
+    """Sorted train species and families; each species' baseline is its train mean temperature shrunk toward its
+    family's mean as if the family added SHRINK recordings."""
     species = sorted({r["species"] for r in train_rows})
     families = sorted({r["family"] for r in train_rows})
     fam = {r["species"]: r["family"] for r in train_rows}
@@ -431,7 +390,7 @@ def main(argv=None):
     while state["epoch"] < a.epochs and state["bad"] < a.patience:
         e = state["epoch"]
         sampler.set_epoch(e)
-        for g in opt.param_groups:                      # from the epoch number, so resume gets the same rate
+        for g in opt.param_groups:                      # from the epoch number
             g["lr"] = lr_at(e, a.epochs, a.lr)
         t0, n, losses = time.perf_counter(), 0, []
         for x, i in train_dl:

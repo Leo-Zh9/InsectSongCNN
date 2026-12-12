@@ -7,9 +7,8 @@ CHIRP_DATA_ROOT can name another checkout's data folder to read them from:
 
 Only reads follow the variable. The tracked inputs (records.csv, decoded.csv, clips.csv, splits/, TEST_LOCK) always
 come from this checkout. The test lock holds when TEST_LOCK exists in this checkout or in the data root
-(baselines.lock_files), so neither the variable nor a checkout without the file can switch it off. Run and score
-output must stay out of a data root that is not this checkout's own: refuse_foreign_output stops a trainer or scorer whose --out lies
-inside it.
+(baselines.lock_files), so neither the variable nor a checkout without the file can switch it off.
+refuse_foreign_output stops a trainer or scorer whose --out lies inside a data root that is not this checkout's own.
 """
 import os
 from pathlib import Path

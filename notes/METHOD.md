@@ -124,6 +124,10 @@ spectrogram channel, K = 4 readings, 12 passes, no transformer over windows), th
 - Label smoothing (0.1) applies to the naming loss only; on the temperature path it would pull temperatures toward
   the mean.
 - Training zeroes the rhythm branch in 10% of draws, so scoring with rhythm off is not out of distribution.
+- A song rate is the largest autocorrelation peak (`model/baselines.py`). On a strictly periodic signal every
+  multiple of the period peaks almost as high, so a rate can come out divided by a whole number; real songs jitter,
+  which favours the period. A near-tie rule (the shortest of the peaks within 10% of the largest) passes one fewer
+  pilot hand-check window (16 of 20 against 17 of 20).
 - Not used: time stretch and pitch shift (they change the true temperature), mixup, a separate within-species loss
   (model B's pair loss makes things worse, 3.16 vs 3.10 with the formula), a per-recordist bias (attributing it is
   not possible).

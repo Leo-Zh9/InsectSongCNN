@@ -1,27 +1,16 @@
 """Which parts of a song change with temperature, measured on fold-1 TRAIN recordings only.
 
-For every train recording (up to 8 song windows from the v3 cache) four song measures are taken, each the
-median over its windows:
-- fast rate: pulse (syllable) rate, the autocorrelation peak of the broadband power envelope in 8 to 250 Hz,
-  banded to the species' first-pass median x/÷ 1.5 as baselines.B2 does;
-- slow rate: chirp rate, the autocorrelation peak in 0.4 to 8 Hz (lags up to 2.5 s); none for trillers;
-- duty: share of envelope samples above halfway (in dB) between the window's p10 and p99; with the fast rate it
-  gives pulse duration = duty / fast rate;
-- carrier: peak frequency of the background-removed spectrogram, 1 to 22 kHz.
+Per train recording (up to PER_REC song windows of the v3 cache), the median over windows of: fast rate (envelope
+autocorrelation peak in FAST Hz, banded to the species' first-pass median as baselines.B2 does), slow rate (peak in
+SLOW Hz), duty (share of envelope samples above halfway between p10 and p99), duration = duty / fast rate, and
+carrier (peak frequency of the background-removed spectrogram). Each log measure is regressed on temperature within
+species (MIN_REC recordings over MIN_RANGE °C), overall and per family, and within species x recordist, with
+recordist-bootstrap 95% ranges.
 
-Each measure is logged and regressed on temperature within species (species-demeaned, species with at least
-5 measured recordings and a 4 °C range), pooled overall and per family, with recordist-bootstrap 95% ranges.
-A second fit demeans within species x recordist (the same person recording one species on different days),
-which removes recorder and site effects at the cost of data.
-
-Decision rules, fixed before the first run (they choose the warming transform the trainer uses):
-1. Time: if the fast-rate and slow-rate coefficients' ranges overlap, warming is one time stretch per family.
-   If they do not overlap, the chirp gaps are stretched by the slow coefficient and the pulses by the fast one.
-2. Pulse duration: if its coefficient's range excludes minus the fast-rate coefficient (i.e. duration does not
-   shrink with the period), the stretch keeps pulse duration fixed and moves only the gaps; else everything scales.
-3. Carrier: shifted only if its coefficient's range excludes zero and its size is above 0.3% per °C.
-4. A family uses its own coefficient if it has at least 30 measured recordings and its range excludes zero;
-   otherwise the overall coefficient.
+Warming rules (warm_coefficients): 1. overlapping fast and slow ranges give one time stretch per family; 2. a
+duration range that does not exclude minus the fast coefficient scales everything; 3. the carrier shifts only with
+a range excluding zero and over 0.3% per °C; 4. a family with FAMILY_MIN recordings and a range excluding zero uses
+its own coefficient, else the overall one.
 
     uv run --offline python -m model.thermal          # writes data/.cache/v3/thermal.json
 """
@@ -166,8 +155,8 @@ def species_person(r):
 
 
 def warm_coefficients(res, rows, recs):
-    """Apply decision rules 3 and 4 to a thermal.json result: (recording -> time coefficient per °C, carrier
-    coefficient per °C, family table). Rules 1 and 2 chose one stretch per family with everything scaling."""
+    """Rules 3 and 4 on a thermal.json result: (recording -> time coefficient per °C, carrier coefficient per °C,
+    family table)."""
     overall = res["within_species"]["fast"]["per_degC"]
     fam = {}
     for f, v in res["family"]["fast"].items():

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 from model import flagship as fl  # noqa: E402
-from model import frozen_head as fh  # noqa: E402
+from experiments.split_networks import frozen_head as fh  # noqa: E402
 from model import train_flagship as tf  # noqa: E402
 from test_flagship import RECS, make_cache, records  # noqa: E402
 

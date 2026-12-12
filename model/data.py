@@ -1,23 +1,10 @@
 """Training data: a frozen window index, memory-mapped datasets, recording-balanced sampling.
 
-The index is built from a snapshot of clips.csv taken when a run starts, so windows the
-running download adds later never enter it, and every shard it references is checked
-first. Train recordings are the split file's train rows that have at least one song window;
-val recordings are the val rows of the split's scored list (splits/scored/<name>.csv, the
-fixed evaluation population) that have one. Baselines and evaluation use the same populations.
-
-Inputs:
-- spectrogram models (A, B): the window's dB spectrogram minus its recording's background,
-  standardised per frequency bin with train statistics;
-- envelope model (C): env in dB plus octave bands 2-4, 4-8 and 8-16 kHz, standardised per
-  channel with train statistics.
-Statistics come from a fixed random sample of train windows (seed 0), kept with the model.
-
-Background controls (evaluate.py's claim 2c): the population is the recordings with both song windows
-and low-song windows (below the song threshold and not mostly digital silence; not verified
-song-free). Each gets k = min(song, low-song) windows of each kind, drawn per recording with a
-fixed seed, so the background ("bg") and matched song ("matched") models see the same
-recordings with the same number of windows each.
+The index reads a snapshot of clips.csv taken at run start, every referenced shard checked. Train: the split file's
+train rows with a song window; val: the val rows of its scored list (splits/scored/<name>.csv) with one. Inputs,
+standardised per row with statistics of a seeded sample of train windows: models A and B the background-removed dB
+spectrogram; model C the envelope plus octave bands 2-16 kHz. Controls "bg" and "matched" (matched): recordings
+with both song and low-song windows, k of each kind.
 """
 import csv
 import shutil
@@ -62,8 +49,8 @@ def song_rows(clips_path):
 
 
 def clip_windows(clips_path):
-    """recording_id -> {"song": items, "low_song": items}, in clips.csv order. Low-song windows
-    fail the song rule and are not mostly digital silence."""
+    """recording_id -> {"song": items, "low_song": items} in clips.csv order; low-song windows fail the song rule
+    and are not mostly digital silence."""
     song_rule = _song_rule()
     rule = song_rule.load_rule()
     rows = list(csv.DictReader(open(clips_path)))
@@ -147,8 +134,6 @@ class Index:
         return [i for r in self.records[part] for i in self.rec_items[r["recording_id"]]]
 
 
-# ---------- datasets ----------
-
 class _Maps:
     def __init__(self, spectro):
         self.spectro, self.maps = str(spectro), {}
@@ -171,8 +156,7 @@ def env_input(maps, item):
     env = maps.get("env", shard)[idx].astype(np.float32)
     env_db = np.maximum(20 * np.log10(np.maximum(env, 1e-30)), ENV_FLOOR_DB)
     bands = maps.get("oenv", shard)[idx][list(OCT_BANDS_USED)].astype(np.float32)
-    # A band the native rate cannot hold is stored as NaN; it is an empty band, so it reads
-    # as the floor (no signal), the same cue the spectrogram shows as floor-level bins.
+    # a band the native rate cannot hold (NaN) reads as the floor
     bands = np.nan_to_num(bands, nan=ENV_FLOOR_DB, posinf=ENV_FLOOR_DB, neginf=ENV_FLOOR_DB)
     return np.concatenate([env_db[None], bands], axis=0)
 
@@ -220,11 +204,8 @@ class Windows(Dataset):
         return (x[None] if self.kind == "spec" else x), i
 
 
-# ---------- sampling ----------
-
 class BalancedBatches(Sampler):
-    """Each draw picks a train recording uniformly, then one of its windows uniformly, so a
-    recording with 12 windows weighs as much as one with 1. An epoch is n_draws draws."""
+    """n_draws draws an epoch, each a train recording uniformly, then one of its windows uniformly."""
 
     def __init__(self, rec_windows, n_draws, batch_size=32, seed=0):
         self.rec_windows = [list(w) for w in rec_windows]

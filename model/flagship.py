@@ -1,47 +1,25 @@
 """Flagship CNN v3: one network that names the species and reads temperature through that naming.
 
-Method and results: notes/METHOD.md.
+Method and results: notes/METHOD.md. Input: a group of up to W consecutive song windows of one recording (`mask`
+marks real windows, `cont` a window whose audio follows the previous one).
+- sound, per window: ResNet18 on the 2 x 129 x 410 crop, stages 1 and 2 by FreqKeepPool, 3 and 4 by FreqAttnPool;
+- rhythm: env channels RHYTHM_CH, a 1D CNN to TRACES traces at 1 ms, stitched over a contiguous run of windows and
+  cropped to the group's crop (stitch_runs), then run_features plus each window's own trace means;
+- ultrasound, per window: env channels ULTRA_CH, a small 1D CNN, pooled; it feeds the species logits only.
+Group: Linear(sound + rhythm -> D) per window, position embedding, 2-layer transformer, masked mean -> h. Species
+logits = Linear([h, mean ultrasound]); p = softmax(logits + log prior). Readings r = Linear(h -> K);
+T(p) = p @ A + ((p @ slope) * r).sum(1), slope = family slope + species offset.
 
-Input is a group of up to W = 4 consecutive song windows of one recording (a mask marks the real ones; `cont`
-marks a window whose audio directly follows the previous window's, i.e. the next stored window of the recording).
-- sound, per window: ResNet-18 (ImageNet start, 2 input channels) on the 2 x 129 x 410 spectrogram crop.
-  Stages 1 and 2 keep frequency position: mean and std over time per (channel, frequency row), flattened, then a
-  linear projection to 256 each. Stages 3 and 4: attention over frequency rows (starts uniform), then mean and std
-  over time. 256 + 256 + 512 + 1024 = 2048 values;
-- rhythm: env channels 0-4 (broadband + 1-16 kHz), a 1D CNN down to 1 ms steps, 16 learned traces per window.
-  The traces of a contiguous run of windows are stitched (up to 4 windows, about 20 s) and cropped to the group's
-  time crop; per run, the unbiased normalised autocorrelation (each lag divided by its overlap count) at lags
-  1..100 ms plus 40 log-spaced bins 100 ms to 2.5 s, and a reliability feature per lag point, log(1 + cycles
-  observed) = log(1 + (L - lag) / lag). Each window gets its run's 16 x 140 + 140 values plus its own 16 trace
-  means: 2396 values;
-- ultrasound, per window: env channels 5-7 (16-128 kHz), a small 1D CNN, pooled: 64 values. Ultrasound feeds the
-  species logits only, never the readings.
-Group: Linear(sound + rhythm -> 512) per window, + position embedding, 2-layer transformer encoder, masked mean
--> h. Species logits = Linear([h, mean ultrasound]); posterior p = softmax(logits + log prior). Readings
-r = Linear(h -> K = 16); T(p) = p @ A + ((p @ slope) * r).sum(1), slope = family slope + species offset.
+Group readings (train_flagship --group-readings, notes/DECISIONS.md R17; off by default): a second r_g, built last,
+so with the option off nothing changes. Classes of the named families (mask g) read r_g, the rest r: forward's "r"
+is [r, r_g] (B x 2K); T(p) = p @ A + (((p * (1 - g)) @ slope) * r).sum(1) + (((p * g) @ slope) * r_g).sum(1), and
+T(one-hot) = A[true] + adj_true still holds. temperature() and adjustment() refuse a K-wide r on such a network.
+The flag is run.json settings["group_readings"] (readings_group).
 
-Group readings (train_flagship --group-readings FAMILIES, notes/DECISIONS.md R17; off by default): a second
-r_g = Linear(h -> K), built after every other module, so with the option off nothing about the network changes.
-Every class reads one set: the classes of the named families (g, a 0/1 mask over classes) r_g, every other class r.
-forward's "r" is then [r, r_g] (B x 2K) and every use of it is routed by the class it is read for:
-- T(p) = p @ A + (((p * (1 - g)) @ slope) * r).sum(1) + (((p * g) @ slope) * r_g).sum(1): the posterior's in-group
-  part reads r_g, the rest r, so every class keeps a temperature (stage 3's L1(T(p_pred)), predict, the scorer);
-- with p one-hot (stage 2 and 3's L1(T(p_true)), the twins' band, the scorer's species=) that is the true class's
-  set alone;
-- adj_true = (slope[true] * R_true).sum(1), R_true = r_g for an in-group true class, else r; so
-  T(one-hot) = A[true] + adj_true holds as without the option.
-A caller that hands temperature() or adjustment() a K-wide r on such a network is stopped. The flag is the run's
-run.json settings["group_readings"], read wherever a run's network is rebuilt (readings_group).
-
-Time alignment: spectrogram frames are Hann 256 / hop 64 at 44.1 kHz, pooled 8 to 512 samples (11.61 ms);
-pooled frame j is centred at sample 512 j + 352 and owns samples [512 j + 96, 512 j + 608). A crop of frames
-o .. o + 409 is the env span starting at env_offset(o) (0.5 ms samples), 9,520 samples long.
-
-Band availability: an octave band counts only if the recording's native rate holds the whole band
-(prepare_data.band_top gives top == hi); other bands are blanked to 0 at load (no availability input).
+Time: pooled frame j owns samples [512 j + 96, 512 j + 608) at 44.1 kHz; a crop of frames o .. o + 409 is the env
+span from env_offset(o), ENV_CROP samples long. An octave band the native rate does not hold whole is 0 (available).
 """
 import csv
-import functools
 import hashlib
 import json
 import math
@@ -80,7 +58,6 @@ SOUND_D = 2 * FREQ_D + 2 * (STAGE_C[2] + STAGE_C[3])  # 2048
 RUN_D = TRACES * (FINE_LAGS + COARSE_BINS) + FINE_LAGS + COARSE_BINS
 RHYTHM_D = RUN_D + TRACES                             # 2396
 
-# augmentation (train only)
 GAIN_DB, MAX_FMASKS, FMASK_MAX = 6.0, 2, 8
 ULTRA_CUT_P, RHYTHM_OFF_P = 0.3, 0.1
 WARM_MAX_LOG = 0.045                    # |log f| cap: a song made f times faster still fills the 410-frame crop
@@ -94,8 +71,6 @@ def env_offset(o):
     """Env sample (0.5 ms) where a spectrogram crop starting at pooled frame o starts."""
     return round((o * FRAME_SAMPLES + FRAME0_START) * ENV_RATE / SR)
 
-
-# ---------- spectrogram branch ----------
 
 class BasicBlock(nn.Module):
     def __init__(self, c_in, c_out, stride):
@@ -139,9 +114,8 @@ class ResNet18(nn.Module):
 
 
 def load_imagenet(resnet, path=PRETRAINED):
-    """Loads torchvision ImageNet weights. conv1's RGB filters are summed to one channel and copied to each
-    input channel divided by the channel count (x 0.5 for 2). fc is dropped; the file has no
-    num_batches_tracked. Every other key must match both ways. Returns the dropped file keys."""
+    """Load torchvision ImageNet weights: conv1's RGB filters summed, then copied to each input channel divided by
+    the channel count; fc dropped; every other key must match both ways. Returns the dropped file keys."""
     sd = torch.load(path, map_location="cpu", weights_only=True)
     dropped = sorted(k for k in sd if k.startswith("fc."))
     sd = {k: v for k, v in sd.items() if not k.startswith("fc.")}
@@ -160,8 +134,8 @@ def _time_stats(x):
 
 
 class FreqAttnPool(nn.Module):
-    """B x C x F x T -> B x 2C: softmax attention over frequency rows at each time step (a 1x1 conv score,
-    zero-initialised so it starts uniform), then mean and std over time."""
+    """B x C x F x T -> B x 2C: softmax attention over frequency rows (zero-initialised 1x1 conv score), then mean
+    and std over time."""
 
     def __init__(self, c):
         super().__init__()
@@ -185,8 +159,6 @@ class FreqKeepPool(nn.Module):
         return self.proj(torch.cat(_time_stats(x), dim=1).flatten(1))
 
 
-# ---------- rhythm and ultrasound branches ----------
-
 def coarse_matrix(fine=FINE_LAGS, bins=COARSE_BINS, max_lag=MAX_LAG):
     """MAX_LAG x bins averaging matrix: bin i averages lags in (e_i, e_i+1], edges log-spaced from `fine` ms
     to `max_lag` ms. Row j is lag j + 1."""
@@ -200,9 +172,8 @@ def coarse_matrix(fine=FINE_LAGS, bins=COARSE_BINS, max_lag=MAX_LAG):
 
 
 def run_autocorr(h, lengths, lags=MAX_LAG):
-    """Unbiased normalised autocorrelation of each channel of h (R x C x Lmax, run r valid over its first
-    lengths[r] steps) at lags 1..lags: centred on the valid part, each lag's sum divided by its overlap count
-    (L - lag), then by the lag-0 value. Lags at or beyond L read 0."""
+    """Unbiased normalised autocorrelation of h (R x C x Lmax, run r valid for lengths[r] steps) at lags 1..lags:
+    centred, each lag divided by its overlap count (L - lag), then by lag 0. Lags at or beyond L read 0."""
     Lmax = h.shape[2]
     idx = torch.arange(Lmax, device=h.device)
     valid = (idx[None] < lengths[:, None]).to(h.dtype)[:, None]
@@ -229,11 +200,9 @@ def run_features(h, lengths, coarse):
 
 
 def stitch_runs(traces, mask, cont, eo, step=2):
-    """traces N x C x T (the valid windows of mask, in order, each the full window at env/step resolution).
-    A run is a maximal sequence of valid windows of one group, each with cont True after the first. Each run's
-    traces are joined and cropped to the group's time crop: from eo // step in its first window to the same
-    point plus ENV_CROP // step in its last. Returns padded runs R x C x Lmax, lengths R, and the run of each
-    valid window (N)."""
+    """traces N x C x T (mask's valid windows in order, at env/step resolution) -> (runs R x C x Lmax, lengths R,
+    run of each valid window N). A run is a maximal sequence of a group's valid windows with cont True after the
+    first, joined and cropped from eo // step in its first window to that point plus ENV_CROP // step."""
     T = traces.shape[2]
     first = [int(e) // step for e in eo.tolist()]
     m, c = mask.tolist(), cont.tolist()
@@ -291,8 +260,6 @@ class UltraBranch(nn.Module):
         return self.net(env).mean(dim=2)
 
 
-# ---------- the network ----------
-
 def group_mask(table, families):
     """Per class of a species table (run.json "species"): is its family one of `families`? Stops on a family the
     table does not have."""
@@ -334,10 +301,10 @@ class Flagship(nn.Module):
         self.register_buffer("A0", torch.as_tensor(base, dtype=torch.float32))
         self.register_buffer("log_prior", torch.as_tensor(np.log(np.asarray(prior, np.float64)), dtype=torch.float32))
         self.A = nn.Parameter(self.A0.clone())
-        self.Bfam = nn.Parameter(torch.full((Fm, K), K ** -0.5))   # the sum of K readings keeps r's scale
+        self.Bfam = nn.Parameter(torch.full((Fm, K), K ** -0.5))
         self.Boff = nn.Parameter(torch.zeros(S, K))
         self.r_group = None
-        if group is not None:               # last, so every other module's start is the one without it
+        if group is not None:
             self.r_group = nn.Linear(d, K)
             self.register_buffer("grp", torch.as_tensor(group, dtype=torch.float32), persistent=False)
 
@@ -347,10 +314,8 @@ class Flagship(nn.Module):
                                          + [p(x) for p, x in zip(self.pools, s[2:])], dim=1))
 
     def forward(self, spec, env, mask, cont, eo, rhythm_off=None):
-        """spec B x W x 2 x 129 x 410 (cropped), env B x W x 8 x 10000 (full windows), mask B x W (True = a real
-        window; window 0 always real), cont B x W (True = audio follows the previous window), eo B (env offset of
-        the group's crop), rhythm_off B (True = zero the rhythm features of that group). Returns logits (B x S,
-        before the prior), readings r (B x K) and h (B x d)."""
+        """spec B x W x 2 x 129 x 410, env B x W x 8 x 10000, mask B x W (window 0 always real), cont B x W, eo B,
+        rhythm_off B (True zeroes that group's rhythm) -> logits (B x S, before the prior), r (B x K), h (B x d)."""
         B, Wn = mask.shape
         flat = mask.reshape(-1)
         env_v = env.reshape(B * Wn, *env.shape[2:])[flat]
@@ -419,12 +384,9 @@ class Flagship(nn.Module):
                 for (lr, decay), ps in groups.items()]
 
 
-# ---------- the cache ----------
-
 def _norm_stats(meta, name, n_ch):
-    """Per-channel train mean and std of one array from meta.json. Accepts meta["norm"][f"{name}_mean"|"_std"] (the
-    cache builder's layout), meta["norm"][name]["mean"|"std"], meta[name]["mean"|"std"] or
-    meta[f"{name}_mean"|f"{name}_std"]."""
+    """Per-channel train mean and std of one array from meta.json, under meta["norm"] or meta, keyed
+    f"{name}_mean" / f"{name}_std" or name -> {"mean", "std"}."""
     for get in (lambda m: {"mean": m["norm"][f"{name}_mean"], "std": m["norm"][f"{name}_std"]},
                 lambda m: m["norm"][name], lambda m: m[name],
                 lambda m: {"mean": m[f"{name}_mean"], "std": m[f"{name}_std"]}):
@@ -439,8 +401,7 @@ def _norm_stats(meta, name, n_ch):
 
 
 def available(native_sr):
-    """8 env channels -> True where usable: the broadband envelope always; an octave band only if the native
-    rate holds the whole band (prepare_data.band_top gives top == hi)."""
+    """8 env channels -> True where usable: broadband always, an octave band if the native rate holds all of it."""
     sys.path.insert(0, str(ROOT / "data"))
     from prepare_data import band_top
     out = [True]
@@ -451,9 +412,8 @@ def available(native_sr):
 
 
 class Cache:
-    """The v3 cache: index rows grouped by recording in position order, memory-mapped arrays opened lazily (so
-    each DataLoader worker opens its own). Native rate per recording from the index's native_sr column if it has
-    one, else data/decoded.csv."""
+    """The v3 cache: index rows grouped by recording in position order; memory maps open lazily, per worker.
+    Native rates from the index's native_sr column, else data/decoded.csv."""
 
     def __init__(self, root=CACHE, decoded=DECODED):
         self.root = Path(root)
@@ -510,9 +470,8 @@ class Cache:
         return self._env
 
     def raw_group(self, rows):
-        """Raw cache values of one group, padded to W: spec W x 2 x 129 x 430 and env W x 8 x 10000 (float32,
-        unavailable bands blanked to 0), mask W, cont W (the window is the next stored window after the
-        previous one, so its audio follows on)."""
+        """One group padded to W: spec W x 2 x 129 x 430, env W x 8 x 10000 (float32, unavailable bands 0), mask
+        W, cont W (the next stored window after the previous one)."""
         n = len(rows)
         spec = np.zeros((W, 2, N_BINS, SPEC_T), np.float32)
         env = np.zeros((W, 8, ENV_T), np.float32)
@@ -542,12 +501,10 @@ def gain(x, g):
 
 class Groups(Dataset):
     """Item (rows, seed, train) -> spec W x 2 x 129 x 410 (cropped, standardised), env W x 8 x 10000
-    (standardised; the model crops it), mask W, cont W, eo (env offset of the crop), rhythm_off.
-    Train items are augmented from their own seed (so a batch is the same on resume, whatever the worker):
-    one time shift per group, song gain per group on channel 0, ultrasound cut-off per group, rhythm off per
-    group, up to 2 frequency masks per window. Eval items take the centre crop. With `noise` (model.noise_mix,
-    train_flagship --noise-mix) a train group is first mixed with a donor's background noise, from its own random
-    stream, so every other draw is the same as without it; None (the default) leaves every item as it was."""
+    (standardised), mask W, cont W, eo (env offset of the crop), rhythm_off. Train items draw from their own seed:
+    per group a time shift, song gain, ultrasound cut-off and rhythm-off; up to MAX_FMASKS frequency masks per
+    window. Eval items take the centre crop. `noise` (model.noise_mix) first mixes a train group from its own stream,
+    so every other draw is the same as without it."""
 
     def __init__(self, cache, process_p=0.0, noise=None):
         self.cache, self.process_p, self.noise = cache, process_p, noise
@@ -560,21 +517,21 @@ class Groups(Dataset):
         warm = item[3] if len(item) > 3 else None
         c, n = self.cache, len(rows)
         raw_s, env, mask, cont = c.raw_group(list(rows))
-        if train and self.noise is not None:    # D9 noise mixing on the windows as cached, before any other step
+        if train and self.noise is not None:    # on the windows as cached, before any other step
             k = c.row_rec[rows[0]]
             raw_s, env = self.noise(raw_s, env, n, k, c.avail[k], seed)
         rng = np.random.default_rng(seed) if train else None
         if warm is None:
             o = int(rng.integers(0, SPEC_T - SPEC_CROP + 1)) if train else CENTRE
             prng = np.random.default_rng((seed, 2)) if train else None
-            if train and prng.random() < self.process_p:   # processed like a twin, unwarped, so "processed"
+            if train and prng.random() < self.process_p:
                 fr, cr = math.exp(prng.uniform(0, WARM_MAX_LOG)), math.exp(prng.uniform(0, WARM_C_MAX))
                 raw_s, env, lcut = warm_group(raw_s, env, n, 1.0, 1.0, prng.uniform(*WARM_CUT), fr, cr)
-                cont = np.zeros_like(cont)  # is not a cue that only twins carry
+                cont = np.zeros_like(cont)
                 o = min(o, warm_offset(SPEC_T, lcut, 1.0))
         else:                               # a warming twin: same draws as its twin, only f and c differ
             f, c_, fr, cr = warm
-            cut = np.random.default_rng((seed, int(f > 1))).uniform(*WARM_CUT)   # own draw per twin
+            cut = np.random.default_rng((seed, int(f > 1))).uniform(*WARM_CUT)
             raw_s, env, lcut = warm_group(raw_s, env, n, f, c_, cut, fr, cr)
             cont = np.zeros_like(cont)      # no stitching: a stretched window's tail is padding
             o = warm_offset(raw_s.shape[-1], lcut, rng.random())
@@ -597,8 +554,6 @@ class Groups(Dataset):
         return (torch.from_numpy(spec), torch.from_numpy(env), torch.from_numpy(mask), torch.from_numpy(cont),
                 torch.tensor(env_offset(o)), torch.tensor(off))
 
-
-# ---------- warming partners ----------
 
 WARM_CUT = (0.25, 0.45)                 # low-pass, cycles per OUTPUT sample, drawn per twin
 
@@ -631,16 +586,11 @@ def _resample_axis(x, size, axis, cut):
 
 
 def warm_group(raw_s, env, n, f, c, cut, f_ref, c_ref):
-    """A group as if the insect were warmer (f > 1) or cooler (f < 1). Raw (unstandardised) values in and out.
-    - Time: every window resampled so the song runs SPEC_T / round(SPEC_T / f) times faster (the factor actually
-      applied; envelopes by the same factor), low-passed at `cut` cycles per output sample. Speeding a window up
-      also speeds up its background noise, which a network could read as "warm"; each twin draws its own cut
-      (WARM_CUT), whose spread swamps that cue.
-    - Pitch: the frequency axis scaled by c (always resampled, so c = 1 looks the same).
-    - Shared marks: both twins of a pair get the same top-row fill (rows from round(129 / c_ref) copy the row
-      below) and the same zero tail in the envelopes (from round(10,000 / f_ref)), where c_ref and f_ref are the
-      pair's larger factors; so neither padding nor fill tells the warm twin from the cool one.
-    Unavailable bands stay 0. Returns (spec, env, env samples before the tail)."""
+    """A group as if the insect were warmer (f > 1) or cooler (f < 1), raw values in and out; returns (spec, env,
+    env samples before the tail). Time: windows and envelopes sped up SPEC_T / round(SPEC_T / f) times, low-passed
+    at `cut` cycles per output sample. Pitch: frequency scaled by c, always resampled. Both twins of a pair share
+    the top-row fill from round(129 / c_ref) and the envelope zero tail from round(10,000 / f_ref) (the pair's
+    larger factors), so neither tells warm from cool. Unavailable bands stay 0."""
     T2 = round(SPEC_T / f)
     L2 = round(ENV_T * T2 / SPEC_T)
     s = np.zeros((raw_s.shape[0], raw_s.shape[1], N_BINS, T2), np.float32)
@@ -663,8 +613,8 @@ def warm_group(raw_s, env, n, f, c, cut, f_ref, c_ref):
 
 
 def warm_offset(T2, lcut, u):
-    """Crop start for a twin of T2 frames whose envelopes are real up to sample lcut, at relative position u in
-    [0, 1): the envelope crop plus the rhythm CNN's reach (WARM_RF) stays inside the real samples."""
+    """Crop start at relative position u in [0, 1) for a twin of T2 frames with real envelopes up to lcut; the crop
+    plus WARM_RF stays inside them."""
     hi = T2 - SPEC_CROP
     while hi > 0 and env_offset(hi) + ENV_CROP + WARM_RF > lcut:
         hi -= 1
@@ -672,8 +622,7 @@ def warm_offset(T2, lcut, u):
 
 
 def warm_factors(b_family, dt_range=WARM_DT, carrier=0.0, rng=None):
-    """One pair: dt uniform in [lo, min(hi, cap)] (cap keeps |b dt| <= WARM_MAX_LOG). Time factors are rounded to
-    whole spectrogram frames and each twin's offset recomputed from the factor actually applied. Returns
+    """One pair, dt uniform in [lo, min(hi, cap)] with |b dt| <= WARM_MAX_LOG, time factors rounded to whole frames:
     ((f_w, c_w, f_ref, c_ref), dt_w), ((f_c, c_c, f_ref, c_ref), dt_c) with dt_w > 0 > dt_c."""
     lo, hi = dt_range
     b = max(b_family, 1e-9)
@@ -700,14 +649,11 @@ def eval_groups(rows):
 
 
 class GroupBatches(Sampler):
-    """Batches of `groups` groups. "recording": a train recording uniformly; "tempered": a species with
-    probability proportional to (its train recordings) ** 0.5, then one of its recordings uniformly; "recordist":
-    a recordist with probability proportional to (their train recordings) ** 0.5, then one of their recordings
-    uniformly (needs `persons`). Each batch item is (rows, seed, True, the recording's position in `recs`).
-    With pairs > 0 (needs warm_b, recording -> family warming coefficient), each batch then gets `pairs` warm
-    and cool twins of extra groups drawn the same way, from a separate random stream so the main draws equal a
-    run without pairs; twin items are (rows, seed, True, i, (f, c, f_ref, c_ref), dt), warm then cool. Deterministic in (seed, stage, pass);
-    `start` skips batches already done."""
+    """Batches of `groups` groups, deterministic in (seed, stage, pass); `start` skips batches done. "recording": a
+    train recording uniformly; "tempered" or "recordist" (needs `persons`): a species or recordist with weight
+    (train recordings) ** 0.5, then one recording uniformly. Items: (rows, seed, True, position in `recs`). pairs > 0
+    (needs warm_b) adds `pairs` warm then cool twins per batch from a separate stream, items (rows, seed, True, i,
+    (f, c, f_ref, c_ref), dt)."""
 
     def __init__(self, rec_rows, recs, species, n_batches, groups, mode, seed, stage, pas, start=0, power=0.5,
                  persons=None, pairs=0, warm_b=None, carrier=0.0):
@@ -755,7 +701,7 @@ class GroupBatches(Sampler):
 
 
 class TrainGroups(Groups):
-    """Groups whose items carry the recording index and the warming offset (0 for ordinary items), last."""
+    """Groups whose items end with the recording index and the warming offset (0 for ordinary items)."""
 
     def __getitem__(self, item):
         rows, seed, train, i = item[:4]
@@ -763,8 +709,6 @@ class TrainGroups(Groups):
         base = (list(rows), seed, train) + ((warm,) if warm is not None else ())
         return (*super().__getitem__(base), torch.tensor(i), torch.tensor(dt, dtype=torch.float32))
 
-
-# ---------- BatchNorm statistics and scoring ----------
 
 def bn_groups(cache, recs, n_windows=2_000, seed=0):
     """A fixed, seeded set of train groups holding about n_windows windows (recording-uniform draws)."""
@@ -786,8 +730,8 @@ def _loader(cache, groups, batch_groups, workers):
 
 @torch.no_grad()
 def recompute_bn(model, cache, groups, dev, batch_groups=8, workers=0):
-    """Reset every BatchNorm and re-estimate its statistics (cumulative average) on the given train groups,
-    centre crop, no augmentation, dropout off. Leaves the model in eval mode."""
+    """Re-estimate every BatchNorm's statistics (cumulative average) on the given train groups, centre crop, no
+    augmentation; leaves the model in eval mode."""
     bns = [m for m in model.modules() if isinstance(m, torch.nn.modules.batchnorm._BatchNorm)]
     for m in bns:
         m.reset_running_stats()
@@ -803,12 +747,10 @@ def recompute_bn(model, cache, groups, dev, batch_groups=8, workers=0):
 
 
 class Scorer(nn.Module):
-    """The scorer's interface. Raw cache values in, as Cache.raw_group gives them (spec B x W x 2 x 129 x 430,
-    env B x W x 8 x 10000 with unavailable bands already blanked, mask B x W, cont B x W); centre crop and
-    standardisation (meta.json train statistics) happen here, exactly as Groups does for eval items.
+    """Raw cache values in (as Cache.raw_group), centre crop and standardisation as Groups does for eval items.
     forward(spec, env, mask, cont, rhythm=True, ultrasound=True, species=None) -> (T [B], logits + log prior
-    [B, S], readings [B, K], or [B, 2K] with group readings). ultrasound=False empties env channels 5-7 (raw 0, as the 16 kHz cut-off in
-    training); rhythm=False zeroes the rhythm features; species (true indices) replaces p with one-hot."""
+    [B, S], readings [B, K] or [B, 2K]). ultrasound=False zeroes env channels 5-7 as the 16 kHz cut-off does;
+    rhythm=False zeroes the rhythm features; species (true indices) replaces p with one-hot."""
 
     def __init__(self, net, species, spec_mean, spec_std, env_mean, env_std):
         super().__init__()
@@ -838,10 +780,9 @@ class Scorer(nn.Module):
 
 
 def load_for_scoring(path, device, cache=None, workers=0):
-    """last.pt -> Scorer in eval mode: EMA weights, BatchNorm statistics recomputed on the run's 2,000 seeded
-    train windows (centre crop). The cache must be the one the run trained on (meta.json and index.csv sha).
-    For runs that trained on this one cache's train part only: a run with an ECOSoundSet cache, extra caches or
-    an exclusion list drew from another train mix and is refused here (score_split.load_run loads it)."""
+    """last.pt -> Scorer in eval mode: EMA weights, BatchNorm statistics recomputed on the run's seeded train
+    windows. The cache must be the run's (meta.json and index.csv sha). Refuses a run with an ECOSoundSet cache,
+    extra caches or an exclusion list (score_split.load_run loads those)."""
     ck = torch.load(path, map_location="cpu", weights_only=False)
     info = ck["info"]
     other = sorted({"eco_cache", "extra_caches", "excluded"} & set(info))

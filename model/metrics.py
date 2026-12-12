@@ -1,15 +1,9 @@
 """Recording-level metrics and paired bootstrap, shared by baselines.py and evaluate.py.
 
-A scored row is a dict with: recording_id, y (true temperature), species, person
-(the recordist, names normalised as in create_splits), group (leak group), and one
-prediction per model under the model's name.
-
-Within-cell skill: a cell is one (species, person) that holds scored
-recordings from at least 2 distinct leak groups. Inside each cell, both the truth and
-the prediction are centred on the cell's own means; within-cell MAE is the mean
-|centred prediction - centred truth| over those recordings, and the slope is the
-least-squares slope of centred prediction regressed on centred truth (1 is perfect,
-0 is no within-cell skill).
+A scored row: recording_id, y (true temperature), species, person (the recordist, as create_splits names it), group
+(leak group), and one prediction per model under the model's name. A cell is one (species, person) with scored
+recordings from at least 2 leak groups; truth and prediction are centred on the cell's means. Within-cell MAE is the
+mean |centred prediction - centred truth|; the slope regresses centred prediction on centred truth (1 is perfect).
 """
 from collections import defaultdict
 
@@ -80,10 +74,8 @@ def unit_key(r, unit):
 
 
 def resample(rows, unit, rng):
-    """Rows of as many units as there are, drawn with replacement (unit: person, group or
-    cell). A unit drawn twice appears twice. Copies of a recordist or cell get their own
-    person label, so they form separate cells; copies of a leak group get their own group
-    label and stay in their cell, as distinct sessions."""
+    """As many units (person, group or cell) as there are, drawn with replacement. A copied recordist or cell gets
+    its own person label (a separate cell); a copied leak group its own group label, in its cell."""
     assert unit in UNITS, unit
     by = defaultdict(list)
     for r in rows:
@@ -98,9 +90,8 @@ def resample(rows, unit, rng):
 
 
 def bootstrap(rows, metric, models, unit, n=N_BOOT, seed=0):
-    """Point value and 95% CI of metric for each model, and of model[1] - model[0] when
-    two models are given (paired: the same draws score both). metric is a METRICS name or a
-    function (rows, model) -> value."""
+    """Point value and 95% CI of metric (a METRICS name or a function (rows, model) -> value) per model, and of
+    model[1] - model[0] for two models, the same draws scoring both."""
     fn = metric if callable(metric) else METRICS[metric]
     rng = np.random.default_rng(seed)
     draws = defaultdict(list)
@@ -123,8 +114,7 @@ def bootstrap(rows, metric, models, unit, n=N_BOOT, seed=0):
 
 
 def cell_units(rows, unit):
-    """How many bootstrap units hold the recordings of the within-cell cells. Under 2, a
-    within-cell CI has no between-unit spread to measure and decides nothing."""
+    """How many bootstrap units hold the recordings of the within-cell cells."""
     return len({unit_key(r, unit) for v in cells(rows).values() for r in v})
 
 
@@ -144,12 +134,9 @@ def centred_errors(rows, model):
 
 
 def sign_flip(unit_sums):
-    """Exact one-sided sign-flip test of "below zero" on per-unit sums T_u.
-    The statistic is T = sum of T_u, where T_u sums (|model error| - |comparator error|) over
-    the unit's cell recordings, so T / N is the within-cell MAE difference. Every one of the
-    2^U sign assignments is scored; p = share with T_flip <= T. Assumes the units are
-    independent and, under the null, each T_u is as likely positive as negative (the two
-    predictions are exchangeable for each recording)."""
+    """Exact one-sided sign-flip test of "below zero": T_u sums |model error| - |comparator error| over a unit's
+    cell recordings, T = sum of T_u; p = share of the 2^U sign assignments with T_flip <= T. Assumes independent
+    units, each T_u symmetric under the null."""
     t = np.asarray(list(unit_sums), dtype=np.float64)
     u = len(t)
     if u == 0:
@@ -159,9 +146,6 @@ def sign_flip(unit_sums):
     p = float(np.mean(flips <= t.sum() + 1e-12))
     return {"p": p, "units": u, "below_zero": p <= SIGN_FLIP_ALPHA, "alpha": SIGN_FLIP_ALPHA}
 
-
-
-# ---------- within-species and across-outing skill ----------
 
 def within_species_slope(rows, model, min_n=3):
     """Prediction change per true degree inside species: truth and prediction centred on each
@@ -208,12 +192,11 @@ def outing_points(rows, model, control):
 
 
 def _corr(a, b, tol=1e-9):
-    """NaN when either side is constant (to rounding): a species-constant prediction has no
-    across-outing correlation, not a tiny one made of float noise."""
+    """Pearson correlation; NaN when either side is constant to rounding."""
     return float(np.corrcoef(a, b)[0, 1]) if len(a) > 2 and a.std() > tol and b.std() > tol else float("nan")
 
 
-ACROSS_CONTROL = "KNN"      # B3 (the old control) scores worse than the train mean (evaluation audit 2)
+ACROSS_CONTROL = "KNN"      # the old control is B3
 
 
 def across_outing(rows, model, control=ACROSS_CONTROL):
@@ -231,11 +214,9 @@ def across_outing(rows, model, control=ACROSS_CONTROL):
     return out
 
 
-# ---------- kNN place / day / hour control (train labels only) ----------
-
 KNN_K = 100
-KNN_W = (300.0, 15.0, 3.0)        # km, days, hours per unit distance; tuned leave-one-recordist-out
-KNN_MISSING = (2000.0, 60.0, 6.0)  # on fold-1 train (evaluation audit, analyse.py), with these penalties
+KNN_W = (300.0, 15.0, 3.0)        # km, days, hours per unit distance
+KNN_MISSING = (2000.0, 60.0, 6.0)  # the cost of a missing field
 KNN_GRID = ((10, 25, 50, 100), ((100, 15, 3), (300, 15, 3), (100, 30, 6), (300, 30, 1000), (50, 10, 3)))
 
 
@@ -264,8 +245,7 @@ def knn_features(rows):
 
 
 def knn_distance(a, b, w=KNN_W):
-    """Weighted sum of great-circle km, circular day-of-year gap and circular hour gap; a
-    missing field costs its KNN_MISSING value."""
+    """Weighted sum of great-circle km, circular day-of-year gap and circular hour gap."""
     la1, lo1 = np.radians(a[:, 0])[:, None], np.radians(a[:, 1])[:, None]
     la2, lo2 = np.radians(b[:, 0])[None], np.radians(b[:, 1])[None]
     h = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
@@ -285,8 +265,7 @@ def _knn_mean(d, y, k):
 
 
 def fit_knn(train, k=KNN_K, w=KNN_W):
-    """predict(rows) -> array: mean train temperature of the k nearest train recordings in place,
-    season and hour. Fitted on train labels only."""
+    """predict(rows) -> array: mean train temperature of the k nearest train recordings in place, season, hour."""
     ftr = knn_features(train)
     ytr = np.array([r["y"] for r in train], dtype=float)
     return lambda rows: _knn_mean(knn_distance(knn_features(rows), ftr, w), ytr, k)

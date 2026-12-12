@@ -1,16 +1,8 @@
 """First- and second-round networks: ChirpCNN (models A, B), EnvCNN (C) and the CNN v2 rhythm models.
 
-ChirpCNN (models A and B): 4 blocks of [conv 3x3, batch norm, ReLU, max pool 2x2] with
-16, 32, 64 and 128 channels, then global average pooling and one linear output.
-Input is one window, 1 x F x T (background subtracted, standardised per bin).
-
-RhythmCNN (CNN v2): ChirpCNN's listener with RhythmHead, which reads repeats up to 2.5 s apart.
-SpeciesRhythmCNN (species-aware CNN v2): the same listener; names the species, takes K rhythm readings and
-reads them with species-specific slopes that lean on the family's.
-
-EnvCNN (model C, envelope input): the same shape in 1D, 4 blocks of [conv k=9, batch norm,
-ReLU, max pool 4], global average pooling, one linear output. Input is 4 x 10,000: the
-envelope and the 2-4, 4-8 and 8-16 kHz octave traces at 2 kHz, in dB, standardised.
+ChirpCNN: 4 blocks of [conv 3x3, batch norm, ReLU, max pool 2x2], 16 to 128 channels, global average pooling, one
+linear output; input one window, 1 x F x T. EnvCNN: the same in 1D (conv k=9, max pool 4) on 4 x 10,000 envelope
+and 2-16 kHz octave traces. RhythmCNN and SpeciesRhythmCNN (CNN v2): ChirpCNN's listener with a rhythm head.
 """
 import resource
 
@@ -61,9 +53,7 @@ class RhythmHead(nn.Module):
 
 
 class RhythmCNN(nn.Module):
-    """CNN v2: ChirpCNN's listener (same layers, so its weights load by name) with RhythmHead in
-    place of the plain average, so it can read how regularly the song repeats, not only how much
-    of it there is."""
+    """CNN v2: ChirpCNN's listener (its weights load by name) with RhythmHead in place of the plain average."""
 
     def __init__(self):
         super().__init__()
@@ -83,13 +73,9 @@ def rhythm_autocorr(h, lags):
 
 
 class SpeciesRhythmHead(nn.Module):
-    """Species-aware CNN v2 decider. From the listener's per-step features f (B x 128 x T):
-    - clf: names the species from the time-averaged features (trained with a second, species loss);
-    - r: K rhythm readings from the rhythm autocorrelation (16 learned channels, 23 ms to 2.5 s) and the
-      time-averaged features;
-    - temperature = sum over species of p(species) x [A(species) + sum_k slope(species, k) x r_k], where
-      slope = the family's slope + a small, penalised species adjustment, so rare species lean on their family.
-    Parameter names match the frozen-feature probe, so a probe-trained head loads directly."""
+    """Species-aware CNN v2 decider on the listener's features f (B x 128 x T): clf names the species, r holds K
+    readings from the rhythm autocorrelation and the time-averaged features; temperature = sum over species of
+    p x [A + sum_k slope_k x r_k], slope = family slope + penalised species adjustment. Probe-trained heads load."""
     LAGS = 107
 
     def __init__(self, fam_of_species, base, K=4, c_in=CHANNELS[-1], channels=16):

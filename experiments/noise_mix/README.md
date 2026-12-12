@@ -227,6 +227,81 @@ script's list, the average minus xd_N1, from the same draws.
 - Against the expanded four-seed average it gains +3.6 species-balanced on val (range -0.1 to +7.2) and +1.4
   unit-balanced on dev (range -1.1 to +4.2).
 
+## Mixing code
+
+`model/noise_mix.py` implements the mix; its module docstring gives the draws and the arithmetic.
+
+### Donors and noise
+
+- Donors: cached train rows of fold-1, iNaturalist and the added xeno-canto rows whose background prominence stays
+  under 6 dB (`data/noise_pool.py`).
+- Noise: fresh white Gaussian noise for every window, shaped to the donor's background and read through the
+  project's spectrogram and envelope code, so the spectrogram matches the probe's stationary noise
+  (`experiments/naming_checks/noise_probe.py`) and the envelope channels fluctuate as a background's do. No noise
+  window repeats. The probe gave the envelope channels a constant at the donor's median band levels, flat at or near
+  0 after the background subtraction.
+- Ultrasound: a mixed group's env channels 6 and 7 (32 to 128 kHz) go to 0 before normalisation, with no flag, as
+  the trainer's 32 kHz cut-off sets them. The donors' backgrounds stop at 22 kHz, so without the blanking a mixed
+  group's audible band turns faint while its ultrasound still carries the loud song: channel 6's 99th percentile
+  reads 27.2 dB in mixed groups against 9.2 in clean faint ones. Dev recordings never have those channels.
+- Envelope offsets: donors.npz gives each recording's offsets exactly for fold-1, iNaturalist and xeno-canto train
+  rows. For the rest (ECO-train, whose shards no longer exist, and BioAcoustica) the code estimates them from the
+  background: channels 0 to 5 from the band power plus a constant (kappa, the median residual over donors.npz rows),
+  channels 6 and 7 from the channel-4 estimate plus the median of d_c - d_4 (omega).
+
+### The two numbers
+
+Both come from measured backgrounds only, fixed before any training run, with no val or dev score read.
+
+- LEVEL_DB = (14.7, 23.0) dB: the 5th and 33.3rd percentiles of the song levels of 6,000 training groups drawn as
+  stages 2 and 3 draw them (recording-uniform, consecutive windows) from xd_N1c's five caches (bootstrap sd 0.11 and
+  0.17 dB). The upper end marks the top of the training set's own faint third and equals D9's dev cut, 23 dB, to
+  0.03 dB; the lower end keeps a mixed window above the song rule's 13 dB, where the training set has few groups.
+  The probe's target, 19.44 dB, lies inside.
+- P_MIX = 0.35: with tau uniform on LEVEL_DB, noise acts on a drawn group with probability q = 0.815 (its own level
+  above tau); f = 0.333 of groups sit in the faint third with their own background, and r = 0.148 sit in it and
+  above a drawn tau. P_MIX = f / (q + r) = 0.346 gives a pass's faint range as many groups with a donor's
+  background as with their own. Mixed groups then make up 0.285 of a pass, about 7,500 of xd_N1c's 26,376; the
+  most likely donor recording (a recordist with one eligible recording, probability 1 / 1,190.5) comes up about 6.3
+  times a pass, under D9's limit of 14 draws of one item a pass (R6's pass length).
+
+### Check against the probe's pipeline
+
+The arithmetic differs from the probe's in two ways: it mixes pooled frames, not full-resolution frames before
+pooling, and it models the backgrounds (`p10_of_sum`; a power sum of the two 10th percentiles for the envelope)
+instead of recomputing them over every stored window of the recording (the cache holds song windows only). On 60
+iNaturalist train recordings, against the probe's own pipeline fed the same synthesised signals (shards, same donor,
+same absolute gain):
+
+- cached values differ by 0.53 dB (median absolute, channel 0) and 1.0 dB (envelope, mostly a constant: the
+  envelope's std agrees to 0.01 dB);
+- at a common gain the song level here sits 0.03 dB above the probe's at the median (10th to 90th percentile -1.3
+  to +1.3 dB);
+- the gain solved for tau differs by 0.1 dB (10th to 90th percentile -4.2 to +2.8).
+
+Absolute levels never enter: a gain common to a recording leaves the cached representation as it is, so only the
+noise's spectral shape and its level relative to the recording matter.
+
+### Envelope statistics
+
+First four windows; median over recordings, in dB, of the 99th percentile of broadband channel 0, its std over time,
+and the std of the 1-2 kHz channel. No set holds exact zeros. Stationary noise fluctuates less than real
+backgrounds do, so some gap remains.
+
+| Windows | Channel 0 p99 | Channel 0 std | 1-2 kHz std |
+|---|---|---|---|
+| Real faint dev recordings | 17.9 | 5.6 | 6.8 |
+| Clean faint training groups | 16.5 | 4.6 | 6.0 |
+| Loud dev third brought to the faint median by the code | 14.5 | 3.6 | 5.4 |
+| The same with the first version's constant envelope | 8.4 | 1.9 | 0.3 |
+| Mixed training groups | 13.5 | 3.4 | 5.4 |
+
+### Cost
+
+Synthesis (STFT, envelope, octave bands at 44.1 kHz) takes about 45 ms a window. A batch of 8 groups takes about
+610 ms of one worker's time with mixing against 15 to 30 ms without, so 6 workers supply a batch every 100 ms or so
+against a GPU step of about 300 ms.
+
 ## Files
 
 - `scores_NZ0.json`: counts, measures and ranges for both reads, the gate values and the verdict.

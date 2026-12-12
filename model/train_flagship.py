@@ -1,107 +1,40 @@
 """Train flagship CNN v3 (model/flagship.py) on the v3 cache. Train and val only; this script never scores test.
 
-    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0
-    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0 --resume
-    uv run --offline python -m model.train_flagship --out data/.cache/flagship/smoke --smoke
+    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0 [--resume | --smoke]
 
-Three stages in one network (passes P1, P2, P3; default 4, 4, 10):
-1. species: loss = CE(logits + log prior, smoothing 0.1); species-tempered draws (a species with probability
-   proportional to its train recordings ** 0.5, then one of its recordings uniformly);
-2. known species: p = one-hot(true); loss = L1(T) + 0.5 L1(adj_true, y - A0[true]) + 0.3 CE + 1e-3 penalty;
-   recording-uniform draws;
-3. joint: loss = L1(T(p_pred)) + L1(T(p_true)) + 0.5 L1(adj_true, y - A0[true]) + 1.0 CE + 1e-3 penalty, with
-   p_pred the model's posterior and p_true one-hot(true).
-A draw is a group of up to 4 consecutive song windows of one recording. A pass is as many windows as the cache
-has train windows (batches = ceil(windows / (4 x 8))). Batch 8 groups. AdamW (wd 1e-4 on weights), ResNet lr
-1e-4, the rest 1e-3; within each stage, linear warmup over 0.25 pass then cosine to 1/100. EMA 0.999 of the
-weights.
+Three stages in one network, PASSES passes each:
+1. species: CE(logits + log prior, label smoothing SMOOTH), DRAWS[1] draws;
+2. known species: p = one-hot(true); L1(T) + ADJ_W L1(adj_true, y - A0[true]) + CE_W[2] CE + PEN penalty;
+3. joint: L1(T(p_pred)) + L1(T(p_true)) + ADJ_W L1(adj_true, y - A0[true]) + CE_W[3] CE + PEN penalty.
+A draw is a group of up to W consecutive song windows of one recording; a pass holds the cache's train window count.
+Per stage a warmup of WARMUP_PASS pass, then cosine to LR_FLOOR; EMA weights; a stage with 0 passes is skipped.
 
-Options for the thermal experiment (all off by default, so the v3 recipe is unchanged): --draws recordist (stages
-2 and 3 draw a recordist with probability proportional to their train recordings ** 0.5, then a recording);
---dropout and --wd (regularisation); --pairs N (stages 2 and 3 add N warm/cool twin pairs per batch, built by
-flagship.warm_group from the family coefficients of model.thermal; loss THERMAL_W x a band on the true-species
-temperature gap, 0.5 to 1.5 x (dt_w - dt_c); TWIN_CE_W x twin naming, 0 here); --process-p (ordinary items
-processed like an unwarped twin, so the twins' processing is not a twin-only cue). The twins' draws come from
-their own random stream, so a run with --pairs sees the same ordinary batches as one without.
+Options, each off by default so a run without it trains as before:
+--task naming: CE only in every stage; temperature: stage 2's true-species terms, no CE, in every stage. Nothing
+  else changes (draws, schedule, restarts, EMA, seed).
+--eco-cache, --extra-cache NAME=PATH (contract: model.finetune_eco): add the cache's "train" part only; a run that
+  trains temperature draws only its lossless rows with a temperature. Species list, families and bases always come
+  from fold-1 train.
+--exclude-ids FILE: prior, pass length, BatchNorm windows and bases leave the listed recordings out; a list that
+  would empty a species stops the run. The prior and pass length always cover exactly the recordings drawn.
+--init-from PATH (notes/DECISIONS.md R16): copy the parameters, never the buffers, of another run's passes/pNN.pt
+  ("ema"); that run must have this run's species table. Fresh AdamW, EMA from the loaded weights.
+--schedule single: one warmup and one cosine over all passes; stages and draws unchanged.
+--lr-plateau: in the final stage the rate holds after warmup and is cut by PLATEAU_CUT (at most PLATEAU_MAX_CUTS
+  times) when the half-A measure's trailing mean gains under MIN_DELTA for PLATEAU_PATIENCE passes; state in ckpt.pt.
+--pairs N: N warm/cool twin pairs per batch in stages 2 and 3 (flagship.warm_group, coefficients from --thermal),
+  loss thermal_loss, from their own stream.
+--group-readings FAMILIES (notes/DECISIONS.md R17): routing in flagship's module docstring; the families go in
+  run.json's settings, from which load_for_scoring and finetune_eco.load_v3 rebuild the network.
+--noise-mix PATH: model.noise_mix, from each item's own stream.
 
---task (default both = the v3 recipe) switches one task's loss off and changes nothing else (draws, schedule,
-restarts, EMA, seed): naming = CE only in every stage; temperature = the stage-2 true-species terms
-(L1(T(p_true)) + 0.5 L1(adj) + 1e-3 penalty, no CE) in every stage. For the split-network experiment.
---eco-cache (naming only) adds ECO-train to the train part (finetune_eco.Joint; ECO-test stays out): species list,
-families and bases from fold-1 train alone, so the run names v3's species; the prior covers the combined train.
---extra-cache NAME=PATH (repeatable, any task) adds the train part of an extra cache the same way (the contract
-is in model.finetune_eco's docstring). Only the part "train" is drawn: ECO-test and the dev part of the cache
-named inat never are. A naming run draws every train recording of an extra cache; a run that trains the
-temperature head (task both or temperature) draws only its lossless recordings with a temperature, so every
-drawn recording has a label and the losses are unchanged. Species list, families and bases still come from
-fold-1 train alone.
---exclude-ids FILE (one recording id per line) drops the listed recordings from training: they are not drawn,
-and the prior, the pass length, the BatchNorm windows and the species bases are computed without them. The
-species list is fold-1 train's own; a list that would empty a species stops the run. Val is not touched. Listed
-ids that are not training recordings change nothing and are counted in the start-up line. A base moves mostly
-where a species loses labels of its own; the other species of the same families move only through the family
-mean (on experiments/temp_labels/tier_d_train_ids.txt: 194 of 203 bases move, by 0.90 C at most for the 26
-species that lose a label and by 0.034 C at most for the rest).
-The prior and the pass length are always computed from exactly the recordings the run draws from.
---init-from PATH (notes/DECISIONS.md R16) starts the network from the parameters of a passes/pNN.pt (its "ema"
-weights) of another run on the same species list (checked against that run's run.json). Parameters only: the
-buffers (fam, A0, log_prior and the BatchNorm statistics) stay this run's own, so the bases, families and prior are
-this run's; the BatchNorm statistics never reach an output (training uses batch statistics, every val read
-recomputes them). The file's run must have this run's species table (species, families, base), else the run
-stops. Nothing else carries over: a fresh AdamW, the EMA starts from the loaded weights. The file's
-sha256 is in run.json's settings. With a stage's pass count 0 that stage is skipped (--passes 0,4,10 starts in
-stage 2).
-
-Options for the training-method investigation (experiments/train_method; all off by default, so a run with none
-of them trains exactly as before: same learning rate at every step, same draws, same losses):
---schedule single: one warmup (WARMUP_PASS of a pass) and one cosine to LR_FLOOR over all passes of all stages,
-  instead of a warmup and cosine restarting in each stage; stages (losses) and draws are unchanged.
---draws-all-tempered: species-tempered draws (as stage 1's) in every stage.
---lr-scale X: both parameter groups' learning rates times X (their 10x ratio kept).
---temp-w X: the temperature loss terms (L1(T(p_pred)), L1(T(p_true)), 0.5 L1(adj)) times X; CE, the 1e-3
-  penalty and the twins' loss keep their weights.
---lr-plateau (needs the val read; stages schedule only): in the final stage (the last with passes), after
-  warmup the learning rate holds at its peak; at each pass end the run's primary measure is read on half A of
-  val (half_a: a fixed, seeded half of val's recordists, Poveda as one): recordist-balanced error for the
-  temperature and both tasks, recordist-balanced top-1 for naming. When its trailing mean over PLATEAU_SMOOTH
-  passes has not improved by MIN_DELTA (0.02 °C or 0.5 point) for PLATEAU_PATIENCE passes, the learning rate is
-  multiplied by PLATEAU_CUT, at most PLATEAU_MAX_CUTS times. The plateau state is in ckpt.pt, so it survives
-  --resume. Every new setting is recorded in run.json, and every run's settings hold half_seed and the half-A
-  recordist list itself, so half A and its complement half B are reproducible from run.json alone
-  (model.select_pass reports any run on them, --half-from another run's list).
-
---noise-mix PATH (off by default; notes/DECISIONS.md D9 and R14): each train group is mixed, with
-model.noise_mix's fixed probability, with stationary noise shaped to a donor recording's background, at a song
-level drawn from its fixed range (the module docstring has the arithmetic and the derivation). PATH is the noise
-pool pass's folder (data/.cache/noise_d9) or its donors.npz. The run stops unless every eligible donor is one of
-its training recordings and none is a val, test, dev or locked row. The draws come from each item's own stream, so
-the batches' other draws are those of a run without the option; settings and fingerprints record the mixing.
-
---group-readings FAMILIES (comma-separated, off by default; notes/DECISIONS.md R17): the classes of these families
-read temperature through their own readings (flagship's module docstring has the routing; every loss term and the
-val read go through temperature() and adjustment(), so all of them are routed). The families are in run.json's
-settings, from which load_for_scoring and finetune_eco.load_v3 (so score_split) rebuild the network. A val pass
-file has no family field: a class's family is run.json's species table (species, fam_of_species, families), and
-flagship.group_mask(table, families) gives the in-group classes in species_list order.
-
-Per-pass saves (every run with the val read): after each pass's val read, the EMA weights with their BatchNorm
-statistics recomputed (exactly what was evaluated) go to passes/pNN.pt (NN = the pass's index over the whole
-run; "ema", stage, pass; no run info, so equal weights hash equal. The BatchNorm statistics are already the
-evaluated ones: load the weights as they are and do not recompute; flagship.load_for_scoring recomputes on v3
-train only, which is wrong for --eco-cache runs) and the per-recording val predictions to passes/pNN_val.npz: ids, species (true),
-person, y, T (posterior temperature), logits (mean over groups, without the log prior), log_prior, species_list;
-enough for model.select_pass to recompute pooled, species- and recordist-balanced measures. Both are written
-atomically (temporary file, then os.replace) and their sha256 recorded in that pass's history.jsonl entry;
---resume checks every recorded file against its hash and refuses on a mismatch or a missing file.
-
-Safeguards: a non-finite loss stops the run ("diverged"); a pass-mean temperature L1 above 1.5 x the lowest
-earlier pass mean of the same stage stops it ("unstable"); nothing else is watched. ckpt.pt every 200 batches and
-at each pass end (model, EMA, optimiser, scheduler position, stage, pass, batch, torch / MPS / numpy / python
-RNG states, the pass's running losses); every batch's
-draws and augmentation come from (seed, stage, pass, batch), so --resume repeats exactly what a run without the
-stop would have done. last.pt (model + EMA) at each pass end; never "best". The val read after each pass is for
-monitoring only (EMA weights, BatchNorm statistics recomputed on 2,000 train windows); nothing is chosen on it.
-Resume refuses if the code, the cache or a setting changed.
+Per pass with the val read: passes/pNN.pt (EMA weights with the BatchNorm statistics evaluated; load as they are)
+and passes/pNN_val.npz (ids, species, person, y, T, logits without the prior, log_prior, species_list), written
+atomically with their sha256 in history.jsonl; --resume refuses a missing or changed file. A non-finite loss stops
+the run ("diverged"), and so does a pass-mean temperature L1 over U2_RISE x the stage's lowest earlier one
+("unstable"). ckpt.pt every CKPT_EVERY batches and at each pass end; draws come from (seed, stage, pass, batch), so
+--resume repeats the run exactly, and refuses if the code, the cache or a setting changed. The val read only
+monitors: nothing is chosen on it.
 
 Writes to --out: run.json, history.jsonl, ckpt.pt, last.pt, and passes/ with the val read.
 """
@@ -124,7 +57,7 @@ from torch.utils.data import DataLoader
 from model import metrics, paths
 from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches, TrainGroups, _loader, bn_groups,
                             cosine_factor, group_mask, recompute_bn,
-                            eval_groups, group_rows, n_params)
+                            eval_groups, n_params)
 from model.train import species_table
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -143,8 +76,8 @@ CKPT_EVERY = 200
 SMOKE_BATCHES, SMOKE_WARMUP = 200, 20
 U2_RISE = 1.5
 LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty", "thermal", "thermal_gap", "ce_twin")
-THERMAL_W, TWIN_CE_W = 1.0, 0.0        # twin naming off: the treatment differs from the control by the band only
-THERMAL_BAND = (0.5, 1.5)               # the warm - cool gap must be 0.5 to 1.5 x the implied 2 dt
+THERMAL_W, TWIN_CE_W = 1.0, 0.0
+THERMAL_BAND = (0.5, 1.5)               # x the implied warm - cool gap
 TASKS = ("both", "naming", "temperature")
 SCHEDULES = ("stages", "single")
 POVEDA = "Poveda"                       # val's largest recordist: every name holding it counts as one recordist
@@ -153,11 +86,8 @@ PLATEAU_SMOOTH, PLATEAU_PATIENCE, PLATEAU_CUT, PLATEAU_MAX_CUTS = 3, 2, 0.3, 2
 MIN_DELTA = {"temperature": 0.02, "naming": 0.005}     # °C; 0.5 point of top-1 as a fraction
 
 
-# ---------- losses ----------
-
 def stage_loss(model, out, stage, y, sp, task="both", temp_w=1.0):
-    """The spec's per-stage loss. Returns (loss, parts); parts not used by a stage are absent. task: see --task;
-    temp_w: see --temp-w."""
+    """(loss, parts) of one stage; parts a stage does not use are absent. task and temp_w as --task and --temp-w."""
     ce = F.cross_entropy(out["logits"] + model.log_prior, sp, label_smoothing=SMOOTH)
     if task == "naming" or (stage == 1 and task == "both"):
         return ce, {"loss": ce, "ce": ce}
@@ -177,9 +107,8 @@ def stage_loss(model, out, stage, y, sp, task="both", temp_w=1.0):
 
 
 def thermal_loss(model, out, sp, dt, ce_w):
-    """Twins come in (warm, cool) order with offsets dt_w > 0 > dt_c. The true-species temperature gap between them
-    must lie within THERMAL_BAND x (dt_w - dt_c) (a band, not a point: field coefficients are attenuated by label noise, so
-    the implied size is uncertain); the twins are also named with the true species (tempo-invariant naming)."""
+    """Twins in (warm, cool) order, dt_w > 0 > dt_c: a penalty outside THERMAL_BAND x (dt_w - dt_c) on their
+    true-species temperature gap, plus ce_w x CE naming the twins."""
     t = model.temperature(F.one_hot(sp, model.A.shape[0]).to(out["r"].dtype), out["r"])
     gap, want = t[0::2] - t[1::2], dt[0::2] - dt[1::2]
     band = (F.relu(THERMAL_BAND[0] * want - gap) + F.relu(gap - THERMAL_BAND[1] * want)).mean()
@@ -187,8 +116,6 @@ def thermal_loss(model, out, sp, dt, ce_w):
     loss = THERMAL_W * band + TWIN_CE_W * ce_w * ce
     return loss, {"thermal": band, "thermal_gap": (gap / want).mean(), "ce_twin": ce}
 
-
-# ---------- EMA and BatchNorm ----------
 
 class EMA:
     def __init__(self, model, decay=EMA_DECAY):
@@ -207,8 +134,8 @@ class EMA:
 
 @torch.no_grad()
 def predict(model, cache, recs, dev, batch_groups=BATCH_GROUPS, workers=0, p_of=None):
-    """Recording-level predictions: all song windows in consecutive groups of 4, logits and T averaged over the
-    groups. T uses the model's posterior, or p_of(recording) if given. Model must be in eval mode."""
+    """Recording-level predictions in eval mode: logits and T averaged over eval_groups; T from the model's
+    posterior, or p_of(recording) if given."""
     groups, owner = [], []
     for k in recs:
         for g in eval_groups(cache.rec_rows[k]):
@@ -240,8 +167,6 @@ def val_read(ema_model, cache, train_recs, val_recs, records, species, dev, work
             "val_top1": top1}, m, pred
 
 
-# ---------- run bookkeeping ----------
-
 def _sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -271,8 +196,6 @@ def file_sha(path):
             h.update(chunk)
     return h.hexdigest()
 
-
-# ---------- per-pass saves, val halves and the plateau ----------
 
 def recordist(person):
     return POVEDA if POVEDA in person else person
@@ -317,8 +240,8 @@ def recordist_score(arr, kind, keep=None):
 
 
 def save_pass(out, g, model, arrays, stage, pas):
-    """passes/pNN.pt (the evaluated weights) and passes/pNN_val.npz, atomically; their history.jsonl fields.
-    No run info inside, so equal weights give equal bytes and hashes (a resumed run's included)."""
+    """Write passes/pNN.pt (evaluated weights, no run info) and passes/pNN_val.npz atomically; returns their
+    history.jsonl fields."""
     d = out / "passes"
     d.mkdir(exist_ok=True)
     buf = io.BytesIO()
@@ -342,10 +265,9 @@ def verify_passes(out, hist):
 
 
 def init_from(model, path, table):
-    """Copy the parameters of a passes/pNN.pt into model, never a buffer. Stops unless the file's run.json (two
-    folders up) has this run's species table (species, families, fam_of_species and base: the loaded A starts at
-    the file's base, so it must be this run's) and every parameter of the model but the group readings
-    (--group-readings, absent from a run without them) is in the file. Returns the file's sha256."""
+    """Copy the parameters of a passes/pNN.pt into model, never a buffer; returns the file's sha256. Stops unless
+    the file's run.json (two folders up) has this run's species table (species, families, fam_of_species, base) and
+    the file holds every parameter but the group readings."""
     path = Path(path)
     run = path.parent.parent / "run.json"
     if not run.exists():
@@ -368,8 +290,8 @@ def init_from(model, path, table):
 
 
 def plateau_step(pl, value, kind):
-    """One pass end of --lr-plateau. pl: {"hist", "best", "bad", "cuts"} (in ckpt.pt), value: the half-A
-    measure. Lower is better inside (naming's top-1 is negated). Returns the trailing mean, in value's units."""
+    """One pass end of --lr-plateau; pl: {"hist", "best", "bad", "cuts"}, value: the half-A measure. Returns the
+    trailing mean in value's units."""
     sign = 1.0 if kind == "temperature" else -1.0
     pl["hist"].append(sign * value)
     m = float(np.mean(pl["hist"][-PLATEAU_SMOOTH:]))
@@ -387,9 +309,8 @@ def final_stage(passes):
 
 
 def lr_factor(schedule, passes, stage, pas, b, nb, plateau_cuts=None):
-    """Learning-rate factor of batch b of pass pas of a stage. stages: per-stage warmup and cosine (v3); single:
-    one warmup and cosine over the whole run; plateau_cuts (an int, with --lr-plateau): in the final stage, after
-    warmup, PLATEAU_CUT ** cuts."""
+    """Learning-rate factor of batch b of pass pas of a stage under `schedule`; plateau_cuts (with --lr-plateau):
+    PLATEAU_CUT ** cuts in the final stage after warmup."""
     warm = max(1, round(WARMUP_PASS * nb))
     if schedule == "single":
         return cosine_factor(sum(passes[:stage - 1]) * nb + pas * nb + b, sum(passes) * nb, warm, LR_FLOOR)
@@ -476,8 +397,7 @@ def main(argv=None, records=None):
             records.update(eco_records())
     from model import finetune_eco as fe    # imported here: finetune_eco imports this module
     v3_train, v3_val = cache.recordings("train"), cache.recordings("val")
-    if a.eco_cache or a.extra_cache:        # v3's cache, ECO-train and the extras' train parts as one view; the
-        # held parts (ECO-test as "eco_test", the inat dev part as "inat_dev") are in the view and never drawn
+    if a.eco_cache or a.extra_cache:        # one view; held parts ("eco_test", "inat_dev") are never drawn
         cache = fe.Joint(cache, a.eco_cache, with_eco=bool(a.eco_cache), extras=a.extra_cache)
         clash = sorted(set(records) & set(cache.extra_records))
         if clash:
@@ -510,7 +430,6 @@ def main(argv=None, records=None):
         if not left["excluded"]:
             raise SystemExit(f"{a.exclude_ids} names no training recording")
     y = {k: float(records[k]["y"]) for k in train_recs + val_recs}
-    # species list, families and bases from fold-1 train only, so an ECO run names exactly v3's species
     table = species_table([records[k] for k in v3_train], {k: float(records[k]["y"]) for k in v3_train})
     species = table["species"]
     if left["excluded"]:                    # bases without the excluded labels; the species list must survive
@@ -552,7 +471,7 @@ def main(argv=None, records=None):
         warm_b, carrier, warm_table = thermal.warm_coefficients(json.loads(Path(a.thermal).read_text()), records,
                                                                  train_recs)
     init_sha = None
-    if a.init_from:                         # parameters only; the EMA starts from them, the optimiser is fresh
+    if a.init_from:
         init_sha = init_from(model, a.init_from, table)
         ema = EMA(model)
     persons = {k: records[k]["person"] for k in train_recs}
@@ -585,7 +504,7 @@ def main(argv=None, records=None):
     if a.init_from:
         settings["init_from"] = {"file": str(Path(a.init_from).resolve()), "sha256": init_sha}
     mixer = None
-    if a.noise_mix:                         # D9 noise mixing; without the option nothing here changes
+    if a.noise_mix:
         from model import noise_mix
         mixer = noise_mix.NoiseMix(a.noise_mix, train_recs, noise_mix.held_ids(cache), a.seed)
         settings["noise_mix"] = mixer.settings()
@@ -595,7 +514,7 @@ def main(argv=None, records=None):
           "index_sha": _sha((cache.root / "index.csv").read_bytes()),
           "labels_sha": _sha(json.dumps([[k, y[k], records[k]["species"], records[k]["family"]]
                                          for k in train_recs + val_recs]).encode())}
-    if mixer is not None:                   # the mixing code is part of a resume's check only when it is used
+    if mixer is not None:
         fp["noise_code_sha"] = _sha(b"".join((ROOT / p).read_bytes() for p in noise_mix.CODE))
     info = {"model": "flagship_v3", "cache": str(cache.root.resolve()), "settings": settings, "fingerprints": fp,
             "species": table, "prior": prior, "train_recordings": len(train_recs), "val_recordings": len(val_recs),

@@ -125,7 +125,9 @@ one recordist, per species holding both, the 4th-largest's "unknown" labels minu
 | Drop one-value sessions over 3 h | 217 | 2.9% | 58 | 0 | 2 | 2 | 2 |
 | Earlier lamp, cage, unknown words | 527 | 6.9% | 67 | 1 | 5 | 6 | 6 |
 
-- **Drop D:** nearly free; no species loses more than 4 recordings.
+- **Drop D:** nearly free; no species loses more than 4 recordings. Trained with `--exclude-ids tier_d_train_ids.txt`,
+  194 of 203 species bases move: by 0.90 °C at most for the 26 species that lose a label, and by 0.034 °C at most
+  for the rest, which move only through the family mean.
 - **Drop C:** falls on three grasshoppers, Chorthippus mollis 169 to 51, C. brunneus 96 to 38, C. biguttulus 221 to
   117, plus C. rubratibialis 13 to 1, Modestana ebneri 2 to 0, Bicolorana kraussi 10 to 8. Their temperature range
   barely moves (mean loss 0.33 °C over the touched species): bulb labels sit mid-range.

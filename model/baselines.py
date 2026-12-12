@@ -3,22 +3,15 @@
     uv run python model/baselines.py --split exp1_fold1            # val, for debugging only
     uv run python model/baselines.py --split exp1_fold1 --eval test  # refused while data/TEST_LOCK exists
 
-Fit population: exactly the CNN's train recordings, that is train rows of the split file
-that are in clips.csv with at least one song window. Val and test are scored on the rows
-marked val and test in the scored list (data/splits/scored/; the same val the CNN early-stops on).
-
-- B0: the train mean.
-- B1: species mean, else genus, else family, else B0.
-- B2 (Dolbear-style, Exp1 and Exp2 only): the rate is the autocorrelation peak of the
-  stored envelope inside a band of the group's median train rate x/÷ 1.5 (group: species in
-  Exp1, genus in Exp2). Per family, a slope on log rate shared by its groups, fitted on
-  group-demeaned train data; per group, an intercept. A recording without a usable rate,
-  group or slope falls back to B1, and the share that did is reported.
-- B3: the mean temperature of the most specific train cell with 3 or more rows among
-  person x month, country x month and month (else B0), plus a linear adjustment for hour
-  of day (sin, cos, missing flag) and native sample rate (category; under 20 train rows
-  pooled as "other"). The adjustment is fitted on train residuals against
-  leave-one-leak-group-out cell means.
+Fit on the CNN's train recordings (the split file's train rows with a song window in clips.csv); val and test are
+the scored list's rows (data/splits/scored/).
+- B0: the train mean. B1: species mean, else genus, else family, else B0.
+- B2 (Dolbear-style, Exp1 and Exp2 only): rate = the envelope's autocorrelation peak in a band of the group's
+  (species in Exp1, genus in Exp2) median train rate x/÷ 1.5; per family a slope on log rate fitted on
+  group-demeaned train data, per group an intercept; no usable rate, group or slope falls back to B1 (share reported).
+- B3: the mean of the most specific train cell with 3 or more rows among person x month, country x month and month
+  (else B0), plus a linear adjustment for hour of day (sin, cos, missing flag) and native rate (under 20 train rows
+  pooled as "other"), fitted on train residuals against leave-one-leak-group-out cell means.
 """
 import argparse
 import csv
@@ -53,11 +46,8 @@ CAT_MIN = 20
 MODELS = ("B0", "B1", "B2", "B3")
 
 
-# ---------- test lock ----------
-
 def lock_files():
-    """The TEST_LOCK files in force: this checkout's own and the one of the data root it reads (model.paths).
-    Either one locks the test rows, so a checkout without the file cannot unlock another checkout's data."""
+    """The TEST_LOCK files in force: this checkout's own and its data root's (model.paths); either one locks."""
     return [p for p in dict.fromkeys((LOCK, ROOT_LOCK)) if p.exists()]
 
 
@@ -67,8 +57,6 @@ def check_lock(evaluating):
         raise SystemExit(f"refused: {locks[0]} exists. Test scores wait until the training "
                          "settings and evaluation code are frozen; the lock is removed in its own commit.")
 
-
-# ---------- rates ----------
 
 def autocorr(env, max_lag=MAX_LAG):
     """Normalised autocorrelation of a window's envelope, lags 0..max_lag."""
@@ -81,11 +69,8 @@ def autocorr(env, max_lag=MAX_LAG):
 
 
 def peak_rate(ac, lo_hz, hi_hz):
-    """Rate (Hz) of the largest local autocorrelation peak with lag in [1/hi, 1/lo], or None
-    if there is none or it is below R_MIN. Known limit: on a strictly periodic signal every
-    multiple of the period peaks almost as high, so the rate can come out divided by a whole
-    number; real songs jitter, which favours the period. A near-tie rule (shortest of the
-    peaks within 10% of the largest) passed one fewer pilot hand-check window (16/20 vs 17/20)."""
+    """Rate (Hz) of the largest local autocorrelation peak with lag in [1/hi, 1/lo], or None if there is none or it
+    is below R_MIN (notes/METHOD.md: the whole-number divisor limit)."""
     a = max(int(math.floor(ENV_SR / hi_hz)), 1)
     b = min(int(math.ceil(ENV_SR / lo_hz)), len(ac) - 2)
     if b <= a:
@@ -103,8 +88,6 @@ def recording_rate(acs, lo_hz, hi_hz):
     rates = [r for r in (peak_rate(a, lo_hz, hi_hz) for a in acs) if r is not None]
     return float(np.median(rates)) if rates else None
 
-
-# ---------- B0, B1 ----------
 
 def fit_b0(train):
     return float(np.mean([r["y"] for r in train]))
@@ -126,8 +109,6 @@ def fit_b1(train):
         return b0
     return predict
 
-
-# ---------- B2 ----------
 
 def fit_b2(train, acs, group_key, b1):
     """acs: recording_id -> list of autocorrelations of its song windows.
@@ -177,8 +158,6 @@ def fit_b2(train, acs, group_key, b1):
     predict.slopes, predict.banded = slope, banded
     return predict
 
-
-# ---------- B3 ----------
 
 LEVELS = (("person", "month"), ("country", "month"), ("month",))
 
@@ -249,14 +228,11 @@ def fit_b3(train):
     return predict
 
 
-# ---------- data ----------
-
 LOCKED_SPLITS = ("exp1_fold1",)       # the development file whose test rows the lock guards
 
 
 def locked_test_ids():
-    """Recordings whose temperature is hidden: the test rows of LOCKED_SPLITS while data/TEST_LOCK
-    exists, else none. Split-scoped because every eligible recording is test in some file."""
+    """Recordings whose temperature is hidden: the test rows of LOCKED_SPLITS while data/TEST_LOCK exists."""
     if not lock_files():
         return set()
     return {r["recording_id"] for name in LOCKED_SPLITS
@@ -264,9 +240,8 @@ def locked_test_ids():
 
 
 def load_rows():
-    """Eligible records with temperature y, normalised person, leak group, native rate, and the
-    place and time fields of the kNN control. While data/TEST_LOCK exists, y is None for every
-    locked test recording, so nothing downstream can read a test temperature by accident."""
+    """Eligible records with temperature y, normalised person, leak group, native rate, and the kNN control's place
+    and time fields. While data/TEST_LOCK exists, y is None for every locked test recording."""
     import create_splits as cs
     rows = cs.load_rows()
     groups = cs.leak_groups(rows)
@@ -366,8 +341,7 @@ def run(name, evaluating, rows, windows, spectro=SPECTRO):
 
 
 def fingerprints(name):
-    """What the baseline predictions were made from; split_sha is train.split_sha, so it
-    matches the runs' value for the same split file and scored list."""
+    """What the baseline predictions come from; split_sha equals the v2 trainer's split_sha."""
     from model import train
     return {"records_sha": train.records_sha(load_rows()), "clips_sha": train.file_sha(DATA / "clips.csv"),
             "config_sha": train.config_sha(), "split_sha": train.split_sha(name),

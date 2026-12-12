@@ -3,59 +3,29 @@
     uv run --offline python -m model.finetune_eco --out data/.cache/flagship/eco_s0            # with ECO
     uv run --offline python -m model.finetune_eco --out data/.cache/flagship/eco_ctrl_s0 --control
 
-Both runs start from v3's EMA weights (data/.cache/flagship/v3_s0/last.pt, never written) and take exactly the
-same optimiser steps: PASSES passes of NB batches, NB fixed from the combined train windows, stage 3's joint
-loss, recording-level draws, learning rates LR_SCALE x v3's with v3's warm-up and cosine schedule, EMA as v3.
-The only differences: the treatment draws from fold-1 train + ECO-train and uses the species prior of that
-combined set; the control draws from fold-1 train only and keeps v3's prior.
+Both runs start from v3's EMA weights (data/.cache/flagship/v3_s0/last.pt, never written) and take the same steps:
+PASSES passes of NB batches (NB from the combined train windows), stage 3's loss, recording-level draws, LR_SCALE x
+v3's rates with v3's schedule, EMA as v3. The treatment draws fold-1 train + ECO-train with that set's prior; the
+control draws fold-1 train with v3's prior. Temperature terms use only rows with an air temperature; every window
+takes v3's standardisation. Writes to --out: run.json, history.jsonl, last.pt (model, ema, info).
 
-Temperature terms use only recordings with an air temperature (ECO substrate values and unlabelled ECO
-recordings train naming only). ECO windows are standardised with v3's statistics (Joint takes them from the
-v3 cache). BatchNorm statistics are recomputed at scoring time on each run's own train mix.
-
-Writes to --out: run.json, history.jsonl, last.pt (model, ema, info), as train_flagship does.
-
-Extra caches (Joint's `extras`, train_flagship --extra-cache NAME=PATH): more recordings of fold-1 train's
-species from other sources, each source in its own cache folder. The contract of such a folder:
-- index.csv, meta.json, spec.npy, env.npy: the v3 cache layout (model.cache_v3.build, as model.cache_eco writes
-  for ECOSoundSet), song windows only. index.csv's part column is "train" for a training recording and "val"
-  for a held one. Recording ids are unique across every cache of a run. The folder's own standardisation in
-  meta.json is not used: every window is scaled with v3's statistics. The arrays must hold exactly the rows
-  of index.csv (check_arrays, for every cache of a view, when the view is built).
-- records.csv, one row per recording of index.csv and no others, with the columns
-    recording_id   as in index.csv
-    species        a species of fold-1 train's list (the trainer stops on any other, in a train or a dev row)
-    unit           the recordist key, or the linked unit when accounts were linked; it is the recordist of
-                   recordist draws, of the recordist-balanced measures and of the recordist bootstrap, so one
-                   string must mean one person or linked unit across caches. Extra-cache units are compared
-                   with each other as written (logins that differ by a digit are different people): a dev
-                   unit may not be a train unit of any extra cache (the view stops). Against the recordists
-                   of fold-1 and ECOSoundSet they are compared by unit_key (create_splits.name_key: case,
-                   accents, spaces, digits and punctuation dropped). There the trainer stops on any
-                   recording, train or dev, whose unit is a held recordist (check_held_units) and on a dev
-                   unit that is a fold-1 train or ECO-train recordist; a train unit that is such a recordist
-                   is drawn as that recordist (link_units)
-    part           train or dev; must agree with index.csv (train with "train", dev with "val")
-    source         where the recording came from (free text, kept for reports)
-    lossless       1 for a lossless file (wav, flac), 0 for a lossy one (mp3, m4a)
-    temperature_c  optional column; the air temperature in degrees C, from 0 to 50, or blank (any other value
-                   stops the run)
-  A records file with an eco_part column is refused: an ECOSoundSet cache is never an extra cache.
-- No recording id of the fold-1 split file (train, val, test or dropped) and no ECOSoundSet recording id may
-  appear in an extra cache: such a folder is refused whole (reserved_ids).
-- NAME is lower case ([a-z][a-z0-9_]*), not "v3" or "eco". Only the cache named "inat" may hold a dev part; it
-  becomes the part "inat_dev" of the joint view. A dev row in any other cache stops the run.
-Only the part "train" is ever drawn (train_recordings, check_train). Naming runs draw every train recording of
-an extra cache; runs that train the temperature head (task both or temperature) draw only its lossless
-recordings with a temperature, and stop when an extra cache has none. The trainer prints each extra cache's
-counts (used, left out for no temperature, left out as lossy, excluded) and saves them in run.json.
+Extra caches (Joint's `extras`, train_flagship --extra-cache NAME=PATH; NAME [a-z][a-z0-9_]*, not "v3" or "eco"):
+- index.csv, meta.json, spec.npy, env.npy in the v3 layout (model.cache_v3.build), song windows only, part "train"
+  or "val"; the arrays hold exactly index.csv's rows (check_arrays); meta.json's own standardisation is unused.
+- records.csv, one row per recording of index.csv: recording_id; species (in fold-1 train's list); unit (the
+  recordist key: one person or linked unit across caches); part (train or dev, as "train" or "val"); source;
+  lossless (1 or 0); temperature_c (optional, 0 to 50 or blank). A records file with an eco_part column is refused.
+- No id of the fold-1 split file or of ECOSoundSet (reserved_ids). Only "inat" may hold a dev part ("inat_dev").
+Units of extra caches compare with each other as written (a dev unit may not be a train unit of any extra cache),
+and with fold-1 and ECOSoundSet by unit_key: a held recordist's unit stops the run (check_held_units), as does a
+dev unit that is a fold-1 or ECO train recordist; a train unit that is one draws as that recordist (link_units).
+Only part "train" is drawn; a run that trains temperature draws only lossless rows with a temperature and stops
+when an extra cache has none. Per-cache counts go to run.json.
 """
 import argparse
-import copy
 import csv
 import json
 import math
-import os
 import re
 import sys
 import time
@@ -68,7 +38,7 @@ from torch.utils.data import DataLoader
 
 from model import paths
 from model import train_flagship as tf
-from model.flagship import (CACHE, ENV_T, N_BINS, SPEC_T, W, Cache, Flagship, GroupBatches, TrainGroups, available,
+from model.flagship import (CACHE, ENV_T, N_BINS, SPEC_T, W, Cache, Flagship, GroupBatches, TrainGroups,
                             cosine_factor, readings_group)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,8 +94,7 @@ def extra_records(root, name):
 
 
 def unit_key(name):
-    """The key under which two spellings name one recordist: create_splits.name_key (lower case, accents,
-    spaces, digits and punctuation dropped; a name with no Latin letter is kept as written)."""
+    """The key under which two spellings name one recordist: create_splits.name_key."""
     if str(ROOT / "data") not in sys.path:
         sys.path.insert(0, str(ROOT / "data"))
     import create_splits
@@ -133,8 +102,8 @@ def unit_key(name):
 
 
 def check_arrays(name, cache):
-    """Stop unless the cache's arrays hold exactly the windows its index lists: index rows 0..n-1 each once,
-    spec.npy n x 2 x N_BINS x SPEC_T and env.npy n x 8 x ENV_T. Only the array headers are read."""
+    """Stop unless index rows are 0..n-1 each once, spec.npy is n x 2 x N_BINS x SPEC_T and env.npy n x 8 x ENV_T
+    (headers only)."""
     rows = sorted(r for rr in cache.rec_rows.values() for r in rr)
     if rows != list(range(cache.n)):
         raise SystemExit(f"cache {name}: index.csv does not list the rows 0..{cache.n - 1} each once")
@@ -145,9 +114,8 @@ def check_arrays(name, cache):
 
 
 def reserved_ids():
-    """Recording ids no extra cache may carry: every id of the fold-1 split file, whatever its split (train, val,
-    test, dropped), and every id of the ECOSoundSet records, whatever its part. Only the id column is used. The
-    ECOSoundSet records are skipped when the data root holds none."""
+    """Recording ids no extra cache may carry: every id of the fold-1 split file and of the ECOSoundSet records
+    (skipped when the data root holds none), whatever the split or part."""
     with open(SPLIT, newline="", encoding="utf-8") as f:
         ids = {r["recording_id"] for r in csv.DictReader(f)}
     if Path(ECO_RECORDS).exists():
@@ -157,13 +125,10 @@ def reserved_ids():
 
 
 class Joint:
-    """v3's cache, the ECO cache and any extra caches seen as one: global row = v3 row, then each added cache's
-    rows after the ones before it (ECO first, then the extras in the order given). Parts: v3 train and val keep
-    theirs; ECO "train" is "train", ECO "val" (ECO-test) becomes "eco_test"; an extra cache NAME's "train" is
-    "train" and its held part becomes "NAME_dev" (only "inat" may have one; the module docstring has the
-    contract). cache_of names each recording's cache ("v3", "eco" or NAME); extra_records holds the extras'
-    records. Standardisation comes from v3's cache for every window. Only the attributes Groups, GroupBatches,
-    bn_groups and _loader use."""
+    """v3's cache, the ECO cache and any extra caches as one, rows in that order (extras as given), with the
+    attributes Groups, GroupBatches, bn_groups and _loader use and v3's standardisation. Parts: v3's kept; ECO
+    "train" is "train", ECO-test "eco_test"; an extra cache's "train" is "train", its held part "NAME_dev".
+    cache_of names each recording's cache ("v3", "eco" or NAME); extra_records holds the extras' records."""
 
     def __init__(self, v3=CACHE, eco=ECO_CACHE, with_eco=True, extras=()):
         a = v3 if isinstance(v3, Cache) else Cache(v3)
@@ -256,10 +221,9 @@ def read_ids(path):
 
 
 def train_recordings(cache, task="naming", exclude=()):
-    """(the recordings a run draws from, sorted; what was left out of the train part). Left out: the ids in
-    `exclude`, and, when the task trains the temperature head, an extra cache's recordings without a temperature
-    ("no_temperature", a count) or from a lossy file ("lossy", a count). "by_cache" gives, per extra cache, its
-    train recordings used and left out for each reason. cache: a Cache or a Joint."""
+    """(sorted recordings a run draws from, what the train part left out). Left out: `exclude`'s ids and, when the
+    task trains temperature, extra-cache recordings with no temperature ("no_temperature") or lossy ("lossy"),
+    as counts; "by_cache" gives each extra cache's counts. cache: a Cache or a Joint."""
     extra, exclude = getattr(cache, "extra_records", {}), set(exclude)
     out, left = [], {"excluded": [], "no_temperature": 0, "lossy": 0}
     by = {name: {"used": 0, "no_temperature": 0, "lossy": 0, "excluded": 0}
@@ -286,11 +250,8 @@ def train_recordings(cache, task="naming", exclude=()):
 
 def held_recordists(view, records):
     """unit_key -> name of every held recordist: the person of each fold-1 val or test row (the view's val part
-    and the val and test ids of the split file that `records` covers) and the recordist of each ECOSoundSet row
-    outside ECO-train (in `records`, and in the ECOSoundSet records file when the data root holds one). Names
-    only. A person with rows on a held side and on the train side would count as held, as create_splits keeps
-    such a person on the highest side (test, then val) and drops the other rows; fold-1 and ECOSoundSet have no
-    such person."""
+    and the split file's val and test ids in `records`) and of each ECOSoundSet row outside ECO-train (in
+    `records`, and in the ECOSoundSet records file when the data root holds one)."""
     names = {records[k]["person"] for k in view.recordings("val")}
     with open(SPLIT, newline="", encoding="utf-8") as f:
         names |= {records[r["recording_id"]]["person"] for r in csv.DictReader(f)
@@ -314,11 +275,9 @@ def check_held_units(view, records):
 
 
 def link_units(view, records):
-    """The extra caches' units against the recordists of the view's other train recordings (fold-1 train and
-    ECO-train), compared by unit_key. Stops when a dev unit is such a recordist. Returns (records in which every
-    extra train recording of such a unit has that recordist as its person, so recordist draws see one person;
-    {"units": the units linked, "recordings": their train recordings}). With several recordists under one key,
-    the first in sorted order is taken."""
+    """Match extra-cache units to fold-1 and ECO-train recordists by unit_key; stops when a dev unit is one.
+    Returns (records with each matched train recording's person set to that recordist, the first in sorted order
+    under one key; {"units": the units linked, "recordings": their train recordings})."""
     extra, people = view.extra_records, {}
     for k in view.recordings("train"):
         if k not in extra:
@@ -435,7 +394,7 @@ def parse(argv=None):
     return ap.parse_args(argv)
 
 
-def wait_for_gpu(pattern="model[.](train_flagship|frozen_head|score_split)", poll_s=60):
+def wait_for_gpu(pattern="(model|split_networks)[.](train_flagship|frozen_head|score_split)", poll_s=60):
     """Never two GPU jobs at once: wait while a split-network step (training, the frozen fit, its scoring) runs."""
     import subprocess
     while subprocess.run(["pgrep", "-f", pattern], capture_output=True).returncode == 0:

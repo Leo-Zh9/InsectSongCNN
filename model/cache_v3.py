@@ -3,25 +3,17 @@
     uv run --offline python -m model.cache_v3            # build or resume data/.cache/v3/
 
 Writes data/.cache/v3/ (gitignored):
-- index.csv: row, recording_id, part (train|val), pos, shard, idx, n_win, native_sr (Hz, from
-  the clips snapshot); rows grouped by recording in position order (train recordings, then
-  val, each sorted by id).
-- spec.npy: float16, N x 2 x F x 430. Channel 0 is the window minus the recording's p10
-  background (per bin, 10th percentile over the live frames of ALL its stored windows, song
-  and low-song; a frame is live if its max over bins exceeds the floor). Channel 1 is the raw
-  window minus the recording's level scalar (the mean of that background over bins). Both are
-  mean-pooled 8x in time (3442 -> 430 frames, the last 2 dropped).
-- env.npy: float16, N x 8 x 10000. Channel 0 is the broadband envelope in dB (floor -100),
-  channels 1-7 the octave bands 1-2 ... 64-128 kHz (oenv rows 0..6). Each channel minus the
-  recording's p10 over its live samples (above the floor) in all its stored windows; a band
-  the native rate cannot hold (NaN) or a dead channel is 0.
-- meta.json: counts, shapes, source sha, time taken, sanity check, per-channel train
-  mean and std (a seeded 1,000-window train sample). Present only once the build is complete.
-- state.json, done.txt, build.log: the build's inputs, finished recordings and log.
-
-The windows are what md.Index("exp1_fold1", clips snapshot, records) gives for train and val;
-test recordings are never read. A crash loses only unfinished recordings: a worker writes and
-flushes a recording's rows, then the main process appends its id to done.txt.
+- index.csv: row, recording_id, part (train|val), pos, shard, idx, n_win, native_sr (Hz); rows grouped by recording
+  in position order, train then val, each sorted by id.
+- spec.npy: float16, N x 2 x F x 430, mean-pooled 8x in time (3442 -> 430 frames). Channel 0: the window minus the
+  recording's p10 background (per bin, over the live frames of all its stored windows, song and low-song; a frame
+  is live if its max exceeds the floor). Channel 1: the window minus the level scalar (that background's mean).
+- env.npy: float16, N x 8 x 10000: the broadband envelope in dB (floor -100), then octave bands 1-2 ... 64-128 kHz,
+  each minus the recording's p10 over its live samples; a band the native rate lacks (NaN) or a dead channel is 0.
+- meta.json (only once complete): counts, shapes, source sha, time, sanity check, per-channel train mean and std
+  (a seeded 1,000-window train sample). state.json, done.txt, build.log: inputs, finished recordings, log.
+Windows: md.Index("exp1_fold1", clips snapshot, records) for train and val; test is never read. A crash loses only
+unfinished recordings: done.txt gets an id after its rows are written and flushed.
 """
 import argparse
 import csv
@@ -52,8 +44,6 @@ N_CHECK = 20
 CHECK_ATOL = 0.07            # float16 holds |x| < 128 to within 0.031
 INDEX_COLUMNS = ["row", "recording_id", "part", "pos", "shard", "idx", "n_win", "native_sr"]
 
-
-# ---------- per-recording transforms ----------
 
 def spec_background(specs):
     """specs: m x F x T dB windows (all of a recording's stored windows) -> (p10 per bin over
@@ -137,8 +127,6 @@ def recording_arrays(spectro, stored, song):
     return spec_out, env_out
 
 
-# ---------- writing ----------
-
 _OFFSETS = {}
 
 
@@ -161,8 +149,6 @@ def _work(task):
     write_rows(Path(out) / "env.npy", row0, e)
     return rid
 
-
-# ---------- the build ----------
 
 def index_rows(plan):
     rows = []
@@ -243,7 +229,7 @@ def build(out, spectro, plan, source, workers=WORKERS, n_check=N_CHECK, norm_n=N
         return 0
 
     done = _read_done(done_path)
-    # Rewrite without a line a crash cut short, so new ids are not appended onto it.
+    # drop a line a crash cut short
     _write_atomic(done_path, "".join(f"{rid}\n" for rid in sorted(done)))
     row0 = {}
     for r in rows:
@@ -358,8 +344,6 @@ def norm_stats(out, rows, n, seed):
     return res
 
 
-# ---------- fold-1 plan ----------
-
 def fold1_plan(clips=CLIPS, split=SPLIT):
     """Train and val recordings of the split with their song windows (md.Index) and every
     stored window (all clips rows of the recording, any kind). Test rows are never taken."""
@@ -367,7 +351,7 @@ def fold1_plan(clips=CLIPS, split=SPLIT):
     from model import baselines
     from model import data as md
     part_of = {r["recording_id"]: r["split"] for r in csv.DictReader(open(md.SPLITS / f"{split}.csv"))}
-    # Only train and val records enter the index, and without their temperatures.
+    # train and val records only, without temperatures
     records = {k: {f: v for f, v in r.items() if f != "y"} for k, r in baselines.load_rows().items()
                if part_of.get(k) in ("train", "val")}
     ix = md.Index(split, clips, records)

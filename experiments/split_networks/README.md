@@ -21,7 +21,7 @@ All runs: fold-1, seed 0, v3's cache, sampler, 4/4/10 schedule and restarts, len
   differs from v3, so a naming gain isolates the first row above.
 - **`frozen_s0`** (the frozen listener): the naming network frozen (eval mode, the scorer's BatchNorm); fit only a
   temperature readout on its train features: 16 readings, species bases and slopes, 3,000 Adam steps at
-  0.01, v3's true-species loss (`model/frozen_head.py`).
+  0.01, v3's true-species loss (`experiments/split_networks/frozen_head.py`).
 - **`temp_s0`:** a second network with the naming loss off (`--task temperature`), combined at scoring with
   `naming_s0`'s species probabilities.
 
