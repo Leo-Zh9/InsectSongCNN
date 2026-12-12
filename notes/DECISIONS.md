@@ -190,7 +190,11 @@ Goal: the most accurate networks on recordists they have never heard, using all 
     +0.073; tm_T0's readings +0.110 and +0.120.
   - The true species is worse too (+0.120): a one-hot posterior applies the full species slope and loses inside 21 to
     30 °C. The readings train against the reader's own hedged posterior.
-- **Reopen if:** a reader trained on the naming network's probabilities (untested), or a direct path, beats it.
+- **Not run (12 Dec):** a reader trained on NZ4's posterior. v3_s0's reader already trains on near-true species (last
+  pass train error 0.890 degC through its posterior, 0.876 through the true species), and val error barely moves
+  with the posterior (NZ4 -0.023, true species +0.120). Out-of-fold NZ4 posteriors cost about 94 GPU-hours. The gap
+  from 0.89 on train to 3.4 on val comes from 26 label recordists, and a posterior adds none; R20 tests more of them.
+- **Reopen if:** a direct path from the audio to temperature beats it, or out-of-fold naming posteriors exist.
 
 ### N3. Backbone: the ImageNet ResNet-18 stays (9 Dec)
 
