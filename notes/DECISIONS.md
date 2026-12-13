@@ -44,6 +44,8 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R19](#r19-noise-mixing-one-deciding-seed-judged-alone-11-dec) | Noise mixing, one deciding seed judged alone |
 | [R20](#r20-weather-station-labels-read-through-nz4s-posterior-on-fresh-seeds-12-dec) | Weather-station labels read through NZ4's posterior, on fresh seeds |
 | [R21](#r21-an-out-of-fold-pass-over-the-training-recordists-measures-worst-cases-12-dec) | An out-of-fold pass over the training recordists measures worst cases |
+| [R22](#r22-station-labels-on-lossy-inaturalist-files-at-full-dose-aligned-to-the-fold-1-level-13-dec) | Station labels on lossy iNaturalist files at full dose, aligned to the fold-1 level |
+| [R23](#r23-species-tempered-draws-judged-on-the-out-of-fold-set-13-dec) | Species-tempered draws judged on the out-of-fold set |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -683,6 +685,72 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   set. Fold-1 val, the iNaturalist dev set and the locked tests stay as they are.
 - **Reopen if:** a development set with 20 or more recordings from 3 or more recordists for most species arrives
   from new audio.
+
+### R22. Station labels on lossy iNaturalist files at full dose, aligned to the fold-1 level (13 Dec)
+
+- **Read before:** R20 adopts station labels on 647 lossless rows. Lossy iNaturalist train rows that pass R15's other
+  rules number about 2,297 from 833 units, up to 782 of them new label recordists: 664 with station files on disk,
+  about 1,633 after 1,881 more station-year files (about 174 MB, data.meteostat.net, D43). A 664-row arm expects a d
+  near zero and decides nothing.
+  - TW23 reads 0.47 degC cooler than TC23 on val, alike across recorder kinds, bands and species; the readings term
+    carries it. TW23 warmed by 0.47 reads 2.750 against 2.801, 4.25 against 4.69 at 28 degC or above, and 6.70
+    against 6.30 below 16 degC.
+  - Station labels sit 2.0 degC under their species' typed fold-1 train mean. The gap is weather, not a label bias:
+    station rows lie 3.0 degrees of latitude north, the gap is -0.82 in June to August and -3.56 otherwise, and
+    phone-row station labels sit 2.04 under fold-1 station labels of the same species.
+- **Chosen:** xd_TL2 is xd_TW2's launch line plus every lossy iNaturalist row that R15's other rules label after the
+  fetch, at most 100 rows a unit by a seeded draw. Every station row, R15's 647 included, gets one offset of about
+  +2.0: minus the mean of label minus the species' typed fold-1 train mean over the arm's station rows. The offset
+  aligns station rows to the fold-1 climate; it is no calibration of stations. One trainer flag admits lossy rows
+  with a temperature, off by default, with flag-off draws identical to the old code; the edit lands once, after the
+  out-of-fold chain. xd_TL3 runs only if seed 2 passes the stop. xd_TW2 and xd_TW3 are the networks to beat; no new
+  control.
+- **Read:** fold-1 val, recordist-balanced MAE through NZ4's posterior, d = TL minus TW at the same seed, 2,000
+  paired recordist draws. Beside it, with no rule: E6's bands, the within-species slope, the groups, d against TW
+  warmed by 0.47, and MAE and signed error against the true station label on the dev recordings that carry one.
+- **Stop after seed 2:** d of 0 or above closes this arm as built.
+- **Adopt after seed 3:** R20's rule, plus two guards fixed before xd_TL2 trains.
+  - Hot end: TL23's pooled error at 28 degC or above at most 0.25 above TW23's 4.69; same-recipe seeds differ there
+    by 0.25 and 0.15.
+  - Codec: on the dev set's 32 species with both file kinds, the within-species mean of TL minus TW on lossy minus
+    on lossless recordings, each seed, inside the 97.5% unit-bootstrap bound of the same statistic for TW3 minus TW2
+    and TC3 minus TC2.
+  - TL23 then replaces TW23 if it reads 2.801 or lower. Its output means temperature at the fold-1 climate level.
+- **Given up:** D6's lossless rule in this arm. Attribution: dose and offset move together, and a split costs 5.2
+  GPU-hours for an offset worth about 0.05. True station levels: phone recordings read about 2 degC warm against
+  their own station, and the cold end reads about 0.4 worse than TW23 (inferred). Power: val adopts only near -0.27
+  and the expected d is about -0.2, so adoption comes about one time in three (inferred). The level choice follows
+  val numbers already seen, so adoption with no effect is nearer 6% than 3%.
+- **Why:** new label recordists are the only change that has moved temperature. Unhandled, three times the station
+  share cools the output further and costs 0.06 to 0.33 (inferred), as much as the dose can gain. One offset for
+  every station row leaves no level for a file kind to predict. The cooling in TW23 is uniform, so the level acts
+  like a constant on the output and a later choice of level needs no retraining.
+- **Reopen if:** hot-climate labels from new recordists exist, or a development set of phone recordings with
+  thermometer labels can judge the level.
+
+### R23. Species-tempered draws judged on the out-of-fold set (13 Dec)
+
+- **Read before:** val top-1 follows the true species' training recordings (61% under 20, 88% at 200 or more), and
+  14 of 18 passes draw by recording. Val's one comparison of tempered draws reads -0.5, inside the seed gap (R3).
+  R14 cannot judge thin classes.
+- **Chosen:** `--draws-all-tempered` on xd_NZ0's line, in its own three folds (R21), fold 0 first. The out-of-fold
+  report decides whether it runs:
+  - top-1 flat across training-recording bins: nothing runs;
+  - species with half or more of their recordings in one unit read 10 points under equally supplied ones:
+    species-then-recordist tempered draws (R8) run in its place;
+  - the species under 85% have ample recordings and lose to a congener: no draw variant applies;
+  - the report's range on the floor measure exceeds 2 points: the threshold resets first.
+- **Read:** species-balanced top-1 over the report's floor species, variant minus xd_OF, paired unit bootstrap.
+- **Stop after fold 0:** d of 0 or below.
+- **Pass after three folds:** d of +2.0 points or more with a range excluding zero, positive in each fold, pooled
+  top-1 at most 1.0 lower, no fewer species at 85%.
+- **Adopt:** after a pass the variant trains at seeds 0 to 3 on the full set against xd_NZ0 to xd_NZ3, seed 0 first,
+  and stops if its val or dev range is wholly below zero. The four-seed average replaces NZ4 if the mean val
+  species-balanced d and the mean dev d each have a range not wholly below zero and val d is -1.0 or more. The
+  record then reads "adopted on the out-of-fold set, not shown on val or dev".
+- **Given up:** up to 9.6 GPU-hours for the folds and 12.8 for the seeds, for a gain val and dev cannot confirm.
+- **Why:** E6's floor rests on thin and one-recordist species, which val and dev cannot measure.
+- **Reopen if:** the report names another cause for the low species.
 
 ## Data
 

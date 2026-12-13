@@ -235,6 +235,9 @@ Fix each rule in `notes/DECISIONS.md` before reading its result.
 
 - **An out-of-fold pass over the training recordists** (R21, E6), to measure worst cases on about 140 species
   where validation measures 11.
+- **A full dose of station labels** (R22): about 2,300 compressed iNaturalist recordings with a station label, up
+  to 782 recordists new to temperature training, against TW23's two networks.
+- **Rare species drawn more often** (R23), on the out-of-fold set, if its report leaves the variant standing.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
   duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
   the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value

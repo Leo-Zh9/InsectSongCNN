@@ -10,6 +10,11 @@ ranges.
 
 ## 13 Dec
 
+- **Next: a full dose of station labels, then tempered draws.** R22: xd_TL2 adds about 2,300 lossy
+  iNaturalist rows with station labels, up to 782 new label recordists, with every station row moved to the fold-1
+  level (about +2.0 degC), against xd_TW2; it needs 1,881 more station-year files and one trainer flag. R23:
+  species-tempered draws in their own three folds, if the out-of-fold report leaves the variant standing. Order after
+  the out-of-fold chain: naming fold 0, xd_TL2, xd_TL3, folds 1 and 2. R22, R23.
 - **Station labels pass R20; TW23 is the temperature network.** Seed 3: xd_TW3 against xd_TC3 through NZ4's posterior,
   2.932 against 3.226 degC, d -0.294 (range -0.610 to +0.028). Mean d of the two fresh pairs -0.276 (-0.542 to
   -0.014), -0.279 without Poveda, both pairs negative: the result meets R20's rule. TW23, the mean of xd_TW2 and
