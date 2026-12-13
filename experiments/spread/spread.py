@@ -1,0 +1,122 @@
+"""Best and worst cases behind the headline averages, fold-1 val. CPU, no training.
+
+Naming: NZ4 (mean of softmax(logits + log prior) over xd_NZ0..3, final pass). Temperature: v3_s0 as scored, from
+experiments/temp_posterior/groups_v3_s0.npz. Writes spread.json beside this file.
+
+    uv run --offline python -I experiments/spread/spread.py
+"""
+import contextlib, io, json, os, sys
+from collections import Counter
+from pathlib import Path
+import numpy as np
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+HERE = Path(__file__).resolve().parent
+from model import baselines, score_flagship as sf
+
+F = ROOT / "data/.cache/flagship"
+baselines.check_lock("val")
+with contextlib.redirect_stdout(io.StringIO()):
+    records = baselines.load_rows()
+train_ids, ids = sf.populations(records)
+r3 = lambda x: round(float(x), 3)  # noqa: E731
+
+
+def softmax(z):
+    e = np.exp(z - z.max(1, keepdims=True))
+    return e / e.sum(1, keepdims=True)
+
+
+def units(values, keys, min_n):
+    """Mean of `values` per key, over keys with at least min_n recordings."""
+    return {k: (float(values[keys == k].mean()), int((keys == k).sum()))
+            for k in sorted(set(keys.tolist())) if (keys == k).sum() >= min_n}
+
+
+def quantiles(a, low="worst", high="best"):
+    a = np.asarray(a)
+    return {"units": len(a), low: r3(a.min()), "p10": r3(np.percentile(a, 10)), "p25": r3(np.percentile(a, 25)),
+            "median": r3(np.median(a)), "p75": r3(np.percentile(a, 75)), "p90": r3(np.percentile(a, 90)),
+            high: r3(a.max())}
+
+
+# ---------- naming ----------
+members = []
+for k in range(4):
+    z = np.load(F / f"xd_NZ{k}/passes/p17_val.npz", allow_pickle=False)
+    assert z["ids"].tolist() == ids
+    members.append(softmax(z["logits"].astype(np.float64) + z["log_prior"].astype(np.float64)))
+p = np.mean(members, axis=0)
+names = z["species_list"].tolist()
+species, person = z["species"], z["person"]
+true = np.array([names.index(s) for s in species])
+order = np.argsort(-p, axis=1)
+ok = order[:, 0] == true
+run = json.load(open(F / "xd_NZ0/run.json"))
+n_train = np.rint(np.array(run["prior"]) * run["train_recordings"]).astype(int)
+conf = p.max(1)
+
+naming = {"recordings": len(ids), "species": len(set(species.tolist())),
+          "top1": r3(ok.mean()), "top3": r3((order[:, :3] == true[:, None]).any(1).mean()),
+          "top5": r3((order[:, :5] == true[:, None]).any(1).mean())}
+for min_n in (5, 20):
+    u = units(ok, species, min_n)
+    acc = np.array([v[0] for v in u.values()])
+    naming[f"per_species_{min_n}plus"] = dict(quantiles(acc), at_85_or_above=int((acc >= 0.85).sum()),
+                                              under_50=int((acc < 0.5).sum()))
+    if min_n == 20:
+        rows = []
+        for s, (a, n) in u.items():
+            m = species == s
+            wrong = Counter(names[j] for j in order[m, 0] if names[j] != s).most_common(1)
+            rows.append({"species": s, "top1": r3(a), "val_recordings": n, "val_recordists": len(set(person[m].tolist())),
+                         "train_recordings": int(n_train[names.index(s)]),
+                         "most_confused_with": wrong[0][0] if wrong else None})
+        naming["species_20plus"] = sorted(rows, key=lambda r: r["top1"])
+u = units(ok, person, 5)
+naming["per_recordist_5plus"] = quantiles([v[0] for v in u.values()])
+bins = [("under 20", 0, 20), ("20 to 49", 20, 50), ("50 to 99", 50, 100), ("100 to 199", 100, 200), ("200 or more", 200, 10**9)]
+naming["by_train_recordings"] = []
+for label, lo, hi in bins:
+    m = (n_train[true] >= lo) & (n_train[true] < hi)
+    per = [ok[m & (species == s)].mean() for s in set(species[m].tolist())]
+    naming["by_train_recordings"].append({"train_recordings": label, "val_species": len(per), "val_recordings": int(m.sum()),
+                                          "top1": r3(ok[m].mean()), "species_balanced": r3(np.mean(per))})
+naming["by_confidence"] = [{"top_probability_at_least": t, "share_of_recordings": r3((conf >= t).mean()),
+                            "top1": r3(ok[conf >= t].mean())} for t in (0.5, 0.6, 0.7, 0.8, 0.9)]
+
+# ---------- temperature ----------
+g = np.load(ROOT / "experiments/temp_posterior/groups_v3_s0.npz")
+pos = {k: i for i, k in enumerate(ids)}
+gi = np.array([pos[k] for k in g["owner"]])
+T = np.zeros(len(ids))
+np.add.at(T, gi, g["T"].astype(np.float64))
+T /= np.bincount(gi, minlength=len(ids))
+y = np.array([float(records[k]["y"]) for k in ids])
+who = np.array([records[k]["person"] for k in ids])
+err = np.abs(T - y)
+y_train = np.array([float(records[k]["y"]) for k in train_ids])
+temperature = {"recordings": len(ids), "mean_error": r3(err.mean()), "median_error": r3(np.median(err)),
+               "p75": r3(np.percentile(err, 75)), "p90": r3(np.percentile(err, 90)), "p95": r3(np.percentile(err, 95)),
+               "worst": r3(err.max()), "within": {f"{t} degC": r3((err <= t).mean()) for t in (1, 2, 3, 5, 8)},
+               "label_range": {"min": r3(y.min()), "p5": r3(np.percentile(y, 5)), "median": r3(np.median(y)),
+                               "p95": r3(np.percentile(y, 95)), "max": r3(y.max())},
+               "error_guessing_train_mean": r3(np.abs(y - y_train.mean()).mean())}
+temperature["by_true_temperature"] = []
+for lo, hi in [(-50, 12), (12, 16), (16, 20), (20, 24), (24, 28), (28, 32), (32, 99)]:
+    m = (y >= lo) & (y < hi)
+    temperature["by_true_temperature"].append({"from": lo, "below": hi, "recordings": int(m.sum()),
+                                               "recordists": len(set(who[m].tolist())), "mean_error": r3(err[m].mean()),
+                                               "mean_signed_error": r3((T[m] - y[m]).mean())})
+u = units(err, who, 5)
+temperature["per_recordist_5plus"] = quantiles([v[0] for v in u.values()], "best", "worst")
+u = units(err, np.array([records[k]["species"] for k in ids]), 5)
+temperature["per_species_5plus"] = quantiles([v[0] for v in u.values()], "best", "worst")
+
+json.dump({"set": "fold-1 val", "naming_NZ4": naming, "temperature_v3_s0": temperature},
+          open(HERE / "spread.json", "w"), indent=1)
+print(json.dumps({k: v for k, v in naming.items() if k != "species_20plus"}, indent=1))
+for r in naming["species_20plus"]:
+    print(r)
+print(json.dumps(temperature, indent=1))

@@ -20,6 +20,7 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `diversity/` | Does naming depend on recording count or recordist count? | These data cannot separate the two | D9, D16 |
 | `per_species/naming/` | Where do the naming networks miss? | Per-species tables of misses on new recordists | |
 | `per_species/temperature/` | Where does the temperature network beat the species mean? | Lower recordist-balanced error than the species mean, range includes zero | |
+| `spread/` | How far do the networks of record stray from their averages? | Naming runs from 0% to 100% per species; temperature errs 7 to 9 °C at the cold and hot ends | E6 |
 | `temp_labels/` | How far to trust typed temperature labels? | Label tiers and balance; no change to training | D8, D9 |
 | `temp_posterior/` | Does a better species posterior lower temperature error? | No | N2 |
 | `sourcing/` | Where can more training audio come from? | iNaturalist and BioAcoustica first; open hosts now exhausted | D3, D4, D25, D46 |

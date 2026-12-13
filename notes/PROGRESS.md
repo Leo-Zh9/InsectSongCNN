@@ -10,6 +10,9 @@ ranges.
 
 ## 12 Dec
 
+- **Spread behind the averages.** NZ4's 78.8% top-1 runs from 0% to 100% per species: 11 of the 16 species with 20
+  or more val recordings reach 85%, and *Eugryllodes escalerae* is 0 of 28. v3_s0's errors run 6.7 to 9.2 degC below
+  16 degC and at 32 degC or above, against 2.2 degC between 20 and 28. E6; `experiments/spread/spread.json`.
 - **Why the added temperature labels lost: the arms' own naming.** Through NZ4's posterior the museum arm's loss
   falls from +0.436 degC to +0.026 (range -0.251 to +0.306), and the station arms' mean moves from +0.029 to -0.106
   (-0.383 to +0.154). Station labels get a fresh test under R20; the museum arm shows no gain to test.

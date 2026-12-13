@@ -1,0 +1,340 @@
+{
+ "set": "fold-1 val",
+ "naming_NZ4": {
+  "recordings": 794,
+  "species": 91,
+  "top1": 0.788,
+  "top3": 0.902,
+  "top5": 0.926,
+  "per_species_5plus": {
+   "units": 43,
+   "worst": 0.0,
+   "p10": 0.564,
+   "p25": 0.771,
+   "median": 0.857,
+   "p75": 0.922,
+   "p90": 1.0,
+   "best": 1.0,
+   "at_85_or_above": 22,
+   "under_50": 2
+  },
+  "per_species_20plus": {
+   "units": 16,
+   "worst": 0.0,
+   "p10": 0.606,
+   "p25": 0.763,
+   "median": 0.9,
+   "p75": 0.941,
+   "p90": 1.0,
+   "best": 1.0,
+   "at_85_or_above": 11,
+   "under_50": 1
+  },
+  "species_20plus": [
+   {
+    "species": "Eugryllodes escalerae",
+    "top1": 0.0,
+    "val_recordings": 28,
+    "val_recordists": 1,
+    "train_recordings": 52,
+    "most_confused_with": "Eugryllodes pipiens"
+   },
+   {
+    "species": "Chorthippus dorsatus",
+    "top1": 0.545,
+    "val_recordings": 22,
+    "val_recordists": 4,
+    "train_recordings": 90,
+    "most_confused_with": "Myrmeleotettix maculatus"
+   },
+   {
+    "species": "Dociostaurus jagoi",
+    "top1": 0.667,
+    "val_recordings": 27,
+    "val_recordists": 1,
+    "train_recordings": 16,
+    "most_confused_with": "Chorthippus vagans"
+   },
+   {
+    "species": "Euchorthippus elegantulus",
+    "top1": 0.759,
+    "val_recordings": 29,
+    "val_recordists": 2,
+    "train_recordings": 76,
+    "most_confused_with": "Euchorthippus declivus"
+   },
+   {
+    "species": "Platycleis intermedia",
+    "top1": 0.765,
+    "val_recordings": 34,
+    "val_recordists": 4,
+    "train_recordings": 126,
+    "most_confused_with": "Platycleis sabulosa"
+   },
+   {
+    "species": "Chorthippus biguttulus",
+    "top1": 0.87,
+    "val_recordings": 23,
+    "val_recordists": 3,
+    "train_recordings": 543,
+    "most_confused_with": "Tettigonia cantans"
+   },
+   {
+    "species": "Polionemobius taprobanense",
+    "top1": 0.885,
+    "val_recordings": 26,
+    "val_recordists": 1,
+    "train_recordings": 21,
+    "most_confused_with": "Ruspolia nitidula"
+   },
+   {
+    "species": "Gryllus bimaculatus",
+    "top1": 0.9,
+    "val_recordings": 30,
+    "val_recordists": 6,
+    "train_recordings": 348,
+    "most_confused_with": "Acheta domesticus"
+   },
+   {
+    "species": "Oecanthus dulcisonans",
+    "top1": 0.9,
+    "val_recordings": 20,
+    "val_recordists": 3,
+    "train_recordings": 189,
+    "most_confused_with": "Oecanthus pellucens"
+   },
+   {
+    "species": "Oecanthus pellucens",
+    "top1": 0.919,
+    "val_recordings": 37,
+    "val_recordists": 11,
+    "train_recordings": 348,
+    "most_confused_with": "Decticus albifrons"
+   },
+   {
+    "species": "Svercus palmetorum",
+    "top1": 0.926,
+    "val_recordings": 27,
+    "val_recordists": 2,
+    "train_recordings": 130,
+    "most_confused_with": "Gryllus bimaculatus"
+   },
+   {
+    "species": "Tettigonia viridissima",
+    "top1": 0.935,
+    "val_recordings": 31,
+    "val_recordists": 10,
+    "train_recordings": 487,
+    "most_confused_with": "Nemobius sylvestris"
+   },
+   {
+    "species": "Platycleis sabulosa",
+    "top1": 0.957,
+    "val_recordings": 23,
+    "val_recordists": 3,
+    "train_recordings": 91,
+    "most_confused_with": "Platycleis albopunctata"
+   },
+   {
+    "species": "Chorthippus vagans",
+    "top1": 1.0,
+    "val_recordings": 25,
+    "val_recordists": 3,
+    "train_recordings": 220,
+    "most_confused_with": null
+   },
+   {
+    "species": "Eumodicogryllus bordigalensis",
+    "top1": 1.0,
+    "val_recordings": 23,
+    "val_recordists": 7,
+    "train_recordings": 381,
+    "most_confused_with": null
+   },
+   {
+    "species": "Gryllus campestris",
+    "top1": 1.0,
+    "val_recordings": 21,
+    "val_recordists": 8,
+    "train_recordings": 591,
+    "most_confused_with": null
+   }
+  ],
+  "per_recordist_5plus": {
+   "units": 13,
+   "worst": 0.625,
+   "p10": 0.648,
+   "p25": 0.697,
+   "median": 0.8,
+   "p75": 0.833,
+   "p90": 0.989,
+   "best": 1.0
+  },
+  "by_train_recordings": [
+   {
+    "train_recordings": "under 20",
+    "val_species": 5,
+    "val_recordings": 44,
+    "top1": 0.614,
+    "species_balanced": 0.297
+   },
+   {
+    "train_recordings": "20 to 49",
+    "val_species": 13,
+    "val_recordings": 80,
+    "top1": 0.775,
+    "species_balanced": 0.676
+   },
+   {
+    "train_recordings": "50 to 99",
+    "val_species": 28,
+    "val_recordings": 203,
+    "top1": 0.655,
+    "species_balanced": 0.657
+   },
+   {
+    "train_recordings": "100 to 199",
+    "val_species": 20,
+    "val_recordings": 158,
+    "top1": 0.835,
+    "species_balanced": 0.795
+   },
+   {
+    "train_recordings": "200 or more",
+    "val_species": 25,
+    "val_recordings": 309,
+    "top1": 0.88,
+    "species_balanced": 0.859
+   }
+  ],
+  "by_confidence": [
+   {
+    "top_probability_at_least": 0.5,
+    "share_of_recordings": 0.763,
+    "top1": 0.878
+   },
+   {
+    "top_probability_at_least": 0.6,
+    "share_of_recordings": 0.678,
+    "top1": 0.903
+   },
+   {
+    "top_probability_at_least": 0.7,
+    "share_of_recordings": 0.587,
+    "top1": 0.933
+   },
+   {
+    "top_probability_at_least": 0.8,
+    "share_of_recordings": 0.484,
+    "top1": 0.956
+   },
+   {
+    "top_probability_at_least": 0.9,
+    "share_of_recordings": 0.169,
+    "top1": 0.97
+   }
+  ]
+ },
+ "temperature_v3_s0": {
+  "recordings": 794,
+  "mean_error": 3.383,
+  "median_error": 2.69,
+  "p75": 4.809,
+  "p90": 6.907,
+  "p95": 8.249,
+  "worst": 17.001,
+  "within": {
+   "1 degC": 0.185,
+   "2 degC": 0.375,
+   "3 degC": 0.542,
+   "5 degC": 0.768,
+   "8 degC": 0.943
+  },
+  "label_range": {
+   "min": 9.0,
+   "p5": 16.0,
+   "median": 25.0,
+   "p95": 31.064,
+   "max": 40.0
+  },
+  "error_guessing_train_mean": 4.125,
+  "by_true_temperature": [
+   {
+    "from": -50,
+    "below": 12,
+    "recordings": 8,
+    "recordists": 3,
+    "mean_error": 8.162,
+    "mean_signed_error": 8.162
+   },
+   {
+    "from": 12,
+    "below": 16,
+    "recordings": 26,
+    "recordists": 8,
+    "mean_error": 6.703,
+    "mean_signed_error": 6.468
+   },
+   {
+    "from": 16,
+    "below": 20,
+    "recordings": 79,
+    "recordists": 12,
+    "mean_error": 4.174,
+    "mean_signed_error": 3.979
+   },
+   {
+    "from": 20,
+    "below": 24,
+    "recordings": 166,
+    "recordists": 33,
+    "mean_error": 2.321,
+    "mean_signed_error": 0.99
+   },
+   {
+    "from": 24,
+    "below": 28,
+    "recordings": 257,
+    "recordists": 21,
+    "mean_error": 2.152,
+    "mean_signed_error": -1.247
+   },
+   {
+    "from": 28,
+    "below": 32,
+    "recordings": 239,
+    "recordists": 16,
+    "mean_error": 4.2,
+    "mean_signed_error": -4.108
+   },
+   {
+    "from": 32,
+    "below": 99,
+    "recordings": 19,
+    "recordists": 8,
+    "mean_error": 9.191,
+    "mean_signed_error": -9.191
+   }
+  ],
+  "per_recordist_5plus": {
+   "units": 13,
+   "best": 1.88,
+   "p10": 2.331,
+   "p25": 2.556,
+   "median": 3.299,
+   "p75": 3.509,
+   "p90": 4.153,
+   "worst": 4.506
+  },
+  "per_species_5plus": {
+   "units": 43,
+   "best": 0.771,
+   "p10": 1.964,
+   "p25": 2.466,
+   "median": 3.363,
+   "p75": 4.381,
+   "p90": 5.572,
+   "worst": 7.749
+  }
+ }
+}

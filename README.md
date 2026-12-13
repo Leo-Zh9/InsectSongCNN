@@ -122,6 +122,29 @@ The blend beats the CNN by 0.65 °C (range 0.11 to 1.21), also without Poveda. T
 the CNN (3.00 °C here, 3.29 °C on the other 576). The station reads place and hour, not the song, so it is a
 reference line, not an input and not a ceiling (`notes/DECISIONS.md`, N4).
 
+### Best and worst cases
+
+Averages hide the spread, so each headline comes with it (`experiments/spread/`).
+
+| Naming, top-1 per species | Species | Worst | Lowest tenth | Median | Best | At 85% or above |
+|---|---|---|---|---|---|---|
+| 5 or more val recordings | 43 | 0% | 56% | 86% | 100% | 22 |
+| 20 or more val recordings | 16 | 0% | 61% | 90% | 100% | 11 |
+
+- The worst species, *Eugryllodes escalerae*, is 0 of 28: the network names 23 of them as its sister species
+  *Eugryllodes pipiens*. All 28 come from one recordist.
+- Accuracy follows training audio: species with 200 or more training recordings score 86% species-balanced, species
+  with under 20 score 30%.
+- The network is right 93% of the time when its top probability is 0.7 or more (59% of recordings); top-3 is 90.2%.
+
+| Temperature error | Median | 90th percentile | Worst | Within 3 °C | Within 5 °C |
+|---|---|---|---|---|---|
+| v3_s0 | 2.7 °C | 6.9 °C | 17.0 °C | 54% | 77% |
+
+- Between 20 and 28 °C the mean error is about 2.2 °C. Below 16 °C predictions run 6.5 to 8.2 °C warm, and at 32 °C
+  or above 9.2 °C cold: the network pulls toward the middle.
+- Val labels run from 9 to 40 °C. Always guessing the train mean gives 4.13 °C pooled, against the network's 3.38 °C.
+
 ### Scope by group
 
 Both networks keep all 203 species. Crickets (Gryllidae, Trigonidiidae and Gryllotalpidae, 30 species) are the

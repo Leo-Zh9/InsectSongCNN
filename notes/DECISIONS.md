@@ -16,6 +16,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [E3](#e3-what-counts-as-a-difference-9-dec) | What counts as a difference |
 | [E4](#e4-unsuccessful-experiments-show-limits-of-the-method-not-the-data-9-dec) | Unsuccessful experiments show limits of the method, not the data |
 | [E5](#e5-a-data-change-has-three-outcomes-9-dec) | A data change has three outcomes |
+| [E6](#e6-spread-beside-every-average-and-the-targets-12-dec) | Spread beside every average, and the targets |
 | [N1](#n1-two-networks-one-names-species-one-predicts-temperature-8-dec) | Two networks: one names species, one predicts temperature |
 | [N2](#n2-temperature-passes-through-the-species-probabilities-standing) | Temperature passes through the species probabilities |
 | [N3](#n3-backbone-the-imagenet-resnet-18-stays-9-dec) | Backbone: the ImageNet ResNet-18 stays |
@@ -168,6 +169,20 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   (D4, D46).
 - **Reopen if:** more seeds tighten the spread (E3), or a recordist-disjoint set with thermometer labels gives
   temperature a second dev set.
+
+### E6. Spread beside every average, and the targets (12 Dec)
+
+- **Chosen:** every headline average comes with its best and worst cases (experiments/spread).
+  - Naming: top-1 per species over species with 20 or more val recordings, the same over 5 or more, top-1 by training
+    recordings of the true species, and top-1 by confidence.
+  - Temperature: error percentiles, the share within 3 and 5 °C, error by true-temperature band, and per recordist.
+  - **Targets:** naming top-1 above 90% with every species of 20 or more val recordings at 85% or above; temperature
+    error well under 3 °C in every band. NZ4 has 11 of 16 such species at 85% or above and v3_s0 errs 6.7 to 9.2 °C
+    below 16 °C and at 32 °C or above.
+- **Given up:** a floor over all 91 val species. 48 have fewer than 5 val recordings, where one recording moves a
+  species by 20 points or more.
+- **Why:** 78.8% top-1 covers a species at 0 of 28, and 3.06 °C covers errors of 7 to 9 °C at the ends of the range.
+- **Reopen if:** a larger development set gives more species 20 recordings.
 
 ## Networks
 
