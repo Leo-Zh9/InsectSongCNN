@@ -42,6 +42,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R18](#r18-noise-mixing-reopened-on-fold-1-val-after-its-seed-0-stop-post-hoc-10-dec) | Noise mixing reopened on fold-1 val after its seed-0 stop, post hoc |
 | [R19](#r19-noise-mixing-one-deciding-seed-judged-alone-11-dec) | Noise mixing, one deciding seed judged alone |
 | [R20](#r20-weather-station-labels-read-through-nz4s-posterior-on-fresh-seeds-12-dec) | Weather-station labels read through NZ4's posterior, on fresh seeds |
+| [R21](#r21-an-out-of-fold-pass-over-the-training-recordists-measures-worst-cases-12-dec) | An out-of-fold pass over the training recordists measures worst cases |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -597,8 +598,6 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
   the time, since the range binds near +4.5 with a seed-gap sd of about 2.5.
 - **Given up:** the lenient reading of R18, which adopts now; about 9.5 GPU hours for the pair.
 - **Reopen if:** never for this variant; seed 3 is the last.
-
-## Data
 - **Result** (experiments/noise_mix/scores_NZ_pairs.json): ADOPTED. Seed 3 d +1.2 points species-balanced (range
   -3.3 to +4.4), +0.1 without Poveda; the mean of seeds 1 to 3 is +3.4 (+0.2 to +5.4), +3.6 without Poveda. Under R14's
   third bullet the average of xd_NZ0 to xd_NZ3 (NZ4) replaces xd_N1: val species-balanced 72.6 against 63.6 (+9.0,
@@ -626,6 +625,32 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Why:** station labels are the only added temperature labels from new recordists that D41 allows, and 26 train
   recordists type all the others. No other run is ready for the GPU.
 - **Reopen if:** typed labels from new recordists arrive, or a reader trained on NZ4's posterior exists (N2).
+
+### R21. An out-of-fold pass over the training recordists measures worst cases (12 Dec)
+
+- **Read before:** fold-1 val cannot decide E6's floor or a thin-class variant. 11 of its species have 20 or more
+  recordings from 3 or more recordists, NZ4's 78.8% has a range of 73.6 to 85.8, and one site holds 28 of the 168
+  errors. No method on disk has a gain large enough for val to show: a place-and-season prior reads about +1 point
+  post hoc, tempered recordist draws and a ResNet-50 have no estimate above +2, and a range excluding zero needs about
+  +4.5 (R18).
+- **Chosen:** three networks of the NZ recipe at seed 0 (xd_OF0 to xd_OF2), each trained without one third of the
+  training recordist units, each scoring only its held-out third at the final pass. Folds keep linked units and
+  duplicate training pairs (D44) together and balance recordings. The union gives every training recording a
+  prediction from a network that never heard its recordist.
+- **Read:** top-1 per species over species with 20 or more held-out recordings from 3 or more units, unit-balanced;
+  the floor table of E6 on those species; top-1 by training recordings.
+- **Use:** a third development set, for worst cases and for thin-class variants (the reopen clauses of R3 and R14).
+  No network of the pass ships, and the pass adopts nothing by itself. A variant judged on it trains its own three
+  folds.
+- **Given up:** the GPU time of three naming runs with no gain of their own. Levels read low, since each network
+  trains on two thirds of the recordists; species whose recordings sit mostly in one unit read lowest. The
+  predictions come from single networks, not from NZ4.
+- **Why:** the targets of E6 are per species, and the only set with enough recordists per species is the training
+  set. Fold-1 val, the iNaturalist dev set and the locked tests stay as they are.
+- **Reopen if:** a development set with 20 or more recordings from 3 or more recordists for most species arrives
+  from new audio.
+
+## Data
 
 ### D1. Raw audio stays off disk (standing)
 
@@ -1319,6 +1344,11 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
 - **Why:** the project records no audio in-house, so new audio comes only from open hosts, and the reading of the
   open hosts is complete. The out-of-class rows on allowed hosts are ANSP tapes by one recordist, mostly named to genus
   only.
+- **Re-scan (12 Dec):** nothing new passes with material worth training on. The Internet Archive passes and holds
+  28 mp3 soundscapes that name a class species, 20 of them *Oecanthus pellucens*, with no temperature. PANGAEA and
+  the Pensoft journals pass and hold no class-species audio. Zenodo, Figshare, Edinburgh DataShare, the CSIRO portal
+  and the museum archives each fail a gate condition. No host offers thermometer-labelled audio of a class species.
+  A written permission from an archive stays the only route to more (Tierstimmenarchiv, ZFMK, xeno-canto, FonoZoo).
 - **Reopen if:** a host that passes D41 lists class-species or out-of-class recordings from several recordists;
   or a blocked host publishes a permission (SINA is the nearest source for N5's North American widening).
 
