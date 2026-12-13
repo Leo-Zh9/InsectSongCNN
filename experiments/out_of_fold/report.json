@@ -1,0 +1,1931 @@
+{
+ "recipe_sha": "8b0cb57670be5fc3f01dbab97984714dae76ba71f8a021450f90e3b154046e1c",
+ "target": 0.85,
+ "min_recordings": 20,
+ "min_units": 3,
+ "recordings": {
+  "read": 17309,
+  "pinned": 24,
+  "left_out_unit_and_species_heard": 243,
+  "chance_hit": 167,
+  "of_pinned_units": 8212
+ },
+ "headline": {
+  "all": {
+   "recordings": 17309,
+   "units": 1472,
+   "species": 198,
+   "top1": 0.68,
+   "unit_top1": 0.842,
+   "floor": {
+    "species": 139,
+    "top1": {
+     "worst": 0.0,
+     "p10": 0.244,
+     "median": 0.663,
+     "at_target": 16,
+     "share_at_target": 0.115
+    },
+    "unit_top1": {
+     "worst": 0.0,
+     "p10": 0.261,
+     "median": 0.665,
+     "at_target": 19,
+     "share_at_target": 0.137
+    }
+   }
+  },
+  "without_chance_hits": {
+   "recordings": 17142,
+   "units": 1453,
+   "species": 198,
+   "top1": 0.679,
+   "unit_top1": 0.84,
+   "floor": {
+    "species": 139,
+    "top1": {
+     "worst": 0.0,
+     "p10": 0.244,
+     "median": 0.663,
+     "at_target": 14,
+     "share_at_target": 0.101
+    },
+    "unit_top1": {
+     "worst": 0.0,
+     "p10": 0.261,
+     "median": 0.665,
+     "at_target": 20,
+     "share_at_target": 0.144
+    }
+   }
+  },
+  "without_pinned_units": {
+   "recordings": 9097,
+   "units": 1467,
+   "species": 161,
+   "top1": 0.785,
+   "unit_top1": 0.843,
+   "floor": {
+    "species": 91,
+    "top1": {
+     "worst": 0.045,
+     "p10": 0.435,
+     "median": 0.807,
+     "at_target": 29,
+     "share_at_target": 0.319
+    },
+    "unit_top1": {
+     "worst": 0.083,
+     "p10": 0.437,
+     "median": 0.738,
+     "at_target": 22,
+     "share_at_target": 0.242
+    }
+   }
+  }
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "recordings": 5781,
+   "units": 464,
+   "top1": 0.603,
+   "unit_top1": 0.852
+  },
+  {
+   "fold": 1,
+   "recordings": 5697,
+   "units": 480,
+   "top1": 0.66,
+   "unit_top1": 0.849
+  },
+  {
+   "fold": 2,
+   "recordings": 5831,
+   "units": 528,
+   "top1": 0.777,
+   "unit_top1": 0.827
+  }
+ ],
+ "by_train_recordings": [
+  {
+   "train_recordings": "under 20",
+   "species": 96,
+   "recordings": 1855,
+   "top1": 0.242,
+   "species_top1": 0.233
+  },
+  {
+   "train_recordings": "20 to 49",
+   "species": 86,
+   "recordings": 3086,
+   "top1": 0.581,
+   "species_top1": 0.504
+  },
+  {
+   "train_recordings": "50 to 99",
+   "species": 70,
+   "recordings": 3683,
+   "top1": 0.702,
+   "species_top1": 0.627
+  },
+  {
+   "train_recordings": "100 to 199",
+   "species": 38,
+   "recordings": 4859,
+   "top1": 0.785,
+   "species_top1": 0.75
+  },
+  {
+   "train_recordings": "200 or more",
+   "species": 17,
+   "recordings": 3826,
+   "top1": 0.819,
+   "species_top1": 0.821
+  }
+ ],
+ "per_species": [
+  {
+   "species": "Acheta hispanicus",
+   "recordings": 4,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 11.5,
+   "floor": false
+  },
+  {
+   "species": "Anonconotus baracunensis",
+   "recordings": 10,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 3.2,
+   "floor": false
+  },
+  {
+   "species": "Antaxius kraussii",
+   "recordings": 3,
+   "units": 1,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 2.0,
+   "floor": false
+  },
+  {
+   "species": "Chorthippus nevadensis",
+   "recordings": 3,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 14.0,
+   "floor": false
+  },
+  {
+   "species": "Conocephalus conocephalus",
+   "recordings": 39,
+   "units": 3,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 5.5,
+   "floor": true
+  },
+  {
+   "species": "Ctenodecticus bolivari",
+   "recordings": 20,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 3.6,
+   "floor": false
+  },
+  {
+   "species": "Dociostaurus jagoi",
+   "recordings": 16,
+   "units": 3,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.9,
+   "floor": false
+  },
+  {
+   "species": "Ephippiger persicarius",
+   "recordings": 1,
+   "units": 1,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 15.0,
+   "floor": false
+  },
+  {
+   "species": "Ephippigerida areolaria",
+   "recordings": 4,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 7.0,
+   "floor": false
+  },
+  {
+   "species": "Gampsocleis abbreviata",
+   "recordings": 18,
+   "units": 5,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 9.7,
+   "floor": false
+  },
+  {
+   "species": "Gryllodinus kerkennensis",
+   "recordings": 11,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 5.5,
+   "floor": false
+  },
+  {
+   "species": "Homoeoxipha lycoides",
+   "recordings": 21,
+   "units": 4,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 10.3,
+   "floor": true
+  },
+  {
+   "species": "Isophya tosevski",
+   "recordings": 8,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 3.0,
+   "floor": false
+  },
+  {
+   "species": "Leptophyes boscii",
+   "recordings": 16,
+   "units": 4,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 5.1,
+   "floor": false
+  },
+  {
+   "species": "Leptophyes lisae",
+   "recordings": 6,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 3.0,
+   "floor": false
+  },
+  {
+   "species": "Modestana ebneri",
+   "recordings": 3,
+   "units": 1,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 2.0,
+   "floor": false
+  },
+  {
+   "species": "Odontura glabricauda",
+   "recordings": 24,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 10.7,
+   "floor": false
+  },
+  {
+   "species": "Oecanthus indicus",
+   "recordings": 28,
+   "units": 3,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 3.8,
+   "floor": true
+  },
+  {
+   "species": "Pachytrachis striolatus",
+   "recordings": 16,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 7.5,
+   "floor": false
+  },
+  {
+   "species": "Parnassiana chelmos",
+   "recordings": 17,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 8.2,
+   "floor": false
+  },
+  {
+   "species": "Parnassiana coracis",
+   "recordings": 13,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.8,
+   "floor": false
+  },
+  {
+   "species": "Pholidoptera frivaldszkyi",
+   "recordings": 7,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 2.9,
+   "floor": false
+  },
+  {
+   "species": "Pholidoptera macedonica",
+   "recordings": 13,
+   "units": 3,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 6.8,
+   "floor": false
+  },
+  {
+   "species": "Platycleis escalerai",
+   "recordings": 15,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 4.8,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon amissus",
+   "recordings": 12,
+   "units": 1,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.0,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon elegans",
+   "recordings": 7,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.7,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon hamatus",
+   "recordings": 25,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 10.9,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon schmidtii",
+   "recordings": 12,
+   "units": 3,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 7.5,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon superbus",
+   "recordings": 7,
+   "units": 1,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.0,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon thoracicus",
+   "recordings": 5,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.6,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon zimmeri",
+   "recordings": 5,
+   "units": 1,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 13.0,
+   "floor": false
+  },
+  {
+   "species": "Pterolepis pedata",
+   "recordings": 26,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 9.2,
+   "floor": false
+  },
+  {
+   "species": "Rhacocleis baccettii",
+   "recordings": 32,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.9,
+   "floor": false
+  },
+  {
+   "species": "Rhacocleis graeca",
+   "recordings": 4,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 2.0,
+   "floor": false
+  },
+  {
+   "species": "Tessellana orina",
+   "recordings": 9,
+   "units": 2,
+   "top1": 0.0,
+   "unit_top1": 0.0,
+   "train_recordings": 1.8,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon jonicus",
+   "recordings": 69,
+   "units": 3,
+   "top1": 0.014,
+   "unit_top1": 0.007,
+   "train_recordings": 32.9,
+   "floor": true
+  },
+  {
+   "species": "Metaplastes ornatus",
+   "recordings": 36,
+   "units": 2,
+   "top1": 0.028,
+   "unit_top1": 0.056,
+   "train_recordings": 13.5,
+   "floor": false
+  },
+  {
+   "species": "Leptophyes albovittata",
+   "recordings": 25,
+   "units": 4,
+   "top1": 0.04,
+   "unit_top1": 0.083,
+   "train_recordings": 11.0,
+   "floor": true
+  },
+  {
+   "species": "Lluciapomaresius stalii",
+   "recordings": 39,
+   "units": 4,
+   "top1": 0.051,
+   "unit_top1": 0.133,
+   "train_recordings": 14.9,
+   "floor": true
+  },
+  {
+   "species": "Parasteropleurus martorellii",
+   "recordings": 17,
+   "units": 3,
+   "top1": 0.059,
+   "unit_top1": 0.333,
+   "train_recordings": 4.9,
+   "floor": false
+  },
+  {
+   "species": "Anadrymadusa ornatipennis",
+   "recordings": 15,
+   "units": 2,
+   "top1": 0.067,
+   "unit_top1": 0.05,
+   "train_recordings": 6.7,
+   "floor": false
+  },
+  {
+   "species": "Acrometopa servillea",
+   "recordings": 14,
+   "units": 4,
+   "top1": 0.071,
+   "unit_top1": 0.25,
+   "train_recordings": 7.6,
+   "floor": false
+  },
+  {
+   "species": "Saga hellenica",
+   "recordings": 91,
+   "units": 5,
+   "top1": 0.099,
+   "unit_top1": 0.53,
+   "train_recordings": 19.7,
+   "floor": true
+  },
+  {
+   "species": "Bicolorana kraussi",
+   "recordings": 10,
+   "units": 2,
+   "top1": 0.1,
+   "unit_top1": 0.25,
+   "train_recordings": 3.2,
+   "floor": false
+  },
+  {
+   "species": "Ephippiger terrestris",
+   "recordings": 63,
+   "units": 7,
+   "top1": 0.111,
+   "unit_top1": 0.17,
+   "train_recordings": 38.7,
+   "floor": true
+  },
+  {
+   "species": "Eupholidoptera megastyla",
+   "recordings": 9,
+   "units": 2,
+   "top1": 0.111,
+   "unit_top1": 0.167,
+   "train_recordings": 4.0,
+   "floor": false
+  },
+  {
+   "species": "Anonconotus alpinus",
+   "recordings": 17,
+   "units": 3,
+   "top1": 0.118,
+   "unit_top1": 0.333,
+   "train_recordings": 10.1,
+   "floor": false
+  },
+  {
+   "species": "Chorthippus rubratibialis",
+   "recordings": 36,
+   "units": 4,
+   "top1": 0.139,
+   "unit_top1": 0.55,
+   "train_recordings": 3.8,
+   "floor": true
+  },
+  {
+   "species": "Yersinella raymondii",
+   "recordings": 43,
+   "units": 8,
+   "top1": 0.14,
+   "unit_top1": 0.119,
+   "train_recordings": 23.6,
+   "floor": true
+  },
+  {
+   "species": "Pterolepis cordubensis",
+   "recordings": 28,
+   "units": 2,
+   "top1": 0.143,
+   "unit_top1": 0.538,
+   "train_recordings": 3.7,
+   "floor": false
+  },
+  {
+   "species": "Eupholidoptera schmidti",
+   "recordings": 72,
+   "units": 8,
+   "top1": 0.153,
+   "unit_top1": 0.46,
+   "train_recordings": 23.5,
+   "floor": true
+  },
+  {
+   "species": "Psorodonotus macedonicus",
+   "recordings": 13,
+   "units": 3,
+   "top1": 0.154,
+   "unit_top1": 0.083,
+   "train_recordings": 7.1,
+   "floor": false
+  },
+  {
+   "species": "Vichetia oblongicollis",
+   "recordings": 18,
+   "units": 2,
+   "top1": 0.167,
+   "unit_top1": 0.15,
+   "train_recordings": 8.9,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon orbelicus",
+   "recordings": 5,
+   "units": 2,
+   "top1": 0.2,
+   "unit_top1": 0.5,
+   "train_recordings": 1.6,
+   "floor": false
+  },
+  {
+   "species": "Eupholidoptera chabrieri",
+   "recordings": 52,
+   "units": 7,
+   "top1": 0.212,
+   "unit_top1": 0.347,
+   "train_recordings": 29.1,
+   "floor": true
+  },
+  {
+   "species": "Eugryllodes escalerae",
+   "recordings": 52,
+   "units": 8,
+   "top1": 0.231,
+   "unit_top1": 0.312,
+   "train_recordings": 29.8,
+   "floor": true
+  },
+  {
+   "species": "Yersinella beybienkoi",
+   "recordings": 38,
+   "units": 6,
+   "top1": 0.237,
+   "unit_top1": 0.274,
+   "train_recordings": 22.3,
+   "floor": true
+  },
+  {
+   "species": "Pachytrachis gracilis",
+   "recordings": 53,
+   "units": 5,
+   "top1": 0.245,
+   "unit_top1": 0.575,
+   "train_recordings": 27.8,
+   "floor": true
+  },
+  {
+   "species": "Antaxius hispanicus",
+   "recordings": 44,
+   "units": 6,
+   "top1": 0.25,
+   "unit_top1": 0.173,
+   "train_recordings": 21.8,
+   "floor": true
+  },
+  {
+   "species": "Eupholidoptera magnifica",
+   "recordings": 12,
+   "units": 3,
+   "top1": 0.25,
+   "unit_top1": 0.179,
+   "train_recordings": 6.5,
+   "floor": false
+  },
+  {
+   "species": "Roeseliana azami",
+   "recordings": 122,
+   "units": 7,
+   "top1": 0.254,
+   "unit_top1": 0.183,
+   "train_recordings": 32.0,
+   "floor": true
+  },
+  {
+   "species": "Ephippiger perforatus",
+   "recordings": 22,
+   "units": 5,
+   "top1": 0.273,
+   "unit_top1": 0.175,
+   "train_recordings": 7.7,
+   "floor": true
+  },
+  {
+   "species": "Platycleis grisea",
+   "recordings": 65,
+   "units": 11,
+   "top1": 0.277,
+   "unit_top1": 0.314,
+   "train_recordings": 40.6,
+   "floor": true
+  },
+  {
+   "species": "Leptophyes punctatissima",
+   "recordings": 102,
+   "units": 13,
+   "top1": 0.284,
+   "unit_top1": 0.257,
+   "train_recordings": 60.4,
+   "floor": true
+  },
+  {
+   "species": "Antaxius difformis",
+   "recordings": 36,
+   "units": 3,
+   "top1": 0.306,
+   "unit_top1": 0.275,
+   "train_recordings": 23.3,
+   "floor": true
+  },
+  {
+   "species": "Pseudochorthippus montanus",
+   "recordings": 29,
+   "units": 13,
+   "top1": 0.31,
+   "unit_top1": 0.437,
+   "train_recordings": 23.0,
+   "floor": true
+  },
+  {
+   "species": "Antaxius spinibrachius",
+   "recordings": 70,
+   "units": 5,
+   "top1": 0.314,
+   "unit_top1": 0.498,
+   "train_recordings": 38.8,
+   "floor": true
+  },
+  {
+   "species": "Gryllus assimilis",
+   "recordings": 41,
+   "units": 15,
+   "top1": 0.317,
+   "unit_top1": 0.548,
+   "train_recordings": 20.6,
+   "floor": true
+  },
+  {
+   "species": "Tessellana tessellata",
+   "recordings": 124,
+   "units": 12,
+   "top1": 0.323,
+   "unit_top1": 0.424,
+   "train_recordings": 73.1,
+   "floor": true
+  },
+  {
+   "species": "Baetica ustulata",
+   "recordings": 3,
+   "units": 3,
+   "top1": 0.333,
+   "unit_top1": 0.333,
+   "train_recordings": 25.3,
+   "floor": false
+  },
+  {
+   "species": "Barbitistes obtusus",
+   "recordings": 36,
+   "units": 5,
+   "top1": 0.333,
+   "unit_top1": 0.554,
+   "train_recordings": 18.8,
+   "floor": true
+  },
+  {
+   "species": "Meconema meridionale",
+   "recordings": 12,
+   "units": 3,
+   "top1": 0.333,
+   "unit_top1": 0.311,
+   "train_recordings": 5.8,
+   "floor": false
+  },
+  {
+   "species": "Metaplastes pulchripennis",
+   "recordings": 27,
+   "units": 3,
+   "top1": 0.333,
+   "unit_top1": 0.311,
+   "train_recordings": 13.5,
+   "floor": true
+  },
+  {
+   "species": "Montana stricta",
+   "recordings": 3,
+   "units": 3,
+   "top1": 0.333,
+   "unit_top1": 0.333,
+   "train_recordings": 9.3,
+   "floor": false
+  },
+  {
+   "species": "Phaneroptera falcata",
+   "recordings": 85,
+   "units": 11,
+   "top1": 0.341,
+   "unit_top1": 0.173,
+   "train_recordings": 48.0,
+   "floor": true
+  },
+  {
+   "species": "Steropleurus andalusius",
+   "recordings": 52,
+   "units": 5,
+   "top1": 0.346,
+   "unit_top1": 0.344,
+   "train_recordings": 21.9,
+   "floor": true
+  },
+  {
+   "species": "Pholidoptera femorata",
+   "recordings": 120,
+   "units": 9,
+   "top1": 0.35,
+   "unit_top1": 0.351,
+   "train_recordings": 56.7,
+   "floor": true
+  },
+  {
+   "species": "Poecilimon ornatus",
+   "recordings": 37,
+   "units": 9,
+   "top1": 0.351,
+   "unit_top1": 0.376,
+   "train_recordings": 24.5,
+   "floor": true
+  },
+  {
+   "species": "Pterolepis spoliata",
+   "recordings": 53,
+   "units": 3,
+   "top1": 0.358,
+   "unit_top1": 0.303,
+   "train_recordings": 22.9,
+   "floor": true
+  },
+  {
+   "species": "Eugryllodes pipiens",
+   "recordings": 92,
+   "units": 8,
+   "top1": 0.359,
+   "unit_top1": 0.321,
+   "train_recordings": 71.2,
+   "floor": true
+  },
+  {
+   "species": "Acrometopa macropoda",
+   "recordings": 11,
+   "units": 4,
+   "top1": 0.364,
+   "unit_top1": 0.308,
+   "train_recordings": 6.4,
+   "floor": false
+  },
+  {
+   "species": "Pholidoptera littoralis",
+   "recordings": 66,
+   "units": 6,
+   "top1": 0.364,
+   "unit_top1": 0.516,
+   "train_recordings": 36.2,
+   "floor": true
+  },
+  {
+   "species": "Poecilimon chopardi",
+   "recordings": 22,
+   "units": 2,
+   "top1": 0.364,
+   "unit_top1": 0.393,
+   "train_recordings": 10.2,
+   "floor": false
+  },
+  {
+   "species": "Antaxius pedestris",
+   "recordings": 60,
+   "units": 5,
+   "top1": 0.367,
+   "unit_top1": 0.245,
+   "train_recordings": 19.6,
+   "floor": true
+  },
+  {
+   "species": "Polysarcus scutatus",
+   "recordings": 45,
+   "units": 5,
+   "top1": 0.378,
+   "unit_top1": 0.516,
+   "train_recordings": 26.5,
+   "floor": true
+  },
+  {
+   "species": "Leptophyes laticauda",
+   "recordings": 73,
+   "units": 9,
+   "top1": 0.397,
+   "unit_top1": 0.446,
+   "train_recordings": 43.6,
+   "floor": true
+  },
+  {
+   "species": "Barbitistes ocskayi",
+   "recordings": 20,
+   "units": 4,
+   "top1": 0.4,
+   "unit_top1": 0.385,
+   "train_recordings": 11.9,
+   "floor": true
+  },
+  {
+   "species": "Neocallicrania selligera",
+   "recordings": 20,
+   "units": 5,
+   "top1": 0.4,
+   "unit_top1": 0.815,
+   "train_recordings": 10.1,
+   "floor": true
+  },
+  {
+   "species": "Rhacocleis annulata",
+   "recordings": 56,
+   "units": 4,
+   "top1": 0.411,
+   "unit_top1": 0.334,
+   "train_recordings": 20.8,
+   "floor": true
+  },
+  {
+   "species": "Conocephalus dorsalis",
+   "recordings": 69,
+   "units": 9,
+   "top1": 0.42,
+   "unit_top1": 0.262,
+   "train_recordings": 39.5,
+   "floor": true
+  },
+  {
+   "species": "Isophya kraussii",
+   "recordings": 26,
+   "units": 6,
+   "top1": 0.423,
+   "unit_top1": 0.626,
+   "train_recordings": 15.3,
+   "floor": true
+  },
+  {
+   "species": "Ephippiger ephippiger",
+   "recordings": 66,
+   "units": 16,
+   "top1": 0.439,
+   "unit_top1": 0.54,
+   "train_recordings": 35.7,
+   "floor": true
+  },
+  {
+   "species": "Isophya rhodopensis",
+   "recordings": 41,
+   "units": 2,
+   "top1": 0.439,
+   "unit_top1": 0.468,
+   "train_recordings": 3.8,
+   "floor": false
+  },
+  {
+   "species": "Tylopsis lilifolia",
+   "recordings": 71,
+   "units": 7,
+   "top1": 0.465,
+   "unit_top1": 0.505,
+   "train_recordings": 45.0,
+   "floor": true
+  },
+  {
+   "species": "Stenobothrus rubicundulus",
+   "recordings": 68,
+   "units": 10,
+   "top1": 0.485,
+   "unit_top1": 0.637,
+   "train_recordings": 37.6,
+   "floor": true
+  },
+  {
+   "species": "Ducetia japonica",
+   "recordings": 34,
+   "units": 8,
+   "top1": 0.5,
+   "unit_top1": 0.669,
+   "train_recordings": 20.5,
+   "floor": true
+  },
+  {
+   "species": "Lluciapomaresius asturiensis",
+   "recordings": 6,
+   "units": 4,
+   "top1": 0.5,
+   "unit_top1": 0.25,
+   "train_recordings": 10.5,
+   "floor": false
+  },
+  {
+   "species": "Poecilimon obesus",
+   "recordings": 10,
+   "units": 3,
+   "top1": 0.5,
+   "unit_top1": 0.611,
+   "train_recordings": 5.6,
+   "floor": false
+  },
+  {
+   "species": "Tartarogryllus tartarus",
+   "recordings": 22,
+   "units": 4,
+   "top1": 0.5,
+   "unit_top1": 0.346,
+   "train_recordings": 11.4,
+   "floor": true
+  },
+  {
+   "species": "Tettigonia longispina",
+   "recordings": 16,
+   "units": 3,
+   "top1": 0.5,
+   "unit_top1": 0.456,
+   "train_recordings": 9.1,
+   "floor": false
+  },
+  {
+   "species": "Isophya speciosa",
+   "recordings": 23,
+   "units": 4,
+   "top1": 0.522,
+   "unit_top1": 0.562,
+   "train_recordings": 10.8,
+   "floor": true
+  },
+  {
+   "species": "Acrometopa italica",
+   "recordings": 22,
+   "units": 2,
+   "top1": 0.545,
+   "unit_top1": 0.625,
+   "train_recordings": 6.5,
+   "floor": false
+  },
+  {
+   "species": "Barbitistes yersini",
+   "recordings": 29,
+   "units": 3,
+   "top1": 0.552,
+   "unit_top1": 0.381,
+   "train_recordings": 15.4,
+   "floor": true
+  },
+  {
+   "species": "Oecanthus euryelytra",
+   "recordings": 29,
+   "units": 12,
+   "top1": 0.552,
+   "unit_top1": 0.597,
+   "train_recordings": 18.6,
+   "floor": true
+  },
+  {
+   "species": "Tettigonia hispanica",
+   "recordings": 34,
+   "units": 6,
+   "top1": 0.559,
+   "unit_top1": 0.667,
+   "train_recordings": 20.5,
+   "floor": true
+  },
+  {
+   "species": "Thyreonotus corsicus",
+   "recordings": 82,
+   "units": 6,
+   "top1": 0.561,
+   "unit_top1": 0.46,
+   "train_recordings": 52.8,
+   "floor": true
+  },
+  {
+   "species": "Phaneroptera nana",
+   "recordings": 307,
+   "units": 33,
+   "top1": 0.564,
+   "unit_top1": 0.756,
+   "train_recordings": 187.5,
+   "floor": true
+  },
+  {
+   "species": "Euchorthippus elegantulus",
+   "recordings": 76,
+   "units": 7,
+   "top1": 0.579,
+   "unit_top1": 0.726,
+   "train_recordings": 38.2,
+   "floor": true
+  },
+  {
+   "species": "Ancistrura nigrovittata",
+   "recordings": 17,
+   "units": 3,
+   "top1": 0.588,
+   "unit_top1": 0.788,
+   "train_recordings": 8.4,
+   "floor": false
+  },
+  {
+   "species": "Sepiana sepium",
+   "recordings": 105,
+   "units": 12,
+   "top1": 0.59,
+   "unit_top1": 0.485,
+   "train_recordings": 69.3,
+   "floor": true
+  },
+  {
+   "species": "Rhacocleis germanica",
+   "recordings": 50,
+   "units": 6,
+   "top1": 0.6,
+   "unit_top1": 0.739,
+   "train_recordings": 31.2,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus binotatus",
+   "recordings": 138,
+   "units": 11,
+   "top1": 0.601,
+   "unit_top1": 0.649,
+   "train_recordings": 70.2,
+   "floor": true
+  },
+  {
+   "species": "Poecilimon sanctipauli",
+   "recordings": 13,
+   "units": 2,
+   "top1": 0.615,
+   "unit_top1": 0.688,
+   "train_recordings": 6.2,
+   "floor": false
+  },
+  {
+   "species": "Omocestus viridulus",
+   "recordings": 141,
+   "units": 34,
+   "top1": 0.617,
+   "unit_top1": 0.67,
+   "train_recordings": 86.2,
+   "floor": true
+  },
+  {
+   "species": "Conocephalus fuscus",
+   "recordings": 161,
+   "units": 26,
+   "top1": 0.627,
+   "unit_top1": 0.699,
+   "train_recordings": 102.1,
+   "floor": true
+  },
+  {
+   "species": "Platycleis albopunctata",
+   "recordings": 271,
+   "units": 14,
+   "top1": 0.627,
+   "unit_top1": 0.758,
+   "train_recordings": 174.1,
+   "floor": true
+  },
+  {
+   "species": "Bicolorana bicolor",
+   "recordings": 173,
+   "units": 34,
+   "top1": 0.63,
+   "unit_top1": 0.71,
+   "train_recordings": 105.1,
+   "floor": true
+  },
+  {
+   "species": "Tettigonia caudata",
+   "recordings": 68,
+   "units": 15,
+   "top1": 0.632,
+   "unit_top1": 0.499,
+   "train_recordings": 42.1,
+   "floor": true
+  },
+  {
+   "species": "Platycleis falx",
+   "recordings": 83,
+   "units": 10,
+   "top1": 0.639,
+   "unit_top1": 0.823,
+   "train_recordings": 32.7,
+   "floor": true
+  },
+  {
+   "species": "Barbitistes serricauda",
+   "recordings": 81,
+   "units": 10,
+   "top1": 0.642,
+   "unit_top1": 0.723,
+   "train_recordings": 50.7,
+   "floor": true
+  },
+  {
+   "species": "Poecilimon affinis",
+   "recordings": 80,
+   "units": 4,
+   "top1": 0.65,
+   "unit_top1": 0.647,
+   "train_recordings": 39.8,
+   "floor": true
+  },
+  {
+   "species": "Tarbinskiellus portentosus",
+   "recordings": 20,
+   "units": 6,
+   "top1": 0.65,
+   "unit_top1": 0.562,
+   "train_recordings": 12.5,
+   "floor": true
+  },
+  {
+   "species": "Stenobothrus fischeri",
+   "recordings": 49,
+   "units": 8,
+   "top1": 0.653,
+   "unit_top1": 0.743,
+   "train_recordings": 25.1,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus jacobsi",
+   "recordings": 124,
+   "units": 15,
+   "top1": 0.661,
+   "unit_top1": 0.653,
+   "train_recordings": 74.6,
+   "floor": true
+  },
+  {
+   "species": "Cyrtaspis scutata",
+   "recordings": 80,
+   "units": 8,
+   "top1": 0.662,
+   "unit_top1": 0.497,
+   "train_recordings": 35.6,
+   "floor": true
+  },
+  {
+   "species": "Pholidoptera fallax",
+   "recordings": 95,
+   "units": 12,
+   "top1": 0.663,
+   "unit_top1": 0.597,
+   "train_recordings": 52.6,
+   "floor": true
+  },
+  {
+   "species": "Omocestus panteli",
+   "recordings": 21,
+   "units": 4,
+   "top1": 0.667,
+   "unit_top1": 0.583,
+   "train_recordings": 12.2,
+   "floor": true
+  },
+  {
+   "species": "Loxoblemmus equestris",
+   "recordings": 52,
+   "units": 9,
+   "top1": 0.673,
+   "unit_top1": 0.563,
+   "train_recordings": 29.9,
+   "floor": true
+  },
+  {
+   "species": "Platycleis sabulosa",
+   "recordings": 91,
+   "units": 14,
+   "top1": 0.681,
+   "unit_top1": 0.491,
+   "train_recordings": 47.0,
+   "floor": true
+  },
+  {
+   "species": "Odontura macphersoni",
+   "recordings": 22,
+   "units": 3,
+   "top1": 0.682,
+   "unit_top1": 0.467,
+   "train_recordings": 10.1,
+   "floor": true
+  },
+  {
+   "species": "Gryllus bimaculatus",
+   "recordings": 348,
+   "units": 95,
+   "top1": 0.684,
+   "unit_top1": 0.708,
+   "train_recordings": 229.1,
+   "floor": true
+  },
+  {
+   "species": "Gomphocerippus rufus",
+   "recordings": 113,
+   "units": 17,
+   "top1": 0.69,
+   "unit_top1": 0.85,
+   "train_recordings": 63.9,
+   "floor": true
+  },
+  {
+   "species": "Eumodicogryllus theryi",
+   "recordings": 26,
+   "units": 4,
+   "top1": 0.692,
+   "unit_top1": 0.375,
+   "train_recordings": 12.4,
+   "floor": true
+  },
+  {
+   "species": "Pseudochorthippus parallelus",
+   "recordings": 293,
+   "units": 52,
+   "top1": 0.696,
+   "unit_top1": 0.681,
+   "train_recordings": 191.4,
+   "floor": true
+  },
+  {
+   "species": "Ephippiger diurnus",
+   "recordings": 207,
+   "units": 24,
+   "top1": 0.71,
+   "unit_top1": 0.532,
+   "train_recordings": 136.1,
+   "floor": true
+  },
+  {
+   "species": "Pholidoptera griseoaptera",
+   "recordings": 249,
+   "units": 64,
+   "top1": 0.715,
+   "unit_top1": 0.803,
+   "train_recordings": 149.8,
+   "floor": true
+  },
+  {
+   "species": "Acheta domesticus",
+   "recordings": 212,
+   "units": 82,
+   "top1": 0.726,
+   "unit_top1": 0.734,
+   "train_recordings": 136.7,
+   "floor": true
+  },
+  {
+   "species": "Pteronemobius lineolatus",
+   "recordings": 61,
+   "units": 12,
+   "top1": 0.738,
+   "unit_top1": 0.627,
+   "train_recordings": 34.8,
+   "floor": true
+  },
+  {
+   "species": "Zeuneriana abbreviata",
+   "recordings": 111,
+   "units": 10,
+   "top1": 0.739,
+   "unit_top1": 0.708,
+   "train_recordings": 72.8,
+   "floor": true
+  },
+  {
+   "species": "Nemobius sylvestris",
+   "recordings": 238,
+   "units": 63,
+   "top1": 0.748,
+   "unit_top1": 0.831,
+   "train_recordings": 157.8,
+   "floor": true
+  },
+  {
+   "species": "Omocestus rufipes",
+   "recordings": 179,
+   "units": 18,
+   "top1": 0.749,
+   "unit_top1": 0.598,
+   "train_recordings": 118.4,
+   "floor": true
+  },
+  {
+   "species": "Thyreonotus bidens",
+   "recordings": 4,
+   "units": 3,
+   "top1": 0.75,
+   "unit_top1": 0.667,
+   "train_recordings": 18.0,
+   "floor": false
+  },
+  {
+   "species": "Uromenus brevicollis",
+   "recordings": 64,
+   "units": 5,
+   "top1": 0.75,
+   "unit_top1": 0.642,
+   "train_recordings": 33.6,
+   "floor": true
+  },
+  {
+   "species": "Stenobothrus lineatus",
+   "recordings": 129,
+   "units": 21,
+   "top1": 0.752,
+   "unit_top1": 0.774,
+   "train_recordings": 80.9,
+   "floor": true
+  },
+  {
+   "species": "Chrysochraon dispar",
+   "recordings": 90,
+   "units": 24,
+   "top1": 0.756,
+   "unit_top1": 0.794,
+   "train_recordings": 51.1,
+   "floor": true
+  },
+  {
+   "species": "Stenobothrus stigmaticus",
+   "recordings": 70,
+   "units": 13,
+   "top1": 0.757,
+   "unit_top1": 0.714,
+   "train_recordings": 44.7,
+   "floor": true
+  },
+  {
+   "species": "Stenobothrus nigromaculatus",
+   "recordings": 113,
+   "units": 13,
+   "top1": 0.761,
+   "unit_top1": 0.807,
+   "train_recordings": 63.7,
+   "floor": true
+  },
+  {
+   "species": "Platycleis intermedia",
+   "recordings": 126,
+   "units": 17,
+   "top1": 0.762,
+   "unit_top1": 0.749,
+   "train_recordings": 79.7,
+   "floor": true
+  },
+  {
+   "species": "Stethophyma grossum",
+   "recordings": 34,
+   "units": 14,
+   "top1": 0.765,
+   "unit_top1": 0.705,
+   "train_recordings": 21.5,
+   "floor": true
+  },
+  {
+   "species": "Omocestus raymondi",
+   "recordings": 86,
+   "units": 9,
+   "top1": 0.767,
+   "unit_top1": 0.843,
+   "train_recordings": 49.4,
+   "floor": true
+  },
+  {
+   "species": "Pycnogaster jugicola",
+   "recordings": 43,
+   "units": 8,
+   "top1": 0.767,
+   "unit_top1": 0.607,
+   "train_recordings": 24.9,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus vagans",
+   "recordings": 220,
+   "units": 22,
+   "top1": 0.768,
+   "unit_top1": 0.732,
+   "train_recordings": 134.9,
+   "floor": true
+  },
+  {
+   "species": "Gampsocleis glabra",
+   "recordings": 78,
+   "units": 17,
+   "top1": 0.769,
+   "unit_top1": 0.883,
+   "train_recordings": 45.7,
+   "floor": true
+  },
+  {
+   "species": "Barbitistes fischeri",
+   "recordings": 159,
+   "units": 6,
+   "top1": 0.774,
+   "unit_top1": 0.828,
+   "train_recordings": 70.8,
+   "floor": true
+  },
+  {
+   "species": "Isophya modestior",
+   "recordings": 84,
+   "units": 5,
+   "top1": 0.774,
+   "unit_top1": 0.722,
+   "train_recordings": 41.1,
+   "floor": true
+  },
+  {
+   "species": "Metrioptera brachyptera",
+   "recordings": 93,
+   "units": 13,
+   "top1": 0.774,
+   "unit_top1": 0.692,
+   "train_recordings": 58.3,
+   "floor": true
+  },
+  {
+   "species": "Roeseliana roeselii",
+   "recordings": 371,
+   "units": 96,
+   "top1": 0.779,
+   "unit_top1": 0.809,
+   "train_recordings": 233.3,
+   "floor": true
+  },
+  {
+   "species": "Euthystira brachyptera",
+   "recordings": 82,
+   "units": 17,
+   "top1": 0.78,
+   "unit_top1": 0.677,
+   "train_recordings": 53.5,
+   "floor": true
+  },
+  {
+   "species": "Platycleis affinis",
+   "recordings": 124,
+   "units": 17,
+   "top1": 0.782,
+   "unit_top1": 0.665,
+   "train_recordings": 73.0,
+   "floor": true
+  },
+  {
+   "species": "Tettigonia viridissima",
+   "recordings": 487,
+   "units": 223,
+   "top1": 0.784,
+   "unit_top1": 0.827,
+   "train_recordings": 318.2,
+   "floor": true
+  },
+  {
+   "species": "Isophya pyrenaea",
+   "recordings": 66,
+   "units": 7,
+   "top1": 0.788,
+   "unit_top1": 0.767,
+   "train_recordings": 36.4,
+   "floor": true
+  },
+  {
+   "species": "Metrioptera saussuriana",
+   "recordings": 205,
+   "units": 15,
+   "top1": 0.79,
+   "unit_top1": 0.764,
+   "train_recordings": 121.7,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus apicalis",
+   "recordings": 48,
+   "units": 13,
+   "top1": 0.792,
+   "unit_top1": 0.641,
+   "train_recordings": 25.0,
+   "floor": true
+  },
+  {
+   "species": "Natula averni",
+   "recordings": 78,
+   "units": 12,
+   "top1": 0.795,
+   "unit_top1": 0.545,
+   "train_recordings": 48.2,
+   "floor": true
+  },
+  {
+   "species": "Gryllotalpa africana",
+   "recordings": 69,
+   "units": 15,
+   "top1": 0.797,
+   "unit_top1": 0.803,
+   "train_recordings": 42.8,
+   "floor": true
+  },
+  {
+   "species": "Oecanthus pellucens",
+   "recordings": 348,
+   "units": 212,
+   "top1": 0.799,
+   "unit_top1": 0.877,
+   "train_recordings": 231.5,
+   "floor": true
+  },
+  {
+   "species": "Stauroderus scalaris",
+   "recordings": 111,
+   "units": 22,
+   "top1": 0.802,
+   "unit_top1": 0.803,
+   "train_recordings": 73.1,
+   "floor": true
+  },
+  {
+   "species": "Euchorthippus declivus",
+   "recordings": 68,
+   "units": 13,
+   "top1": 0.809,
+   "unit_top1": 0.715,
+   "train_recordings": 42.9,
+   "floor": true
+  },
+  {
+   "species": "Sorapagus catalaunicus",
+   "recordings": 123,
+   "units": 10,
+   "top1": 0.821,
+   "unit_top1": 0.757,
+   "train_recordings": 65.9,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus dorsatus",
+   "recordings": 90,
+   "units": 23,
+   "top1": 0.822,
+   "unit_top1": 0.842,
+   "train_recordings": 58.6,
+   "floor": true
+  },
+  {
+   "species": "Eumodicogryllus bordigalensis",
+   "recordings": 381,
+   "units": 102,
+   "top1": 0.829,
+   "unit_top1": 0.9,
+   "train_recordings": 249.9,
+   "floor": true
+  },
+  {
+   "species": "Uromenus rugosicollis",
+   "recordings": 173,
+   "units": 19,
+   "top1": 0.832,
+   "unit_top1": 0.893,
+   "train_recordings": 107.5,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus apricarius",
+   "recordings": 126,
+   "units": 31,
+   "top1": 0.833,
+   "unit_top1": 0.859,
+   "train_recordings": 80.1,
+   "floor": true
+  },
+  {
+   "species": "Polysarcus denticauda",
+   "recordings": 114,
+   "units": 21,
+   "top1": 0.833,
+   "unit_top1": 0.7,
+   "train_recordings": 75.8,
+   "floor": true
+  },
+  {
+   "species": "Arcyptera fusca",
+   "recordings": 55,
+   "units": 17,
+   "top1": 0.836,
+   "unit_top1": 0.8,
+   "train_recordings": 33.5,
+   "floor": true
+  },
+  {
+   "species": "Decticus albifrons",
+   "recordings": 283,
+   "units": 70,
+   "top1": 0.837,
+   "unit_top1": 0.919,
+   "train_recordings": 180.4,
+   "floor": true
+  },
+  {
+   "species": "Ruspolia nitidula",
+   "recordings": 324,
+   "units": 83,
+   "top1": 0.84,
+   "unit_top1": 0.832,
+   "train_recordings": 212.7,
+   "floor": true
+  },
+  {
+   "species": "Oecanthus dulcisonans",
+   "recordings": 189,
+   "units": 56,
+   "top1": 0.841,
+   "unit_top1": 0.817,
+   "train_recordings": 125.0,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus brunneus",
+   "recordings": 320,
+   "units": 66,
+   "top1": 0.844,
+   "unit_top1": 0.845,
+   "train_recordings": 166.6,
+   "floor": true
+  },
+  {
+   "species": "Melanogryllus desertus",
+   "recordings": 98,
+   "units": 17,
+   "top1": 0.847,
+   "unit_top1": 0.738,
+   "train_recordings": 56.3,
+   "floor": true
+  },
+  {
+   "species": "Decticus verrucivorus",
+   "recordings": 207,
+   "units": 37,
+   "top1": 0.85,
+   "unit_top1": 0.895,
+   "train_recordings": 136.4,
+   "floor": true
+  },
+  {
+   "species": "Gryllus campestris",
+   "recordings": 591,
+   "units": 220,
+   "top1": 0.853,
+   "unit_top1": 0.851,
+   "train_recordings": 393.6,
+   "floor": true
+  },
+  {
+   "species": "Polionemobius taprobanense",
+   "recordings": 21,
+   "units": 8,
+   "top1": 0.857,
+   "unit_top1": 0.738,
+   "train_recordings": 11.6,
+   "floor": true
+  },
+  {
+   "species": "Velarifictorus micado",
+   "recordings": 218,
+   "units": 125,
+   "top1": 0.867,
+   "unit_top1": 0.885,
+   "train_recordings": 125.3,
+   "floor": true
+  },
+  {
+   "species": "Gryllodes sigillatus",
+   "recordings": 85,
+   "units": 50,
+   "top1": 0.871,
+   "unit_top1": 0.868,
+   "train_recordings": 56.0,
+   "floor": true
+  },
+  {
+   "species": "Myrmeleotettix maculatus",
+   "recordings": 94,
+   "units": 18,
+   "top1": 0.872,
+   "unit_top1": 0.748,
+   "train_recordings": 56.4,
+   "floor": true
+  },
+  {
+   "species": "Pholidoptera aptera",
+   "recordings": 149,
+   "units": 25,
+   "top1": 0.872,
+   "unit_top1": 0.921,
+   "train_recordings": 97.2,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus biguttulus",
+   "recordings": 543,
+   "units": 71,
+   "top1": 0.873,
+   "unit_top1": 0.898,
+   "train_recordings": 240.9,
+   "floor": true
+  },
+  {
+   "species": "Svercus palmetorum",
+   "recordings": 130,
+   "units": 28,
+   "top1": 0.877,
+   "unit_top1": 0.892,
+   "train_recordings": 85.6,
+   "floor": true
+  },
+  {
+   "species": "Gryllotalpa vineae",
+   "recordings": 220,
+   "units": 64,
+   "top1": 0.895,
+   "unit_top1": 0.847,
+   "train_recordings": 142.1,
+   "floor": true
+  },
+  {
+   "species": "Gomphocerus sibiricus",
+   "recordings": 74,
+   "units": 16,
+   "top1": 0.905,
+   "unit_top1": 0.928,
+   "train_recordings": 46.7,
+   "floor": true
+  },
+  {
+   "species": "Pteronemobius heydenii",
+   "recordings": 323,
+   "units": 57,
+   "top1": 0.907,
+   "unit_top1": 0.919,
+   "train_recordings": 204.1,
+   "floor": true
+  },
+  {
+   "species": "Gryllotalpa gryllotalpa",
+   "recordings": 225,
+   "units": 112,
+   "top1": 0.929,
+   "unit_top1": 0.92,
+   "train_recordings": 146.7,
+   "floor": true
+  },
+  {
+   "species": "Tettigonia cantans",
+   "recordings": 344,
+   "units": 115,
+   "top1": 0.93,
+   "unit_top1": 0.942,
+   "train_recordings": 222.1,
+   "floor": true
+  },
+  {
+   "species": "Chorthippus mollis",
+   "recordings": 315,
+   "units": 45,
+   "top1": 0.943,
+   "unit_top1": 0.944,
+   "train_recordings": 149.2,
+   "floor": true
+  },
+  {
+   "species": "Pterophylla camellifolia",
+   "recordings": 200,
+   "units": 200,
+   "top1": 0.98,
+   "unit_top1": 0.98,
+   "train_recordings": 142.8,
+   "floor": true
+  },
+  {
+   "species": "Dociostaurus maroccanus",
+   "recordings": 5,
+   "units": 3,
+   "top1": 1.0,
+   "unit_top1": 1.0,
+   "train_recordings": 13.8,
+   "floor": false
+  },
+  {
+   "species": "Pycnogaster inermis",
+   "recordings": 1,
+   "units": 1,
+   "top1": 1.0,
+   "unit_top1": 1.0,
+   "train_recordings": 8.0,
+   "floor": false
+  }
+ ]
+}

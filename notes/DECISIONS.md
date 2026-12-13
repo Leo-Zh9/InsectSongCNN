@@ -685,6 +685,11 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   set. Fold-1 val, the iNaturalist dev set and the locked tests stay as they are.
 - **Reopen if:** a development set with 20 or more recordings from 3 or more recordists for most species arrives
   from new audio.
+- **Result** (`experiments/out_of_fold/report.json`, `clauses.json`): 17,309 recordings, 1,472 units, 198 species;
+  top-1 68.0% pooled and 84.2% unit-balanced. Of 139 floor species, 16 reach 85%; worst 0%, 10th percentile 24.4%,
+  median 66.3%. Top-1 runs from 24.2% under 20 training recordings to 81.9% at 200 or more. Species with half or
+  more of their recordings in one unit read 41.0% against 68.9%. Five units hold 8,212 recordings and read 56.5%
+  against 78.5%. xd_OF0 resumed after a full disk without its saved random state.
 
 ### R22. Station labels on lossy iNaturalist files at full dose, aligned to the fold-1 level (13 Dec)
 

@@ -22,7 +22,7 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `per_species/temperature/` | Where does v3_s0 beat the species mean on temperature? | Lower recordist-balanced error than the species mean, range includes zero | |
 | `spread/` | How far do the networks of record stray from their averages? | Naming runs from 0% to 100% per species; temperature errs 6 to 8 °C at the cold and hot ends | E6 |
 | `geo_prior/` | Does the place and month of a recording help name the species? | About 1 point, only inside the training regions; a reference line | N6 |
-| `out_of_fold/` | How does each species score on unheard recordists, with enough recordists to read a floor? | Three folds over the training recordists; runs pending | R21, E6 |
+| `out_of_fold/` | How does each species score on unheard recordists, with enough recordists to read a floor? | 68.0% top-1 on unheard recordists; 16 of 139 species reach 85%, and species held by one recordist read lowest | R21, E6 |
 | `temp_labels/` | How far to trust typed temperature labels? | Label tiers and balance; no change to training | D8, D9 |
 | `temp_posterior/` | Does a better species posterior lower temperature error? | No | N2 |
 | `sourcing/` | Where can more training audio come from? | iNaturalist and BioAcoustica first; open hosts now exhausted | D3, D4, D25, D46 |

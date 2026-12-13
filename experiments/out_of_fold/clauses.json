@@ -1,0 +1,191 @@
+{
+ "decision": "R23",
+ "boot": 2000,
+ "seed": 0,
+ "floor": {
+  "species": 139,
+  "species_top1": 0.593,
+  "range": [
+   0.562,
+   0.649
+  ],
+  "by_fold": [
+   0.562,
+   0.615,
+   0.654
+  ]
+ },
+ "one_unit": {
+  "floor_species": {
+   "one_unit": {
+    "species": 48,
+    "species_top1": 0.41
+   },
+   "others": {
+    "species": 91,
+    "species_top1": 0.689
+   }
+  },
+  "by_train_recordings": [
+   {
+    "train_recordings": "under 20",
+    "one_unit": {
+     "species": 59,
+     "species_top1": 0.169
+    },
+    "others": {
+     "species": 12,
+     "species_top1": 0.482
+    }
+   },
+   {
+    "train_recordings": "20 to 49",
+    "one_unit": {
+     "species": 26,
+     "species_top1": 0.458
+    },
+    "others": {
+     "species": 27,
+     "species_top1": 0.55
+    }
+   },
+   {
+    "train_recordings": "50 to 99",
+    "one_unit": {
+     "species": 6,
+     "species_top1": 0.538
+    },
+    "others": {
+     "species": 25,
+     "species_top1": 0.738
+    }
+   },
+   {
+    "train_recordings": "100 to 199",
+    "one_unit": {
+     "species": 0,
+     "species_top1": null
+    },
+    "others": {
+     "species": 22,
+     "species_top1": 0.78
+    }
+   },
+   {
+    "train_recordings": "200 or more",
+    "one_unit": {
+     "species": 0,
+     "species_top1": null
+    },
+    "others": {
+     "species": 10,
+     "species_top1": 0.828
+    }
+   }
+  ]
+ },
+ "congener": {
+  "errors": 5531,
+  "to_congener": 0.23,
+  "floor_species_under_target": [
+   {
+    "train_recordings": "under 50",
+    "species": 74,
+    "species_top1": 0.453,
+    "errors": 2040,
+    "to_congener": 0.277
+   },
+   {
+    "train_recordings": "50 to 99",
+    "species": 27,
+    "species_top1": 0.673,
+    "errors": 977,
+    "to_congener": 0.206
+   },
+   {
+    "train_recordings": "100 or more",
+    "species": 22,
+    "species_top1": 0.746,
+    "errors": 1475,
+    "to_congener": 0.222
+   }
+  ]
+ },
+ "pinned_units": {
+  "units": 5,
+  "recordings": 8212,
+  "sizes": [
+   3781,
+   3016,
+   943,
+   462,
+   10
+  ],
+  "top1": 0.565,
+  "others_top1": 0.785,
+  "by_train_recordings": [
+   {
+    "train_recordings": "under 20",
+    "recordings": 1581,
+    "top1": 0.204,
+    "others_recordings": 274,
+    "others_top1": 0.46
+   },
+   {
+    "train_recordings": "20 to 49",
+    "recordings": 1887,
+    "top1": 0.547,
+    "others_recordings": 1199,
+    "others_top1": 0.635
+   },
+   {
+    "train_recordings": "50 to 99",
+    "recordings": 1651,
+    "top1": 0.62,
+    "others_recordings": 2032,
+    "others_top1": 0.769
+   },
+   {
+    "train_recordings": "100 to 199",
+    "recordings": 1946,
+    "top1": 0.708,
+    "others_recordings": 2913,
+    "others_top1": 0.837
+   },
+   {
+    "train_recordings": "200 or more",
+    "recordings": 1147,
+    "top1": 0.771,
+    "others_recordings": 2679,
+    "others_top1": 0.84
+   }
+  ],
+  "within_species": {
+   "species": 116,
+   "mean_difference": -0.079
+  },
+  "errors_naming_own_pinned_species": 0.025
+ },
+ "by_cache": {
+  "bioacoustica": {
+   "recordings": 981,
+   "top1": 0.704
+  },
+  "eco": {
+   "recordings": 2913,
+   "top1": 0.68
+  },
+  "inat": {
+   "recordings": 4454,
+   "top1": 0.804
+  },
+  "v3": {
+   "recordings": 7349,
+   "top1": 0.609
+  },
+  "xc": {
+   "recordings": 1612,
+   "top1": 0.652
+  }
+ }
+}

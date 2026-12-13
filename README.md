@@ -160,6 +160,21 @@ Averages hide the spread, so each headline comes with it (`experiments/spread/`)
 - A caller who knows the place and month can add about 1 point: 80.1% top-1 with a prior from training metadata,
   which helps inside the training regions and costs accuracy outside them (`experiments/geo_prior/`).
 
+Validation holds 11 species with enough recordists to read a floor. A second measure covers 139: three networks of
+the naming recipe, each trained without a third of the training recordists and scored on that third
+(`experiments/out_of_fold/`, R21). Each is a single network on two thirds of the recordists, so levels read lower
+than NZ4's.
+
+| Out-of-fold, top-1 per species | Species | Worst | Lowest tenth | Median | At 85% or above |
+|---|---|---|---|---|---|
+| 20 or more recordings from 3 or more recordists | 139 | 0% | 24% | 66% | 16 |
+| The same, without five large collections | 91 | 5% | 44% | 81% | 29 |
+
+- 68.0% top-1 over 17,309 recordings; 84.2% with every recordist counted once.
+- Top-1 rises from 24% for species with under 20 training recordings to 82% at 200 or more.
+- Species held mostly by one recordist read 41% against 69% for the rest. Five large collections hold half the
+  recordings; holding one out removes most of the training audio of its species.
+
 | Temperature error | Median | 90th percentile | Worst | Within 3 °C | Within 5 °C |
 |---|---|---|---|---|---|
 | TW23 | 2.6 °C | 6.9 °C | 14.7 °C | 56% | 78% |
@@ -233,10 +248,8 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 Fix each rule in `notes/DECISIONS.md` before reading its result.
 
-- **An out-of-fold pass over the training recordists** (R21, E6), to measure worst cases on about 140 species
-  where validation measures 11.
-- **A full dose of station labels** (R22): about 2,300 compressed iNaturalist recordings with a station label, up
-  to 782 recordists new to temperature training, against TW23's two networks.
+- **A full dose of station labels** (R22): 2,517 recordings with a station label against 647, from 754 recordists
+  new to temperature training, against TW23's two networks. The first run trains.
 - **Rare species drawn more often** (R23), on the out-of-fold set, if its report leaves the variant standing.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
   duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
