@@ -281,6 +281,30 @@ two-control mean reads 3.117: averaging two networks does not make the gain. Aga
 zero. Katydids carry the gain; crickets read 0.17 °C behind v3_s0 with a range that includes zero. Pooled over
 recordings TW23 ties the formula (d -0.078, range -0.518 to +0.118).
 
+## R22 labels (`build_wx.py --lossy`, `r22_labels.json`)
+
+R22 takes the lossy iNaturalist train rows as candidates too, under every other R15 rule. 1,881 more station-year
+files come from data.meteostat.net behind the D43 gate (1,846 held, 35 answered 404), and the request list is empty.
+
+| | R15 (`wx`) | R22 (`wxl`) |
+|---|---|---|
+| Station rows | 647 | 2,517 |
+| iNaturalist lossless / lossy | 539 / 0 | 539 / 1,870 |
+| xeno-canto subset | 108 | 108 |
+| Label recordists | 219 | 973 |
+| Species, iNaturalist rows | 61 | 97 |
+| Largest unit | 100 | 100 |
+
+- **Cap:** at most 100 station rows a unit, both file kinds counted together, lossless rows first and lossy ones by
+  a seeded draw. The cap leaves out 246 rows and keeps all 647 of R15's.
+- **Level:** every station row takes +2.10 degC, minus the mean of label minus the species' typed fold-1 train mean
+  over the 2,517 kept rows. A `wxl` label is the `wx` label plus 2.10 for each of R15's rows.
+- **Left out, iNaturalist:** 981 with no station within 50 km, 241 obscured, 226 with no observed hour, 220 with no
+  time offset, 126 from a fold-1 train recordist, 3 from a val, test or dev recordist, 2 outside 0 to 50 degC.
+- No kept row shares a recording id or a recordist with fold-1 val, the tests or the dev set.
+
+The trainer draws a lossy row only with the flag R22 names; until then the `wxl` caches train as `wx` plus the level.
+
 ## Files
 
 Each script runs with `python -I` from the repository root (under `uv run --offline` when it imports numpy or the
@@ -290,11 +314,11 @@ model):
 |---|---|
 | `population.py` | the scorer's fold-1 train and val through `model/temp_labels.load()`; recordists replaced by size ranks, coordinates rounded to 0.1 degree; v3_s0, B1 and B2 val predictions; label and place counts per source |
 | `plan.py` | the three nearest stations within 100 km whose hourly inventory covers the date |
-| `fetch.sh` | downloads the station-year dumps a list names |
+| `fetch.sh` | downloads the station-year dumps a list names, behind the D43 gate |
 | `analyse.py` | matches each recording to an observed station hour, compares with the typed label, scores the station as a predictor |
 | `checks.py` | the val checks above |
 | `results.py` | writes `results.json` (counts and metrics only) |
-| `build_wx.py` | R15 labels and the two `wx` caches; writes `r15_labels.json` |
+| `build_wx.py` | R15 labels and the two `wx` caches (`r15_labels.json`); with `--lossy`, R22's `wxl` caches (`r22_labels.json`) |
 | `common.py` | paths, the observation sources, station search, hourly series, time conversion |
 | `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior; saves TW23's readings |
 | `scorecard.py` | TW23, its controls and v3_s0 on the temperature scorecard, all val and by group |

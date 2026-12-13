@@ -725,6 +725,9 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   share cools the output further and costs 0.06 to 0.33 (inferred), as much as the dose can gain. One offset for
   every station row leaves no level for a file kind to predict. The cooling in TW23 is uniform, so the level acts
   like a constant on the output and a later choice of level needs no retraining.
+- **As built** (`experiments/weather_labels/r22_labels.json`): 2,517 station rows from 973 label recordists, 754
+  of them new; 1,870 lossy rows; offset +2.10 degC; the cap counts both file kinds of a unit together and leaves out
+  246 rows. A unit that matches a val, test or dev recordist gets no label.
 - **Reopen if:** hot-climate labels from new recordists exist, or a development set of phone recordings with
   thermometer labels can judge the level.
 

@@ -408,10 +408,11 @@ def cmd_compare(a):
 
 
 def cmd_fetch_stations(a):
-    """Station-years data/.cache/labels/fetch_stations.txt lists, from data.meteostat.net behind the host check."""
+    """Station-years a list names ("year station" per line), from data.meteostat.net behind the host check."""
     import fetch_common as fc
     import source_policy as sp
-    todo = [x.split() for x in (LABELS / "fetch_stations.txt").read_text().splitlines() if x.strip()]
+    todo = [x.split() for x in (a.list or LABELS / "fetch_stations.txt").read_text().splitlines()]
+    todo = [x for x in todo if len(x) == 2]
     v = sp.check_host("data.meteostat.net", ("/hourly/2020/00000.csv.gz",))
     if not v.allowed:
         raise SystemExit(f"D41 data.meteostat.net: {v.reasons}")
@@ -422,6 +423,7 @@ def cmd_fetch_stations(a):
     done = {tuple(x.split()[:2]) for x in log.read_text().splitlines()} if log.exists() else set()
     import urllib.error
     import urllib.request
+    failed = 0
     for y, s in todo:
         if not (re.fullmatch(r"\d{4}", y) and re.fullmatch(r"[A-Za-z0-9]+", s)) or (y, s) in done:
             continue
@@ -436,7 +438,15 @@ def cmd_fetch_stations(a):
             dst.with_suffix(".part").rename(dst)
             code = 200
         except urllib.error.HTTPError as e:
-            code = e.code
+            if e.code != 404:                         # a refusal: stop, and leave the station-year unlogged
+                raise SystemExit(f"data.meteostat.net answers {e.code} for {y} {s}")
+            code = 404
+        except (urllib.error.URLError, TimeoutError) as e:
+            failed += 1
+            if failed >= 5:
+                raise SystemExit(f"5 requests without an answer ({type(e).__name__})")
+            continue
+        failed = 0
         with open(log, "a") as f:
             f.write(f"{y} {s} {code}\n")
     print(f"{len(todo)} station-years asked")
@@ -445,6 +455,7 @@ def cmd_fetch_stations(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=("label", "review", "compare", "fetch-stations"))
+    ap.add_argument("--list", type=Path, help="fetch-stations: another list of station-years")
     a = ap.parse_args(argv)
     {"label": cmd_label, "review": cmd_review, "compare": cmd_compare, "fetch-stations": cmd_fetch_stations}[a.cmd](a)
 

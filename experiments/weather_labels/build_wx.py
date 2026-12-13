@@ -3,6 +3,7 @@
     uv run --offline python -I experiments/weather_labels/build_wx.py            # labels; lists station-years still to fetch
     experiments/weather_labels/fetch.sh data/.cache/weather/work/fetch_wx.txt
     uv run --offline python -I experiments/weather_labels/build_wx.py --write    # when nothing is left to fetch: the caches
+    uv run --offline python -I experiments/weather_labels/build_wx.py --lossy [--write]    # R22, the same loop
 
 Candidates are the rows the temperature trainer would draw from these caches: part "train" and lossless
 (model.finetune_eco.train_recordings). A candidate gets a label only if all hold:
@@ -21,11 +22,18 @@ Writes data/.cache/expand/inat/wx and data/.cache/expand/xc/wx: index.csv, meta.
 symbolic links to the v3 cache next to them; records.csv is the v3 records file with temperature_c set to the label
 for labelled rows and blank for every other row. Counts and the check against the xeno-canto subset's typed values
 go to experiments/weather_labels/r15_labels.json; the per-recording table (station ids) to work/wx_matched.json.
+
+--lossy (R22, arm xd_TL) also takes the lossy iNaturalist train rows as candidates, under the same rules. It keeps
+at most UNIT_CAP station rows a unit (the lossless rows first, then a seeded draw of the lossy ones) and adds one
+level offset to every kept label: minus the mean of label minus the species' typed fold-1 train mean
+(work/pop.json), over the kept rows whose species has a typed mean. It writes the caches as expand/<name>/wxl,
+r22_labels.json, work/fetch_wxl.txt and work/wxl_matched.json, and leaves the R15 files alone.
 """
 import argparse
 import csv
 import json
 import os
+import random
 import re
 import sys
 from collections import Counter, defaultdict
@@ -41,6 +49,7 @@ from model import temp_labels as tl  # noqa: E402  (regular expressions only; re
 OFFSET_C = 0.40            # train mean difference station minus typed (results.json, observation hours), 2 decimals
 MAX_KM, K = 50.0, 3
 LABEL_RANGE = (0.0, 50.0)
+UNIT_CAP, CAP_SEED = 100, 0
 EXPAND = ROOT / "data" / ".cache" / "expand"
 LINKED = ("index.csv", "meta.json", "spec.npy", "env.npy")
 INAT_TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:\d{2})$")
@@ -75,6 +84,21 @@ def fold1_train_keys():
     return keys, unit_key
 
 
+def held_out_keys(unit_key):
+    """unit_key of every fold-1 val or test person and of every extra-cache unit outside the train part."""
+    from model import baselines
+    from model.train_flagship import recordist
+    rows = baselines.load_rows()
+    keys = set()
+    for r in read(ROOT / "data" / ".cache" / "v3" / "index.csv"):
+        if r["part"] != "train":
+            p = rows[r["recording_id"]]["person"]
+            keys.update({unit_key(p), unit_key(recordist(p))})
+    for name in ("inat", "xc"):
+        keys.update(unit_key(r["unit"]) for r in read(EXPAND / name / "v3" / "records.csv") if r["part"] != "train")
+    return keys
+
+
 def check_offset():
     m = json.load(open(HERE / "results.json"))
     got = round(m["typed_vs_weather_hourly"]["train"]["mean_diff_weather_minus_typed"], 2)
@@ -82,14 +106,15 @@ def check_offset():
         raise SystemExit(f"OFFSET_C {OFFSET_C} differs from results.json's train mean difference {got}")
 
 
-def candidates():
+def candidates(lossy=False):
     """(cache name, recording id, unit, species, utc time or a local (date, hour) pair, lat, lon, typed or None,
-    reason) for every train-part lossless row of the two caches; reason is None for a row that may be labelled."""
+    reason) for every train-part lossless row of the two caches; reason is None for a row that may be labelled.
+    With lossy, the lossy iNaturalist train rows as well."""
     out = []
     v3 = read(EXPAND / "inat" / "v3" / "records.csv")
     raw = {r["recording_id"]: r for r in read(ROOT / "data" / ".cache" / "inat" / "records.csv")}
     for r in v3:
-        if r["part"] != "train" or r["lossless"] != "1":
+        if r["part"] != "train" or not (r["lossless"] == "1" or lossy):
             continue
         m = raw.get(r["recording_id"], {})
         when = inat_utc(m.get("date", ""), m.get("time", ""))
@@ -98,7 +123,7 @@ def candidates():
                else "no time with offset" if when is None else "no coordinates" if lat is None or lon is None
                else None)
         out.append({"cache": "inat", "id": r["recording_id"], "unit": r["unit"], "species": r["species"],
-                    "utc": when, "date": m.get("date", "")[:10], "lat": lat, "lon": lon, "typed": None, "why": why})
+                    "lossless": r["lossless"] == "1", "utc": when, "date": m.get("date", "")[:10], "lat": lat, "lon": lon, "typed": None, "why": why})
     v3 = read(EXPAND / "xc" / "v3" / "records.csv")
     raw = {r["recording_id"]: r for r in read(EXPAND / "xc" / "records.csv")}
     for r in v3:
@@ -112,7 +137,7 @@ def candidates():
         why = ("tier " + tier if tier != "A" else "no time" if hour is None or not full_date(m.get("date", ""))
                else "no coordinates" if lat is None or lon is None else None)
         out.append({"cache": "xc", "id": r["recording_id"], "unit": r["unit"], "species": r["species"],
-                    "utc": None, "hour": hour, "date": m.get("date", "")[:10], "lat": lat, "lon": lon,
+                    "lossless": True, "utc": None, "hour": hour, "date": m.get("date", "")[:10], "lat": lat, "lon": lon,
                     "typed": typed, "tier": tier, "why": why})
     return out
 
@@ -178,8 +203,34 @@ def typed_check(rows):
                                "corr": round(float(np.corrcoef(yc[ok], xc_[ok])[0, 1]), 3)}}
 
 
-def write_cache(name, labels):
-    src, dst = EXPAND / name / "v3", EXPAND / name / "wx"
+def cap_units(rows, unit_key):
+    """Marks the labelled rows over UNIT_CAP a unit: lossless rows stay first, lossy ones by a seeded draw."""
+    by = defaultdict(list)
+    for r in rows:
+        if r["why"] is None:
+            by[unit_key(r["unit"])].append(r)
+    for u in sorted(by):
+        rs = sorted(by[u], key=lambda r: r["id"])
+        keep = [r for r in rs if r["lossless"]]
+        rest = [r for r in rs if not r["lossless"]]
+        random.Random(f"{CAP_SEED}:{u}").shuffle(rest)
+        for r in (keep + rest)[UNIT_CAP:]:
+            r["why"] = f"over {UNIT_CAP} rows a unit"
+
+
+def level_offset(rows):
+    """Minus the mean of label minus the species' typed fold-1 train mean, over labelled rows with such a mean."""
+    typed = defaultdict(list)
+    for r in json.load(open(WORK / "pop.json")):
+        if r["part"] == "train":
+            typed[r["species"]].append(r["y"])
+    gaps = [r["label"] - sum(typed[r["species"]]) / len(typed[r["species"]])
+            for r in rows if r["why"] is None and r["species"] in typed]
+    return round(-sum(gaps) / len(gaps), 2), len(gaps)
+
+
+def write_cache(name, labels, to="wx"):
+    src, dst = EXPAND / name / "v3", EXPAND / name / to
     dst.mkdir(exist_ok=True)
     for f in LINKED:
         link = dst / f
@@ -204,22 +255,39 @@ def write_cache(name, labels):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="write the two wx caches (stops if files are missing)")
+    ap.add_argument("--lossy", action="store_true", help="R22: lossy iNaturalist rows too, a unit cap, a level offset")
     a = ap.parse_args()
+    tag, to, report = ("wxl", "wxl", "r22_labels.json") if a.lossy else ("wx", "wx", "r15_labels.json")
     check_offset()
-    rows = candidates()
+    rows = candidates(a.lossy)
     keys, unit_key = fold1_train_keys()
+    held = held_out_keys(unit_key)
     for r in rows:
         if unit_key(r["unit"]) in keys:
             r["why"] = "unit is a fold-1 train recordist"
+        elif unit_key(r["unit"]) in held:
+            r["why"] = "unit is a val, test or dev recordist"
     missing = label(rows, Stations(), Hourly())
-    todo = write_fetch_list(WORK / "fetch_wx.txt", missing)
+    todo = write_fetch_list(WORK / f"fetch_{tag}.txt", missing)
     out = {"offset_c": OFFSET_C, "max_km": MAX_KM, "label_range": LABEL_RANGE, "caches": {}}
+    level = 0.0
+    if a.lossy:
+        cap_units(rows, unit_key)
+        level, n = level_offset(rows)
+        for r in rows:
+            if r["why"] is None and not LABEL_RANGE[0] <= r["label"] + level <= LABEL_RANGE[1]:
+                r["why"] = "label outside 0 to 50"
+        out.update({"unit_cap": UNIT_CAP, "cap_seed": CAP_SEED, "level_offset_c": level, "level_offset_rows": n})
     for name in ("inat", "xc"):
         rs = [r for r in rows if r["cache"] == name]
         ok = [r for r in rs if r["why"] is None]
         out["caches"][name] = {
-            "candidates_train_lossless": len(rs), "candidate_units": len({r["unit"] for r in rs}),
-            "labelled": len(ok), "labelled_units": len({r["unit"] for r in ok}),
+            "candidates_train_lossless": sum(r["lossless"] for r in rs),
+            "candidates_train_lossy": sum(not r["lossless"] for r in rs),
+            "candidate_units": len({r["unit"] for r in rs}),
+            "labelled": len(ok), "labelled_lossy": sum(not r["lossless"] for r in ok),
+            "labelled_units": len({r["unit"] for r in ok}),
+            "largest_unit_rows": max(Counter(r["unit"] for r in ok).values()) if ok else 0,
             "labelled_species": len({r["species"] for r in ok}),
             "left_out": dict(sorted(Counter(r["why"] for r in rs if r["why"]).items())),
             "station_km_median": sorted(r["km"] for r in ok)[len(ok) // 2] if ok else None}
@@ -229,17 +297,17 @@ def main():
     print(json.dumps(out, indent=1))
     WORK.mkdir(parents=True, exist_ok=True)
     json.dump([{k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in r.items()} for r in rows],
-              open(WORK / "wx_matched.json", "w"))
+              open(WORK / f"{tag}_matched.json", "w"))
     if a.write:
         if todo:
-            raise SystemExit(f"{todo} station-years not yet requested: run fetch.sh on work/fetch_wx.txt first")
+            raise SystemExit(f"{todo} station-years not yet requested: run fetch.sh on work/fetch_{tag}.txt first")
         for name in ("inat", "xc"):
-            labels = {r["id"]: r["label"] for r in rows if r["cache"] == name and r["why"] is None}
-            out["caches"][name]["written"] = write_cache(name, labels)
+            labels = {r["id"]: round(r["label"] + level, 2) for r in rows if r["cache"] == name and r["why"] is None}
+            out["caches"][name]["written"] = write_cache(name, labels, to)
         text = json.dumps(out, indent=1)
         if '"lat"' in text or '"station"' in text:
-            raise SystemExit("r15_labels.json would hold a coordinate or a station id")
-        (HERE / "r15_labels.json").write_text(text)
+            raise SystemExit(f"{report} would hold a coordinate or a station id")
+        (HERE / report).write_text(text)
 
 
 if __name__ == "__main__":

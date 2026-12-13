@@ -10,6 +10,9 @@ ranges.
 
 ## 13 Dec
 
+- **R22's label set exists.** 1,881 more station-year files from Meteostat, behind the gate. `build_wx.py --lossy`
+  writes the `wxl` caches: 2,517 station rows against 647, from 973 label recordists against 219, each label moved
+  +2.10 degC to the fold-1 level. The trainer flag and xd_TL2 wait for the out-of-fold chain.
 - **Next: a full dose of station labels, then tempered draws.** R22: xd_TL2 adds about 2,300 lossy
   iNaturalist rows with station labels, up to 782 new label recordists, with every station row moved to the fold-1
   level (about +2.0 degC), against xd_TW2; it needs 1,881 more station-year files and one trainer flag. R23:
