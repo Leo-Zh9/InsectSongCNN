@@ -10,6 +10,10 @@ ranges.
 
 ## 13 Dec
 
+- **R22's codec guard has its bounds.** Statistic at most 0.966 degC a seed and 0.694 for the two-seed mean, TL
+  against the control at the same seed. TW23 itself reads outside them against its controls (+0.720 mean): about
+  1.25 degC cooler than TC on lossless dev files, 0.36 to 0.75 on lossy ones. R22.
+- **Order changes:** xd_TL2 starts when the out-of-fold chain ends; the naming variant follows the report.
 - **R22's label set exists.** 1,881 more station-year files from Meteostat, behind the gate. `build_wx.py --lossy`
   writes the `wxl` caches: 2,517 station rows against 647, from 973 label recordists against 219, each label moved
   +2.10 degC to the fold-1 level. The trainer flag and xd_TL2 wait for the out-of-fold chain.

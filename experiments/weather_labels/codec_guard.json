@@ -1,0 +1,58 @@
+{
+ "decision": "R22, codec guard",
+ "unit": "degC",
+ "statistic": "mean over species of (mean of T_A - T_B on the species' lossy dev recordings minus the mean on its lossless ones); T through NZ4's posterior",
+ "population": "iNaturalist dev species with both file kinds, all 452 dev recordings (D37's list not applied)",
+ "n": {
+  "species": 32,
+  "recordings": 414,
+  "lossy": 279,
+  "lossless": 135,
+  "units": 203,
+  "dev_recordings": 452,
+  "dev_species": 52
+ },
+ "boot": 2000,
+ "boot_unit": "iNaturalist observer unit",
+ "seed": 0,
+ "reference": {
+  "TW3 minus TW2": {
+   "value": 0.396,
+   "ci": [
+    -0.336,
+    0.807
+   ],
+   "abs_97.5": 0.807
+  },
+  "TC3 minus TC2": {
+   "value": -0.398,
+   "ci": [
+    -1.032,
+    0.076
+   ],
+   "abs_97.5": 1.032
+  }
+ },
+ "bound": 0.966,
+ "bound_reading": "one number for both signs: the 97.5th percentile of the absolute value of the statistic over the 4,000 draws of the two reference pairs together",
+ "bound_two_seeds": 0.694,
+ "bound_two_seeds_reading": "the 97.5th percentile of the absolute half sum and half difference of the two reference pairs' statistics, draw by draw, 8,000 values; a pair's order is arbitrary, so both signs count",
+ "comparator": "xd_TC at the same seed: it trains on no station row, so it carries no file-kind level from one",
+ "rule": "Pass if the absolute value of the statistic for xd_TL minus xd_TC is at most 0.966 degC at seed 2 and at seed 3, and the absolute value of the mean of those two statistics is at most 0.694 degC; anything else fails.",
+ "beside_no_rule": {
+  "TW2 minus TC2": {
+   "value": 0.322,
+   "ci": [
+    -0.272,
+    1.003
+   ]
+  },
+  "TW3 minus TC3": {
+   "value": 1.117,
+   "ci": [
+    0.518,
+    1.532
+   ]
+  }
+ }
+}

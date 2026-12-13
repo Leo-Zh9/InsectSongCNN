@@ -712,9 +712,11 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Adopt after seed 3:** R20's rule, plus two guards fixed before xd_TL2 trains.
   - Hot end: TL23's pooled error at 28 degC or above at most 0.25 above TW23's 4.69; same-recipe seeds differ there
     by 0.25 and 0.15.
-  - Codec: on the dev set's 32 species with both file kinds, the within-species mean of TL minus TW on lossy minus
-    on lossless recordings, each seed, inside the 97.5% unit-bootstrap bound of the same statistic for TW3 minus TW2
-    and TC3 minus TC2.
+  - Codec: on the dev set's 32 species with both file kinds, the within-species mean of TL minus TC on lossy minus
+    on lossless recordings. Pass needs its absolute value at most 0.966 degC at each seed and the absolute mean of
+    the two seeds at most 0.694. Both bounds come from the same statistic for TW3 minus TW2 and TC3 minus TC2 under
+    2,000 unit draws (`experiments/weather_labels/codec_guard.json`). The comparator is the control, not TW: TW3
+    minus TC3 reads +1.117 (range +0.518 to +1.532), so a comparison with TW fails an arm that removes that gap.
   - TL23 then replaces TW23 if it reads 2.801 or lower. Its output means temperature at the fold-1 climate level.
 - **Given up:** D6's lossless rule in this arm. Attribution: dose and offset move together, and a split costs 5.2
   GPU-hours for an offset worth about 0.05. True station levels: phone recordings read about 2 degC warm against
@@ -728,6 +730,20 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **As built** (`experiments/weather_labels/r22_labels.json`): 2,517 station rows from 973 label recordists, 754
   of them new; 1,870 lossy rows; offset +2.10 degC; the cap counts both file kinds of a unit together and leaves out
   246 rows. A unit that matches a val, test or dev recordist gets no label.
+  - The trainer draws 10,111 recordings against 8,241, so a pass grows about 23%. xd_TW2's launch line trains both
+    tasks, so the added rows also feed the naming loss and the prior; the read takes temperature through NZ4's
+    posterior.
+  - Codec bounds (`codec_guard.py`, 279 lossy and 135 lossless dev recordings, 203 units): the same-recipe pairs
+    read +0.396 (TW3 minus TW2) and -0.398 (TC3 minus TC2). The per-seed bound is the 97.5th percentile of the
+    absolute statistic over both pairs' draws. The two-seed bound takes the half sum and the half difference of
+    the two pairs draw by draw, because a pair's order is arbitrary; the half sum alone gives 0.521 and depends on
+    that order. The bounds are wide: a gap near 0.5 passes.
+  - Caveat on TW23: TW minus TC reads +0.322 at seed 2 and +1.117 at seed 3, mean +0.720, outside both bounds. TW
+    reads about 1.25 degC cooler than TC on lossless dev files and 0.36 to 0.75 cooler on lossy ones. R20's station
+    rows are lossless and sit about 2 degC under the typed level, so TW can read a file kind as a level. R20's
+    adoption stands on val; this arm labels both kinds at one level.
+  - One limit: TC hears no station row, so TL can part from it on lossy files by reading them better. Only
+    station labels on dev recordings by file kind can separate the two.
 - **Reopen if:** hot-climate labels from new recordists exist, or a development set of phone recordings with
   thermometer labels can judge the level.
 

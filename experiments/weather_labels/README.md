@@ -321,6 +321,7 @@ model):
 | `build_wx.py` | R15 labels and the two `wx` caches (`r15_labels.json`); with `--lossy`, R22's `wxl` caches (`r22_labels.json`) |
 | `common.py` | paths, the observation sources, station search, hourly series, time conversion |
 | `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior; saves TW23's readings |
+| `codec_guard.py` | R22's codec guard: two networks' gap on lossy against lossless dev recordings, and the bounds in `codec_guard.json` |
 | `scorecard.py` | TW23, its controls and v3_s0 on the temperature scorecard, all val and by group |
 
 Order: `population.py`, `plan.py`, `fetch.sh data/.cache/weather/work/fetch_plan.txt`, `analyse.py`, then
