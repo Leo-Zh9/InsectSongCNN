@@ -252,6 +252,12 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
   recordists. A further 647 recordings carry the nearest weather station's reading.
 - One split. The naming recipes have four seeds each. The station-label gain rests on two seed pairs, and two
   seeds of one temperature recipe differ by up to 0.21 °C (3.26 against 3.06 for the combined network).
+- **TW23 is the lowest of six pairs.** Four seeds of its recipe exist; their pairs average 2.86 °C and all four
+  read 2.77 (d −0.03 against TW23, range −0.14 to +0.08). Over all four seed pairs the station labels gain 0.19 °C
+  (range 0.00 to 0.39; R24).
+- **Away from one recordist, no tracking shown.** Inside one recordist's recordings of one species, TW23's reading
+  follows the typed temperature with a slope of 0.29 for Poveda and +0.01 for the others (range −0.15 to +0.21;
+  129 recordings, 8 recordists), where a weather station follows it at 1.09 on 60 of them (R24).
 
 ## In progress
 

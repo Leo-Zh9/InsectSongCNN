@@ -10,6 +10,11 @@ ranges.
 
 ## 13 Dec
 
+- **No temperature run follows from the data on disk.** Four seeds of the station-label recipe read 2.774 together;
+  TW23's 2.801 is the lowest of their six pairs (average 2.860), and the gain over all four seed pairs is -0.191
+  degC (range -0.387 to -0.004). Off Poveda the prediction shows no tracking inside a recordist-and-species cell:
+  slope +0.008 (range -0.145 to +0.206) on 129 recordings. TW23 stays. R24;
+  `experiments/weather_labels/scores_all_seeds.json`.
 - **The full dose of station labels closes at its stop.** xd_TL2 reads 2.995 degC against xd_TW2's 2.852: d +0.143
   (range -0.219 to +0.505). It sits between xd_TW2 and the control (3.109); katydids give back the gain (+0.347).
   xd_TL3 does not run and TW23 stays. R22; `experiments/weather_labels/scores_TL_2.json`.

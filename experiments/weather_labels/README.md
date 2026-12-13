@@ -282,6 +282,55 @@ two-control mean reads 3.117: averaging two networks does not make the gain. Aga
 zero. Katydids carry the gain; crickets read 0.17 °C behind v3_s0 with a range that includes zero. Pooled over
 recordings TW23 ties the formula (d -0.078, range -0.518 to +0.118).
 
+## All four seeds, and the slope inside cells (`all_seeds.py`, `scores_all_seeds.json`)
+
+R15's xd_TW0 and xd_TW share R20's recipe apart from the seed, so the recipe has four seeds on disk. Fold-1 val
+through NZ4's posterior, one set of 2,000 recordist draws.
+
+| | Recordist-balanced MAE |
+|---|---|
+| Single runs: xd_TW0, xd_TW, xd_TW2, xd_TW3 | 3.125, 2.982, 2.852, 2.932 |
+| Controls: v3_s0, tm_T0, xd_TC2, xd_TC3 | 3.036, 3.283, 3.109, 3.226 |
+| Six pair means, average | 2.860 |
+| TW23, the lowest pair | 2.801 |
+| Four triple means, average | 2.810 |
+| All four | 2.774 |
+| All four minus TW23 | -0.026 (-0.136 to +0.078) |
+
+| d = station run minus its control | Recordist-balanced MAE |
+|---|---|
+| xd_TW0 | +0.089 (-0.220 to +0.403) |
+| xd_TW | -0.301 (-0.687 to +0.080) |
+| xd_TW2 | -0.257 (-0.571 to +0.057) |
+| xd_TW3 | -0.294 (-0.610 to +0.028) |
+| Mean, R15's two pairs | -0.106 (-0.383 to +0.154) |
+| Mean, R20's two pairs | -0.276 (-0.542 to -0.014) |
+| Mean, all four pairs | -0.191 (-0.387 to -0.004) |
+
+All four read 4.66 at 28 °C or above and 6.46 below 16, against TW23's 4.69 and 6.30.
+
+A cell is one recordist and one species with 3 or more val recordings whose typed labels span 2 °C or more. The
+slope takes the prediction against the typed label, both centred on the cell's means: 1 tracks the label and 0
+ignores it.
+
+| Slope inside cells | Off Poveda (129 recordings, 19 cells, 8 recordists) | Poveda (396 recordings, 26 cells) |
+|---|---|---|
+| TW23 | +0.008 (-0.145 to +0.206 by cell draws, -0.137 to +0.067 by recordist draws) | 0.292 |
+| xd_TW2 | +0.013 | 0.302 |
+| xd_TC2 | -0.100 | 0.235 |
+| xd_TL2 | +0.106 | 0.300 |
+| xd_TL2 minus xd_TC2 | +0.206 (+0.122 to +0.347 by cell draws) | |
+| xd_TL2 minus xd_TW2 | +0.093 (-0.038 to +0.247 by cell draws) | |
+
+On the 60 off-Poveda recordings with an hour-matched station value that still form cells (5 cells, 2 recordists),
+the station's slope is +1.092 (+1.011 to +1.258 by cell draws) and TW23's is -0.091.
+
+**Reading (R24).** TW23 is the lowest of the six pairs, and the four-seed mean sits 0.026 under it with a range
+that includes zero, so TW23 stays and the four-seed read stands beside it. Over all four pairs the station labels
+gain 0.191. Off Poveda the read shows no tracking inside a cell, where the station follows the label; 19 cells
+cannot tell a slope of 0 from one of 0.2. The larger station set of R22 lifts the slope above its control, and not
+clearly above xd_TW2.
+
 ## R22 labels (`build_wx.py --lossy`, `r22_labels.json`)
 
 R22 takes the lossy iNaturalist train rows as candidates too, under every other R15 rule. 1,881 more station-year
@@ -354,6 +403,7 @@ model):
 | `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior; saves TW23's readings |
 | `codec_guard.py` | R22's codec guard: two networks' gap on lossy against lossless dev recordings, and the bounds in `codec_guard.json` |
 | `r22_read.py` | R22's read: xd_TL against xd_TW and xd_TC through NZ4's posterior, the stop after seed 2 and the adopt rule after seed 3 |
+| `all_seeds.py` | the four station-label seeds (xd_TW0, xd_TW, xd_TW2, xd_TW3) against their controls through NZ4's posterior: single runs, means of two, three and four, d per pair and over the pairs; the slope of the prediction on the typed label inside recordist-and-species cells (`scores_all_seeds.json`) |
 | `scorecard.py` | TW23, its controls and v3_s0 on the temperature scorecard, all val and by group |
 
 Order: `population.py`, `plan.py`, `fetch.sh data/.cache/weather/work/fetch_plan.txt`, `analyse.py`, then

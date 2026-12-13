@@ -1,0 +1,718 @@
+{
+ "set": "fold-1 val",
+ "boot": 2000,
+ "boot_unit": "recordist",
+ "metric": "recordist-balanced MAE, degC",
+ "posterior": "NZ4 (mean of xd_NZ0..3)",
+ "TW23": "xd_TW2+xd_TW3",
+ "pairs": {
+  "xd_TW0": {
+   "seed": 0,
+   "control": "v3_s0",
+   "control_seed": 0
+  },
+  "xd_TW": {
+   "seed": 1,
+   "control": "tm_T0",
+   "control_seed": 1
+  },
+  "xd_TW2": {
+   "seed": 2,
+   "control": "xd_TC2",
+   "control_seed": 2
+  },
+  "xd_TW3": {
+   "seed": 3,
+   "control": "xd_TC3",
+   "control_seed": 3
+  }
+ },
+ "all": {
+  "v3_s0": {
+   "recordist_mae": {
+    "value": 3.036,
+    "ci": [
+     2.487,
+     3.687
+    ]
+   }
+  },
+  "tm_T0": {
+   "recordist_mae": {
+    "value": 3.283,
+    "ci": [
+     2.699,
+     3.94
+    ]
+   }
+  },
+  "xd_TC2": {
+   "recordist_mae": {
+    "value": 3.109,
+    "ci": [
+     2.563,
+     3.742
+    ]
+   }
+  },
+  "xd_TC3": {
+   "recordist_mae": {
+    "value": 3.226,
+    "ci": [
+     2.684,
+     3.834
+    ]
+   }
+  },
+  "xd_TW0": {
+   "recordist_mae": {
+    "value": 3.125,
+    "ci": [
+     2.635,
+     3.664
+    ]
+   }
+  },
+  "xd_TW": {
+   "recordist_mae": {
+    "value": 2.982,
+    "ci": [
+     2.471,
+     3.584
+    ]
+   }
+  },
+  "xd_TW2": {
+   "recordist_mae": {
+    "value": 2.852,
+    "ci": [
+     2.336,
+     3.397
+    ]
+   }
+  },
+  "xd_TW3": {
+   "recordist_mae": {
+    "value": 2.932,
+    "ci": [
+     2.412,
+     3.516
+    ]
+   }
+  },
+  "xd_TW0+xd_TW": {
+   "recordist_mae": {
+    "value": 2.886,
+    "ci": [
+     2.364,
+     3.458
+    ]
+   }
+  },
+  "xd_TW0+xd_TW2": {
+   "recordist_mae": {
+    "value": 2.926,
+    "ci": [
+     2.426,
+     3.449
+    ]
+   }
+  },
+  "xd_TW0+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.923,
+    "ci": [
+     2.417,
+     3.479
+    ]
+   }
+  },
+  "xd_TW+xd_TW2": {
+   "recordist_mae": {
+    "value": 2.811,
+    "ci": [
+     2.28,
+     3.399
+    ]
+   }
+  },
+  "xd_TW+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.814,
+    "ci": [
+     2.288,
+     3.429
+    ]
+   }
+  },
+  "xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.801,
+    "ci": [
+     2.277,
+     3.383
+    ]
+   }
+  },
+  "xd_TW0+xd_TW+xd_TW2": {
+   "recordist_mae": {
+    "value": 2.821,
+    "ci": [
+     2.295,
+     3.399
+    ]
+   }
+  },
+  "xd_TW0+xd_TW+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.818,
+    "ci": [
+     2.295,
+     3.412
+    ]
+   }
+  },
+  "xd_TW0+xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.843,
+    "ci": [
+     2.332,
+     3.396
+    ]
+   }
+  },
+  "xd_TW+xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.757,
+    "ci": [
+     2.229,
+     3.363
+    ]
+   }
+  },
+  "xd_TW0+xd_TW+xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.774,
+    "ci": [
+     2.243,
+     3.357
+    ]
+   }
+  },
+  "mean of the four singles": {
+   "recordist_mae": {
+    "value": 2.973,
+    "ci": [
+     2.481,
+     3.525
+    ]
+   }
+  },
+  "mean of the six pairs": {
+   "recordist_mae": {
+    "value": 2.86,
+    "ci": [
+     2.349,
+     3.428
+    ]
+   }
+  },
+  "mean of the four triples": {
+   "recordist_mae": {
+    "value": 2.81,
+    "ci": [
+     2.283,
+     3.389
+    ]
+   }
+  },
+  "mean d|four pairs": {
+   "recordist_mae": {
+    "value": -0.191,
+    "ci": [
+     -0.387,
+     -0.004
+    ]
+   }
+  },
+  "mean d|R15 pairs": {
+   "recordist_mae": {
+    "value": -0.106,
+    "ci": [
+     -0.383,
+     0.154
+    ]
+   }
+  },
+  "mean d|R20 pairs": {
+   "recordist_mae": {
+    "value": -0.276,
+    "ci": [
+     -0.542,
+     -0.014
+    ]
+   }
+  },
+  "delta": {
+   "xd_TW0 - v3_s0": {
+    "recordist_mae": {
+     "value": 0.089,
+     "ci": [
+      -0.22,
+      0.403
+     ]
+    }
+   },
+   "xd_TW - tm_T0": {
+    "recordist_mae": {
+     "value": -0.301,
+     "ci": [
+      -0.687,
+      0.08
+     ]
+    }
+   },
+   "xd_TW2 - xd_TC2": {
+    "recordist_mae": {
+     "value": -0.257,
+     "ci": [
+      -0.571,
+      0.057
+     ]
+    }
+   },
+   "xd_TW3 - xd_TC3": {
+    "recordist_mae": {
+     "value": -0.294,
+     "ci": [
+      -0.61,
+      0.028
+     ]
+    }
+   },
+   "xd_TW0+xd_TW+xd_TW2+xd_TW3 - xd_TW2+xd_TW3": {
+    "recordist_mae": {
+     "value": -0.026,
+     "ci": [
+      -0.136,
+      0.078
+     ]
+    }
+   }
+  },
+  "n_recordings": 794,
+  "n_recordists": 59,
+  "pooled": {
+   "xd_TW2+xd_TW3": {
+    "pooled_mae": 3.27,
+    "at_28_or_above": {
+     "recordings": 258,
+     "mae": 4.691
+    },
+    "below_16": {
+     "recordings": 34,
+     "mae": 6.304
+    }
+   },
+   "xd_TW0+xd_TW+xd_TW2+xd_TW3": {
+    "pooled_mae": 3.254,
+    "at_28_or_above": {
+     "recordings": 258,
+     "mae": 4.662
+    },
+    "below_16": {
+     "recordings": 34,
+     "mae": 6.461
+    }
+   }
+  }
+ },
+ "without Poveda": {
+  "v3_s0": {
+   "recordist_mae": {
+    "value": 3.031,
+    "ci": [
+     2.495,
+     3.656
+    ]
+   }
+  },
+  "tm_T0": {
+   "recordist_mae": {
+    "value": 3.281,
+    "ci": [
+     2.701,
+     3.944
+    ]
+   }
+  },
+  "xd_TC2": {
+   "recordist_mae": {
+    "value": 3.104,
+    "ci": [
+     2.557,
+     3.722
+    ]
+   }
+  },
+  "xd_TC3": {
+   "recordist_mae": {
+    "value": 3.225,
+    "ci": [
+     2.684,
+     3.846
+    ]
+   }
+  },
+  "xd_TW0": {
+   "recordist_mae": {
+    "value": 3.122,
+    "ci": [
+     2.634,
+     3.654
+    ]
+   }
+  },
+  "xd_TW": {
+   "recordist_mae": {
+    "value": 2.976,
+    "ci": [
+     2.425,
+     3.577
+    ]
+   }
+  },
+  "xd_TW2": {
+   "recordist_mae": {
+    "value": 2.844,
+    "ci": [
+     2.329,
+     3.404
+    ]
+   }
+  },
+  "xd_TW3": {
+   "recordist_mae": {
+    "value": 2.927,
+    "ci": [
+     2.42,
+     3.505
+    ]
+   }
+  },
+  "xd_TW0+xd_TW": {
+   "recordist_mae": {
+    "value": 2.88,
+    "ci": [
+     2.357,
+     3.452
+    ]
+   }
+  },
+  "xd_TW0+xd_TW2": {
+   "recordist_mae": {
+    "value": 2.921,
+    "ci": [
+     2.434,
+     3.463
+    ]
+   }
+  },
+  "xd_TW0+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.919,
+    "ci": [
+     2.423,
+     3.47
+    ]
+   }
+  },
+  "xd_TW+xd_TW2": {
+   "recordist_mae": {
+    "value": 2.803,
+    "ci": [
+     2.278,
+     3.364
+    ]
+   }
+  },
+  "xd_TW+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.807,
+    "ci": [
+     2.278,
+     3.389
+    ]
+   }
+  },
+  "xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.793,
+    "ci": [
+     2.273,
+     3.361
+    ]
+   }
+  },
+  "xd_TW0+xd_TW+xd_TW2": {
+   "recordist_mae": {
+    "value": 2.814,
+    "ci": [
+     2.298,
+     3.38
+    ]
+   }
+  },
+  "xd_TW0+xd_TW+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.811,
+    "ci": [
+     2.296,
+     3.383
+    ]
+   }
+  },
+  "xd_TW0+xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.837,
+    "ci": [
+     2.343,
+     3.399
+    ]
+   }
+  },
+  "xd_TW+xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.749,
+    "ci": [
+     2.216,
+     3.325
+    ]
+   }
+  },
+  "xd_TW0+xd_TW+xd_TW2+xd_TW3": {
+   "recordist_mae": {
+    "value": 2.767,
+    "ci": [
+     2.251,
+     3.342
+    ]
+   }
+  },
+  "mean of the four singles": {
+   "recordist_mae": {
+    "value": 2.967,
+    "ci": [
+     2.496,
+     3.497
+    ]
+   }
+  },
+  "mean of the six pairs": {
+   "recordist_mae": {
+    "value": 2.854,
+    "ci": [
+     2.363,
+     3.408
+    ]
+   }
+  },
+  "mean of the four triples": {
+   "recordist_mae": {
+    "value": 2.803,
+    "ci": [
+     2.302,
+     3.37
+    ]
+   }
+  },
+  "mean d|four pairs": {
+   "recordist_mae": {
+    "value": -0.193,
+    "ci": [
+     -0.384,
+     -0.001
+    ]
+   }
+  },
+  "mean d|R15 pairs": {
+   "recordist_mae": {
+    "value": -0.107,
+    "ci": [
+     -0.385,
+     0.164
+    ]
+   }
+  },
+  "mean d|R20 pairs": {
+   "recordist_mae": {
+    "value": -0.279,
+    "ci": [
+     -0.54,
+     -0.029
+    ]
+   }
+  },
+  "delta": {
+   "xd_TW0 - v3_s0": {
+    "recordist_mae": {
+     "value": 0.091,
+     "ci": [
+      -0.222,
+      0.413
+     ]
+    }
+   },
+   "xd_TW - tm_T0": {
+    "recordist_mae": {
+     "value": -0.305,
+     "ci": [
+      -0.701,
+      0.073
+     ]
+    }
+   },
+   "xd_TW2 - xd_TC2": {
+    "recordist_mae": {
+     "value": -0.26,
+     "ci": [
+      -0.579,
+      0.049
+     ]
+    }
+   },
+   "xd_TW3 - xd_TC3": {
+    "recordist_mae": {
+     "value": -0.298,
+     "ci": [
+      -0.63,
+      0.026
+     ]
+    }
+   },
+   "xd_TW0+xd_TW+xd_TW2+xd_TW3 - xd_TW2+xd_TW3": {
+    "recordist_mae": {
+     "value": -0.026,
+     "ci": [
+      -0.135,
+      0.079
+     ]
+    }
+   }
+  },
+  "n_recordings": 351,
+  "n_recordists": 58,
+  "pooled": {
+   "xd_TW2+xd_TW3": {
+    "pooled_mae": 3.322,
+    "at_28_or_above": {
+     "recordings": 101,
+     "mae": 5.108
+    },
+    "below_16": {
+     "recordings": 13,
+     "mae": 7.179
+    }
+   },
+   "xd_TW0+xd_TW+xd_TW2+xd_TW3": {
+    "pooled_mae": 3.318,
+    "at_28_or_above": {
+     "recordings": 101,
+     "mae": 5.185
+    },
+    "below_16": {
+     "recordings": 13,
+     "mae": 7.189
+    }
+   }
+  }
+ },
+ "in_cell": {
+  "cell": "one recordist and one species, 3 or more val recordings, typed labels spanning 2 degC or more; leak groups not required",
+  "slope": "prediction on the typed label, both centred on the cell's means",
+  "boot": 2000,
+  "off Poveda": {
+   "recordings": 129,
+   "cells": 19,
+   "recordists": 8,
+   "slope": {
+    "xd_TW2+xd_TW3": 0.008,
+    "xd_TW2": 0.013,
+    "xd_TC2": -0.1,
+    "xd_TL2": 0.106
+   },
+   "ranges": {
+    "xd_TW2+xd_TW3": {
+     "value": 0.008,
+     "ci_cell_draws": [
+      -0.145,
+      0.206
+     ],
+     "ci_recordist_draws": [
+      -0.137,
+      0.067
+     ]
+    },
+    "xd_TL2 - xd_TC2": {
+     "value": 0.206,
+     "ci_cell_draws": [
+      0.122,
+      0.347
+     ],
+     "ci_recordist_draws": [
+      0.112,
+      0.5
+     ]
+    },
+    "xd_TL2 - xd_TW2": {
+     "value": 0.093,
+     "ci_cell_draws": [
+      -0.038,
+      0.247
+     ],
+     "ci_recordist_draws": [
+      -0.075,
+      0.428
+     ]
+    }
+   },
+   "station_hour_rows": {
+    "source": "data/.cache/weather/work/matched.json, mode hour",
+    "sha256": "28c235fd10f2704d33678b1b5a4a1785c9203d85887751cd3fe0bb90dd5e0f65",
+    "hour_rows_in_file": 5422,
+    "cells_keep": "the cell rule again after the hour cut",
+    "recordings": 60,
+    "cells": 5,
+    "recordists": 2,
+    "slope": {
+     "station": 1.092,
+     "xd_TW2+xd_TW3": -0.091
+    },
+    "ranges": {
+     "station": {
+      "value": 1.092,
+      "ci_cell_draws": [
+       1.011,
+       1.258
+      ],
+      "ci_recordist_draws": [
+       1.026,
+       1.374
+      ]
+     }
+    }
+   }
+  },
+  "Poveda": {
+   "recordings": 396,
+   "cells": 26,
+   "recordists": 1,
+   "slope": {
+    "xd_TW2+xd_TW3": 0.292,
+    "xd_TW2": 0.302,
+    "xd_TC2": 0.235,
+    "xd_TL2": 0.3
+   }
+  }
+ }
+}

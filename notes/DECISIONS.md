@@ -46,6 +46,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R21](#r21-an-out-of-fold-pass-over-the-training-recordists-measures-worst-cases-12-dec) | An out-of-fold pass over the training recordists measures worst cases |
 | [R22](#r22-station-labels-on-lossy-inaturalist-files-at-full-dose-aligned-to-the-fold-1-level-13-dec) | Station labels on lossy iNaturalist files at full dose, aligned to the fold-1 level |
 | [R23](#r23-species-tempered-draws-judged-on-the-out-of-fold-set-13-dec) | Species-tempered draws judged on the out-of-fold set |
+| [R24](#r24-no-temperature-run-from-the-data-on-disk-tw23-stays-beside-a-four-seed-read-13-dec) | No temperature run from the data on disk; TW23 stays beside a four-seed read |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -807,6 +808,45 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   - Skipping a run adopts nothing. The second clause stays on record as fired and not run.
   - The report's cause for the low species is supply: recordings and recordists per species. No draw, loss or
     network change adds a recordist, so no naming run follows; the GPU goes to temperature (R22).
+
+### R24. No temperature run from the data on disk; TW23 stays beside a four-seed read (13 Dec)
+
+- **Read before** (`experiments/weather_labels/scores_all_seeds.json`): R22 closes at its stop. Four seeds of
+  R20's recipe sit on disk, alike in every setting but the seed: xd_TW0, xd_TW, xd_TW2 and xd_TW3.
+  - Single runs read 3.125, 2.982, 2.852 and 2.932. The six pairs average 2.860, the four triples 2.810, and all
+    four read 2.774. TW23's 2.801 is the lowest of the six pairs. All four minus TW23 is -0.026 (range -0.136 to
+    +0.078).
+  - Station labels over all four seed pairs: mean d -0.191 (range -0.387 to -0.004). R15's two pairs read -0.106
+    (range -0.383 to +0.154) and R20's two -0.276.
+  - Averaging leaves the ends alone: 4.66 against 4.69 at 28 degC or above, 6.46 against 6.30 below 16.
+  - Inside cells of one recordist and one species, with 3 or more val recordings spanning 2 degC or more, TW23's
+    prediction has a slope of +0.008 on the typed label off Poveda (range -0.145 to +0.206 by cell draws; 129
+    recordings, 19 cells, 8 recordists) against 0.292 in Poveda's cells. On the 60 of those recordings with an
+    hour-matched station value (5 cells, 2 recordists) the station's slope is +1.092 (range +1.011 to +1.258) and
+    TW23's -0.091. The read shows no tracking off Poveda; it cannot tell a slope of 0 from one of 0.2.
+  - xd_TL2's slope there is +0.106: +0.206 above xd_TC2 (range +0.122 to +0.347) and +0.093 above xd_TW2 (range
+    -0.038 to +0.247), one seed.
+- **Chosen:** no temperature run from the data on disk. TW23 stays the temperature network, and the four-seed read
+  stands beside it wherever TW23's 2.801 appears as a headline.
+- **Not run:**
+  - A further seed. A third member beside TW23 reads 2.757 with xd_TW and 2.843 with xd_TW0, either side of 2.801.
+  - The four-seed mean as the temperature network. Its range against TW23 includes zero, the bar that left larger
+    naming averages unadopted (R12, R13), and it runs eight networks a recording in place of six.
+  - R15's 647 rows at the fold-1 level with no added rows. xd_TW2 warmed by 0.47 reads 2.797 against 2.852
+    (`scores_TL_2.json`), so the expected d is about -0.05 (inferred), and the level trades the cold end for the
+    hot end.
+  - Station labels on the lossless xeno-canto rows of fold-1 train units. No new recordist; expected d 0.00
+    (inferred).
+  - A difference loss inside unit-and-species cells of station rows: untried. Label differences inside one unit's
+    cell cancel the station's level, the climate gap and the file kind, so only tracking remains to learn. Expected
+    in-cell slope about +0.1 and main measure 0.00 to -0.05 (inferred), for 5.4 GPU-hours and edits to three
+    trainer files. Temperature-balanced draws also stay unrun (R8).
+- **Given up:** idle GPU-hours, and the -0.026 of the four-seed mean.
+- **Why:** two seed pairs resolve about 0.26 on val, the half-width of R20's mean d, and no candidate expects a
+  fifth of that. The ends hold across seeds, rows and averages, and an offset trades one for the other (R22). The
+  one read that could show tracking rests on 19 cells from 8 recordists.
+- **Reopen if:** typed or thermometer labels exist from recordists outside the 26, at 28 degC or above or below
+  16; or a development set can judge tracking inside a species.
 
 ## Data
 
