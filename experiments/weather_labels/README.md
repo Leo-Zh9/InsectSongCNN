@@ -322,6 +322,7 @@ model):
 | `common.py` | paths, the observation sources, station search, hourly series, time conversion |
 | `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior; saves TW23's readings |
 | `codec_guard.py` | R22's codec guard: two networks' gap on lossy against lossless dev recordings, and the bounds in `codec_guard.json` |
+| `r22_read.py` | R22's read: xd_TL against xd_TW and xd_TC through NZ4's posterior, the stop after seed 2 and the adopt rule after seed 3 |
 | `scorecard.py` | TW23, its controls and v3_s0 on the temperature scorecard, all val and by group |
 
 Order: `population.py`, `plan.py`, `fetch.sh data/.cache/weather/work/fetch_plan.txt`, `analyse.py`, then
