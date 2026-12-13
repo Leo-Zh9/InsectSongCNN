@@ -28,7 +28,7 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `sourcing/` | Where can more training audio come from? | iNaturalist and BioAcoustica first; open hosts now exhausted | D3, D4, D25, D46 |
 | `expand_data/` | Do iNaturalist, BioAcoustica and more xeno-canto recordings improve the networks? | Naming adopted (xd_N1), temperature rejected | D40, D39, E5 and others |
 | `naming_checks/` | Checks on the expanded naming network: curves, averaging, errors, codec and loudness cues | Evidence for more seeds, the dev-set rule and noise mixing | R13, R14, D9 |
-| `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists; station labels on 647 extra recordings cut the error by 0.28 °C over two seed pairs and give the temperature network TW23 | N4, R15, R20 |
+| `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists; station labels on 647 extra recordings cut the error by 0.28 °C over two seed pairs and give the temperature network TW23; 2,517 station rows with lossy files do not beat it | N4, R15, R20, R22 |
 | `scope/` | Which group of species can both networks be good on? | All 203 stay; crickets are the headline group | N5 |
 | `noise_mix/` | Does mixing background noise into training help naming? | Yes, adopted under R19: seeds 1 to 3 average +3.4 species-balanced on val (+0.2 to +5.4); the four-seed average replaces xd_N1 | D9, R14, R18, R19 |
 | `temp_init/` | Does starting the temperature network from the expanded naming backbone help temperature? | No: seed 1 -0.14 °C, seed 0 +0.39; two-pair mean +0.13 (range -0.10 to +0.35), rejected | R16, E5 |

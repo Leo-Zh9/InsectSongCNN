@@ -9,7 +9,8 @@ recordings, a description (range includes zero). A blend of station and species 
 (-1.21 to -0.11) against v3_s0. It reads place and hour, not the song, and DECISIONS N4 records it as a
 reference line on that subset. The same station read builds the labels of training arm xd_TW (R15). On two fresh
 seed pairs the labels cut the error by 0.28 °C, and the two station-label networks form the temperature network
-TW23 (R20).
+TW23 (R20). A set of 2,517 station rows, lossy iNaturalist files included, reads 0.14 °C behind the 647-row network
+at the same seed and stops there (R22).
 
 Development data only (fold-1 train and val). Train no network; read no locked test row and no ECO-test row.
 
@@ -303,7 +304,37 @@ files come from data.meteostat.net behind the D43 gate (1,846 held, 35 answered 
   time offset, 126 from a fold-1 train recordist, 3 from a val, test or dev recordist, 2 outside 0 to 50 degC.
 - No kept row shares a recording id or a recordist with fold-1 val, the tests or the dev set.
 
-The trainer draws a lossy row only with the flag R22 names; until then the `wxl` caches train as `wx` plus the level.
+The trainer draws a lossy row only with `--temp-lossy`; without it the `wxl` caches train as `wx` plus the level.
+
+## R22 read (`r22_read.py`, `scores_TL_2.json`)
+
+xd_TL2 is xd_TW2's launch line with the `wxl` caches and `--temp-lossy`. Fold-1 val through NZ4's posterior,
+recordist-balanced MAE, 2,000 paired recordist draws; xd_TC2 is the control with no station row.
+
+| | xd_TL2 | xd_TW2 | xd_TC2 |
+|---|---|---|---|
+| Recordist-balanced MAE | 2.995 | 2.852 | 3.109 |
+| Without Poveda | 2.988 | 2.844 | 3.104 |
+| Pooled MAE | 3.402 | 3.390 | 3.432 |
+| Mean signed error | -0.879 | -1.342 | -0.779 |
+| Within-species slope | 0.249 | 0.254 | 0.200 |
+| Pooled MAE at 28 °C or above | 4.621 | 4.830 | 4.499 |
+| Pooled MAE below 16 °C | 6.232 | 6.071 | 6.844 |
+
+| d = xd_TL2 minus xd_TW2 | Recordist-balanced MAE |
+|---|---|
+| All val | +0.143 (-0.219 to +0.505) |
+| Without Poveda | +0.145 (-0.228 to +0.514) |
+| Against xd_TW2 warmed by 0.47 | +0.198 (-0.166 to +0.556) |
+| Crickets | +0.010 (-0.504 to +0.516) |
+| Tree crickets (Oecanthus) | -0.203 (-0.627 to +0.253) |
+| Katydids | +0.347 (-0.119 to +0.786) |
+| Grasshoppers | -0.127 (-0.869 to +0.512) |
+
+**Reading (R22).** d is above zero, so the stop closes the arm: xd_TL3 does not run and TW23 stays. xd_TL2 sits
+between xd_TW2 and the control. The level moves the mean signed error from -1.342 to -0.879 and the hot end from
+4.83 to 4.62, and katydids, which carry TW23's gain, give most of it back. The codec statistic against xd_TC2 reads
++0.268, inside the 0.966 bound. No dev recording has a station label on disk, so that side read is empty.
 
 ## Files
 

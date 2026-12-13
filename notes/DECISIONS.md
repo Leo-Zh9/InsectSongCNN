@@ -756,6 +756,19 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
     station labels on dev recordings by file kind can separate the two.
 - **Reopen if:** hot-climate labels from new recordists exist, or a development set of phone recordings with
   thermometer labels can judge the level.
+- **Result** (`experiments/weather_labels/scores_TL_2.json`): CLOSED at the stop after seed 2. xd_TL2 reads 2.995
+  degC against xd_TW2's 2.852: d +0.143 (range -0.219 to +0.505), +0.145 without Poveda. xd_TL3 does not run and
+  TW23 stays the temperature network.
+  - xd_TL2 sits between xd_TW2 and the control xd_TC2 (3.109). Four times the station rows keep under half of the
+    gain that 647 lossless rows show at this seed.
+  - By group, d against xd_TW2: katydids +0.347 (range -0.119 to +0.786), crickets +0.010, tree crickets -0.203,
+    grasshoppers -0.127. Katydids carry TW23's gain (R20), and the larger set loses it there.
+  - The level does what the plan says: mean signed error -0.879 against -1.342, and 4.62 against 4.83 at 28 degC
+    or above. Below 16 degC it reads 6.23 against 6.07, and the within-species slope stays at 0.249 against 0.254.
+  - Against xd_TW2 warmed by 0.47, d is +0.198 (range -0.166 to +0.556). The codec statistic against xd_TC2 reads
+    +0.268, inside the 0.966 bound.
+  - Dose and offset move together in this arm, so the result does not say which of the two costs the 0.14. Lossy
+    station rows as labelled here add no gain over R15's 647.
 
 ### R23. Species-tempered draws judged on the out-of-fold set (13 Dec)
 

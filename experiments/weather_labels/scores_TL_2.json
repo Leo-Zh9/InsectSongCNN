@@ -1,0 +1,679 @@
+{
+ "decision": "R22",
+ "seeds": [
+  "2"
+ ],
+ "runs": {
+  "TL2": "xd_TL2",
+  "TW2": "xd_TW2",
+  "TC2": "xd_TC2"
+ },
+ "set": "fold-1 val",
+ "boot": 2000,
+ "boot_unit": "recordist",
+ "metric": "recordist-balanced MAE, degC",
+ "posterior": "NZ4 (mean of xd_NZ0..3)",
+ "d": "TL minus TW at the same seed",
+ "all": {
+  "TL2": {
+   "recordist_mae": {
+    "value": 2.995,
+    "ci": [
+     2.453,
+     3.569
+    ]
+   }
+  },
+  "TW2": {
+   "recordist_mae": {
+    "value": 2.852,
+    "ci": [
+     2.336,
+     3.397
+    ]
+   }
+  },
+  "TC2": {
+   "recordist_mae": {
+    "value": 3.109,
+    "ci": [
+     2.563,
+     3.742
+    ]
+   }
+  },
+  "TW2+0.47": {
+   "recordist_mae": {
+    "value": 2.797,
+    "ci": [
+     2.275,
+     3.358
+    ]
+   }
+  },
+  "mean d": {
+   "recordist_mae": {
+    "value": 0.143,
+    "ci": [
+     -0.219,
+     0.505
+    ]
+   }
+  },
+  "delta": {
+   "TL2 - TW2": {
+    "recordist_mae": {
+     "value": 0.143,
+     "ci": [
+      -0.219,
+      0.505
+     ]
+    }
+   },
+   "TL2 - TW2+0.47": {
+    "recordist_mae": {
+     "value": 0.198,
+     "ci": [
+      -0.166,
+      0.556
+     ]
+    }
+   }
+  },
+  "n_recordings": 794
+ },
+ "without Poveda": {
+  "TL2": {
+   "recordist_mae": {
+    "value": 2.988,
+    "ci": [
+     2.453,
+     3.563
+    ]
+   }
+  },
+  "TW2": {
+   "recordist_mae": {
+    "value": 2.844,
+    "ci": [
+     2.329,
+     3.404
+    ]
+   }
+  },
+  "TC2": {
+   "recordist_mae": {
+    "value": 3.104,
+    "ci": [
+     2.557,
+     3.722
+    ]
+   }
+  },
+  "TW2+0.47": {
+   "recordist_mae": {
+    "value": 2.79,
+    "ci": [
+     2.272,
+     3.353
+    ]
+   }
+  },
+  "mean d": {
+   "recordist_mae": {
+    "value": 0.145,
+    "ci": [
+     -0.228,
+     0.514
+    ]
+   }
+  },
+  "delta": {
+   "TL2 - TW2": {
+    "recordist_mae": {
+     "value": 0.145,
+     "ci": [
+      -0.228,
+      0.514
+     ]
+    }
+   },
+   "TL2 - TW2+0.47": {
+    "recordist_mae": {
+     "value": 0.198,
+     "ci": [
+      -0.174,
+      0.555
+     ]
+    }
+   }
+  },
+  "n_recordings": 351
+ },
+ "stop_after_seed_2": {
+  "rule": "d of 0 or above closes this arm as built",
+  "d": {
+   "value": 0.143,
+   "ci": [
+    -0.219,
+    0.505
+   ]
+  },
+  "d_without_Poveda": {
+   "value": 0.145,
+   "ci": [
+    -0.228,
+    0.514
+   ]
+  },
+  "closed": true
+ },
+ "beside_no_rule": {
+  "columns": {
+   "TL2": {
+    "pooled_mae": 3.402,
+    "mean_signed_error": -0.879,
+    "within_species_slope": 0.249,
+    "at_28_or_above": 4.621,
+    "below_16": 6.232,
+    "by_true_temperature": [
+     {
+      "from": -50,
+      "below": 12,
+      "recordings": 8,
+      "recordists": 3,
+      "mean_error": 8.267,
+      "mean_signed_error": 8.267
+     },
+     {
+      "from": 12,
+      "below": 16,
+      "recordings": 26,
+      "recordists": 8,
+      "mean_error": 5.606,
+      "mean_signed_error": 5.581
+     },
+     {
+      "from": 16,
+      "below": 20,
+      "recordings": 79,
+      "recordists": 12,
+      "mean_error": 3.887,
+      "mean_signed_error": 3.565
+     },
+     {
+      "from": 20,
+      "below": 24,
+      "recordings": 166,
+      "recordists": 33,
+      "mean_error": 2.499,
+      "mean_signed_error": 0.862
+     },
+     {
+      "from": 24,
+      "below": 28,
+      "recordings": 257,
+      "recordists": 21,
+      "mean_error": 2.237,
+      "mean_signed_error": -0.674
+     },
+     {
+      "from": 28,
+      "below": 32,
+      "recordings": 239,
+      "recordists": 16,
+      "mean_error": 4.337,
+      "mean_signed_error": -4.206
+     },
+     {
+      "from": 32,
+      "below": 99,
+      "recordings": 19,
+      "recordists": 8,
+      "mean_error": 8.194,
+      "mean_signed_error": -8.194
+     }
+    ]
+   },
+   "TW2": {
+    "pooled_mae": 3.39,
+    "mean_signed_error": -1.342,
+    "within_species_slope": 0.254,
+    "at_28_or_above": 4.83,
+    "below_16": 6.071,
+    "by_true_temperature": [
+     {
+      "from": -50,
+      "below": 12,
+      "recordings": 8,
+      "recordists": 3,
+      "mean_error": 7.762,
+      "mean_signed_error": 7.762
+     },
+     {
+      "from": 12,
+      "below": 16,
+      "recordings": 26,
+      "recordists": 8,
+      "mean_error": 5.551,
+      "mean_signed_error": 5.354
+     },
+     {
+      "from": 16,
+      "below": 20,
+      "recordings": 79,
+      "recordists": 12,
+      "mean_error": 3.874,
+      "mean_signed_error": 3.422
+     },
+     {
+      "from": 20,
+      "below": 24,
+      "recordings": 166,
+      "recordists": 33,
+      "mean_error": 2.222,
+      "mean_signed_error": 0.216
+     },
+     {
+      "from": 24,
+      "below": 28,
+      "recordings": 257,
+      "recordists": 21,
+      "mean_error": 2.196,
+      "mean_signed_error": -1.354
+     },
+     {
+      "from": 28,
+      "below": 32,
+      "recordings": 239,
+      "recordists": 16,
+      "mean_error": 4.534,
+      "mean_signed_error": -4.445
+     },
+     {
+      "from": 32,
+      "below": 99,
+      "recordings": 19,
+      "recordists": 8,
+      "mean_error": 8.554,
+      "mean_signed_error": -8.554
+     }
+    ]
+   },
+   "TC2": {
+    "pooled_mae": 3.432,
+    "mean_signed_error": -0.779,
+    "within_species_slope": 0.2,
+    "at_28_or_above": 4.499,
+    "below_16": 6.844,
+    "by_true_temperature": [
+     {
+      "from": -50,
+      "below": 12,
+      "recordings": 8,
+      "recordists": 3,
+      "mean_error": 8.957,
+      "mean_signed_error": 8.957
+     },
+     {
+      "from": 12,
+      "below": 16,
+      "recordings": 26,
+      "recordists": 8,
+      "mean_error": 6.194,
+      "mean_signed_error": 6.045
+     },
+     {
+      "from": 16,
+      "below": 20,
+      "recordings": 79,
+      "recordists": 12,
+      "mean_error": 4.545,
+      "mean_signed_error": 4.34
+     },
+     {
+      "from": 20,
+      "below": 24,
+      "recordings": 166,
+      "recordists": 33,
+      "mean_error": 2.471,
+      "mean_signed_error": 1.073
+     },
+     {
+      "from": 24,
+      "below": 28,
+      "recordings": 257,
+      "recordists": 21,
+      "mean_error": 2.189,
+      "mean_signed_error": -0.926
+     },
+     {
+      "from": 28,
+      "below": 32,
+      "recordings": 239,
+      "recordists": 16,
+      "mean_error": 4.181,
+      "mean_signed_error": -4.053
+     },
+     {
+      "from": 32,
+      "below": 99,
+      "recordings": 19,
+      "recordists": 8,
+      "mean_error": 8.501,
+      "mean_signed_error": -8.501
+     }
+    ]
+   },
+   "TW2+0.47": {
+    "pooled_mae": 3.259,
+    "mean_signed_error": -0.872,
+    "within_species_slope": 0.254,
+    "at_28_or_above": 4.394,
+    "below_16": 6.478,
+    "by_true_temperature": [
+     {
+      "from": -50,
+      "below": 12,
+      "recordings": 8,
+      "recordists": 3,
+      "mean_error": 8.232,
+      "mean_signed_error": 8.232
+     },
+     {
+      "from": 12,
+      "below": 16,
+      "recordings": 26,
+      "recordists": 8,
+      "mean_error": 5.938,
+      "mean_signed_error": 5.824
+     },
+     {
+      "from": 16,
+      "below": 20,
+      "recordings": 79,
+      "recordists": 12,
+      "mean_error": 4.19,
+      "mean_signed_error": 3.892
+     },
+     {
+      "from": 20,
+      "below": 24,
+      "recordings": 166,
+      "recordists": 33,
+      "mean_error": 2.301,
+      "mean_signed_error": 0.686
+     },
+     {
+      "from": 24,
+      "below": 28,
+      "recordings": 257,
+      "recordists": 21,
+      "mean_error": 2.027,
+      "mean_signed_error": -0.884
+     },
+     {
+      "from": 28,
+      "below": 32,
+      "recordings": 239,
+      "recordists": 16,
+      "mean_error": 4.1,
+      "mean_signed_error": -3.975
+     },
+     {
+      "from": 32,
+      "below": 99,
+      "recordings": 19,
+      "recordists": 8,
+      "mean_error": 8.084,
+      "mean_signed_error": -8.084
+     }
+    ]
+   }
+  },
+  "d_against_TW_warmed": {
+   "all": {
+    "TL2 - TW2+0.47": {
+     "value": 0.198,
+     "ci": [
+      -0.166,
+      0.556
+     ]
+    }
+   },
+   "without Poveda": {
+    "TL2 - TW2+0.47": {
+     "value": 0.198,
+     "ci": [
+      -0.174,
+      0.555
+     ]
+    }
+   }
+  },
+  "groups": {
+   "crickets": {
+    "n_recordings": 325,
+    "n_species": 22,
+    "n_recordists": 28,
+    "TL2": {
+     "recordist_mae": {
+      "value": 2.869,
+      "ci": [
+       2.229,
+       3.539
+      ]
+     }
+    },
+    "TW2": {
+     "recordist_mae": {
+      "value": 2.859,
+      "ci": [
+       2.231,
+       3.499
+      ]
+     }
+    },
+    "TC2": {
+     "recordist_mae": {
+      "value": 3.028,
+      "ci": [
+       2.289,
+       3.806
+      ]
+     }
+    },
+    "mean d": {
+     "recordist_mae": {
+      "value": 0.01,
+      "ci": [
+       -0.504,
+       0.516
+      ]
+     }
+    },
+    "delta": {
+     "TL2 - TW2": {
+      "recordist_mae": {
+       "value": 0.01,
+       "ci": [
+        -0.504,
+        0.516
+       ]
+      }
+     }
+    }
+   },
+   "tree crickets": {
+    "n_recordings": 57,
+    "n_species": 2,
+    "n_recordists": 11,
+    "TL2": {
+     "recordist_mae": {
+      "value": 2.022,
+      "ci": [
+       1.255,
+       2.822
+      ]
+     }
+    },
+    "TW2": {
+     "recordist_mae": {
+      "value": 2.225,
+      "ci": [
+       1.483,
+       3.036
+      ]
+     }
+    },
+    "TC2": {
+     "recordist_mae": {
+      "value": 2.19,
+      "ci": [
+       1.423,
+       3.043
+      ]
+     }
+    },
+    "mean d": {
+     "recordist_mae": {
+      "value": -0.203,
+      "ci": [
+       -0.627,
+       0.253
+      ]
+     }
+    },
+    "delta": {
+     "TL2 - TW2": {
+      "recordist_mae": {
+       "value": -0.203,
+       "ci": [
+        -0.627,
+        0.253
+       ]
+      }
+     }
+    }
+   },
+   "katydids": {
+    "n_recordings": 261,
+    "n_species": 45,
+    "n_recordists": 33,
+    "TL2": {
+     "recordist_mae": {
+      "value": 3.347,
+      "ci": [
+       2.528,
+       4.234
+      ]
+     }
+    },
+    "TW2": {
+     "recordist_mae": {
+      "value": 3.0,
+      "ci": [
+       2.194,
+       3.844
+      ]
+     }
+    },
+    "TC2": {
+     "recordist_mae": {
+      "value": 3.39,
+      "ci": [
+       2.657,
+       4.204
+      ]
+     }
+    },
+    "mean d": {
+     "recordist_mae": {
+      "value": 0.347,
+      "ci": [
+       -0.119,
+       0.786
+      ]
+     }
+    },
+    "delta": {
+     "TL2 - TW2": {
+      "recordist_mae": {
+       "value": 0.347,
+       "ci": [
+        -0.119,
+        0.786
+       ]
+      }
+     }
+    }
+   },
+   "grasshoppers": {
+    "n_recordings": 208,
+    "n_species": 24,
+    "n_recordists": 24,
+    "TL2": {
+     "recordist_mae": {
+      "value": 3.346,
+      "ci": [
+       2.458,
+       4.371
+      ]
+     }
+    },
+    "TW2": {
+     "recordist_mae": {
+      "value": 3.473,
+      "ci": [
+       2.575,
+       4.437
+      ]
+     }
+    },
+    "TC2": {
+     "recordist_mae": {
+      "value": 3.537,
+      "ci": [
+       2.702,
+       4.566
+      ]
+     }
+    },
+    "mean d": {
+     "recordist_mae": {
+      "value": -0.127,
+      "ci": [
+       -0.869,
+       0.512
+      ]
+     }
+    },
+    "delta": {
+     "TL2 - TW2": {
+      "recordist_mae": {
+       "value": -0.127,
+       "ci": [
+        -0.869,
+        0.512
+       ]
+      }
+     }
+    }
+   }
+  },
+  "dev_station": null,
+  "dev_station_reason": "no dev recording has a station label on disk: build_wx.py labels part \"train\" only (wx_matched.json and wxl_matched.json hold 0 dev rows)",
+  "codec_seed_2": {
+   "command": "codec_guard.py TL2 TC2",
+   "pairs": {
+    "TL2 minus TC2": {
+     "value": 0.268,
+     "bound": 0.966,
+     "inside": true
+    }
+   },
+   "mean": null,
+   "verdict": null
+  }
+ }
+}

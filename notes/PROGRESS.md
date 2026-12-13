@@ -10,6 +10,9 @@ ranges.
 
 ## 13 Dec
 
+- **The full dose of station labels closes at its stop.** xd_TL2 reads 2.995 degC against xd_TW2's 2.852: d +0.143
+  (range -0.219 to +0.505). It sits between xd_TW2 and the control (3.109); katydids give back the gain (+0.347).
+  xd_TL3 does not run and TW23 stays. R22; `experiments/weather_labels/scores_TL_2.json`.
 - **The out-of-fold pass measures 139 species.** 68.0% top-1 over 17,309 recordings, 84.2% unit-balanced; 16 of 139
   floor species reach 85%, the 10th percentile reads 24.4%. Top-1 follows training recordings (24.2% under 20, 81.9%
   at 200 or more), and species held by one unit read 41.0% against 68.9%. R21;

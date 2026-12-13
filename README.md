@@ -237,6 +237,9 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
   points against the final pass, and by −1.7 to +0.9 inside a two-seed average (R10).
 - **More seeds in the naming average.** Two members to three: +1.46 points on validation (range −0.96 to +2.90),
   −0.72 on the iNaturalist observers (range −2.05 to +0.54), so no fourth seed (R13).
+- **Four times the station labels.** 2,517 recordings with a station label, lossy iNaturalist files included,
+  against 647: 2.995 °C against 2.852 at the same seed (+0.14, range −0.22 to +0.51), so the second seed does not
+  run and TW23 stays (R22, `experiments/weather_labels/`).
 - **Drawing rare or one-recordist species more often: not run.** The out-of-fold report puts the ceiling of a
   draw change near +1.9 points on the worst-species measure, under the +2.0 it has to show (R23).
 - **More audio for thin classes** (under 100 training recordings): other archives hold 143 fetchable recordings by
@@ -254,8 +257,6 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 Fix each rule in `notes/DECISIONS.md` before reading its result.
 
-- **A full dose of station labels** (R22): 2,517 recordings with a station label against 647, from 754 recordists
-  new to temperature training, against TW23's two networks. The first run trains.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
   duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
   the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value
