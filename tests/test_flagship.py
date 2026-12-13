@@ -388,6 +388,35 @@ def test_resume_reproduces_the_next_batch_and_weights(tmp_path, cache):
     assert all(torch.equal(u, v) for u, v in zip(ds[full[2][0]], ds[rest[0][0]]))
 
 
+def test_resume_moves_the_saved_torch_rng_state_to_the_cpu(tmp_path, cache, monkeypatch):
+    """On mps the checkpoint loads onto the device, RNG states included, and torch.set_rng_state takes a CPU
+    tensor only."""
+    class OffCpu:                               # stands in for the loaded state: of no use until .cpu()
+        def __init__(self, state):
+            self.state = state
+
+        def cpu(self):
+            return self.state
+
+    args = ["--cache", str(cache.root), "--passes", "1,0,0", "--pass-batches", "3", "--batch-groups", "2",
+            "--ckpt-every", "2", "--workers", "0", "--device", "cpu", "--pretrained", "none", "--no-val",
+            "--out", str(tmp_path / "r")]
+    assert tf.main(args + ["--stop-after", "2"], records=records()) == "stopped"
+    load, set_state, seen = torch.load, torch.set_rng_state, []
+    saved = load(tmp_path / "r" / "ckpt.pt", weights_only=False)["rng"]["torch"]
+
+    def off_cpu(path, *a, **kw):
+        ck = load(path, *a, **kw)
+        if Path(path).name == "ckpt.pt":
+            ck["rng"]["torch"] = OffCpu(ck["rng"]["torch"])
+        return ck
+
+    monkeypatch.setattr(torch, "load", off_cpu)
+    monkeypatch.setattr(torch, "set_rng_state", lambda state: (seen.append(state), set_state(state)))
+    assert tf.main(args + ["--resume"], records=records()) == "done"
+    assert len(seen) == 1 and torch.equal(seen[0], saved)
+
+
 def test_resume_refuses_changed_settings(tmp_path, cache):
     common = ["--cache", str(cache.root), "--pass-batches", "1", "--batch-groups", "1", "--workers", "0",
               "--device", "cpu", "--pretrained", "none", "--no-val", "--out", str(tmp_path / "r")]

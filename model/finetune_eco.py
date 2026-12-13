@@ -19,8 +19,8 @@ Extra caches (Joint's `extras`, train_flagship --extra-cache NAME=PATH; NAME [a-
 Units of extra caches compare with each other as written (a dev unit may not be a train unit of any extra cache),
 and with fold-1 and ECOSoundSet by unit_key: a held recordist's unit stops the run (check_held_units), as does a
 dev unit that is a fold-1 or ECO train recordist; a train unit that is one draws as that recordist (link_units).
-Only part "train" is drawn; a run that trains temperature draws only lossless rows with a temperature and stops
-when an extra cache has none. Per-cache counts go to run.json.
+Only part "train" is drawn; a run that trains temperature draws only rows with a temperature, lossy ones only
+under train_flagship --temp-lossy, and stops when an extra cache has none. Per-cache counts go to run.json.
 """
 import argparse
 import csv
@@ -220,10 +220,11 @@ def read_ids(path):
     return ids
 
 
-def train_recordings(cache, task="naming", exclude=()):
+def train_recordings(cache, task="naming", exclude=(), temp_lossy=False):
     """(sorted recordings a run draws from, what the train part left out). Left out: `exclude`'s ids and, when the
     task trains temperature, extra-cache recordings with no temperature ("no_temperature") or lossy ("lossy"),
-    as counts; "by_cache" gives each extra cache's counts. cache: a Cache or a Joint."""
+    as counts; "by_cache" gives each extra cache's counts. temp_lossy keeps the lossy recordings that carry a
+    temperature. cache: a Cache or a Joint."""
     extra, exclude = getattr(cache, "extra_records", {}), set(exclude)
     out, left = [], {"excluded": [], "no_temperature": 0, "lossy": 0}
     by = {name: {"used": 0, "no_temperature": 0, "lossy": 0, "excluded": 0}
@@ -236,7 +237,7 @@ def train_recordings(cache, task="naming", exclude=()):
         elif r is not None and task in TEMPERATURE_TASKS and not math.isfinite(r["y"]):
             left["no_temperature"] += 1
             why = "no_temperature"
-        elif r is not None and task in TEMPERATURE_TASKS and not r["lossless"]:
+        elif r is not None and task in TEMPERATURE_TASKS and not r["lossless"] and not temp_lossy:
             left["lossy"] += 1
             why = "lossy"
         else:

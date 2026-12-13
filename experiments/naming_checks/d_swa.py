@@ -11,7 +11,7 @@ from model import finetune_eco as fe, flagship as fl, train_flagship as tf
 run = sys.argv[1]; path = ROOT/'data/.cache/flagship'/run
 info = json.loads((path/'run.json').read_text()); s = info['settings']
 joint = fe.Joint(info['cache'], info.get('eco_cache'), with_eco='eco_cache' in info, extras=list(info.get('extra_caches', {}).items()))
-train, _ = fe.train_recordings(joint, s.get('task', 'both'), ())
+train, _ = fe.train_recordings(joint, s.get('task', 'both'), (), s.get('temp_lossy', False))
 assert fe.ids_sha(train) == info['train_ids_sha']
 net, ck = fe.load_v3(path/'last.pt', dev='cpu')
 val = joint.recordings('val'); dev = joint.recordings('inat_dev') if 'inat' in info.get('extra_caches', {}) else []

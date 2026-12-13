@@ -13,8 +13,10 @@ Options, each off by default so a run without it trains as before:
 --task naming: CE only in every stage; temperature: stage 2's true-species terms, no CE, in every stage. Nothing
   else changes (draws, schedule, restarts, EMA, seed).
 --eco-cache, --extra-cache NAME=PATH (contract: model.finetune_eco): add the cache's "train" part only; a run that
-  trains temperature draws only its lossless rows with a temperature. Species list, families and bases always come
-  from fold-1 train.
+  trains temperature draws only its rows with a temperature, lossy ones only under --temp-lossy. Species list,
+  families and bases always come from fold-1 train.
+--temp-lossy (notes/DECISIONS.md R22): a run that trains temperature also draws the lossy extra-cache rows that
+  carry a temperature; rows without one stay out. A naming run draws the same rows with or without it.
 --exclude-ids FILE: prior, pass length, BatchNorm windows and bases leave the listed recordings out; a list that
   would empty a species stops the run. The prior and pass length always cover exactly the recordings drawn.
 --init-from PATH (notes/DECISIONS.md R16): copy the parameters, never the buffers, of another run's passes/pNN.pt
@@ -350,6 +352,8 @@ def parse(argv=None):
     ap.add_argument("--extra-cache", action="append", default=[], metavar="NAME=PATH",
                     help="also train on this extra cache's train part (repeatable; see the docstring)")
     ap.add_argument("--exclude-ids", default=None, help="file of recording ids left out of training, one per line")
+    ap.add_argument("--temp-lossy", action="store_true",
+                    help="a temperature run also draws lossy extra-cache rows that carry a temperature")
     ap.add_argument("--schedule", choices=SCHEDULES, default="stages", help="see the docstring")
     ap.add_argument("--draws-all-tempered", action="store_true", help="species-tempered draws in every stage")
     ap.add_argument("--lr-scale", type=float, default=1.0, help="both parameter groups' learning rates times X")
@@ -412,7 +416,7 @@ def main(argv=None, records=None):
         print(f"extra units that are fold-1 or ECO train recordists: {linked['units']} units, "
               f"{linked['recordings']} recordings drawn as those recordists", flush=True)
     excluded = fe.read_ids(a.exclude_ids) if a.exclude_ids else []
-    train_recs, left = fe.train_recordings(cache, a.task, excluded)
+    train_recs, left = fe.train_recordings(cache, a.task, excluded, a.temp_lossy)
     val_recs = cache.recordings("val")
     for name, c in left["by_cache"].items():
         print(f"extra cache {name}: {c['used']} recordings used, {c['no_temperature']} left out for no "
@@ -420,7 +424,7 @@ def main(argv=None, records=None):
     empty = [name for name, c in left["by_cache"].items() if not c["used"]]
     if empty and a.task in fe.TEMPERATURE_TASKS:
         raise SystemExit(f"extra cache {empty[0]} contributes no recording to a --task {a.task} run: it draws "
-                         "only lossless recordings with a temperature")
+                         f"only {'' if a.temp_lossy else 'lossless '}recordings with a temperature")
     fe.check_train(cache, train_recs, records)
     if val_recs != v3_val:
         raise SystemExit("the val part must be fold-1 val alone")
@@ -501,6 +505,8 @@ def main(argv=None, records=None):
         settings["extra"] = [name for name, _ in a.extra_cache]
     if a.exclude_ids:
         settings["exclude_sha"] = _sha("\n".join(sorted(excluded)).encode())
+    if a.temp_lossy:                        # absent in a run without it: load_net reads a missing key as off
+        settings["temp_lossy"] = True
     if a.init_from:
         settings["init_from"] = {"file": str(Path(a.init_from).resolve()), "sha256": init_sha}
     mixer = None
@@ -551,9 +557,10 @@ def main(argv=None, records=None):
         ema.model.load_state_dict(ck["ema"])
         opt.load_state_dict(ck["opt"])
         state, sched = ck["state"], ck["sched"]
-        torch.set_rng_state(ck["rng"]["torch"])
+        # map_location moved the saved RNG states to dev; torch takes them as CPU tensors only
+        torch.set_rng_state(ck["rng"]["torch"].cpu())
         if dev.type == "mps" and ck["rng"]["mps"] is not None:
-            torch.mps.set_rng_state(ck["rng"]["mps"])
+            torch.mps.set_rng_state(ck["rng"]["mps"].cpu())
         np.random.set_state(ck["rng"]["numpy"])
         random.setstate(ck["rng"]["python"])
         hist = [json.loads(x) for x in (out / "history.jsonl").read_text().splitlines() if x.strip()] \

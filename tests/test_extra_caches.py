@@ -1,5 +1,5 @@
-"""Extra caches in the trainer (train_flagship --extra-cache, --exclude-ids; finetune_eco.Joint), the loader of
-such runs (score_split.load_net) and the dev scorer (model.score_dev), on small synthetic caches.
+"""Extra caches in the trainer (train_flagship --extra-cache, --exclude-ids, --temp-lossy; finetune_eco.Joint), the
+loader of such runs (score_split.load_net) and the dev scorer (model.score_dev), on small synthetic caches.
 
 Held rows: no ECO-test, dev or val row is ever drawn for training; no ECO row outside ECO-train reaches a
 prediction or a BatchNorm read; the dev scorer predicts iNaturalist dev recordings and nothing else."""
@@ -251,6 +251,80 @@ def test_temperature_tasks_draw_only_labelled_lossless_extras(caches, tmp_path, 
     labels = [["BA1", 22.5, "a", "F"]] + [[k, rec[k]["y"], rec[k]["species"], rec[k]["family"]]
                                           for k in ("XC1", "XC2", "XC3", "XC5", "XC4")]
     assert info["fingerprints"]["labels_sha"] == tf._sha(json.dumps(labels).encode())   # BA1's own temperature
+
+
+# lossy and lossless rows, each with and without a temperature
+WXL = {"WL1": ("train", 3, "a", "wa", 0, 19.0), "WL2": ("train", 2, "b", "wb", 0, None),
+       "WL3": ("train", 2, "c", "wc", 1, 21.0), "WL4": ("train", 1, "b", "wd", 1, None)}
+V3_TRAIN = ["XC1", "XC2", "XC3", "XC5"]
+WXL_OFF, WXL_ON = ["WL3"] + V3_TRAIN, ["WL1", "WL3"] + V3_TRAIN
+
+
+@pytest.fixture(scope="module")
+def wxl(caches):
+    return dict(caches, wxl=extra_cache(caches["root"] / "wxl", WXL, 4))
+
+
+def wxl_argv(wxl, out, task, more=()):
+    return argv(wxl, out, task=task, eco=False, extras=("wxl",), more=more)
+
+
+@pytest.mark.parametrize("task", ["both", "temperature"])
+def test_temp_lossy_adds_the_lossy_extras_that_carry_a_temperature(wxl, tmp_path, task, capsys):
+    got, info = loaders(wxl_argv(wxl, tmp_path / "off", task))
+    assert all(sampler.recs == WXL_OFF for _, sampler in got.values())
+    assert info["left_out"] == {"no_temperature": 2, "lossy": 1} and "temp_lossy" not in info["settings"]
+    capsys.readouterr()
+    got, info = loaders(wxl_argv(wxl, tmp_path / "on", task, ["--temp-lossy"]))
+    assert all(sampler.recs == WXL_ON for _, sampler in got.values())   # WL2 is lossy too, with no temperature
+    assert info["train_recordings"] == 6 and info["left_out"] == {"no_temperature": 2, "lossy": 0}
+    assert info["extra_counts"] == {"wxl": {"used": 2, "no_temperature": 2, "lossy": 0, "excluded": 0}}
+    assert "extra cache wxl: 2 recordings used, 2 left out for no temperature, 0 left out as lossy" \
+        in capsys.readouterr().out
+    assert info["settings"]["temp_lossy"] is True and info["train_ids_sha"] == fe.ids_sha(WXL_ON)
+    assert np.allclose(info["prior"], np.array([3, 1, 2]) / 6) and info["train_windows"] == 19
+    for more, kinds in (([], "lossless recordings"), (["--temp-lossy"], "recordings")):
+        with pytest.raises(SystemExit, match=f"inat contributes no recording .* draws only {kinds} with a temp"):
+            tf.main(argv(wxl, tmp_path / "e", task=task, eco=False, more=more), records=records())
+
+
+def test_temp_lossy_is_off_unless_given_and_changes_no_naming_list(wxl):
+    joint = fe.Joint(wxl["v3"], with_eco=False, extras=[("wxl", wxl["wxl"])])
+    for task in fe.TEMPERATURE_TASKS:
+        assert fe.train_recordings(joint, task)[0] == fe.train_recordings(joint, task, (), False)[0] == WXL_OFF
+        assert fe.train_recordings(joint, task, ["WL1"], True)[0] == WXL_OFF
+    every = sorted([*WXL, *V3_TRAIN])
+    assert fe.train_recordings(joint, "naming", (), True) == fe.train_recordings(joint, "naming")
+    assert fe.train_recordings(joint, "naming")[0] == every
+
+
+def test_load_net_rebuilds_the_train_list_with_the_runs_own_temp_lossy(wxl, tmp_path):
+    args = wxl_argv(wxl, tmp_path / "on", "temperature", ["--pass-batches", "2", "--no-val", "--temp-lossy"])
+    assert tf.main(args, records=records()) == "done"
+    assert ss.load_net(tmp_path / "on", "cpu")[3] == WXL_ON
+    on = json.loads((tmp_path / "on" / "run.json").read_text())
+    _, old = loaders(wxl_argv(wxl, tmp_path / "off", "temperature"))    # run.json as written before the option
+    assert "temp_lossy" not in old["settings"]
+    stripped = {**on, "settings": {k: v for k, v in on["settings"].items() if k != "temp_lossy"}}
+    flipped = {**old, "settings": {**old["settings"], "temp_lossy": True}}
+    for name, info, want in (("old", old, WXL_OFF), ("stripped", stripped, None), ("flipped", flipped, None)):
+        copy = tmp_path / name
+        copy.mkdir()
+        (copy / "run.json").write_text(json.dumps(info))
+        (copy / "last.pt").symlink_to(tmp_path / "on" / "last.pt")
+        if want:
+            assert ss.load_net(copy, "cpu")[3] == want
+        else:
+            with pytest.raises(SystemExit, match="no longer give the train list"):
+                ss.load_net(copy, "cpu")
+
+
+def test_resume_refuses_a_changed_temp_lossy(wxl, tmp_path):
+    # a naming run draws the same rows either way, so only the saved setting can tell
+    args = wxl_argv(wxl, tmp_path / "r", "naming", ["--pass-batches", "2", "--no-val", "--ckpt-every", "1"])
+    assert tf.main(args + ["--stop-after", "1"], records=records()) == "stopped"
+    with pytest.raises(SystemExit, match="settings changed"):
+        tf.main(args + ["--resume", "--temp-lossy"], records=records())
 
 
 def test_eco_stays_naming_only(caches, tmp_path):

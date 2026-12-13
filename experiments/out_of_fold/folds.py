@@ -280,7 +280,7 @@ def recipe(run=RECIPE, records=None, pairs=PAIRS, links=LINKS, leak=None):
                     extras=list(info["extra_caches"].items()))
     fe.check_held_units(view, records)
     records, linked = fe.link_units(view, {**records, **view.extra_records})
-    train, _ = fe.train_recordings(view, info["settings"]["task"])
+    train, _ = fe.train_recordings(view, info["settings"]["task"], (), info["settings"].get("temp_lossy", False))
     if fe.ids_sha(train) != info["train_ids_sha"] or linked != info["units_linked"]:
         raise SystemExit(f"{run}: the caches no longer give this run's train list and linked units")
     person = {r: records[r]["person"] for r in train}

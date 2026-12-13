@@ -6,7 +6,8 @@
     uv run --offline python -I experiments/weather_labels/build_wx.py --lossy [--write]    # R22, the same loop
 
 Candidates are the rows the temperature trainer would draw from these caches: part "train" and lossless
-(model.finetune_eco.train_recordings). A candidate gets a label only if all hold:
+(model.finetune_eco.train_recordings); with --lossy, the lossy iNaturalist rows too, which the trainer draws under
+--temp-lossy. A candidate gets a label only if all hold:
 - a date, a clock time and coordinates; the iNaturalist time carries its own UTC offset (read with it); the
   xeno-canto subset time is local and is converted with the station's time zone, as in analyse.py;
 - the iNaturalist location is not obscured, and the observation is not marked captive;
