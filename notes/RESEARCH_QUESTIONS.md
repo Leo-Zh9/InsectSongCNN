@@ -3,7 +3,7 @@
 Each question has a status, its evidence and what would change the status. Numbers are fold-1 val (794
 recordings, 91 species, 59 recordists, none in training) unless stated, ranges are 95% recordist-bootstrap
 intervals, and the locked test set and ECO-test have guided no choice. Current networks: NZ4 for naming
-(the average of xd_NZ0 to xd_NZ3, notes/DECISIONS.md R19), v3_s0 for temperature (D39). Read every difference against the seed gaps in
+(the average of xd_NZ0 to xd_NZ3, notes/DECISIONS.md R19), TW23 for temperature (R20). Read every difference against the seed gaps in
 notes/DECISIONS.md E3 (temperature 0.21 °C, range -0.13 to +0.59, `experiments/train_method/seed_gap_temp.json`;
 naming `experiments/expand_data/seed_gap_naming.json`). Settled questions (Untested or Method: Q2.1, Q2.6, Q2.7,
 Q8.1, Q8.2, Q8.5, Q8.6) are one line each in experiments/README.md.
@@ -17,7 +17,7 @@ Q8.1, Q8.2, Q8.5, Q8.6) are one line each in experiments/README.md.
 
 A method that does not help shows a limit of that method under those conditions, not of the data.
 
-Networks named below: v3_s0 does both jobs and is the temperature network; naming_s0 is v3_s0's data and recipe
+Networks named below: v3_s0 does both jobs, the temperature network before TW23 (R20); naming_s0 is v3_s0's data and recipe
 with the temperature loss off; species_s0 adds ECOSoundSet train; xd_N1 and xd_N1b add the expanded data (seeds 0
 and 1); C1 is species_s0's recipe at seed 1; T0 to T5 are temperature recipe runs at seed 1 (T0 the current
 recipe); S1 and S3 are species recipe runs at seed 0.
@@ -294,7 +294,7 @@ are rough (experiments/per_species/).
 ## 7. Temperature prediction
 
 Fold-1 train's temperature labels come from 26 recordists, five of whom hold 7,358 of the 7,594 recordings
-(experiments/temp_labels/README.md). No average of temperature networks beats v3_s0
+(experiments/temp_labels/README.md). No average of v3-recipe temperature networks beats v3_s0
 (experiments/ensembles/README.md); per-species results are in experiments/per_species/temperature/.
 
 ### Q7.1. Why has additional data improved species recognition but not temperature prediction?

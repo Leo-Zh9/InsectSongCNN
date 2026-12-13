@@ -491,6 +491,8 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 
 ### R15. Weather-station temperatures label extra rows for the temperature network, in one arm (10 Dec)
 
+Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels pass and form TW23.
+
 - **Read before the arm** (N4): within species, station temperature tracks typed labels with slope 0.58 on train and
   0.64 on val, against 0.21 for v3_s0. Typed labels come from 26 train recordists.
 - **Chosen:** one arm, xd_TW: T0's launch (v3 recipe, seed 1, 3.264 degC) with two extra caches,
@@ -644,6 +646,19 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Result, seed 2** (experiments/weather_labels/scores_fresh_2.json): xd_TW2 minus xd_TC2 through NZ4's posterior is
   -0.257 degC (range -0.571 to +0.057), -0.260 without Poveda; 2.852 against 3.109. d is below zero, so the seed-3
   pair runs.
+- **Result, seed 3** (experiments/weather_labels/scores_fresh_2_3.json): xd_TW3 minus xd_TC3 is -0.294 degC (range
+  -0.610 to +0.028); 2.932 against 3.226. Mean d of the two fresh pairs is -0.276 (range -0.542 to -0.014), both
+  pairs are negative, and without Poveda the mean is -0.279 (-0.540 to -0.029). The result meets the rule: station
+  labels become the recipe.
+- **Network of record:** TW23, the mean of xd_TW2's and xd_TW3's readings through NZ4's posterior, replaces v3_s0.
+  Fold-1 val recordist-balanced MAE 2.801 degC (range 2.277 to 3.383) against v3_s0's 3.059; pooled 3.270 against
+  3.383; within-species slope 0.255 against 0.225 (experiments/weather_labels/scores_TW23.json). The same mean of
+  the two controls reads 3.117, so averaging two networks does not make the gain.
+- **Given up by adopting:** TW23 minus v3_s0 is -0.258 with a range that includes zero (-0.581 to +0.079). The gain
+  sits in katydids (2.903 against 3.461, d -0.558, range -1.042 to -0.062) and grasshoppers (3.350 against 3.695);
+  crickets read 2.879 against v3_s0's 2.707 (d +0.173, range -0.372 to +0.815). The worst recordist with 5 or more
+  recordings reads 5.78 against 4.51 (experiments/spread/spread.json). Inference runs two temperature networks
+  beside NZ4's four.
 
 ### R21. An out-of-fold pass over the training recordists measures worst cases (12 Dec)
 
@@ -1164,6 +1179,8 @@ uv run --offline python data/prepare_data.py --w 256 --h 64 --records data/.cach
 - **Reopen if:** the selection rebuilds without `--freeze`, or the wider pass finds more than a handful of hits.
 
 ### D39. BioAcoustica thermometer recordings not used for temperature (10 Dec)
+
+Superseded in part by R20: TW23 is the temperature network. The museum labels stay unused.
 
 - **Chosen:** v3_s0 stays the temperature network. TB (seed 1, the 767 museum recordings with a thermometer label added, D17) gets 3.700 °C recordist-balanced error on fold-1 val against 3.264 for its control T0: +0.436 °C, range +0.118 to +0.776. E5 rejects a change whose range on the first seed pair is wholly on the worse side, so TB0 does not run.
 - **Given up:** 767 thermometer labels on 106 species, the only added temperature data.

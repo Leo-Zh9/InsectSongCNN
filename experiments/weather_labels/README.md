@@ -7,7 +7,9 @@ the recording, and can station values label recordings that carry no typed tempe
 On fold-1 val the station value alone (W) scores 2.67 °C recordist-balanced against v3_s0's 3.00 on the same 218
 recordings, a description (range includes zero). A blend of station and species mean (Wblend) scores 2.35, -0.65
 (-1.21 to -0.11) against v3_s0. It reads place and hour, not the song, and DECISIONS N4 records it as a
-reference line on that subset. The same station read builds the labels of training arm xd_TW (R15).
+reference line on that subset. The same station read builds the labels of training arm xd_TW (R15). On two fresh
+seed pairs the labels cut the error by 0.28 °C, and the two station-label networks form the temperature network
+TW23 (R20).
 
 Development data only (fold-1 train and val). Train no network; read no locked test row and no ECO-test row.
 
@@ -215,7 +217,7 @@ the opposite sign to the improvement; and the residual slope range includes zero
 seed 0, which matches E3's seed gap of about 0.21 °C. E5 rejects the arm; the v3 recipe stays the
 temperature recipe. The `wx` caches stay on disk.
 
-## R20 read: fresh seeds through NZ4's posterior (`fresh_seeds.py`, `scores_fresh_2.json`)
+## R20 read: fresh seeds through NZ4's posterior (`fresh_seeds.py`, `scores_fresh_2.json`, `scores_fresh_3.json`, `scores_fresh_2_3.json`)
 
 xd_TC2 is T0's launch line at seed 2 and xd_TW2 the same line plus the two `wx` caches. Every temperature passes
 through NZ4's posterior: per-group readings from `experiments/temp_posterior/extract.py`, weighted by the mean
@@ -229,6 +231,55 @@ posterior of xd_NZ0 to xd_NZ3. Fold-1 val, recordist-balanced MAE, one set of 2,
 
 **Reading (R20).** d is below zero, so the seed-3 pair (xd_TC3, xd_TW3) runs. The range includes zero; adoption
 waits for the mean of the two fresh pairs.
+
+| Seed 3 | Control (xd_TC3) | Station labels (xd_TW3) | d |
+|---|---|---|---|
+| Through NZ4's posterior | 3.226 | 2.932 | -0.294 (-0.610 to +0.028) |
+| Through NZ4, without Poveda | 3.225 | 2.927 | -0.298 (-0.630 to +0.026) |
+| Through each run's own posterior | 3.298 | 2.957 | -0.341 (-0.709 to +0.011) |
+
+| Mean d of the two fresh pairs | All val | Without Poveda |
+|---|---|---|
+| Through NZ4's posterior | -0.276 (-0.542 to -0.014) | -0.279 (-0.540 to -0.029) |
+| Through each run's own posterior | -0.285 (-0.586 to +0.003) | -0.290 (-0.615 to +0.006) |
+
+**Reading (R20).** The mean d through NZ4 is below -0.10 with a range that excludes zero, both pairs are negative,
+and the sign holds without Poveda: the result meets the rule, and R20 adopts station labels. Through each run's own
+posterior the mean d is -0.285 with a range that includes zero.
+
+## The temperature network TW23 (`scorecard.py`, `scores_TW23.json`)
+
+TW23 is the mean of xd_TW2's and xd_TW3's readings through NZ4's posterior; TC23 is the same mean of the two
+controls. `fresh_seeds.py 2 3` saves both to `data/.cache/analysis/temp/TW23_val.npz`. Fold-1 val, one set of 2,000
+recordist draws; v3_s0 is its saved val predictions through its own posterior.
+
+| All val (794 recordings, 59 recordists) | Recordist-balanced MAE | Pooled MAE | Within-species slope | Partial correlation |
+|---|---|---|---|---|
+| First CNN | 3.670 | 3.620 | 0.094 | 0.112 |
+| Chirp-rate formula (B2) | 3.477 | 3.348 | 0.097 | 0.099 |
+| Species mean (B1) | 3.411 | 3.728 | 0.000 | |
+| v3_s0 | 3.059 (2.495 to 3.703) | 3.383 (2.963 to 3.579) | 0.225 (0.111 to 0.286) | 0.300 (0.172 to 0.414) |
+| TC23 | 3.117 (2.579 to 3.722) | 3.322 (2.950 to 3.734) | 0.216 (0.099 to 0.273) | 0.318 (0.143 to 0.432) |
+| TW23 | 2.801 (2.277 to 3.383) | 3.270 (2.836 to 3.834) | 0.255 (0.137 to 0.315) | 0.350 (0.163 to 0.493) |
+
+| Recordist-balanced MAE, d = TW23 minus | All val | Without Poveda |
+|---|---|---|
+| TC23 | -0.316 (-0.600 to -0.027) | -0.321 (-0.601 to -0.048) |
+| v3_s0 | -0.258 (-0.581 to +0.079) | -0.258 (-0.577 to +0.068) |
+| Species mean | -0.610 (-1.157 to -0.026) | -0.612 (-1.169 to -0.048) |
+| Chirp-rate formula | -0.677 (-1.252 to -0.137) | -0.688 (-1.258 to -0.129) |
+
+| Group | Recordings, recordists | Species mean | v3_s0 | TC23 | TW23 | TW23 minus v3_s0 |
+|---|---|---|---|---|---|---|
+| Crickets | 325, 28 | 2.819 | 2.707 | 2.973 | 2.879 | +0.173 (-0.372 to +0.815) |
+| Tree crickets (Oecanthus) | 57, 11 | 2.839 | 2.115 | 2.104 | 2.090 | -0.025 (-0.330 to +0.293) |
+| Katydids | 261, 33 | 4.022 | 3.461 | 3.305 | 2.903 | -0.558 (-1.042 to -0.062) |
+| Grasshoppers | 208, 24 | 3.641 | 3.695 | 3.534 | 3.350 | -0.345 (-0.806 to +0.129) |
+
+**Reading (R20).** TW23's 2.801 is not above v3_s0's 3.059, so TW23 replaces v3_s0 as the temperature network. The
+two-control mean reads 3.117: averaging two networks does not make the gain. Against v3_s0 itself the range includes
+zero. Katydids carry the gain; crickets read 0.17 °C behind v3_s0 with a range that includes zero. Pooled over
+recordings TW23 ties the formula (d -0.078, range -0.518 to +0.118).
 
 ## Files
 
@@ -245,7 +296,8 @@ model):
 | `results.py` | writes `results.json` (counts and metrics only) |
 | `build_wx.py` | R15 labels and the two `wx` caches; writes `r15_labels.json` |
 | `common.py` | paths, the observation sources, station search, hourly series, time conversion |
-| `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior |
+| `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior; saves TW23's readings |
+| `scorecard.py` | TW23, its controls and v3_s0 on the temperature scorecard, all val and by group |
 
 Order: `population.py`, `plan.py`, `fetch.sh data/.cache/weather/work/fetch_plan.txt`, `analyse.py`, then
 `fetch.sh data/.cache/weather/work/fetch_more.txt` and `analyse.py` again until `fetch_more.txt` is empty,

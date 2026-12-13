@@ -2,9 +2,9 @@
 
 Two CNNs listen to recordings of crickets, katydids and grasshoppers: one names the singing species, the other
 predicts the air temperature around it. Many of these insects chirp faster when it is warm, a pattern Dolbear's law
-first set down in 1897. Both networks are a ResNet-18 that reads spectrograms, with a rhythm branch that
-measures pulse and chirp timing; the naming network averages four of them. Every score is on recordists the network
-never heard in training, a harder test than holding out random files.
+first set down in 1897. Both networks are a ResNet-18 that reads spectrograms, with a rhythm branch that measures
+pulse and chirp timing; the naming network averages four of them and the temperature network two. Every score is on
+recordists the network never heard in training, a harder test than holding out random files.
 
 ## The networks of record
 
@@ -12,8 +12,8 @@ never heard in training, a harder test than holding out random files.
 |---|---|---|---|
 | **NZ4** | Names 203 species classes | 78.8% top-1 [73.6, 85.8], 72.6% species-balanced [66.5, 80.1], 92.6% top-5 [85.9, 95.0] | xd_N1, one network: 73.2% top-1 and 63.6% species-balanced; 19.5% for the first CNN |
 | | Held-out iNaturalist observers | 89.3% recordist-balanced top-1 [85.8, 92.9] | 86.1% (xd_N1); 54.1% before the data expansion |
-| **v3_s0** | Predicts air temperature | 3.38 °C mean error [2.96, 3.58]; 3.06 °C with each recordist weighted equally [2.50, 3.70] | chirp-rate formula 3.35 °C and 3.48 °C |
-| | Tracks temperature within a species | slope 0.23 [0.11, 0.29], where 1 is perfect | formula 0.10 |
+| **TW23** | Predicts air temperature | 3.27 °C mean error [2.84, 3.83]; 2.80 °C with each recordist weighted equally [2.28, 3.38] | v3_s0, one network: 3.38 °C and 3.06 °C; chirp-rate formula 3.35 °C and 3.48 °C |
+| | Tracks temperature within a species | slope 0.26 [0.14, 0.31], where 1 is perfect | v3_s0 0.23; formula 0.10 |
 
 Scores are on fold-1 validation: 794 recordings of 91 species from 59 recordists, none in training. The held-out
 iNaturalist observers are a second development set of 422 recordings from 203 observers. Ranges in brackets are 95%
@@ -31,7 +31,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the reposito
     uv run --offline python -m model.cache_v3
     curl -L -o data/.cache/pretrained/resnet18-f37072fd.pth --create-dirs \
         https://download.pytorch.org/models/resnet18-f37072fd.pth   # ImageNet ResNet-18 start, 44.7 MB
-    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0       # temperature network
+    uv run --offline python -m model.train_flagship --out data/.cache/flagship/v3_s0       # combined network v3_s0
     uv run --offline python -m model.score_flagship --run data/.cache/flagship/v3_s0
     uv run --offline --with pytest pytest   # tests run on synthetic data
 
@@ -43,6 +43,16 @@ seeds 0 to 3, each scored as in `experiments/noise_mix/README.md`:
     uv run --offline python -m model.train_flagship --task naming --eco-cache data/.cache/eco/v3 \
         --extra-cache inat=data/.cache/expand/inat/v3 --extra-cache bioacoustica=data/.cache/expand/bioacoustica/v3 \
         --extra-cache xc=data/.cache/expand/xc/v3 --noise-mix data/.cache/noise_d9 --seed 0 --out data/.cache/flagship/xd_NZ0
+
+The temperature network TW23 also needs NZ4 and the two station-labelled caches
+(`experiments/weather_labels/README.md`, R15 labels). It averages two runs, seeds 2 and 3, and reads each through
+NZ4's species probabilities. The controls xd_TC2 and xd_TC3 are the same line without the two caches:
+
+    uv run --offline python -m model.train_flagship --seed 2 --extra-cache inat=data/.cache/expand/inat/wx \
+        --extra-cache xc=data/.cache/expand/xc/wx --out data/.cache/flagship/xd_TW2
+    nice -n 10 uv run --offline python -I experiments/temp_posterior/extract.py xd_TW2    # per run, controls too
+    uv run --offline python -I experiments/weather_labels/fresh_seeds.py 2 3
+    uv run --offline python -I experiments/weather_labels/scorecard.py
 
 ## Results
 
@@ -95,18 +105,24 @@ naming network until noise mixing (`notes/DECISIONS.md`, D11, D40, R12).
 
 The temperature network names the species first and reads temperature through it.
 
-| | First CNN | Chirp-rate formula | v3_s0 |
-|---|---|---|---|
-| Mean error | 3.62 °C | 3.35 °C | 3.38 °C [2.96, 3.58] |
-| Mean error, each recordist weighted equally | 3.67 °C | 3.48 °C | 3.06 °C [2.50, 3.70] |
-| Within-species slope (1 would be perfect) | 0.09 | 0.10 | 0.23 [0.11, 0.29] |
-| Correlation after removing place, date and hour | 0.11 | 0.10 | 0.30 [0.17, 0.41] |
+| | First CNN | Chirp-rate formula | v3_s0 | TW23 |
+|---|---|---|---|---|
+| Mean error | 3.62 °C | 3.35 °C | 3.38 °C [2.96, 3.58] | 3.27 °C [2.84, 3.83] |
+| Mean error, each recordist weighted equally | 3.67 °C | 3.48 °C | 3.06 °C [2.50, 3.70] | 2.80 °C [2.28, 3.38] |
+| Within-species slope (1 would be perfect) | 0.09 | 0.10 | 0.23 [0.11, 0.29] | 0.26 [0.14, 0.31] |
+| Correlation after removing place, date and hour | 0.11 | 0.10 | 0.30 [0.17, 0.41] | 0.35 [0.16, 0.49] |
 
-On mean error the network ties the formula. The slope asks whether the prediction rises when a recordist records
-the same species on a warmer day: 0.23 means a recording 10 °C warmer moves the prediction by about 2.3 °C, so the network
-mostly predicts each species' average temperature. Against that simplest baseline, the species' mean training
-temperature, its recordist-weighted error is 3.06 °C against 3.41 °C. The last row checks that the network is not
-guessing temperature from the place and time of a recording. Details: `notes/METHOD.md`.
+TW23 averages two networks. Each trains with 647 extra recordings whose label is the nearest weather station's
+reading, and TW23 reads temperature through NZ4's species probabilities. Over two seed pairs the station labels cut the
+recordist-weighted error by 0.28 °C (range 0.01 to 0.54), and both pairs improve (R20); the same average of the two
+controls reads 3.12 °C. TW23 sits 0.68 °C under the formula (range 0.14 to 1.25) and 0.61 °C under the simplest
+baseline, the species' mean training temperature at 3.41 °C (range 0.03 to 1.16). Against v3_s0 its gain of 0.26 °C
+has a range that includes zero (−0.58 to +0.08), and on mean error over recordings it ties the formula.
+
+The slope asks whether the prediction rises when a recordist records the same species on a warmer day: 0.26 means a
+recording 10 °C warmer moves the prediction by about 2.6 °C, so the network mostly predicts each species' average
+temperature. The last row checks that the network is not guessing temperature from the place and time of a
+recording. Details: `notes/METHOD.md`, `experiments/weather_labels/README.md`.
 
 Against a weather station. For validation recordings with a date, a clock time and a place, the nearest station
 within 100 km gives the air temperature at that hour (`experiments/weather_labels/README.md`):
@@ -141,11 +157,14 @@ Averages hide the spread, so each headline comes with it (`experiments/spread/`)
 
 | Temperature error | Median | 90th percentile | Worst | Within 3 °C | Within 5 °C |
 |---|---|---|---|---|---|
+| TW23 | 2.6 °C | 6.9 °C | 14.7 °C | 56% | 78% |
 | v3_s0 | 2.7 °C | 6.9 °C | 17.0 °C | 54% | 77% |
 
-- Between 20 and 28 °C the mean error is about 2.2 °C. Below 16 °C predictions run 6.5 to 8.2 °C warm, and at 32 °C
-  or above 9.2 °C cold: the network pulls toward the middle.
-- Val labels run from 9 to 40 °C. Always guessing the train mean gives 4.13 °C pooled, against the network's 3.38 °C.
+- Between 20 and 28 °C TW23's mean error is about 2.1 °C. Below 16 °C predictions run 5.7 to 8.0 °C warm, and at
+  32 °C or above 8.3 °C cold: the network pulls toward the middle.
+- Per recordist with 5 or more recordings (13 recordists) the error runs from 1.7 to 5.8 °C, against 1.9 to 4.5 °C
+  for v3_s0: the median recordist improves from 3.3 to 3.0 °C and the worst one gets worse.
+- Val labels run from 9 to 40 °C. Always guessing the train mean gives 4.13 °C pooled, against the network's 3.27 °C.
 
 ### Scope by group
 
@@ -155,17 +174,19 @@ subset, the group Dolbear wrote his law for (N5; `experiments/scope/`).
 
 | Group | Species | Naming, validation | Naming, iNaturalist observers | Temperature, CNN | Temperature, species mean |
 |---|---|---|---|---|---|
-| All species | 203 | 63.6% | 75.9% | 3.06 °C | 3.41 °C |
-| Crickets | 30 | 78.4% | 81.3% | 2.71 °C | 2.82 °C |
-| Tree crickets (Oecanthus) | 4 | 88.2% | 56.0% | 2.12 °C | 2.84 °C |
-| Katydids (Tettigoniidae) | 139 | 53.1% | 70.9% | 3.46 °C | 4.02 °C |
-| Grasshoppers (Acrididae) | 34 | 69.6% | 77.3% | 3.70 °C | 3.64 °C |
+| All species | 203 | 63.6% | 75.9% | 2.80 °C | 3.41 °C |
+| Crickets | 30 | 78.4% | 81.3% | 2.88 °C | 2.82 °C |
+| Tree crickets (Oecanthus) | 4 | 88.2% | 56.0% | 2.09 °C | 2.84 °C |
+| Katydids (Tettigoniidae) | 139 | 53.1% | 70.9% | 2.90 °C | 4.02 °C |
+| Grasshoppers (Acrididae) | 34 | 69.6% | 77.3% | 3.35 °C | 3.64 °C |
 
-Naming is xd_N1's species-balanced top-1, read before noise mixing (a wrong answer outside the group counts as wrong); temperature is v3_s0's
-recordist-balanced error. The cricket temperature gain has a range that includes zero. Only tree crickets beat the
-species mean with a range that excludes zero, and their validation set holds 2 species from 11 recordists, so they
-are a subset, not a scope of their own. Grasshoppers' typed labels barely follow the station temperature
-(within-species slope 0.34, against 0.84 for crickets), and the CNN does no better than the species mean for them.
+Naming is xd_N1's species-balanced top-1, read before noise mixing (a wrong answer outside the group counts as wrong); temperature is TW23's
+recordist-balanced error. All species and katydids beat the species mean with a range that excludes zero. Crickets
+tie it, and read 0.17 °C behind v3_s0's 2.71 °C with a range that includes zero. Tree crickets read 0.75 °C under
+the species mean with a range that includes zero (−1.60 to +0.15); their validation set holds 2 species from 11
+recordists, so they are a subset, not a scope of their own. Grasshoppers' typed labels barely follow the station temperature
+(within-species slope 0.34, against 0.84 for crickets), and the CNN's 0.29 °C gain over the species mean there
+has a range that includes zero (−1.13 to +0.56).
 Aims inside the cricket group, not adoption bars: naming 85% on validation and 88% on the iNaturalist observers,
 temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
@@ -179,9 +200,9 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 - **Temperature through a better namer.** The naming-only network's species probabilities make the
   recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67), and xd_N1's do not help (+0.08 °C, range −0.18
   to +0.37; `experiments/temp_posterior/`, N2). A reader trained on a naming network's probabilities is untested.
-- **Weather-station labels for training.** 647 recordings from new recordists, labelled with the nearest station's
-  temperature, do not help: the two seed pairs disagree (−0.25 and +0.31 °C), mean +0.03 °C (range −0.28 to +0.35;
-  R15, `experiments/weather_labels/`).
+- **Station labels through a run's own species probabilities.** At seeds 0 and 1 the two pairs
+  disagree (−0.25 and +0.31 °C), mean +0.03 °C (range −0.28 to +0.35; R15). On fresh seeds, through NZ4's
+  probabilities, the same labels gain 0.28 °C and form TW23 (R20, `experiments/weather_labels/`).
 - **Temperature network started from the naming network.** One seed gains 0.14 °C, the other loses 0.39 °C (range
   +0.07 to +0.74); the two-seed mean is +0.13 °C worse (R16, `experiments/temp_init/`).
 - **A cricket readings head for temperature.** Crickets get their own temperature readout: seed 1 −0.03 °C on
@@ -199,17 +220,14 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 ### Limits
 
 - Labels are air temperatures typed in by recordists, not the insect's body temperature, from 26 training
-  recordists.
-- One split. The naming recipes have four seeds each; the temperature network has two,
-  and the second moves the recordist-balanced error by 0.21 °C (3.26 against 3.06).
+  recordists. A further 647 recordings carry the nearest weather station's reading.
+- One split. The naming recipes have four seeds each. The station-label gain rests on two seed pairs, and two
+  seeds of one temperature recipe differ by up to 0.21 °C (3.26 against 3.06 for the combined network).
 
 ## In progress
 
 Fix each rule in `notes/DECISIONS.md` before reading its result.
 
-- **Weather-station labels on fresh seeds** (R20). At seed 2 the network trained with station-labelled recordings
-  reads 2.85 °C against its control's 3.11 °C, both through NZ4's species posterior (d −0.26, range −0.57 to +0.06).
-  A seed-3 pair decides adoption.
 - **An out-of-fold pass over the training recordists** (R21, E6), to measure worst cases on about 140 species
   where validation measures 11.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
@@ -297,7 +315,7 @@ All audio is public. Testing uses only recordists who are not in training.
 | [iNaturalist](https://www.inaturalist.org) (via GBIF) | Phone recordings by many observers | 4,454 training, 452 held out | Naming |
 | [BioAcoustica](https://bio.acousti.ca) | Mostly Natural History Museum, London tapes | 981 training | Naming |
 | xeno-canto, unused rows | Rows outside the original split | 1,634 training | Naming |
-| [Meteostat](https://meteostat.net) | Hourly air temperature at the nearest weather station | 5,422 matched (train and validation); 647 labelled | Temperature baseline; labels for one test run |
+| [Meteostat](https://meteostat.net) | Hourly air temperature at the nearest weather station | 5,422 matched (train and validation); 647 labelled | Temperature baseline; labels for TW23 |
 
 xd_N1 trains on 17,576 recordings. New audio now comes only from sources that allow AI training: robots.txt open to
 AI crawlers, no `ai-train=no` or similar reservation, terms that allow automated download and machine learning, a

@@ -19,8 +19,8 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `pretrained_probe/` | Do frozen AudioSet Cnn14 features beat ImageNet ResNet-18? | No | N3 |
 | `diversity/` | Does naming depend on recording count or recordist count? | These data cannot separate the two | D9, D16 |
 | `per_species/naming/` | Where do the naming networks miss? | Per-species tables of misses on new recordists | |
-| `per_species/temperature/` | Where does the temperature network beat the species mean? | Lower recordist-balanced error than the species mean, range includes zero | |
-| `spread/` | How far do the networks of record stray from their averages? | Naming runs from 0% to 100% per species; temperature errs 7 to 9 °C at the cold and hot ends | E6 |
+| `per_species/temperature/` | Where does v3_s0 beat the species mean on temperature? | Lower recordist-balanced error than the species mean, range includes zero | |
+| `spread/` | How far do the networks of record stray from their averages? | Naming runs from 0% to 100% per species; temperature errs 6 to 8 °C at the cold and hot ends | E6 |
 | `geo_prior/` | Does the place and month of a recording help name the species? | About 1 point, only inside the training regions; a reference line | N6 |
 | `out_of_fold/` | How does each species score on unheard recordists, with enough recordists to read a floor? | Three folds over the training recordists; runs pending | R21, E6 |
 | `temp_labels/` | How far to trust typed temperature labels? | Label tiers and balance; no change to training | D8, D9 |
@@ -28,7 +28,7 @@ none touches the locked test sets. Decision IDs refer to `notes/DECISIONS.md`.
 | `sourcing/` | Where can more training audio come from? | iNaturalist and BioAcoustica first; open hosts now exhausted | D3, D4, D25, D46 |
 | `expand_data/` | Do iNaturalist, BioAcoustica and more xeno-canto recordings improve the networks? | Naming adopted (xd_N1), temperature rejected | D40, D39, E5 and others |
 | `naming_checks/` | Checks on the expanded naming network: curves, averaging, errors, codec and loudness cues | Evidence for more seeds, the dev-set rule and noise mixing | R13, R14, D9 |
-| `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists | N4, R15 |
+| `weather_labels/` | Weather-station temperatures against typed labels | Station blended with the species mean beats the CNN on 43 recordists; station labels on 647 extra recordings cut the error by 0.28 °C over two seed pairs and give the temperature network TW23 | N4, R15, R20 |
 | `scope/` | Which group of species can both networks be good on? | All 203 stay; crickets are the headline group | N5 |
 | `noise_mix/` | Does mixing background noise into training help naming? | Yes, adopted under R19: seeds 1 to 3 average +3.4 species-balanced on val (+0.2 to +5.4); the four-seed average replaces xd_N1 | D9, R14, R18, R19 |
 | `temp_init/` | Does starting the temperature network from the expanded naming backbone help temperature? | No: seed 1 -0.14 °C, seed 0 +0.39; two-pair mean +0.13 (range -0.10 to +0.35), rejected | R16, E5 |

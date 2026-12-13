@@ -8,6 +8,16 @@ Main measures (E2): species-balanced top-1 on fold-1 val for naming, recordist-b
 the held-out iNaturalist observers (422 recordings, 203 units; D11). Ranges are 95% paired recordist bootstrap
 ranges.
 
+## 13 Dec
+
+- **Station labels pass R20; TW23 is the temperature network.** Seed 3: xd_TW3 against xd_TC3 through NZ4's posterior,
+  2.932 against 3.226 degC, d -0.294 (range -0.610 to +0.028). Mean d of the two fresh pairs -0.276 (-0.542 to
+  -0.014), -0.279 without Poveda, both pairs negative: the result meets R20's rule. TW23, the mean of xd_TW2 and
+  xd_TW3 through NZ4, reads 2.801 recordist-balanced (2.277 to 3.383) and 3.270 pooled against v3_s0's 3.059 and
+  3.383; the mean of the two controls reads 3.117. Against v3_s0 the range includes zero (-0.581 to +0.079), and
+  crickets read 2.879 against 2.707. R20; `experiments/weather_labels/scores_fresh_2_3.json`, `scores_TW23.json`;
+  `experiments/spread/spread.json`.
+
 ## 12 Dec
 
 - **Station labels, fresh seed 2: continues.** xd_TW2 against xd_TC2 through NZ4's posterior: 2.852 against 3.109

@@ -235,6 +235,108 @@
    }
   ]
  },
+ "temperature_TW23": {
+  "recordings": 794,
+  "mean_error": 3.27,
+  "median_error": 2.579,
+  "p75": 4.681,
+  "p90": 6.945,
+  "p95": 8.247,
+  "worst": 14.729,
+  "within": {
+   "1 degC": 0.194,
+   "2 degC": 0.39,
+   "3 degC": 0.558,
+   "5 degC": 0.776,
+   "8 degC": 0.94
+  },
+  "label_range": {
+   "min": 9.0,
+   "p5": 16.0,
+   "median": 25.0,
+   "p95": 31.064,
+   "max": 40.0
+  },
+  "error_guessing_train_mean": 4.125,
+  "by_true_temperature": [
+   {
+    "from": -50,
+    "below": 12,
+    "recordings": 8,
+    "recordists": 3,
+    "mean_error": 8.025,
+    "mean_signed_error": 8.025
+   },
+   {
+    "from": 12,
+    "below": 16,
+    "recordings": 26,
+    "recordists": 8,
+    "mean_error": 5.774,
+    "mean_signed_error": 5.656
+   },
+   {
+    "from": 16,
+    "below": 20,
+    "recordings": 79,
+    "recordists": 12,
+    "mean_error": 3.623,
+    "mean_signed_error": 3.157
+   },
+   {
+    "from": 20,
+    "below": 24,
+    "recordings": 166,
+    "recordists": 33,
+    "mean_error": 2.136,
+    "mean_signed_error": 0.217
+   },
+   {
+    "from": 24,
+    "below": 28,
+    "recordings": 257,
+    "recordists": 21,
+    "mean_error": 2.067,
+    "mean_signed_error": -1.321
+   },
+   {
+    "from": 28,
+    "below": 32,
+    "recordings": 239,
+    "recordists": 16,
+    "mean_error": 4.402,
+    "mean_signed_error": -4.332
+   },
+   {
+    "from": 32,
+    "below": 99,
+    "recordings": 19,
+    "recordists": 8,
+    "mean_error": 8.332,
+    "mean_signed_error": -8.332
+   }
+  ],
+  "per_recordist_5plus": {
+   "units": 13,
+   "best": 1.692,
+   "p10": 2.095,
+   "p25": 2.353,
+   "median": 3.007,
+   "p75": 3.57,
+   "p90": 4.508,
+   "worst": 5.784
+  },
+  "per_species_5plus": {
+   "units": 43,
+   "best": 0.857,
+   "p10": 1.934,
+   "p25": 2.464,
+   "median": 2.905,
+   "p75": 3.603,
+   "p90": 5.522,
+   "worst": 7.192
+  }
+ },
  "temperature_v3_s0": {
   "recordings": 794,
   "mean_error": 3.383,

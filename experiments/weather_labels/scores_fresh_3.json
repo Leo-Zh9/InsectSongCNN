@@ -1,0 +1,164 @@
+{
+ "seeds": [
+  "3"
+ ],
+ "boot": 2000,
+ "boot_unit": "recordist",
+ "metric": "recordist-balanced MAE, degC",
+ "posterior": "NZ4 (mean of xd_NZ0..3)",
+ "own": "each run's own posterior, as scored",
+ "all": {
+  "TC3|NZ4": {
+   "recordist_mae": {
+    "value": 3.226,
+    "ci": [
+     2.684,
+     3.834
+    ]
+   }
+  },
+  "TC3|own": {
+   "recordist_mae": {
+    "value": 3.298,
+    "ci": [
+     2.721,
+     3.95
+    ]
+   }
+  },
+  "TW3|NZ4": {
+   "recordist_mae": {
+    "value": 2.932,
+    "ci": [
+     2.412,
+     3.516
+    ]
+   }
+  },
+  "TW3|own": {
+   "recordist_mae": {
+    "value": 2.957,
+    "ci": [
+     2.402,
+     3.575
+    ]
+   }
+  },
+  "mean d|NZ4": {
+   "recordist_mae": {
+    "value": -0.294,
+    "ci": [
+     -0.61,
+     0.028
+    ]
+   }
+  },
+  "mean d|own": {
+   "recordist_mae": {
+    "value": -0.341,
+    "ci": [
+     -0.709,
+     0.011
+    ]
+   }
+  },
+  "delta": {
+   "TW3|NZ4 - TC3|NZ4": {
+    "recordist_mae": {
+     "value": -0.294,
+     "ci": [
+      -0.61,
+      0.028
+     ]
+    }
+   },
+   "TW3|own - TC3|own": {
+    "recordist_mae": {
+     "value": -0.341,
+     "ci": [
+      -0.709,
+      0.011
+     ]
+    }
+   }
+  },
+  "n_recordings": 794
+ },
+ "without Poveda": {
+  "TC3|NZ4": {
+   "recordist_mae": {
+    "value": 3.225,
+    "ci": [
+     2.684,
+     3.846
+    ]
+   }
+  },
+  "TC3|own": {
+   "recordist_mae": {
+    "value": 3.295,
+    "ci": [
+     2.7,
+     3.925
+    ]
+   }
+  },
+  "TW3|NZ4": {
+   "recordist_mae": {
+    "value": 2.927,
+    "ci": [
+     2.42,
+     3.505
+    ]
+   }
+  },
+  "TW3|own": {
+   "recordist_mae": {
+    "value": 2.949,
+    "ci": [
+     2.389,
+     3.567
+    ]
+   }
+  },
+  "mean d|NZ4": {
+   "recordist_mae": {
+    "value": -0.298,
+    "ci": [
+     -0.63,
+     0.026
+    ]
+   }
+  },
+  "mean d|own": {
+   "recordist_mae": {
+    "value": -0.346,
+    "ci": [
+     -0.731,
+     0.029
+    ]
+   }
+  },
+  "delta": {
+   "TW3|NZ4 - TC3|NZ4": {
+    "recordist_mae": {
+     "value": -0.298,
+     "ci": [
+      -0.63,
+      0.026
+     ]
+    }
+   },
+   "TW3|own - TC3|own": {
+    "recordist_mae": {
+     "value": -0.346,
+     "ci": [
+      -0.731,
+      0.029
+     ]
+    }
+   }
+  },
+  "n_recordings": 351
+ }
+}

@@ -2,7 +2,9 @@
 
 Per-group readings come from experiments/temp_posterior/extract.py (groups_<run>.npz). A recording's posterior is the
 mean over xd_NZ0..3 of softmax(logits + log prior); temperature per group is p @ A + ((p @ slope) * r).sum(1),
-averaged over the recording's groups. One set of 2,000 recordist draws serves every column and pair. CPU, no training.
+averaged over the recording's groups. With several seeds, TCavg and TWavg average each arm's readings and go to
+data/.cache/analysis/temp/TW<seeds>_val.npz. One set of 2,000 recordist draws serves every column and pair. CPU, no
+training.
 
     uv run --offline python -I experiments/weather_labels/fresh_seeds.py 2 [3]
 """
@@ -61,6 +63,11 @@ for n, g in G.items():
     p = P_NZ4[gi]
     T[f"{n}|NZ4"] = rec_mean(p @ A + ((p @ slope) * r).sum(1))
     T[f"{n}|own"] = rec_mean(g["T"].astype(np.float64))
+if len(SEEDS) > 1:
+    for arm in ("TC", "TW"):
+        T[f"{arm}avg|NZ4"] = np.mean([T[f"{arm}{s}|NZ4"] for s in SEEDS], axis=0)
+    np.savez(ROOT / f"data/.cache/analysis/temp/TW{''.join(SEEDS)}_val.npz", ids=np.array(ids),
+             T=T["TWavg|NZ4"], T_control=T["TCavg|NZ4"])
 
 rows = []
 for i, k in enumerate(ids):

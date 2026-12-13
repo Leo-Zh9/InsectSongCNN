@@ -1,11 +1,11 @@
 # Spread: best and worst cases behind the averages
 
 How far do the two networks of record stray from their headline averages? Far. The naming average of 78.8% covers
-species from 0% to 100%, and the temperature average of 3.06 °C covers errors of 7 to 9 °C at the cold and hot ends.
+species from 0% to 100%, and the temperature average of 2.80 °C covers errors of 6 to 8 °C at the cold and hot ends.
 No training; nothing here selects a network, pass or threshold.
 
 - Code: `spread.py`. Numbers: `spread.json`. Set: fold-1 val, 794 recordings, 91 species, 59 recordists.
-- Networks: NZ4 for naming, v3_s0 for temperature.
+- Networks: NZ4 for naming, TW23 for temperature, with v3_s0, the network before it, beside it.
 - Targets (`notes/DECISIONS.md`, E6): top-1 above 90% with every measurable species at 85% or above; temperature
   error well under 3 °C at every band.
 
@@ -63,35 +63,37 @@ Confidence tracks accuracy, so a caller can trade coverage for accuracy:
 
 Per recordist with 5 or more recordings (13 recordists): worst 63%, median 80%, best 100%.
 
-## Temperature (v3_s0)
+## Temperature (TW23, with v3_s0 beside it)
 
-Mean error 3.38 °C pooled and 3.06 °C with each recordist weighted equally. Always guessing the train mean gives
-4.13 °C pooled.
+TW23's mean error is 3.27 °C pooled and 2.80 °C with each recordist weighted equally; v3_s0's is 3.38 and
+3.06 °C. Always guessing the train mean gives 4.13 °C pooled.
 
-| Error | Value |
-|---|---|
-| Median | 2.69 °C |
-| 75th percentile | 4.81 °C |
-| 90th percentile | 6.91 °C |
-| 95th percentile | 8.25 °C |
-| Worst recording | 17.0 °C |
-| Within 1, 2, 3, 5 and 8 °C | 19%, 38%, 54%, 77% and 94% of recordings |
+| Error | TW23 | v3_s0 |
+|---|---|---|
+| Median | 2.58 °C | 2.69 °C |
+| 75th percentile | 4.68 °C | 4.81 °C |
+| 90th percentile | 6.94 °C | 6.91 °C |
+| 95th percentile | 8.25 °C | 8.25 °C |
+| Worst recording | 14.7 °C | 17.0 °C |
+| Within 1, 2, 3, 5 and 8 °C | 19%, 39%, 56%, 78% and 94% | 19%, 38%, 54%, 77% and 94% |
 
 Val labels run from 9 to 40 °C; 90% lie between 16 and 31 °C. The error grows away from the middle, and the sign
 shows a pull toward it:
 
-| True temperature | Recordings | Recordists | Mean error | Mean signed error |
-|---|---|---|---|---|
-| Below 12 °C | 8 | 3 | 8.2 °C | +8.2 °C |
-| 12 to 16 °C | 26 | 8 | 6.7 °C | +6.5 °C |
-| 16 to 20 °C | 79 | 12 | 4.2 °C | +4.0 °C |
-| 20 to 24 °C | 166 | 33 | 2.3 °C | +1.0 °C |
-| 24 to 28 °C | 257 | 21 | 2.2 °C | −1.2 °C |
-| 28 to 32 °C | 239 | 16 | 4.2 °C | −4.1 °C |
-| 32 °C or above | 19 | 8 | 9.2 °C | −9.2 °C |
+| True temperature | Recordings | Recordists | TW23 mean error | TW23 mean signed error | v3_s0 mean error |
+|---|---|---|---|---|---|
+| Below 12 °C | 8 | 3 | 8.0 °C | +8.0 °C | 8.2 °C |
+| 12 to 16 °C | 26 | 8 | 5.8 °C | +5.7 °C | 6.7 °C |
+| 16 to 20 °C | 79 | 12 | 3.6 °C | +3.2 °C | 4.2 °C |
+| 20 to 24 °C | 166 | 33 | 2.1 °C | +0.2 °C | 2.3 °C |
+| 24 to 28 °C | 257 | 21 | 2.1 °C | −1.3 °C | 2.2 °C |
+| 28 to 32 °C | 239 | 16 | 4.4 °C | −4.3 °C | 4.2 °C |
+| 32 °C or above | 19 | 8 | 8.3 °C | −8.3 °C | 9.2 °C |
 
-Per recordist with 5 or more recordings (13 recordists): best 1.9 °C, median 3.3 °C, worst 4.5 °C. Per species with
-5 or more recordings (43 species): best 0.8 °C, median 3.4 °C, worst 7.7 °C.
+Per recordist with 5 or more recordings (13 recordists), TW23: best 1.7 °C, median 3.0 °C, worst 5.8 °C; v3_s0:
+best 1.9, median 3.3, worst 4.5. Per species with 5 or more recordings (43 species), TW23: best 0.9 °C, median
+2.9 °C, worst 7.2 °C; v3_s0: best 0.8, median 3.4, worst 7.7. TW23 improves the median recordist and species and
+the worst species; its worst recordist reads higher than v3_s0's.
 
 ## Limits
 
@@ -103,4 +105,5 @@ Per recordist with 5 or more recordings (13 recordists): best 1.9 °C, median 3.
 
 ## Reproduce
 
+    uv run --offline python -I experiments/weather_labels/fresh_seeds.py 2 3    # writes TW23's readings
     uv run --offline python -I experiments/spread/spread.py
