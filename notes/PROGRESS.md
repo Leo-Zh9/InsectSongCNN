@@ -10,6 +10,11 @@ ranges.
 
 ## 13 Dec
 
+- **The package reads as the scorers do.** `chirp_thermometer/` runs the six networks from one audio file with no
+  import from the training code. Its own outputs give 78.8, 72.6 and 2.801 on fold-1 val, and the 452 dev
+  recordings on disk match the caches at every stage from audio. N7; `tools/release_parity.py`.
+- **Error by predicted temperature.** TW23 reads coolest where it predicts 20 to 22 degC (mean error 4.021, truth
+  2.076 higher) and closest at 28 or above (2.613, truth 0.453 lower). `experiments/spread/spread.json`.
 - **Song only.** The release takes no place, date or hour, optional or not; the station blend and the
   place-and-season prior stay reference lines. N4, N6.
 - **No distillation.** A single network reads under the six on both tasks (naming members 73.4 to 75.3% against

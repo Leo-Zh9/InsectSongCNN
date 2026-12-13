@@ -335,6 +335,73 @@
    "p75": 3.603,
    "p90": 5.522,
    "worst": 7.192
+  },
+  "by_predicted_temperature": {
+   "step": 2,
+   "min_recordings": 30,
+   "min_recordists": 5,
+   "predicted_range": {
+    "min": 14.058,
+    "max": 31.542
+   },
+   "bands": [
+    {
+     "from": null,
+     "below": 18,
+     "recordings": 44,
+     "recordists": 11,
+     "mean_error": 3.352,
+     "mean_truth_minus_prediction": 1.95
+    },
+    {
+     "from": 18,
+     "below": 20,
+     "recordings": 75,
+     "recordists": 15,
+     "mean_error": 2.884,
+     "mean_truth_minus_prediction": 0.62
+    },
+    {
+     "from": 20,
+     "below": 22,
+     "recordings": 132,
+     "recordists": 21,
+     "mean_error": 4.021,
+     "mean_truth_minus_prediction": 2.076
+    },
+    {
+     "from": 22,
+     "below": 24,
+     "recordings": 195,
+     "recordists": 31,
+     "mean_error": 3.389,
+     "mean_truth_minus_prediction": 1.873
+    },
+    {
+     "from": 24,
+     "below": 26,
+     "recordings": 197,
+     "recordists": 18,
+     "mean_error": 3.182,
+     "mean_truth_minus_prediction": 1.34
+    },
+    {
+     "from": 26,
+     "below": 28,
+     "recordings": 117,
+     "recordists": 15,
+     "mean_error": 2.782,
+     "mean_truth_minus_prediction": 0.141
+    },
+    {
+     "from": 28,
+     "below": null,
+     "recordings": 34,
+     "recordists": 11,
+     "mean_error": 2.613,
+     "mean_truth_minus_prediction": -0.453
+    }
+   ]
   }
  },
  "temperature_v3_s0": {

@@ -2,6 +2,7 @@
 
 Naming: NZ4 (mean of softmax(logits + log prior) over xd_NZ0..3, final pass). Temperature: TW23, the readings
 experiments/weather_labels/fresh_seeds.py saves, and v3_s0 as scored, from experiments/temp_posterior/groups_v3_s0.npz.
+For TW23 also the error by bands of the predicted temperature, the one a reader of a prediction can look up.
 Writes spread.json beside this file.
 
     uv run --offline python -I experiments/spread/spread.py
@@ -112,6 +113,35 @@ def temperature(T):
     return out
 
 
+def by_predicted(T, step=2, min_recordings=30, min_recordists=5):
+    """Error by bands of the predicted temperature T. Bands start `step` degC wide on whole degrees; the band with
+    the fewest recordings among those under min_recordings recordings or min_recordists recordists joins its
+    neighbour on the side of the median prediction, until none is under. The end bands are open."""
+    edges = list(range(int(np.floor(T.min() / step)) * step, int(np.floor(T.max() / step)) * step + 2 * step, step))
+    bands = [[lo, lo + step] for lo in edges[:-1]]
+    inside = lambda b: (T >= b[0]) & (T < b[1])  # noqa: E731
+    size = lambda b: (int(inside(b).sum()), len(set(who[inside(b)].tolist())))  # noqa: E731
+    mid = float(np.median(T))
+    while len(bands) > 1:
+        short = [b for b in bands if size(b)[0] < min_recordings or size(b)[1] < min_recordists]
+        if not short:
+            break
+        b = min(short, key=lambda b: (size(b)[0], b[0]))
+        i = bands.index(b)
+        j = i + 1 if b[1] <= mid or i == 0 else i - 1
+        bands[min(i, j)] = [bands[min(i, j)][0], bands[max(i, j)][1]]
+        del bands[max(i, j)]
+    rows = []
+    for k, b in enumerate(bands):
+        m = inside(b)
+        rows.append({"from": b[0] if k else None, "below": b[1] if k < len(bands) - 1 else None,
+                     "recordings": int(m.sum()), "recordists": len(set(who[m].tolist())),
+                     "mean_error": r3(np.abs(T[m] - y[m]).mean()),
+                     "mean_truth_minus_prediction": r3((y[m] - T[m]).mean())})
+    return {"step": step, "min_recordings": min_recordings, "min_recordists": min_recordists,
+            "predicted_range": {"min": r3(T.min()), "max": r3(T.max())}, "bands": rows}
+
+
 tw = np.load(ROOT / "data/.cache/analysis/temp/TW23_val.npz")
 assert tw["ids"].tolist() == ids
 g = np.load(ROOT / "experiments/temp_posterior/groups_v3_s0.npz")
@@ -121,6 +151,7 @@ T_v3 = np.zeros(len(ids))
 np.add.at(T_v3, gi, g["T"].astype(np.float64))
 T_v3 /= np.bincount(gi, minlength=len(ids))
 temps = {"temperature_TW23": temperature(tw["T"].astype(np.float64)), "temperature_v3_s0": temperature(T_v3)}
+temps["temperature_TW23"]["by_predicted_temperature"] = by_predicted(tw["T"].astype(np.float64))
 
 json.dump({"set": "fold-1 val", "naming_NZ4": naming, **temps}, open(HERE / "spread.json", "w"), indent=1)
 print(json.dumps({k: v for k, v in naming.items() if k != "species_20plus"}, indent=1))

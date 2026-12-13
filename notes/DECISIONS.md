@@ -23,6 +23,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [N4](#n4-a-weather-station-lookup-is-a-metadata-baseline-for-temperature-10-dec) | A weather-station lookup is a metadata baseline for temperature |
 | [N5](#n5-scope-all-203-classes-stay-with-crickets-as-the-headline-group-the-scope-widens-as-data-allows-10-dec) | Scope: all 203 classes stay, with crickets as the headline group; the scope widens as data allows |
 | [N6](#n6-place-and-season-stay-outside-the-naming-network-12-dec) | Place and season stay outside the naming network |
+| [N7](#n7-the-release-package-repeats-the-inference-code-and-holds-it-to-the-reads-on-record-13-dec) | The release package repeats the inference code and holds it to the reads on record |
 | [R1](#r1-both-networks-keep-the-current-recipe-9-dec) | Both networks keep the current recipe |
 | [R2](#r2-no-early-stopping-or-checkpoint-picking-9-dec) | No early stopping or checkpoint picking |
 | [R3](#r3-untested-training-changes-9-dec) | Untested training changes |
@@ -302,6 +303,33 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   within 500 km, 54.1 to 43.9. The gain holds and so does the out-of-range loss, larger than on val or dev. It stays
   a reference line and audio alone is the headline.
 - **Settled, 13 Dec:** the release takes no place or date, as an optional input or otherwise (N4).
+
+### N7. The release package repeats the inference code and holds it to the reads on record (13 Dec)
+
+- **Chosen:** `chirp_thermometer/` runs NZ4 and TW23 from one local audio file and imports nothing from `model/` or
+  `data/`. `tools/export_release.py` loads each of the six runs through the scorer's own route and saves plain
+  tensors with a manifest of hashes in `data/.cache/release/v1/`. `tools/release_parity.py` compares the package
+  with the reads on record, stage by stage.
+  - `predict(path)` and `python -m chirp_thermometer FILE` return the likeliest species with probabilities, the
+    temperature, a low-confidence flag under a top probability of 0.5, and warnings.
+  - Fold-1 val, from cache rows: the package's own outputs read 78.8, 72.6 and 2.801.
+  - Dev, from audio: the 452 iNaturalist dev recordings on disk match the caches at every stage. Decode, windows
+    and song statistics match exactly, logits within 1e-4, temperature within 2e-4 degC.
+- **Given up:** one copy of the code. The package repeats `model/flagship.py`, `model/cache_v3.py`,
+  `data/prepare_data.py` and `data/song_rule.py`. `chirp_thermometer/sources.json` holds each file's sha256; tests
+  compare with the live originals while the hashes match and with stored outputs always. An edit to an original
+  leaves the package on the released behaviour until the next export.
+- **Limits in code:** local files only; the first 60 s; no place, date or hour (N4, N6); no speech scan.
+  - Refusals with a reason code: no such file, unreadable, no ffmpeg, a declared rate above 500 kHz, under 5 s of
+    audio, no song window.
+  - Warnings: a lossy codec, a native rate under 44.1 kHz, a file longer than the read, an ffmpeg other than the
+    manifest's.
+- **Not shown:** the front end on val's own audio, which stays off disk (D1); native rates under 44.1 kHz; more
+  than two channels; other ffmpeg versions; other machines.
+- **Why:** an import from the training code ties a release to a tree that keeps changing and to its caches. A copy
+  held to stored outputs fails a test when it drifts.
+- **Reopen if:** a release needs one set of weights (R25), or a hosted surface: a local playlist file can name
+  another local file, so a hosted surface needs a container allow-list first.
 
 ## Training recipe
 

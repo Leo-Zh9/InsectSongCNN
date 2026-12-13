@@ -90,6 +90,20 @@ shows a pull toward it:
 | 28 to 32 °C | 239 | 16 | 4.4 °C | −4.3 °C | 4.2 °C |
 | 32 °C or above | 19 | 8 | 8.3 °C | −8.3 °C | 9.2 °C |
 
+The same error by the temperature TW23 predicts, the one a reader of a prediction can look up. Predictions run
+from 14.1 to 31.5 °C. Bands start 2 °C wide and join a neighbour until each holds 30 recordings and 5 recordists.
+The last column is the truth minus the prediction: below 26 °C the truth mostly sits above the prediction.
+
+| Predicted temperature | Recordings | Recordists | TW23 mean error | Truth minus prediction |
+|---|---|---|---|---|
+| Below 18 °C | 44 | 11 | 3.4 °C | +1.9 °C |
+| 18 to 20 °C | 75 | 15 | 2.9 °C | +0.6 °C |
+| 20 to 22 °C | 132 | 21 | 4.0 °C | +2.1 °C |
+| 22 to 24 °C | 195 | 31 | 3.4 °C | +1.9 °C |
+| 24 to 26 °C | 197 | 18 | 3.2 °C | +1.3 °C |
+| 26 to 28 °C | 117 | 15 | 2.8 °C | +0.1 °C |
+| 28 °C or above | 34 | 11 | 2.6 °C | −0.5 °C |
+
 Per recordist with 5 or more recordings (13 recordists), TW23: best 1.7 °C, median 3.0 °C, worst 5.8 °C; v3_s0:
 best 1.9, median 3.3, worst 4.5. Per species with 5 or more recordings (43 species), TW23: best 0.9 °C, median
 2.9 °C, worst 7.2 °C; v3_s0: best 0.8, median 3.4, worst 7.7. TW23 improves the median recordist and species and
