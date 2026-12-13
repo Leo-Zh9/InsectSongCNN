@@ -255,6 +255,8 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   place and hour. It is not a ceiling either, since the song may carry the insect's own microclimate.
 - **Given up:** Open-Meteo (its API hosts disallow every agent) and NASA POWER (disallows /api/ and anthropic-ai) (D41).
 - **Reopen if:** a network beats the blend on the same subset.
+- **Settled, 13 Dec:** the release takes no place, date or hour, as an optional input or otherwise. The goal is a
+  network that reads species and temperature from the song, and a lookup departs from it.
 
 ### N5. Scope: all 203 classes stay, with crickets as the headline group; the scope widens as data allows (10 Dec)
 
@@ -298,7 +300,8 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   each fold's prior from that fold's training recordings. Floor measure +1.85 points (range +1.10 to +2.35), pooled
   68.0 to 70.2, floor species at 85% from 16 to 23. On 836 recordings whose true species has no training recording
   within 500 km, 54.1 to 43.9. The gain holds and so does the out-of-range loss, larger than on val or dev. It stays
-  a reference line: audio alone is the headline, and a caller with coordinates and a date can apply it.
+  a reference line and audio alone is the headline.
+- **Settled, 13 Dec:** the release takes no place or date, as an optional input or otherwise (N4).
 
 ## Training recipe
 

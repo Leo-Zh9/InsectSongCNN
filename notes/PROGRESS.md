@@ -10,6 +10,8 @@ ranges.
 
 ## 13 Dec
 
+- **Song only.** The release takes no place, date or hour, optional or not; the station blend and the
+  place-and-season prior stay reference lines. N4, N6.
 - **No distillation.** A single network reads under the six on both tasks (naming members 73.4 to 75.3% against
   NZ4's 78.8; one station seed 2.852 to 3.125 degC against TW23's 2.801), so the release is one package that runs
   the six. R25.
