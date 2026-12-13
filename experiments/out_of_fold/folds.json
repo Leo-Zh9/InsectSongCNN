@@ -1,0 +1,50 @@
+{
+ "recipe": "xd_NZ0",
+ "train_ids_sha": "8b0cb57670be5fc3f01dbab97984714dae76ba71f8a021450f90e3b154046e1c",
+ "seed": 0,
+ "unit_keys_with_source_marks": 1477,
+ "unit_keys": 1476,
+ "unit_links": 1,
+ "duplicate_pairs": 412,
+ "chance_pairs": 331,
+ "recordings": 17576,
+ "units": 1472,
+ "folds": [
+  {
+   "fold": 0,
+   "recordings": 5857,
+   "units": 464,
+   "species": 193
+  },
+  {
+   "fold": 1,
+   "recordings": 5845,
+   "units": 480,
+   "species": 192
+  },
+  {
+   "fold": 2,
+   "recordings": 5850,
+   "units": 528,
+   "species": 168
+  }
+ ],
+ "pinned": {
+  "recordings": 24,
+  "species": 24,
+  "units": 5,
+  "held_out_of_those_units": 8455,
+  "held_out_of_those_units_and_species": 243
+ },
+ "chance_hit_recordings": 168,
+ "species": {
+  "all": 203,
+  "all_units_in_one_fold": 6,
+  "scored_20_from_3_units": 139
+ },
+ "noise_donors": [
+  6037,
+  5865,
+  5828
+ ]
+}
