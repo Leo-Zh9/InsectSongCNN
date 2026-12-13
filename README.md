@@ -136,6 +136,8 @@ Averages hide the spread, so each headline comes with it (`experiments/spread/`)
 - Accuracy follows training audio: species with 200 or more training recordings score 86% species-balanced, species
   with under 20 score 30%.
 - The network is right 93% of the time when its top probability is 0.7 or more (59% of recordings); top-3 is 90.2%.
+- A caller who knows the place and month can add about 1 point: 80.1% top-1 with a prior from training metadata,
+  which helps inside the training regions and costs accuracy outside them (`experiments/geo_prior/`).
 
 | Temperature error | Median | 90th percentile | Worst | Within 3 °C | Within 5 °C |
 |---|---|---|---|---|---|

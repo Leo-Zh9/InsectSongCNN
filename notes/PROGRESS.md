@@ -10,6 +10,13 @@ ranges.
 
 ## 12 Dec
 
+- **Place-and-season prior: a reference line.** NZ4 with the prior reads 80.1 top-1 on val (+1.3, range +0.0 to
+  +2.8) and 92.1 on dev (+2.8, +0.9 to +5.0), and loses where the true species has no training recording within 500
+  km (67.0 to 65.9 on val, 90.9 to 81.8 on dev). Cross-picked gains are about +1. N6;
+  `experiments/geo_prior/results.json`.
+- **Next GPU use: an out-of-fold pass.** Val holds 11 species with 20 or more recordings from 3 or more recordists;
+  the training set holds 143, each scored by a network that never heard its recordist. R21.
+- **Source re-scan: nothing new passes.** D46.
 - **Spread behind the averages.** NZ4's 78.8% top-1 runs from 0% to 100% per species: 11 of the 16 species with 20
   or more val recordings reach 85%, and *Eugryllodes escalerae* is 0 of 28. v3_s0's errors run 6.7 to 9.2 degC below
   16 degC and at 32 degC or above, against 2.2 degC between 20 and 28. E6; `experiments/spread/spread.json`.

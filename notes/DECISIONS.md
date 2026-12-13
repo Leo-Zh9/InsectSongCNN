@@ -22,6 +22,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [N3](#n3-backbone-the-imagenet-resnet-18-stays-9-dec) | Backbone: the ImageNet ResNet-18 stays |
 | [N4](#n4-a-weather-station-lookup-is-a-metadata-baseline-for-temperature-10-dec) | A weather-station lookup is a metadata baseline for temperature |
 | [N5](#n5-scope-all-203-classes-stay-with-crickets-as-the-headline-group-the-scope-widens-as-data-allows-10-dec) | Scope: all 203 classes stay, with crickets as the headline group; the scope widens as data allows |
+| [N6](#n6-place-and-season-stay-outside-the-naming-network-12-dec) | Place and season stay outside the naming network |
 | [R1](#r1-both-networks-keep-the-current-recipe-9-dec) | Both networks keep the current recipe |
 | [R2](#r2-no-early-stopping-or-checkpoint-picking-9-dec) | No early stopping or checkpoint picking |
 | [R3](#r3-untested-training-changes-9-dec) | Untested training changes |
@@ -274,6 +275,21 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 - **Why:** crickets are where both networks can be good with the data held, and keeping all classes loses nothing.
 - **Reopen if:** sourcing widens the headline group (a second family, or a region), or a cricket-only head beats the
   full network inside the group.
+
+### N6. Place and season stay outside the naming network (12 Dec)
+
+- **Finding** (experiments/geo_prior): a prior from training metadata (0.05 for species with no training recording
+  within 500 km, times the month share to the power 0.5) moves NZ4 from 78.8 to 80.1 top-1 on val (+1.3, range +0.0
+  to +2.8) and from 89.3 to 92.1 on dev (+2.8, +0.9 to +5.0). Where the true species has no training recording within
+  500 km it lowers top-1: 67.0 to 65.9 on val (88 recordings) and 90.9 to 81.8 on dev (22).
+- **Chosen:** report it as a reference line beside the audio score, with the in-range and out-of-range rows. NZ4's
+  audio-only score stays the headline and no adoption rule applies.
+- **Given up:** about 1 point for a caller who supplies coordinates and a date.
+- **Why:** the variant is the best of ten, picked after reading both sets; cross-picked it reads +1.2 on val (-0.4 to
+  +2.8) and +1.0 on dev (+0.1 to +2.8). It penalises a species recorded outside its training range, and neither set
+  holds many such recordings.
+- **Reopen if:** a development set from regions outside the training range exists, or the out-of-fold pass (R21)
+  holds enough out-of-range recordings to judge it.
 
 ## Training recipe
 
