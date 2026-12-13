@@ -7,11 +7,13 @@ and species through a pin stay out). Writes clauses.json beside this file, count
 - floor: species-balanced top-1 over the floor species, its range under 2,000 unit draws (seed 0), and per fold;
 - one_unit: species with half or more of their scored recordings in one unit against the others, mean species
   top-1 within each bin of training recordings (species with 5 or more scored recordings) and over the floor species;
+  matched: the one-unit term of a least-squares fit of species top-1 on log2 training recordings and the one-unit
+  flag over those species, with its range under 2,000 species draws;
 - congener: the share of errors that name another species of the true genus, over all errors and over the floor
   species under the target split by training recordings;
 - pinned_units: recordings of the units a network heard through pins against the others, top-1 per bin, the mean
   within-species difference (species with 5 or more of each), and the share of their errors that name a species
-  pinned from their own unit.
+  pinned from their own unit beside the share of other units' errors that name those species.
 """
 import collections
 import json
@@ -70,6 +72,19 @@ def main():
         {"train_recordings": label, **split([s for s, r in rows.items() if lo <= r["train_recordings"] < hi
                                               and r["recordings"] >= MIN_EACH])} for label, lo, hi in report.BINS]}
 
+    fit = [s for s, r in rows.items() if r["recordings"] >= MIN_EACH]
+    X = np.array([[1.0, np.log2(max(rows[s]["train_recordings"], 1.0)), float(share[s] >= SHARE)] for s in fit])
+    y = np.array([rows[s]["top1"] for s in fit])
+    coef = np.linalg.lstsq(X, y, rcond=None)[0]
+    boot = [np.linalg.lstsq(X[i], y[i], rcond=None)[0][2]
+            for i in (rng.integers(0, len(fit), len(fit)) for _ in range(N_BOOT))]
+    med = lambda g: float(np.median([rows[s]["train_recordings"] for s in g]))
+    one_unit["matched"] = {"species": len(fit), "one_unit_term": r3(coef[2]),
+                           "range": [r3(np.percentile(boot, c)) for c in (2.5, 97.5)],
+                           "per_doubling_of_training_recordings": r3(coef[1]),
+                           "floor_median_training_recordings": [med([s for s in fl if share[s] >= SHARE]),
+                                                                med([s for s in fl if share[s] < SHARE])]}
+
     genus = lambda s: s.split()[0]
     cong = np.array([genus(a) == genus(b) for a, b in zip(sp, pred)])
     low = [s for s in fl if rows[s]["top1"] < report.TARGET]
@@ -97,7 +112,10 @@ def main():
                          "others_top1": r3(ok[b & ~heard].mean())}
                         for label, b in ((label, (tn >= lo) & (tn < hi)) for label, lo, hi in report.BINS)],
                     "within_species": {"species": len(within), "mean_difference": r3(np.mean(within))},
-                    "errors_naming_own_pinned_species": r3(own[heard & err].mean())}
+                    "errors_naming_own_pinned_species": r3(own[heard & err].mean()),
+                    "other_units_errors_naming_those_species": r3(
+                        sum(np.isin(pred[err & ~heard], list(pins[u])).mean() * (err & (un == u)).sum()
+                            for u in pins) / (err & heard).sum())}
 
     cache = {r["recording_id"]: r["cache"] for r in table}
     src = np.array([cache[i] for i in ids.tolist()])

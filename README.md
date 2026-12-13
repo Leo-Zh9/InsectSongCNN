@@ -171,9 +171,13 @@ than NZ4's.
 | The same, without five large collections | 91 | 5% | 44% | 81% | 29 |
 
 - 68.0% top-1 over 17,309 recordings; 84.2% with every recordist counted once.
-- Top-1 rises from 24% for species with under 20 training recordings to 82% at 200 or more.
-- Species held mostly by one recordist read 41% against 69% for the rest. Five large collections hold half the
-  recordings; holding one out removes most of the training audio of its species.
+- Top-1 rises from 24% for species with under 20 training recordings to 82% at 200 or more; without the five
+  large collections, from 46% to 84%.
+- Species held mostly by one recordist read 41% against 69% for the rest, and 15 points lower at equal training
+  recordings. Five large collections hold half the recordings; holding one out removes most of the training audio
+  of its species.
+- The place-and-month prior adds 1.9 points on these species (range +1.1 to +2.4) and lifts those at 85% from 16
+  to 23; it costs 10 points on recordings made over 500 km from any training recording of their species.
 
 | Temperature error | Median | 90th percentile | Worst | Within 3 °C | Within 5 °C |
 |---|---|---|---|---|---|
@@ -233,6 +237,8 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
   points against the final pass, and by −1.7 to +0.9 inside a two-seed average (R10).
 - **More seeds in the naming average.** Two members to three: +1.46 points on validation (range −0.96 to +2.90),
   −0.72 on the iNaturalist observers (range −2.05 to +0.54), so no fourth seed (R13).
+- **Drawing rare or one-recordist species more often: not run.** The out-of-fold report puts the ceiling of a
+  draw change near +1.9 points on the worst-species measure, under the +2.0 it has to show (R23).
 - **More audio for thin classes** (under 100 training recordings): other archives hold 143 fetchable recordings by
   new recordists under a licence that allows derivatives, across 24 thin classes, one class reaching 20
   (`experiments/sourcing/thin_class_survey.md`, D4).
@@ -250,7 +256,6 @@ Fix each rule in `notes/DECISIONS.md` before reading its result.
 
 - **A full dose of station labels** (R22): 2,517 recordings with a station label against 647, from 754 recordists
   new to temperature training, against TW23's two networks. The first run trains.
-- **Rare species drawn more often** (R23), on the out-of-fold set, if its report leaves the variant standing.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
   duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
   the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value

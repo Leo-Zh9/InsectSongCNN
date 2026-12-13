@@ -82,7 +82,20 @@
      "species_top1": 0.828
     }
    }
-  ]
+  ],
+  "matched": {
+   "species": 187,
+   "one_unit_term": -0.149,
+   "range": [
+    -0.234,
+    -0.069
+   ],
+   "per_doubling_of_training_recordings": 0.101,
+   "floor_median_training_recordings": [
+    24.25,
+    63.7
+   ]
+  }
  },
  "congener": {
   "errors": 5531,
@@ -164,7 +177,8 @@
    "species": 116,
    "mean_difference": -0.079
   },
-  "errors_naming_own_pinned_species": 0.025
+  "errors_naming_own_pinned_species": 0.025,
+  "other_units_errors_naming_those_species": 0.013
  },
  "by_cache": {
   "bioacoustica": {

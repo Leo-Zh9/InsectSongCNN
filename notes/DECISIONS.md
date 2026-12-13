@@ -292,6 +292,11 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   holds many such recordings.
 - **Reopen if:** a development set from regions outside the training range exists, or the out-of-fold pass (R21)
   holds enough out-of-range recordings to judge it.
+- **Reopened on the out-of-fold set, 13 Dec** (`experiments/geo_prior/out_of_fold.json`): the same fixed variant,
+  each fold's prior from that fold's training recordings. Floor measure +1.85 points (range +1.10 to +2.35), pooled
+  68.0 to 70.2, floor species at 85% from 16 to 23. On 836 recordings whose true species has no training recording
+  within 500 km, 54.1 to 43.9. The gain holds and so does the out-of-range loss, larger than on val or dev. It stays
+  a reference line: audio alone is the headline, and a caller with coordinates and a date can apply it.
 
 ## Training recipe
 
@@ -687,9 +692,9 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   from new audio.
 - **Result** (`experiments/out_of_fold/report.json`, `clauses.json`): 17,309 recordings, 1,472 units, 198 species;
   top-1 68.0% pooled and 84.2% unit-balanced. Of 139 floor species, 16 reach 85%; worst 0%, 10th percentile 24.4%,
-  median 66.3%. Top-1 runs from 24.2% under 20 training recordings to 81.9% at 200 or more. Species with half or
-  more of their recordings in one unit read 41.0% against 68.9%. Five units hold 8,212 recordings and read 56.5%
-  against 78.5%. xd_OF0 resumed after a full disk without its saved random state.
+  median 66.3%. Top-1 runs from 24.2% under 20 training recordings to 81.9% at 200 or more (46.0% to 84.0% without
+  the five pinned units). Species with half or more of their recordings in one unit read 41.0% against 68.9%, with a
+  median of 24 training recordings against 64. Five units hold 8,212 recordings and read 56.5% against 78.5%. xd_OF0 resumed after a full disk without its saved random state.
 
 ### R22. Station labels on lossy iNaturalist files at full dose, aligned to the fold-1 level (13 Dec)
 
@@ -775,6 +780,20 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Given up:** up to 9.6 GPU-hours for the folds and 12.8 for the seeds, for a gain val and dev cannot confirm.
 - **Why:** E6's floor rests on thin and one-recordist species, which val and dev cannot measure.
 - **Reopen if:** the report names another cause for the low species.
+- **Result** (`experiments/out_of_fold/clauses.json`): no draw variant runs.
+  - The first clause does not fire: top-1 runs from 24.2% to 81.9% across the bins.
+  - The second fires. One-unit species read under the others in every bin they share (16.9 against 48.2, 45.8
+    against 55.0, 53.8 against 73.8), and by 14.9 points (range 6.9 to 23.4) at equal training recordings.
+  - The third does not apply: 22.2% of the errors of ample floor species under 85% name a congener.
+  - The fourth fires as written: the floor measure reads 59.3% with a range 8.7 points wide. That range is a level
+    range and cancels in a paired read, so +2.0 with a range excluding zero stays the pass.
+  - Species-then-recordist draws need a new sampler mode; `--draws recordist` halves the draws of one-unit species
+    and is not the clause's variant. A draw weight that counts as much as a real recordist gives about +1.9 on the
+    measure (inferred), under the pass, and a true +2.0 passes about 40% of the time (inferred). Expected d is about
+    +0.5 (inferred), for 3.2 to 9.6 GPU-hours and 12.8 more after a pass.
+  - Skipping a run adopts nothing. The second clause stays on record as fired and not run.
+  - The report's cause for the low species is supply: recordings and recordists per species. No draw, loss or
+    network change adds a recordist, so no naming run follows; the GPU goes to temperature (R22).
 
 ## Data
 

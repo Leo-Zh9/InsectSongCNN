@@ -4,7 +4,7 @@ Does the place and month of a recording help name the species? By about 1 point,
 training audio comes from. The audio-only score stays the headline; this line shows what a caller who knows place
 and date can add. No training.
 
-- Code: `prior.py`. Numbers: `results.json`. Decision: `notes/DECISIONS.md`, N6.
+- Code: `prior.py`, `out_of_fold.py`. Numbers: `results.json`, `out_of_fold.json`. Decision: `notes/DECISIONS.md`, N6.
 - Sets: fold-1 val (794 recordings, 59 recordists) and the iNaturalist dev set (422 recordings, 203 units, scored
   with species_s0's prior as R14 does).
 
@@ -35,6 +35,23 @@ The gain depends on whether the true species has a training recording within 500
 | Not within 500 km | Val | 88 | 67.0% | 65.9% |
 | Within 500 km | Dev | 400 | 87.0% | 89.8% |
 | Not within 500 km | Dev | 22 | 90.9% | 81.8% |
+
+## On the out-of-fold set (13 Dec)
+
+`out_of_fold.py` applies the same fixed prior to the out-of-fold predictions (R21), each fold's prior built from the
+recordings its network trained on (`out_of_fold.json`).
+
+| | Recordings | Before | After |
+|---|---|---|---|
+| Every recording read | 17,309 | 68.0% | 70.2% |
+| True species within 500 km of a training recording | 14,047 | 70.0% | 73.2% |
+| Not within 500 km | 836 | 54.1% | 43.9% |
+| No coordinates | 2,426 | 61.5% | 61.7% |
+
+- Species-balanced top-1 over the 139 floor species: 59.3% to 61.1%, d +1.85 points (range +1.10 to +2.35 under
+  paired unit draws); per fold +1.18, +2.03, +1.94. Species at 85% or above: 16 to 23; 27 species gain 5 points or
+  more and 7 lose as much.
+- The out-of-range loss is larger here than on val or dev: 10 points on 836 recordings.
 
 ## Why it is a reference line
 

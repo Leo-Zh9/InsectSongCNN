@@ -44,19 +44,29 @@ other folds. 139 species hold 20 or more scored recordings from 3 or more units 
 | 200 or more | 17 | 3,826 | 81.9% | 82.1% |
 
 - **Top-1 follows the training recordings of the species.** Of the 139 floor species, 15 read under 25% (median 22
-  training recordings, 5 units) and 16 read 85% or above (median 139 training recordings, 54 units).
+  training recordings, 5 units) and 16 read 85% or above (median 139 training recordings, 54 units). The five large
+  units hold 85% of the lowest bin's recordings; without them the bins run 46.0%, 63.5%, 76.9%, 83.7% and 84.0%.
 - **Species that sit in one unit read lowest.** A species with half or more of its scored recordings in one unit
   reads under the others at equal supply: 16.9% against 48.2% under 20 training recordings, 45.8% against 55.0% at 20
   to 49, 53.8% against 73.8% at 50 to 99. Among the floor species, 48 such species read 41.0% against 68.9% for the
-  other 91.
+  other 91, with a median of 24 training recordings against 64. A fit of species top-1 on log training recordings
+  and the one-unit flag puts the flag at -14.9 points (range -23.4 to -6.9) over 187 species, and a doubling of
+  training recordings at +10.1.
 - **Five large units hold 8,212 of the recordings** (3,781, 3,016, 943, 462 and 10) and read 56.5% against 78.5%
   for the rest, lower in every bin and by 7.9 points within species (116 species). Each network heard those units
-  through 3 to 15 pinned recordings of other species; 2.5% of their errors name a species pinned from their own unit,
-  so the pins explain none of the gap. With a large unit held out, its species lose most of their training audio.
+  through 3 to 15 pinned recordings of other species; 2.5% of their errors name a species pinned from their own unit
+  against 1.3% of other units' errors, so the pins explain about half a point. With a large unit held out, its
+  species lose most of their training audio.
 - **Congeners explain little.** 23.0% of errors name another species of the true genus; 22.2% for the 22 floor
   species under 85% with 100 or more training recordings.
 - **Folds differ.** Pooled top-1 reads 60.3%, 66.0% and 77.7%, by where the large units fall; unit-balanced 85.2%,
-  84.9% and 82.7%. Species-balanced top-1 over the floor species reads 59.3% (range 56.2 to 64.9 under unit draws).
+  84.9% and 82.7%. Species-balanced top-1 over the floor species reads 59.3% (range 56.2 to 64.9 under unit draws);
+  per fold 56.2%, 61.5% and 65.4%, where 8 to 14 floor species have under 5 recordings.
+- **Place and season** (`experiments/geo_prior/out_of_fold.json`, N6): the fixed prior, built per fold from that
+  fold's training recordings, moves the floor measure by +1.85 points (range +1.10 to +2.35) and pooled top-1 from
+  68.0% to 70.2%; it lowers 54.1% to 43.9% on the 836 recordings whose true species has no training recording
+  within 500 km.
+- **No draw variant runs** (R23): the one-unit gap has a ceiling near the pass threshold.
 - **By source:** iNaturalist 80.4% (4,454), BioAcoustica 70.4% (981), ECOSoundSet 68.0% (2,913), the xeno-canto
   subset 65.2% (1,612), fold-1 train 60.9% (7,349).
 - xd_OF0 stopped on a full disk after 12 of 18 passes and resumed from its checkpoint without the saved random

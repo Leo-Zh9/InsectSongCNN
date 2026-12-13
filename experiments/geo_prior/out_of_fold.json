@@ -1,0 +1,47 @@
+{
+ "decision": "N6",
+ "variant": 8,
+ "boot": 2000,
+ "seed": 0,
+ "pooled": {
+  "recordings": 17309,
+  "top1": 0.68,
+  "with_prior": 0.702
+ },
+ "floor": {
+  "species": 139,
+  "species_top1": 0.593,
+  "with_prior": 0.611,
+  "d": 0.0185,
+  "range": [
+   0.011,
+   0.0235
+  ],
+  "d_by_fold": [
+   0.0118,
+   0.0203,
+   0.0194
+  ],
+  "at_target": [
+   16,
+   23
+  ],
+  "up_5_points": 27,
+  "down_5_points": 7
+ },
+ "true_species_within_500_km": {
+  "recordings": 14047,
+  "top1": 0.7,
+  "with_prior": 0.732
+ },
+ "true_species_not_within_500_km": {
+  "recordings": 836,
+  "top1": 0.541,
+  "with_prior": 0.439
+ },
+ "no_coordinates": {
+  "recordings": 2426,
+  "top1": 0.615,
+  "with_prior": 0.617
+ }
+}

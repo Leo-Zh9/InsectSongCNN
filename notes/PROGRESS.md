@@ -12,9 +12,12 @@ ranges.
 
 - **The out-of-fold pass measures 139 species.** 68.0% top-1 over 17,309 recordings, 84.2% unit-balanced; 16 of 139
   floor species reach 85%, the 10th percentile reads 24.4%. Top-1 follows training recordings (24.2% under 20, 81.9%
-  at 200 or more), and species held by one unit read 41.0% against 68.9%. R23's second and fourth clauses fire: a
-  species-then-recordist variant replaces plain tempered draws, and its threshold resets first. R21;
+  at 200 or more), and species held by one unit read 41.0% against 68.9%. R21;
   `experiments/out_of_fold/README.md`.
+- **No naming run follows the report.** R23's second clause fires, and the variant it names has a ceiling near +1.9
+  points against a +2.0 pass, so it stays unrun. The report's cause is supply of recordings and recordists. The
+  place-and-season prior reads +1.85 on the floor measure and -10 points out of range; it stays a reference line
+  (N6). The GPU goes to temperature. R23.
 - **xd_TL2 trains** from 12:28 with `--temp-lossy` and the `wxl` caches: 2,517 station rows. R22.
 - **R22's codec guard has its bounds.** Statistic at most 0.966 degC a seed and 0.694 for the two-seed mean, TL
   against the control at the same seed. TW23 itself reads outside them against its controls (+0.720 mean): about
