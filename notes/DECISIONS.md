@@ -641,6 +641,9 @@ experiments/ensembles/README.md, experiments/ensembles/pair_results.json, experi
 - **Why:** station labels are the only added temperature labels from new recordists that D41 allows, and 26 train
   recordists type all the others. No other run is ready for the GPU.
 - **Reopen if:** typed labels from new recordists arrive, or a reader trained on NZ4's posterior exists (N2).
+- **Result, seed 2** (experiments/weather_labels/scores_fresh_2.json): xd_TW2 minus xd_TC2 through NZ4's posterior is
+  -0.257 degC (range -0.571 to +0.057), -0.260 without Poveda; 2.852 against 3.109. d is below zero, so the seed-3
+  pair runs.
 
 ### R21. An out-of-fold pass over the training recordists measures worst cases (12 Dec)
 

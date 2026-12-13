@@ -10,6 +10,9 @@ ranges.
 
 ## 12 Dec
 
+- **Station labels, fresh seed 2: continues.** xd_TW2 against xd_TC2 through NZ4's posterior: 2.852 against 3.109
+  degC, d -0.257 (range -0.571 to +0.057), -0.260 without Poveda. The seed-3 pair runs. R20;
+  `experiments/weather_labels/scores_fresh_2.json`.
 - **Place-and-season prior: a reference line.** NZ4 with the prior reads 80.1 top-1 on val (+1.3, range +0.0 to
   +2.8) and 92.1 on dev (+2.8, +0.9 to +5.0), and loses where the true species has no training recording within 500
   km (67.0 to 65.9 on val, 90.9 to 81.8 on dev). Cross-picked gains are about +1. N6;

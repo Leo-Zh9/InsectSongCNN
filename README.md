@@ -207,6 +207,11 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 Fix each rule in `notes/DECISIONS.md` before reading its result.
 
+- **Weather-station labels on fresh seeds** (R20). At seed 2 the network trained with station-labelled recordings
+  reads 2.85 °C against its control's 3.11 °C, both through NZ4's species posterior (d −0.26, range −0.57 to +0.06).
+  A seed-3 pair decides adoption.
+- **An out-of-fold pass over the training recordists** (R21, E6), to measure worst cases on about 140 species
+  where validation measures 11.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
   duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
   the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value

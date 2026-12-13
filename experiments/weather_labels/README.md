@@ -215,6 +215,21 @@ the opposite sign to the improvement; and the residual slope range includes zero
 seed 0, which matches E3's seed gap of about 0.21 °C. E5 rejects the arm; the v3 recipe stays the
 temperature recipe. The `wx` caches stay on disk.
 
+## R20 read: fresh seeds through NZ4's posterior (`fresh_seeds.py`, `scores_fresh_2.json`)
+
+xd_TC2 is T0's launch line at seed 2 and xd_TW2 the same line plus the two `wx` caches. Every temperature passes
+through NZ4's posterior: per-group readings from `experiments/temp_posterior/extract.py`, weighted by the mean
+posterior of xd_NZ0 to xd_NZ3. Fold-1 val, recordist-balanced MAE, one set of 2,000 recordist draws.
+
+| Seed 2 | Control (xd_TC2) | Station labels (xd_TW2) | d |
+|---|---|---|---|
+| Through NZ4's posterior | 3.109 | 2.852 | -0.257 (-0.571 to +0.057) |
+| Through NZ4, without Poveda | 3.104 | 2.844 | -0.260 (-0.579 to +0.049) |
+| Through each run's own posterior | 3.199 | 2.970 | -0.230 (-0.580 to +0.128) |
+
+**Reading (R20).** d is below zero, so the seed-3 pair (xd_TC3, xd_TW3) runs. The range includes zero; adoption
+waits for the mean of the two fresh pairs.
+
 ## Files
 
 Each script runs with `python -I` from the repository root (under `uv run --offline` when it imports numpy or the
@@ -230,6 +245,7 @@ model):
 | `results.py` | writes `results.json` (counts and metrics only) |
 | `build_wx.py` | R15 labels and the two `wx` caches; writes `r15_labels.json` |
 | `common.py` | paths, the observation sources, station search, hourly series, time conversion |
+| `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior |
 
 Order: `population.py`, `plan.py`, `fetch.sh data/.cache/weather/work/fetch_plan.txt`, `analyse.py`, then
 `fetch.sh data/.cache/weather/work/fetch_more.txt` and `analyse.py` again until `fetch_more.txt` is empty,
