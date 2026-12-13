@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 754" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Progress by method for species naming and temperature">
+<rect width="900" height="754" fill="#ffffff"/>
+<circle cx="24" cy="20" r="5" fill="#666666"/>
+<text x="34.0" y="24.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Kept</text>
+<path d="M84 15 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round"/>
+<text x="102.0" y="24.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Tried, not kept</text>
+<line x1="206" x2="228" y1="20" y2="20" stroke="#878787" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="236.0" y="24.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Reference</text>
+<text x="18.0" y="62.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="500">Species naming: top-1 on new recordists (higher is better)</text>
+<line x1="58" x2="874" y1="278.0" y2="278.0" stroke="#e7e7e7"/>
+<text x="50.0" y="282.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="58" x2="874" y1="238.0" y2="238.0" stroke="#e7e7e7"/>
+<text x="50.0" y="242.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<line x1="58" x2="874" y1="198.0" y2="198.0" stroke="#e7e7e7"/>
+<text x="50.0" y="202.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<line x1="58" x2="874" y1="158.0" y2="158.0" stroke="#e7e7e7"/>
+<text x="50.0" y="162.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<line x1="58" x2="874" y1="118.0" y2="118.0" stroke="#e7e7e7"/>
+<text x="50.0" y="122.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">80%</text>
+<line x1="58" x2="874" y1="78.0" y2="78.0" stroke="#e7e7e7"/>
+<text x="50.0" y="82.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<line x1="58" x2="874" y1="278" y2="278" stroke="#c2c2c2"/>
+<line x1="58" x2="874" y1="98.0" y2="98.0" stroke="#878787" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="62.0" y="92.0" font-size="12" fill="#878787" text-anchor="start" font-weight="400">Target 90%</text>
+<polyline points="78.0,239.0 175.0,239.0 175.0,168.6 272.0,168.6 272.0,147.6 369.0,147.6 369.0,137.2 466.0,137.2 466.0,131.6 660.0,131.6 660.0,126.8 757.0,126.8 757.0,120.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78.0" cy="239.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="78.0" y="228.0" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">19.5%</text>
+<text x="82.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 82.0 294.0)">First CNN</text>
+<circle cx="175.0" cy="168.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="175.0" y="157.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">54.7%</text>
+<text x="179.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 179.0 294.0)">Pretrained + rhythm</text>
+<circle cx="272.0" cy="147.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="272.0" y="136.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">65.2%</text>
+<text x="276.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 276.0 294.0)">Own network</text>
+<circle cx="369.0" cy="137.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="369.0" y="126.2" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">70.4%</text>
+<text x="373.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 373.0 294.0)">+ ECOSoundSet</text>
+<circle cx="466.0" cy="131.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="466.0" y="120.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">73.2%</text>
+<text x="470.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 470.0 294.0)">+ 3 more sources</text>
+<path d="M558.0 120.4 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="563.0" y="114.4" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">76.3%</text>
+<text x="567.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 567.0 294.0)">Average of 3</text>
+<circle cx="660.0" cy="126.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="115.8" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">75.6%</text>
+<text x="664.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 664.0 294.0)">Noise mixing</text>
+<circle cx="757.0" cy="120.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="757.0" y="109.4" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">78.8%</text>
+<text x="761.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 761.0 294.0)">Average of 4 (NZ4)</text>
+<path d="M849.0 112.8 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="854.0" y="138.8" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">80.1%</text>
+<text x="858.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 858.0 294.0)">Place + month prior</text>
+<text x="18.0" y="422.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="500">Temperature: mean error in °C, each recordist weighted equally (lower is better)</text>
+<line x1="58" x2="874" y1="638.0" y2="638.0" stroke="#e7e7e7"/>
+<text x="50.0" y="642.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">2.6</text>
+<line x1="58" x2="874" y1="604.7" y2="604.7" stroke="#e7e7e7"/>
+<text x="50.0" y="608.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">2.8</text>
+<line x1="58" x2="874" y1="571.3" y2="571.3" stroke="#e7e7e7"/>
+<text x="50.0" y="575.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">3.0</text>
+<line x1="58" x2="874" y1="538.0" y2="538.0" stroke="#e7e7e7"/>
+<text x="50.0" y="542.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">3.2</text>
+<line x1="58" x2="874" y1="504.7" y2="504.7" stroke="#e7e7e7"/>
+<text x="50.0" y="508.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">3.4</text>
+<line x1="58" x2="874" y1="471.3" y2="471.3" stroke="#e7e7e7"/>
+<text x="50.0" y="475.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">3.6</text>
+<line x1="58" x2="874" y1="438.0" y2="438.0" stroke="#e7e7e7"/>
+<text x="50.0" y="442.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">3.8</text>
+<line x1="58" x2="874" y1="638" y2="638" stroke="#c2c2c2"/>
+<line x1="58" x2="874" y1="491.3" y2="491.3" stroke="#878787" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="870.0" y="485.3" font-size="12" fill="#878787" text-anchor="end" font-weight="400">Chirp-rate formula 3.48</text>
+<polyline points="78.0,459.7 164.2,459.7 164.2,561.3 854.0,561.3 854.0,604.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78.0" cy="459.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="78.0" y="448.7" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">3.67</text>
+<text x="82.0" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 82.0 654.0)">First CNN</text>
+<circle cx="164.2" cy="561.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="164.2" y="581.3" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">3.06</text>
+<text x="168.2" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 168.2 654.0)">Pretrained + rhythm</text>
+<path d="M245.4 554.7 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="250.4" y="548.7" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.01</text>
+<text x="254.4" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 254.4 654.0)">Schedule variants</text>
+<path d="M331.7 543.0 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="336.7" y="537.0" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.08</text>
+<text x="340.7" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 340.7 654.0)">Average of 6</text>
+<path d="M417.9 483.0 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="422.9" y="477.0" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.44</text>
+<text x="426.9" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 426.9 654.0)">Museum labels</text>
+<path d="M504.1 544.7 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="509.1" y="538.7" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.08</text>
+<text x="513.1" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 513.1 654.0)">Better species guess</text>
+<path d="M590.3 551.3 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="595.3" y="545.3" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.03</text>
+<text x="599.3" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 599.3 654.0)">Station labels, test 1</text>
+<path d="M676.6 536.3 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="681.6" y="530.3" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.13</text>
+<text x="685.6" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 685.6 654.0)">Naming backbone</text>
+<path d="M762.8 509.7 l10 10 m0 -10 l-10 10" stroke="#878787" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="767.8" y="503.7" font-size="11" fill="#878787" text-anchor="middle" font-weight="400">+0.29</text>
+<text x="771.8" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 771.8 654.0)">Cricket head</text>
+<circle cx="854.0" cy="604.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="854.0" y="624.7" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="500">2.80</text>
+<text x="858.0" y="654.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400" transform="rotate(-28 858.0 654.0)">Station labels, test 2 (TW23)</text>
+<text x="18.0" y="738.0" font-size="11" fill="#878787" text-anchor="start" font-weight="400">A temperature cross sits at the network of record plus the change against its own control run.</text>
+</svg>

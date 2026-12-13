@@ -20,6 +20,11 @@ iNaturalist observers are a second development set of 422 recordings from 203 ob
 intervals from a bootstrap over recordists. The test sets are still locked, so every number is development evidence
 on one split. A dated log of results: [`notes/PROGRESS.md`](notes/PROGRESS.md).
 
+![Progress by method for species naming and temperature](notes/progress.svg)
+
+Each point is a method, in the order tried. The line is the network of record, and a cross is a method that did
+not join it (`tools/progress_chart.py`).
+
 ## Reproduce
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the repository root. Preparation keeps about
