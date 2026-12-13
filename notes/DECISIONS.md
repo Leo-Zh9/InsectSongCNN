@@ -47,6 +47,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R22](#r22-station-labels-on-lossy-inaturalist-files-at-full-dose-aligned-to-the-fold-1-level-13-dec) | Station labels on lossy iNaturalist files at full dose, aligned to the fold-1 level |
 | [R23](#r23-species-tempered-draws-judged-on-the-out-of-fold-set-13-dec) | Species-tempered draws judged on the out-of-fold set |
 | [R24](#r24-no-temperature-run-from-the-data-on-disk-tw23-stays-beside-a-four-seed-read-13-dec) | No temperature run from the data on disk; TW23 stays beside a four-seed read |
+| [R25](#r25-no-distillation-the-release-runs-the-six-networks-13-dec) | No distillation: the release runs the six networks |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -847,6 +848,27 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   one read that could show tracking rests on 19 cells from 8 recordists.
 - **Reopen if:** typed or thermometer labels exist from recordists outside the 26, at 28 degC or above or below
   16; or a development set can judge tracking inside a species.
+
+### R25. No distillation: the release runs the six networks (13 Dec)
+
+- **Read before:** NZ4 and TW23 are six networks for one recording, and R13 says to weigh distilling an average once
+  it becomes the model.
+  - The four naming members read 73.4 to 75.3% top-1 on val at their last pass
+    (`experiments/noise_mix/scores_NZ0.json` to `scores_NZ3.json`) against NZ4's 78.8.
+  - One station-label seed through NZ4 reads 2.852 to 3.125 degC against TW23's 2.801
+    (`experiments/weather_labels/scores_all_seeds.json`).
+  - Every naming-mix recording is a training row for all four naming members, so their outputs there make no
+    honest soft label; the out-of-fold networks name those rows at 68.0% (R21).
+- **Chosen:** no distillation run. The release is one package that runs the six networks and says so.
+- **Not run:** a frozen naming member with a new temperature branch that learns TW23's readings. Its naming equals
+  one member's by construction, a few points under NZ4. Its temperature can at best match TW23 through one member,
+  and one naming member with one station seed already sits on disk with no training.
+- **Given up:** one file of weights and about five sixths of the compute. Six networks take about 0.2 s for 19 s
+  of sound on a laptop CPU (inferred).
+- **Why:** the priority is accuracy on new recordists, and every one-network outcome reads under the six on both
+  tasks. No val read could show a distilled student matching them.
+- **Reopen if:** a release needs one set of weights or a smaller footprint. The lean form then caches the frozen
+  member's window features and trains the branch from one script, with no trainer edit.
 
 ## Data
 

@@ -10,6 +10,9 @@ ranges.
 
 ## 13 Dec
 
+- **No distillation.** A single network reads under the six on both tasks (naming members 73.4 to 75.3% against
+  NZ4's 78.8; one station seed 2.852 to 3.125 degC against TW23's 2.801), so the release is one package that runs
+  the six. R25.
 - **No temperature run follows from the data on disk.** Four seeds of the station-label recipe read 2.774 together;
   TW23's 2.801 is the lowest of their six pairs (average 2.860), and the gain over all four seed pairs is -0.191
   degC (range -0.387 to -0.004). Off Poveda the prediction shows no tracking inside a recordist-and-species cell:
