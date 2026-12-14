@@ -10,6 +10,9 @@ ranges.
 
 ## 13 Dec
 
+- **A tracking run starts.** xd_TD2 adds a difference loss on pairs of station-labelled recordings inside one unit
+  and species, with half the cells held out to read tracking on unseen units. The rule sits in R26, fixed before
+  the read.
 - **The package reads as the scorers do.** `chirp_thermometer/` runs the six networks from one audio file with no
   import from the training code. Its own outputs give 78.8, 72.6 and 2.801 on fold-1 val, and the 452 dev
   recordings on disk match the caches at every stage from audio. N7; `tools/release_parity.py`.

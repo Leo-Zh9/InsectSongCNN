@@ -1,0 +1,74 @@
+{
+ "rule": {
+  "rows": 2,
+  "span_c": 2.0,
+  "cell": "one unit and one species"
+ },
+ "seed": 0,
+ "station_rows": 2517,
+ "wx_rows": 647,
+ "cells": 206,
+ "cells_by_kind": {
+  "wx only": 50,
+  "wxl only": 131,
+  "mixed": 25
+ },
+ "in": {
+  "cells": 156,
+  "rows": 688,
+  "units": 90,
+  "species": 42,
+  "lossless_rows": 49,
+  "rows_by_cache": {
+   "inat": 683,
+   "xc": 5
+  }
+ },
+ "units": {
+  "free": 71,
+  "with_a_wx_row": 19,
+  "cells_of_units_with_a_wx_row": 27
+ },
+ "source_sha256": {
+  "inat/wx": "13be260ba8ef3a6e7dbdb6fcdf12a208af1f6c51311f377d9639260e52e61504",
+  "inat/wxl": "ee23a7593d8b6460480f0a26351bf20a8543c80cd75b804caa4eec38eb3c8af7",
+  "xc/wx": "2a96059f4924b4a7c0833c39b5aeeef50b831ee9ddd570278f0cb74aaac77363",
+  "xc/wxl": "bf6f4af20038178f1728b24d935c6679f8d51cffb4084fe7dacac987bdde04c0"
+ },
+ "halves": {
+  "A": {
+   "held": {
+    "cells": 66,
+    "rows": 276,
+    "units": 36
+   },
+   "train": {
+    "cells": 90,
+    "rows": 412,
+    "units": 54
+   },
+   "folder": "held_a",
+   "sha256": {
+    "inat": "dbabdd58ac1e9d4758831823fa813f568cb9dd54f830c521f74471718c06fcc7",
+    "xc": "bf6f4af20038178f1728b24d935c6679f8d51cffb4084fe7dacac987bdde04c0"
+   }
+  },
+  "B": {
+   "held": {
+    "cells": 63,
+    "rows": 306,
+    "units": 35
+   },
+   "train": {
+    "cells": 93,
+    "rows": 382,
+    "units": 55
+   },
+   "folder": "held_b",
+   "sha256": {
+    "inat": "2960e3a0db968ce51b57fef86905a74780b4dfb40ccea81f3b814aed1a67a6f2",
+    "xc": "bf6f4af20038178f1728b24d935c6679f8d51cffb4084fe7dacac987bdde04c0"
+   }
+  }
+ }
+}

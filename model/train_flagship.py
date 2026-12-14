@@ -29,6 +29,9 @@ Options, each off by default so a run without it trains as before:
 --group-readings FAMILIES (notes/DECISIONS.md R17): routing in flagship's module docstring; the families go in
   run.json's settings, from which load_for_scoring and finetune_eco.load_v3 rebuild the network.
 --noise-mix PATH: model.noise_mix, from each item's own stream.
+--cell-pairs N, --cell-labels NAME=DIR, --cell-w X: N pairs per batch in stages 2 and 3, each two recordings of one
+  cell (cell_table) labelled by DIR's records.csv, from their own stream; adds X x --temp-w x cell_loss. A pair row
+  takes no other loss term and no part in the prior, the pass length, the bases or the BatchNorm windows.
 
 Per pass with the val read: passes/pNN.pt (EMA weights with the BatchNorm statistics evaluated; load as they are)
 and passes/pNN_val.npz (ids, species, person, y, T, logits without the prior, log_prior, species_list), written
@@ -59,7 +62,7 @@ from torch.utils.data import DataLoader
 from model import metrics, paths
 from model.flagship import (CACHE, PRETRAINED, W, Cache, Flagship, GroupBatches, TrainGroups, _loader, bn_groups,
                             cosine_factor, group_mask, recompute_bn,
-                            eval_groups, n_params)
+                            eval_groups, group_rows, n_params)
 from model.train import species_table
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,9 +80,11 @@ BN_WINDOWS = 2_000
 CKPT_EVERY = 200
 SMOKE_BATCHES, SMOKE_WARMUP = 200, 20
 U2_RISE = 1.5
-LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty", "thermal", "thermal_gap", "ce_twin")
+LOSS_KEYS = ("loss", "temp_l1", "temp_true_l1", "adj_l1", "ce", "penalty", "thermal", "thermal_gap", "ce_twin",
+             "cell_l1")
 THERMAL_W, TWIN_CE_W = 1.0, 0.0
 THERMAL_BAND = (0.5, 1.5)               # x the implied warm - cool gap
+CELL_ROWS, CELL_SPAN = 2, 2.0           # a cell: this many labelled recordings or more, spanning this many degC
 TASKS = ("both", "naming", "temperature")
 SCHEDULES = ("stages", "single")
 POVEDA = "Poveda"                       # val's largest recordist: every name holding it counts as one recordist
@@ -117,6 +122,55 @@ def thermal_loss(model, out, sp, dt, ce_w):
     ce = F.cross_entropy(out["logits"] + model.log_prior, sp, label_smoothing=SMOOTH)
     loss = THERMAL_W * band + TWIN_CE_W * ce_w * ce
     return loss, {"thermal": band, "thermal_gap": (gap / want).mean(), "ce_twin": ce}
+
+
+def cell_loss(model, out, sp, y):
+    """Rows in (a, b) order, two recordings of one cell: L1 between the gap of their true-species adjustments and
+    the gap of their labels. The species base cancels in the gap."""
+    adj = model.adjustment(sp, out["r"])
+    return ((adj[0::2] - adj[1::2]) - (y[0::2] - y[1::2])).abs().mean()
+
+
+def cell_table(cache, records, train_recs, labels, exclude=()):
+    """(cells, recording -> label) from the --cell-labels folders. A cell: one person (after link_units) and one
+    species with CELL_ROWS or more labelled recordings spanning CELL_SPAN degC or more, one of them at least outside
+    train_recs; cells and their recordings in sorted order. Stops on a labelled row that is not a train row of its
+    cache with the run's own species and unit."""
+    from model import finetune_eco as fe
+    y, by = {}, {}
+    for name, root in labels:
+        for k, r in fe.extra_records(root, name).items():
+            if not math.isfinite(r["y"]) or k in exclude:
+                continue
+            own = cache.extra_records.get(k, {})
+            if r["part"] != "train" or cache.part.get(k) != "train" \
+                    or any(r[f] != own.get(f) for f in ("cache", "part", "species", "person")):
+                raise SystemExit(f"--cell-labels {name}: {k} is no train row of that cache with this species and unit")
+            y[k] = r["y"]
+            by.setdefault((records[k]["person"], r["species"]), []).append(k)
+    drawn = set(train_recs)
+    return [sorted(v) for _, v in sorted(by.items()) if len(v) >= CELL_ROWS and not set(v) <= drawn
+            and max(y[k] for k in v) - min(y[k] for k in v) >= CELL_SPAN], y
+
+
+class CellBatches(GroupBatches):
+    """GroupBatches whose batches end with n_pairs pairs: a cell uniformly, then two distinct recordings of it, each
+    an ordinary item (rows, seed, True, index past `recs`), from a stream of their own keyed (seed, stage, pass, 2).
+    cells: lists of (recording, index)."""
+
+    def __init__(self, *args, cells, n_pairs, **kw):
+        super().__init__(*args, **kw)
+        self.cells, self.n_pairs = cells, n_pairs
+
+    def batches(self):
+        rng = np.random.default_rng((*self.key, 2))
+        for out in super().batches():
+            for _ in range(self.n_pairs):
+                cell = self.cells[int(rng.integers(0, len(self.cells)))]
+                for j in rng.choice(len(cell), 2, replace=False):
+                    k, i = cell[j]
+                    out.append((tuple(group_rows(self.rec_rows[k], rng)), int(rng.integers(0, 2 ** 62)), True, i))
+            yield out
 
 
 class EMA:
@@ -354,6 +408,10 @@ def parse(argv=None):
     ap.add_argument("--exclude-ids", default=None, help="file of recording ids left out of training, one per line")
     ap.add_argument("--temp-lossy", action="store_true",
                     help="a temperature run also draws lossy extra-cache rows that carry a temperature")
+    ap.add_argument("--cell-pairs", type=int, default=0, help="pairs of one cell per batch in stages 2 and 3")
+    ap.add_argument("--cell-labels", action="append", default=[], metavar="NAME=DIR",
+                    help="folder whose records.csv labels the cell rows of extra cache NAME (repeatable)")
+    ap.add_argument("--cell-w", type=float, default=0.0, help="weight of the cell-pair loss; 0 leaves it off")
     ap.add_argument("--schedule", choices=SCHEDULES, default="stages", help="see the docstring")
     ap.add_argument("--draws-all-tempered", action="store_true", help="species-tempered draws in every stage")
     ap.add_argument("--lr-scale", type=float, default=1.0, help="both parameter groups' learning rates times X")
@@ -375,6 +433,16 @@ def parse(argv=None):
     if any("=" not in x or not all(x.split("=", 1)) for x in a.extra_cache):
         ap.error("--extra-cache takes NAME=PATH")
     a.extra_cache = [tuple(x.split("=", 1)) for x in a.extra_cache]
+    if any("=" not in x or not all(x.split("=", 1)) for x in a.cell_labels):
+        ap.error("--cell-labels takes NAME=DIR")
+    a.cell_labels = [tuple(x.split("=", 1)) for x in a.cell_labels]
+    on, named = (a.cell_pairs > 0, bool(a.cell_labels), a.cell_w > 0), [name for name, _ in a.cell_labels]
+    if any(on) != all(on) or a.cell_pairs < 0 or a.cell_w < 0:
+        ap.error("--cell-pairs, --cell-labels and --cell-w go together")
+    if a.cell_pairs and (a.task == "naming" or a.pairs or a.process_p):
+        ap.error("--cell-pairs takes no naming run and no twins")
+    if len(set(named)) != len(named) or set(named) - {name for name, _ in a.extra_cache}:
+        ap.error("--cell-labels names extra caches of the run, each once")
     a.passes = tuple(int(x) for x in a.passes.split(","))
     if len(a.passes) != 3:
         ap.error("--passes takes three numbers")
@@ -457,6 +525,20 @@ def main(argv=None, records=None):
     rec_y = torch.tensor([y[k] for k in train_recs], dtype=torch.float32)
     if a.task != "naming" and not torch.isfinite(rec_y).all():
         raise SystemExit("a training recording has no temperature; this task needs one for every draw")
+    cells = None
+    if a.cell_pairs:                        # pair rows sit past the train list in rec_sp and rec_y, nowhere else
+        cells, cell_y = cell_table(cache, records, train_recs, a.cell_labels, set(excluded))
+        if not cells:
+            raise SystemExit("--cell-labels: no cell meets the rule")
+        pair_recs = sorted({k for c in cells for k in c})
+        at = {k: len(train_recs) + j for j, k in enumerate(pair_recs)}
+        rec_sp = torch.cat([rec_sp, torch.tensor([sp_i[records[k]["species"]] for k in pair_recs])])
+        rec_y = torch.cat([rec_y, torch.tensor([cell_y[k] for k in pair_recs], dtype=torch.float32)])
+        cell_counts = {"cells": len(cells), "recordings": len(pair_recs),
+                       "persons": len({records[c[0]]["person"] for c in cells}),
+                       "in_train_list": len(set(pair_recs) & set(train_recs))}
+        print(f"cell pairs: {json.dumps(cell_counts)}", flush=True)
+        cells = [[(k, at[k]) for k in c] for c in cells]
     n_train_windows = sum(len(cache.rec_rows[k]) for k in train_recs)
     nb = a.pass_batches or math.ceil(n_train_windows / (W * a.batch_groups))
 
@@ -509,6 +591,8 @@ def main(argv=None, records=None):
         settings["temp_lossy"] = True
     if a.init_from:
         settings["init_from"] = {"file": str(Path(a.init_from).resolve()), "sha256": init_sha}
+    if cells:
+        settings.update(cell_pairs=a.cell_pairs, cell_w=a.cell_w, cell_rule={"rows": CELL_ROWS, "span": CELL_SPAN})
     mixer = None
     if a.noise_mix:
         from model import noise_mix
@@ -535,6 +619,11 @@ def main(argv=None, records=None):
         info["units_linked"] = linked
         info["extra_counts"] = left["by_cache"]
         fp.update(fe.extra_fingerprints(a.extra_cache))
+    if cells:
+        info["cell_labels"] = {name: str(Path(root).resolve()) for name, root in a.cell_labels}
+        info["cell_counts"] = cell_counts
+        fp["cell_labels_sha"] = _sha(b"".join(name.encode() + (Path(root) / fe.EXTRA_RECORDS).read_bytes()
+                                              for name, root in a.cell_labels))
     if a.exclude_ids:
         info["excluded"] = {"file": str(Path(a.exclude_ids).resolve()), "listed": len(excluded),
                             "removed": left["excluded"]}
@@ -604,9 +693,12 @@ def main(argv=None, records=None):
             acc = state["acc"]
             mode = "tempered" if a.draws_all_tempered else DRAWS[stage] if stage == 1 else a.draws
             pairs = a.pairs if stage > 1 else 0
-            sampler = GroupBatches(cache.rec_rows, train_recs, {k: records[k]["species"] for k in train_recs},
-                                   nb, a.batch_groups, mode, a.seed, stage, pas, start=start, persons=persons,
-                                   pairs=pairs, warm_b=warm_b, carrier=carrier)
+            batches, more = GroupBatches, {}
+            if cells and stage > 1:
+                batches, more = CellBatches, {"cells": cells, "n_pairs": a.cell_pairs}
+            sampler = batches(cache.rec_rows, train_recs, {k: records[k]["species"] for k in train_recs},
+                              nb, a.batch_groups, mode, a.seed, stage, pas, start=start, persons=persons,
+                              pairs=pairs, warm_b=warm_b, carrier=carrier, **more)
             dl = DataLoader(ds, batch_sampler=sampler, num_workers=a.workers, prefetch_factor=4 if a.workers else None,
                             multiprocessing_context="spawn" if a.workers else None)
             t0 = time.perf_counter()
@@ -619,13 +711,17 @@ def main(argv=None, records=None):
                 for g in opt.param_groups:
                     g["lr"] = g["base_lr"] * f
                 spec, env, mask, cont, eo, off = (x.to(dev) for x in (spec, env, mask, cont, eo, off))
-                sp_all, yy = rec_sp[ri].to(dev), rec_y[ri].to(dev)
+                sp_all, y_all = rec_sp[ri].to(dev), rec_y[ri].to(dev)
                 out_all = model(spec, env, mask, cont, eo, rhythm_off=off)
                 G = a.batch_groups
                 out_ = {k: v[:G] for k, v in out_all.items()}
-                sp, yy, mask = sp_all[:G], yy[:G], mask[:G]
+                sp, yy, mask = sp_all[:G], y_all[:G], mask[:G]
                 loss, parts = stage_loss(model, out_, stage, yy, sp, a.task, a.temp_w)
-                if len(ri) > G:
+                if len(ri) > G and cells:      # pair rows: the cell loss and no other term
+                    cl = cell_loss(model, {k: v[G:] for k, v in out_all.items()}, sp_all[G:], y_all[G:])
+                    loss = loss + a.cell_w * a.temp_w * cl
+                    parts = {**parts, "cell_l1": cl, "loss": loss}
+                elif len(ri) > G:
                     tl, tparts = thermal_loss(model, {k: v[G:] for k, v in out_all.items()}, sp_all[G:],
                                               dt[G:].to(dev), CE_W[stage])
                     loss = loss + tl

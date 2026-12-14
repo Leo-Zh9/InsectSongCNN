@@ -49,6 +49,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [R23](#r23-species-tempered-draws-judged-on-the-out-of-fold-set-13-dec) | Species-tempered draws judged on the out-of-fold set |
 | [R24](#r24-no-temperature-run-from-the-data-on-disk-tw23-stays-beside-a-four-seed-read-13-dec) | No temperature run from the data on disk; TW23 stays beside a four-seed read |
 | [R25](#r25-no-distillation-the-release-runs-the-six-networks-13-dec) | No distillation: the release runs the six networks |
+| [R26](#r26-a-difference-loss-inside-station-cells-with-half-the-cells-held-out-to-read-tracking-13-dec) | A difference loss inside station cells, with half the cells held out to read tracking |
 | [D1](#d1-raw-audio-stays-off-disk-standing) | Raw audio stays off disk |
 | [D2](#d2-no-val-or-test-leakage-into-new-training-data-9-dec) | No val or test leakage into new training data |
 | [D3](#d3-naming-network-trains-on-recordings-without-a-temperature-label-9-dec) | Naming network trains on recordings without a temperature label |
@@ -900,6 +901,59 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   tasks. No val read could show a distilled student matching them.
 - **Reopen if:** a release needs one set of weights or a smaller footprint. The lean form then caches the frozen
   member's window features and trains the branch from one script, with no trainer edit.
+
+### R26. A difference loss inside station cells, with half the cells held out to read tracking (13 Dec)
+
+- **Read before:** off Poveda, TW23 shows no tracking inside a recordist-and-species cell while a weather station
+  tracks at 1.09 on the same recordings (R24). R22's lossy station rows moved level, naming loss, prior and file
+  kind together and closed at their stop.
+  - A pair loss on typed cells did not help the first-round network, 3.16 against 3.10 degC (`notes/METHOD.md`):
+    every pair row there already holds an absolute label.
+  - Runs that never drew R22's lossy rows track them no better with R15's station rows than without. On the 140
+    cells those rows form alone the same-recipe pairs read slopes of 0.134 and 0.143 with station rows and 0.139
+    and 0.154 without (`cell_read.py --dry`).
+- **Chosen:** xd_TD2 is xd_TW2's launch line plus one pair in each batch of the last two stages. A pair is two
+  station-labelled recordings of one unit and one species whose labels span 2 degC or more, from a cell with at
+  least one row the base run gives no absolute label: 156 cells, 688 rows, 90 units
+  (`experiments/weather_labels/cell_halves.json`).
+  - The term is the L1 distance between the pair's reading gap, taken with the true species, and its label gap,
+    at 0.25 times the temperature weight. The species level and the label offset cancel in the gap.
+  - A pair row takes no absolute label, no naming loss and no part in the prior, the train list, the pass length
+    or the BatchNorm windows. Every ordinary draw equals xd_TW2's.
+  - A seeded split deals the 71 units with no row in the base run into halves A (66 cells, 276 rows) and B (63
+    cells, 306 rows). xd_TD2 holds A out of every term and trains on 90 cells; xd_TD3 holds B out and trains on 93.
+  - xd_TW2 and xd_TW3 are the networks to beat; no control trains.
+- **Read:** each xd_TD against xd_TW at its seed (`experiments/weather_labels/cell_read.py`).
+  - Tracking on held cells: the slope of the true-species reading on the station label inside the run's held
+    cells, run minus base, 2,000 unit draws. Beside it the held pair loss and the correlation of each network.
+  - Headline: recordist-balanced MAE on fold-1 val through NZ4's posterior, d = TD minus TW, 2,000 paired
+    recordist draws, with and without Poveda. Beside it, with no rule: the error at 28 degC or above and below 16,
+    and the slope inside val's off-Poveda cells by R24's rule.
+- **Stop after seed 2:** xd_TD3 runs only if the held slope d is +0.04 or more, the run's held pair loss is not
+  above the base's, and the headline d is under +0.15.
+- **Adopt after seed 3:** TD23 replaces TW23 only if all hold.
+  - Tracking, pooled over both held halves: slope d of +0.07 or more, a range excluding zero, and the runs' held
+    pair loss not above the bases'. The loss clause stops a pass by wider gaps alone: doubling a network's gaps
+    doubles its slope and raises its pair loss.
+  - R20's rule on the headline: mean d of the two pairs -0.10 or lower with a range excluding zero, both pairs
+    negative, the same sign without Poveda.
+  - R22's codec statistic for TD minus TW at the same seed, inside 0.966 at each seed and 0.694 for the absolute
+    mean. The comparator is TW, since the flag is the only change; against the control TW23 itself falls outside.
+  - TD23 reads 2.801 or lower.
+  - Tracking without the headline adopts nothing. Its record then reads: tracking carries to unseen units on lossy
+    phone files against station labels, with no gain on val.
+- **Given up:** half of the new cells in each run, the price of a read on unseen units. Typed cells and the 50
+  cells of R15 rows alone, where every row already holds an absolute label. A weight of 1.0, about 12 times an
+  ordinary row's share of the gradient (inferred), untried. An even dose: cells draw uniformly, so a row of a
+  two-row cell enters about 270 times against about 24 for an ordinary row (inferred). Scoring recomputes BatchNorm statistics on lossless
+  windows while lossy pair rows shape training. Six GPU-hours for an expected headline d of 0.00 to -0.05
+  (inferred): the headline cannot tell that from zero, so adoption comes under one time in ten (inferred).
+- **Why:** this is the one use of the lossy station rows that R22 left untested, and the only untried change aimed
+  at tracking. The held halves make the mechanism readable: same-recipe networks differ on a held half by -0.030
+  (range -0.088 to +0.057) and -0.025 (range -0.055 to +0.040) (`cell_read.py --dry`), where a difference inside
+  val's 19 off-Poveda cells carries a range of about 0.14 either side (R24).
+- **Reopen if:** typed or thermometer labels from recordists outside the 26 exist, or a development set can judge
+  tracking inside a species.
 
 ## Data
 
