@@ -32,7 +32,7 @@ source folder also holds `listing.csv` (the manifest before any download), `stat
   outside the class list, 82 on a class species without one. Ids: `data/.cache/bioacoustica/deferred.json`.
   - The class list stays at 203 (notes/DECISIONS.md D7), so the 178 cannot train either network, and the 82 would
     add naming recordings only, from the same few tape recordists.
-  - D41 bars fetching them: files.audioblast.org disallows Claude agents and sets `ai-train=no`.
+  - D41 bars fetching them: files.audioblast.org disallows AI crawler user agents and sets `ai-train=no`.
 - **List and skip 4 BioAcoustica files over 1 GB** (`skipped_over_1gb`): `BA47355` to `BA47358`, 2.15 GB
   each, 11,179 s at 96 kHz, Leptophyes punctatissima, each with a thermometer reading.
 
@@ -210,7 +210,8 @@ This round adds 621 training recordings in three caches of their own (`data/fetc
 
 D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of these:
 
-- its robots.txt lets ClaudeBot, Claude-Web, anthropic-ai and `*` fetch the path;
+- its robots.txt lets every token of `AGENTS` in `data/source_policy.py` (three AI crawler user agents and `*`)
+  fetch the path;
 - it states no AI or text-and-data-mining reservation;
 - its terms allow automated download;
 - it needs no account or bot check;
@@ -228,7 +229,7 @@ D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of th
 | datadryad.org | allowed, one request every 5 s | Crawl-delay 5; CC0 data |
 | commons.wikimedia.org | blocked | the Wikimedia User-Agent policy (contact address) covers every Wikimedia host; robots.txt also disallows /w/ and the API for every agent |
 | upload.wikimedia.org | blocked | its User-Agent policy asks for a contact address the project does not send; it answers a generic agent with 429 |
-| files.audioblast.org (BioAcoustica files) | blocked | robots.txt disallows Claude agents and sets `ai-train=no` |
+| files.audioblast.org (BioAcoustica files) | blocked | robots.txt disallows AI crawler user agents and sets `ai-train=no` |
 | zenodo.org | blocked | answers 403 "unusual traffic" |
 | archive.org | blocked | terms page not readable |
 | suche.tierstimmenarchiv.de | blocked | no answer |
@@ -301,7 +302,7 @@ the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 degC
 | Host | Verdict | Why |
 |---|---|---|
 | data.meteostat.net | allowed (station temperatures only) | no robots rules or content signal; terms bar only automated account creation; data CC BY 4.0 |
-| api.osf.io, files.osf.io, data.nhm.ac.uk, www.sciencebase.gov, biocache-ws.ala.org.au | blocked | robots.txt disallows Claude agents |
+| api.osf.io, files.osf.io, data.nhm.ac.uk, www.sciencebase.gov, biocache-ws.ala.org.au | blocked | robots.txt disallows AI crawler user agents |
 | api.datacite.org | blocked | its docs ask scripted clients for a contact user agent |
 | orthsoc.org, sina.orthsoc.org, buzz.ifas.ufl.edu (SINA) | blocked | TLS failure and 406 to a generic agent; terms not read |
 | figshare.com, dataverse.harvard.edu, data.mendeley.com, idigbio, songsofinsects.com and others | blocked | terms not read, or all rights reserved |

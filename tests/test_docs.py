@@ -20,6 +20,9 @@ def rules(line, prev=""):
     ("a robust result", "stock"), ("in order to fit", "hedge"), ("fast — slow", "em dash"),
     ("**" + "x" * 61 + "**", "bold"), ("**a** **b** **c**", "bold"),
     ("No test label was read.", "passive"), ("S1 is not run.", "passive"), ("has been fixed", "passive"),
+    ("robots.txt disallows Claude agents", "assistant"), ("robots.txt disallows Claude agents", "process"),
+    ("User-agent: ClaudeBot, Claude-Web and anthropic-ai", "assistant"), ("the token `anthropic-ai`", "assistant"),
+    ("see https://example.org/claude", "assistant"),
 ])
 def test_rule_hits(line, rule):
     assert rule in rules(line)
@@ -27,9 +30,8 @@ def test_rule_hits(line, rule):
 
 @pytest.mark.parametrize("line, prev", [
     ("Trained xd_N1 at seed 0. Scored 73.2% top-1.", ""),
-    ("robots.txt disallows Claude agents", ""), ("a generic agent gets a 429", ""),
-    ("User-agent: ClaudeBot, Claude-Web and anthropic-ai", ""), ("blocks every agent", ""),
-    ("agents from the site", "its robots.txt disallows Claude"),
+    ("robots.txt disallows AI crawler user agents", ""), ("a generic agent gets a 429", ""),
+    ("blocks every agent", ""), ("agents from the site", "its robots.txt disallows AI crawler user"),
     ("hosted at idigbio.gbif.us", ""), ("3 robust SDs from its median", ""),
     ("`we` in code and https://example.org/our/page", ""), ("US 8885 recordings", ""),
     ("xd_N1 scores 73.2% top-1.", ""), ("Train xd_NZ0 at seed 0.", ""), ("the test set is locked", ""),

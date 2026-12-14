@@ -100,6 +100,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 | [P2](#p2-online-account-to-person-outputs-stay-out-of-the-repository-9-dec) | Online-account-to-person outputs stay out of the repository |
 | [P3](#p3-invented-names-in-tests-comments-and-examples-10-dec) | Invented names in tests, comments and examples |
 | [P4](#p4-writing-style-checked-in-the-test-suite-10-dec) | Writing style, checked in the test suite |
+| [P5](#p5-one-wording-across-the-texts-14-dec) | One wording across the texts |
 
 ## Evaluation
 
@@ -255,7 +256,8 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 - **Chosen:** the blend is a reference line on its 43-recordist subset, beside the audio bars and not one of them.
   Station temperature is not an input to the network: the project asks what the song says, and a lookup answers from
   place and hour. It is not a ceiling either, since the song may carry the insect's own microclimate.
-- **Given up:** Open-Meteo (its API hosts disallow every agent) and NASA POWER (disallows /api/ and anthropic-ai) (D41).
+- **Given up:** Open-Meteo (its API hosts disallow every agent) and NASA POWER (disallows /api/ and one AI crawler
+  user agent) (D41).
 - **Reopen if:** a network beats the blend on the same subset.
 - **Settled, 13 Dec:** the release takes no place, date or hour, as an optional input or otherwise. The goal is a
   network that reads species and temperature from the song, and a lookup departs from it.
@@ -1554,9 +1556,9 @@ Superseded in part by R20: TW23 is the temperature network. The museum labels st
 - **Chosen:** `data/source_policy.check_host` runs before any request to a host beyond its robots.txt and terms pages,
   and appends its verdict to `data/.cache/policy/verdicts.jsonl`. The gate blocks a host when:
   - it is under a domain D41 shuts;
-  - its robots.txt disallows the path for ClaudeBot, Claude-Web, anthropic-ai or `*` (RFC 9309: a User-agent line
-    matches on its product token; up to 5 redirects; a robots.txt that answers 4xx has no rules, a 5xx or no answer
-    blocks);
+  - its robots.txt disallows the path for any token of `AGENTS` in `data/source_policy.py`, three AI crawler user
+    agents and `*` (RFC 9309: a User-agent line matches on its product token; up to 5 redirects; a robots.txt that
+    answers 4xx has no rules, a 5xx or no answer blocks);
   - robots.txt, a header, a page meta tag or `/.well-known/tdmrep.json` reserves AI training or text and data mining
     (Content-Signal `ai-train=no`, X-Robots-Tag `noai`, `tdm-reservation` 1);
   - it answers a generic agent with a bot check or filter (a Cloudflare or AWS WAF challenge, a Mod_Security refusal,
@@ -1568,8 +1570,8 @@ Superseded in part by R20: TW23 is the temperature network. The museum labels st
 - **Blocked** (per-host verdicts in experiments/sourcing/DOWNLOADS.md, third to fifth rounds):
   - Wikimedia Commons, whose User-Agent policy asks for a contact address; the 2 files fetched before its 429s are
     gone.
-  - files.audioblast.org (disallows the Claude agents, sets `ai-train=no`), so no further BioAcoustica files, the 260
-    deferred ones included.
+  - files.audioblast.org (disallows AI crawler user agents, sets `ai-train=no`), so no further BioAcoustica files,
+    the 260 deferred ones included.
   - By robots.txt: OSF, the NHM data portal, ScienceBase, the ALA biocache, Mendeley Data and six Dataverse
     installations. By terms: Figshare, DataCite, songsofinsects.com, Mendeley Data. By a bot check or filter: Zenodo,
     Harvard Dataverse, figshare.com and SINA (406), although SINA's CC BY-SA 4.0 licence and per-recording air
@@ -1717,8 +1719,9 @@ Docs speak in one voice: subjectless, active, present tense.
   - Nothing about the organisation or checking of the work. No em dashes, no step numbers, no stock or hedging filler;
     `robust` only in its statistical sense.
   - Bold marks a template label or one key number, never a sentence. A first line does not restate its header.
-  - Robots.txt facts stay as written: the tokens `ClaudeBot`, `Claude-Web` and `anthropic-ai`, and `agent` after
-    `generic`, `every`, `Claude` or `user`.
+  - No name of an AI assistant, its maker or its crawler tokens, in prose or in a code span. A robots.txt fact reads
+    "AI crawler user agents"; the tokens stand in `data/source_policy.py` and its tests. `agent` passes after
+    `generic`, `every` or `user`.
   - `tools/check_docs.py` checks the mechanical part, including that every backticked repository path and markdown
     link exists; `tests/test_docs.py` runs it.
 - **Given up:** a few phrasings that read naturally but match a rule (a dataset name containing a pronoun goes in
@@ -1726,3 +1729,27 @@ Docs speak in one voice: subjectless, active, present tense.
 - **Why:** readers new to the project get direct statements of what to do and what it shows; a check keeps later
   edits to the same standard.
 - **Reopen if:** a rule's false positives cost more edits than its true hits.
+
+### P5. One wording across the texts (14 Dec)
+
+Each idea has one term, and each file keeps one register.
+
+- **Chosen:**
+  - Reader pages (README.md and the model card) say "validation", "the iNaturalist observers" and "mean error", and
+    name a run by a phrase with its id: "the expanded-data network (xd_N1)", "the combined network (v3_s0)". Each
+    gives the record term once, at first use: "(val in the records and file names)", "(dev in the records)", "mean
+    absolute error (MAE)".
+  - Record files (notes/, experiments/, data/README.md) say "val", "dev" or "the dev set", "MAE" and bare run ids.
+  - In every file: "recordist" ("observer" only for iNaturalist people, "recorder" only for the device); "top-1"
+    ("accuracy" only for another paper's metric); "species-balanced" and "recordist-balanced", with the gloss "each
+    weighted equally" once on a reader page; "network" for one trained net, "model" for NZ4, TW23 and the card; "the
+    study" for the work and "the report" for the README.
+  - Form: "N °C" in prose and `degC` in code and keys; "%" for a level and "points" for a difference; one minus sign
+    per file; British spelling; sentence-case headings. On a reader page a range reads `[a, b]` in a table and "(range
+    a to b)" in prose; a record file keeps the form it has.
+  - No verb stands in for the passive P4 bans ("gets", "sits", "stays", "holds" in that use): the sentence takes
+    its real actor as subject. A subject does only what it can do: Dolbear describes a pattern, a law does not.
+- **Given up:** rewording the dated records (this file, notes/PROGRESS.md, the two PLAN.md). They change for an error
+  or for a term this entry retires, and for nothing else.
+- **Why:** two names for one set or one score make a reader stop to check whether two things differ.
+- **Reopen if:** a new reader page needs a term neither register covers.

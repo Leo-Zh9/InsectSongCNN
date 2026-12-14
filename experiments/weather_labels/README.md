@@ -22,7 +22,7 @@ Meteostat hourly station dumps, `https://data.meteostat.net/hourly/{year}/{stati
 Wetterdienst, METAR and SYNOP). Requests carry a station id and a year only, one at a time, at least 1.1 s apart, with
 the user agent "Mozilla/5.0". Not used: Open-Meteo, whose API hosts (`archive-api.`, `api.`,
 `historical-forecast-api.open-meteo.com`) answer `User-agent: * / Disallow: /`, and NASA POWER, which disallows
-`/api/` and names anthropic-ai.
+`/api/` and names one AI crawler user agent.
 
 Values are 2 m air temperature at the station, not a reanalysis grid. A dump mixes sources per hour; only station
 observations count (`isd_lite`, `dwd_hourly`, `dwd_poi`, `metar`, `ghcnh`, `eccc_hourly`, `gsa_hourly`,

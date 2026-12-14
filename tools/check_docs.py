@@ -3,11 +3,11 @@
     python3 tools/check_docs.py        # prints path:line: rule: match, exits 1 on any hit
 
 Word rules read prose only: fenced and indented code, inline code, URLs and dotted tokens (hostnames, file names)
-are removed first. The tokens ClaudeBot, Claude-Web and anthropic-ai, and "agent" after generic, every, Claude or
-user, are robots.txt facts and pass. A passive (a form of "be" with a participle) hits unless the participle is an
-adjective of PASSIVE_OK. Paths: markdown link targets and backticked tokens under a top-level folder must be tracked,
-unless git ignores them; a link's #anchor must name a heading of its file, by GitHub's slug rule. Not checked: a
-first line restating its header, person names.
+are removed first. The name of an AI assistant, its maker or its crawler tokens hits anywhere on a line, a code
+span included; "agent" after generic, every or user is a robots.txt fact and passes. A passive (a form of "be"
+with a participle) hits unless the participle is an adjective of PASSIVE_OK. Paths: markdown link targets and
+backticked tokens under a top-level folder must be tracked, unless git ignores them; a link's #anchor must name a
+heading of its file, by GitHub's slug rule. Not checked: a first line restating its header, person names.
 """
 import os
 import re
@@ -24,7 +24,7 @@ WORDS = [
     ("person", re.compile(r"\b(I|we|We|our|Our|us|Us|me|my|My|himself|herself|owner's)\b|\b[Tt]he owner\b")),
     ("process", re.compile(r"\b(subagents?|reviewers?|orchestrat\w*|sign-off|signed off|approved|authori[sz]ed|"
                            r"ruled (?:that|on)|rulings?|handoff|(?:this|next|last|previous|earlier) session|"
-                           r"ChatGPT|GPT(?:-\d)?)\b|\bClaude\b(?!\s+agents?\b)")),
+                           r"ChatGPT|GPT(?:-\d)?)\b")),
     ("stock", re.compile(r"(?i)\b(delve\w*|crucial\w*|leverag\w*|seamless\w*|comprehensive\w*|notably|"
                          r"worth noting|robust(?!\s+(?:SDs?|standard|regression|estimat|statistic|z)))\b")),
     ("hedge", re.compile(r"(?i)\b(it should be noted|it is important to|needless to say|in order to)\b")),
@@ -34,9 +34,9 @@ PASSIVE = re.compile(r"(?i)\b(is|are|was|were|be|been|being)\s+(?:(?:not|never|a
                      r"run|seen|set|shown|split|taken|told|written|found|cut|lost|known|frozen|begun)\b")
 PASSIVE_OK = {"unchanged", "untested", "unused", "unknown", "unlabelled", "locked", "balanced"}
 AGENT = re.compile(r"\bagents?\b")
-AGENT_OK = re.compile(r"(?:\bgeneric|\bevery|\bClaude|\b[Uu]ser)[\s-]+$")
-STRIP = [re.compile(p) for p in (r"`[^`]*`", r"https?://\S+", r"\bClaudeBot\b|\bClaude-Web\b|\banthropic-ai\b",
-                                 r"\b[\w-]+(?:\.[\w-]+)+\b")]
+AGENT_OK = re.compile(r"(?:\bgeneric|\bevery|\b[Uu]ser)[\s-]+$")
+ASSISTANT = re.compile(r"(?i)claude|anthropic")     # read on the whole line, code spans and URLs included
+STRIP = [re.compile(p) for p in (r"`[^`]*`", r"https?://\S+", r"\b[\w-]+(?:\.[\w-]+)+\b")]
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
 LINK = re.compile(r"\]\(([^)#\s]+)[^)]*\)")
 ANCHOR = re.compile(r"\]\(([^)#\s]*)#([^)\s]+)\)")
@@ -69,9 +69,10 @@ def strip(line):
 
 
 def word_hits(line, prev=""):
-    """Rule hits on one prose line; prev is the line before, so a wrapped "Claude agents" still passes."""
+    """Rule hits on one prose line; prev is the line before, so a wrapped "user agents" still passes."""
     bare = strip(line)
     out = [(rule, m.group(0)) for rule, p in WORDS for m in p.finditer(bare)]
+    out += [("assistant", m.group(0)) for m in ASSISTANT.finditer(line)]
     out += [("passive", m.group(0)) for m in PASSIVE.finditer(bare) if m.group(2).lower() not in PASSIVE_OK]
     out += [("process", m.group(0)) for m in AGENT.finditer(bare)
             if not AGENT_OK.search(strip(prev).rstrip() + " " + bare[:m.start()])]

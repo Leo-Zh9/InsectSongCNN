@@ -9,9 +9,10 @@ data/fetch_more.py calls it before any request to a host beyond robots.txt and t
 A host is blocked when any of these holds:
 - it is, or is under, a domain in SHUT (inaturalist.org with its open-data bucket, xeno-canto.org,
   observation.org);
-- its robots.txt disallows one of the paths for ClaudeBot, Claude-Web, anthropic-ai or `*` (RFC 9309: the group
-  of the agent, else `*`, an agent line matched on its product token so `ClaudeBot/1.0` names ClaudeBot; longest
-  match wins, a tie goes to Allow; up to 5 redirects of robots.txt are followed, and one still unresolved blocks;
+- its robots.txt disallows one of the paths for any token of AGENTS, three AI crawler user agents and `*` (RFC
+  9309: the group of the agent, else `*`, an agent line matched on its product token so `ExampleBot/1.0` names
+  ExampleBot; longest match wins, a tie goes to Allow; up to 5 redirects of robots.txt are followed, and one still
+  unresolved blocks;
   a robots.txt that answers 4xx allows all, a 5xx or no answer blocks);
 - robots.txt, a response header or a TDM reservation file reserves AI training or text and data mining: a
   Content-Signal with ai-train=no, X-Robots-Tag noai or noimageai, a tdm-reservation header or
@@ -38,8 +39,8 @@ AGENTS = ("ClaudeBot", "Claude-Web", "anthropic-ai", "*")
 SHUT = {        # nothing further from these, by any host or route
     "inaturalist.org": "D41: inaturalist.org reserves AI training (Content-Signal ai-train=no)",
     "inaturalist-open-data.s3.amazonaws.com": "D41: the iNaturalist open-data bucket",
-    "xeno-canto.org": "D41: xeno-canto.org's robots.txt disallows Claude agents",
-    "observation.org": "D41: observation.org disallows Claude agents and serves a bot check",
+    "xeno-canto.org": "D41: xeno-canto.org's robots.txt disallows AI crawler user agents",
+    "observation.org": "D41: observation.org disallows AI crawler user agents and serves a bot check",
 }
 LICENCES = ("cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa", "public-domain")
 MIN_INTERVAL_S = 1.0
@@ -95,8 +96,8 @@ def licence_ok(code):
 # ----------------------------------------------------------------------------- robots.txt
 
 def agent_token(value):
-    """The product token of a User-agent line in lower case: 'ClaudeBot/1.0' and 'ClaudeBot (+https://x)' give
-    'claudebot' (RFC 9309 matches the product token, without its version)."""
+    """The product token of a User-agent line in lower case: 'ExampleBot/1.0' and 'ExampleBot (+https://x)' give
+    'examplebot' (RFC 9309 matches the product token, without its version)."""
     return re.split(r"[/\s(]", value.strip(), maxsplit=1)[0].lower() or value.strip().lower()
 
 
