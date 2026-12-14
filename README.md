@@ -115,17 +115,17 @@ its data providers (NOAA ISD and GHCN-Hourly, Deutscher Wetterdienst, METAR and 
 Both networks are a ResNet-18 that reads spectrograms, with a rhythm branch that measures pulse and chirp timing; the
 naming network averages four of them and the temperature network two.
 
-1. **Recordings and splits.** `data/fetch_records.py` and `data/create_splits.py` list the recordings and split them
-   so each recordist, and every copy of a recording, falls on one side only.
-2. **Spectrograms.** `data/prepare_data.py` turns the first 60 s of each recording into 5 s spectrograms and
-   loudness traces (below).
-3. **The network.** `model/flagship.py`: a ResNet-18 pretrained on images reads the spectrograms; a rhythm branch
-   measures pulse and chirp timing at 1 ms steps, since timing is what changes with temperature (turning it off
-   costs a third of naming accuracy); band traces up to 192 kHz keep ultrasound, because many katydids sing above
-   22 kHz; a small transformer combines up to four windows; temperature comes through the predicted species,
-   because each species has its own chirp-rate rule. A frozen AudioSet model (PANNs Cnn14) gives no head start over
-   ImageNet weights, largely because its input stops at 14 kHz.
-4. **Scoring.** `model/score_flagship.py` scores it next to the baselines in `model/baselines.py`.
+- **Recordings and splits.** `data/fetch_records.py` and `data/create_splits.py` list the recordings and split them
+  so each recordist, and every copy of a recording, falls on one side only.
+- **Spectrograms.** `data/prepare_data.py` turns the first 60 s of each recording into 5 s spectrograms and
+  loudness traces (below).
+- **The network.** `model/flagship.py`: a ResNet-18 pretrained on images reads the spectrograms; a rhythm branch
+  measures pulse and chirp timing at 1 ms steps, since timing is what changes with temperature (turning it off
+  costs a third of naming accuracy); band traces up to 192 kHz keep ultrasound, because many katydids sing above
+  22 kHz; a small transformer combines up to four windows; temperature comes through the predicted species,
+  because each species has its own chirp-rate rule. A frozen AudioSet model (PANNs Cnn14) gives no head start over
+  ImageNet weights, largely because its input stops at 14 kHz.
+- **Scoring.** `model/score_flagship.py` scores it next to the baselines in `model/baselines.py`.
 
 <details>
 <summary>How recordings become spectrograms</summary>
@@ -565,9 +565,9 @@ low-confidence flag and warnings, through NZ4 and TW23, and matches the reads on
 
 ### Reproduce
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the repository root. Preparation keeps about 95
-GB of spectrograms. The fetch commands show where the caches come from; the project's own source rule now shuts those
-hosts (D41).
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or later. Run from the repository root. Preparation keeps
+about 95 GB of spectrograms. The fetch commands show where the caches come from; the project's own source rule now
+shuts those hosts (D41).
 
     python3 data/fetch_records.py            # list recordings and labels
     python3 data/create_splits.py            # fixed splits
@@ -621,8 +621,13 @@ Published work in the comparison:
 
 | Folder | What's in it |
 |---|---|
+| `chirp_thermometer/` | The inference package for the six networks, with its model card |
 | `data/` | Download, split and preprocessing scripts; recording lists, splits and checksums; provenance in [`data/README.md`](data/README.md) |
 | `model/` | Networks, trainers, caches and scorers that the pipeline or several experiments share. `cnn.py`, `train.py` and `evaluate.py` are earlier versions |
 | `experiments/` | One folder per experiment: question, answer, the scripts that answer it, logs and raw scores; index in [`experiments/README.md`](experiments/README.md) |
 | `notes/` | Method (`METHOD.md`), decision log, research questions and the dated progress log |
 | `tests/` | Tests that run on synthetic data |
+| `tools/` | The doc check, the release export and its parity check, the progress chart |
+
+An id in brackets points into `notes/DECISIONS.md`; its letter names the section: E evaluation, N networks, R
+training recipe, D data, P documentation.
