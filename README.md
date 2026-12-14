@@ -1,10 +1,15 @@
 # Insect Song CNN
 
-Two CNNs listen to recordings of crickets, katydids and grasshoppers: one names the singing species, the other
-predicts the air temperature around it. Many of these insects chirp faster when it is warm, a pattern Dolbear's law
-first set down in 1897. Both networks are a ResNet-18 that reads spectrograms, with a rhythm branch that measures
-pulse and chirp timing; the naming network averages four of them and the temperature network two. Every score is on
-recordists the network never heard in training, a harder test than holding out random files.
+## Abstract
+
+This study asks how well a network can name a singing cricket, katydid or grasshopper, and estimate the air
+temperature around it, from the song alone, when the recordist is new. Six networks do the work: four name the
+species (NZ4), trained on 17,576 public recordings of 203 species classes, and two read temperature through the
+species probabilities (TW23). On 794 validation recordings from 59 recordists outside training, naming reaches 78.8%
+top-1 and 72.6% with each species weighted equally, and the temperature error is 2.80 °C with each recordist weighted
+equally. NZ4 and TW23 meet neither target: 90% top-1 with every well-sampled species at 85%, and an error well under
+3 °C in every temperature band. Naming gains come from a network of its own (+10.6 points), more data, noise mixing
+and averaging. Temperature mostly follows the species, not one insect as it warms or cools.
 
 ## Results at a glance
 
@@ -20,14 +25,30 @@ iNaturalist observers are a second development set of 422 recordings from 203 ob
 intervals from a bootstrap over recordists. The test sets are still locked, so every number is development evidence
 on one split. A dated log of results: [`notes/PROGRESS.md`](notes/PROGRESS.md).
 
+Four seeds of the temperature recipe exist: with each recordist weighted equally their pairs average 2.86 °C and all
+four together read 2.77 °C, so TW23's 2.80 °C is the lowest of six pairs (R24).
+
 ![Progress by method for species naming and temperature](notes/progress.svg)
 
 Each point is a method, in the order tried. The line is the network of record, and a cross is a method that did
 not join it (`tools/progress_chart.py`).
 
+## The question and why it is hard
+
+Two models listen to recordings of crickets, katydids and grasshoppers: one names the singing species, the other
+predicts the air temperature around it. Many of these insects chirp faster when it is warm, a pattern Dolbear's law
+first set down in 1897. Three difficulties shape the study. Every score is on recordists the network never heard in
+training, a harder test than holding out random files. The temperature labels come from few people, who type them by
+hand. And each species sings in its own season and climate, so a species' usual temperature already predicts most of
+what a song gives.
+
 ## Data
 
 All audio is public. Testing uses only recordists who are not in training.
+
+Fold-1 validation holds 794 recordings from 59 recordists, 443 of them Poveda's, so every difference gets a second
+read without Poveda. The test sets stay locked: while `data/TEST_LOCK` exists, no code computes a test prediction or
+metric.
 
 | Source | What it adds | Recordings used | Used for |
 |---|---|---|---|
@@ -91,6 +112,9 @@ its data providers (NOAA ISD and GHCN-Hourly, Deutscher Wetterdienst, METAR and 
 
 ## Method
 
+Both networks are a ResNet-18 that reads spectrograms, with a rhythm branch that measures pulse and chirp timing; the
+naming network averages four of them and the temperature network two.
+
 1. **Recordings and splits.** `data/fetch_records.py` and `data/create_splits.py` list the recordings and split them
    so each recordist, and every copy of a recording, falls on one side only.
 2. **Spectrograms.** `data/prepare_data.py` turns the first 60 s of each recording into 5 s spectrograms and
@@ -124,13 +148,33 @@ each recording twice in one pass:
 
 ## Evaluation protocol
 
-All numbers are on fold-1 validation unless a row names the iNaturalist observers. Design decisions and their
-trade-offs: `notes/DECISIONS.md`. Every research question with its status: `notes/RESEARCH_QUESTIONS.md`.
-Experiment index: [`experiments/README.md`](experiments/README.md).
+- **Sets.** All numbers are on fold-1 validation unless a row names the iNaturalist observers.
+- **Measures (E2).** Species-balanced top-1 for naming and recordist-balanced mean error for temperature, since the
+  networks are for any species and any recordist. Pooled measures stand beside them.
+- **Ranges.** A range comes from 2,000 bootstrap draws over recordists, paired when two networks meet on the same
+  recordings.
+- **What counts as a difference (E3).** A range that excludes zero, the same sign without Poveda, and the same sign
+  in a second seed or population. Most results are therefore description.
+- **Rules first.** Fix each rule in `notes/DECISIONS.md` before reading its result.
+- **Targets (E6).** Naming top-1 above 90% with every species of 20 or more validation recordings at 85% or above;
+  temperature error well under 3 °C in every band of true temperature.
+- **Test sets.** Locked (Data). No number in this report comes from them.
 
-Fix each rule in `notes/DECISIONS.md` before reading its result.
+Design decisions and their trade-offs: `notes/DECISIONS.md`. Every research question with its status:
+`notes/RESEARCH_QUESTIONS.md`. Experiment index: [`experiments/README.md`](experiments/README.md).
 
 ## Results
+
+### Against the targets
+
+NZ4 and TW23 meet neither target (`experiments/spread/spread.json`).
+
+- **Naming top-1 above 90%:** 78.8%.
+- **Each species with 20 or more recordings at 85%:** 11 of 16, the worst at 0 of 28. Those 16 are the species
+  validation can judge, of 91 in validation and 203 classes; 22 of the 43 with 5 or more recordings reach 85%.
+- **Temperature well under 3 °C in every band:** under 3 °C in 2 of 7 bands (20 to 28 °C, 423 of 794 recordings);
+  3.6 °C at 16 to 20, 4.4 °C at 28 to 32, and 5.8 to 8.3 °C beyond. Per recordist the error runs from 1.7 to 5.8 °C
+  over the 13 with 5 or more recordings.
 
 ### Naming: where each gain comes from
 
@@ -202,7 +246,7 @@ recording. Details: `notes/METHOD.md`, `experiments/weather_labels/README.md`.
 
 <details><summary>Against a weather station</summary>
 
-Against a weather station. For validation recordings with a date, a clock time and a place, the nearest station
+For validation recordings with a date, a clock time and a place, the nearest station
 within 100 km gives the air temperature at that hour (`experiments/weather_labels/README.md`):
 
 | 218 recordings from 43 recordists | Error, each recordist weighted equally | Within-species slope |
@@ -263,8 +307,8 @@ than NZ4's.
 | TW23 | 2.6 °C | 6.9 °C | 14.7 °C | 56% | 78% |
 | Combined network (v3_s0) | 2.7 °C | 6.9 °C | 17.0 °C | 54% | 77% |
 
-- Between 20 and 28 °C TW23's mean error is about 2.1 °C. Below 16 °C predictions run 5.7 to 8.0 °C warm, and at
-  32 °C or above 8.3 °C cold: the network pulls toward the middle.
+- Between 20 and 28 °C TW23's mean error is about 2.1 °C. Below 16 °C it is 5.8 to 8.0 °C, almost
+  all of it from predictions too warm, and at 32 °C or above 8.3 °C, too cold: the network pulls toward the middle.
 - Per recordist with 5 or more recordings (13 recordists) the error runs from 1.7 to 5.8 °C, against 1.9 to 4.5 °C
   for v3_s0: the median recordist improves from 3.3 to 3.0 °C and the worst one gets worse.
 - Val labels run from 9 to 40 °C. Always guessing the train mean gives 4.13 °C pooled, against the network's 3.27 °C.
@@ -308,7 +352,32 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 ## Challenges
 
-**One network for both tasks.**
+Each entry gives a difficulty, the measurement that shows it, what the study tries and the outcome. "Not overcome"
+means not overcome by the methods tried (E4). Where an entry has records, they follow it unchanged.
+
+**One person on both sides of a split, and copied recordings.** A recordist on both sides lets a network score on a
+microphone and a site, and one recording can sit on two sites. New data passes a screen of names, dates, places and
+audio fingerprints: it removes 2,430 iNaturalist, 141 BioAcoustica and 12 xeno-canto files under the held-out rules,
+and 513, 67 and 11 as copies or species conflicts (`experiments/expand_data/README.md`). A later audit finds 44
+fingerprint hits across a split, all under the copy level, and no id match (D44). Outcome: partly overcome.
+
+**Lossy encoders reveal the recorder.** An MP3 or AAC encoder cuts the top band at an edge that depends on the
+device, so a network can read the recorder and not the song. Three quarters of iNaturalist's files are lossy, so
+naming accepts them with a measurement: a 16 kHz edge imposed on 141 lossless files moves naming by at most 1 to 2
+points (D6). Temperature trains on lossless files only, and its station-label runs still shift by file kind: 0.72 °C
+against their controls over two seeds, outside the bound (R22). Outcome: partly overcome, for naming only.
+
+**Song above the audible band.** Many katydids and some grasshoppers sing above 22 kHz: 27 of the 200 pilot
+recordings, 16.6% after family weighting (`data/pilot/report.json`, `ultrasound`), 24 of them with song below it too
+(`data/pilot/native.json`, `song_below_22k`). The input keeps band traces up to 192 kHz, and the audio-pretrained
+Cnn14, which stops at 14 kHz, stays out (N3). No read shows a gain: switching the traces off changes nothing on
+validation (`notes/METHOD.md`). Outcome: not shown.
+
+**One network for both tasks.** The combined network (v3_s0) trains naming and temperature together, and the
+temperature loss pulls hard on the shared layers (N1). With that loss off and all else equal, naming gains 10.6
+points, on one seed (`experiments/split_networks/`). Sharing helps temperature and hurts naming, so naming gets a
+network of its own. The cost: one recording passes through six networks (R25). Outcome: overcome for naming, on one
+seed.
 
 <details><summary>From the record</summary>
 
@@ -318,7 +387,22 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 </details>
 
-**Thin species.**
+**Recordings from phones.** Before the data expansion a naming network scores 54.1% on the held-out iNaturalist
+observers, who record on phones. iNaturalist, BioAcoustica and further xeno-canto recordings join training under the
+screen of the first entry, and the same observers read 86.1%, then 89.3% for NZ4, the four-network average with noise
+mixing. On validation the expanded data wins all three seed pairs and meets its bar (E5, D40). Outcome: overcome for
+naming on the observers.
+
+**Faint songs.** Errors gather where the song is faint: on the observers the faint third of recordings scores 80.1%
+against 87.2% for the loud third (`experiments/naming_checks/evidence.md`, section 8). A loud recording turned down
+by 12 dB still scores like a loud one, so level alone is not the cause. Noise mixing adds real background: it stops
+at its first gate on the observers (0.9 points against 1.0), and a rule written after that result reopens it on
+validation, where it passes (R18, R19). No read by song level follows it. Outcome: partly overcome.
+
+**Thin species.** Accuracy follows the training audio behind a species: under 20 training recordings a species scores
+30% species-balanced, and the out-of-fold pass repeats the curve on 139 species (Best and worst cases). More audio is
+the direct remedy, and other archives hold too little; a change of draws toward rare species cannot reach its own bar
+and does not run. Outcome: not overcome.
 
 <details><summary>From the record</summary>
 
@@ -330,7 +414,17 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 </details>
 
-**Run-to-run noise larger than most effects.**
+**One recordist holds most of validation.** Poveda holds 443 of the 794 validation recordings
+(`experiments/noise_mix/scores_NZ_pairs.json`), and 48 of the 91 validation species have a single validation
+recordist (`experiments/spread/README.md`). The main measures weight species or recordists equally (E2), every
+difference gets a second read without Poveda (E3), and an out-of-fold pass reads a floor on 139 species where
+validation reads one on 11 (R21). Outcome: partly overcome; the validation set stays what it is.
+
+**Run-to-run noise larger than most effects.** One trainer run twice differs from itself
+(`experiments/split_networks/README.md`), and the gap between two seeds of one naming recipe has a range about 10
+points wide (E3). Most candidate changes promise less. So each comparison pairs a run with a control at the same seed
+and fixes its rule before the read. The price is power: two seed pairs find a true gain of 0.2 °C about one time in
+three (R20). Outcome: partly overcome.
 
 <details><summary>From the record</summary>
 
@@ -339,7 +433,11 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 </details>
 
-**Typed labels: few recordists, uneven care.**
+**Typed labels: few recordists, uneven care.** Every typed label is a number a recordist types beside an
+upload, and the five largest recordists hold 96.9% of fold-1 train (`experiments/diversity/README.md`). The remarks
+say where a label comes from: 82.1% carry no caveat, 5.2% describe an insect heated or cooled, 0.7% are no
+measurement (`experiments/temp_labels/README.md`). A weather station reads the same air 2.43 °C away on validation,
+as mean absolute difference: a spread between two readings, not a floor (N4). Outcome: not overcome.
 
 <details><summary>From the record</summary>
 
@@ -348,7 +446,10 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 </details>
 
-**Labels from new recordists.**
+**Labels from new recordists.** New label sources are the remedy for the entry above, and each has a catch. Museum
+thermometer readings make temperature worse. Station labels gain nothing through a run's own species probabilities;
+through NZ4 on fresh seeds they gain 0.28 °C over two seed pairs and 0.19 °C over all four (R20, R24). Four times the
+station rows, lossy phone files included, read 0.14 °C worse at the first seed. Outcome: partly overcome.
 
 <details><summary>From the record</summary>
 
@@ -366,7 +467,11 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 
 </details>
 
-**The species-mean shortcut and the pull toward the middle.**
+**The species-mean shortcut and the pull toward the middle.** Each species sings in its own season and climate, so
+the species alone predicts temperature. Inside a species the reading follows the label with a slope of 0.26, where 1
+is perfect, and the cold and hot ends pay for it (Against the targets); one offset only trades one end for the other
+(R22). Four attempts follow: synthetic warming, stronger regularisation, hand-measured song
+features and a loss on label differences. None lowers the error on real recordings. Outcome: not overcome.
 
 <details><summary>From the record</summary>
 
@@ -382,6 +487,24 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
   reads 0.10 against 0.16 without it, and the val error 3.06 °C against 2.85 (R26).
 
 </details>
+
+**Sources that reserve AI training.** The robots.txt files of the main source sites reserve AI training or disallow
+AI crawlers by name, while most recordings carry a licence that allows reuse (D41). The study keeps the recordings it
+holds and fetches nothing further from those sites; a gate in code checks every new host (D43), and sourcing stops
+(D46). xeno-canto alone still lists 2,426 usable recordings outside training, 123 of them by 45 new recordists
+(`experiments/sourcing/README.md`). Outcome: a limit the study keeps.
+
+## Limitations
+
+- **One split.** Every number is development evidence on fold-1; the test sets stay locked.
+- **Unmeasured classes.** 112 of the 203 classes have no validation recording.
+- **The first 60 s.** The package reads only the first 60 s of a file.
+- **Phone files.** Temperature has no score on them: no recording of the iNaturalist observers carries a thermometer
+  label.
+- **Low confidence.** Under a top probability of 0.5 the name is right about half the time; that covers 23.7% of
+  validation.
+
+`chirp_thermometer/MODEL_CARD.md` holds the full list.
 
 ## Comparison with published work
 
@@ -410,20 +533,41 @@ is a stronger reference where a station matches, but it reads place and hour, no
 
 ## Conclusion and open directions
 
-- **A package for the six networks** (N7, R25): `python -m chirp_thermometer FILE` goes from a recording to species
-  and temperature through NZ4 and TW23, and matches the reads on record. `chirp_thermometer/MODEL_CARD.md` states
-  its scores and limits. A published release remains. No run distils the six: a single network reads under them
-  on both tasks.
-- **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
-  duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
-  the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value
-  the source states or from a weather station, never from the song. A naming retrain waits until new audio reaches
-  20 thin species with 20 recordings each from recordists new to the project, 10 of them from 3 or more recordists.
+The study stands at two models, scored on recordists new to them, that miss both targets. Naming at 78.8% comes
+from a network of its own, more recordings from more people, real noise in training and an average of four runs.
+Temperature at 2.80 °C sits under the species mean and the chirp-rate formula, and mostly reports the species: no
+method tried raises that tracking.
+
+- **Where it stands.** Sourcing stops: every remaining host fails the D41 gate (D46). The tracking loss closes at its
+  stop (R26). NZ4 and TW23 stay. No run distils the six: a single network reads under them on both tasks (R25). A
+  published release remains.
+- **What reopens it.** Typed or thermometer labels from recordists outside the 26, or a development set that can
+  judge tracking inside a species (R24). A naming retrain waits until new audio reaches 20 thin species with 20
+  recordings each from recordists new to the project, 10 of them from 3 or more recordists (E5).
+- **Rules for new audio.** Each candidate passes a duplicate filter that refuses a recording already held in any
+  cache, by source id, by audio fingerprint, or from the same recordist, date and place with overlapping audio.
+  Temperature labels come only from a thermometer value the source states or from a weather station, never from the
+  song.
+- **Open questions.** `notes/RESEARCH_QUESTIONS.md` lists each with its status.
 
 ## The package and reproduction
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the repository root. Preparation keeps about
-95 GB of spectrograms.
+### The package
+
+No weights are public, so the command runs only beside six locally trained runs.
+
+    python -m chirp_thermometer FILE
+
+The package goes from one local audio file to the likeliest species with probabilities, the temperature, a
+low-confidence flag and warnings, through NZ4 and TW23, and matches the reads on record (N7,
+`tools/release_parity.py`). `tools/export_release.py` builds its release folder from the six runs.
+`chirp_thermometer/MODEL_CARD.md` states its scores and limits.
+
+### Reproduce
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12. Run from the repository root. Preparation keeps about 95
+GB of spectrograms. The fetch commands show where the caches come from; the project's own source rule now shuts those
+hosts (D41).
 
     python3 data/fetch_records.py            # list recordings and labels
     python3 data/create_splits.py            # fixed splits
