@@ -952,6 +952,18 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   at tracking. The held halves make the mechanism readable: same-recipe networks differ on a held half by -0.030
   (range -0.088 to +0.057) and -0.025 (range -0.055 to +0.040) (`cell_read.py --dry`), where a difference inside
   val's 19 off-Poveda cells carries a range of about 0.14 either side (R24).
+- **Result** (`experiments/weather_labels/scores_TD_2.json`): CLOSED at the stop after seed 2. All three clauses
+  fail, so xd_TD3 does not run and TW23 stays the temperature network.
+  - Tracking on held cells falls: slope 0.100 against xd_TW2's 0.158, d -0.058 (range -0.120 to +0.010). The held
+    pair loss reads 5.857 against 5.709 and the correlation 0.300 against 0.381 (66 cells, 276 rows, 36 units).
+  - Headline: xd_TD2 reads 3.056 degC against xd_TW2's 2.852, d +0.204 (range -0.126 to +0.513), +0.206 without
+    Poveda. At 28 degC or above 4.68 against 4.83; below 16 degC 6.52 against 6.07.
+  - Inside val's off-Poveda cells the slope reads -0.069 against +0.013, d -0.082 (range -0.153 to +0.033 by cell
+    draws).
+  - The term fits its own pairs: the training pair loss falls from 3.57 to 0.58 over the run (inferred, from the
+    run's history). The fit does not carry to units the run never draws, as the read before the run suggests.
+  - The naming stage draws no pair, and its four passes differ from xd_TW2's by at most 0.007 in loss, so part of
+    any same-seed difference is the device's own run-to-run noise.
 - **Reopen if:** typed or thermometer labels from recordists outside the 26 exist, or a development set can judge
   tracking inside a species.
 

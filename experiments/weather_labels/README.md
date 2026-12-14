@@ -385,6 +385,32 @@ between xd_TW2 and the control. The level moves the mean signed error from -1.34
 4.83 to 4.62, and katydids, which carry TW23's gain, give most of it back. The codec statistic against xd_TC2 reads
 +0.268, inside the 0.966 bound. No dev recording has a station label on disk, so that side read is empty.
 
+## R26 read (`cell_labels.py`, `cell_read.py`, `scores_TD_2.json`)
+
+xd_TD2 is xd_TW2's launch line plus one pair of station-labelled recordings in each batch of the last two stages:
+two recordings of one unit and one species, with a loss on the gap between their readings against the gap between
+their labels, at 0.25 times the temperature weight. `cell_labels.py` deals the 71 units with no row in the base run
+into two halves (`cell_halves.json`); xd_TD2 holds half A out of every term.
+
+| | xd_TD2 | xd_TW2 | d (range) |
+|---|---|---|---|
+| Slope inside the held cells (66 cells, 276 rows, 36 units) | 0.100 | 0.158 | -0.058 (-0.120 to +0.010) |
+| Held pair loss | 5.857 | 5.709 | |
+| Correlation inside the held cells | 0.300 | 0.381 | |
+| Recordist-balanced MAE, fold-1 val through NZ4's posterior | 3.056 | 2.852 | +0.204 (-0.126 to +0.513) |
+| Without Poveda | 3.050 | 2.844 | +0.206 (-0.122 to +0.539) |
+| Pooled MAE at 28 °C or above | 4.678 | 4.830 | |
+| Pooled MAE below 16 °C | 6.519 | 6.071 | |
+| Slope inside val's off-Poveda cells (129 recordings, 19 cells) | -0.069 | +0.013 | -0.082 (-0.153 to +0.033) |
+
+The held slope's range comes from 2,000 unit draws, the headline's from 2,000 paired recordist draws and the val
+cells' from cell draws.
+
+**Reading (R26).** Every clause of the stop fails: the held slope d sits under +0.04, the held pair loss rises and
+the headline d passes +0.15. xd_TD3 does not run and TW23 stays. The pair term fits the cells it draws and
+tracking on unseen units does not rise. The naming stage, which draws no pair, differs from xd_TW2's by at most
+0.007 in loss, so the device's own noise sits inside each d.
+
 ## Files
 
 Each script runs with `python -I` from the repository root (under `uv run --offline` when it imports numpy or the
@@ -403,6 +429,8 @@ model):
 | `fresh_seeds.py` | R20's read: station arms against same-seed controls through NZ4's posterior; saves TW23's readings |
 | `codec_guard.py` | R22's codec guard: two networks' gap on lossy against lossless dev recordings, and the bounds in `codec_guard.json` |
 | `r22_read.py` | R22's read: xd_TL against xd_TW and xd_TC through NZ4's posterior, the stop after seed 2 and the adopt rule after seed 3 |
+| `cell_labels.py` | R26's cells: station rows of one unit and one species, and the seeded split of the free units into two held halves (`cell_halves.json`) |
+| `cell_read.py` | R26's read: xd_TD against xd_TW at the same seed on the held cells and on fold-1 val, with the stop after seed 2 and the adopt rule after seed 3 |
 | `all_seeds.py` | the four station-label seeds (xd_TW0, xd_TW, xd_TW2, xd_TW3) against their controls through NZ4's posterior: single runs, means of two, three and four, d per pair and over the pairs; the slope of the prediction on the typed label inside recordist-and-species cells (`scores_all_seeds.json`) |
 | `scorecard.py` | TW23, its controls and v3_s0 on the temperature scorecard, all val and by group |
 

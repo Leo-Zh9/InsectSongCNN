@@ -1,0 +1,210 @@
+{
+ "seeds": [
+  "2"
+ ],
+ "runs": {
+  "2": {
+   "run": "xd_TD2",
+   "base": "xd_TW2",
+   "held_half": "A"
+  }
+ },
+ "set": "fold-1 val; held station cells",
+ "boot": 2000,
+ "posterior": "NZ4 (mean of xd_NZ0..3)",
+ "d": "the run minus its same-seed base",
+ "values": "unrounded",
+ "M1": {
+  "2": {
+   "half": "A",
+   "cells": 66,
+   "rows": 276,
+   "units": 36,
+   "slope": {
+    "arm": 0.09976170706361362,
+    "base": 0.15818255973503872
+   },
+   "d": {
+    "value": -0.058420852671425105,
+    "ci_unit_draws": [
+     -0.11996837023976502,
+     0.010379350519000519
+    ]
+   },
+   "pair_loss": {
+    "arm": 5.8565893512971,
+    "base": 5.708625979797296
+   },
+   "corr": {
+    "arm": 0.3004078839479705,
+    "base": 0.38076516454405945
+   },
+   "pair_loss_not_above_base": false,
+   "m1_pass": false
+  }
+ },
+ "H": {
+  "all": {
+   "n_recordings": 794,
+   "n_recordists": 59,
+   "TD2": {
+    "value": 3.0564811039495683,
+    "ci": [
+     2.5614168188910567,
+     3.5950255941929403
+    ]
+   },
+   "TW2": {
+    "value": 2.852001663098665,
+    "ci": [
+     2.3358504405880884,
+     3.396614213210911
+    ]
+   },
+   "d 2": {
+    "value": 0.20447944085090342,
+    "ci": [
+     -0.12616343642481587,
+     0.5128475167158354
+    ]
+   },
+   "mean d": {
+    "value": 0.20447944085090342,
+    "ci": [
+     -0.12616343642481587,
+     0.5128475167158354
+    ]
+   }
+  },
+  "without Poveda": {
+   "n_recordings": 351,
+   "n_recordists": 58,
+   "TD2": {
+    "value": 3.050073360123298,
+    "ci": [
+     2.5623639728322147,
+     3.6056375446546762
+    ]
+   },
+   "TW2": {
+    "value": 2.8436391433564303,
+    "ci": [
+     2.329286384618905,
+     3.4042764128600775
+    ]
+   },
+   "d 2": {
+    "value": 0.2064342167668678,
+    "ci": [
+     -0.12220584979800131,
+     0.5389825110544497
+    ]
+   },
+   "mean d": {
+    "value": 0.2064342167668678,
+    "ci": [
+     -0.12220584979800131,
+     0.5389825110544497
+    ]
+   }
+  }
+ },
+ "ends": {
+  "TD2": {
+   "at_28_or_above": {
+    "recordings": 258,
+    "mae": 4.677649267049554
+   },
+   "below_16": {
+    "recordings": 34,
+    "mae": 6.519348700055637
+   }
+  },
+  "TW2": {
+   "at_28_or_above": {
+    "recordings": 258,
+    "mae": 4.829704259222363
+   },
+   "below_16": {
+    "recordings": 34,
+    "mae": 6.071109609042039
+   }
+  }
+ },
+ "M2": {
+  "cell": "one recordist and one species, 3 or more val recordings, typed labels spanning 2 degC or more, off Poveda",
+  "recordings": 129,
+  "cells": 19,
+  "recordists": 8,
+  "slope": {
+   "TD2": -0.06883921612012119,
+   "TW2": 0.012849525776853417
+  },
+  "d": {
+   "2": {
+    "value": -0.0816887418969746,
+    "ci_cell_draws": [
+     -0.15297561677462979,
+     0.03325068559379893
+    ],
+    "ci_recordist_draws": [
+     -0.13501787613911348,
+     0.10079815897161466
+    ]
+   }
+  }
+ },
+ "stage_1": {
+  "read": "the naming passes, which draw no pair; under no rule",
+  "2": {
+   "loss": {
+    "run": [
+     3.7309596701909644,
+     2.147456111437684,
+     1.5988705609369716,
+     1.32720806593195
+    ],
+    "base": [
+     3.7272750601992692,
+     2.1407862056832796,
+     1.5917271228695133,
+     1.3199485456998195
+    ]
+   },
+   "val_top1_last": {
+    "run": 0.6309823677581864,
+    "base": 0.6120906801007556
+   },
+   "largest_difference": {
+    "loss": 0.007259520232130612,
+    "val_top1": 0.018891687657430767
+   }
+  }
+ },
+ "after_seed_2": {
+  "clauses": {
+   "M1: slope d +0.04 or more": {
+    "holds": false,
+    "read": -0.058420852671425105
+   },
+   "M1: the run's held pair loss not above the base's": {
+    "holds": false,
+    "read": {
+     "arm": 5.8565893512971,
+     "base": 5.708625979797296
+    }
+   },
+   "H: d under +0.15": {
+    "holds": false,
+    "read": 0.20447944085090342
+   }
+  },
+  "failing": [
+   "M1: slope d +0.04 or more",
+   "M1: the run's held pair loss not above the base's",
+   "H: d under +0.15"
+  ],
+  "m1_pass": false,
+  "second_seed_runs": false
+ }
+}

@@ -24,7 +24,7 @@ TEMPERATURE = [("First|CNN", 3.67, True, "3.67", -1), ("Pretrained|+ rhythm", 3.
                ("Museum|labels", 3.50, False, "+0.44", -1), ("Better|namer", 3.13, False, "+0.08", -1),
                ("Station|labels (1)", 3.09, False, "+0.03", -1), ("Naming|backbone", 3.18, False, "+0.13", -1),
                ("Cricket|head", 3.34, False, "+0.29", 0), ("Station|labels (2)", 2.80, True, "2.80", 1),
-               ("4x station|labels", 2.94, False, "+0.14", -1)]
+               ("4x station|labels", 2.94, False, "+0.14", -1), ("Tracking|loss", 3.00, False, "+0.20", -1)]
 
 
 def text(x, y, s, size=13, fill=INK2, anchor="middle", weight=400):

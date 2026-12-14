@@ -257,7 +257,9 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
   (range 0.00 to 0.39; R24).
 - **Away from one recordist, no tracking shown.** Inside one recordist's recordings of one species, TW23's reading
   follows the typed temperature with a slope of 0.29 for Poveda and +0.01 for the others (range −0.15 to +0.21;
-  129 recordings, 8 recordists), where a weather station follows it at 1.09 on 60 of them (R24).
+  129 recordings, 8 recordists), where a weather station follows it at 1.09 on 60 of them (R24). A loss on label
+  differences inside one recordist's recordings of a species does not change that: on held recordists the slope
+  reads 0.10 against 0.16 without it, and the val error 3.06 °C against 2.85 (R26).
 
 ## In progress
 

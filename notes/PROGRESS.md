@@ -10,12 +10,13 @@ ranges.
 
 ## 13 Dec
 
+- **The tracking loss closes at its stop.** xd_TD2 adds a difference loss on pairs of station-labelled recordings
+  inside one unit and species, with half the cells held out. On the held cells the slope reads 0.100 against
+  xd_TW2's 0.158 (d -0.058, range -0.120 to +0.010) and on fold-1 val 3.056 degC against 2.852 (d +0.204, range
+  -0.126 to +0.513). xd_TD3 does not run and TW23 stays. R26; `experiments/weather_labels/scores_TD_2.json`.
 - **What xeno-canto still holds.** 2,426 usable untaken recordings on class species, 2,303 of them by 15
   recordists already in training and 123 by 45 new recordists, all mp3. None carries a typed temperature. No audio
   of them sits on disk and D41 bars a fetch. `experiments/sourcing/xc_untaken.json`.
-- **A tracking run starts.** xd_TD2 adds a difference loss on pairs of station-labelled recordings inside one unit
-  and species, with half the cells held out to read tracking on unseen units. The rule sits in R26, fixed before
-  the read.
 - **The package reads as the scorers do.** `chirp_thermometer/` runs the six networks from one audio file with no
   import from the training code. Its own outputs give 78.8, 72.6 and 2.801 on fold-1 val, and the 452 dev
   recordings on disk match the caches at every stage from audio. N7; `tools/release_parity.py`.
