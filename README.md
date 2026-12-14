@@ -264,8 +264,9 @@ temperature 2.2 °C or less with a within-species slope of 0.6 or more.
 Fix each rule in `notes/DECISIONS.md` before reading its result.
 
 - **A package for the six networks** (N7, R25): `python -m chirp_thermometer FILE` goes from a recording to species
-  and temperature through NZ4 and TW23, and matches the reads on record. A model card and a published release
-  remain. No run distils the six: a single network reads under them on both tasks.
+  and temperature through NZ4 and TW23, and matches the reads on record. `chirp_thermometer/MODEL_CARD.md` states
+  its scores and limits. A published release remains. No run distils the six: a single network reads under them
+  on both tasks.
 - **More audio** (D41, D46, E5). Sourcing stops: every remaining host fails the D41 gate. Each candidate passes a
   duplicate filter that refuses a recording already held in any cache, by source id, by audio fingerprint, or from
   the same recordist, date and place with overlapping audio. Temperature labels come only from a thermometer value

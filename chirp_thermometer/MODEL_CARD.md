@@ -1,0 +1,169 @@
+# Model card: chirp_thermometer, release v1
+
+Two models read one recording of a singing cricket, katydid or grasshopper and return its species and the air
+temperature. Decision ids (N7, R24, D5 and the like) point into `notes/DECISIONS.md`.
+
+## What it returns
+
+- **Species:** NZ4, the mean of four networks' probabilities over 203 Orthoptera species classes.
+- **Temperature:** TW23, the mean of two networks that read air temperature in °C through NZ4's probabilities.
+- **Input:** the song alone, from one local audio file. No place, date or hour enters (N4, N6).
+- **Output:** JSON with the likeliest species and their probabilities, `temperature_c`, a `low_confidence` flag,
+  the count of song windows, the seconds read and a list of warnings (`chirp_thermometer/reading.py`).
+
+Run it on a file; `predict(path)` gives the same reading as a Python dict:
+
+    python -m chirp_thermometer FILE
+
+## Scores on recordists the networks never heard
+
+- **Fold-1 val:** 794 xeno-canto recordings, 91 species, 59 recordists. One recordist, Poveda, holds 443 of them.
+- **Dev:** 452 held-out iNaturalist recordings, phone recordings by many observers; 422 from 203 observers pass
+  the exclude list, 281 of them lossy. The dev set has no thermometer label (R22).
+
+| Measure | Fold-1 val | Dev |
+|---|---|---|
+| Naming top-1 | **78.8%** (range 73.6 to 85.8) | 87.2% (range 83.9 to 90.4) |
+| Naming top-1, species-balanced | 72.6% (range 66.5 to 80.1) | 89.9% (range 85.4 to 93.4) |
+| Naming top-3 and top-5 | 90.2% and 92.6% | |
+| Temperature error, each recordist weighted equally | **2.801 °C** (range 2.277 to 3.383) | no label |
+| Temperature error, pooled | 3.270 °C (range 2.84 to 3.83) | no label |
+
+- Sources: `experiments/noise_mix/scores_NZ_pairs.json` (naming), `experiments/spread/spread.json` (top-3 and
+  top-5), `experiments/weather_labels/scores_TW23.json` (temperature). Ranges are 95% bootstrap ranges over 2,000
+  draws of recordists (val) or observers (dev).
+- Without Poveda (351 recordings, 58 recordists): top-1 79.2%, species-balanced 70.9%, temperature 2.793 °C with
+  recordists weighted equally and 3.322 pooled.
+- Dev numbers use each network's own prior, as the package does. `README.md`'s 89.3% weights each observer equally
+  under one shared prior; that measure reads 88.9% with own priors, and pooled top-1 reads 87.2% either way. The
+  species-balanced one covers the 21 species with 5 or more recordings from 3 or more observers.
+- Four seeds of TW23's recipe read 3.125, 2.982, 2.852 and 2.932 °C alone. The six pairs average 2.860, all four
+  read 2.774, and TW23's 2.801 is the lowest of the six pairs (R24; `scores_all_seeds.json`, same folder).
+- For scale: each species' mean training temperature errs 3.41 °C, recordists weighted equally (`README.md`).
+
+### Spread behind the averages
+
+Fold-1 val, from `experiments/spread/README.md` and `experiments/spread/spread.json`.
+- **Naming per species:** of the 16 species with 20 or more val recordings, 11 score 85% or above; the median is
+  90% and the worst 0 of 28. Over the 43 species with 5 or more: worst 0%, lowest tenth 56%, median 86%.
+- **Temperature error:** median 2.58 °C, 75th percentile 4.68, 90th 6.94, 95th 8.25, worst recording 14.7.
+  Within 1, 2, 3, 5 and 8 °C: 19%, 39%, 56%, 78% and 94% of recordings.
+- **Temperature per species** (43 with 5 or more recordings): best 0.9 °C, median 2.9, worst 7.2. Per recordist
+  (13 with 5 or more): best 1.7 °C, median 3.0, worst 5.8.
+
+Error by the true temperature. The signed error is the reading minus the truth.
+
+| True temperature | Recordings | Mean error | Mean signed error |
+|---|---|---|---|
+| Below 12 °C | 8 | 8.0 °C | +8.0 °C |
+| 12 to 16 °C | 26 | 5.8 °C | +5.7 °C |
+| 16 to 20 °C | 79 | 3.6 °C | +3.2 °C |
+| 20 to 24 °C | 166 | 2.1 °C | +0.2 °C |
+| 24 to 28 °C | 257 | 2.1 °C | −1.3 °C |
+| 28 to 32 °C | 239 | 4.4 °C | −4.3 °C |
+| 32 °C or above | 19 | 8.3 °C | −8.3 °C |
+
+Error by the temperature TW23 reads, the one a caller holds. Below 26 °C the truth mostly sits above the reading.
+
+| Reading | Recordings | Mean error | Truth minus reading |
+|---|---|---|---|
+| Below 18 °C | 44 | 3.4 °C | +1.9 °C |
+| 18 to 20 °C | 75 | 2.9 °C | +0.6 °C |
+| 20 to 22 °C | 132 | 4.0 °C | +2.1 °C |
+| 22 to 24 °C | 195 | 3.4 °C | +1.9 °C |
+| 24 to 26 °C | 197 | 3.2 °C | +1.3 °C |
+| 26 to 28 °C | 117 | 2.8 °C | +0.1 °C |
+| 28 °C or above | 34 | 2.6 °C | −0.5 °C |
+
+## What it cannot do
+
+- **Hot and cold ends:** readings pull toward the middle. Val labels run from 9 to 40 °C and readings from 14.1
+  to 31.5 °C. Below 16 °C the reading runs 6 to 8 °C high; at 32 °C or above it runs 8 °C low. More seeds leave
+  the ends alone, and one offset trades one end for the other (R22, R24).
+- **Tracking inside a species:** no tracking shown off Poveda, and the read cannot tell a slope of 0 from one of
+  0.2 (R24). Inside cells of one recordist and one species, TW23's reading has a slope of +0.008 on the typed
+  label (range −0.145 to +0.206 by cell draws; 129 recordings, 19 cells,
+  8 recordists) against 0.292 in Poveda's cells (R24). Across val the within-species slope is 0.255, where 1 is
+  perfect (R20). The reading mostly reflects which species sings (inferred), not one insect warming or cooling.
+- **Thin species:** species with under 20 training recordings score 61% top-1 and 30% species-balanced on val
+  (5 species, 44 recordings). 48 of the 91 val species have under 5 val recordings and the other 112 classes have
+  none, so most classes carry no measured accuracy. *Eugryllodes escalerae* scores 0 of 28 (`spread.json`).
+- **Confidence under 0.5:** `low_confidence` marks a top probability under 0.5. That covers 23.7% of val, and the
+  name is right about half the time there, against 87.8% at 0.5 or above (`spread.json`, `by_confidence`). The flag
+  rests on listed species only: a species outside the 203, or a sound from no insect, still gets one of the 203
+  names, and no number here covers that case.
+- **Phone and lossy files:** dev top-1 reads 89.7% on 281 lossy recordings (range 86.1 to 92.9) and 82.3% on 141
+  lossless ones (range 76.1 to 88.7). The two groups differ in species and observers, so the gap measures no
+  codec effect. Temperature has no score there. The typed labels come from 26 xeno-canto recordists and every
+  station label sits on a lossless file. TW23's networks read about 1.25 °C cooler than their controls on lossless
+  dev files and 0.36 to 0.75 °C cooler on lossy ones, so the file kind can move the reading (R22).
+- **Length, sample rate, speech:** the read covers the first 60 s of a file and counts only 5 s windows that pass
+  the song rule. Native rates under 44.1 kHz are untested, since no training recording has one; so are more than
+  two channels. No speech scan runs, so a voice over the song passes with no flag (N7).
+- **Refusals:** `{"reading": null, "reason": code}` and exit status 1. Codes: `not_a_file` (only an existing local
+  file passes, never a URL), `no_ffmpeg`, `unreadable`, `rate_above_cap` (a declared rate above 500 kHz),
+  `too_short` (under 5 s), `no_song` (no window passes the song rule).
+- **Warnings**, beside a reading: `lossy_source`, `rate_under_44100`, `first_60_s_only`, `ffmpeg_version_differs`.
+
+## Training data, licences and credits
+
+- **Naming networks:** 17,576 recordings: 7,594 of xeno-canto's fold-1 train, 2,913 from ECOSoundSet, 4,454 from
+  iNaturalist, 981 from BioAcoustica and 1,634 further xeno-canto rows (`README.md`, Data;
+  `experiments/weather_labels/README.md`).
+- **Temperature networks:** the same 7,594 with temperatures typed by 26 recordists, plus 647 recordings with the
+  nearest weather station's reading as label, 539 from iNaturalist and 108 from xeno-canto
+  (`experiments/weather_labels/README.md`).
+- **xeno-canto licences:** each recording keeps its recordist's licence. The fold-1 train split lists 7,766
+  recordings: 6,710 CC BY-SA, 952 CC BY-NC-SA, **103 CC BY-NC-ND** and 1 CC BY (`data/records.csv` by
+  `data/splits/exp1_fold1.csv`). 7,594 of them reach training, about 100 CC BY-NC-ND ones among them (inferred).
+  Vellinga W P, Planqué B, Vellinga W (2026). Xeno-canto - Orthoptera sounds from around the world. Xeno-canto
+  Foundation for Nature Sounds. https://doi.org/10.15468/76yp6j via GBIF.org.
+- **Added sources** (D5: CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA only), training and dev together:
+  iNaturalist 3,734 CC BY-NC, 1,000 CC BY, 122 CC0, 40 CC BY-SA and 10 CC BY-NC-SA; BioAcoustica 797 CC BY and
+  184 CC BY-SA; xeno-canto 862 CC BY-NC-SA, 767 CC BY-SA and 5 CC0. `experiments/expand_data/attribution.csv`
+  credits all 7,521. iNaturalist contributors, iNaturalist (2026). iNaturalist Research-grade Observations.
+  https://doi.org/10.15468/ab3s5x via GBIF.org. BioAcoustica: https://bio.acousti.ca.
+- **ECOSoundSet**, CC BY-NC 4.0: Funosas Planas D (2026). ECOSoundSet: a finely annotated dataset for the
+  automated acoustic identification of Orthoptera and Cicadidae in North, Central and temperate Western Europe.
+  Zenodo. https://doi.org/10.5281/zenodo.18636037
+- **Meteostat**, CC BY 4.0. Source: Meteostat and its data providers (NOAA ISD and GHCN-Hourly, Deutscher
+  Wetterdienst, METAR and SYNOP).
+- **Use:** non-commercial only (D5): the training audio includes CC BY-NC, CC BY-NC-SA and CC BY-NC-ND
+  recordings. No licence for the weights exists yet. The code carries the MIT License.
+- **Shipped:** the repository carries the package code. The release folder `data/.cache/release/v1/` holds six
+  weight files with `species.json`, `norm.json`, `frontend.json` and `manifest.json`; it sits outside git. No
+  weights are public; without that folder the command exits with status 2.
+- **Not shipped:** audio (D1). A weights release needs credits as training recording ids with licence, rights
+  holder and link (D5, P2). `attribution.csv` holds them for the added sources. No such list exists yet for the
+  7,594 fold-1 recordings, and `data/records.csv` cannot serve, since it also holds typed temperatures of val and
+  test rows.
+- **Source sites' terms** (D41, D43): inaturalist.org's robots.txt sets `Content-Signal: search=yes,ai-train=no`;
+  xeno-canto.org's disallows AI crawler user agents; files.audioblast.org, BioAcoustica's file host, disallows
+  the AI crawler user agents the gate checks and sets `ai-train=no`. The recordings carry their recordists'
+  licences. Recordings on disk before the reservations came to light stay in training, and nothing further comes
+  from those hosts.
+
+Open before any upload. No weights are public, and this card settles none of these:
+- **No-derivatives audio:** about 100 fold-1 training recordings are CC BY-NC-ND, a licence D5 keeps out of every
+  added source. Whether network weights count as a derivative of their training audio stays open.
+- **Share-alike audio:** most fold-1 recordings are CC BY-SA or CC BY-NC-SA, with more among the added sources.
+  Whether share-alike reaches the weights stays open.
+- **Reserved AI training:** the three hosts above.
+- **Weight file format.**
+
+## How the package compares with the scores above
+
+- **Val, from cache rows** (`tools/release_parity.py`, N7): the package's own outputs read 78.8, 72.6 and 2.801.
+  This covers the networks and the read, not the front end: val's audio stays off disk (D1).
+- **Dev, from audio:** the 452 dev files match the caches at every stage. Decode, windows and song statistics
+  match exactly, logits within 1e-4, temperature within 2e-4 °C. The stage reads no label.
+- **Untested:** the front end on val's own audio; native rates under 44.1 kHz; more than two channels; other
+  ffmpeg versions; other machines (N7). The locked test split stays unread (`data/TEST_LOCK`), so every number
+  here is development evidence on one split.
+
+## Requirements
+
+- Python 3.12 or later with torch, numpy and scipy (`pyproject.toml`).
+- ffmpeg on the path. The manifest names ffmpeg 9.0.2; other versions are untested (N7) and raise
+  `ffmpeg_version_differs`.
+- Six networks run for each recording (R25): six weight files of 88,607,113 bytes each, about 532 MB together.
