@@ -10,6 +10,9 @@ ranges.
 
 ## 13 Dec
 
+- **What xeno-canto still holds.** 2,426 usable untaken recordings on class species, 2,303 of them by 15
+  recordists already in training and 123 by 45 new recordists, all mp3. None carries a typed temperature. No audio
+  of them sits on disk and D41 bars a fetch. `experiments/sourcing/xc_untaken.json`.
 - **A tracking run starts.** xd_TD2 adds a difference loss on pairs of station-labelled recordings inside one unit
   and species, with half the cells held out to read tracking on unseen units. The rule sits in R26, fixed before
   the read.

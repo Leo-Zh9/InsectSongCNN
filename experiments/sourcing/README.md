@@ -71,6 +71,47 @@ Funnel for the 203 train species (`pool_train203_species.csv`, `pool_addable_ids
   held-out recordists removed): 16 species at 20 recordings and 3 recordists (542 recordings), 24 at 10 and 3.
   Counting val and test recordists too, xeno-canto holds 47 such species (1,929 recordings).
 
+## What xeno-canto still holds
+
+Counts of `data/records.csv` against every place a recording sits: `xc_untaken.py` writes `xc_untaken.json`, each
+count with its rule. None of the untaken audio is on disk: raw audio stays off disk (D1), and no cache holds a
+window of these rows. D41 and the robots file of xeno-canto.org bar a fetch.
+
+- **The listing:** 37,137 recordings of 1,080 named species by 370 recordists. 30,596 carry a temperature, 4,100 of
+  those a weather-service value, and 13,594 are eligible.
+- **In use:** 7,594 recordings in the fold-1 train cache, 794 in the val cache and 4,353 in the locked test (the
+  split table's count; nothing else of those rows enters the count). The added subset has 1,634 in its cache and
+  340 in the late cache (D42).
+- **In a table, in no cache:** 172 eligible train rows (110 of them mp3, which D1 skips), 62 val rows, 619 rows the
+  split drops, 18 subset rows with no song window, and 43 selected rows that the leak screen takes out or, for 5,
+  that have no file on disk.
+- **Untaken:** 21,508 rows sit in no table and no cache. 7,624 name one of the 203 class species, and the
+  selection's own steps (`select_xc_subset.py`, mp3 kept) leave 2,426 on 88 species by 60 recordists.
+
+| Step | Left |
+|---|---|
+| Untaken rows that name a class species | 7,624 |
+| Not time-expanded, altered or excluded by an override | 7,526 |
+| An audio link and 6 s or more | 3,774 |
+| Recordist not in val or test | 2,539 |
+| No leak group shared with a val or test recording | 2,493 |
+| Licence allows derived works (D5), recordist not in ECO-test | **2,426** (wav 2,127, mp3 299) |
+
+- **Who:** 2,303 of the 2,426 come from 15 recordists a training cache already has. The other 123, by 45 new
+  recordists, are all mp3. The selection rule takes none of the 2,127 wav rows: each comes from a recordist with
+  a fold-1 train recording of its species, on a species with 50 or more.
+- **Thin species:** 15 of the 79 class species under 20 train recordings gain rows, 19 in all; 41 of the 149 under
+  50 gain 128. Every one of those rows is mp3.
+- **Temperature:** the untaken files add almost nothing. No usable row on a class species carries a temperature its
+  recordist typed: 1,195 carry a weather-service value, all from one recordist, 1,229 carry none and 2 a value
+  outside the range. The typed labels left on class species are the 172 uncached train rows, 18 of them by 6
+  recordists outside the fold-1 train cache.
+- **Outside the 203:** 13,354 untaken rows name 877 other species, and 530 name none. The same steps leave 6,242.
+  16 species reach 20 recordings from 3 recordists (551 recordings); with val, test and ECO-test recordists counted,
+  47 do (1,911). 9,322 rows pass the row rule of `fetch_records.py` on species that fail its species rule: 297
+  species have 10 or more such rows, and 282 of those have under 3 recordists. The steps leave 4,662 of the 9,322,
+  120 of them by 18 recordists outside the fold-1 train cache.
+
 ## Part 2: other sources
 
 | Source | Orthoptera sound holdings | On class species | Files | Field or lab | Temperature | Licence | Download | Leak risk | Blocker |

@@ -1,0 +1,339 @@
+{
+ "what": "counts of the xeno-canto listing against what training takes; no audio of the untaken rows is on disk",
+ "tables": {
+  "listing": {
+   "file": "records.csv",
+   "sha256": "446b7a4ee6410ea4e18289efb43c7af7d31ffdf7a1d870445e20b90e5e0db2d0"
+  },
+  "split": {
+   "file": "exp1_fold1.csv",
+   "sha256": "02e9ee6ca62793e7d6df09eea27ffcb6ed1c55758923dd60f3b1d47cf062c04f"
+  },
+  "fold-1 cache index": {
+   "file": "index.csv",
+   "sha256": "0916710247ba771d26ef45cf11e926c72d3234b2f4547a380172ae97c1c1ba7e"
+  },
+  "subset cache, used list": {
+   "file": "used.csv",
+   "sha256": "bf8756e2dc6881efab3996df6c51aaf5c1e7fc1f33712cd3095b8296ebe3ec3b"
+  },
+  "late cache, used list": {
+   "file": "used.csv",
+   "sha256": "6b0b00ef12512bc374bed7e1bfe86e2bc1185b6915a78778fa27fc2a2f88d6dd"
+  },
+  "subset selection": {
+   "file": "xc_subset.csv",
+   "sha256": "3d543df5107f1c7eff2825721c3b93a14f16e44153b5da0968cd5c1ac27882de"
+  },
+  "leak screen, removed": {
+   "file": "removed.csv",
+   "sha256": "6f985cdd439d1124c0f585ddda2ba890349fcd3f0f82049e13de3eacd51d10c1"
+  },
+  "overrides": {
+   "file": "flag_overrides.csv",
+   "sha256": "4806aed837bd5faed2be76d52c886a584be6aed35d00cda041eba59aa7f1c140"
+  },
+  "altered recordings": {
+   "file": "altered_recordings.csv",
+   "sha256": "96956b21f4f6b724ab4b081e8adebae5a7ab5ccb6e0c3a12bccccbdd179e6b16"
+  },
+  "duplicates": {
+   "file": "duplicates.csv",
+   "sha256": "dc21b5613cb2c2a24416d3d640b01d673b82377d72459758c43004e1b369e706"
+  },
+  "ECO records": {
+   "file": "records.csv",
+   "sha256": "307d5188bab3565a714c8a2bf81ec809b877aa0b40470e89286d3723196982cb"
+  }
+ },
+ "held_rows": "a val or test row keeps id, recordist, date, place and remarks; no species or temperature of the locked test is read",
+ "listing": {
+  "rule": "every row of the listing; species: named by a row outside val and test (not blank, not Animalia); recordists: persons of create_splits.people, every Poveda credit as one",
+  "recordings": 37137,
+  "species": 1080,
+  "rows_with_no_species_name": 530,
+  "recordists": 370,
+  "temperature": {
+   "rule": "filled: the temperature field is not blank; in_range: from -10 to 50 degC; weather_service: the remarks name a weather service (fetch_records); typed: in range and not weather-service. A val or test row counts in each but weather_service by its place in the split table; its field is not read",
+   "filled": 30596,
+   "in_range": 30584,
+   "weather_service": 4100,
+   "typed": 26484
+  },
+  "eligible": {
+   "rule": "fetch_records: a typed temperature, a species, genus and family, an audio link, 6 s or more, not time-expanded, no exclude override; and the species has 10 such rows spanning 8 degC from 3 recordists. These are the rows of the split table",
+   "recordings": 13594
+  }
+ },
+ "in_use": {
+  "rule": "one place a recording, in this order: the locked test (the split table's count; nothing else of these rows is read), the fold-1 cache index, the split table without a cache row, the used lists of the two expansion caches, the subset selection without a cache row",
+  "fold1_train_cache": {
+   "recordings": 7594,
+   "recordists": 26,
+   "species": 203
+  },
+  "fold1_val_cache": {
+   "recordings": 794
+  },
+  "locked_test": {
+   "recordings": 4353
+  },
+  "subset_cache": {
+   "recordings": 1634,
+   "recordists": 41,
+   "species": 133,
+   "no_song_window": 18
+  },
+  "late_cache": {
+   "rule": "rows the fetch reaches after the subset cache; a cache of its own (D42)",
+   "recordings": 340,
+   "recordists": 13,
+   "species": 56,
+   "no_song_window": 0
+  },
+  "class_species": 203,
+  "recordists_in_a_training_cache": 62,
+  "recordists_in_the_fold1_train_cache": 26,
+  "recordists_in_val_or_test": 108
+ },
+ "not_cached": {
+  "rule": "rows of the split table with no row in the fold-1 cache index, and selected rows in no expansion cache",
+  "train": {
+   "rule": "eligible train rows, each with a typed temperature; the cache build skips mp3 (D1). outside_the_fold1_train_cache: by a recordist with no recording in that cache",
+   "recordings": 172,
+   "mp3": 110,
+   "other": 62,
+   "outside_the_fold1_train_cache": {
+    "recordings": 18,
+    "recordists": 6
+   }
+  },
+  "val": {
+   "recordings": 62
+  },
+  "dropped": {
+   "rule": "eligible rows the split leaves out, by the class of its reason",
+   "recordings": 619,
+   "by_reason": {
+    "altered recording": 40,
+    "duplicate audio": 16,
+    "leak group": 411,
+    "native rate under 44.1 kHz": 17,
+    "recordist shared with test": 1,
+    "species absent from train": 134
+   }
+  },
+  "selected": {
+   "rule": "rows of the subset selection in no expansion cache, by the leak screen's rule (not_downloaded: the file is not on disk)",
+   "recordings": 43,
+   "by_rule": {
+    "a_name": 2,
+    "b_fingerprint": 12,
+    "byte_identical_copy": 1,
+    "c_margin": 3,
+    "copy_of_new": 12,
+    "copy_of_train": 6,
+    "listed_by_hand": 1,
+    "not_downloaded": 5,
+    "would_link_frozen_dev": 1
+   }
+  }
+ },
+ "untaken": {
+  "rule": "rows in no part of the split table, in no expansion cache and not selected",
+  "recordings": 21508,
+  "recordists": 294,
+  "species": 1072,
+  "wav": 20630,
+  "mp3": 878,
+  "on_class_species": {
+   "rule": "untaken rows that name a class species (a species of a fold-1 train row), through the steps of select_xc_subset.usable_pool and allowed; mp3 kept. The last step's rows are the usable ones",
+   "funnel": [
+    {
+     "step": "untaken rows that name a class species",
+     "left": 7624
+    },
+    {
+     "step": "species named",
+     "left": 7624
+    },
+    {
+     "step": "not time-expanded, altered or excluded by an override",
+     "left": 7526
+    },
+    {
+     "step": "an audio link and 6 s or more",
+     "left": 3774
+    },
+    {
+     "step": "recordist not in val or test",
+     "left": 2539
+    },
+    {
+     "step": "no leak group shared with a val or test recording",
+     "left": 2493
+    },
+    {
+     "step": "licence allows derived works (D5)",
+     "left": 2426
+    },
+    {
+     "step": "recordist not in ECO-test",
+     "left": 2426
+    }
+   ],
+   "usable": {
+    "recordings": 2426,
+    "recordists": 60,
+    "species": 88,
+    "wav": 2127,
+    "mp3": 299
+   },
+   "by_recordists_in_a_training_cache": {
+    "rule": "the recordist has a recording in the fold-1 train cache, the subset cache or the late cache",
+    "recordings": 2303,
+    "recordists": 15,
+    "species": 83,
+    "wav": 2127,
+    "mp3": 176
+   },
+   "by_new_recordists": {
+    "rule": "the recordist has none",
+    "recordings": 123,
+    "recordists": 45,
+    "species": 44,
+    "wav": 0,
+    "mp3": 123
+   },
+   "wav_rows_the_selection_rule_takes": {
+    "rule": "select_xc_subset.select on the usable wav rows: a recordist with no fold-1 train recording of the species, or a species under 50 fold-1 train recordings",
+    "recordings": 0
+   },
+   "thin_species": {
+    "rule": "class species under N fold-1 train recordings (the split table), and the usable rows on them",
+    "under_20": {
+     "species": 79,
+     "species_gaining_rows": 15,
+     "recordings": 19,
+     "wav": 0,
+     "mp3": 19
+    },
+    "under_50": {
+     "species": 149,
+     "species_gaining_rows": 41,
+     "recordings": 128,
+     "wav": 0,
+     "mp3": 128
+    }
+   },
+   "temperature": {
+    "rule": "typed and weather_service as in the listing block; out_of_range: a value outside the range that names no weather service; outside_the_fold1_train_cache: typed rows by a recordist with no recording in the fold-1 train cache, the rows the typed labels train on",
+    "typed": {
+     "recordings": 0,
+     "recordists": 0,
+     "species": 0
+    },
+    "typed_outside_the_fold1_train_cache": {
+     "recordings": 0,
+     "recordists": 0,
+     "species": 0
+    },
+    "weather_service": {
+     "recordings": 1195,
+     "recordists": 1,
+     "species": 43
+    },
+    "none": 1229,
+    "out_of_range": 2
+   }
+  },
+  "outside_class_species": {
+   "rule": "untaken rows that name a species outside the classes",
+   "recordings": 13354,
+   "recordists": 103,
+   "species": 877,
+   "wav": 13096,
+   "mp3": 258,
+   "untaken_rows_with_no_species_name": 530,
+   "funnel": [
+    {
+     "step": "untaken rows that name a species outside the classes",
+     "left": 13354
+    },
+    {
+     "step": "species named",
+     "left": 13354
+    },
+    {
+     "step": "not time-expanded, altered or excluded by an override",
+     "left": 13341
+    },
+    {
+     "step": "an audio link and 6 s or more",
+     "left": 11480
+    },
+    {
+     "step": "recordist not in val or test",
+     "left": 6316
+    },
+    {
+     "step": "no leak group shared with a val or test recording",
+     "left": 6260
+    },
+    {
+     "step": "licence allows derived works (D5)",
+     "left": 6242
+    },
+    {
+     "step": "recordist not in ECO-test",
+     "left": 6242
+    }
+   ],
+   "species_with_20_recordings_from_3_recordists": {
+    "rule": "usable: the funnel's last rows; every_recordist: the same steps without the two recordist steps and the leak-group step, so val, test and ECO-test recordists count",
+    "usable": {
+     "species": 16,
+     "recordings": 551
+    },
+    "every_recordist": {
+     "species": 47,
+     "recordings": 1911
+    },
+    "every_recordist_rows": {
+     "recordings": 11420,
+     "recordists": 93,
+     "species": 840
+    }
+   },
+   "typed_temperatures": {
+    "rule": "rows that pass fetch_records' row rule and are not eligible: the species fails its rule (10 rows, 8 degC, 3 recordists as credited); fails_on counts species by each part that fails",
+    "recordings": 9322,
+    "recordists": 54,
+    "species": 698,
+    "species_with_10_or_more": 297,
+    "recordings_on_species_with_10_or_more": 7695,
+    "fails_on": {
+     "rows": 401,
+     "spread": 564,
+     "recordists": 674
+    },
+    "fails_on_among_species_with_10_or_more": {
+     "spread": 200,
+     "recordists": 282
+    },
+    "usable": {
+     "rule": "of those rows, the ones the funnel keeps; outside_the_fold1_train_cache: by a recordist with no recording in that cache",
+     "recordings": 4662,
+     "recordists": 30,
+     "species": 499,
+     "species_with_10_or_more": 151,
+     "outside_the_fold1_train_cache": {
+      "recordings": 120,
+      "recordists": 18,
+      "species": 30
+     }
+    }
+   }
+  }
+ }
+}
