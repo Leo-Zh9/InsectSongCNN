@@ -21,13 +21,17 @@ the mean d without Poveda below zero) and the codec guard with xd_TW at the same
 (codec_guard.py TD2 TW2 TD3 TW3, run as it stands). replaces_TW23 needs that and TD23 at 2.801 or lower at three
 decimals. failing names the clauses that do not hold. A one-seed read also stores m1_pass for its own half.
 
-A real read refuses an xd_TD run that did not finish, one that trained on other label files than its half's, and a
-groups file or kept readings older than the run's last.pt. Readings on the 688 in-cell recordings stay in
-data/.cache/analysis/temp/cells_<run>.npz. Writes scores_TD_<seeds>.json. CPU, no training.
+Beside them, under no rule, stage_1: the run's naming passes next to its base's history lines (the loss at each
+pass, val top-1 at the last, the largest difference of each). Stage 1 draws no pair, so the two repeat up to what
+the device repeats.
 
---dry proves the script on finished networks and writes no file: at seed 2 xd_TW3 stands in for the run and xd_TW2
-for its base, at seed 3 xd_TC3 and xd_TC2. It also prints the same-recipe difference on the cells the unlabelled
-rows form alone (140 cells), which no run has drawn.
+A real read refuses an xd_TD run with no last.pt or one that did not finish, one that trained on other label files
+than its half's, and a groups file or kept readings older than the run's last.pt. Readings on the 688 in-cell
+recordings stay in data/.cache/analysis/temp/cells_<run>.npz. Writes scores_TD_<seeds>.json. CPU, no training.
+
+--dry proves the script on finished networks and writes no scores file: at seed 2 xd_TW3 stands in for the run and
+xd_TW2 for its base, at seed 3 xd_TC3 and xd_TC2 (other seeds, so their stage 1 differs). It also prints the
+same-recipe difference on the cells the unlabelled rows form alone (140 cells), which no run has drawn.
 
     uv run --offline python -I experiments/weather_labels/cell_read.py 2 [3] [--dry]
 """
@@ -107,6 +111,60 @@ def m1(rs, n=N_BOOT):
     out["pair_loss_not_above_base"] = bool(out["pair_loss"]["arm"] <= out["pair_loss"]["base"])
     out["m1_pass"] = bool(d >= M1_D and ci[0] > 0 and out["pair_loss_not_above_base"])
     return out
+
+
+def cell_rows(cells, arm, base):
+    """One row a recording of `cells` ((unit, species) -> rows); arm, base: recording -> reading."""
+    return [{"cell": k, "unit": k[0], "y": r["y"], "arm": arm[r["recording_id"]], "base": base[r["recording_id"]]}
+            for k, v in cells.items() for r in v]
+
+
+def held_rows(in_cells, units, arm, base):
+    """M1's rows: the in cells of `units`, the half a run holds out of its pairs."""
+    return cell_rows({k: v for k, v in in_cells.items() if k[0] in units}, arm, base)
+
+
+# ---------- a real read's refusals, and stage 1 ----------
+
+def check_finished(run):
+    """Stop unless the folder holds the last.pt of a finished run; the message names the run and no folder."""
+    if not (run / "last.pt").exists():
+        raise SystemExit(f"refused: {run.name} has no last.pt")
+    from model import score_dev as sd
+    try:
+        sd.check_finished(run)
+    except SystemExit as e:
+        raise SystemExit(str(e).replace(str(run), run.name)) from None
+
+
+def check_run(arm, base, half, folder):
+    """Stop unless the run under RUNS finished, trained on the label files of `folder` (its half's), shares its
+    base's seed and train list, and has no groups file or kept readings older than its last.pt."""
+    from model import train_flagship as tf
+    run = RUNS / arm
+    check_finished(run)
+    info, other = (json.loads((RUNS / n / "run.json").read_text()) for n in (arm, base))
+    want = tf._sha(b"".join(c.encode() + (folder / c / "records.csv").read_bytes() for c in cl.CACHES))
+    if info["fingerprints"].get("cell_labels_sha") != want or list(info.get("cell_labels", {})) != list(cl.CACHES):
+        raise SystemExit(f"refused: {arm} did not train on the label files of half {half}")
+    if info["settings"]["seed"] != other["settings"]["seed"] or info["train_ids_sha"] != other["train_ids_sha"]:
+        raise SystemExit(f"refused: {arm} and {base} differ in seed or train list")
+    for kept in (GROUPS / f"groups_{arm}.npz", KEPT / f"cells_{arm}.npz"):
+        if kept.exists() and kept.stat().st_mtime < (run / "last.pt").stat().st_mtime:
+            raise SystemExit(f"refused: {kept.name} is older than {arm}/last.pt; remove it and read again")
+
+
+def stage_1(run, base):
+    """Two runs' history lines at stage 1: the loss at each pass, val top-1 at the last, the largest difference."""
+    loss, top1 = {}, {}
+    for name, lines in (("run", run), ("base", base)):
+        passes = sorted((r for r in lines if r["stage"] == 1), key=lambda r: r["pass"])
+        loss[name] = [r["loss"] for r in passes]
+        top1[name] = passes[-1].get("val_top1") if passes else None
+    gaps = [abs(a - b) for a, b in zip(loss["run"], loss["base"])]
+    return {"loss": loss, "val_top1_last": top1,
+            "largest_difference": {"loss": max(gaps) if gaps else None,
+                                   "val_top1": None if None in top1.values() else abs(top1["run"] - top1["base"])}}
 
 
 # ---------- the rule ----------
@@ -195,35 +253,19 @@ def main(argv):
         raise SystemExit("usage: cell_read.py 2 [3] [--dry]")
     arm_run = {"2": "xd_TW3", "3": "xd_TC3"} if dry else {s: f"xd_TD{s}" for s in seeds}
     base_run = {"2": "xd_TW2", "3": "xd_TC2"} if dry else {s: f"xd_TW{s}" for s in seeds}
-    baselines.check_lock("val")
-    with contextlib.redirect_stdout(io.StringIO()):
-        records = baselines.load_rows()
-    _, ids = sf.populations(records)
     halves_file = json.loads(cl.OUT.read_text())
-
-    if not dry:
-        from model import score_dev as sd
-        from model import train_flagship as tf
+    if not dry:                                 # before any label or network is read
         for s in seeds:
-            run = RUNS / arm_run[s]
-            sd.check_finished(run)
-            info, base = (json.loads((RUNS / n / "run.json").read_text()) for n in (arm_run[s], base_run[s]))
-            folder = cl.CELLS / halves_file["halves"][HALF[s]]["folder"]
-            want = tf._sha(b"".join(c.encode() + (folder / c / "records.csv").read_bytes() for c in cl.CACHES))
-            if info["fingerprints"].get("cell_labels_sha") != want \
-                    or list(info.get("cell_labels", {})) != list(cl.CACHES):
-                raise SystemExit(f"refused: {arm_run[s]} did not train on the label files of half {HALF[s]}")
-            if info["settings"]["seed"] != base["settings"]["seed"] or info["train_ids_sha"] != base["train_ids_sha"]:
-                raise SystemExit(f"refused: {arm_run[s]} and {base_run[s]} differ in seed or train list")
-            for kept in (GROUPS / f"groups_{arm_run[s]}.npz", KEPT / f"cells_{arm_run[s]}.npz"):
-                if kept.exists() and kept.stat().st_mtime < (run / "last.pt").stat().st_mtime:
-                    raise SystemExit(f"refused: {kept.name} is older than {arm_run[s]}/last.pt; remove it and read "
-                                     "again")
+            check_run(arm_run[s], base_run[s], HALF[s], cl.CELLS / halves_file["halves"][HALF[s]]["folder"])
     for s in seeds:
         for run in (arm_run[s], base_run[s]):
             if not (GROUPS / f"groups_{run}.npz").exists():
                 raise SystemExit(f"no groups_{run}.npz: nice -n 10 uv run --offline python -I "
                                  f"experiments/temp_posterior/extract.py {run}")
+    baselines.check_lock("val")
+    with contextlib.redirect_stdout(io.StringIO()):
+        records = baselines.load_rows()
+    _, ids = sf.populations(records)
 
     # ---------- fold-1 val through NZ4's posterior ----------
     G = {n: np.load(GROUPS / f"groups_{n}.npz") for s in seeds for n in (arm_run[s], base_run[s])}
@@ -350,21 +392,21 @@ def main(argv):
         np.savez(kept, ids=np.array(cell_ids), T=t)
         return dict(zip(cell_ids, t))
 
-    def cell_rows(cells, arm, base):
-        return [{"cell": k, "unit": k[0], "y": r["y"], "arm": arm[r["recording_id"]], "base": base[r["recording_id"]]}
-                for k, v in cells.items() for r in v]
-
     read = {run: readings(run) for s in seeds for run in (arm_run[s], base_run[s])}
-    held_rows = {s: cell_rows({k: v for k, v in in_cells.items() if k[0] in split[HALF[s]]}, read[arm_run[s]],
-                              read[base_run[s]]) for s in seeds}
-    M1 = {s: {"half": HALF[s], **m1(held_rows[s])} for s in seeds}
+    held = {s: held_rows(in_cells, split[HALF[s]], read[arm_run[s]], read[base_run[s]]) for s in seeds}
+    M1 = {s: {"half": HALF[s], **m1(held[s])} for s in seeds}
+    for s in seeds:                             # the rows of the half the run held, as cell_halves.json counts them
+        assert {k: M1[s][k] for k in ("cells", "rows", "units")} == halves_file["halves"][HALF[s]]["held"], s
     if len(seeds) > 1:
-        M1["pooled"] = m1([r for s in seeds for r in held_rows[s]])
+        M1["pooled"] = m1([r for s in seeds for r in held[s]])
+    history = lambda run: [json.loads(x) for x in (RUNS / run / "history.jsonl").read_text().splitlines()]  # noqa: E731
+    S1 = {s: stage_1(history(arm_run[s]), history(base_run[s])) for s in seeds}
 
     out = {"seeds": seeds, "runs": {s: {"run": arm_run[s], "base": base_run[s], "held_half": HALF[s]} for s in seeds},
            "set": "fold-1 val; held station cells", "boot": N_BOOT, "posterior": "NZ4 (mean of xd_NZ0..3)",
            "d": "the run minus its same-seed base", "values": "unrounded",
-           "M1": M1, "H": H, "ends": ends, "M2": M2}
+           "M1": M1, "H": H, "ends": ends, "M2": M2,
+           "stage_1": {"read": "the naming passes, which draw no pair; under no rule", **S1}}
     if len(seeds) == 1:
         rule = out["after_seed_2"] = after_seed_2(M1["2"], H["all"]["d 2"]["value"])
     else:
@@ -403,6 +445,13 @@ def main(argv):
     for t, v in M2["d"].items():
         print(f"  d {t}: {v['value']:+.3f}; cell draws {v['ci_cell_draws'][0]:+.3f} to {v['ci_cell_draws'][1]:+.3f}; "
               f"recordist draws {v['ci_recordist_draws'][0]:+.3f} to {v['ci_recordist_draws'][1]:+.3f}")
+    num = lambda x, f: "none" if x is None else format(x, f)  # noqa: E731
+    for s, v in S1.items():
+        gap, top1 = v["largest_difference"], v["val_top1_last"]
+        print(f"stage 1 {s}, under no rule: loss run " + " ".join(f"{x:.4f}" for x in v["loss"]["run"]) + ", base "
+              + " ".join(f"{x:.4f}" for x in v["loss"]["base"]) + f"; val top-1 at the last {num(top1['run'], '.4f')}, "
+              f"{num(top1['base'], '.4f')}; largest difference: loss {num(gap['loss'], '.2e')}, val top-1 "
+              f"{num(gap['val_top1'], '.2e')}")
     for k, v in rule["clauses"].items():
         print(f"  {'holds' if v['holds'] else 'FAILS'}: {k}")
     if len(seeds) == 1:

@@ -9,6 +9,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -675,6 +676,101 @@ def test_the_rule_after_seed_3_clause_by_clause():
 # ---------- the real caches ----------
 
 FLAGSHIP = ROOT / "data/.cache/flagship"
+
+
+def test_held_rows_are_the_in_cells_of_the_held_units_and_no_other(st):
+    in_cells = cl.in_cells(cl.station_rows(st["expand"]))
+    arm = {k: float(i) for i, k in enumerate(sorted(ROWS))}
+    base, name, wxl = {k: -v for k, v in arm.items()}, {v: k for k, v in arm.items()}, labels(st, None)
+    every, seen = {k for v in CELLS.values() for k in v}, set()
+    for h, units in st["halves"].items():
+        rows = cr.held_rows(in_cells, units, arm, base)
+        ids = [name[r["arm"]] for r in rows]
+        assert sorted(ids) == sorted(k for (u, _), v in CELLS.items() if u in units for k in v)
+        assert set(ids) == every - set(labels(st, h.lower()))    # the in-cell rows its run has no label for
+        for k, r in zip(ids, rows):
+            assert r == {"cell": (ROWS[k][3], ROWS[k][2]), "unit": ROWS[k][3], "y": wxl[k], "arm": arm[k],
+                         "base": base[k]} and r["unit"] in units
+        assert not seen & set(ids)
+        seen |= set(ids)
+    assert seen == {k for (u, _), v in CELLS.items() if u in FREE for k in v}
+    assert cr.held_rows(in_cells, set(), arm, base) == []
+
+
+def test_a_real_read_refuses_a_missing_an_unfinished_and_another_halfs_run(st, trained, tmp_path, monkeypatch):
+    runs = tmp_path / "runs"
+    for n in ("groups", "kept", "runs/cut", "runs/other", "runs/empty"):
+        (tmp_path / n).mkdir(parents=True)
+    for n, value in (("RUNS", runs), ("GROUPS", tmp_path / "groups"), ("KEPT", tmp_path / "kept")):
+        monkeypatch.setattr(cr, n, value)
+    for n in ("on", "off"):
+        (runs / n).symlink_to(st["root"] / f"run_{n}")
+    a = st["cells"] / "held_a"
+    cr.check_run("on", "off", "A", a)                           # the finished run of half A
+    with pytest.raises(SystemExit, match="^refused: on did not train on the label files of half B$"):
+        cr.check_run("on", "off", "B", st["cells"] / "held_b")
+    with pytest.raises(SystemExit, match="^refused: off did not train on the label files of half A$"):
+        cr.check_run("off", "off", "A", a)
+    for missing in ("none", "empty"):                           # no folder, and a folder with no last.pt
+        with pytest.raises(SystemExit) as e:
+            cr.check_run(missing, "off", "A", a)
+        assert str(e.value) == f"refused: {missing} has no last.pt"
+
+    ck = torch.load(runs / "on" / "last.pt", weights_only=False)
+    assert (ck["stage"], ck["pass"]) == (3, 0)
+    torch.save({**ck, "stage": 2}, runs / "cut" / "last.pt")    # a run that stopped a stage early
+    (runs / "cut" / "run.json").write_text((runs / "on" / "run.json").read_text())
+    with pytest.raises(SystemExit) as e:
+        cr.check_run("cut", "off", "A", a)
+    assert str(e.value).startswith("refused: cut did not finish: last.pt is from stage 2 pass 0")
+    assert str(tmp_path) not in str(e.value)
+    torch.save(ck, runs / "cut" / "last.pt")
+    cr.check_run("cut", "off", "A", a)
+
+    info = json.loads((runs / "off" / "run.json").read_text())
+    info["settings"]["seed"] += 1
+    (runs / "other" / "run.json").write_text(json.dumps(info))
+    with pytest.raises(SystemExit, match="^refused: on and other differ in seed or train list$"):
+        cr.check_run("on", "other", "A", a)
+    for kept in (tmp_path / "groups" / "groups_on.npz", tmp_path / "kept" / "cells_on.npz"):
+        kept.write_bytes(b"")
+        cr.check_run("on", "off", "A", a)                       # written after the run ended
+        os.utime(kept, (0, 0))
+        with pytest.raises(SystemExit, match=f"^refused: {kept.name} is older than on/last.pt"):
+            cr.check_run("on", "off", "A", a)
+        kept.unlink()
+
+
+def test_a_real_read_stops_at_a_run_with_no_last_pt_before_it_reads_anything(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)                                 # main moves to the repository; put back after
+    monkeypatch.setattr(cr, "RUNS", tmp_path)
+    for argv in (["2"], ["2", "3"]):
+        with pytest.raises(SystemExit) as e:
+            cr.main(argv)
+        assert str(e.value) == "refused: xd_TD2 has no last.pt"
+    with pytest.raises(SystemExit, match="usage"):
+        cr.main(["3"])
+    assert capsys.readouterr().out == ""
+
+
+def test_stage_1_sets_the_naming_passes_side_by_side(st, trained):
+    base = [{"stage": 1, "pass": 1, "loss": 2.0}, {"stage": 1, "pass": 0, "loss": 3.0},
+            {"stage": 1, "pass": 2, "loss": 1.5, "val_top1": 0.6},
+            {"stage": 2, "pass": 0, "loss": 9.0, "val_top1": 0.9}]
+    assert cr.stage_1(base, base) == {"loss": {"run": [3.0, 2.0, 1.5], "base": [3.0, 2.0, 1.5]},
+                                      "val_top1_last": {"run": 0.6, "base": 0.6},
+                                      "largest_difference": {"loss": 0.0, "val_top1": 0.0}}
+    run = [dict(r, loss=r["loss"] + {0: 0.01, 1: -0.25, 2: 0.0}[r["pass"]]) if r["stage"] == 1 else dict(r, loss=0.0)
+           for r in base]
+    run[2]["val_top1"] = 0.5
+    got = cr.stage_1(run, base)
+    assert got["loss"] == {"run": [3.01, 1.75, 1.5], "base": [3.0, 2.0, 1.5]}
+    assert got["largest_difference"] == {"loss": 0.25, "val_top1": pytest.approx(0.1)}      # stage 2 takes no part
+    assert cr.stage_1(base[3:], base)["largest_difference"] == {"loss": None, "val_top1": None}
+    on, off = ([json.loads(x) for x in (st["root"] / f"run_{n}" / "history.jsonl").read_text().splitlines()]
+               for n in ("on", "off"))
+    real = cr.stage_1(on, off)                                  # stage 1 draws no pair: the run repeats its base
+    assert real["largest_difference"] == {"loss": 0.0, "val_top1": 0.0} and len(real["loss"]["run"]) == 1
 
 
 @pytest.mark.parametrize("half, base, seed", [("A", "xd_TW2", 2), ("B", "xd_TW3", 3)])
