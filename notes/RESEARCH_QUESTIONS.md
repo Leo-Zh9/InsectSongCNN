@@ -1,12 +1,13 @@
 # Research questions: status and evidence
 
-Each question has a status, its evidence and what would change the status. Numbers are fold-1 val (794
-recordings, 91 species, 59 recordists, none in training) unless stated, ranges are 95% recordist-bootstrap
-intervals, and the locked test set and ECO-test have guided no choice. Current networks: NZ4 for naming
-(the average of xd_NZ0 to xd_NZ3, notes/DECISIONS.md R19), TW23 for temperature (R20). Read every difference against the seed gaps in
-notes/DECISIONS.md E3 (temperature 0.21 °C, range -0.13 to +0.59, `experiments/train_method/seed_gap_temp.json`;
-naming `experiments/expand_data/seed_gap_naming.json`). Settled questions (Untested or Method: Q2.1, Q2.6, Q2.7,
-Q8.1, Q8.2, Q8.5, Q8.6) are one line each in experiments/README.md.
+Each question has a status, its evidence and what would change the status. Numbers are fold-1 val (validation: 794
+recordings, 91 species, 59 recordists, none in training) unless stated, ranges are 95% recordist-bootstrap intervals,
+and the locked test set and ECO-test have guided no choice. Dev is the second development set, the held-out
+iNaturalist observers. Current networks: NZ4 for naming (the average of xd_NZ0 to xd_NZ3, notes/DECISIONS.md R19),
+TW23 for temperature (R20). Read every difference against the seed gaps in notes/DECISIONS.md E3 (temperature
+0.21 °C, range -0.13 to +0.59, `experiments/train_method/seed_gap_temp.json`; naming
+`experiments/expand_data/seed_gap_naming.json`). Settled questions (Untested or Method: Q2.1, Q2.6, Q2.7, Q8.1, Q8.2,
+Q8.5, Q8.6) are one line each in experiments/README.md.
 
 | Status | Meaning (use the lowest that fits) |
 |---|---|
@@ -17,9 +18,9 @@ Q8.1, Q8.2, Q8.5, Q8.6) are one line each in experiments/README.md.
 
 A method that does not help shows a limit of that method under those conditions, not of the data.
 
-Networks named below: v3_s0 does both jobs, the temperature network before TW23 (R20); naming_s0 is v3_s0's data and recipe
-with the temperature loss off; species_s0 adds ECOSoundSet train; xd_N1 and xd_N1b add the expanded data (seeds 0
-and 1); C1 is species_s0's recipe at seed 1; T0 to T5 are temperature recipe runs at seed 1 (T0 the current
+Networks named below: v3_s0 does both jobs, the temperature network before TW23 (R20); naming_s0 is v3_s0's data and
+recipe with the temperature loss off; species_s0 adds ECOSoundSet train; xd_N1 and xd_N1b add the expanded data
+(seeds 0 and 1); C1 is species_s0's recipe at seed 1; T0 to T5 are temperature recipe runs at seed 1 (T0 the current
 recipe); S1 and S3 are species recipe runs at seed 0.
 
 ## Open questions
@@ -27,12 +28,12 @@ recipe); S1 and S3 are species recipe runs at seed 0.
 | Q | Question | What would answer it | Evidence so far |
 |---|---|---|---|
 | Q1.3 | Should the two networks train for different lengths? | each length in its own matched run | naming_s0 plateaus by stage 3 pass 2; T1 (14 passes) and T4 (8) change the stages as well as the length (Q3.2, Q3.3) |
-| Q1.5 | What tells convergence from noise in val? | per-pass spread across seeds of one recipe | same-computation stage-1 gaps of 2.1, 2.7, 1.0 and 0.3 points a pass; S1's 3-pass mean rises 1.4 points while its last three passes sit at 71.5% |
+| Q1.5 | What tells convergence from noise in val? | per-pass spread across seeds of one recipe | same-computation stage-1 gaps of 2.1, 2.7, 1.0 and 0.3 points a pass; S1's 3-pass mean rises 1.4 points while its last three passes score 71.5% |
 | Q2.4 | Should layers have different learning rates? | a run changing the ratio | fixed at 1e-4 for the ResNet and 1e-3 for the rest |
 | Q4.1 | What rule picks alpha? | a sweep with a rule fixed before it | two schedules only (Q4.5) |
 | Q4.2 | Is alpha 0.5 the best compromise? | the sweep of Q4.3 | no run compares 0.5 with another value |
 | Q4.3 | Would alpha 0, 0.25, 0.5, 0.75 or 1 do better? | the sweep, on species-balanced top-1 | not run |
-| Q4.4 | Does repeating rare-species recordings help or memorise? | per-species train and val accuracy by species size | stage 1 draws one recording up to 14.0 times a pass (1.7 uniform, 88.5 species-uniform; experiments/diversity/README.md) |
+| Q4.4 | Does repeating rare-species recordings help or memorise? | per-species train and val top-1 by species size | stage 1 draws one recording up to 14.0 times a pass (1.7 uniform, 88.5 species-uniform; experiments/diversity/README.md) |
 | Q4.6 | Should hard species get more draws? | a run weighting draws by per-species error | not run |
 | Q4.7 | Should the networks sample differently? | a matched sampling run on each network | sampling screened on the species network only; temperature-bin draws on fold-1 train are arithmetic only (Q7.5) |
 | Q4.8 | Can draws balance diversity rather than count? | tempered species-then-recordist draws (species n^0.5, recordist m^0.5) against the current recipe | draw arithmetic only (Q5.3); the one recordist-draw run also changes regularisation (+0.29 °C pooled, +0.08 to +0.51; experiments/warming_twins/README.md) |
@@ -45,7 +46,7 @@ recipe); S1 and S3 are species recipe runs at seed 0.
 | Q6.5 | Should the networks reject unfamiliar insects? | a rejection test on species held out of training | calibration error 0.051 to 0.063 on known species; no unknown-species test; 16 xeno-canto and 73 iNaturalist species outside the 203 pass a 20-recording bar (experiments/sourcing/README.md) |
 | Q6.7 | How much data does a supported species need? | a support rule tested on held-out data | the gain over the species average does not grow steadily with recordings (experiments/song_features/README.md) |
 | Q7.2 | What limits temperature accuracy? | label cleaning, tempered temperature draws, new thermometer recordists, a data curve | no factor isolated (Q7.3, Q7.5, Q7.6); temperature training has 26 recordists, five holding 96.9%; v3 beats v1 by 0.61 °C recordist-balanced; the seed gap (0.21 °C) exceeds the margin over the species mean at seed 1 (0.15 °C) (experiments/temp_labels/README.md, experiments/song_features/README.md) |
-| Q7.5 | Can temperature ranges be balanced within a species? | a tempered temperature-balanced run at the same seed | tempered draws keep 84% of the effective sample at 9.5 draws a pass; 115 val recordings sit in bins with no train recording of their species (experiments/temp_labels/README.md) |
+| Q7.5 | Can temperature ranges be balanced within a species? | a tempered temperature-balanced run at the same seed | tempered draws keep 84% of the effective sample at 9.5 draws a pass; 115 val recordings fall in bins with no train recording of their species (experiments/temp_labels/README.md) |
 | Q7.6 | Should reliable labels count more? | a run dropping non-measurements and down-weighting lamp-heated labels | tiers on fold-1 train: 6,232 no caveat, 916 unusual condition, 396 not the insect's temperature, 50 not a measurement (experiments/temp_labels/README.md, experiments/song_features/README.md; D8) |
 | Q7.8 | Would a reader trained on the naming network's probabilities beat v3_s0? | that reader, fixed before it runs | only swaps tested: naming_s0's makes it worse (+0.31 °C, +0.01 to +0.67), xd_N1's +0.075 (experiments/temp_posterior) |
 | Q8.4 | How many runs establish a gain? | a power estimate from a measured seed distribution | rates of the dev-set rule in notes/DECISIONS.md R14; what fold-1 val can show in experiments/naming_checks/evidence.md, section 5 |
@@ -61,17 +62,17 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
 - **Status:** Inconclusive
 - Cross-fitted stopping (200 recordist splits, `model/select_pass.py`) against the final pass: 2 of 5 temperature
   runs gain (T5 +0.144, T3 +0.236 °C; T0 -0.060, T1 -0.067, T4 -0.027; mean +0.045), species S1 +1.5 and S3 -1.2
-  points. The results miss the pre-set rule (a mean of at least 0.05 °C, or 1 point), and final-pass weights stay. One seed
-  per run, no ranges (experiments/train_method/README.md). naming_s0's val top-1 stays within 3 points of its final
-  65.5% from stage 3 pass 2 on (experiments/diagnostics/README.md).
+  points. The results miss the pre-set rule (a mean of at least 0.05 °C, or 1 point), and the runs keep final-pass
+  weights. One seed per run, no ranges (experiments/train_method/README.md). naming_s0's val top-1 stays within 3
+  points of its final 65.5% from stage 3 pass 2 on (experiments/diagnostics/README.md).
 - **Would change it:** the same cross-fit over several seeds of one recipe per network.
 
-### Q1.2. At what point does additional training lead to memorization rather than improved generalization?
+### Q1.2. At what point does additional training lead to memorisation rather than improved generalisation?
 
 - **Status:** Preliminary
-- The evidence measures overfitting, not memorisation: v3_s0 train error 0.89 °C against 3.38 on val; naming_s0 train top-1
-  99.7% against 65.5%; v3_s0's val error rises through stage 2 (3.39 to 3.62 °C) and recovers to 3.38 in stage 3
-  (notes/METHOD.md, experiments/diagnostics/README.md).
+- The evidence measures overfitting, not memorisation: v3_s0 train error 0.89 °C against 3.38 on val; naming_s0 train
+  top-1 99.7% against 65.5%; v3_s0's val error rises through stage 2 (3.39 to 3.62 °C) and recovers to 3.38 in stage
+  3 (notes/METHOD.md, experiments/diagnostics/README.md).
 - Runs that hold a high rate or weight temperature less peak early and drift: T5 3.11 °C at pass 3, 3.40 at the end;
   T3 3.09, then 3.48; T4 3.24 at pass 3 of 8, then 3.37. One seed each.
 - **Would change it:** train and val curves across seeds; a probe aimed at stored recordings.
@@ -89,11 +90,11 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
 - **Status:** Inconclusive
 - All runs keep EMA weights (0.999) at the final pass. Averaging the predictions of a run's last 4 passes: T0
   -0.016 °C (range -0.071 to +0.035), S1 +0.4 and S3 -1.0 points (experiments/ensembles/README.md).
-- Averaged weights of the expanded runs' last passes stay unadopted (experiments/naming_checks/evidence.md, section 2).
-  No run compares EMA against raw weights.
+- No network of record uses averaged weights of the expanded runs' last passes
+  (experiments/naming_checks/evidence.md, section 2). No run compares EMA against raw weights.
 - **Would change it:** an EMA against raw comparison; more seeds.
 
-## 2. Learning rate and optimization
+## 2. Learning rate and optimisation
 
 ### Q2.2. Is a continuous learning-rate decay better than the current stage-based restarts?
 
@@ -104,7 +105,7 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
   falls. One seed; not run for temperature.
 - **Would change it:** more seeds of S1; the same comparison on the temperature network.
 
-### Q2.3. Can adaptive learning-rate reduction improve generalization?
+### Q2.3. Can adaptive learning-rate reduction improve generalisation?
 
 - **Status:** Inconclusive
 - T5 (reduce-on-plateau in the joint stage) minus T0: +0.137 °C recordist-balanced (range -0.25 to +0.51); minus T1,
@@ -126,8 +127,8 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
 
 - **Status:** Inconclusive
 - T4 (joint from the start, 8 passes) minus T0: +0.106 °C recordist-balanced (range -0.30 to +0.48), pooled +0.11
-  (-0.46 to +0.31). T4 also shortens training, so the run does not isolate order. It names 6.7 points worse (-10.6 to +0.7);
-  fed the true species it scores 0.24 °C better than T0 (-0.63 to +0.15), a weighting effect (Q7.3).
+  (-0.46 to +0.31). T4 also shortens training, so the run does not isolate order. It names 6.7 points worse (-10.6 to
+  +0.7); fed the true species it scores 0.24 °C better than T0 (-0.63 to +0.15), a weighting effect (Q7.3).
 - A temperature-only network is worse pooled, +0.23 °C (+0.09 to +0.64), but recordist-balanced +0.35 (-0.02 to
   +0.78) spans zero (experiments/split_networks/README.md).
 - **Would change it:** more seeds of T4; a joint-from-start run of T0's length.
@@ -141,12 +142,11 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
   to +0.58), so this mostly reflects T0 (experiments/temp_labels/README.md).
 - **Would change it:** more seeds of T1.
 
-### Q3.3. Would joint training from initialization produce better results?
+### Q3.3. Would joint training from initialisation produce better results?
 
 - **Status:** Inconclusive
 - T4 minus T0: +0.106 °C recordist-balanced (range -0.30 to +0.48), species-balanced top-1 -6.7 points (-10.6 to
-  +0.7).
-  One seed, and 8 joint passes against T0's 18 in three stages. The true-species description is in Q3.1.
+  +0.7). One seed, and 8 joint passes against T0's 18 in three stages. The true-species description is in Q3.1.
 - **Would change it:** more seeds; a joint-from-start run of matched length.
 
 ### Q3.4. What is the optimal balance between species loss and temperature loss?
@@ -164,8 +164,8 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
 - **Status:** Preliminary
 - The naming cost is large: naming_s0 minus v3_s0 +10.6 points top-1 (+4.8 to +12.4), +11.3 species-balanced (+4.3
   to +15.7), pre-set 2-point rule met. The temperature benefit is smaller (Q3.1).
-- The cause stays unidentified: gradients are uninformative at end-state weights, and the draw switch and rate
-  restart alone do not cause the drop. Halving the temperature loss raises naming by 4.1 points (Q3.4); naming_s0's
+- No run identifies the cause: gradients are uninformative at end-state weights, and the draw switch and rate restart
+  alone do not cause the drop. Halving the temperature loss raises naming by 4.1 points (Q3.4); naming_s0's
   probabilities in v3's reader make it worse (+0.31 °C, +0.01 to +0.67).
 - **Would change it:** gradients or probes on the saved per-pass weights of the T runs; more seeds of T3 and T4.
 
@@ -177,7 +177,7 @@ species-balanced or 0.05 °C, with every range including zero (experiments/train
   (experiments/train_method/README.md).
 - **Would change it:** a variant confirmed on one network and then tested on the other.
 
-## 4. Species sampling and alpha optimization
+## 4. Species sampling and alpha optimisation
 
 Stage 1 draws a species in proportion to its train recordings to the power 0.5 (alpha 0.5); stages 2 and 3 draw
 recordings uniformly (`model/train_flagship.py`). species_s0 names 99.9% of a train subsample, so every val error is
@@ -217,8 +217,8 @@ median is 2.75 on fold-1 train plus ECO-train and 1.98 on fold-1 train alone (ex
   -5.7 (-21.2 to +19.4); v3_s0 temperature +0.29 °C (-0.77 to +1.32); naming_s0 -14.5 (-33.3 to +4.1)
   (experiments/cheap_reads/README.md, experiments/diversity/README.md). Every range spans zero.
 - Recordist confounds rate (Poveda is 79% of val's low-rate group). The expanded set moves the low-rate share of
-  training to about 52%, and xd_N1's low-rate val recordings do not score lower (experiments/naming_checks/evidence.md,
-  section 3).
+  training to about 52%, and xd_N1's low-rate val recordings do not score lower
+  (experiments/naming_checks/evidence.md, section 3).
 - **Would change it:** a low-rate simulation run scored by rate group.
 
 ### Q5.8. How much more suitable audio exists for the class species, from which recordists, and under what licence?
@@ -235,25 +235,25 @@ median is 2.75 on fold-1 train plus ECO-train and 1.98 on fold-1 train alone (ex
   D41 (notes/DECISIONS.md D46).
 - **Would change it:** a host that passes D41 with class-species recordings from new recordists.
 
-## 6. Generalization and supported species
+## 6. Generalisation and supported species
 
 43 of 91 val species have 5 or more val recordings and 48 have a single val recordist, so most per-species numbers
 are rough (experiments/per_species/).
 
-### Q6.1. How accurately can the model recognize known species from completely unfamiliar recordings?
+### Q6.1. How accurately can the model recognise known species from completely unfamiliar recordings?
 
 - **Status:** Preliminary
 - xd_N1 on recordist-disjoint val: top-1 73.2%, species-balanced 63.6%, recordist-balanced 78.8%, top-5 87.9% (D40);
   species_s0 70.4% (62.6 to 78.4), 60.7% (52.2 to 69.4), 70.5% (61.0 to 80.1)
   (experiments/species_specialist/scores.json).
-- Val has guided choices, so this is development data. Averages of seeds stay unadopted (notes/DECISIONS.md R12,
-  R13; experiments/ensembles/README.md).
+- Val has guided choices, so this is development data. R12 and R13 adopt no average of networks
+  (notes/DECISIONS.md; experiments/ensembles/README.md); R19 then adopts NZ4, the average of xd_NZ0 to xd_NZ3.
 - **Would change it:** one evaluation on the locked test set with the final networks.
 
 ### Q6.2. How does performance vary across common and rare species?
 
 - **Status:** Preliminary
-- Species-balanced top-1 sits about 10 points under pooled for every network (60.7 against 70.4 for species_s0, 63.6
+- Species-balanced top-1 is about 10 points under pooled for every network (60.7 against 70.4 for species_s0, 63.6
   against 73.2 for xd_N1); the ECO fine-tune gains most on species-balanced (+4.8, +0.7 to +8.6).
 - Removing the species prior costs species_s0 3.3 points pooled (-8.2 to -1.5) and 2.4 species-balanced (-4.6 to
   -0.4); between half and full strength there is no reliable effect (experiments/cheap_reads/README.md, R5).
@@ -287,7 +287,7 @@ are rough (experiments/per_species/).
   (-9.7 pooled, -14.3 to -4.9), mostly from its 14 kHz input: on the 34 val species singing mainly above 14 kHz it
   names 5.3% against 33.5%.
 - On native ECO-train audio 21.3% against 23.7% (-2.4, -5.3 to +1.7). Every frozen probe is 20 points or more under
-  the fine-tuned networks. No run fine-tunes Cnn14; the ResNet-18 stays (notes/DECISIONS.md N3).
+  the fine-tuned networks. No run fine-tunes Cnn14; the networks keep the ResNet-18 (notes/DECISIONS.md N3).
 - **Would change it:** a fine-tuned comparison on one input; an audio-pretrained model reaching 22 kHz whose training
   data excludes val and test.
 
@@ -300,12 +300,12 @@ Fold-1 train's temperature labels come from 26 recordists, five of whom hold 7,3
 ### Q7.1. Why has additional data improved species recognition but not temperature prediction?
 
 - **Status:** Inconclusive
-- The ECO fine-tune leaves temperature unchanged: pooled +0.01 °C (-0.19 to +0.11); ECO-train's 744 recordings with an
-  air temperature are 721 from one recordist (experiments/diagnostics/README.md).
+- The ECO fine-tune leaves temperature unchanged: pooled +0.01 °C (-0.19 to +0.11); ECO-train's 744 recordings with
+  an air temperature are 721 from one recordist (experiments/diagnostics/README.md).
 - The 767 BioAcoustica thermometer recordings on 106 species, from 6 new units of which two hold 763, make TB worse
   than its control: +0.44 °C (+0.12 to +0.78), rejected (notes/DECISIONS.md D39).
-- Temperature training rests on 26 recordists, five holding 96.9% (experiments/temp_labels/README.md); the pre-download
-  survey counts are in experiments/sourcing/README.md.
+- Temperature training rests on 26 recordists, five holding 96.9% (experiments/temp_labels/README.md); the
+  pre-download survey counts are in experiments/sourcing/README.md.
 - **Would change it:** labels from more new recordists than two.
 
 ### Q7.3. Why does providing the correct species improve temperature predictions only slightly?
@@ -318,17 +318,18 @@ Fold-1 train's temperature labels come from 26 recordists, five of whom hold 7,3
   recordists favour T4 and 30 favour T0, and the error after removing each species' offset is 2.40 °C for both
   (experiments/temp_labels/README.md).
 - Error by naming confidence (under 0.5 minus 0.5 or more: +0.92 °C for v3_s0, -0.05 to +1.97) vanishes against the
-  species-mean baseline (-0.07, -0.91 to +0.85). Better namers' posteriors in v3_s0's reader do not help
+  species-mean baseline (-0.07, -0.91 to +0.85). Better naming networks' probabilities in v3_s0's reader do not help
   (experiments/temp_posterior, notes/DECISIONS.md N2).
 - **Would change it:** a reader trained with the probabilities it will receive (Q7.8).
 
 ### Q7.4. What keeps the model from relying excessively on average temperatures associated with each species?
 
 - **Status:** Inconclusive
-- A slope of 0.23 means the network pulls predictions to species means. Warming twins teach a response to sped-up copies
-  (0.73) but no real-recording gain: slope +0.001 (-0.07 to +0.05) (experiments/warming_twins/README.md).
+- A slope of 0.23 means the network pulls predictions to species means. Warming twins teach a response to sped-up
+  copies (0.73) but no real-recording gain: slope +0.001 (-0.07 to +0.05) (experiments/warming_twins/README.md).
 - No recipe variant moves the slope beyond its range (T4 +0.04, -0.03 to +0.11; T3 +0.00, -0.05 to +0.03; T0 0.19).
-  Evenly spread train temperatures do not give a steeper slope (-0.10, -0.44 to +0.31; experiments/temp_labels/README.md).
+  Evenly spread train temperatures do not give a steeper slope (-0.10, -0.44 to +0.31;
+  experiments/temp_labels/README.md).
 - **Would change it:** a method that raises the within-species slope on real recordings with a range excluding zero.
 
 ### Q7.7. Which species possess sufficient acoustic temperature information to reach the target accuracy?
@@ -341,7 +342,7 @@ Fold-1 train's temperature labels come from 26 recordists, five of whom hold 7,3
 
 ## 8. Evaluation and experimental methodology
 
-### Q8.3. How much of an observed improvement comes from better training rather than random initialization?
+### Q8.3. How much of an observed improvement comes from better training rather than random initialisation?
 
 - **Status:** Preliminary
 - One seed pair per recipe (notes/DECISIONS.md E3): temperature 0.21 °C (range -0.13 to +0.59), naming -0.4 points

@@ -1,10 +1,10 @@
 # Flagship CNN v3: design and results
 
-The combined network v3_s0 (naming has since moved to xd_N1 and then NZ4, temperature to TW23:
-`notes/DECISIONS.md` D40, R19, R20) scores once on fold-1 validation (794 recordings, 91 species, 59 recordists) at the last pass,
-recording level. The test set stays locked. Every number has a 95% recordist-bootstrap range, and a difference
-counts only if its range excludes zero. Raw scores: `data/.cache/flagship/v3_s0/score.json`. The reasons behind
-each design choice are at the end.
+The combined network v3_s0 (naming has since moved to xd_N1 and then NZ4, temperature to TW23: `notes/DECISIONS.md`
+D40, R19, R20) scores once on fold-1 validation (val: 794 recordings, 91 species, 59 recordists) at the last pass,
+recording level. The test set is still locked. Every number has a 95% recordist-bootstrap range, and a difference
+counts only if its range excludes zero. Raw scores: `data/.cache/flagship/v3_s0/score.json`. The reasons behind each
+design choice are at the end.
 
 ## Final architecture
 
@@ -33,11 +33,11 @@ ultrasound and low bands; augmentation (time shift, song gain, frequency masks, 
 
 The within-species slope is the prediction change per true degree, over species with 3 or more recordings.
 Calibration reads the softmax of the recording's mean logits; expected calibration error uses 15 equal-width
-confidence bins. The subset without Poveda, val's largest recordist, serves as a second development view, since a
-new recordist-disjoint dev split would need its own training run. Well-represented species, fixed from train before
-scoring, have at least 4 independent outings (person plus date) and at least a 6 °C range. A full-band group is the
-highest octave band the native rate (`data/decoded.csv`) holds entirely; a band that Nyquist cuts counts as
-unavailable.
+confidence bins. The subset without Poveda, val's largest recordist, serves as a second development view, since a new
+recordist-disjoint development split would need its own training run. Well-represented species, fixed from train
+before scoring, have at least 4 independent outings (recordist plus date) and at least a 6 °C range. A full-band
+group is the highest octave band the native rate (`data/decoded.csv`) holds entirely; a band that Nyquist cuts counts
+as unavailable.
 
 ### Naming (big gain)
 
@@ -46,9 +46,9 @@ unavailable.
 | Top-1 | 19.5% | **54.7%** [48.7, 66.7] | 55.3% | 38.0% |
 | Species-balanced top-1 | 13-14% | **44.4%** [39.4, 55.1] | 45.1% | 32.6% |
 | Top-5 | 41% | **78.6%** [72.7, 86.2] | 79.0% | 65.6% |
-| Calibration error | | 0.05 (confidence 54% vs accuracy 55%) | | |
+| Calibration error | | 0.05 (confidence 54% vs top-1 55%) | | |
 
-With the rhythm branch switched off, this network loses a third of its naming. Switching ultrasound off changes
+With the rhythm branch switched off, this network loses a third of its top-1. Switching ultrasound off changes
 nothing on this val set, where 71% of recordings are at 44.1 or 48 kHz (`experiments/cheap_reads/README.md`) and
 cannot fill the ultrasound channels.
 
@@ -68,18 +68,18 @@ Differences whose range excludes zero:
 - vs the probe: partial correlation +0.10. Error is a tie.
 - Rhythm off costs 0.23 °C pooled and 0.32 °C recordist-balanced.
 
-Without the largest validation recordist (351 recordings left): 3.22 °C, a tie with v1 (3.26) and the probe (3.21).
+Without Poveda (351 recordings left): 3.22 °C, a tie with v1 (3.26) and the probe (3.21).
 
 ## What the diagnostics say
 
-- **True species.** Feeding this network the true species barely moves its temperature error. The pooled error improves by
-  only 0.17 °C (range includes zero), to about 3.2 °C, and the recordist-balanced error does not improve (3.06
-  to 3.18). So naming mistakes aren't what limits this network's temperature. A network trained with better
-  naming, or a reader trained on other probabilities, could still do differently.
-- **Within a species.** This network reads temperature weakly within a species. The flagship hears temperature
-  within a species 2.4 times better than v1 (slope 0.23 vs 0.09), and this survives removing place, day and hour.
-  But a slope of 0.23 means a recording 10 °C warmer moves the prediction by only 2.3 °C; the network pulls the
-  rest toward each species' typical temperature. What limits the slope stays unmeasured.
+- **True species.** Feeding this network the true species barely moves its temperature error. The pooled error
+  improves by only 0.17 °C (range includes zero), to about 3.2 °C, and the recordist-balanced error does not improve
+  (3.06 to 3.18). So naming mistakes are not what limits this network's temperature error. A network trained with
+  better naming, or a reader trained on other probabilities, could still do differently.
+- **Within a species.** This network reads temperature weakly within a species. Its slope is 2.4 times v1's (0.23 vs
+  0.09), and the gain survives removing place, day and hour. But a slope of 0.23 means a recording 10 °C warmer moves
+  the prediction by only 2.3 °C; the network pulls the rest toward each species' typical temperature. No run measures
+  what limits the slope.
 - **Overfitting.** The network overfits its training recordings. Train error falls to 0.89 °C (naming 95%) while
   val stays at 3.4 °C. Val naming peaks at 58% after the naming stage and slips once temperature training begins.
 - **Recorder confounding.** Lower, not higher: recordist-balanced error improves most, and dropping ultrasound
@@ -94,8 +94,8 @@ Without the largest validation recordist (351 recordings left): 3.22 °C, a tie 
   excluded), not the insect's body temperature (shade, sun, microhabitat).
 - One split. A second seed of the same recipe (T0) scores 3.26 °C recordist-balanced against 3.06 (seed gap
   0.21 °C, `experiments/train_method/seed_gap_temp.json`). Ranges are wide (about 1 °C on pooled error).
-- With the true species fed in, this network reaches 3.2 °C. That's a limit of this network, not of the data;
-  the under-2 °C target stays open.
+- With the true species fed in, this network reaches 3.2 °C. That is a limit of this network, not of the data; the
+  under-2 °C target is still open.
 
 ## What followed
 
@@ -108,19 +108,18 @@ backbone; `experiments/pretrained_probe/` holds a frozen-feature probe of an Aud
 These choices predate training. Where the original plan differs from "Final architecture" above (one
 spectrogram channel, K = 4 readings, 12 passes, no transformer over windows), the final architecture is what runs.
 
-- Background: a per-recording p10 floor replaces the median. Continuous singers' song sits 9.9 dB above the
-  median background but 27.3 dB above a p10 floor (continuous Acrididae 5.8 vs 19.4 dB). The song detector keeps
-  the median.
-- Loudness traces sit relative to the recording's own quiet level, because absolute level follows recorder gain
-  and so identifies the recordist.
-- Ultrasound and low bands join the input: 23% of train recordings sing above 22 kHz (Tettigoniidae 30%), and mole
-  crickets sing at 1 to 2 kHz.
+- Background: a per-recording p10 floor replaces the median. Continuous singers' song is 9.9 dB above the median
+  background but 27.3 dB above a p10 floor (continuous Acrididae 5.8 vs 19.4 dB). The song detector keeps the median.
+- Loudness traces are relative to the recording's own quiet level, because absolute level follows recorder gain and
+  so identifies the recordist.
+- Ultrasound and low bands join the input: 23% of train recordings have song above 22 kHz (Tettigoniidae 30%), and
+  mole crickets sing at 1 to 2 kHz.
 - Ultrasound reaches temperature only by changing the named species. Its presence pattern reveals the recorder's
   sample rate (61% of val is native 44.1 kHz; native rate is worth 3 to 6 °C in the baselines), so the readings
   leave it out, training applies random cut-offs at 16, 32 or 64 kHz in 30% of draws, and scoring runs with and
   without it, within native-rate groups.
 - Temperature has no free side path: it passes only through each species' own rule, so "temperature through
-  naming" stays testable.
+  naming" is testable.
 - Label smoothing (0.1) applies to the naming loss only; on the temperature path it would pull temperatures toward
   the mean.
 - Training zeroes the rhythm branch in 10% of draws, so scoring with rhythm off is not out of distribution.
@@ -137,6 +136,5 @@ spectrogram channel, K = 4 readings, 12 passes, no transformer over windows), th
 Code fixes before any training: evaluate.py builds any model from run.json and scores last.pt only; every loader
 blanks test temperatures while data/TEST_LOCK exists; the kNN place/day/hour control replaces B3's broken
 partial-correlation control; the instability check uses the temperature loss alone; every checkpoint saves the
-species list, and loading checks it. Unit tests cover the cache, each branch (shapes, a
-hand-checked autocorrelation, a synthetic pulse train recovered at the right rate), and a tiny overfit test of the
-whole network.
+species list, and loading checks it. Unit tests cover the cache, each branch (shapes, a hand-checked autocorrelation,
+a synthetic pulse train recovered at the right rate), and a tiny overfit test of the whole network.
