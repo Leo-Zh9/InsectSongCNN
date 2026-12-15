@@ -574,14 +574,34 @@ mostly reports the species: no method tried raises the tracking inside a species
 
 ### The package
 
-No weights are public, so the command needs six locally trained runs.
+The package reads one local audio file and returns the likeliest species with probabilities, the air temperature, a
+low-confidence flag and warnings, through NZ4 and TW23. It matches the recorded outputs (N7,
+`tools/release_parity.py`). `chirp_thermometer/MODEL_CARD.md` states its scores and limits.
 
-    python -m chirp_thermometer FILE
+    uv run python -m chirp_thermometer recording.wav --top 3
 
-The package goes from one local audio file to the likeliest species with probabilities, the temperature, a
-low-confidence flag and warnings, through NZ4 and TW23, and matches the recorded outputs (N7,
-`tools/release_parity.py`). `tools/export_release.py` builds its release folder from the six runs.
-`chirp_thermometer/MODEL_CARD.md` states its scores and limits.
+On a house cricket (*Acheta domesticus*) recorded by an iNaturalist observer held out of training
+([observation 132507219](https://www.inaturalist.org/observations/132507219), CC0, August Frisk) it prints:
+
+    {
+     "species": [
+      {"name": "Acheta domesticus", "family": "Gryllidae", "probability": 0.913188},
+      {"name": "Gryllus bimaculatus", "family": "Gryllidae", "probability": 0.010209},
+      {"name": "Gryllodes sigillatus", "family": "Gryllidae", "probability": 0.004384}
+     ],
+     "temperature_c": 20.7944,
+     "low_confidence": false,
+     "song_windows": 5,
+     "read_seconds": 29.04,
+     "warnings": []
+    }
+
+The observation carries no temperature, so this reading has no truth to check against.
+
+The weights are six networks, 507 MB in all, and are not public yet. `tools/export_release.py` writes them to
+`data/.cache/release/v1/` from the six training runs; `--release DIR` points the command at another copy. Read the
+temperature only for lossless files of the 203 classes, and treat readings below 16 °C or above 28 °C as rough
+(Results).
 
 ### Reproduce
 
@@ -617,6 +637,27 @@ NZ4's species probabilities. The controls xd_TC2 and xd_TC3 are the same line wi
     nice -n 10 uv run --offline python -I experiments/temp_posterior/extract.py xd_TW2    # per run, controls too
     uv run --offline python -I experiments/weather_labels/fresh_seeds.py 2 3
     uv run --offline python -I experiments/weather_labels/scorecard.py
+
+## Paper and citation
+
+[`paper/main.pdf`](paper/main.pdf) reports the temperature study: TW23 against a chirp-rate rule on recordists
+new to both. `paper/make_figures.py` rebuilds every figure, table and number in it from files in this repository:
+
+    uv run --with matplotlib python -I paper/make_figures.py
+
+To cite the study or the models:
+
+```bibtex
+@misc{zhang2026chirp,
+  author       = {Zhang, Leo},
+  title        = {Reading air temperature from insect song on unseen recordists: a neural network against
+                  chirp-rate rules},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Leo-Zh9/InsectSongCNN}}
+}
+```
+
+`CITATION.cff` holds the same entry for GitHub's citation button.
 
 ## References
 

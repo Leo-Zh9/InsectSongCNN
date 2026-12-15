@@ -1,0 +1,328 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{times}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Reading air temperature from insect song on unseen recordists}, pdfauthor={Leo Zhang}}
+\setlength{\tabcolsep}{4pt}
+
+\input{generated/numbers.tex}
+
+\title{Reading air temperature from insect song on unseen recordists:\\a neural network against chirp-rate rules}
+\author{Leo Zhang\\University of Waterloo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many crickets, katydids and grasshoppers sing faster when it is warmer, and per-species chirp-rate rules in the
+tradition of Dolbear's law turn that into a thermometer. I test whether a convolutional network does better on
+recordings from people it never heard in training. The data are \nTrain{} public recordings from
+\nTrainRecordists{} recordists who typed an air temperature beside their upload, plus 647 recordings labelled from
+the nearest weather station; the network names the species first and reads temperature through the predicted
+species. On \nVal{} validation recordings of \nValSpecies{} species from \nValRecordists{} recordists, none in
+training, the network's mean absolute error is \twRec{}\,\textdegree C with each recordist weighted equally, against
+\brRec{}\,\textdegree C for a chirp-rate rule fitted on the same training data and given the true species (paired
+difference \dRecBR{}\,\textdegree C, 95\% recordist bootstrap). Pooled over recordings the two tie (\twPooled{}
+against \brPooled{}\,\textdegree C). Per recordist the network's error runs from \twRecBest{} to
+\twRecWorst{}\,\textdegree C, and above 28\,\textdegree C it is worse than the rule. The estimate mostly reflects
+each species' usual temperature: inside a species the prediction moves \twSlope{}\,\textdegree C per degree, and
+inside one recordist's recordings of one species, away from the largest recordist, I find no evidence that it
+follows temperature. The code, the per-recording predictions and the figure script are public.
+\end{abstract}
+
+\section{Problem and motivation}
+
+Dolbear observed in 1897 that a cricket's chirp rate rises with air temperature and wrote a linear rule for it
+\citep{dolbear1897}. Later work measured the same coupling, with species-specific slopes, across crickets and
+katydids \citep{walker1962,walker1975,toms1992,martin2000}, and it is a textbook property of insect song
+\citep{gerhardt2002}. A thermometer that works from song alone would let the large public sound archives, where many
+recordings carry no temperature, be read as a record of the conditions they were made in.
+
+Deep networks now name birds and insects from sound \citep{stowell2022,kahl2021,faiss2023,faiss2026insectset459}.
+For temperature, the closest work I found is automated but uses no learned model: Mercier des Rochettes measures the
+stridulation rate of one bush-cricket, \textit{Tettigonia viridissima}, over a season and tests the resulting rule
+against archive recordings \citep{mercier2026}, and Eisen tracks song rate across a year of field recordings
+\citep{eisen2026}. I found no published learned model that estimates air temperature from the songs of many species,
+and none scored on recordists held out from training.
+
+I ask whether a network beats a chirp-rate rule fitted on the same training data, on recordists new to both, and
+whether it does so by reading the song's tempo. It has the lower error when every recordist counts equally, with a
+range that excludes zero. Its predictions barely follow temperature inside a species, though, so the estimate mostly
+reflects each species' usual temperature.
+
+\section{Data}
+
+\paragraph{Temperature-labelled recordings.} The training set is \nTrain{} recordings of Orthoptera from the
+xeno-canto archive \citep{vellinga2015}, listed through its GBIF dataset \citep{gbif_xenocanto_orthoptera}, whose
+recordists typed an air temperature into the upload form. They come from \nTrainRecordists{} recordists, and the five
+largest supply 96.9\% of them. The labels are what the recordist typed: the method of measurement is unknown, and the
+value is air temperature near the recording, not the insect's body temperature. All typed labels stay in, including
+382 from lamp-heated insects and 50 (0.7\%) whose remarks say they are not measurements, such as ``temperature
+unknown''. I added 647 recordings (539 from iNaturalist \citep{gbif_inaturalist}, 108 from xeno-canto) whose label is
+the nearest weather station's hourly reading within 50\,km, from Meteostat \citep{meteostat}, minus
+0.40\,\textdegree C, the mean amount by which station readings exceed typed labels on training data. None of these 647
+comes from a training recordist, so they add new recordists. On 5,422 recordings with both values, typed label and
+station reading differ by 3.64\,\textdegree C on average (per training recordist, 1.92 to 5.23), a rough indication of
+label noise.
+
+\paragraph{Species labels.} The naming networks that feed the temperature reading train on 17,576 recordings across
+203 classes: the xeno-canto set, ECOSoundSet \citep{funosas2026ecosoundset_data,funosas2026ecosoundset}, iNaturalist
+observations, BioAcoustica \citep{baker2015} and further xeno-canto rows outside the split. No recordist of the
+validation set is among them.
+
+\paragraph{Validation.} The validation set holds \nVal{} recordings of \nValSpecies{} species from \nValRecordists{}
+recordists, none of whom appears in any training set. One recordist holds \nLargest{} of them, so I also report every
+result without that recordist. Typed labels run from 9 to 40\,\textdegree C with a median of 25\,\textdegree C. A
+separate test split exists and is locked: no code in the repository computes a test prediction while the lock file
+exists, and no number in this paper comes from it.
+
+\paragraph{Sources and licences.} Each recording keeps its own Creative Commons licence. Of the typed-label training
+recordings, \bysaTrain{} are CC BY-SA 4.0, \ncsaTrain{} CC BY-NC-SA 4.0, \ndTrain{} CC BY-NC-ND 4.0 and one CC BY 4.0;
+of the validation recordings, \ncsaVal{} are CC BY-NC-SA 4.0 and \ndVal{} CC BY-NC-ND 4.0, the rest CC BY-NC, CC BY or
+CC BY-SA. The added iNaturalist, BioAcoustica and xeno-canto recordings, the 647 station-labelled ones among them,
+enter only under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA; files with a no-derivatives licence or none stay out.
+ECOSoundSet is CC BY-NC 4.0 and Meteostat data are CC BY 4.0. Section~\ref{sec:ethics} discusses what this means for
+the trained weights.
+
+\section{Method}
+
+\paragraph{Input.} Each recording's first 60\,s is cut into 5\,s windows. A window becomes a two-channel dB
+spectrogram at 44.1\,kHz (FFT window 256, hop 64; one channel with the recording's quiet floor removed, one with only
+the overall level removed) and eight loudness traces at 2\,kHz: a broadband envelope and seven octave bands from 1 to
+128\,kHz, read at the recording's native rate. Each trace is relative to the recording's own quiet level, so that
+recorder gain does not identify the recordist. Only lossless files enter the temperature network: MP3 encoders cut
+the top band at a device-dependent edge.
+
+\paragraph{Network.} A ResNet-18 \citep{he2016} initialised from ImageNet reads the spectrogram. I did not use an
+AudioSet model such as PANNs \citep{kong2020}: its input stops at 14\,kHz, and as a frozen feature extractor it named
+species worse than the ImageNet network on this split. A rhythm branch, a 1-D CNN over the broadband trace and the
+bands up to 16\,kHz at 1\,ms steps, computes autocorrelations from 1 to 100\,ms and in log bins up to 2.5\,s,
+stitched across consecutive windows; this is where pulse and chirp rate enter. An ultrasound branch reads the bands
+from 16 to 128\,kHz and feeds the species logits only. A two-layer transformer joins up to four consecutive windows.
+The network outputs species probabilities $p$ and $K=16$ learned readings $r$, and predicts
+\begin{equation}
+  \hat{T} = \sum_s p_s \left( a_s + \mathbf{b}_s^\top \mathbf{r} \right), \qquad
+  \mathbf{b}_s = \mathbf{b}_{f(s)} + \boldsymbol{\delta}_s ,
+\end{equation}
+where $a_s$ is a species base temperature and $\mathbf{b}_s$ a family slope plus a species offset. Temperature can
+only pass through the species, as a chirp-rate rule does, so ultrasound reaches it only by changing the predicted
+species. The network has 22.1M parameters.
+
+\paragraph{Training.} Three stages of 4, 4 and 10 passes: species only, then temperature given the true species,
+then both. Weights are an exponential moving average (0.999), and BatchNorm statistics are recomputed on 2,000
+training windows before scoring. The last pass is the result; no checkpoint is chosen on validation.
+
+\paragraph{The model of record, TW23.} Two runs of this recipe with the 647 station labels added (seeds 2 and 3)
+are averaged. At scoring time each run's readings are combined with the species probabilities of a separate
+four-network naming ensemble, trained on the 17,576 recordings, in place of the run's own. The control is the same
+two seeds without the station labels, read the same way.
+
+\paragraph{Baselines.} Both are fitted on the same \nTrain{} training recordings and both are given the true species,
+which the network is not. The \emph{species mean} predicts the training mean temperature of the species (else genus,
+family, or overall). The \emph{chirp-rate rule} measures a song rate as the largest autocorrelation peak of the
+recording's loudness envelope, inside a band of $\times/\div 1.5$ around the species' median training rate, and
+predicts $a_s + c_f \log(\text{rate})$, with one slope $c_f$ per family fitted on species-centred training data and
+one intercept per species: a Dolbear-style rule on log rate. When no rate is found or the species has no fit, it falls
+back to the species mean (\fallbackPct\% of validation recordings). The \emph{joint network} is an earlier single run
+of the same architecture without station labels and with its own species probabilities.
+
+\section{Evaluation protocol}
+
+\paragraph{Metrics.} Mean absolute error (MAE) pooled over recordings, and recordist-balanced MAE: each recordist's
+own MAE, averaged with equal weight. I treat the recordist-balanced MAE as the main measure, because one recordist
+holds over half of validation and the use case is a new recordist. The \emph{within-species slope} centres truth and
+prediction on each species' validation mean (species with 3 or more recordings) and regresses prediction on truth: 1
+means the prediction follows temperature inside a species, 0 means it only knows the species.
+
+\paragraph{Uncertainty.} Unless stated otherwise, ranges are 95\% intervals from 2,000 bootstrap draws over
+recordists \citep{efron1993}, paired when two methods are compared on the same recordings. Beside each average I give
+the best and worst recordist and species with 5 or more validation recordings, and the error by band of true
+temperature.
+
+\paragraph{Leakage controls.} Every recordist falls on one side of the split. Copies of one recording on several
+sites are grouped and kept together. Added recordings pass a screen of source ids, names, dates, places and audio
+fingerprints against everything held, and added temperature labels come from a station, never from the song. The
+screen leaves a residual: an audit of all held data finds no id match across a split, and 11 validation or test
+recordings with a fingerprint score against a training recording between 0.083 and 0.148, under the copy level of
+0.30 and in the range two different recordings of one species can reach. Loudness is measured relative to each
+recording and MP3s are dropped, because the encoder and the recorder's sample rate could otherwise reveal the
+recordist. A nearest-neighbour model of place, date and hour, fitted on training labels, checks that the network does
+not only guess temperature from where and when a recording was made.
+
+\paragraph{Rules fixed before results.} Each change to the recipe had its adoption rule written into the repository's
+decision log before its run was scored. The station labels were adopted when the mean of two fresh seed pairs, each
+against a same-seed control, was $-0.10$\,\textdegree C or lower with a range excluding zero, both pairs negative and
+the same sign without the largest recordist. That test followed an earlier one: the same labels read through each
+run's own species probabilities, at seeds 0 and 1, gave \dOwnPosterior{}\,\textdegree C, and re-scoring those runs
+through the naming ensemble's probabilities is what prompted the fresh seeds.
+
+\section{Results}
+
+\begin{table}[!t]
+\centering\footnotesize
+\input{generated/table_main.tex}
+\caption{Temperature error on \nVal{} validation recordings from \nValRecordists{} recordists new to every model.
+Brackets: 95\% recordist bootstrap. Right: MAE of the best, median and worst of the \nRecUnits{} recordists with 5 or
+more validation recordings. The species mean and chirp-rate rule are given the true species.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[!t]
+\centering\small
+\input{generated/table_delta.tex}
+\caption{Paired differences, TW23 minus each method (\textdegree C for MAE; negative favours TW23). Ranges from the
+same 2,000 recordist draws.}
+\label{tab:delta}
+\end{table}
+
+\paragraph{Against the chirp-rate rule.} TW23's recordist-balanced MAE is \twRec{}\,\textdegree C against
+\brRec{}\,\textdegree C for the rule, a difference of \dRecBR{}\,\textdegree C (Tables~\ref{tab:main}
+and~\ref{tab:delta}). Without the largest recordist the two read 2.79 and 3.48\,\textdegree C. Pooled over recordings
+the difference is \dPooledBR{}\,\textdegree C: on the largest recordist's 443 recordings the rule does about as well
+as the network. TW23 also beats the species mean (\dRecSM{}\,\textdegree C) and the control without station labels
+(\dRecTC{}\,\textdegree C); against the joint network the range includes zero (\dRecJoint{}\,\textdegree C). Over all
+four seed pairs that exist, the station labels gain \dFourPairs{}\,\textdegree C, and the seed-0 pair alone reads
+\dSeedZero{}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/scatter.pdf}
+\caption{Predicted against typed air temperature for every validation recording. Both methods pull toward the middle
+of the range; the dashed line is a perfect prediction.}
+\label{fig:scatter}
+\end{figure}
+
+\paragraph{Best and worst cases.} Per recordist, TW23 runs from \twRecBest{} to \twRecWorst{}\,\textdegree C and the
+rule from \brRecBest{} to \brRecWorst{}\,\textdegree C (Figure~\ref{fig:recordists}): the network has the lower median
+recordist (3.01 against 3.69) and the higher worst one. Per species with 5 or more recordings (\nSpUnits{} species),
+TW23 runs from \twSpBest{} to \twSpWorst{} and the rule from \brSpBest{} to \brSpWorst{}\,\textdegree C. Over single
+recordings, TW23's median error is \twMedian{}\,\textdegree C and its worst \twWorstOne{}\,\textdegree C. By band of
+true temperature (Figure~\ref{fig:bands}), every method is best between 20 and 28\,\textdegree C. Below
+16\,\textdegree C TW23 predicts too warm (mean signed error $+5.7$\,\textdegree C on 26 recordings from 8 recordists
+at 12 to 16\,\textdegree C, $+8.0$ on 8 from 3 below 12) and above 28\,\textdegree C too cold ($-4.3$ on 239 from 16;
+$-8.3$ on 19 from 8 at 32\,\textdegree C and above). At the hot end the network is worse than the rule (4.40 against
+3.82 at 28 to 32\,\textdegree C; 8.33 against 6.87 at 32\,\textdegree C and above).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/bands.pdf}
+\caption{MAE by band of typed temperature, pooled over recordings in each band.}
+\label{fig:bands}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/recordists.pdf}
+\caption{MAE per validation recordist with 5 or more recordings, TW23 against the chirp-rate rule. Codes replace
+names; R01 is the largest recordist.}
+\label{fig:recordists}
+\end{figure}
+
+\paragraph{By group.} The gain is uneven (Table~\ref{tab:groups}). On katydids TW23 beats the rule by
+1.20\,\textdegree C with a range that excludes zero. On crickets, the group Dolbear wrote his rule for, the three
+methods tie. Tree crickets (\textit{Oecanthus}) read 0.27\,\textdegree C under the rule and 0.75 under the species
+mean, both with ranges that include zero, from 2 species and 11 recordists.
+
+\begin{table}[!t]
+\centering\footnotesize
+\resizebox{\linewidth}{!}{\input{generated/table_groups.tex}}
+\caption{Recordist-balanced MAE (\textdegree C) by subset, 95\% range in brackets; in parentheses the best and worst
+recordist among those with 5 or more recordings in the subset. Last column: paired difference against the rule.}
+\label{tab:groups}
+\end{table}
+
+\paragraph{Is it reading the song?} The within-species slope is \twSlope{} for TW23 against \brSlope{} for the rule
+(difference \dSlopeBR{}): a recording 10\,\textdegree C warmer than its species' average moves TW23's prediction by
+about 2.6\,\textdegree C. The slope survives removing what place, date and hour predict (partial correlation 0.35,
+range 0.16 to 0.49), so it is not only geography. A stricter test holds the recordist fixed: inside cells of one
+recordist and one species with 3 or more validation recordings spanning 2\,\textdegree C or more, away from the
+largest recordist, TW23's slope is \cellSlope{} (\cellRec{} recordings, \cellCells{} cells, \cellRecordists{}
+recordists). Drawing cells gives a range of \cellLo{} to \cellHi{}; drawing recordists gives \cellLoRec{} to
+\cellHiRec{}. On the \stationRows{} of those recordings with an hourly station value, which come from 5 cells and 2
+recordists, the station follows the typed label with a slope of \stationSlope{} and TW23 with \stationRowsTW{}. In the
+largest recordist's cells TW23's slope is \largestSlope{}. Away from that recordist I find no evidence that the
+network follows temperature within a species.
+
+\section{Limitations and failure cases}
+
+\begin{itemize}\itemsep 2pt
+\item Every number comes from one validation split, and the recipe changes behind TW23 were adopted by reading that
+split, under rules fixed in advance. Four seeds of TW23's recipe exist: TW23's pair reads 2.80\,\textdegree C, the
+lowest of the six pairs, which run up to \pairWorst{} and average \pairMean{}; all four together read \allFour{}. The
+locked test split is the unbiased check and has not been run.
+\item Typed labels from 26 recordists, five of whom supply 96.9\%, train the network. Some labels are rounded to
+multiples of 5, and 50 are not measurements at all.
+\item Below 16\,\textdegree C and above 28\,\textdegree C the error is 4.4 to 8.3\,\textdegree C and biased toward
+the middle (Figure~\ref{fig:bands}); at the hot end the rule does better.
+\item The station labels cool the predictions. TW23's mean signed error is \signedTW{}\,\textdegree C against
+\signedTC{} for the control, and at 28\,\textdegree C and above (\nHot{} recordings) its MAE is \hotTW{} against
+\hotTC{}. The station-labelled rows sit about 2\,\textdegree C below the typed rows' level, which may explain the
+shift.
+\item Each species sings in its own season and climate, so knowing the species predicts much of the temperature. I
+tried synthetic warming of songs, stronger regularisation and a loss on label differences within one recordist;
+none lowered the error or raised the tracking on real recordings. Outside the network, 25 hand-measured song features
+beat the species mean by 0.17\,\textdegree C (range 0.04 to 0.26) but tie pulse rate alone.
+\item 112 of the 203 classes have no validation recording. Phone recordings have no temperature score, because no
+held-out phone recording carries a thermometer label. Only the first 60\,s of a file is read.
+\item The file type can act as a level. On held-out iNaturalist recordings of 32 species with both lossy and
+lossless files, TW23's runs read cooler than the control by about 1.25\,\textdegree C on lossless files and by 0.36 to
+0.75 on lossy ones, a gap outside what seed-to-seed variation gives. The station rows are all lossless. The output on
+lossy files deserves caution.
+\end{itemize}
+
+\section{Ethics and data licensing}
+\label{sec:ethics}
+
+All audio is public and was recorded by others. Each recording keeps its licence, and I redistribute none of it: the
+repository holds recording ids, labels and derived predictions only. Because part of the training audio is licensed
+for non-commercial use (CC BY-NC, CC BY-NC-SA, CC BY-NC-ND), I treat the trained weights as non-commercial. \ndTrain{}
+training recordings carry a no-derivatives licence (CC BY-NC-ND); the weights do not contain or reproduce the audio,
+but a user who needs a stricter reading can retrain without them. xeno-canto and iNaturalist now reserve AI training
+or disallow AI crawlers in their robots.txt files. I keep the recordings already downloaded and fetch nothing further
+from those hosts; a check in code tests every new host against these signals and its terms. Weather data come from
+Meteostat under CC BY 4.0. Recordists appear in the released predictions only as codes. The model estimates air
+temperature for ecological study and is not meant for any decision about people.
+
+\section{Reproducibility}
+
+Code: \url{https://github.com/Leo-Zh9/InsectSongCNN} (MIT License). Every number, table and figure in this paper
+comes from files in that repository. With \texttt{uv} and Python 3.12, from the repository root, after data
+preparation, the naming ensemble and the station-labelled caches (repository README):
+
+\begin{small}
+\begin{verbatim}
+# the four temperature runs (Apple GPU); xd_TC2, xd_TC3: no --extra-cache
+uv run --offline python -m model.train_flagship --seed 2 \
+  --extra-cache inat=data/.cache/expand/inat/wx \
+  --extra-cache xc=data/.cache/expand/xc/wx --out data/.cache/flagship/xd_TW2
+# validation readings, then TW23 and the control via the naming ensemble
+uv run --offline python -I experiments/temp_posterior/extract.py xd_TW2 xd_TW3 xd_TC2 xd_TC3
+uv run --offline python -I experiments/weather_labels/fresh_seeds.py 2 3
+# scorecard, four-seed read and spread
+uv run --offline python -I experiments/weather_labels/scorecard.py
+uv run --offline python -I experiments/weather_labels/all_seeds.py
+uv run --offline python -I experiments/spread/spread.py
+# per-recording export, then every figure, table and number (CPU, seconds)
+uv run --offline python -I paper/export_predictions.py
+uv run --with matplotlib python -I paper/make_figures.py
+\end{verbatim}
+\end{small}
+
+\noindent The last command needs only files in the repository. It recomputes every point value from the
+per-recording export, \path{paper/data/val_temperature.csv}, and stops if one disagrees with the scorecard. Data preparation keeps about
+95\,GB of spectrograms. The test split stays locked until the final evaluation.
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

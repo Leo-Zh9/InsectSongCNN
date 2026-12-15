@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "To cite this work, use the entry below."
+title: "Insect Song CNN"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Leo
+repository-code: "https://github.com/Leo-Zh9/InsectSongCNN"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "Reading air temperature from insect song on unseen recordists: a neural network against chirp-rate rules"
+  authors:
+    - family-names: Zhang
+      given-names: Leo
+  year: 2026
+  url: "https://github.com/Leo-Zh9/InsectSongCNN"

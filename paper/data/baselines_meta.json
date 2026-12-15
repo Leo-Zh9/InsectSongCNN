@@ -1,0 +1,29 @@
+{
+ "split": "exp1_fold1",
+ "n_train": 7594,
+ "n_scored": 794,
+ "train_recordists": 26,
+ "licences": {
+  "train": {
+   "by-sa/4.0": 6650,
+   "by-nc-sa/4.0": 843,
+   "by-nc-nd/4.0": 100,
+   "by/4.0": 1
+  },
+  "val": {
+   "by-nc-sa/4.0": 670,
+   "by-nc-nd/4.0": 62,
+   "by-nc/4.0": 46,
+   "by/4.0": 11,
+   "by-sa/4.0": 5
+  }
+ },
+ "B2_fallback_share": 0.10831234256926953,
+ "B2_family_slopes": {
+  "Gryllidae": 14.175505740156876,
+  "Acrididae": 1.9643940483635964,
+  "Trigonidiidae": 19.75386427708319,
+  "Tettigoniidae": 2.0005790533746097,
+  "Gryllotalpidae": 10.051597761409983
+ }
+}
