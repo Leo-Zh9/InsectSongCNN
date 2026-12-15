@@ -325,6 +325,14 @@ uv run --with matplotlib python -I paper/make_figures.py
 per-recording export, \path{paper/data/val_temperature.csv}, and stops if one disagrees with the scorecard. Data preparation keeps about
 95\,GB of spectrograms. The test split stays locked until the final evaluation.
 
+\section*{Declarations}
+
+\textbf{Competing interests.} I declare no competing interests. \textbf{Funding.} This work received no specific
+funding. \textbf{Data and code availability.} The code, the per-recording validation predictions and the figure script are
+at \url{https://github.com/Leo-Zh9/InsectSongCNN}, and the trained weights with credits for every training recording
+are at \url{https://huggingface.co/Leo-Zh9/chirp-thermometer}. The audio stays with its sources under its own licences
+(xeno-canto, iNaturalist, BioAcoustica, ECOSoundSet); the repository lists every recording by id.
+
 \renewcommand{\bibfont}{\small}
 \setlength{\bibsep}{2pt}
 \bibliographystyle{plainnat}
