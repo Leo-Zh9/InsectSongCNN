@@ -30,6 +30,35 @@ recording). A network therefore cannot pass by recognising a familiar microphone
 
 The full report follows.
 
+## The short paper
+
+I wrote the temperature experiment up as a short paper: [`paper/main.pdf`](paper/main.pdf). It asks whether a
+network trained on public recordings beats a per-species chirp-rate rule, in the line of Dolbear's law, on recordists
+it never heard, and whether it does so by reading the song.
+
+I fitted the chirp-rate rule on the same 7,594 training recordings and gave it the true species, which the network
+has to work out for itself. On 794 validation recordings from 59 new recordists, the network's error is 0.68 °C lower
+than the rule's when each recordist counts equally (range −1.25 to −0.14). Pooled over recordings the two tie.
+
+| Mean absolute error, °C | Each recordist equal [95% range] | Pooled | Per recordist: best, median, worst | Within-species slope |
+|---|---|---|---|---|
+| Species mean | 3.41 [2.83, 4.08] | 3.73 | 1.58, 3.75, 5.38 | 0.00 |
+| Chirp-rate rule | 3.48 [2.86, 4.21] | 3.35 | 1.85, 3.69, 4.92 | 0.10 |
+| Combined network (v3_s0) | 3.06 [2.50, 3.70] | 3.38 | 1.88, 3.30, 4.51 | 0.23 |
+| TW23 | **2.80** [2.28, 3.38] | 3.27 | 1.69, 3.01, 5.78 | 0.26 |
+
+The baselines get the true species; the networks do not. Per recordist covers the 13 recordists with 5 or more
+validation recordings. A slope of 1 would mean the prediction follows temperature inside a species.
+
+The averages hide a wide spread. The network's worst recordist does worse than the rule's, and above 28 °C the rule
+wins. What interests me most is what the network reads: inside a species its prediction moves 0.26 °C
+per degree, and inside one recordist's recordings of one species, away from the largest recordist, I find no
+evidence that it follows temperature at all. The estimate mostly reflects each species' usual temperature.
+
+`paper/make_figures.py` rebuilds every number, table and figure in the paper from files in this repository. The six
+trained networks are on Hugging Face at [Leo-Zh9/chirp-thermometer](https://huggingface.co/Leo-Zh9/chirp-thermometer)
+under CC BY-NC-SA 4.0, with credits for every training recording; The package, below, shows how to run them.
+
 ## Results at a glance
 
 | Model | Job | Headline on new recordists | Before |

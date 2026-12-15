@@ -8,6 +8,8 @@ span included; "agent" after generic, every or user is a robots.txt fact and pas
 with a participle) hits unless the participle is an adjective of PASSIVE_OK. Paths: markdown link targets and
 backticked tokens under a top-level folder must be tracked, unless git ignores them; a link's #anchor must name a
 heading of its file, by GitHub's slug rule. Not checked: a first line restating its header, person names.
+One section speaks in the author's first person: under the headings of FIRST_PERSON, "I", "me" and "my" pass; every
+other rule, "we" and "our" included, still applies there.
 """
 import os
 import re
@@ -42,6 +44,8 @@ LINK = re.compile(r"\]\(([^)#\s]+)[^)]*\)")
 ANCHOR = re.compile(r"\]\(([^)#\s]*)#([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)(?:\s+#+)?\s*$")
 TICK = re.compile(r"`([A-Za-z0-9_./-]+)`")
+FIRST_PERSON = {("README.md", "The short paper")}
+FIRST_PERSON_OK = {"I", "me", "my", "My"}
 SCRATCH = re.compile(r"(?i)(^|[_./-])(draft|scratch|tmp|wip|untitled|backup|bak|old|copy)([_./-]|$)")
 
 
@@ -133,10 +137,14 @@ def check():
         return (ROOT / path).read_text(encoding="utf-8") if path in tracked else None
 
     for md in sorted(f for f in tracked if f.endswith(".md")):
-        prev, text = "", (ROOT / md).read_text(encoding="utf-8")
+        prev, text, section = "", (ROOT / md).read_text(encoding="utf-8"), None
         hits += [(md, i, "anchor", link) for i, link in anchor_hits(md, text, read)]
         for i, line in prose_lines(text):
-            hits += [(md, i, rule, match) for rule, match in word_hits(line, prev)]
+            if line.startswith("## "):
+                section = line[3:].strip()
+            mine = (md, section) in FIRST_PERSON
+            hits += [(md, i, rule, match) for rule, match in word_hits(line, prev)
+                     if not (mine and rule == "person" and match in FIRST_PERSON_OK)]
             prev = line
             for shown, rel in path_refs(md, line):
                 norm = os.path.normpath(rel).replace("\\", "/")
