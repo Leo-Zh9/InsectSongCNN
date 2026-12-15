@@ -11,9 +11,19 @@ temperature. Decision ids (N7, R24, D5 and the like) point into `notes/DECISIONS
 - **Output:** JSON with the likeliest species and their probabilities, `temperature_c`, a `low_confidence` flag,
   the count of song windows, the seconds read and a list of warnings (`chirp_thermometer/reading.py`).
 
-Run it on a file; `predict(path)` gives the same reading as a Python dict:
+Weights: https://huggingface.co/Leo-Zh9/chirp-thermometer (CC BY-NC-SA 4.0). Code: https://github.com/Leo-Zh9/InsectSongCNN (MIT).
+Paper: `paper/main.pdf`. With [uv](https://docs.astral.sh/uv/), Python 3.12 or later and ffmpeg:
 
-    python -m chirp_thermometer FILE
+    git clone https://github.com/Leo-Zh9/InsectSongCNN && cd InsectSongCNN
+    uvx --from huggingface_hub hf download Leo-Zh9/chirp-thermometer --local-dir data/.cache/release/v1
+    uv run python -m chirp_thermometer recording.wav
+
+`predict(path)` in `chirp_thermometer/reading.py` gives the same reading as a Python dict, and `--release DIR`
+points the command at weights kept elsewhere.
+
+**Intended use:** research on Orthoptera song and on reading temperature from it, and checking the numbers below.
+Non-commercial only. The temperature reading is a rough estimate for lossless recordings of the 203 classes; it is
+no weather measurement and suits no decision about people or safety.
 
 ## Scores on recordists the networks never heard
 
@@ -118,13 +128,13 @@ reading.
 - **Temperature networks:** the same 7,594 with temperatures typed by 26 recordists, plus 647 recordings with the
   nearest weather station's reading as label, 539 from iNaturalist and 108 from xeno-canto
   (`experiments/weather_labels/README.md`).
-- **xeno-canto licences:** each recording keeps its recordist's licence. The fold-1 train split lists 7,766
-  recordings: 6,710 CC BY-SA, 952 CC BY-NC-SA, **103 CC BY-NC-ND** and 1 CC BY (`data/records.csv` by
-  `data/splits/exp1_fold1.csv`). 7,594 of them reach training, about 100 CC BY-NC-ND ones among them (inferred).
+- **xeno-canto licences:** each recording keeps its recordist's licence. The 7,594 fold-1 train recordings that
+  reach training: 6,650 CC BY-SA, 843 CC BY-NC-SA, **100 CC BY-NC-ND** and 1 CC BY (`paper/data/baselines_meta.json`).
   Vellinga W P, Planqué B, Vellinga W (2026). Xeno-canto - Orthoptera sounds from around the world. Xeno-canto
   Foundation for Nature Sounds. https://doi.org/10.15468/76yp6j via GBIF.org.
 - **Added sources** (D5: CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA only), training and the iNaturalist observers
-  together: iNaturalist 3,734 CC BY-NC, 1,000 CC BY, 122 CC0, 40 CC BY-SA and 10 CC BY-NC-SA; BioAcoustica 797 CC BY
+  together, the 647 station-labelled rows among them (297 CC BY-NC, 192 CC BY, 104 CC BY-NC-SA, 38 CC0, 16 CC BY-SA):
+  iNaturalist 3,734 CC BY-NC, 1,000 CC BY, 122 CC0, 40 CC BY-SA and 10 CC BY-NC-SA; BioAcoustica 797 CC BY
   and 184 CC BY-SA; xeno-canto 862 CC BY-NC-SA, 767 CC BY-SA and 5 CC0. `experiments/expand_data/attribution.csv`
   credits all 7,521. iNaturalist contributors, iNaturalist (2026). iNaturalist Research-grade Observations.
   https://doi.org/10.15468/ab3s5x via GBIF.org. BioAcoustica: https://bio.acousti.ca.
@@ -134,27 +144,34 @@ reading.
 - **Meteostat**, CC BY 4.0. Source: Meteostat and its data providers (NOAA ISD and GHCN-Hourly, Deutscher
   Wetterdienst, METAR and SYNOP).
 - **Use:** non-commercial only (D5): the training audio includes CC BY-NC, CC BY-NC-SA and CC BY-NC-ND
-  recordings. No licence for the weights exists yet. The code carries the MIT License.
-- **Shipped:** the repository carries the package code. The release folder `data/.cache/release/v1/` holds six weight
-  files with `species.json`, `norm.json`, `frontend.json` and `manifest.json`; git ignores it. No weights are public;
-  without that folder the command exits with status 2.
-- **Not shipped:** audio (D1). A weights release needs credits as training recording ids with licence, rights holder
-  and link (D5, P2). `attribution.csv` holds them for the added sources. No such list exists yet for the 7,594 fold-1
-  recordings, and `data/records.csv` cannot serve, since it also holds typed temperatures of validation and test
-  rows.
+  recordings. The weights carry CC BY-NC-SA 4.0 and the code the MIT License.
+- **Shipped:** the repository carries the package code; https://huggingface.co/Leo-Zh9/chirp-thermometer carries the six weight
+  files with `species.json`, `norm.json`, `frontend.json` and `manifest.json` (built by `tools/export_release.py`,
+  assembled by `tools/build_hf_release.py`). Without them the command exits with status 2.
+- **Credits:** the Hugging Face folder lists every training recording with its licence, rights holder and link:
+  `credits/xeno-canto_fold1_train.csv` and `credits/added_sources.csv`. No audio ships (D1), and no list carries a
+  temperature label.
 - **Source sites' terms** (D41, D43): inaturalist.org's robots.txt sets `Content-Signal: search=yes,ai-train=no`;
   xeno-canto.org's disallows AI crawler user agents; files.audioblast.org, BioAcoustica's file host, disallows the AI
   crawler user agents the gate checks and sets `ai-train=no`. The recordings carry their recordists' licences.
   Recordings downloaded before the reservations came to light stay in training, and nothing further comes from those
   hosts.
 
-Open before any upload. No weights are public, and this card settles none of these:
-- **No-derivatives audio:** about 100 fold-1 training recordings are CC BY-NC-ND, a licence D5 keeps out of every
-  added source. Whether network weights count as a derivative of their training audio stays open.
-- **Share-alike audio:** most fold-1 recordings are CC BY-SA or CC BY-NC-SA, with more among the added sources.
-  Whether share-alike reaches the weights stays open.
-- **Reserved AI training:** the three hosts above.
-- **Weight file format.**
+### Licence of the weights
+
+The weights carry CC BY-NC-SA 4.0: anyone may check and build on them, never for commercial gain. The training audio
+does not fit any single licence cleanly:
+- **No-derivatives audio:** 100 training recordings are CC BY-NC-ND. Creative Commons' guidance for AI training reads
+  NoDerivatives as keeping such content out of training data
+  (https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/). These recordings are in the training set.
+- **Share-alike audio:** 6,650 training recordings are CC BY-SA and more are CC BY-NC-SA. Read as binding on the
+  weights, CC BY-SA asks for CC BY-SA and the non-commercial sources ask for a non-commercial licence; no licence
+  meets both. CC BY-NC-SA 4.0 keeps the non-commercial and share-alike terms and does not meet CC BY-SA's
+  same-licence condition.
+- **Whether these terms bind trained weights** depends on jurisdiction: Creative Commons states that its licences
+  apply only where a use needs copyright permission. This card settles no legal question.
+- **Reserved AI training:** the three hosts above reserve AI training in robots.txt. The recordings came before the
+  reservations came to light; nothing further comes from those hosts.
 
 ## How the package compares with the scores above
 

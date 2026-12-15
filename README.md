@@ -560,7 +560,7 @@ mostly reports the species: no method tried raises the tracking inside a species
 
 - **Where it stands.** Sourcing stops: every remaining host fails the D41 gate (D46). The loss on label differences
   ends at its stop rule (R26). NZ4 and TW23 remain the models of record. No run distils the six: a single network
-  reads under them on both tasks (R25). No release is public yet.
+  reads under them on both tasks (R25). Release v1 of the six is on Hugging Face (The package).
 - **What reopens it.** Typed or thermometer labels from recordists outside the 26, or a development set that can
   judge tracking inside a species (R24). A naming retrain waits until new audio reaches 20 thin species with 20
   recordings each from recordists new to the study, 10 of them from 3 or more recordists (E5).
@@ -578,6 +578,12 @@ The package reads one local audio file and returns the likeliest species with pr
 low-confidence flag and warnings, through NZ4 and TW23. It matches the recorded outputs (N7,
 `tools/release_parity.py`). `chirp_thermometer/MODEL_CARD.md` states its scores and limits.
 
+The weights, six networks of 533 MB together, are on Hugging Face at
+[Leo-Zh9/chirp-thermometer](https://huggingface.co/Leo-Zh9/chirp-thermometer) under CC BY-NC-SA 4.0, with the model
+card and credits for every training recording. With [uv](https://docs.astral.sh/uv/) and ffmpeg, from the repository
+root:
+
+    uvx --from huggingface_hub hf download Leo-Zh9/chirp-thermometer --local-dir data/.cache/release/v1
     uv run python -m chirp_thermometer recording.wav --top 3
 
 On a house cricket (*Acheta domesticus*) recorded by an iNaturalist observer held out of training
@@ -598,8 +604,10 @@ On a house cricket (*Acheta domesticus*) recorded by an iNaturalist observer hel
 
 The observation carries no temperature, so this reading has no truth to check against.
 
-The weights are six networks, 507 MB in all, and are not public yet. `tools/export_release.py` writes them to
-`data/.cache/release/v1/` from the six training runs; `--release DIR` points the command at another copy. Read the
+`tools/export_release.py` writes the same files to `data/.cache/release/v1/` from the six training runs, and
+`tools/build_hf_release.py` assembles the Hugging Face folder; `--release DIR` points the command at another copy. The
+weights' licence leaves two points open, stated in the model card: 100 training recordings are CC BY-NC-ND, and CC
+BY-NC-SA does not meet the same-licence condition of the CC BY-SA recordings. Read the
 temperature only for lossless files of the 203 classes, and treat readings below 16 °C or above 28 °C as rough
 (Results).
 
@@ -656,6 +664,8 @@ To cite the study or the models:
   howpublished = {\url{https://github.com/Leo-Zh9/InsectSongCNN}}
 }
 ```
+
+The weights: `Zhang, L. (2026). chirp-thermometer, release v1. https://huggingface.co/Leo-Zh9/chirp-thermometer`.
 
 `CITATION.cff` holds the same entry for GitHub's citation button.
 

@@ -35,7 +35,7 @@ against \brPooled{}\,\textdegree C). Per recordist the network's error runs from
 \twRecWorst{}\,\textdegree C, and above 28\,\textdegree C it is worse than the rule. The estimate mostly reflects
 each species' usual temperature: inside a species the prediction moves \twSlope{}\,\textdegree C per degree, and
 inside one recordist's recordings of one species, away from the largest recordist, I find no evidence that it
-follows temperature. The code, the per-recording predictions and the figure script are public.
+follows temperature. The code, the weights, the per-recording predictions and the figure script are public.
 \end{abstract}
 
 \section{Problem and motivation}
@@ -283,9 +283,13 @@ lossy files deserves caution.
 
 All audio is public and was recorded by others. Each recording keeps its licence, and I redistribute none of it: the
 repository holds recording ids, labels and derived predictions only. Because part of the training audio is licensed
-for non-commercial use (CC BY-NC, CC BY-NC-SA, CC BY-NC-ND), I treat the trained weights as non-commercial. \ndTrain{}
-training recordings carry a no-derivatives licence (CC BY-NC-ND); the weights do not contain or reproduce the audio,
-but a user who needs a stricter reading can retrain without them. xeno-canto and iNaturalist now reserve AI training
+for non-commercial use (CC BY-NC, CC BY-NC-SA, CC BY-NC-ND), I release the six trained networks under CC BY-NC-SA
+4.0 \citep{zhang2026weights}, so others can check the results but not use them commercially. That choice has two
+gaps I state plainly. \ndTrain{} training recordings carry a no-derivatives licence (CC BY-NC-ND), and Creative
+Commons reads NoDerivatives as keeping such content out of training data \citep{cc2025ai}. And \bysaTrain{} training
+recordings are CC BY-SA, whose same-licence condition CC BY-NC-SA does not meet. Whether Creative Commons terms bind
+trained weights at all depends on jurisdiction, since the licences apply only where a use needs copyright
+permission \citep{cc2025ai}. xeno-canto and iNaturalist now reserve AI training
 or disallow AI crawlers in their robots.txt files. I keep the recordings already downloaded and fetch nothing further
 from those hosts; a check in code tests every new host against these signals and its terms. Weather data come from
 Meteostat under CC BY 4.0. Recordists appear in the released predictions only as codes. The model estimates air
@@ -293,8 +297,9 @@ temperature for ecological study and is not meant for any decision about people.
 
 \section{Reproducibility}
 
-Code: \url{https://github.com/Leo-Zh9/InsectSongCNN} (MIT License). Every number, table and figure in this paper
-comes from files in that repository. With \texttt{uv} and Python 3.12, from the repository root, after data
+The code is at \url{https://github.com/Leo-Zh9/InsectSongCNN} under the MIT License. The weights, with the model
+card and the credits of every training recording, are at \url{https://huggingface.co/Leo-Zh9/chirp-thermometer}
+under CC BY-NC-SA 4.0. Every number, table and figure in this paper comes from files in the code repository. With \texttt{uv} and Python 3.12, from the repository root, after data
 preparation, the naming ensemble and the station-labelled caches (repository README):
 
 \begin{small}
