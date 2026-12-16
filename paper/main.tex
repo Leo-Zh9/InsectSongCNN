@@ -299,7 +299,13 @@ temperature for ecological study and is not meant for any decision about people.
 
 The code is at \url{https://github.com/Leo-Zh9/InsectSongCNN} under the MIT License. The weights, with the model
 card and the credits of every training recording, are at \url{https://huggingface.co/Leo-Zh9/chirp-thermometer}
-under CC BY-NC-SA 4.0. Every number, table and figure in this paper comes from files in the code repository. With \texttt{uv} and Python 3.12, from the repository root, after data
+under CC BY-NC-SA 4.0. One command reads a new recording with them, fetching the weights on first use:
+\begin{small}
+\begin{verbatim}
+uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer recording.wav
+\end{verbatim}
+\end{small}
+\noindent Every number, table and figure in this paper comes from files in the code repository. With \texttt{uv} and Python 3.12, from the repository root, after data
 preparation, the naming ensemble and the station-labelled caches (repository README):
 
 \begin{small}

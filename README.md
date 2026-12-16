@@ -1,5 +1,46 @@
 # Insect Song CNN
 
+## Quick start
+
+Name the species and estimate the air temperature on your own recording of a cricket, katydid or grasshopper. It
+needs [uv](https://docs.astral.sh/uv/) and ffmpeg (on macOS `brew install ffmpeg`, on Debian or Ubuntu
+`sudo apt install ffmpeg`):
+
+    uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer recording.wav
+
+The first run installs the package (about 1.4 GB of Python packages, mostly PyTorch) and fetches the weights from
+[Hugging Face](https://huggingface.co/Leo-Zh9/chirp-thermometer) (533 MB, checked file by file against the release
+manifest) into `~/.cache/chirp-thermometer/v1`. On a Mac with uv and ffmpeg installed and empty caches, the first
+reading took 88 s and each later one 8 s. The output is JSON: the likeliest species with probabilities, the
+temperature in °C, a low-confidence flag and warnings.
+
+For many files, from Python:
+
+    # uv run --no-project --with git+https://github.com/Leo-Zh9/InsectSongCNN python batch.py recordings/
+    import sys
+    from pathlib import Path
+    from chirp_thermometer import predict
+
+    for f in sorted(Path(sys.argv[1]).glob("*.wav")):
+        r = predict(str(f), top=1)
+        print(f.name, r["species"][0]["name"] if "species" in r else r["reason"], r.get("temperature_c"))
+
+What a recording needs:
+
+- **Format:** any file ffmpeg reads; WAV or FLAC is best. A lossy file (MP3, AAC, Ogg) gets the `lossy_source`
+  warning, and the temperature has no measured accuracy on lossy files.
+- **Length:** at least one 5 s stretch where the insect sings clearly; the package reads only the first 60 s, so trim
+  long files to the song. A file under 5 s returns `{"reading": null, "reason": "too_short"}`, and one where no stretch
+  passes the song check returns the reason `no_song`.
+- **Sample rate:** 44.1 kHz or above; lower rates get a warning, since no training recording has one. Mono or stereo.
+- **Species:** 203 Orthoptera classes, mostly European and North American; `chirp-thermometer --species` lists them.
+  A species outside the list still gets one of the 203 names, so watch `low_confidence` (top probability under 0.5).
+- **Temperature:** on new recordists the error averages 2.80 °C with each recordist weighted equally, and it runs
+  from 1.7 to 5.8 °C per recordist. Readings pull toward 20 to 28 °C, and inside a species the estimate barely
+  follows the true temperature (The short paper, below).
+
+The weights are for non-commercial use (CC BY-NC-SA 4.0); the code carries the MIT License.
+
 ## The study in plain words
 
 Crickets, katydids and grasshoppers sing, and each species has its own song. Many of them also sing faster when it is

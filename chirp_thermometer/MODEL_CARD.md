@@ -12,11 +12,15 @@ temperature. Decision ids (N7, R24, D5 and the like) point into `notes/DECISIONS
   the count of song windows, the seconds read and a list of warnings (`chirp_thermometer/reading.py`).
 
 Weights: https://huggingface.co/Leo-Zh9/chirp-thermometer (CC BY-NC-SA 4.0). Code: https://github.com/Leo-Zh9/InsectSongCNN (MIT).
-Paper: `paper/main.pdf`. With [uv](https://docs.astral.sh/uv/), Python 3.12 or later and ffmpeg:
+Paper: `paper/main.pdf`. With [uv](https://docs.astral.sh/uv/) and ffmpeg, one command installs the package, fetches
+these weights into `~/.cache/chirp-thermometer/v1` (checked against the manifest's sha256) and reads a recording:
 
-    git clone https://github.com/Leo-Zh9/InsectSongCNN && cd InsectSongCNN
-    uvx --from huggingface_hub hf download Leo-Zh9/chirp-thermometer --local-dir data/.cache/release/v1
-    uv run python -m chirp_thermometer recording.wav
+    uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer recording.wav
+
+On a Mac with empty caches the first reading took 88 s and each later one 8 s. `chirp-thermometer --species` lists
+the 203 classes. Input: any file ffmpeg reads, WAV or FLAC best; at least one clear 5 s stretch of song within the
+first 60 s; 44.1 kHz or above; mono or stereo. From a clone, `uv run python -m chirp_thermometer recording.wav` does
+the same.
 
 `predict(path)` in `chirp_thermometer/reading.py` gives the same reading as a Python dict, and `--release DIR`
 points the command at weights kept elsewhere.
