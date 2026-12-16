@@ -4,10 +4,11 @@
 
 Writes data/.cache/v3_test/ (git-ignored). Same clips snapshot (model.score_flagship.CLIPS), song rule, stored
 windows, p10 backgrounds and pooling as data/.cache/v3/. Its rows carry part "val", the held-out part
-model.flagship.Cache reads; the folder holds fold-1 test and nothing else. No per-channel statistics: the release
-standardises with its own norm.json. Reads no temperature and no species. Runs only once data/TEST_LOCK is gone.
+model.flagship.Cache reads; the folder holds fold-1 test and nothing else. Its per-channel statistics are the train
+ones of data/.cache/v3/meta.json, equal to the release's norm.json. Reads no temperature and no species. Runs only
+once data/TEST_LOCK is gone.
 """
-import csv, sys
+import csv, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -37,7 +38,8 @@ def test_plan():
 
 def main():
     plan = test_plan()
-    cache_v3.norm_stats = lambda *a, **k: {"note": "none: the release's norm.json standardises"}
+    train_norm = json.loads((cache_v3.OUT / "meta.json").read_text())["norm"]
+    cache_v3.norm_stats = lambda *a, **k: train_norm
     source = {"split": SPLIT, "part": "test (rows tagged val)", "clips": str(sf.CLIPS.relative_to(ROOT)),
               "clips_sha256": cache_v3._sha(sf.CLIPS.read_bytes())}
     print(f"{len(plan)} fold-1 test recordings with song windows")

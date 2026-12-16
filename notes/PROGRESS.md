@@ -10,6 +10,12 @@ ranges.
 
 ## 16 Dec
 
+- **Final test, read once.** Fold-1 test, 4,094 recordings of 174 species from 22 recordists (one holds 3,424).
+  Temperature, recordist-balanced: TW23 3.855 °C [2.955, 4.986], chirp-rate rule 4.655, species mean 4.799; TW23
+  minus the rule −0.80 [−1.43, −0.23], and −0.80 [−1.47, −0.22] without the largest recordist. Per recordist with
+  5+ recordings TW23 runs 1.24 to 6.33 °C, the rule 2.91 to 5.90. Naming: species-balanced top-1 55.8% [54.5, 63.8],
+  top-1 60.7%, top-5 79.8%; per species 0% to 100%, median 58%. The gap to the rule held; every level sits below
+  val's. E1; `experiments/final_test/`.
 - **One command from a fresh machine.** `uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer
   FILE` installs the package, fetches the weights from Hugging Face revision 699cc40 (checked against the manifest)
   and reads the file. With uv and ffmpeg present and empty caches, the first reading took 88 s and each later one
