@@ -1,12 +1,36 @@
 [project]
 name = "chirp-thermometer"
 version = "0.1.0"
+description = "Species and air temperature from one recording of a singing cricket, katydid or grasshopper"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.5.5",
     "scipy>=1.18.1",
     "torch>=2.15.0",
 ]
+
+[project.scripts]
+chirp-thermometer = "chirp_thermometer.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Leo-Zh9/InsectSongCNN"
+Weights = "https://huggingface.co/Leo-Zh9/chirp-thermometer"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["chirp_thermometer"]
+
+[tool.setuptools.package-data]
+chirp_thermometer = ["sources.json", "MODEL_CARD.md"]
+
+[tool.uv]
+# the repository runs its scripts from the source tree; only uvx and pip install build the package
+package = false
 
 [tool.pytest.ini_options]
 # some tests build multi-GB caches in tmp_path; keep only those of failed tests

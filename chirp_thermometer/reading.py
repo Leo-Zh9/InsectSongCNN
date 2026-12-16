@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import frontend, network
+from . import fetch, frontend, network
 
 DEFAULT_RELEASE = Path(__file__).resolve().parents[1] / "data" / ".cache" / "release" / "v1"
 LOW_CONFIDENCE = 0.5
@@ -39,8 +39,14 @@ def _load(folder, manifest_sha):
 
 
 def load(release=None):
-    """The release in folder `release` (the repository's own when None), kept between calls."""
-    folder = Path(release) if release is not None else DEFAULT_RELEASE
+    """The release in folder `release`, kept between calls. With None: the repository's own folder when it holds a
+    release, else the Hugging Face copy in the local cache, fetched on first use (fetch.py)."""
+    if release is not None:
+        folder = Path(release)
+    elif (DEFAULT_RELEASE / "manifest.json").is_file():
+        folder = DEFAULT_RELEASE
+    else:
+        folder = fetch.release_folder()
     manifest = folder / "manifest.json"
     if not manifest.is_file():
         raise FileNotFoundError("no release folder with a manifest.json: pass release=DIR")
