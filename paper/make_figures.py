@@ -30,6 +30,9 @@ SEEDS = json.load(open(ROOT / "experiments/weather_labels/scores_all_seeds.json"
 SPREAD = json.load(open(ROOT / "experiments/spread/spread.json"))
 R15 = json.load(open(ROOT / "experiments/weather_labels/scores_TW_pairs.json"))
 META = json.load(open(HERE / "data/baselines_meta.json"))
+TEST = json.load(open(ROOT / "experiments/final_test/scores.json"))
+TT, TL = TEST["all"]["temperature"], TEST["without the largest recordist"]["temperature"]
+TB = {b["band"]: b for b in TEST["spread"]["bands"]}
 
 MODELS = ["B1", "B2", "v3_s0", "TC23", "TW23"]
 NAMES = {"B1": "Species mean", "B2": "Chirp-rate rule", "v3_s0": "Joint network",
@@ -95,6 +98,10 @@ def num(x, nd=2, sign=False):
 
 def ci(v, nd=2):
     return f"{num(v['value'], nd)} [{num(v['ci'][0], nd)}, {num(v['ci'][1], nd)}]"
+
+
+def ci_pct(v):
+    return f"{100 * v['value']:.1f}\\% [{100 * v['ci'][0]:.1f}, {100 * v['ci'][1]:.1f}]"
 
 
 def signed_ci(v, nd=2):
@@ -237,6 +244,24 @@ def fig_recordists():
     plt.close(fig)
 
 
+def test_table():
+    """The one read of fold-1 test (experiments/final_test/scores.json): temperature by method, naming, spread."""
+    t, sp = TEST["all"]["temperature"], TEST["spread"]
+    out = [r"\begin{tabular}{lcccc}", r"\toprule",
+           r"Method & Recordist-balanced MAE & Pooled MAE & Within-species slope & Per recordist, 5+ recordings: best, median, worst \\",
+           r"\midrule"]
+    for m, name in (("B1", NAMES["B1"]), ("B2", NAMES["B2"]), ("TW23", NAMES["TW23"])):
+        r = sp["temperature_per_recordist_5plus"][m]
+        out.append(f"{name} & {ci(t[m]['recordist_mae'])} & {ci(t[m]['pooled_mae'])} & "
+                   f"{ci(t[m]['within_species_slope'])} & {r['best']:.2f}, {r['median']:.2f}, {r['worst']:.2f} \\\\")
+    for m in ("B2", "B1"):
+        d = t["delta"][f"TW23 - {m}"]
+        out.append(f"TW23 minus {NAMES[m].lower()} & {signed_ci(d['recordist_mae'])} & {signed_ci(d['pooled_mae'])} & "
+                   f"{signed_ci(d['within_species_slope'])} & \\\\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "table_test.tex").write_text("\n".join(out) + "\n")
+
+
 def macros(numbers):
     t, d = CARD["all"]["temperature"], CARD["all"]["temperature"]["delta"]
     cell = SEEDS["in_cell"]
@@ -273,6 +298,57 @@ def macros(numbers):
         "stationRows": off["station_hour_rows"]["recordings"],
         "largestSlope": f"{cell['Poveda']['slope']['xd_TW2+xd_TW3']:.2f}",
         "nTrainRecordists": META["train_recordists"],
+        "testN": TEST["all"]["n_recordings"], "testRecordists": TEST["all"]["n_recordists"],
+        "testSpecies": TEST["all"]["n_species"], "testLargest": TEST["largest_recordist_recordings"],
+        "testTW": f"{TEST['all']['temperature']['TW23']['recordist_mae']['value']:.2f}",
+        "testBR": f"{TEST['all']['temperature']['B2']['recordist_mae']['value']:.2f}",
+        "testSM": f"{TEST['all']['temperature']['B1']['recordist_mae']['value']:.2f}",
+        "testTWPooled": f"{TEST['all']['temperature']['TW23']['pooled_mae']['value']:.2f}",
+        "testBRPooled": f"{TEST['all']['temperature']['B2']['pooled_mae']['value']:.2f}",
+        "testSlope": f"{TEST['all']['temperature']['TW23']['within_species_slope']['value']:.2f}",
+        "testDRecBR": signed_ci(TEST["all"]["temperature"]["delta"]["TW23 - B2"]["recordist_mae"]),
+        "testDPooledBR": signed_ci(TEST["all"]["temperature"]["delta"]["TW23 - B2"]["pooled_mae"]),
+        "testDRecSM": signed_ci(TEST["all"]["temperature"]["delta"]["TW23 - B1"]["recordist_mae"]),
+        "testDRecBRnoL": signed_ci(TEST["without the largest recordist"]["temperature"]["delta"]["TW23 - B2"]["recordist_mae"]),
+        "testRecBest": f"{TEST['spread']['temperature_per_recordist_5plus']['TW23']['best']:.2f}",
+        "testRecWorst": f"{TEST['spread']['temperature_per_recordist_5plus']['TW23']['worst']:.2f}",
+        "testRecUnits": TEST["spread"]["temperature_per_recordist_5plus"]["TW23"]["units"],
+        "testBRRecBest": f"{TEST['spread']['temperature_per_recordist_5plus']['B2']['best']:.2f}",
+        "testBRRecWorst": f"{TEST['spread']['temperature_per_recordist_5plus']['B2']['worst']:.2f}",
+        "testTop": ci_pct(TEST["all"]["naming"]["NZ4"]["top1"]),
+        "testTopSp": ci_pct(TEST["all"]["naming"]["NZ4"]["species_top1"]),
+        "testTopRec": ci_pct(TEST["all"]["naming"]["NZ4"]["recordist_top1"]),
+        "testTopFive": ci_pct(TEST["all"]["naming"]["NZ4"]["top5"]),
+        "testSpUnits": TEST["spread"]["naming_per_species_5plus"]["units"],
+        # spread() in score_test.py stores min as "best" and max as "worst"; for accuracy that order flips
+        "testSpLow": f"{100 * TEST['spread']['naming_per_species_5plus']['best']:.0f}",
+        "testSpHigh": f"{100 * TEST['spread']['naming_per_species_5plus']['worst']:.0f}",
+        "testSpMedian": f"{100 * TEST['spread']['naming_per_species_5plus']['median']:.0f}",
+        "testTWnoL": f"{TL['TW23']['recordist_mae']['value']:.2f}", "testBRnoL": f"{TL['B2']['recordist_mae']['value']:.2f}",
+        "testSlopeBR": f"{TT['B2']['within_species_slope']['value']:.2f}",
+        "testSlopeCI": ci(TT["TW23"]["within_species_slope"]),
+        "testSlopeNoL": ci(TL["TW23"]["within_species_slope"]),
+        "testPartial": ci(TT["TW23"]["across_partial_knn"]),
+        "testTopNoL": ci_pct(TEST["without the largest recordist"]["naming"]["NZ4"]["top1"]),
+        "testTopSpNoL": ci_pct(TEST["without the largest recordist"]["naming"]["NZ4"]["species_top1"]),
+        "testTWRecMedian": f"{TEST['spread']['temperature_per_recordist_5plus']['TW23']['median']:.2f}",
+        "testBRRecMedian": f"{TEST['spread']['temperature_per_recordist_5plus']['B2']['median']:.2f}",
+        "testTWSpBest": f"{TEST['spread']['temperature_per_species_5plus']['TW23']['best']:.2f}",
+        "testTWSpWorst": f"{TEST['spread']['temperature_per_species_5plus']['TW23']['worst']:.2f}",
+        "testBRSpBest": f"{TEST['spread']['temperature_per_species_5plus']['B2']['best']:.2f}",
+        "testBRSpWorst": f"{TEST['spread']['temperature_per_species_5plus']['B2']['worst']:.2f}",
+        "testMedianOne": f"{TEST['spread']['TW23_error_quantiles']['50']:.2f}",
+        "testWorstOne": f"{TEST['spread']['TW23_error_quantiles']['100']:.1f}",
+        "testDKaty": signed_ci(TEST["katydids"]["temperature"]["delta"]["TW23 - B2"]["recordist_mae"]),
+        "testDCrick": signed_ci(TEST["crickets"]["temperature"]["delta"]["TW23 - B2"]["recordist_mae"]),
+        "testDTree": signed_ci(TEST["tree crickets"]["temperature"]["delta"]["TW23 - B2"]["recordist_mae"]),
+        "testDGrass": signed_ci(TEST["grasshoppers"]["temperature"]["delta"]["TW23 - B2"]["recordist_mae"]),
+        "testHotTW": f"{TB['28-32']['TW23']:.2f}", "testHotBR": f"{TB['28-32']['B2']:.2f}",
+        "testHotN": TB["28-32"]["recordings"] + TB[">=32"]["recordings"],
+        "testHotterTW": f"{TB['>=32']['TW23']:.2f}", "testHotterBR": f"{TB['>=32']['B2']:.2f}",
+        "testColdSigned": num(TB["12-16"]["TW23_signed"], sign=True),
+        "testHotSigned": num(TB["28-32"]["TW23_signed"], 1, True),
+        "testSpAtEightyFive": TEST["spread"]["naming_species_at_85_5plus"],
         "cellLoRec": num(off["ranges"]["xd_TW2+xd_TW3"]["ci_recordist_draws"][0]),
         "cellHiRec": num(off["ranges"]["xd_TW2+xd_TW3"]["ci_recordist_draws"][1]),
         "stationRowsTW": num(off["station_hour_rows"]["slope"]["xd_TW2+xd_TW3"]),
@@ -306,6 +382,7 @@ if __name__ == "__main__":
     delta_table()
     group_table(numbers)
     band_numbers(numbers)
+    test_table()
     macros(numbers)
     fig_scatter()
     fig_bands(numbers)

@@ -35,14 +35,17 @@ no weather measurement and suits no decision about people or safety.
   One recordist, Poveda, holds 443 of them.
 - **The iNaturalist observers** (dev in the records): 452 held-out iNaturalist recordings, phone recordings by many
   observers; 422 from 203 observers pass the exclude list, 281 of them lossy. None has a thermometer label (R22).
+- **Fold-1 test, read once** (`experiments/final_test/`): 4,094 xeno-canto recordings, 174 species, 22 recordists in
+  no training or validation set; one recordist holds 3,424 of them. The protocol stood in the repository before the lock came
+  off, and the script ran once on this release, after every choice above.
 
-| Measure | Fold-1 validation | iNaturalist observers |
-|---|---|---|
-| Naming top-1 | **78.8%** [73.6, 85.8] | 87.2% [83.9, 90.4] |
-| Naming top-1, species-balanced | 72.6% [66.5, 80.1] | 89.9% [85.4, 93.4] |
-| Naming top-3 and top-5 | 90.2% and 92.6% | |
-| Temperature mean error, recordist-balanced | **2.801 °C** [2.277, 3.383] | no label |
-| Temperature mean error, pooled | 3.270 °C [2.84, 3.83] | no label |
+| Measure | Fold-1 validation | iNaturalist observers | Fold-1 test, read once |
+|---|---|---|---|
+| Naming top-1 | **78.8%** [73.6, 85.8] | 87.2% [83.9, 90.4] | 60.7% [59.5, 72.8] |
+| Naming top-1, species-balanced | 72.6% [66.5, 80.1] | 89.9% [85.4, 93.4] | **55.8%** [54.5, 63.8] |
+| Naming top-3 and top-5 | 90.2% and 92.6% | | top-5 79.8% |
+| Temperature mean error, recordist-balanced | **2.801 °C** [2.277, 3.383] | no label | **3.855 °C** [2.955, 4.986] |
+| Temperature mean error, pooled | 3.270 °C [2.84, 3.83] | no label | 3.132 °C [2.851, 3.808] |
 
 - Sources: `experiments/noise_mix/scores_NZ_pairs.json` (naming), `experiments/spread/spread.json` (top-3 and top-5),
   `experiments/weather_labels/scores_TW23.json` (temperature). Ranges in brackets are 95% bootstrap ranges over 2,000
@@ -56,7 +59,11 @@ no weather measurement and suits no decision about people or safety.
   observers.
 - Four seeds of TW23's recipe read 3.125, 2.982, 2.852 and 2.932 °C alone. The six pairs average 2.860, all four
   read 2.774, and TW23's 2.801 is the lowest of the six pairs (R24; `scores_all_seeds.json`, same folder).
-- For scale: each species' mean training temperature errs 3.41 °C recordist-balanced (`README.md`).
+- For scale: each species' mean training temperature errs 3.41 °C recordist-balanced (`README.md`). On test it errs
+  4.799 °C and the chirp-rate rule 4.655 °C, both given the true species; TW23 minus the rule reads −0.80 [−1.43,
+  −0.23], and −0.80 [−1.47, −0.22] without the largest test recordist (`experiments/final_test/scores.json`).
+- On test every method errs 1.0 to 1.4 °C more than on validation, and naming drops by 17 points species-balanced.
+  The validation levels are therefore optimistic for a new recordist.
 
 ### Spread behind the averages
 
@@ -92,6 +99,30 @@ reading.
 | 24 to 26 °C | 197 | 3.2 °C | +1.3 °C |
 | 26 to 28 °C | 117 | 2.8 °C | +0.1 °C |
 | 28 °C or above | 34 | 2.6 °C | −0.5 °C |
+
+### Spread on the test split
+
+Fold-1 test, from `experiments/final_test/scores.json`. Its spread helper stores the lowest value as `best` and the
+highest as `worst`; for naming accuracy the order flips, and the lines below read it that way.
+- **Naming per species:** over the 140 species with 5 or more test recordings, lowest 0%, lowest tenth
+  4%, median 58%, highest 100%; 37 of them reach 85%. Over the 64 with 20 or more,
+  median 67%.
+- **Temperature error:** median 2.48 °C, 75th percentile 4.45, 90th 6.82, 95th 8.80, worst recording 18.6.
+- **Temperature per species** (140 with 5 or more recordings): best 0.2 °C, median 2.8, worst
+  7.5; the chirp-rate rule 0.7, 3.4 and 9.5. Per recordist (13 with 5 or more): best
+  1.2 °C, median 3.4, worst 6.3; the rule 2.9, 3.9 and 5.9.
+
+| True temperature | Recordings | Mean error | Mean signed error | Chirp-rate rule |
+|---|---|---|---|---|
+| Below 12 °C | 15 | 11.0 °C | +11.0 °C | 13.8 °C |
+| 12 to 16 °C | 82 | 7.5 °C | +7.5 °C | 9.4 °C |
+| 16 to 20 °C | 302 | 4.7 °C | +4.6 °C | 5.2 °C |
+| 20 to 24 °C | 1,679 | 1.9 °C | +0.8 °C | 3.0 °C |
+| 24 to 28 °C | 1,472 | 2.6 °C | −2.3 °C | 3.2 °C |
+| 28 to 32 °C | 489 | 6.4 °C | −6.3 °C | 6.3 °C |
+| 32 °C or above | 55 | 8.6 °C | −8.6 °C | 8.3 °C |
+
+Above 28 °C TW23 does no better than the rule, and the pull toward the middle is stronger than on validation.
 
 ## What it cannot do
 
@@ -184,8 +215,9 @@ does not fit any single licence cleanly:
 - **The iNaturalist observers, from audio:** the 452 files match the caches at every stage. Decode, windows and song
   statistics match exactly, logits within 1e-4, temperature within 2e-4 °C. The stage reads no label.
 - **Untested:** the front end on validation audio; native rates under 44.1 kHz; more than two channels; other ffmpeg
-  versions; other machines (N7). The locked test split stays unread (`data/TEST_LOCK`), so every number here is
-  development evidence on one split.
+  versions; other machines (N7).
+- **Fold-1 test:** scored once from cache rows with the release's networks and reading step, like validation
+  (`experiments/final_test/`).
 
 ## Requirements
 

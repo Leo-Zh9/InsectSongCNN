@@ -35,9 +35,10 @@ What a recording needs:
 - **Sample rate:** 44.1 kHz or above; lower rates get a warning, since no training recording has one. Mono or stereo.
 - **Species:** 203 Orthoptera classes, mostly European and North American; `chirp-thermometer --species` lists them.
   A species outside the list still gets one of the 203 names, so watch `low_confidence` (top probability under 0.5).
-- **Temperature:** on new recordists the error averages 2.80 °C with each recordist weighted equally, and it runs
-  from 1.7 to 5.8 °C per recordist. Readings pull toward 20 to 28 °C, and inside a species the estimate barely
-  follows the true temperature (The short paper, below).
+- **Accuracy on new recordists:** on the test split, scored once at the end, the temperature error averages 3.85 °C
+  with each recordist weighted equally (1.2 to 6.3 °C per recordist), and the first species name is right for 60.7%
+  of recordings (55.8% with each species weighted equally). Validation read 2.80 °C and 78.8%. Readings pull toward
+  20 to 28 °C, and inside a species the estimate barely follows the true temperature (The short paper, below).
 
 The weights are for non-commercial use (CC BY-NC-SA 4.0); the code carries the MIT License.
 
@@ -61,10 +62,12 @@ recording). A network therefore cannot pass by recognising a familiar microphone
 **Results so far:**
 
 - **Naming.** On the 91 species the validation recordings cover, the networks name the right species 78.8% of the
-  time, and the right species is among the top five guesses 92.6% of the time. The goal is above 90%.
-- **Temperature.** The estimate is off by 2.80 °C on average, with each recordist weighted equally. The goal is an
-  error well under 3 °C at every temperature; the estimate meets it only between 20 and 28 °C and is less accurate
-  outside that range.
+  time, and the right species is among the top five guesses 92.6% of the time. On the test split, scored once at the
+  end, those fall to 60.7% and 79.8%. The goal is above 90%.
+- **Temperature.** The estimate is off by 2.80 °C on validation and 3.85 °C on test, with each recordist weighted
+  equally; a chirp-rate formula given the true species is off by 3.48 and 4.66 °C. The goal is an error well under
+  3 °C at every temperature; the estimate meets it only between 20 and 28 °C and is less accurate outside that
+  range.
 - **The main limit.** The temperature estimate mostly reflects when a species usually sings, not how fast this insect
   is singing. The temperature labels are numbers that 26 recordists type in, and five of them supply 96.9% of the
   labelled training recordings, so the networks see few examples of one species across a range of temperatures.
@@ -96,6 +99,22 @@ wins. What interests me most is what the network reads: inside a species its pre
 per degree, and inside one recordist's recordings of one species, away from the largest recordist, I find no
 evidence that it follows temperature at all. The estimate mostly reflects each species' usual temperature.
 
+After the weights were public I scored the test split once, under a protocol I fixed before removing the lock
+([`experiments/final_test/`](experiments/final_test/README.md)): 4,094 recordings of 174 species from 22 more
+recordists, one of whom holds 3,424 of them. The gap to the rule held, at −0.80 °C (range −1.43 to −0.23), and the
+network now also leads pooled over recordings. Every method erred 1.0 to 1.4 °C more than on validation, and the
+species naming the temperature reading leans on dropped from 72.6% to 55.8% species-balanced.
+
+| Test split, read once, °C | Each recordist equal [95% range] | Pooled | Per recordist: best, median, worst | Within-species slope |
+|---|---|---|---|---|
+| Species mean | 4.80 [3.81, 5.93] | 3.86 | 2.91, 3.86, 5.68 | 0.00 |
+| Chirp-rate rule | 4.66 [3.72, 5.78] | 3.84 | 2.91, 3.89, 5.90 | 0.02 |
+| TW23 | **3.85** [2.96, 4.99] | 3.13 | 1.24, 3.36, 6.33 | 0.11 |
+
+Per recordist covers the 13 test recordists with 5 or more recordings. The worst recordist is again the network's,
+and above 28 °C it is again no better than the rule. So the validation levels were optimistic, while the comparison
+with the rule survived the one clean check.
+
 `paper/make_figures.py` rebuilds every number, table and figure in the paper from files in this repository. The six
 trained networks are on Hugging Face at [Leo-Zh9/chirp-thermometer](https://huggingface.co/Leo-Zh9/chirp-thermometer)
 under CC BY-NC-SA 4.0, with credits for every training recording; The package, below, shows how to run them.
@@ -108,11 +127,13 @@ under CC BY-NC-SA 4.0, with credits for every training recording; The package, b
 | | Held-out iNaturalist observers | 89.3% recordist-balanced top-1 [85.8, 92.9] | 86.1% for the expanded-data network (xd_N1); 54.1% before the data expansion |
 | **TW23** | Predicts air temperature | 3.27 °C mean absolute error (MAE) [2.84, 3.83]; 2.80 °C recordist-balanced (each recordist weighted equally) [2.28, 3.38] | Combined network (v3_s0), one network: 3.38 °C and 3.06 °C; chirp-rate formula 3.35 °C and 3.48 °C |
 | | Tracks temperature within a species | slope 0.26 [0.14, 0.31], where 1 is perfect | Combined network (v3_s0) 0.23; formula 0.10 |
+| **Final test** | Both models, read once on fold-1 test | Naming 60.7% top-1 [59.5, 72.8], 55.8% species-balanced [54.5, 63.8], 79.8% top-5; temperature 3.85 °C recordist-balanced [2.96, 4.99], 3.13 °C pooled, slope 0.11 | Chirp-rate formula 4.66 °C and 3.84 °C; species mean 4.80 °C |
 
 Scores are on fold-1 validation (val in the records and file names): 794 recordings of 91 species from 59 recordists,
 none in training. The held-out iNaturalist observers (dev in the records) are a second development set of 422
-recordings from 203 observers. Ranges in brackets are 95% intervals from a bootstrap over recordists. The test sets
-are still locked, so every number is development evidence on one split. A dated log of results:
+recordings from 203 observers. Ranges in brackets are 95% intervals from a bootstrap over recordists. One read of fold-1
+test (4,094 recordings of 174 species from 22 recordists) came after every choice; every other number is development
+evidence on one split. A dated log of results:
 [`notes/PROGRESS.md`](notes/PROGRESS.md).
 
 Four seeds of the temperature recipe exist: their pairs average a recordist-balanced 2.86 °C and all four together
@@ -128,8 +149,9 @@ join it (`tools/progress_chart.py`).
 All audio is public. Scoring uses only recordists who are not in training.
 
 Fold-1 validation holds 794 recordings from 59 recordists, 443 of them Poveda's, so every comparison runs again
-without Poveda. The test sets stay locked: while `data/TEST_LOCK` exists, no code computes a test prediction or
-metric.
+without Poveda. A lock file kept fold-1 test unread until the release and the read's protocol stood in the
+repository; one run then scored it (`experiments/final_test/`). ECO-test, the test part of ECOSoundSet, decided the ECOSoundSet
+adoption on 8 Dec and no longer counts as a clean test.
 
 | Source | What it adds | Recordings used | Used for |
 |---|---|---|---|
@@ -240,7 +262,8 @@ each recording twice in one pass:
 - **Rules first.** Fix each rule in `notes/DECISIONS.md` before reading its result.
 - **Targets (E6).** Naming top-1 above 90% with every species of 20 or more validation recordings at 85% or above;
   temperature error well under 3 °C in every band of true temperature.
-- **Test sets.** Locked (Data). No number in this report comes from them.
+- **Test sets.** One run scored fold-1 test, at the end, on the released models (Data). No other number in this
+  report comes from it.
 
 Design decisions and their trade-offs: `notes/DECISIONS.md`. Every research question with its status:
 `notes/RESEARCH_QUESTIONS.md`. Experiment index: [`experiments/README.md`](experiments/README.md).
@@ -586,8 +609,9 @@ holds and fetches nothing further from those sites; a gate in code checks every 
 
 ## Limitations
 
-- **One split.** Every number is development evidence on fold-1; the test sets stay locked.
-- **Unmeasured classes.** 112 of the 203 classes have no validation recording.
+- **One split for development.** Every choice came from fold-1 validation. The single test read came out worse
+  in absolute terms: 3.85 °C against 2.80, and 55.8% species-balanced naming against 72.6%.
+- **Unmeasured classes.** 112 of the 203 classes have no validation recording and 29 none in the test split.
 - **The first 60 s.** The package reads only the first 60 s of a file.
 - **Phone files.** Temperature has no score on them: no recording of the iNaturalist observers carries a thermometer
   label.

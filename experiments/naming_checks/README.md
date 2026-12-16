@@ -63,7 +63,7 @@ included, or uses a test temperature. Each kind of script keeps to that in its o
   a run, `species_s0_val.npz` and `dev_scores.npz` less `dev_exclude_ids.txt`. All hold val or dev rows only.
 - `build_tables.py` keeps index rows whose part is `train` or `val`, and of the ECO and added caches the part
   `train` only. Its records come from `baselines.load_rows()`, which sets the temperature of every locked test row
-  to None while `data/TEST_LOCK` exists (`baselines.locked_test_ids`). It keeps no temperature in `tables.pkl`.
+  to None while the test lock existed (`baselines.locked_test_ids`). It keeps no temperature in `tables.pkl`.
 - Forward passes (`d_swa`, `l_dev_p03`, `r_codec_probe`, `w_codec_ctrl`, `aa_gain_probe`) ask
   `finetune_eco.Joint.recordings` for the parts `val` and `inat_dev` only (`d_swa` also `train`, for BatchNorm
   statistics). ECO-test is the part `eco_test` of that view, and no script ever asks for it. `z_snr.py` reads cache
