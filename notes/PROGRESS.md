@@ -14,7 +14,7 @@ ranges.
   FILE` installs the package, fetches the weights from Hugging Face revision 699cc40 (checked against the manifest)
   and reads the file. With uv and ffmpeg present and empty caches, the first reading took 88 s and each later one
   8 s. `chirp_thermometer/fetch.py`, `tests/test_package_fetch.py`; README Quick start.
-- **The final test read is frozen.** `experiments/final_test/` fixes set, measures and bootstrap before the lock
+- **A frozen final test read.** `experiments/final_test/` fixes set, measures and bootstrap before the lock
   comes off; on val's cache the same script reproduces 2.801 °C, 3.477 °C and 78.8%. ECO-test stays out: it
   decided the ECOSoundSet adoption. E1; commit 52dcf4c.
 
