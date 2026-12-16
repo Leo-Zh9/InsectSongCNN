@@ -41,3 +41,7 @@ experiments/ensembles/pair_results3.log
 
 # cache build progress logs (timestamps only)
 experiments/*/logs/cache_*.log
+
+# package builds (uvx or pip install from a local checkout)
+build/
+*.egg-info/
