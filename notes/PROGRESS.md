@@ -8,6 +8,26 @@ Main measures (E2): species-balanced top-1 on fold-1 val for naming, recordist-b
 the held-out iNaturalist observers (422 recordings, 203 units; D11). Ranges are 95% paired recordist bootstrap
 ranges.
 
+## 16 Dec
+
+- **One command from a fresh machine.** `uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer
+  FILE` installs the package, fetches the weights from Hugging Face revision 699cc40 (checked against the manifest)
+  and reads the file. With uv and ffmpeg present and empty caches, the first reading took 88 s and each later one
+  8 s. `chirp_thermometer/fetch.py`, `tests/test_package_fetch.py`; README Quick start.
+- **The final test read is frozen.** `experiments/final_test/` fixes set, measures and bootstrap before the lock
+  comes off; on val's cache the same script reproduces 2.801 °C, 3.477 °C and 78.8%. ECO-test stays out: it
+  decided the ECOSoundSet adoption. E1; commit 52dcf4c.
+
+## 15 Dec
+
+- **Weights public.** The six networks of release v1 on Hugging Face (Leo-Zh9/chirp-thermometer, revision 699cc40)
+  under CC BY-NC-SA 4.0, with credits for every training recording. The card states the licence gaps: 100 CC
+  BY-NC-ND training recordings, and CC BY-SA's same-licence condition unmet. `tools/build_hf_release.py`,
+  `chirp_thermometer/MODEL_CARD.md`.
+- **The temperature study as a paper.** `paper/main.pdf`: TW23 against a chirp-rate rule fitted on the same
+  training data and given the true species, on new recordists: 2.80 °C against 3.48 recordist-balanced (d -0.68,
+  range -1.25 to -0.14), a tie pooled, slope 0.26 against 0.10. `paper/make_figures.py` rebuilds every number.
+
 ## 13 Dec
 
 - **The tracking loss closes at its stop.** xd_TD2 adds a difference loss on pairs of station-labelled recordings
