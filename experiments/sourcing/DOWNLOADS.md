@@ -2,7 +2,7 @@
 
 The data-provenance record for raw audio fetched after the survey in `README.md`: every source, licence, count and
 host verdict. The first round holds 14,536 iNaturalist files (11.49 GB) and 1,714 BioAcoustica files (46.07 GB);
-260 BioAcoustica files (20.69 GB) sit in the listing, unfetched. A second round adds 621 training recordings; the
+it leaves 260 BioAcoustica files (20.69 GB) in the listing, unfetched. A second round adds 621 training recordings; the
 third to fifth rounds check every other host under D41 and add none. The first round does not preprocess, cap or
 split anything, and reads no locked-test temperature.
 
@@ -26,11 +26,11 @@ source folder also holds `listing.csv` (the manifest before any download), `stat
 
 ## Still open
 
-- **260 BioAcoustica files (20.69 GB) stay unfetched.** The first pass takes every recording with a thermometer
+- **260 BioAcoustica files unfetched.** The first round leaves them (20.69 GB). The first pass takes every recording with a thermometer
   reading that maps to a class species, then the smallest of the rest, keeping both sources under 60 GB together
   (they hold 57.56 GB). The 260 left are the largest of the rest (39 MB and up): 178 with a reading on a species
   outside the class list, 82 on a class species without one. Ids: `data/.cache/bioacoustica/deferred.json`.
-  - The class list stays at 203 (notes/DECISIONS.md D7), so the 178 cannot train either network, and the 82 would
+  - D7 (notes/DECISIONS.md) keeps the class list at 203, so the 178 cannot train either network, and the 82 would
     add naming recordings only, from the same few tape recordists.
   - D41 bars fetching them: files.audioblast.org disallows AI crawler user agents and sets `ai-train=no`.
 - **List and skip 4 BioAcoustica files over 1 GB** (`skipped_over_1gb`): `BA47355` to `BA47358`, 2.15 GB
@@ -101,7 +101,7 @@ The 203 class names match the GBIF backbone (`/v1/species/match`, order Orthopte
 clashes. `species_source` is the name as the source gives it, `species_mapped` the class name or empty, and
 `species_match` the match method.
 
-- **iNaturalist:** all 14,796 class rows matched by the backbone species key GBIF already carries
+- **iNaturalist:** all 14,796 class rows match by the backbone species key GBIF already carries
   (`gbif species key`). 134 class species listed, 132 downloaded.
 - **BioAcoustica:** 1,590 rows on 183 class species: `exact name` 1,424; `gbif synonym` 122 (Chorthippus
   parallelus to Pseudochorthippus parallelus, Conocephalus discolor to C. fuscus, Metrioptera bicolor to
@@ -160,7 +160,7 @@ For later steps:
 ## Safety of the files
 
 Treat every file as untrusted. Build names from the project's ids and a fixed list of extensions. Check media hosts
-against a list and refuse redirects elsewhere. Partial files stay `.part` until size and length agree. Only
+against a list and refuse redirects elsewhere. Keep partial files as `.part` until size and length agree. Only
 `ffprobe` and `ffmpeg` open them, with the local-file protocol only. Use no account, key or sign-in; requests carry
 a generic user agent and public ids only.
 
@@ -178,7 +178,7 @@ This round adds 621 training recordings in three caches of their own (`data/fetc
 - **Cap:** `model/cache_ext.py --cap-used` counts v3's used iNaturalist rows first, so no species passes 200 (D10).
 - **Attribution:** `data/make_attribution_more.py` writes `data/.cache/expand2/attribution_v4.csv`, git-ignored
   because it holds credits.
-- **Raw audio:** gone once the caches exist and pass their checks. Listings, state and API pages stay.
+- **Raw audio:** gone once the caches exist and pass their checks. The round keeps listings, state and API pages.
 
 | Source | Read on 10 Dec | Listed | Downloaded | Prepared (D15) | Kept by the screen | In cache |
 |---|---|---|---|---|---|---|
@@ -237,8 +237,8 @@ D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of th
 | biocase.zfmk.de, media.snsb.info | blocked | terms not read; ZFMK files answer 404 on https |
 | inaturalist.org (every host), xeno-canto.org, observation.org | blocked | D41 |
 
-- **Held data stays (D41).** The three hosts behind the second-round GBIF cache pass. The BioAcoustica
-  audio already on disk stays, but fetch nothing more from its file host, including the 260 deferred files above.
+- **D41 keeps held data.** The three hosts behind the second-round GBIF cache pass. Keep the BioAcoustica
+  audio already on disk, but fetch nothing more from its file host, including the 260 deferred files above.
 - **GBIF:** a facet over every Orthoptera sound occurrence lists 18 datasets. Beyond those read in the second
   round, none adds class-species files under D41: xeno-canto's copy (`ecce3417`) is under D41; Borror
   (`f11db245`) is under copyright; DORSA (`8ea44a78`) and three SINP datasets carry no media licence; IAvH-CSA and
@@ -246,7 +246,7 @@ D41 (notes/DECISIONS.md) allows new audio only from a host that passes all of th
 - **Wikimedia Commons:** the survey reads 507 file pages under Category:Audio_files_of_Orthoptera. 414 are copies of
   BioAcoustica and 1 of an iNaturalist file (listed, not fetched). 58 are on class species with an open licence:
   23 species, 11 credited authors, 8 slowed or time-expanded. 2 files arrive before the 429s (`WMC4651458`,
-  `WMC16233816`); both are gone, their download lines stay in `data/.cache/commons/state.jsonl`, and nothing
+  `WMC16233816`); both are gone, `data/.cache/commons/state.jsonl` keeps their download lines, and nothing
   goes to a cache.
 - **Dryad:** 84 datasets found by Orthoptera song queries, all CC0. The six with large file sets hold tables,
   models and laser data; none holds song audio.
@@ -260,7 +260,7 @@ already in use or fails D41.
 ### Duplicate filter (`data/dedup.py`)
 
 It runs before caching; `model/cache_ext.py --dedup-pass` refuses to build a new cache unless every selected id
-passes `dedup check`. A candidate duplicates a held recording when any of these hold, and the held copy stays:
+passes `dedup check`. A candidate duplicates a held recording when any of these hold, and the filter keeps the held copy:
 
 - **same file:** the same file id on another mirror, or the same content hash;
 - **same audio:** a fingerprint match. Against val, dev or locked rows the threshold alone is enough. Against
@@ -281,8 +281,8 @@ when a call asks for a locked id or gives no id list.
 
 Draw no label from the song. Labels go in new columns `label_kind`, `label_c` and `label_detail` of each
 cache's `meta_rows.csv`, never in `temperature_c`, and the trainer does not read them. The v3 inat, xc and
-bioacoustica caches now have a `meta_rows.csv` too. Rows with a typed value get no label. The parser agrees with
-the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 degC; 2 rows are over 2 degC off).
+bioacoustica caches now have a `meta_rows.csv` too. The labeller skips rows with a typed value. The parser agrees with
+the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 °C; 2 rows are over 2 °C off).
 
 | Cache | typed_field | remark_explicit | remark_read | station (R15) |
 |---|---|---|---|---|
@@ -292,7 +292,7 @@ the typed value on 946 fold-1 or xc train remarks (mean absolute error 0.04 degC
 | gbif | 0 | 5 | 12 | 17 |
 
 - The 18 hand readings are in `data/.cache/labels/remark_read.csv`, each with its reason. Read a bare "degrees" on one
-  American collector's ANSP tapes as degF from 61 to 76 and as degC from 20 to 30.6.
+  American collector's ANSP tapes as °F from 61 to 76 and as °C from 20 to 30.6.
 - Station labels for the v4 caches use `experiments/weather_labels` unchanged; 16 more station-years come from
   data.meteostat.net through the gate (`inhouse_labels.py fetch-stations`).
 - No paper or dataset table gives a temperature per recording id, so `paper_table` is empty.
@@ -339,7 +339,7 @@ species reaches the class bar on hosts that pass it.
 - **SINA is the one lead with temperatures.** The built-in page reader, not the gate, reads it:
   - its FAQ allows reuse of its images and sounds under CC BY-SA 4.0, the licence of the Orthoptera Species File;
   - each caption gives the place and the air temperature (for example four tree cricket recordings at 12.5, 18.3,
-    24.8 and 30.3 degC, and a synchrony recording);
+    24.8 and 30.3 °C, and a synchrony recording);
   - on class species it holds 1 each of *Acheta domesticus* and *Gryllodes sigillatus* and 2 of *Gryllus
     assimilis*, each with a temperature (a third *G. assimilis* file appears "used by permission" of another
     recordist);

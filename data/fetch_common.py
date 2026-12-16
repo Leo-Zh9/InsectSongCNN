@@ -10,7 +10,7 @@ What lives here:
   - a resumable downloader: .part files, size check, sha256, backoff on 429 and 5xx, a stop after 20
     consecutive failures, a disk floor, and ffprobe on each finished file.
 
-Downloaded files are untrusted. They are written under data/.cache/<source>/audio/ with names built from our
+Downloaded files are untrusted. They are written under data/.cache/<source>/audio/ with names built from the study's
 own ids, they are only ever opened by ffprobe (local-file protocol only), and nothing in them is executed.
 No personal detail is sent anywhere: the user agent is generic and requests carry only public ids and names.
 """
@@ -172,7 +172,7 @@ class Held:
 def person_key(name, known_keys=()):
     """A key for one person in a curated archive: surname and first initial ('lindholm_t' for 'T. Lindholm',
     'Torsten Lindholm' and 'Thorsten Lindholm'). A name written surname first is turned round when that
-    makes it one of known_keys (name keys of recordists we already have). One-word names keep their key."""
+    makes it one of known_keys (name keys of recordists already on file). One-word names keep their key."""
     t = tokens(name)
     if len(t) < 2:
         return "".join(t)

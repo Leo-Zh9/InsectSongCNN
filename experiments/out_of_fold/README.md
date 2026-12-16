@@ -2,7 +2,7 @@
 
 How does the naming recipe score each species on recordists it never heard, with enough recordists per species to
 read a floor? Fold-1 val holds 11 species with 20 or more recordings from 3 or more recordists. The training set
-holds 139, once each recording gets a prediction from a network trained without its recordist. Rule and use:
+holds 139, once a network trained without its recordist predicts each recording. Rule and use:
 `notes/DECISIONS.md`, R21.
 
 - Code: `folds.py` (the folds, exclusion lists and noise pools), `score.py` (each network scores its held-out fold),
@@ -18,8 +18,8 @@ holds 139, once each recording gets a prediction from a network trained without 
 | 1 | 5,845 | 480 | 192 |
 | 2 | 5,850 | 528 | 168 |
 
-- A unit is the trainer's recordist. Units that share a duplicate training pair (D44, 412 pairs) or a refused
-  account link (D12) stay in one fold: 17,576 recordings, 1,472 units.
+- A unit is the trainer's recordist. `folds.py` keeps units that share a duplicate training pair (D44, 412 pairs)
+  or a refused account link (D12) in one fold: 17,576 recordings, 1,472 units.
 - 139 of the 203 species keep 20 or more scored recordings from 3 or more units. 6 species have every unit in one
   fold.
 - Each network trains on about 11,720 recordings, so a pass has about two thirds of xd_NZ0's batches.
@@ -43,17 +43,17 @@ other folds. 139 species hold 20 or more scored recordings from 3 or more units 
 | 100 to 199 | 38 | 4,859 | 78.5% | 75.0% |
 | 200 or more | 17 | 3,826 | 81.9% | 82.1% |
 
-- **Top-1 follows the training recordings of the species.** Of the 139 floor species, 15 read under 25% (median 22
-  training recordings, 5 units) and 16 read 85% or above (median 139 training recordings, 54 units). The five large
+- **Top-1 follows the training recordings of the species.** Of the 139 floor species, 15 score under 25% (median 22
+  training recordings, 5 units) and 16 score 85% or above (median 139 training recordings, 54 units). The five large
   units hold 85% of the lowest bin's recordings; without them the bins run 46.0%, 63.5%, 76.9%, 83.7% and 84.0%.
-- **Species that sit in one unit read lowest.** A species with half or more of its scored recordings in one unit
-  reads under the others at equal supply: 16.9% against 48.2% under 20 training recordings, 45.8% against 55.0% at 20
-  to 49, 53.8% against 73.8% at 50 to 99. Among the floor species, 48 such species read 41.0% against 68.9% for the
+- **Species that come mostly from one unit score lowest.** A species with half or more of its scored recordings in
+  one unit scores under the others at equal supply: 16.9% against 48.2% under 20 training recordings, 45.8% against 55.0% at 20
+  to 49, 53.8% against 73.8% at 50 to 99. Among the floor species, 48 such species score 41.0% against 68.9% for the
   other 91, with a median of 24 training recordings against 64. A fit of species top-1 on log training recordings
   and the one-unit flag puts the flag at -14.9 points (range -23.4 to -6.9) over 187 species, and a doubling of
   training recordings at +10.1.
-- **Five large units hold 8,212 of the recordings** (3,781, 3,016, 943, 462 and 10) and read 56.5% against 78.5%
-  for the rest, lower in every bin and by 7.9 points within species (116 species). Each network heard those units
+- **Five large units hold 8,212 of the recordings** (3,781, 3,016, 943, 462 and 10) and score 56.5% against 78.5%
+  for the rest, lower in every bin and by 7.9 points within species (116 species). Each network hears those units
   through 3 to 15 pinned recordings of other species; 2.5% of their errors name a species pinned from their own unit
   against 1.3% of other units' errors, so the pins explain about half a point. With a large unit held out, its
   species lose most of their training audio.
@@ -69,19 +69,19 @@ other folds. 139 species hold 20 or more scored recordings from 3 or more units 
 - **No draw variant runs** (R23): the one-unit gap has a ceiling near the pass threshold.
 - **By source:** iNaturalist 80.4% (4,454), BioAcoustica 70.4% (981), ECOSoundSet 68.0% (2,913), the xeno-canto
   subset 65.2% (1,612), fold-1 train 60.9% (7,349).
-- xd_OF0 stopped on a full disk after 12 of 18 passes and resumed from its checkpoint without the saved random
+- xd_OF0 stops on a full disk after 12 of 18 passes and resumes from its checkpoint without the saved random
   state, so its last 6 passes draw other batches than an unbroken run.
 
 ## Limits
 
-- **Pins.** The trainer needs a fold-1 train recording of every species, and 23 species have one fold-1 unit. 24
-  recordings (24 species, 5 units) therefore stay in every network and get no score. Those 5 units hold 8,455
-  scored recordings, whose network heard the recordist through 3 to 15 pinned recordings of other species; the
+- **Pins.** The trainer needs a fold-1 train recording of every species, and 23 species have one fold-1 unit. The
+  trainer therefore keeps 24 recordings (24 species, 5 units) in every network, and no network scores them. Those 5
+  units hold 8,455 scored recordings, whose network hears the recordist through 3 to 15 pinned recordings of other species; the
   report gives every headline with and without them, and leaves out the 243 that share unit and species with a pin.
 - **Chance fingerprint hits.** 168 held-out recordings have a chance-level audio match in another fold. The report
   flags them and gives every headline with and without them.
-- **One residual pair.** Two units with near-identical keys (6 recordings, one species) sit in different folds.
-- **Levels read low.** Each network trains on two thirds of the recordists, and the predictions come from single
+- **One residual pair.** `folds.py` puts two units with near-identical keys (6 recordings, one species) in different folds.
+- **Levels are low.** Each network trains on two thirds of the recordists, and the predictions come from single
   networks, not from NZ4.
 
 ## Reproduce

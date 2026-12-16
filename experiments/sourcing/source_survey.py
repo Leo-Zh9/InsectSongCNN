@@ -539,7 +539,7 @@ def gbif():
 
 
 def insectset():
-    """InsectSet459 (Zenodo 18554693) and InsectSet66 (Zenodo 8252141) annotation files against our lists."""
+    """InsectSet459 (Zenodo 18554693) and InsectSet66 (Zenodo 8252141) annotation files against the study's lists."""
     Z = CACHE / "zenodo"
     rows, split, _ = load_state()
     by_id = {r["recording_id"]: r for r in rows}
@@ -734,7 +734,7 @@ def ecoonline():
             "usable_hours_first_60s": round(sum(min(x["s"], MAX_S) for x in ok) / 3600, 1),
             "example_link": v[0]["download_link"],
         }
-    # native rate of our own xeno-canto pool, where ECOSoundSet lists the same recording
+    # native rate of the study's own xeno-canto pool, where ECOSoundSet lists the same recording
     sr = {}
     for x in on:
         i = eco_xc_id(x["download_link"]) if x["online_platform"] == "Xeno-canto" else ""

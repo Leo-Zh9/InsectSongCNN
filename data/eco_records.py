@@ -2,15 +2,15 @@
 
     uv run --offline python data/eco_records.py
 
-Input: data/.cache/eco/meta/recording_metadata.csv (ECOSoundSet, Zenodo 18636037, CC BY-NC 4.0), our
+Input: data/.cache/eco/meta/recording_metadata.csv (ECOSoundSet, Zenodo 18636037, CC BY-NC 4.0), the study's
 data/records.csv (recording id, species, recordist, date and place only; temperatures are never read), and the
 species of flagship v3 (its last.pt).
 
 A recording is kept when it holds exactly one species, that species is one v3 names, its sample rate is at
 least 44.1 kHz, and its recordist is confirmed new: no part of the name matches anyone in records.csv after
 create_splits.name_key, and no surname matches either. Also dropped: any recording sharing a date and species
-with one of ours within 5 km (a possible shared outing). Known recordists are dropped rather than slotted into
-folds, so no locked-test or val person gains training data.
+with a records.csv recording within 5 km (a possible shared outing). Known recordists are dropped rather than slotted
+into folds, so no locked-test or val person gains training data.
 
 Split (fixed before any scoring): ECO-test = Forstmeier plus a seeded 25% draw of the other new recordists
 except Massol (both large labellers stay apart; Massol trains). Everyone else is ECO-train.
@@ -77,7 +77,7 @@ def model_species(path=V3):
 
 
 def ours(path=cs.RECORDS):
-    """Our records without temperatures."""
+    """The study's records without temperatures."""
     keep = ("recording_id", "species", "family", "recordist", "date", "lat", "lon")
     return [{k: r[k] for k in keep} for r in csv.DictReader(open(path, encoding="utf-8"))]
 

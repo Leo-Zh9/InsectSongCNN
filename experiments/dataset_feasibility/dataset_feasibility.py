@@ -1,4 +1,4 @@
-"""Metadata-only dataset feasibility check. Reads ids, names, species, dates; never temperature_c of ours."""
+"""Metadata-only dataset feasibility check. Reads ids, names, species, dates; never the study's temperature_c."""
 import csv, json, os, re, sys
 from pathlib import Path
 from collections import defaultdict, Counter
@@ -23,7 +23,7 @@ def surname(name):
     t = re.findall(r"[^\W\d_]+", cs.name_key.__globals__["unicodedata"].normalize("NFKD", name).encode("ascii", "ignore").decode().lower())
     return t[-1] if len(t) >= 2 else None
 
-# ---- ours (ids, species, recordist, date only) ----
+# ---- the study's records (ids, species, recordist, date only) ----
 ours = {}
 for r in csv.DictReader(open(REPO + "/data/records.csv")):
     ours[r["recording_id"]] = (r["species"], r["recordist"], r["date"], r["family"])

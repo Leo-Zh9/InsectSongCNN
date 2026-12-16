@@ -74,7 +74,7 @@ Funnel for the 203 train species (`pool_train203_species.csv`, `pool_addable_ids
 ## What xeno-canto still holds
 
 Counts of `data/records.csv` against every place a recording sits: `xc_untaken.py` writes `xc_untaken.json`, each
-count with its rule. None of the untaken audio is on disk: raw audio stays off disk (D1), and no cache holds a
+count with its rule. None of the untaken audio is on disk: D1 keeps raw audio off disk, and no cache holds a
 window of these rows. D41 and the robots file of xeno-canto.org bar a fetch.
 
 - **The listing:** 37,137 recordings of 1,080 named species by 370 recordists. 30,596 carry a temperature, 4,100 of
@@ -123,7 +123,7 @@ window of these rows. D41 and the robots file of xeno-canto.org bar a fetch.
 | BioAcoustica | 3,700 recordings, 1,043 species, 127 GB | 1,424 on 181 train species (82 val); 1,090 usable on 136 | wav, 44.1 kHz (2,744), 96 kHz (565) | cage and field, tape | **start temperature on 1,526**, end on 1,361, cage or substrate noted | CC BY 2,075, CC BY-SA 1,388, none 232 | per-file URLs on files.audioblast.org, alive; tables on GitHub | largest held-out recordist 429 (test); 3rd-largest train recordist 469, probably repeating that recordist's xeno-canto uploads | none |
 | DORSA (SysTax) | 3,367 records, 12,004 wav | 1,565 on 170 train species; 590 by 53 new names | wav | lab and field | not in GBIF | CC BY (record) | hosts down | largest held-out recordist 614, 3rd-largest train recordist 1,277, a museum collector | host down |
 | ZFMK DORSA, ZFMK Sound Laboratory | 1,634 + 1,069 | 638 + 246 | mp3 | lab and field | 66 "estimated" notes | CC BY-SA | links 404 | largest held-out recordist 1,139; 3rd-largest train recordist 1,167 | links dead |
-| Borror Lab (Ohio State) | 1,764 | 91 on 3 train species | mp3 | 60% captive | **1,441 with a temperature**, 92 species, 19 species with 10+ recordings over 8 C (1,199 recordings, mostly Oecanthus); units scrambled in the export | "Copyright Borror Lab" on media | host does not resolve | none (two research series, 1954 to 1957) | host, rights |
+| Borror Lab (Ohio State) | 1,764 | 91 on 3 train species | mp3 | 60% captive | **1,441 with a temperature**, 92 species, 19 species with 10+ recordings over 8 °C (1,199 recordings, mostly Oecanthus); units scrambled in the export | "Copyright Borror Lab" on media | host does not resolve | none (two research series, 1954 to 1957) | host, rights |
 | ANSP (Otte tapes) | 4,008 clips, median 5.2 s | 59 on 5 train species | mp3 | field | spoken on tape for 2,034 clips; 250 named to species, 37 of those 6 s or longer | CC BY-NC | per-file URLs, alive | none | clip length |
 | Tierstimmenarchiv | 145 on GBIF | 124 on 26 train species | mp3 "short" versions | field | none | CC BY-NC-SA | new host times out | none | host |
 | PlutoF, Estonian Naturalists' Society, SNSB | 144 + 54 + 26 + 18 | about 210 | mp3 and wav | field | none | BY-SA, BY-NC | per-file URLs | none | none |
@@ -133,7 +133,7 @@ window of these rows. D41 and the robots file of xeno-canto.org bar a fetch.
 | Orthoptera Species File | about 2,050 sounds; audioBlast lists 202 | not counted | mp3 119, wav 83 | lab and field | in the title of 116 of the 202 | none stated on 198 | TaxonWorks | 3rd-largest train recordist, largest held-out recordist | API token |
 | SINA | 265 wav of 203 North American species | 11 files on 5 train species; 57 species are in `records.csv` | wav, about 1.7 MB each | lab and field | not verified | CC BY-NC 3.0 | per-file URLs, alive | none | site unreachable from the survey host |
 | Macaulay Library | not counted (search is behind a bot check) | | | | | request only, no self-service download | ticket | | account, request |
-| Field cricket set (Zenodo 20596912) | 138 recordings, 48 marked males, one species not ours | 0 | wav, 782 MB | field | 24.3 to 32.7 C, to 0.1 C | CC BY 4.0 | one zip | none | none |
+| Field cricket set (Zenodo 20596912) | 138 recordings, 48 marked males, one species not ours | 0 | wav, 782 MB | field | 24.3 to 32.7 °C, to 0.1 °C | CC BY 4.0 | one zip | none | none |
 | UK field recordings (Zenodo 20625750) | 113 GB of 15 s AudioMoth clips at 96 kHz, mostly unlabelled | not counted | wav | field, passive | none | CC BY 4.0 | zip archives | none | none |
 | Dryad cricket studies | spreadsheets of song measurements, not audio | | | | rearing or playback temperature | CC0 | | | |
 
@@ -144,9 +144,9 @@ window of these rows. D41 and the robots file of xeno-canto.org bar a fetch.
   by 1,754 names. It also holds 73 species outside the 203 with 20 or more licensed sound observations, mostly
   North American (Hapithus saltator 596, Microcentrum rhombifolium 492, Gryllus pennsylvanicus 482, Oecanthus
   fultoni 305).
-- **BioAcoustica temperatures:** 11 to 37 C, 94% whole degrees, by the two tape collectors, 625 and 385. 15 train
-  species have 10 or more labelled recordings spanning 8 C or more (Chorthippus brunneus 50 over 18 C,
-  C. biguttulus 47 over 21 C, C. mollis 28 over 17 C). Older names (Metrioptera roeselii, Conocephalus discolor)
+- **BioAcoustica temperatures:** 11 to 37 °C, 94% whole degrees, by the two tape collectors, 625 and 385. 15 train
+  species have 10 or more labelled recordings spanning 8 °C or more (Chorthippus brunneus 50 over 18 °C,
+  C. biguttulus 47 over 21 °C, C. mollis 28 over 17 °C). Older names (Metrioptera roeselii, Conocephalus discolor)
   make class-species counts a lower bound. The two tape collectors and the museum are not among xeno-canto
   recordists.
 - **Borror temperatures:** 1,248 of the 1,260 values marked °F lie between 10 and 35, and 141 of the 250 marked °C
@@ -181,17 +181,13 @@ window of these rows. D41 and the robots file of xeno-canto.org bar a fetch.
 
 | Rank | Source | Labelled recordings | How measured | Class species | Format, licence | Blocker |
 |---|---|---|---|---|---|---|
-| 1 | BioAcoustica | 1,163 usable (213 species) | thermometer at start and end of the recording; cage or free insect noted; whole degrees | 688 on 93 train species; 15 species with 10+ over 8 C | wav 44.1 kHz from tape, CC BY | none |
+| 1 | BioAcoustica | 1,163 usable (213 species) | thermometer at start and end of the recording; cage or free insect noted; whole degrees | 688 on 93 train species; 15 species with 10+ over 8 °C | wav 44.1 kHz from tape, CC BY | none |
 | 2 | ECOSoundSet | already downloaded | air and substrate | see `experiments/dataset_feasibility/README.md` | wav, CC BY-NC | none |
-| 3 | Borror Lab | 1,441 (92 species) | per recording, 60% captive; two 1950s research series | 19 species with 10+ over 8 C, mostly Oecanthus; 1 of the 19 is a train species | mp3, rights unclear | host, rights, units |
-| 4 | Field cricket set | 138 | to 0.1 C, 48 marked males | none | wav, CC BY | none |
+| 3 | Borror Lab | 1,441 (92 species) | per recording, 60% captive; two 1950s research series | 19 species with 10+ over 8 °C, mostly Oecanthus; 1 of the 19 is a train species | mp3, rights unclear | host, rights, units |
+| 4 | Field cricket set | 138 | to 0.1 °C, 48 marked males | none | wav, CC BY | none |
 | 5 | ANSP Otte | 37 usable of 2,034 | spoken on tape | none | mp3 clips, CC BY-NC | clip length |
 | 6 | Orthoptera Species File | 116 of the 202 listed | in the title, lab and field | not counted | mp3, no licence | API token |
 | 7 | xeno-canto pool, iNaturalist, InsectSet459 | none new | weather service, none, or copies of xeno-canto | | | |
-
-A thermometer reading at the calling insect exists at scale in two places: BioAcoustica (reachable) and Borror
-(not reachable at the survey). Both are valuable for species outside the class list too: BioAcoustica has 475 labelled
-recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered species.
 
 A thermometer reading at the calling insect exists at scale in two places: BioAcoustica (reachable) and Borror
 (not reachable at the survey). Both also cover species outside the class list: BioAcoustica 475 labelled
@@ -216,12 +212,12 @@ recordings on 120 species outside the 203, Borror 1,199 on 19 well-covered speci
   use is a legal question this survey does not settle.
 - **No-derivatives material.** observation.org is 84% NC-ND; 53 Part 1 rows and 16 iNaturalist rows are ND.
   Whether training is a derivative remains unsettled; storing spectrogram shards of ND audio is a closer case.
-- **Lossy files.** mp3 stays out because the encoder cuts the top band, and 79% of the iNaturalist records are
+- **Lossy files.** The pipeline skips mp3 because the encoder cuts the top band, and 79% of the iNaturalist records are
   m4a or mp3: wav only leaves 2,779 records, all formats 12,938.
 - **Share-alike.** CC BY-SA is the largest licence in the current train set and in BioAcoustica.
 - **Recordings under 6 s.** 3,755 rows of train species drop out for length; 1,733 are 5 s long.
 - **Class balance.** iNaturalist would add 2,860 records to one species that has 19 in train.
-- **Fer Willemse** (232 BioAcoustica recordings): the surname rule drops this recordist because a held-out
+- **One recordist** (232 BioAcoustica recordings): the surname rule drops this recordist because a held-out
   recordist shares the surname; they are different people.
 - **New species.** 16 xeno-canto species and 73 iNaturalist species outside the 203 pass a 20-recording bar.
 

@@ -14,7 +14,7 @@ Species and temperature come from two independent paths:
 - **Temperature** comes from v3, unchanged, with its own internal species probabilities.
 
 Keep the species network's probabilities out of v3's temperature reader. Feeding `naming_s0`'s probabilities
-in makes the recordist-balanced error worse: 3.37 vs 3.06 C, +0.31, range +0.01 to +0.67
+in makes the recordist-balanced error worse: 3.37 vs 3.06 °C, +0.31, range +0.01 to +0.67
 (`experiments/split_networks/`).
 
 ## Run (fixed before it starts)
@@ -30,7 +30,8 @@ in makes the recordist-balanced error worse: 3.37 vs 3.06 C, +0.31, range +0.01 
 - **Schedule:** v3's fixed 4/4/10 passes with its restarts and draws. Keep the final pass, with no
   per-pass val evaluation, no early stopping, and no selection. This is a controlled comparison and does
   not claim that 18 passes is optimal.
-- **Kept as they are:** `naming_s0` stays as the classification baseline, and v3_s0 and the raw audio stay.
+- **Kept as they are:** the run keeps `naming_s0` as the classification baseline and leaves v3_s0 and the raw
+  audio in place.
 - **Plateau check:** before the val evaluation, check the train-side per-pass log (loss, train top-1) for a
   normal plateau. If it has not plateaued, report that beside the verdict, and do not repeat the run.
 
@@ -54,7 +55,7 @@ species-balanced and recordist-balanced, and top-5.
 - **Training:** 18 passes, no val evaluation during training. Train loss flattens at the end (0.919 then 0.914
   over the last two passes; train top-1 99.2%). Logs: logs/1_history.jsonl, logs/1_train.log.
 - **Scoring:** score under the label `specialist` (logs/3_rescore.log, scores.json). A first scoring under
-  the label `species` overwrote each row's species field and no longer counts. `score_split` now refuses a label that
+  the label `species` overwrites each row's species field and no longer counts. `score_split` now refuses a label that
   matches a record field (`check_labels`, with a test).
 
 ## Results
@@ -81,11 +82,11 @@ Caveats and context:
 - **What the +5.2 is:** adding ECO-train to the naming-only network, together with what comes with it. That is
   2,247 batches per pass instead of 1,669, a species prior over the combined train, BatchNorm statistics
   recomputed on the combined mix at scoring, and no val evaluation during training, which changes dropout noise.
-  These stay unseparated. The earlier change, v3 to `naming_s0` (54.7% to 65.2%), separates the networks on the
+  The run does not separate these. The earlier change, v3 to `naming_s0` (54.7% to 65.2%), separates the networks on the
   same data.
 - **A naming gain only.** `naming_s0`'s probabilities fed into v3's temperature reader make the
-  recordist-balanced error worse (+0.31 C, range +0.01 to +0.67). `species_s0`'s stay untested there.
-  Temperature stays with v3 and its own probabilities.
+  recordist-balanced error worse (+0.31 °C, range +0.01 to +0.67). No run tests `species_s0`'s there.
+  Temperature comes from v3 and its own probabilities.
 
 ### ECO-test (description only)
 

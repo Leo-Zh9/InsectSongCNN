@@ -1,9 +1,10 @@
 # Evidence for the next naming runs
 
 Question: can cheaper or different training choices (shorter runs, averaging, more audio) improve the expanded
-naming network? Short answer: on the validation split the main measure is flat from the end of the first stage, but the
-dev set says the later stages still help, so runs keep their full length. Averaging passes or weights is not stable
-across seeds, and all the audio listed but not yet used is worth only a small gain.
+naming network? Short answer: on fold-1 validation (val) the main measure, species-balanced top-1, is flat from the
+end of the first stage, but the iNaturalist development set (dev) says the later stages still help, so runs keep
+their full length. Averaging passes or weights is not stable across seeds, and all the audio listed but not yet used
+is worth only a small gain.
 
 Everything here runs on CPU. It uses saved files: the per-pass val predictions
 (`data/.cache/flagship/<run>/passes/pNN_val.npz`), `history.jsonl`, `experiments/expand_data/dev_scores.npz`, and the
@@ -132,8 +133,8 @@ matches the saved predictions (largest logit difference 2.5e-5).
 | two-seed average, dev | -0.4 (-1.0 to +0.4) | +1.0 (-0.2 to +1.8) |
 
 No range excludes zero, and the two sets disagree in sign in the two-seed average (W10: +1.2 on single runs,
--1.7 on the pair). xd_C1 stays out: the script stops on a missing field of that run, and the analysis goes no
-further.
+-1.7 on the pair). The analysis leaves xd_C1 out and goes no further: the script stops on a missing field of that
+run.
 
 Stage-end snapshots and mixed-length members (`t_mixed.out`). The three stage-end passes of one run averaged
 (p03, p07, p17) against its final pass: +0.5, +2.5, +2.2 (xd_N1, xd_N1b, xd_C1; ranges include zero); on top of
@@ -176,10 +177,10 @@ By train recordings of the species in the expanded set (species-balanced inside 
   doubling of train recordings (+2.8 to +14.3), Tettigoniidae -14.9 (-27.4 to -1.7), effective recordists +3.0 per
   doubling (-5.4 to +9.3; correlation 0.68 with count, so the two do not separate).
 - Concentration inside a species (`ac_conc.out`): under 100 train recordings, the 22 val species where one recordist
-  unit holds over half of the train
-  recordings score 46.1%, the other 24 score 59.0%; difference -12.9, species-bootstrap range -33.9 to +8.3. They
-  also have fewer recordings (median 46 against 70) and fewer units (4 against 12). 100 of the 203 classes are of
-  the first kind. The range cannot tell it from zero, nor separate it from count.
+  unit holds over half of the train recordings score 46.1%, the other 24 score 59.0%; difference -12.9,
+  species-bootstrap range -33.9 to +8.3. They also have fewer recordings (median 46 against 70) and fewer units (4
+  against 12). 100 of the 203 classes are of the first kind. The range cannot tell it from zero, nor separate it from
+  count.
 - Native rate (R8's clause asks whether low-rate recordings score lower; they do not): 44.1 or 48 kHz 75.0% (564
   recordings; without Poveda 81.0%, 121), 96 kHz 84.7% (85), above 96 kHz 59.3% (145 recordings, 14 recordists, 52
   species). The last group does not gain from the expansion (57.2 expanded against 61.0 control, mean of two seeds; the
@@ -224,7 +225,7 @@ Script: `j_power.py` (`j_power.out`).
   3 pairs, 1.79 for 4, 1.55 for 8, and not below 1.26 for any number. The smallest true effect whose range excludes
   zero in half of the cases (1.96 sd) / in four cases of five (2.8 sd): 4.3 / 6.1 points with 2 pairs, 3.8 / 5.4 with
   3, 3.5 / 5.0 with 4, 3.0 / 4.3 with 8. The 0.20 comes from one contrast; R12's third pair re-estimates it.
-- A network compared with an average that contains it gets a tighter range (R10: A minus mean of A +3.8, range +1.3
+- Comparing a network with an average that contains it gives a tighter range (R10: A minus mean of A +3.8, range +1.3
   to +5.0; B minus xd_N1 +3.5, range -1.7 to +4.1).
 - Other measures are no sharper. Over 12 contrasts with a known sign (a later stage-1 pass against an
   earlier one in three runs, expanded against control in two seeds, a two-seed average against each member), value
@@ -287,8 +288,8 @@ A direct probe on CPU, final passes of xd_N1 and xd_N1b (`q_codec.out`, `r_codec
   expected lossy share with the codec look, ranges excluding zero), but the mask moves them further (+3.1 and +3.8;
   codec look minus mask -0.4 and -0.9, ranges excluding zero). So the shift comes from what the removal takes away (a
   song without its top band looks like a species phones record), not from the look of the codec.
-- Accuracy with the codec look against plain: pooled -5.8 (-7.3 to -1.3) and -5.7 (-8.5 to +2.9); species-balanced
-  -2.1 and -1.0, ranges including zero; without Poveda species-balanced +0.5 and +3.9. The loss sits in one
+- Top-1 with the codec look against plain: pooled -5.8 (-7.3 to -1.3) and -5.7 (-8.5 to +2.9); species-balanced
+  -2.1 and -1.0, ranges including zero; without Poveda species-balanced +0.5 and +3.9. The loss comes from one
   recordist's recordings.
 - Lossless dev files (141 recordings): unit-balanced +1.9 (+0.0 to +3.3) and +0.5 (+0.0 to +0.8) with the codec
   look, 7 and 4 recordings gained, 3 and 1 lost; with the mask +1.1 and -0.7. Fifteen changed recordings in all.
@@ -304,7 +305,7 @@ of the 99th percentile of channel 0 (dB above the recording's background).
 
 - Shared errors: on the dev set xd_N1 misses 64, xd_N1b 69, both 51, the two-seed average 63; on fold-1 val 213,
   210, 166 and 194. Of the dev recordings both miss, 73% are on species with 200 or more train recordings, the true
-  species is in the average's top five for 47%, and the wrong answer gets 0.55 on average.
+  species is in the average's top five for 47%, and the average gives its wrong answer a mean probability of 0.55.
 
 | top-1 by third of song level | faint | middle | loud |
 |---|---|---|---|
@@ -326,15 +327,15 @@ of the 99th percentile of channel 0 (dB above the recording's background).
   recording that really is faint (65 to 80%). So the level this augmentation controls is not what makes faint recordings
   hard. Only the already faint dev recordings lose (5 to 6 points) when pushed further. A wider gain range is therefore
   a weak option. What real faint recordings contain besides the song (D9's noise mixing) is the open lever.
-- Noise probe (`experiments/naming_checks/noise_probe.py`; D9 fixes what follows each outcome). Donors come from iNaturalist train rows
-  only. The stored kind draws one of that source's kept pool windows uniformly. The stationary kind draws a recordist
-  with weight proportional to the square root of their recordings, then uniformly one of their cached recordings with
-  background prominence under 6 dB. The thirds are the dev thirds above (`z_snr.py`, cuts at 23 and 29 dB). Before
-  any noisy read the probe recomputes each network's dev read from its weights as `model.score_dev` does (EMA
-  weights, BatchNorm on the run's own train mix) and checks every measure, subset and prior, value and range,
-  against `experiments/expand_data/dev_scores.json`, the plain thirds above included. Noise enters the dB
-  spectrogram, the envelope and the octave bands; the rebuild computes backgrounds over all of a recording's stored
-  windows, and the probe scores the rebuilt recording's cached windows.
+- Noise probe (`experiments/naming_checks/noise_probe.py`; D9 fixes what follows each outcome). Donors come from
+  iNaturalist train rows only. The stored kind draws one of that source's kept pool windows uniformly. The stationary
+  kind draws a recordist with weight proportional to the square root of their recordings, then uniformly one of their
+  cached recordings with background prominence under 6 dB. The thirds are the dev thirds above (`z_snr.py`, cuts at
+  23 and 29 dB). Before any noisy read the probe recomputes each network's dev read from its weights as
+  `model.score_dev` does (EMA weights, BatchNorm on the run's own train mix) and checks every measure, subset and
+  prior, value and range, against `experiments/expand_data/dev_scores.json`, the plain thirds above included. Noise
+  enters the dB spectrogram, the envelope and the octave bands; the rebuild computes backgrounds over all of a
+  recording's stored windows, and the probe scores the rebuilt recording's cached windows.
 
 ## 9. Member count, the bar on larger averages, the dev rule's rates, and the low-song pool
 

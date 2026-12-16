@@ -1,12 +1,12 @@
 # Place-and-season prior: a reference line beside the audio score
 
-Does the place and month of a recording help name the species? By about 1 point, and only inside the regions the
-training audio comes from. The audio-only score stays the headline; this line shows what a caller who knows place
+Do the place and month of a recording help name the species? By about 1 point, and only inside the regions the
+training audio comes from. The audio-only score remains the headline; this line shows what a caller who knows place
 and date can add. No training.
 
 - Code: `prior.py`, `out_of_fold.py`. Numbers: `results.json`, `out_of_fold.json`. Decision: `notes/DECISIONS.md`, N6.
-- Sets: fold-1 val (794 recordings, 59 recordists) and the iNaturalist dev set (422 recordings, 203 units, scored
-  with species_s0's prior as R14 does).
+- Sets: fold-1 validation (val; 794 recordings, 59 recordists) and the iNaturalist development set (dev; 422
+  recordings, 203 units, scored with species_s0's prior as R14 does).
 
 ## The prior
 
@@ -57,8 +57,8 @@ recordings its network trained on (`out_of_fold.json`).
 
 - The variant is the best of ten on dev, picked after reading both sets. Picking on one set and judging on the other
   gives +1.2 top-1 on val (range −0.4 to +2.8) and +1.0 unit-balanced on dev (+0.1 to +2.8).
-- It lowers accuracy where the species sings outside its training range, the case a new region brings. 87% of val
-  rows and 95% of dev rows are inside the range, so neither set prices a recordist elsewhere.
+- It lowers top-1 where the species sings outside its training range, the case a new region brings. 87% of val
+  rows and 95% of dev rows are inside the range, so neither set shows the cost to a recordist elsewhere.
 - It needs coordinates and a date, which the audio does not carry.
 
 ## Reproduce

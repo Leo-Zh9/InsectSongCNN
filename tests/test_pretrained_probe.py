@@ -41,7 +41,7 @@ def synthetic_frontend(net):
 
 
 def our_db(x44):
-    """Our pipeline's dB spectrogram windows (prepare_data.Spec) of a 44.1 kHz signal: n x 129 x 3442."""
+    """The study's dB spectrogram windows (prepare_data.Spec) of a 44.1 kHz signal: n x 129 x 3442."""
     spec = prep.Spec(pp.NFFT, pp.HOP)
     n = len(x44) // prep.WINDOW
     return np.stack([spec.db(spec.power(x44[i * prep.WINDOW:(i + 1) * prep.WINDOW].astype(np.float64)))

@@ -215,7 +215,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   - The true species is worse too (+0.120): a one-hot posterior applies the full species slope and loses inside 21 to
     30 °C. The readings train against the reader's own hedged posterior.
 - **Not run (12 Dec):** a reader trained on NZ4's posterior. v3_s0's reader already trains on near-true species (last
-  pass train error 0.890 degC through its posterior, 0.876 through the true species), and val error barely moves
+  pass train error 0.890 °C through its posterior, 0.876 through the true species), and val error barely moves
   with the posterior (NZ4 -0.023, true species +0.120). Out-of-fold NZ4 posteriors cost about 94 GPU-hours. The gap
   from 0.89 on train to 3.4 on val comes from 26 label recordists, and a posterior adds none; R20 tests more of them.
 - **Reopen if:** a direct path from the audio to temperature beats it, or out-of-fold naming posteriors exist.
@@ -251,7 +251,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
   - On those 43 recordists, recordist-balanced: the station alone scores 2.67 and v3_s0 3.00 (d -0.33, range -1.11 to
     +0.42). Station blended with the species mean, fitted on train only, scores 2.35 (d -0.65, range -1.21 to -0.11).
     The blend keeps its sign without Poveda (-0.64, -1.21 to -0.11) and without two recordists whose labels match the
-    station within 0.5 degC (-0.72, -1.28 to -0.20).
+    station within 0.5 °C (-0.72, -1.28 to -0.20).
   - v3_s0 scores 3.00 on matched val and 3.29 on unmatched val, so the matched rows are not the easy ones for it.
 - **Chosen:** the blend is a reference line on its 43-recordist subset, beside the audio bars and not one of them.
   Station temperature is not an input to the network: the project asks what the song says, and a lookup answers from
@@ -267,7 +267,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 - **Read** (train, fold-1 val and iNaturalist dev rows; no locked label read):
   - 190 of the 203 classes are European by where most of their recordings come from, 7 Asian, 4 North American.
   - In the 30 cricket classes (Gryllidae, Trigonidiidae, Gryllotalpidae: 4,287 train recordings from 908 recordists)
-    xd_N1 scores 78.4 species-balanced on val and 81.3 on dev (all classes 63.6 and 75.9). v3_s0 scores 2.71 degC
+    xd_N1 scores 78.4 species-balanced on val and 81.3 on dev (all classes 63.6 and 75.9). v3_s0 scores 2.71 °C
     against the species-mean baseline's 2.82; the typed labels' within-species slope against the weather station is
     0.84 (all classes 0.58, Acrididae 0.34).
   - In Oecanthus (4 classes) v3_s0 scores 2.12 against 2.84 (-0.72, range -1.39 to +0.01).
@@ -279,7 +279,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
 - **Chosen:** the networks keep all 203 classes. The 30 cricket classes are the headline group: report results for
   them as well as for all classes, lean sourcing toward them, and Oecanthus is the headline temperature subset.
   Aims inside the group, not adoption bars: naming 85 on val and 88 on dev, at most 1% of other species accepted into
-  the group, temperature MAE 2.2 degC or less with a within-species slope of 0.6 or more.
+  the group, temperature MAE 2.2 °C or less with a within-species slope of 0.6 or more.
 - **Given up:** a North American scope (4 classes; new audio would need a source D41 allows), and a cricket-only
   network, which would drop naming for 173 classes.
 - **Why:** crickets are where both networks can be good with the data held, and keeping all classes loses nothing.
@@ -317,7 +317,7 @@ Goal: the most accurate networks on recordists they have never heard, using all 
     temperature, a low-confidence flag under a top probability of 0.5, and warnings.
   - Fold-1 val, from cache rows: the package's own outputs read 78.8, 72.6 and 2.801.
   - Dev, from audio: the 452 iNaturalist dev recordings on disk match the caches at every stage. Decode, windows
-    and song statistics match exactly, logits within 1e-4, temperature within 2e-4 degC.
+    and song statistics match exactly, logits within 1e-4, temperature within 2e-4 °C.
 - **Given up:** one copy of the code. The package repeats `model/flagship.py`, `model/cache_v3.py`,
   `data/prepare_data.py` and `data/song_rule.py`. `chirp_thermometer/sources.json` holds each file's sha256; tests
   compare with the live originals while the hashes match and with stored outputs always. An edit to an original
@@ -538,14 +538,14 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 
 - **Read before the arm** (N4): within species, station temperature tracks typed labels with slope 0.58 on train and
   0.64 on val, against 0.21 for v3_s0. Typed labels come from 26 train recordists.
-- **Chosen:** one arm, xd_TW: T0's launch (v3 recipe, seed 1, 3.264 degC) with two extra caches,
+- **Chosen:** one arm, xd_TW: T0's launch (v3 recipe, seed 1, 3.264 °C) with two extra caches,
   `data/.cache/expand/inat/wx` and `data/.cache/expand/xc/wx`, whose records carry a station label.
-  - The label is the station value minus 0.40 degC (the train mean difference, station minus typed), with no slope: a
+  - The label is the station value minus 0.40 °C (the train mean difference, station minus typed), with no slope: a
     fitted slope would shrink the within-species spread the network lacks.
-  - A row qualifies only if: the station is within 50 km; the hour is an observation; the label is in 0 to 50 degC;
+  - A row qualifies only if: the station is within 50 km; the hour is an observation; the label is in 0 to 50 °C;
     the recording's time uses its own UTC offset; the source does not obscure its location; xeno-canto subset rows
     are tier A; and no link ties its unit to a fold-1 train recordist. The last condition keeps the arm a test of more
-    recordists: two fold-1 recordists would otherwise carry most of the added rows, one typing labels 2.5 degC below
+    recordists: two fold-1 recordists would otherwise carry most of the added rows, one typing labels 2.5 °C below
     the station and the other's labels looking copied from one.
   - As built (experiments/weather_labels/r15_labels.json): 539 iNaturalist rows from 194 units and 108 xeno-canto
     subset rows from 26 units, all lossless train rows. No typed value remains to check the labels against.
@@ -558,13 +558,13 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Given up:** a per-cache loss weight (the trainer has none; `--temp-w` also scales the fold-1 terms).
 - **Reopen if:** hourly reanalysis on a host allowed under D41 becomes available, or typed labels from new recordists
   arrive.
-- **Result** (experiments/weather_labels/scores_TW_pairs.json): rejected. The two-pair mean d is +0.03 degC (range
+- **Result** (experiments/weather_labels/scores_TW_pairs.json): rejected. The two-pair mean d is +0.03 °C (range
   -0.28 to +0.35); seed 1 is -0.25 and seed 0 +0.31, and the residual slope range includes zero.
 
 ### R16. Temperature from the expanded naming backbone, in one arm (10 Dec)
 
 - **Read before the arm:** naming training helps temperature (experiments/split_networks: a temperature-only network
-  is worse by +0.23 to +0.28 degC pooled, ranges excluding zero), and the temperature network's stage 1 sees only
+  is worse by +0.23 to +0.28 °C pooled, ranges excluding zero), and the temperature network's stage 1 sees only
   fold-1 train (7,594 rows, 26 recordists). xd_N1b's stage-1 end sees 17,576 rows from 1,480 recordists. Against
   it: adding ECO-train leaves temperature unchanged (+0.01), and xd_N1's posterior in v3_s0's reader does not help
   (N2).
@@ -580,12 +580,12 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Stop:** if d is 0 or above after seed 1.
 - **Adopt:** E5's "shown better" over both pairs: mean d -0.10 or lower, range excluding zero, both pairs negative,
   same sign without Poveda. No "kept" outcome. Simulated (a seed component of sd 0 to 0.25 included): the rule
-  adopts an arm with no effect 2 to 14% of the time, a true -0.3 degC 59 to 82%.
+  adopts an arm with no effect 2 to 14% of the time, a true -0.3 °C 59 to 82%.
 - **Reopen if:** the trainer saves a raw-weight stage-1 end, which would allow the exact control cheaply.
-- **Result** (experiments/temp_init/scores_TI1.json): seed 1 does not stop, so xd_TI0 runs. d -0.144 degC (range -0.512
+- **Result** (experiments/temp_init/scores_TI1.json): seed 1 does not stop, so xd_TI0 runs. d -0.144 °C (range -0.512
   to +0.200), -0.146 without Poveda; pooled -0.102 (-0.399 to -0.007); true species -0.244; slope 0.216 against 0.190.
 - **Result, seed 0** (experiments/temp_init/scores_TI_pairs.json): NOT ADOPTED; v3_s0 stays the temperature network.
-  Seed 0 d +0.393 degC (range +0.073 to +0.737), worse; two-pair mean +0.125 (-0.097 to +0.352) with opposite signs
+  Seed 0 d +0.393 °C (range +0.073 to +0.737), worse; two-pair mean +0.125 (-0.097 to +0.352) with opposite signs
   (seed 1 -0.144). The two-seed average reads 3.123 on val against v3_s0's 3.059.
 
 ### R17. A cricket readings head for temperature, judged on cricket val with an all-class guard (10 Dec)
@@ -605,13 +605,13 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   range not wholly above zero; and on all val (E2's measure) the two-pair mean 0 or lower in point value, so the
   others do not pay for any class. Record it as "shown on cricket val, not on the main measure (E2)".
 - **What the rule does** (simulated, seed component included): it adopts an arm with no effect 2 to 9% of the time,
-  a true -0.5 degC (N5's aim) 73 to 90%, a true -0.3 41 to 49%.
-- **Reopen if:** cricket val grows enough to resolve -0.3 degC more than half the time.
+  a true -0.5 °C (N5's aim) 73 to 90%, a true -0.3 41 to 49%.
+- **Reopen if:** cricket val grows enough to resolve -0.3 °C more than half the time.
 - **Result, seed 1** (experiments/cricket_head/scores_CK1.json): neither stop fires, so xd_CK0 runs. Cricket d -0.031
-  degC (range -0.340 to +0.282); non-cricket +0.174 (-0.442 to +0.787); all val +0.086. Cricket within-species slope
+  °C (range -0.340 to +0.282); non-cricket +0.174 (-0.442 to +0.787); all val +0.086. Cricket within-species slope
   0.389 against 0.339 (+0.050, range +0.028 to +0.223).
 - **Result, seed 0** (experiments/cricket_head/scores_CK_pairs.json): NOT ADOPTED; v3_s0 stays the temperature
-  network. Seed 0 cricket d +0.443 degC (range +0.013 to +0.908), all val +0.484; the two-pair cricket mean is +0.206
+  network. Seed 0 cricket d +0.443 °C (range +0.013 to +0.908), all val +0.484; the two-pair cricket mean is +0.206
   (-0.117 to +0.518) with the pairs on opposite sides. Read through NZ4's posterior, CK0 is still +0.380 on cricket
   val, so the loss sits in its cricket readings, not its naming.
 
@@ -668,7 +668,7 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 ### R20. Weather-station labels read through NZ4's posterior, on fresh seeds (12 Dec)
 
 - **Read before:** R15's two arms lose through their own species posterior. Through NZ4's posterior (the reader of
-  experiments/temp_posterior/analyse.py), xd_TW minus tm_T0 is -0.301 degC (range -0.687 to +0.080) and xd_TW0 minus
+  experiments/temp_posterior/analyse.py), xd_TW minus tm_T0 is -0.301 °C (range -0.687 to +0.080) and xd_TW0 minus
   v3_s0 is +0.089 (-0.220 to +0.403); the mean is -0.106 (-0.383 to +0.154), against +0.029 through their own. The
   museum arm of D39 moves from +0.436 to +0.026 (-0.251 to +0.306) the same way, so it shows no gain to test. These
   reads follow the results they re-score: a reason to test, not evidence (experiments/weather_labels/swap_NZ4.json).
@@ -678,23 +678,23 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Read:** fold-1 val, recordist-balanced MAE, d = station arm minus its control, both through NZ4's posterior,
   paired recordist bootstrap of 2,000 draws.
 - **Stop after seed 2:** if d is 0 or above, nothing further runs and station labels close.
-- **Adopt after seed 3:** mean d of the two fresh pairs -0.10 degC or lower with a range excluding zero; both pairs
+- **Adopt after seed 3:** mean d of the two fresh pairs -0.10 °C or lower with a range excluding zero; both pairs
   negative; the same sign without Poveda. R15's pairs stay out of the mean. The average of xd_TW2 and xd_TW3 through
   NZ4 then replaces v3_s0 only if its val error is not above v3_s0's 3.059.
-- **Given up:** power. Two pairs find a true -0.2 degC about one time in three, since the seed gap alone is 0.21
-  degC (E3). With no effect the path adopts under 3% of the time.
+- **Given up:** power. Two pairs find a true -0.2 °C about one time in three, since the seed gap alone is 0.21
+  °C (E3). With no effect the path adopts under 3% of the time.
 - **Why:** station labels are the only added temperature labels from new recordists that D41 allows, and 26 train
   recordists type all the others. No other run is ready for the GPU.
 - **Reopen if:** typed labels from new recordists arrive, or a reader trained on NZ4's posterior exists (N2).
 - **Result, seed 2** (experiments/weather_labels/scores_fresh_2.json): xd_TW2 minus xd_TC2 through NZ4's posterior is
-  -0.257 degC (range -0.571 to +0.057), -0.260 without Poveda; 2.852 against 3.109. d is below zero, so the seed-3
+  -0.257 °C (range -0.571 to +0.057), -0.260 without Poveda; 2.852 against 3.109. d is below zero, so the seed-3
   pair runs.
-- **Result, seed 3** (experiments/weather_labels/scores_fresh_2_3.json): xd_TW3 minus xd_TC3 is -0.294 degC (range
+- **Result, seed 3** (experiments/weather_labels/scores_fresh_2_3.json): xd_TW3 minus xd_TC3 is -0.294 °C (range
   -0.610 to +0.028); 2.932 against 3.226. Mean d of the two fresh pairs is -0.276 (range -0.542 to -0.014), both
   pairs are negative, and without Poveda the mean is -0.279 (-0.540 to -0.029). The result meets the rule: station
   labels become the recipe.
 - **Network of record:** TW23, the mean of xd_TW2's and xd_TW3's readings through NZ4's posterior, replaces v3_s0.
-  Fold-1 val recordist-balanced MAE 2.801 degC (range 2.277 to 3.383) against v3_s0's 3.059; pooled 3.270 against
+  Fold-1 val recordist-balanced MAE 2.801 °C (range 2.277 to 3.383) against v3_s0's 3.059; pooled 3.270 against
   3.383; within-species slope 0.255 against 0.225 (experiments/weather_labels/scores_TW23.json). The same mean of
   the two controls reads 3.117, so averaging two networks does not make the gain.
 - **Given up by adopting:** TW23 minus v3_s0 is -0.258 with a range that includes zero (-0.581 to +0.079). The gain
@@ -738,10 +738,10 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   rules number about 2,297 from 833 units, up to 782 of them new label recordists: 664 with station files on disk,
   about 1,633 after 1,881 more station-year files (about 174 MB, data.meteostat.net, D43). A 664-row arm expects a d
   near zero and decides nothing.
-  - TW23 reads 0.47 degC cooler than TC23 on val, alike across recorder kinds, bands and species; the readings term
-    carries it. TW23 warmed by 0.47 reads 2.750 against 2.801, 4.25 against 4.69 at 28 degC or above, and 6.70
-    against 6.30 below 16 degC.
-  - Station labels sit 2.0 degC under their species' typed fold-1 train mean. The gap is weather, not a label bias:
+  - TW23 reads 0.47 °C cooler than TC23 on val, alike across recorder kinds, bands and species; the readings term
+    carries it. TW23 warmed by 0.47 reads 2.750 against 2.801, 4.25 against 4.69 at 28 °C or above, and 6.70
+    against 6.30 below 16 °C.
+  - Station labels sit 2.0 °C under their species' typed fold-1 train mean. The gap is weather, not a label bias:
     station rows lie 3.0 degrees of latitude north, the gap is -0.82 in June to August and -3.56 otherwise, and
     phone-row station labels sit 2.04 under fold-1 station labels of the same species.
 - **Chosen:** xd_TL2 is xd_TW2's launch line plus every lossy iNaturalist row that R15's other rules label after the
@@ -756,16 +756,16 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   warmed by 0.47, and MAE and signed error against the true station label on the dev recordings that carry one.
 - **Stop after seed 2:** d of 0 or above closes this arm as built.
 - **Adopt after seed 3:** R20's rule, plus two guards fixed before xd_TL2 trains.
-  - Hot end: TL23's pooled error at 28 degC or above at most 0.25 above TW23's 4.69; same-recipe seeds differ there
+  - Hot end: TL23's pooled error at 28 °C or above at most 0.25 above TW23's 4.69; same-recipe seeds differ there
     by 0.25 and 0.15.
   - Codec: on the dev set's 32 species with both file kinds, the within-species mean of TL minus TC on lossy minus
-    on lossless recordings. Pass needs its absolute value at most 0.966 degC at each seed and the absolute mean of
+    on lossless recordings. Pass needs its absolute value at most 0.966 °C at each seed and the absolute mean of
     the two seeds at most 0.694. Both bounds come from the same statistic for TW3 minus TW2 and TC3 minus TC2 under
     2,000 unit draws (`experiments/weather_labels/codec_guard.json`). The comparator is the control, not TW: TW3
     minus TC3 reads +1.117 (range +0.518 to +1.532), so a comparison with TW fails an arm that removes that gap.
   - TL23 then replaces TW23 if it reads 2.801 or lower. Its output means temperature at the fold-1 climate level.
 - **Given up:** D6's lossless rule in this arm. Attribution: dose and offset move together, and a split costs 5.2
-  GPU-hours for an offset worth about 0.05. True station levels: phone recordings read about 2 degC warm against
+  GPU-hours for an offset worth about 0.05. True station levels: phone recordings read about 2 °C warm against
   their own station, and the cold end reads about 0.4 worse than TW23 (inferred). Power: val adopts only near -0.27
   and the expected d is about -0.2, so adoption comes about one time in three (inferred). The level choice follows
   val numbers already seen, so adoption with no effect is nearer 6% than 3%.
@@ -774,7 +774,7 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   every station row leaves no level for a file kind to predict. The cooling in TW23 is uniform, so the level acts
   like a constant on the output and a later choice of level needs no retraining.
 - **As built** (`experiments/weather_labels/r22_labels.json`): 2,517 station rows from 973 label recordists, 754
-  of them new; 1,870 lossy rows; offset +2.10 degC; the cap counts both file kinds of a unit together and leaves out
+  of them new; 1,870 lossy rows; offset +2.10 °C; the cap counts both file kinds of a unit together and leaves out
   246 rows. A unit that matches a val, test or dev recordist gets no label.
   - The trainer draws 10,111 recordings against 8,241, so a pass grows about 23%. xd_TW2's launch line trains both
     tasks, so the added rows also feed the naming loss and the prior; the read takes temperature through NZ4's
@@ -785,22 +785,22 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
     the two pairs draw by draw, because a pair's order is arbitrary; the half sum alone gives 0.521 and depends on
     that order. The bounds are wide: a gap near 0.5 passes.
   - Caveat on TW23: TW minus TC reads +0.322 at seed 2 and +1.117 at seed 3, mean +0.720, outside both bounds. TW
-    reads about 1.25 degC cooler than TC on lossless dev files and 0.36 to 0.75 cooler on lossy ones. R20's station
-    rows are lossless and sit about 2 degC under the typed level, so TW can read a file kind as a level. R20's
+    reads about 1.25 °C cooler than TC on lossless dev files and 0.36 to 0.75 cooler on lossy ones. R20's station
+    rows are lossless and sit about 2 °C under the typed level, so TW can read a file kind as a level. R20's
     adoption stands on val; this arm labels both kinds at one level.
   - One limit: TC hears no station row, so TL can part from it on lossy files by reading them better. Only
     station labels on dev recordings by file kind can separate the two.
 - **Reopen if:** hot-climate labels from new recordists exist, or a development set of phone recordings with
   thermometer labels can judge the level.
 - **Result** (`experiments/weather_labels/scores_TL_2.json`): CLOSED at the stop after seed 2. xd_TL2 reads 2.995
-  degC against xd_TW2's 2.852: d +0.143 (range -0.219 to +0.505), +0.145 without Poveda. xd_TL3 does not run and
+  °C against xd_TW2's 2.852: d +0.143 (range -0.219 to +0.505), +0.145 without Poveda. xd_TL3 does not run and
   TW23 stays the temperature network.
   - xd_TL2 sits between xd_TW2 and the control xd_TC2 (3.109). Four times the station rows keep under half of the
     gain that 647 lossless rows show at this seed.
   - By group, d against xd_TW2: katydids +0.347 (range -0.119 to +0.786), crickets +0.010, tree crickets -0.203,
     grasshoppers -0.127. Katydids carry TW23's gain (R20), and the larger set loses it there.
-  - The level does what the plan says: mean signed error -0.879 against -1.342, and 4.62 against 4.83 at 28 degC
-    or above. Below 16 degC it reads 6.23 against 6.07, and the within-species slope stays at 0.249 against 0.254.
+  - The level does what the plan says: mean signed error -0.879 against -1.342, and 4.62 against 4.83 at 28 °C
+    or above. Below 16 °C it reads 6.23 against 6.07, and the within-species slope stays at 0.249 against 0.254.
   - Against xd_TW2 warmed by 0.47, d is +0.198 (range -0.166 to +0.556). The codec statistic against xd_TC2 reads
     +0.268, inside the 0.966 bound.
   - Dose and offset move together in this arm, so the result does not say which of the two costs the 0.14. Lossy
@@ -853,8 +853,8 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
     +0.078).
   - Station labels over all four seed pairs: mean d -0.191 (range -0.387 to -0.004). R15's two pairs read -0.106
     (range -0.383 to +0.154) and R20's two -0.276.
-  - Averaging leaves the ends alone: 4.66 against 4.69 at 28 degC or above, 6.46 against 6.30 below 16.
-  - Inside cells of one recordist and one species, with 3 or more val recordings spanning 2 degC or more, TW23's
+  - Averaging leaves the ends alone: 4.66 against 4.69 at 28 °C or above, 6.46 against 6.30 below 16.
+  - Inside cells of one recordist and one species, with 3 or more val recordings spanning 2 °C or more, TW23's
     prediction has a slope of +0.008 on the typed label off Poveda (range -0.145 to +0.206 by cell draws; 129
     recordings, 19 cells, 8 recordists) against 0.292 in Poveda's cells. On the 60 of those recordings with an
     hour-matched station value (5 cells, 2 recordists) the station's slope is +1.092 (range +1.011 to +1.258) and
@@ -880,7 +880,7 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Why:** two seed pairs resolve about 0.26 on val, the half-width of R20's mean d, and no candidate expects a
   fifth of that. The ends hold across seeds, rows and averages, and an offset trades one for the other (R22). The
   one read that could show tracking rests on 19 cells from 8 recordists.
-- **Reopen if:** typed or thermometer labels exist from recordists outside the 26, at 28 degC or above or below
+- **Reopen if:** typed or thermometer labels exist from recordists outside the 26, at 28 °C or above or below
   16; or a development set can judge tracking inside a species.
 
 ### R25. No distillation: the release runs the six networks (13 Dec)
@@ -889,7 +889,7 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   it becomes the model.
   - The four naming members read 73.4 to 75.3% top-1 on val at their last pass
     (`experiments/noise_mix/scores_NZ0.json` to `scores_NZ3.json`) against NZ4's 78.8.
-  - One station-label seed through NZ4 reads 2.852 to 3.125 degC against TW23's 2.801
+  - One station-label seed through NZ4 reads 2.852 to 3.125 °C against TW23's 2.801
     (`experiments/weather_labels/scores_all_seeds.json`).
   - Every naming-mix recording is a training row for all four naming members, so their outputs there make no
     honest soft label; the out-of-fold networks name those rows at 68.0% (R21).
@@ -909,13 +909,13 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
 - **Read before:** off Poveda, TW23 shows no tracking inside a recordist-and-species cell while a weather station
   tracks at 1.09 on the same recordings (R24). R22's lossy station rows moved level, naming loss, prior and file
   kind together and closed at their stop.
-  - A pair loss on typed cells did not help the first-round network, 3.16 against 3.10 degC (`notes/METHOD.md`):
+  - A pair loss on typed cells did not help the first-round network, 3.16 against 3.10 °C (`notes/METHOD.md`):
     every pair row there already holds an absolute label.
   - Runs that never drew R22's lossy rows track them no better with R15's station rows than without. On the 140
     cells those rows form alone the same-recipe pairs read slopes of 0.134 and 0.143 with station rows and 0.139
     and 0.154 without (`cell_read.py --dry`).
 - **Chosen:** xd_TD2 is xd_TW2's launch line plus one pair in each batch of the last two stages. A pair is two
-  station-labelled recordings of one unit and one species whose labels span 2 degC or more, from a cell with at
+  station-labelled recordings of one unit and one species whose labels span 2 °C or more, from a cell with at
   least one row the base run gives no absolute label: 156 cells, 688 rows, 90 units
   (`experiments/weather_labels/cell_halves.json`).
   - The term is the L1 distance between the pair's reading gap, taken with the true species, and its label gap,
@@ -929,7 +929,7 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   - Tracking on held cells: the slope of the true-species reading on the station label inside the run's held
     cells, run minus base, 2,000 unit draws. Beside it the held pair loss and the correlation of each network.
   - Headline: recordist-balanced MAE on fold-1 val through NZ4's posterior, d = TD minus TW, 2,000 paired
-    recordist draws, with and without Poveda. Beside it, with no rule: the error at 28 degC or above and below 16,
+    recordist draws, with and without Poveda. Beside it, with no rule: the error at 28 °C or above and below 16,
     and the slope inside val's off-Poveda cells by R24's rule.
 - **Stop after seed 2:** xd_TD3 runs only if the held slope d is +0.04 or more, the run's held pair loss is not
   above the base's, and the headline d is under +0.15.
@@ -958,8 +958,8 @@ Superseded by R20: on fresh seeds, through NZ4's posterior, the station labels p
   fail, so xd_TD3 does not run and TW23 stays the temperature network.
   - Tracking on held cells falls: slope 0.100 against xd_TW2's 0.158, d -0.058 (range -0.120 to +0.010). The held
     pair loss reads 5.857 against 5.709 and the correlation 0.300 against 0.381 (66 cells, 276 rows, 36 units).
-  - Headline: xd_TD2 reads 3.056 degC against xd_TW2's 2.852, d +0.204 (range -0.126 to +0.513), +0.206 without
-    Poveda. At 28 degC or above 4.68 against 4.83; below 16 degC 6.52 against 6.07.
+  - Headline: xd_TD2 reads 3.056 °C against xd_TW2's 2.852, d +0.204 (range -0.126 to +0.513), +0.206 without
+    Poveda. At 28 °C or above 4.68 against 4.83; below 16 °C 6.52 against 6.07.
   - Inside val's off-Poveda cells the slope reads -0.069 against +0.013, d -0.082 (range -0.153 to +0.033 by cell
     draws).
   - The term fits its own pairs: the training pair loss falls from 3.57 to 0.58 over the run (inferred, from the
@@ -1249,7 +1249,7 @@ new people, 242 lamp-lit, 378 caged, 94 species; as built in D32 and experiments
 ### D21. Fingerprint hits against two different held-out recordings (9 Dec)
 
 - **Chosen:** D12's two-hit clause needs two files of one account matching two different recordings of one held-out
-  recordist. It never confirms an xeno-canto account whose recordist field is, to the letter, a fold-1 train or
+  recordist. It never confirms a xeno-canto account whose recordist field is, to the letter, a fold-1 train or
   ECO-train recordist. Agreement in date or place still confirms a copy for every account.
 - **Why:** several floor-level hits on one recording are one piece of evidence from a regular song (D18). Applied to any
   two files, the clause would remove 560 of 590 rows of one training recordist on floor-level scores (0.08 to 0.10).

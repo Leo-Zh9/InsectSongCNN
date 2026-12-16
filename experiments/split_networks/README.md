@@ -11,7 +11,7 @@ v3's fold-1 val naming peaks at 57.8% in the naming stage and slides to about 51
 (per-pass evaluations in v3's `history.jsonl`, never used for choices). The earlier test runs ctrl_s0 and warm_s0
 drop 8 to 10 points at the same switch. Three things change at that moment: the temperature loss switches on (the
 two jobs may pull the shared weights apart), draws switch from species-balanced to recording-uniform (rare species
-seen less often), and the learning rate restarts at its peak (learned features disturbed).
+appear less often), and the learning rate restarts at its peak (the restart may disturb learned features).
 
 ## Runs
 
@@ -19,7 +19,7 @@ All runs: fold-1, seed 0, v3's cache, sampler, 4/4/10 schedule and restarts, len
 
 - **`naming_s0`:** v3's trainer with the temperature loss off in every stage (`--task naming`). Only the loss
   differs from v3, so a naming gain isolates the first row above.
-- **`frozen_s0`** (the frozen listener): the naming network frozen (eval mode, the scorer's BatchNorm); fit only a
+- **`frozen_s0`** (the frozen listener): freeze the naming network (eval mode, the scorer's BatchNorm) and fit only a
   temperature readout on its train features: 16 readings, species bases and slopes, 3,000 Adam steps at
   0.01, v3's true-species loss (`experiments/split_networks/frozen_head.py`).
 - **`temp_s0`:** a second network with the naming loss off (`--task temperature`), combined at scoring with
@@ -29,8 +29,8 @@ Scoring: one paired evaluation of fold-1 val (794 recordings, 59 recordists), fi
 (`model/score_split.py`). Touch neither the locked test set nor ECO-test. Margins fixed before results: a naming
 gain needs top-1 up at least 2 points with a range excluding zero; a temperature gain needs the recordist-balanced
 error (primary) down at least 0.10 °C with a range excluding zero. Fixed outcomes: naming-only ahead means the
-temperature task hurts naming and a split design is a candidate, a tie points to the draw switch and restart; the
-frozen listener ahead on temperature means a light split, a tie or loss means running `temp_s0`.
+temperature task hurts naming and a split design is a candidate; a tie points to the draw switch and restart. The
+frozen listener ahead on temperature means a light split; a tie or loss means running `temp_s0`.
 
 **Reproduction.** `naming_s0`'s 4 naming passes run v3's computation, so its stage-1 history has to match v3's
 within 1 point per pass. Stage 1 pass 0 misses: val naming 37.7% against 35.6%, train loss 3.7018 against 3.6961.
@@ -65,7 +65,7 @@ training (v3 falls to about 52%, naming-only rises to about 65%).
 The readout fits the train recordings to 1.25 °C but loses to the species-mean baseline on val (3.73). The naming
 network fits its own train recordings far better than new ones (train naming 99.7%), so a readout fitted on its
 train features learns those recordings, not temperature. With the true species it is worse still, because each
-species' fitted slope applies at full strength. A frozen readout fitted on held-out recordings stays untested.
+species' fitted slope applies at full strength. No run tests a frozen readout fitted on held-out recordings.
 
 ### Temperature: the dedicated network is worse
 
@@ -113,8 +113,8 @@ paired evaluation of fold-1 val (`scores_combos.json`, `logs/4_combos.log`). The
 - Better species guesses do not make v3 a better thermometer. Naming-only names 10.6 points more recordings
   correctly, yet in v3's reader the pooled error does not move and the recordist-balanced error gets worse. Even
   true labels lower the pooled error by only 0.17 °C and not the recordist-balanced one. A candidate reason: v3's
-  reader fits its own probability distribution. A reader trained on the new probabilities stays untested,
-  so this does not show that naming accuracy cannot limit temperature.
+  reader fits its own probability distribution. No run tests a reader trained on the new probabilities,
+  so this does not show that naming top-1 cannot limit temperature.
 - ECOSoundSet does not improve the temperature features: its reader and v3's give the same error with the same
   species guesses.
 - Expected calibration error at the top choice: 0.051 (v3), 0.060 (naming-only), 0.055 (ECOSoundSet).
@@ -126,7 +126,7 @@ helps temperature: a temperature-only network is worse (pooled +0.23 to +0.28 °
 frozen naming network worse still (+1.11 °C recordist-balanced). Neither fully shared nor fully independent wins
 both jobs; the best measured system takes species from naming-only and temperature from v3. Do not swap a species
 specialist's probabilities into an existing temperature reader: the temperature side keeps its own, or trains
-with the ones it will receive.
+with the ones it receives.
 
 What follows:
 - **Naming:** naming-only training on v3's data plus ECOSoundSet. Two gains are on record: +10.6 points on fold-1

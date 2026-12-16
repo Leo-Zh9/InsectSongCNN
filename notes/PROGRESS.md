@@ -12,7 +12,7 @@ ranges.
 
 - **The tracking loss closes at its stop.** xd_TD2 adds a difference loss on pairs of station-labelled recordings
   inside one unit and species, with half the cells held out. On the held cells the slope reads 0.100 against
-  xd_TW2's 0.158 (d -0.058, range -0.120 to +0.010) and on fold-1 val 3.056 degC against 2.852 (d +0.204, range
+  xd_TW2's 0.158 (d -0.058, range -0.120 to +0.010) and on fold-1 val 3.056 °C against 2.852 (d +0.204, range
   -0.126 to +0.513). xd_TD3 does not run and TW23 stays. R26; `experiments/weather_labels/scores_TD_2.json`.
 - **What xeno-canto still holds.** 2,426 usable untaken recordings on class species, 2,303 of them by 15
   recordists already in training and 123 by 45 new recordists, all mp3. None carries a typed temperature. No audio
@@ -20,19 +20,19 @@ ranges.
 - **The package reads as the scorers do.** `chirp_thermometer/` runs the six networks from one audio file with no
   import from the training code. Its own outputs give 78.8, 72.6 and 2.801 on fold-1 val, and the 452 dev
   recordings on disk match the caches at every stage from audio. N7; `tools/release_parity.py`.
-- **Error by predicted temperature.** TW23 reads coolest where it predicts 20 to 22 degC (mean error 4.021, truth
+- **Error by predicted temperature.** TW23 reads coolest where it predicts 20 to 22 °C (mean error 4.021, truth
   2.076 higher) and closest at 28 or above (2.613, truth 0.453 lower). `experiments/spread/spread.json`.
 - **Song only.** The release takes no place, date or hour, optional or not; the station blend and the
   place-and-season prior stay reference lines. N4, N6.
 - **No distillation.** A single network reads under the six on both tasks (naming members 73.4 to 75.3% against
-  NZ4's 78.8; one station seed 2.852 to 3.125 degC against TW23's 2.801), so the release is one package that runs
+  NZ4's 78.8; one station seed 2.852 to 3.125 °C against TW23's 2.801), so the release is one package that runs
   the six. R25.
 - **No temperature run follows from the data on disk.** Four seeds of the station-label recipe read 2.774 together;
   TW23's 2.801 is the lowest of their six pairs (average 2.860), and the gain over all four seed pairs is -0.191
-  degC (range -0.387 to -0.004). Off Poveda the prediction shows no tracking inside a recordist-and-species cell:
+  °C (range -0.387 to -0.004). Off Poveda the prediction shows no tracking inside a recordist-and-species cell:
   slope +0.008 (range -0.145 to +0.206) on 129 recordings. TW23 stays. R24;
   `experiments/weather_labels/scores_all_seeds.json`.
-- **The full dose of station labels closes at its stop.** xd_TL2 reads 2.995 degC against xd_TW2's 2.852: d +0.143
+- **The full dose of station labels closes at its stop.** xd_TL2 reads 2.995 °C against xd_TW2's 2.852: d +0.143
   (range -0.219 to +0.505). It sits between xd_TW2 and the control (3.109); katydids give back the gain (+0.347).
   xd_TL3 does not run and TW23 stays. R22; `experiments/weather_labels/scores_TL_2.json`.
 - **The out-of-fold pass measures 139 species.** 68.0% top-1 over 17,309 recordings, 84.2% unit-balanced; 16 of 139
@@ -44,20 +44,20 @@ ranges.
   place-and-season prior reads +1.85 on the floor measure and -10 points out of range; it stays a reference line
   (N6). The GPU goes to temperature. R23.
 - **xd_TL2 trains** from 12:28 with `--temp-lossy` and the `wxl` caches: 2,517 station rows. R22.
-- **R22's codec guard has its bounds.** Statistic at most 0.966 degC a seed and 0.694 for the two-seed mean, TL
+- **R22's codec guard has its bounds.** Statistic at most 0.966 °C a seed and 0.694 for the two-seed mean, TL
   against the control at the same seed. TW23 itself reads outside them against its controls (+0.720 mean): about
-  1.25 degC cooler than TC on lossless dev files, 0.36 to 0.75 on lossy ones. R22.
+  1.25 °C cooler than TC on lossless dev files, 0.36 to 0.75 on lossy ones. R22.
 - **Order changes:** xd_TL2 starts when the out-of-fold chain ends; the naming variant follows the report.
 - **R22's label set exists.** 1,881 more station-year files from Meteostat, behind the gate. `build_wx.py --lossy`
   writes the `wxl` caches: 2,517 station rows against 647, from 973 label recordists against 219, each label moved
-  +2.10 degC to the fold-1 level. The trainer flag and xd_TL2 wait for the out-of-fold chain.
+  +2.10 °C to the fold-1 level. The trainer flag and xd_TL2 wait for the out-of-fold chain.
 - **Next: a full dose of station labels, then tempered draws.** R22: xd_TL2 adds about 2,300 lossy
   iNaturalist rows with station labels, up to 782 new label recordists, with every station row moved to the fold-1
-  level (about +2.0 degC), against xd_TW2; it needs 1,881 more station-year files and one trainer flag. R23:
+  level (about +2.0 °C), against xd_TW2; it needs 1,881 more station-year files and one trainer flag. R23:
   species-tempered draws in their own three folds, if the out-of-fold report leaves the variant standing. Order after
   the out-of-fold chain: naming fold 0, xd_TL2, xd_TL3, folds 1 and 2. R22, R23.
 - **Station labels pass R20; TW23 is the temperature network.** Seed 3: xd_TW3 against xd_TC3 through NZ4's posterior,
-  2.932 against 3.226 degC, d -0.294 (range -0.610 to +0.028). Mean d of the two fresh pairs -0.276 (-0.542 to
+  2.932 against 3.226 °C, d -0.294 (range -0.610 to +0.028). Mean d of the two fresh pairs -0.276 (-0.542 to
   -0.014), -0.279 without Poveda, both pairs negative: the result meets R20's rule. TW23, the mean of xd_TW2 and
   xd_TW3 through NZ4, reads 2.801 recordist-balanced (2.277 to 3.383) and 3.270 pooled against v3_s0's 3.059 and
   3.383; the mean of the two controls reads 3.117. Against v3_s0 the range includes zero (-0.581 to +0.079), and
@@ -67,7 +67,7 @@ ranges.
 ## 12 Dec
 
 - **Station labels, fresh seed 2: continues.** xd_TW2 against xd_TC2 through NZ4's posterior: 2.852 against 3.109
-  degC, d -0.257 (range -0.571 to +0.057), -0.260 without Poveda. The seed-3 pair runs. R20;
+  °C, d -0.257 (range -0.571 to +0.057), -0.260 without Poveda. The seed-3 pair runs. R20;
   `experiments/weather_labels/scores_fresh_2.json`.
 - **Place-and-season prior: a reference line.** NZ4 with the prior reads 80.1 top-1 on val (+1.3, range +0.0 to
   +2.8) and 92.1 on dev (+2.8, +0.9 to +5.0), and loses where the true species has no training recording within 500
@@ -77,13 +77,13 @@ ranges.
   the training set holds 143, each scored by a network that never heard its recordist. R21.
 - **Source re-scan: nothing new passes.** D46.
 - **Spread behind the averages.** NZ4's 78.8% top-1 runs from 0% to 100% per species: 11 of the 16 species with 20
-  or more val recordings reach 85%, and *Eugryllodes escalerae* is 0 of 28. v3_s0's errors run 6.7 to 9.2 degC below
-  16 degC and at 32 degC or above, against 2.2 degC between 20 and 28. E6; `experiments/spread/spread.json`.
+  or more val recordings reach 85%, and *Eugryllodes escalerae* is 0 of 28. v3_s0's errors run 6.7 to 9.2 °C below
+  16 °C and at 32 °C or above, against 2.2 °C between 20 and 28. E6; `experiments/spread/spread.json`.
 - **Why the added temperature labels lost: the arms' own naming.** Through NZ4's posterior the museum arm's loss
-  falls from +0.436 degC to +0.026 (range -0.251 to +0.306), and the station arms' mean moves from +0.029 to -0.106
+  falls from +0.436 °C to +0.026 (range -0.251 to +0.306), and the station arms' mean moves from +0.029 to -0.106
   (-0.383 to +0.154). Station labels get a fresh test under R20; the museum arm shows no gain to test.
   `experiments/weather_labels/swap_NZ4.json`.
-- **Cricket readings head: rejected.** xd_CK0 against v3_s0: cricket d +0.443 degC (range +0.013 to +0.908), all
+- **Cricket readings head: rejected.** xd_CK0 against v3_s0: cricket d +0.443 °C (range +0.013 to +0.908), all
   val +0.484; the cricket mean over both seeds is +0.206 (-0.117 to +0.518). v3_s0 stays. R17;
   `experiments/cricket_head/scores_CK_pairs.json`.
 - **Noise mixing adopted; NZ4 is the naming network.** Seed 3 (xd_NZ3 against xd_N1d) gives +1.2 points
@@ -93,10 +93,10 @@ ranges.
 
 ## 11 Dec
 
-- **Temperature from the naming network: rejected.** Seed 0 is worse than v3_s0 by +0.393 degC (range +0.073 to
-  +0.737); the two-seed mean is +0.125 with the seeds on opposite sides. v3_s0 stays at 3.06 degC. R16;
+- **Temperature from the naming network: rejected.** Seed 0 is worse than v3_s0 by +0.393 °C (range +0.073 to
+  +0.737); the two-seed mean is +0.125 with the seeds on opposite sides. v3_s0 stays at 3.06 °C. R16;
   `experiments/temp_init/scores_TI_pairs.json`.
-- **Cricket readings head, seed 1: continues to seed 0.** xd_CK1 against tm_T0: cricket d -0.031 degC (range -0.340
+- **Cricket readings head, seed 1: continues to seed 0.** xd_CK1 against tm_T0: cricket d -0.031 °C (range -0.340
   to +0.282), non-cricket +0.174, all val +0.086; the cricket slope rises from 0.339 to 0.389. Far from R17's adoption
   bar of -0.10. R17; `experiments/cricket_head/scores_CK1.json`.
 - **Noise mixing, seed 2: one deciding seed.** xd_NZ2 against xd_N1c, species-balanced d +3.9 (range -0.4 to
@@ -104,17 +104,17 @@ ranges.
   and xd_NZ3). The three-seed noise average scores 72.0 on val and 89.5 on dev, against xd_N1's 63.6 and 86.1.
   R18, R19; `experiments/noise_mix/scores_NZ_pairs.json`.
 - **Naming backbone for temperature, seed 1: continues.** xd_TI1 against tm_T0, recordist-balanced
-  error 3.121 against 3.264 degC, d -0.144 (range -0.512 to +0.200), -0.146 without Poveda; pooled -0.102 (-0.399 to
+  error 3.121 against 3.264 °C, d -0.144 (range -0.512 to +0.200), -0.146 without Poveda; pooled -0.102 (-0.399 to
   -0.007); true species -0.244. Training takes 2.0 hours instead of 2.5, since stage 1 comes from xd_N1b. R16;
   `experiments/temp_init/scores_TI1.json`.
 - **Noise mixing, seed 1: continues to seed 2.** xd_NZ1 against xd_N1b: fold-1 val species-balanced 69.7 against
   64.6, d +5.0 points (range +0.9 to +8.5), +7.4 without Poveda; pooled +1.3, recordist-balanced +5.3; dev +0.9 (range
   -1.7 to +3.5). Adoption rests on the mean of seeds 1 and 2 (xd_NZ2). R18; `experiments/noise_mix/scores_NZ1.json`.
-- **Weather-station labels: rejected under R15.** Over both seeds, recordist-balanced error d +0.03 degC (range -0.28
+- **Weather-station labels: rejected under R15.** Over both seeds, recordist-balanced error d +0.03 °C (range -0.28
   to +0.35), +0.03 without Poveda; seed 1 -0.25, seed 0 +0.31, so the pairs disagree in sign. True species -0.17
   (-0.43 to +0.08); residual slope -0.01 (-0.06 to +0.08). Temperature keeps T0's recipe.
   `experiments/weather_labels/scores_TW_pairs.json`.
-- **Weather-station labels, seed 1: continues to seed 0.** xd_TW against tm_T0, recordist-balanced error d -0.25 degC
+- **Weather-station labels, seed 1: continues to seed 0.** xd_TW against tm_T0, recordist-balanced error d -0.25 °C
   (range -0.71 to +0.19), -0.25 without Poveda; pooled -0.05; true species -0.35 (-0.71 to +0.00). Within-species
   slope 0.21 against 0.19; the residual slope on month, latitude and hour does not move (+0.02, -0.06 to +0.12).
   R15 stops only at d of 0 or above, so seed 0 (xd_TW0) runs; adoption stays unmet. R15;

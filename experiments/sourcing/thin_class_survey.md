@@ -56,7 +56,7 @@ does not hold. Counts are of thin classes (149) only.
   285 under leak rules (name, outing, home range, fingerprint, copy of a training recording), 91 as short or low-rate
   (D15), 16 as altered audio (D19), and 25 as copies among the new files or files with no fingerprint. None of
   that is a new source.
-- 976 more sound observations sit on these taxa at "needs ID": not research grade, not counted.
+- These taxa carry 976 more sound observations at "needs ID": not research grade, not counted.
 - The 63 are an upper bound: length and sample rate are not in the listing, so D15 does not apply.
 
 ## Method
@@ -92,8 +92,8 @@ does not hold. Counts are of thin classes (149) only.
 ## Not determined
 
 - **Orthoptera Species File beyond the 202 audioBlast rows** (about 2,050 sounds). The TaxonWorks API root lists
-  OSF as an open project and publishes its project token to anonymous callers. It stays unused: the survey
-  supplies no key or token of any kind. Of the 27 audioBlast rows on thin classes none is by a new name.
+  OSF as an open project and publishes its project token to anonymous callers. The survey does not use it:
+  it supplies no key or token of any kind. Of the 27 audioBlast rows on thin classes none is by a new name.
 - Tierstimmenarchiv: whether the 140 catalogue rows without a link have files, their format, and their licence.
 - FonoZoo, MNHN, British Library, Freesound, Macaulay: current holdings and terms. The GBIF copies of FonoZoo
   (registered 2012) and Macaulay (220,286 records) may be far from complete.

@@ -1,23 +1,23 @@
 # Audio fingerprint for the leak screen
 
 **Question.** Is a file a copy of a recording already held? `data/fingerprint.py` answers it for the leak screen:
-it keeps copies of held-out recordings (fold-1 val and test, ECO-test) out of training, and second copies of
-training recordings out of the expanded set. It reads audio and ids only, never a label.
+it keeps copies of held-out recordings, from fold-1 validation (val), fold-1 test and ECO-test, out of training, and
+second copies of training recordings out of the expanded set. It reads audio and ids only, never a label.
 
 **Answer.** Yes, well enough to use. At the chosen threshold of 0.0825 it finds 150 of 150 re-encoded copies on
 half B for mp3 64k, aac 48k and a copy 6 dB quieter trimmed by 11.7 s, and 149 of 150 at 22.05 kHz trimmed by 3.3 s.
-r, the lowest of the four, is 0.9933: at or above 0.99, so by the plan's rule the screen can run. One recording
-in 150 decides which side of 0.99 the weakest encoding falls, so r is a count, not a fine measurement. The threshold
-flags 29 of 2,952 ECO-train recordings against fold-1 train (0.98%). The coarse spectrum finds copies filed
-under a wrong genus, 15 of 15 in every encoding. No pair scores 0.99 or more (found copies) and none shares
+r, the lowest recall of the four, is 0.9933: at or above 0.99, so by the plan's rule the screen can run. One
+recording in 150 decides on which side of 0.99 the weakest encoding falls, so r is a count, not a fine measurement.
+The threshold flags 29 of 2,952 ECO-train recordings against fold-1 train (0.98%). The coarse spectrum finds copies
+filed under a wrong genus, 15 of 15 in every encoding. No pair scores 0.99 or more (found copies) and none shares
 recordist and date (left out). `data/fingerprint_gate.py` chooses the settings and measures them; every number below
 is in `experiments/expand_data/fingerprint_gate.json`.
 
 ## Design
 
 - **Input.** The dB spectrogram `prepare_data.py` stores: 5 s windows, the first 60 s, whole windows only. ffmpeg
-  decodes new audio, which then passes through `prepare_data.Spec` and the same float16 dB values, so a file and its shard
-  give the same array: on all 498 ECO-test files that have shards, 498 identical, 0 different.
+  decodes new audio, which then passes through `prepare_data.Spec` and the same float16 dB values, so a file and its
+  shard give the same array: on all 498 ECO-test files that have shards, 498 identical, 0 different.
 - **Stored form.** Band power in 44 bands of 344.5 Hz from 1,034 Hz to 16,193 Hz, one row every 23.3 ms. A store is a
   folder with `index.csv` (key, file size, frames, start row), `power.f32` and `meta.json`; keys are recording ids for
   shards and file names for audio files. The store redoes a file only when its name or size changes.
@@ -27,8 +27,8 @@ is in `experiments/expand_data/fingerprint_gate.json`.
   the signs.
 - **Score.** The two fingerprints slide against each other. At every lag with 4 s or more of overlap the score is the
   normalised cross-correlation of the overlapping parts; the pair's score is the largest over lags. Unrelated
-  recordings score near 0.03, an untouched copy 1.0. The lag says
-  where one recording starts inside the other, and is right to within 0.002 s for every recalled copy.
+  recordings score near 0.03, an untouched copy 1.0. The lag says where one recording starts inside the other, and
+  is right to within 0.002 s for every recalled copy.
 - **Candidates.** Score a file against every reference of its genus plus the 20 references nearest by a coarse
   spectrum, so a wrong genus label does not hide a copy (the mean dB spectrum of each 5 s stretch; two recordings
   are as far apart as their two closest stretches, so a trimmed copy stays near its original). When the top of a
@@ -37,10 +37,10 @@ is in `experiments/expand_data/fingerprint_gate.json`.
 
 ## Why these settings
 
-Half A of the positives (150 recordings, four encodings each) and a sample of ECO-train negatives choose the settings:
-the highest lowest-per-encoding recall at the threshold that flags 1% of the sampled negatives, ties to the widest
-margin between that threshold and the 5th percentile of the weakest encoding. A first pass tries 117 settings against
-150 negative queries (first two rows below), a second the best 15 against 600.
+The gate chooses the settings on half A of the positives (150 recordings, four encodings each) and a sample of
+ECO-train negatives: the highest lowest-per-encoding recall at the threshold that flags 1% of the sampled negatives,
+ties to the widest margin between that threshold and the 5th percentile of the weakest encoding. A first pass tries
+117 settings against 150 negative queries (first two rows below), a second the best 15 against 600.
 
 | Kind of fingerprint, best setting on half A | Threshold | Lowest recall |
 |---|---|---|
@@ -64,8 +64,8 @@ margin between that threshold and the 5th percentile of the weakest encoding. A 
 ## Gate numbers
 
 Positives: 300 ECO-train recordings with a decoded length of 20 s or more, spread over genera in proportion, split
-alternately into halves A and B; thirty sit under another genus. Negatives: all 2,952 ECO-train recordings
-against their candidates in the 7,656 fold-1 train recordings, 721,020 pairs.
+alternately into halves A and B; the gate files thirty under another genus. Negatives: all 2,952 ECO-train
+recordings against their candidates in the 7,656 fold-1 train recordings, 721,020 pairs.
 
 Scores of the true pair on half B:
 
@@ -124,8 +124,8 @@ One BioAcoustica file fails to decode.
 - **Anything past the first 60 s.** Both sides stop at 60 s, so a copy cut from later in a held recording, or a
   long file whose shared part starts after its first minute, does not match.
 - **A shared part under 4 s, and recordings under 5 s.** No whole 5 s window means no fingerprint: 127 of the 625
-  ECO-test files, 582 of the iNaturalist files. A copy that short gives training no window either, but the screen misses a
-  longer file that contains one of those 127.
+  ECO-test files, 582 of the iNaturalist files. A copy that short gives training no window either, but the screen
+  misses a longer file that contains one of those 127.
 - **Different recordings by the same person**, of the same animal or evening. They are not copies and score like any
   unrelated pair; the recordist rule removes them.
 - **A copy that loses the band its song is in.** A song above 11 kHz is gone from a 22.05 kHz copy. Eleven training

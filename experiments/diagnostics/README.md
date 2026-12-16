@@ -9,7 +9,7 @@ probe at h reads unresolved (+0.10 °C [-0.11, +0.31]). Calibration names one ca
 sharpened by one tau (0.876) and fed into v3's temperature reader.
 
 Run no training; fix questions, methods and decision rules before any run. Never touch the locked test set or its
-temperatures. Only the temperature probes use fold-1 val. The results feed the
+temperatures. Only the temperature probes use fold-1 val (validation). The results feed the
 architecture comparison (both designs side by side: evidence, open points, and the cost of two full networks at
 inference against one) and the design check, which judges any candidate in a single evaluation.
 
@@ -26,11 +26,11 @@ inference against one) and the design check, which judges any candidate in a sin
 - No sklearn or matplotlib: ridge is in numpy (dual form for wide features), logistic regression in torch.
 
 **Depth chain.** stem -> ResNet layer1..4 -> sound pools (+sound_norm) -> projection (embed, pos) -> transformer
-layer 0 -> transformer layer 1 (+out_norm) / h. The rhythm branch, a parallel 1D CNN on the envelope that joins only
-at embed, gets its own evaluation ("share the rhythm branch or not"). A split point is a range: after the last clean
-component, at or before the first conflicting (or gap) one. An unresolved component between them widens the range;
-no choice ever resolves it. In the JSON the range is the last shared component, `lo` to `hi` along the chain
-(-1: nothing shared).
+layer 0 -> transformer layer 1 (+out_norm) / h. The checks evaluate the rhythm branch, a parallel 1D CNN on the
+envelope that joins only at embed, on its own ("share the rhythm branch or not"). A split point is a range: after the
+last clean component, at or before the first conflicting (or gap) one. An unresolved component between them widens
+the range; no choice ever resolves it. In the JSON the range is the last shared component, `lo` to `hi` along the
+chain (-1: nothing shared).
 
 **Rule fixes.** Commit 6466070 fixes two rule errors before reading any result: the old probe gap rule is two-sided (a
 range wholly below zero reads "gap"), and the old "no split point indicated" over-reads unresolved components. The same
@@ -111,8 +111,8 @@ features at the candidate split hold the temperature information as well as v3's
   checkpoints.
 - **Temperature probe** (yes or no, on val): fold-1 val, five folds by recordist; target y minus the B1 species mean
   (train labels, true species); ridge on standardised features, alpha from 1e-2 to 1e4 by inner recordist-grouped
-  CV inside the fit folds; recordist-balanced MAE of B1 + probe. Fitted only at the named split point's read point
-  and at h, so val produces no numbers without a rule.
+  CV inside the fit folds; recordist-balanced MAE (mean absolute error) of B1 + probe. Fitted only at the named split
+  point's read point and at h, so val produces no numbers without a rule.
 - **Ranges:** sf.boot_table over out-of-fold predictions, one set of recordist draws per pool (paired).
 - **Guards (tests):** no probe rows from the checkpoint's train recordings, no recordist in both fit and eval
   folds, val persons disjoint from train persons, no eco runs, lock check.
@@ -164,17 +164,17 @@ recordings as the main cause of that failure; the two numbers come from differen
 
 ## Calibration of the whole distribution (`model/diag_probes.py`, no extra GPU)
 
-**Question.** T(p) is linear in the whole of p, and changing p's shape moves the primary error by 0.12-0.31 °C (v3's
-own p 3.06 against true one-hot 3.18; naming-only's p in v3's reader +0.31). Top-choice ECE (0.051 / 0.060 / 0.055)
-does not cover this. Is naming-only's distribution flatter than v3's?
+**Question.** T(p) is linear in the whole of p, and changing p's shape moves the primary error by 0.12 to 0.31 °C
+(v3's own p 3.06 against true one-hot 3.18; naming-only's p in v3's reader +0.31). Top-choice ECE (0.051 / 0.060 /
+0.055) does not cover this. Is naming-only's distribution flatter than v3's?
 
 **Method.** From the logits the feature probes compute on ECO-train, for v3 and naming_s0, on the distribution the
 reader sees, p = softmax((logits + log_prior) / tau): NLL, Brier, recordist-balanced mean entropy, and the NLL-best
 tau per network, fitted by recordist-grouped cross-fitting on ECO-train species labels (no temperature labels, no
 val). Also the tau (by bisection; entropy rises with tau) that matches naming_s0's mean entropy to v3's. Population:
 every ECO-train recording (2,913). The reader applies p per group of 4 windows, so the rule uses per-group entropy
-(each recording's mean over its groups, then recordist-balanced); recording-level numbers sit beside it, and features
-saved before per-group logits fall back to the recording level, which the JSON records (`rule_level`,
+(each recording's mean over its groups, then recordist-balanced); the JSON also gives recording-level numbers, and
+features saved before per-group logits fall back to the recording level, which it records (`rule_level`,
 `rule_level_note`).
 
 **Rule.** A relative entropy difference over 10% with a range excluding zero names the candidate "naming-only p,

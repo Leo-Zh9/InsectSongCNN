@@ -22,7 +22,7 @@ order satisfies every dependency below. `common.py` is the shared helper; do not
 - `d_swa.py` takes one run name: run it with `xd_N1` and again with `xd_N1b`. With `xd_C1` it stops on a field
   that run's `run.json` lacks (evidence section 2).
 - `b_curves.py` reads the per-pass curves; `b_curves.out` is its output.
-- `noise_probe.py` stands outside the run order: `python -m experiments.naming_checks.noise_probe` runs it (its
+- `noise_probe.py` is outside the run order: `python -m experiments.naming_checks.noise_probe` runs it (its
   docstring gives the arguments), and it writes `noise_probe.json`.
 - Keep no `i_units.out`: one line of it prints recording ids. `i_units.py` is here.
 - `build_tables.py` and the five scripts that only make an intermediate (`d_swa`, `l_dev_p03`, `r_codec_probe`,
@@ -30,7 +30,8 @@ order satisfies every dependency below. `common.py` is the shared helper; do not
 
 ## Intermediates
 
-Written beside the script that makes them and ignored by git (`*.npz`, `*.pkl`). None is in the repo: make them.
+Each script writes its intermediates in its own folder, and git ignores them (`*.npz`, `*.pkl`). None is in the repo:
+make them.
 
 | file | made by | used by |
 |---|---|---|
@@ -55,8 +56,8 @@ Inputs outside this folder: `data/.cache/` (caches, run folders, `analysis/namin
 
 ## What data the scripts touch
 
-Train, fold-1 val and iNaturalist dev rows. No script scores a test part, ECO-test included, or uses a test
-temperature. Each kind of script keeps to that in its own way:
+Train, fold-1 validation (val) and iNaturalist development (dev) rows. No script scores a test part, ECO-test
+included, or uses a test temperature. Each kind of script keeps to that in its own way:
 
 - Saved predictions (`common.load_pass` and the dev scores): the scripts open only `passes/pNN_val.npz` of
   a run, `species_s0_val.npz` and `dev_scores.npz` less `dev_exclude_ids.txt`. All hold val or dev rows only.

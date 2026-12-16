@@ -6,7 +6,7 @@ readings make the temperature network better?
 
 **Answer.** Naming: yes, shown better under the rule fixed before the runs (E5). The expanded set is the current
 naming training set and N1 (run xd_N1) the current naming network (D40). Temperature: no. The museum thermometer
-labels make the error worse with a range wholly on the worse side, so v3_s0 stays (D39).
+labels make the error worse with a range wholly on the worse side, so v3_s0 remains the temperature network (D39).
 
 ## Runs
 
@@ -26,9 +26,9 @@ no batch.
 ## Results
 
 Each difference is new minus control, final pass against final pass, with a paired recordist bootstrap (2,000
-draws) on fold-1 val: 794 recordings, 59 recordists, 91 species; without Poveda, 351 recordings from 58 recordists.
-The controls (species_s0, and C1, run xd_C1) train on 10,507 recordings (fold-1 train plus ECO-train); N1 and N1b
-(run xd_N1b) on 17,576.
+draws) on fold-1 validation (val): 794 recordings, 59 recordists, 91 species; without Poveda, 351 recordings from 58
+recordists. The controls (species_s0, and C1, run xd_C1) train on 10,507 recordings (fold-1 train plus ECO-train); N1
+and N1b (run xd_N1b) on 17,576.
 
 ### Naming on fold-1 val
 
@@ -56,13 +56,13 @@ Matched-seed differences and their mean d, in points (the range of d is the pair
 | N1b minus C1 (seed 1) | without Poveda | +0.3 (-11.2 to +9.3) | +2.5 (-3.4 to +8.3) | +2.8 (-3.5 to +9.2) | +1.7 (-1.7 to +5.1) |
 | d | without Poveda | +1.6 (-7.1 to +9.0) | +4.3 (-0.8 to +9.1) | +5.6 (+0.1 to +11.2) | +2.0 (-1.4 to +5.4) |
 
-Seed 0 on all val is `screen_N1.json`, seed 1 `screen_N1b.json`. `experiments/ensembles/pair_results.json` scores the
+Seed 0 on all val is `screen_N1.json`, seed 1 `screen_N1b.json`. `experiments/ensembles/pair_results.json` covers the
 same four networks with the same scorer and draws, and holds d and every number without Poveda.
 
 ### Naming on the iNaturalist dev set
 
-Recordist-balanced top-1 in % (`dev_scores.json`), species_s0's prior on every network, ranges from a bootstrap over
-observer units (2,000 draws). 422 recordings from 203 units on 52 species.
+Recordist-balanced top-1 in % on the dev (development) set (`dev_scores.json`), species_s0's prior on every network,
+ranges from a bootstrap over observer units (2,000 draws). 422 recordings from 203 units on 52 species.
 
 | | All files | Lossless files | Lossy files |
 |---|---|---|---|
@@ -81,7 +81,7 @@ differences on all files are +31.9 and +27.9.
 ### Naming outcome under the rule (E5, D40)
 
 - **Shown better.** d clears the +2.0 bar, its range excludes zero, both pairs are positive and the sign holds
-  without Poveda. The lower end sits on the bar: +0.1 at the rule's 2,000 draws, 0.0 at 20,000 (D40). A third seed
+  without Poveda. The lower end lies on zero: +0.1 at the rule's 2,000 draws, 0.0 at 20,000 (D40). A third seed
   pair (N1c against C2, +5.8; R12, `screen_N1c.json`) lifts it off: d over three pairs +4.3 (range +0.9 to +8.5),
   all positive, +5.6 without Poveda.
 - **"Kept for coverage" also holds, by a wide margin:** both dev wins exclude zero, and so does the lossless mean.
@@ -104,9 +104,10 @@ TB adds the 767 labelled BioAcoustica tapes to the recipe of its control T0 (see
 | Within-species slope | | | -0.002 (-0.095 to +0.045) |
 
 The species-mean baseline scores 3.411. The range is wholly on the worse side, so E5 rejects TB on the first
-pair alone: the seed-0 pair (TB0 minus v3_s0) does not run, so there is no d and no sign without Poveda. With the true species given to both networks the difference is -0.144 °C recordist-balanced (-0.477 to
-+0.185), so what TB loses, it loses through its own species posterior. TB's own naming is 5.0 points higher pooled
-(+0.9 to +15.0) and unchanged species-balanced (+0.1, -4.9 to +5.8).
+pair alone: the seed-0 pair (TB0 minus v3_s0) does not run, so there is no d and no sign without Poveda. With the
+true species given to both networks the difference is -0.144 °C recordist-balanced (-0.477 to +0.185), so what TB
+loses, it loses through its own species posterior. TB's own naming is 5.0 points higher pooled (+0.9 to +15.0) and
+unchanged species-balanced (+0.1, -4.9 to +5.8).
 
 ### What the temperature difference rests on
 
@@ -180,11 +181,12 @@ Ranges in brackets are recordist or species bootstraps.
   3.44), and its within-species slope on their labels is +0.053 (-0.015 to +0.134) against +0.239 (+0.140 to +0.329)
   on val and +0.285 on val recordings at 44.1 or 48 kHz. It is flat indoors (+0.079) and in the field (-0.095), and
   the labels spread as widely within a species as val's (3.26 °C both).
-- **A hand-measured pulse rate cannot say why.** The rate of `experiments/song_features/song_features.py` (autocorrelation peak in the
-  species' band) is as repeatable on the tapes as on the originals: two halves of a recording agree at correlation
-  0.68 against 0.73, median gap 2.6% against 1.9%. Over the 26 species with 8 or more museum and 15 or more original
-  train recordings, its within-species slope on the label is +0.31% per °C on the originals (-0.68 to +1.19), -0.02
-  on the museum recordings (-0.41 to +0.44), +0.40 indoors (-0.74 to +1.33) and -0.38 in the field (-1.10 to +0.24).
+- **A hand-measured pulse rate cannot say why.** The rate of `experiments/song_features/song_features.py`
+  (autocorrelation peak in the species' band) is as repeatable on the tapes as on the originals: two halves of a
+  recording agree at correlation 0.68 against 0.73, median gap 2.6% against 1.9%. Over the 26 species with 8 or more
+  museum and 15 or more original train recordings, its within-species slope on the label is +0.31% per °C on the
+  originals (-0.68 to +1.19), -0.02 on the museum recordings (-0.41 to +0.44), +0.40 indoors (-0.74 to +1.33) and
+  -0.38 in the field (-1.10 to +0.24).
   At a given label the museum rate sits +0.45% from the originals' relation (-3.78 to +3.84) with the same scatter
   (19.9% against 19.4%): no offset and no extra noise. But the measure is a weak thermometer (within-species
   correlation with the label +0.07 on the originals; at its train-wide 0.70% per °C that range is 5 °C either way),
@@ -258,8 +260,8 @@ From selected to used:
   source): it keeps the 927, adds 725 and removes 15 more (38 with the first screen's 23); 345 rows are not on disk
   and in no cache. Of the 1,652 selected, 1,634 have a song window (11,533 windows, 133 species, 41 recordist units,
   all lossless) and 18 have none. Two units hold 1,448 of the 1,634, so this part adds recordings and species more
-  than recordist variety. After the rerun, all 725 added rows score against every held fingerprint: none at or
-  above the threshold (D38).
+  than recordist variety. After the rerun, a pass outside the screen scores all 725 added rows against every held-out
+  fingerprint: none at or above the threshold (D38).
 
 The iNaturalist train part and the BioAcoustica cache cover 159 of the 203 classes; with the xeno-canto cache, 180.
 
@@ -297,8 +299,8 @@ Files hit by each rule, whatever else hits them, as iNaturalist / BioAcoustica /
 | Dev file matches training | a dev file matches a selected training file of another unit | the dev file | 10 / 0 / 0 | D29 |
 
 Of the 95 new files with a fingerprint hit against a held-out recording, 9 count as confirmed copies and 86 as lone
-hits (at or above the threshold, with no agreement in date or place); no other rule removes 53 of the lone hits. A lone hit
-removes its file and nothing else. After the removals:
+hits (at or above the threshold, with no agreement in date or place); no other rule removes 53 of the lone hits. A
+lone hit removes its file and nothing else. After the removals:
 
 - **Units.** A shared outing, a name, a copy or a joint credit links accounts into recordist units (278 linking
   pairs, 178 of them shared outings). A fingerprint pair links two accounts, or names an account as an
@@ -307,7 +309,7 @@ removes its file and nothing else. After the removals:
   recordists.
 - **Dev part.** 15% of the iNaturalist units go to dev by a seeded hash. An account with any tie to a training
   recordist or to a held-out recording is never dev (D29).
-- **Freeze.** The selection stays frozen; a rerun adds rows and changes none (D31).
+- **Freeze.** A rerun starts from the frozen selection: it adds rows and changes none (D31).
 
 ### Must-be-zero checks
 
@@ -348,7 +350,7 @@ copies. Lone hits stay under the 2% ceiling: 0.28% of iNaturalist files, the one
 - **Given name and initial without support:** 3 matching accounts stay (8 files), none of their files in a
   country where that recordist has held-out recordings.
 - **Home range cleared on one date:** 3 of 18 home-range pairs, by shared dates 46, 744 and 988 km apart.
-- **Held recordings without coordinates:** 602 of the 625 ECO-test, 87 test and 16 val recordings. The same-outing
+- **Held-out recordings without coordinates:** 602 of the 625 ECO-test, 87 test and 16 val recordings. The same-outing
   rule falls back to the country, removing 30 accounts with 1,610 files on a country match alone (D22). 7 test and 56
   ECO-test recordings have no date.
 - **Late files:** a rerun under `--freeze` adds late xeno-canto files as training rows and never changes a frozen row.
@@ -360,7 +362,7 @@ copies. Lone hits stay under the 2% ceiling: 0.28% of iNaturalist files, the one
 - **Species labels taken as given:** 550 train and 34 dev iNaturalist files carry an identification suggested by the
   app; four BioAcoustica synonym mappings merge names some authors keep apart (13 tapes, D25).
 - **Speech:** the BioAcoustica spans and drop list keep announcements out (precision 0.91 on labelled flagged windows
-  inside spans). The iNaturalist list stays unused (precision 0.04), so speech there stays (D20).
+  inside spans). The iNaturalist cache does not use its list (precision 0.04), so speech there stays (D20).
 
 ## The dev set
 
@@ -377,8 +379,8 @@ copies. Lone hits stay under the 2% ceiling: 0.28% of iNaturalist files, the one
   whose name loosely matches a recordist of the added xeno-canto or BioAcoustica rows, one among the largest units.
   That leaves 422 recordings from 203 units on 52 species, 141 lossless (D37).
 - **What it can show.** Naming on observers no run trains on, on iNaturalist-style recordings (308 of the 452
-  lossy). Every comparison is a paired difference, with species_s0's prior on both networks, so class counts alone cannot make a
-  gain, and the lossless files give a result a codec cue cannot.
+  lossy). Every comparison is a paired difference, with species_s0's prior on both networks, so class counts alone
+  cannot make a gain, and the lossless files give a result a codec cue cannot.
 - **What it cannot show.** Temperature (no thermometer labels); 151 of the 203 classes; xeno-canto recordists, for
   whom fold-1 val stays the measure (E1, E2). It shares a source with most of the added training data, so a gain on
   it can be a gain on that source's recording conditions. Its labels are community identifications with no check. With
@@ -455,10 +457,10 @@ Python runs offline; scripts that open downloaded files run with `-I`; only the 
    ```
 
 5. Caches. The xeno-canto cache uses the selection a frozen rerun writes once its files are on disk; without
-   `--selection`, `cache_ext.py` uses the frozen base. `--temperature-lossless-only` is D17's rule and changes nothing here, since
-   every labelled tape is lossless; `temperature_c` in the cache equals `temp_mean_c` on all 767 labelled tapes. A
-   cache built from now on records the hash of its selection rows and its temperature and drop options in
-   `meta.json`; the iNaturalist and BioAcoustica caches predate that and lack those two fields.
+   `--selection`, `cache_ext.py` uses the frozen base. `--temperature-lossless-only` is D17's rule and changes
+   nothing here, since every labelled tape is lossless; `temperature_c` in the cache equals `temp_mean_c` on all 767
+   labelled tapes. A cache built from now on records the hash of its selection rows and its temperature and drop
+   options in `meta.json`; the iNaturalist and BioAcoustica caches predate that and lack those two fields.
 
    ```
    uv run --offline python -I model/cache_ext.py --name inat --source inaturalist --train-cap 200 --dev-limit 30

@@ -6,7 +6,7 @@ species fed in?
 
 **Answers.** The labels fall into four tiers, A to D, and 82.1% of train recordings carry no caveat. Full balancing
 would cut the effective train size to 44%. T4 is not reliably better than the baseline with the true species
-(-0.24 °C [-0.65, +0.14] against T0), so that result stays description.
+(−0.24 °C [−0.65, +0.14] against T0), so the study treats that result as description.
 
 Description of development data (fold-1 train and val). Nothing here trains a network, selects a pass, threshold or
 setting, or uses a locked test label.
@@ -14,7 +14,7 @@ setting, or uses a locked test label.
 ## Inputs and rules
 
 - **Population:** the scorer's fold-1 train (7,594 recordings, 203 species, 26 recordists) and val (794 recordings,
-  91 species, 59 recordists). Five recordists hold 7,358 of the train recordings; name them by train size: the
+  91 species, 59 recordists). Five recordists account for 7,358 of the train recordings; name them by train size: the
   largest (3,137), 2nd-largest (2,224), 3rd-largest (791), 4th-largest (705) and 5th-largest (501).
 - **Label:** xeno-canto's `airTemperatureInCelsius`, typed by the recordist. Remark text from `data/records.csv`.
 - **Val predictions:** v3_s0 (seed 0, `data/.cache/analysis/temp/v3_s0_val.npz`); tm_T0 and tm_T4 (seed 1), run on
@@ -25,7 +25,7 @@ setting, or uses a locked test label.
   identical, mean difference 0.57 °C), and `experiments/train_method/screen_T4.json` (T0 3.264, T4 3.370, T0 with
   true species 3.464, T4 with true species 3.223 °C).
 - **Ranges:** 2,000 recordist draws, 95% percentile, paired; recordist = person, every Poveda name as one. Where a
-  group sits inside one recordist the range is over species instead, and says so.
+  group comes from one recordist the range is over species instead, and says so.
 - **Finding:** a range excluding zero, the same sign without Poveda and in a second network or seed. Everything
   else is description.
 
@@ -63,15 +63,15 @@ Choices behind the tiers:
 - **"capt"** (742): read it as a captured animal; the data do not define the tag. That recordist's tagged labels are
   1.9 °C cooler than the untagged ones for the same species (range over 64 species −2.9 to −0.9). Place it in B.
 - **"z.":** read as "zonder" (16), supported by the paired "m.lamp" (met). If wrong, 16 move from B to C.
-- **Lamp just off** (2) and **"na opwarmen"** (11) stay in C. The 2nd-largest's lamp remarks carry a decimal
+- **Lamp just off** (2) and **"na opwarmen"** (11) go in C. The 2nd-largest's lamp remarks carry a decimal
   temperature equal to the field (for example "na opwarmen onder lamp, 12cm, 26,7°C"), so the recordist probably
-  measured the box air; they are C because a lamp heats the body above the air. The 3rd-largest's bulb labels are whole or half
+  measures the box air; they are C because a lamp heats the body above the air. The 3rd-largest's bulb labels are whole or half
   degrees in a 21 to 33 °C band, also like a measured room value.
 - **Sun:** a signal, not a tier (train 179: 3rd-largest "light: sunshine" 112, largest "in the sun" 34,
   2nd-largest "zon" 33; val 36, one val recordist 33). Sun is the normal field condition for recordists who write
   nothing; it is C only together with held or "capt" (9, all the largest's).
 - **Bounds and drift:** D (">25°C" twice, ">30°C", "T=20 dropping to 15C"): the field holds an end point.
-  "27,5->28°C" (0.5 °C drift) stays A. The weather-report line (1) is D because it reads like a copied report.
+  "27,5->28°C" (0.5 °C drift) is A. The weather-report line (1) is D because it reads like a copied report.
 - **Reared:** B ("collected as nymphs", "last instar"; 44, 5th-largest 42): place and date may be the
   collection's.
 - Rules match the phrasings seen in four languages; an unseen phrasing falls to A.
@@ -80,7 +80,7 @@ Choices behind the tiers:
 
 84.3% of train labels are whole degrees (val 93.2%) and 24.6% multiples of 5. 296 of 854 sessions (1,378 recordings,
 18% of train) hold one value across 3 or more recordings. 3,115 of 9,602 same person, place and hour pairs differ,
-178 by 5 °C or more. 7 labels lie under 5 or over 40 °C. 49 of the 3,010 train recordings with a reference sit far
+178 by 5 °C or more. 7 labels lie under 5 or over 40 °C. 49 of the 3,010 train recordings with a reference lie far
 from other recordists' labels (val 0 of 154). The temperature typed in the text matches the field for 4,057 of
 4,061. Use no outside weather data here. The far rule has a reference for 40% of train because 26 recordists
 cannot fill most cells with three others.
@@ -89,7 +89,7 @@ cannot fill most cells with three others.
 
 **Val side** (v3_s0, T0 as the second seed): nothing reaches a finding, and val holds only 9 non-A recordings. The
 largest contrasts, multiple of 5 minus other labels (−0.70 [−1.77, +0.36]) and one-value session minus varied
-(+0.89 [−0.84, +3.02]), move the same way for B1, so they follow which recordings sit in each class, not how the
+(+0.89 [−0.84, +3.02]), move the same way for B1, so they follow which recordings fall in each class, not how the
 network treats them.
 
 **Train side** (label minus the species' train mean without the recording's own recordist): tier A +0.18, tier B
@@ -100,8 +100,8 @@ one recordist, per species holding both, the 4th-largest's "unknown" labels minu
 - **Tier C.** A bulb-heated insect is warmer than the air, so an air label is too low for the song, and a network
   fitted to it answers too low. Labels compared with labels cannot show this; they show bulb labels in a narrow
   warm-room band (SD 2.55 against 5.77) with no consistent offset from other recordists' labels.
-- **Song-side check.** Per species, the stored pulse rate (`song_features` "fast") regressed on the label using other
-  recordists' A and B rows, then the residual of flagged rows. The 3rd-largest's bulb rows minus its no-bulb rows:
+- **Song-side check.** Per species, the check regresses the stored pulse rate (`song_features` "fast") on the label using other
+  recordists' A and B rows, then takes the residual of flagged rows. The 3rd-largest's bulb rows minus its no-bulb rows:
   −0.04 log units [−0.14, +0.04] over 4 species, no sign of faster song under the bulb. The check has little power:
   reference slopes have a median of 0.005 log units per °C, and 315 of the 348 bulb recordings are grasshoppers,
   with no usable pulse measure in the earlier report. The 4th-largest's "unknown" rows give +0.08 [0.00, +0.17] (10
@@ -125,12 +125,12 @@ one recordist, per species holding both, the 4th-largest's "unknown" labels minu
 | Drop one-value sessions over 3 h | 217 | 2.9% | 58 | 0 | 2 | 2 | 2 |
 | Earlier lamp, cage, unknown words | 527 | 6.9% | 67 | 1 | 5 | 6 | 6 |
 
-- **Drop D:** nearly free; no species loses more than 4 recordings. Trained with `--exclude-ids tier_d_train_ids.txt`,
-  194 of 203 species bases move: by 0.90 °C at most for the 26 species that lose a label, and by 0.034 °C at most
+- **Drop D:** nearly free; no species loses more than 4 recordings. Training with `--exclude-ids tier_d_train_ids.txt`
+  moves 194 of 203 species bases: by 0.90 °C at most for the 26 species that lose a label, and by 0.034 °C at most
   for the rest, which move only through the family mean.
 - **Drop C:** falls on three grasshoppers, Chorthippus mollis 169 to 51, C. brunneus 96 to 38, C. biguttulus 221 to
   117, plus C. rubratibialis 13 to 1, Modestana ebneri 2 to 0, Bicolorana kraussi 10 to 8. Their temperature range
-  barely moves (mean loss 0.33 °C over the touched species): bulb labels sit mid-range.
+  barely moves (mean loss 0.33 °C over the touched species): bulb labels fall mid-range.
 - **Drop B, C and D** empties 4 species and sends 17 under 10 recordings (Ephippiger persicarius 15 to 0,
   Anonconotus baracunensis 10 to 2, Leptophyes albovittata 21 to 5).
 - Down-weighting instead (C at half weight, D at zero) removes 3.3% of train weight and empties nothing.
@@ -145,8 +145,8 @@ recordings (1.8 per recording). Per species: `species_sampling_train.csv`.
 **Train histograms.** Median range 15 °C and 6 occupied bins per species. The modal bin holds 39% of a species'
 recordings on average (31% weighted by recordings). 18 species (101 recordings) have fewer than 3 occupied bins,
 where balancing does nothing; 36 species have fewer than 10 recordings. Of 1,390 species-bin cells, 894 (64%) hold a
-single recordist, 525 (38%) a single session and 317 (23%) a single recording; the top recordist holds 90% of an
-average bin and the top session 72%. Between-recordist differences carry 20% of the label variance inside species.
+single recordist, 525 (38%) a single session and 317 (23%) a single recording; the top recordist accounts for 90% of an
+average bin and the top session for 72%. Between-recordist differences carry 20% of the label variance inside species.
 
 Effective sample size, all train: 7,594 uniform, 6,411 (84%) tempered, 3,367 (44%) balanced. Under the balanced
 draw the largest draw ratio for one recording is 22.1 (38.9 draws per pass), 116 recordings come up 5 times as
@@ -168,7 +168,7 @@ against 1.98.
   within-species slope is 0.23 uneven, 0.26 middle, 0.13 even; even minus uneven −0.10 [−0.44, +0.31], sign flips
   without Poveda. Description.
 
-**Effect of a balanced run.** The pull toward the species median in the 129 val recordings (16%) whose bins
+**Effect of a balanced run.** A balanced run acts on the pull toward the species median in the 129 val recordings (16%) whose bins
 the balanced draw would pick at least twice as often, where v3_s0's error is 3.87 °C against 2.11 in dense bins. A 1 °C gain there
 with no loss elsewhere moves the pooled error about 0.16 °C, the size of the gap between the current recipe's two
 seeds (3.06 and 3.26 °C). It cannot reach the 115 val recordings (14%) in bins with no train recording of their
@@ -176,7 +176,7 @@ species, the 18 species with fewer than 3 bins, or label noise (rounding, one va
 weights up in the tails. Full balancing halves the effective sample, shows single recordings up to 39 times per
 pass, and moves the draw share on single-recordist bins from 38% to 55%, so "temperature inside a species" becomes
 easier to learn as "which recordist or session". It also draws 2,207 recordings under half as often: the dense
-middle bins where 49% of val sits and the network is already level with B1. The tempered draw keeps 84% of the
+middle bins where 49% of val lies and the network is already level with B1. The tempered draw keeps 84% of the
 effective sample and caps one recording at 5.4 times. A single run at one seed cannot separate an effect this size
 from the seed gap; the readable outcome is the within-species slope and the error in up-weighted bins, paired at
 the same seed.

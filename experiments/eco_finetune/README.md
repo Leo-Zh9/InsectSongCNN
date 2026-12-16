@@ -4,17 +4,18 @@ Question: does adding recordings from new recordists (ECOSoundSet, CC BY-NC 4.0,
 better, especially at naming insects recorded by people it has never heard?
 
 Short answer: yes for naming, not for temperature. On the new ECO-test recordists the fine-tuned network names
-clearly more recordings correctly than the matched control, and naming on the existing validation set is not worse.
-Temperature error does not change.
+clearly more recordings correctly than the matched control, and naming on the existing validation set (fold-1 val)
+is not worse. Temperature error does not change.
 
-Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoundSet), `experiments/dataset_feasibility/v3_val_naming_by_species.csv`
-(naming accuracy rises with the number of recordists per species: 26% with 1, 66% with 5-7).
+Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoundSet),
+`experiments/dataset_feasibility/v3_val_naming_by_species.csv` (naming top-1 rises with the number of recordists per
+species: 26% with 1, 66% with 5 to 7).
 
 ## Design (fixed before any scoring)
 
 - **Recordings** (`data/eco_records.py`, list in `selection.csv`): one species per recording, a species v3
-  names, sample rate at least 44.1 kHz, recordist not in the project's data (name and surname checks), not on the same
-  date and species within 5 km of one of ours. 3,853 recordings.
+  names, sample rate at least 44.1 kHz, recordist not in the study's data (name and surname checks), not on the same
+  date and species within 5 km of one of its recordings. 3,853 recordings.
 - **Split by recordist:** ECO-train 3,228 recordings from 38 people (744 with air temperature); ECO-test 625
   from 13 people (298 with air temperature; the largest air-temperature recordist of ECOSoundSet plus a seeded
   25% draw).
@@ -24,7 +25,7 @@ Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoun
 - Temperature loss only on recordings with an air temperature; leave substrate temperatures unused.
 - **Scoring** (`model/score_eco.py`), once, all three together: naming on ECO-test and fold-1 val (pooled,
   species-balanced, recordist-balanced, top-5); temperature on fold-1 val; ECO-test temperature per recordist as
-  description only (too few labelled people for a verdict).
+  description only (too few labelled recordists for a verdict).
 - **Success:** `eco` minus `ctrl` naming top-1 on ECO-test has a range excluding zero, and fold-1 val naming
   and pooled temperature error are not worse with a range excluding zero.
 - Unchanged: v3's files, the locked test set.
@@ -39,8 +40,8 @@ Background and reasons: `experiments/dataset_feasibility/README.md` (why ECOSoun
 
 ## Run notes
 
-All 3,853 of 3,853 recordings download, every archive MD5-checked. The 311 recordings under 4.9 s, which cannot
-hold a 5 s window, stay out before preparation (prepare_data stops after 10 failures in a row, a rule built for
+All 3,853 of 3,853 recordings download, every archive MD5-checked. Preparation runs without the 311 recordings
+under 4.9 s, which cannot hold a 5 s window (prepare_data stops after 10 failures in a row, a rule built for
 download errors), and the 301 five-second ones spread through the list. Spectrograms: 3,450 recordings, 21,104
 windows; cache: 2,913 ECO-train and 491 ECO-test recordings with song (`logs/3_cache_meta.json`). Per-pass losses:
 `logs/4_eco_history.jsonl`, `logs/5_ctrl_history.jsonl`.
@@ -53,8 +54,8 @@ counts only if its range excludes zero. Raw numbers: `scores.json`. The scoring 
 3.38 °C). Touch no part of the locked test set.
 
 Data that goes in: 2,913 ECO-train and 491 ECO-test recordings with song (from 3,853 selected: 402 are too
-short for a 5 s window, 1 does not decode, 46 have no song window). ECO-test holds 12 recordists the model
-has never heard.
+short for a 5 s window, 1 does not decode, 46 have no song window). ECO-test holds 12 recordists the networks
+have never heard.
 
 ### Verdict: success (meets the rule set in advance)
 
@@ -73,7 +74,7 @@ has never heard.
 | Recordist-balanced | 46.4% | 43.2% | **50.8%** | +7.6 [+3.4, +12.2] |
 | Top-5 | 74.9% | 73.7% | **81.3%** | +7.5 [+5.7, +12.9] |
 
-The control (more training on the same data) gains nothing (-0.8 points), so the gain is the new data.
+The control (more training on the same data) gains nothing (-0.8 points), so the gain comes from the new data.
 
 ### Naming on fold-1 val (xeno-canto, unchanged population)
 
@@ -100,14 +101,13 @@ eco against 4.58 for the species-mean baseline; the second (28) 5.02 / 4.89 / 5.
 ## What it means
 
 - More recordists help naming, as the per-species table predicts: a large gain on the new recordists and a
-  smaller one on xeno-canto, mostly for species-balanced accuracy (rarer species).
+  smaller one on xeno-canto, mostly for species-balanced top-1 (rarer species).
 - Temperature does not move in this fine-tune (eco minus ctrl: pooled +0.01 [-0.19, +0.11], recordist-balanced
   -0.09 [-0.39, +0.20]). That is inconclusive, not a demonstration that more data cannot help temperature: only
   744 ECO-train recordings carry an air temperature. An earlier experiment shows that feeding the true species
-  into v3's temperature reader changes its error little. A reader trained on better probabilities stays
-  untested.
+  into v3's temperature reader changes its error little. No run tests a reader trained on better probabilities.
 - The split-network experiment (`experiments/split_networks/`) finds a second, larger naming lever: removing the
-  temperature loss from the shared network gives +10.6 points on fold-1 val. Whether the two gains add up stays
-  untested here. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reaches
+  temperature loss from the shared network gives +10.6 points on fold-1 val. No run here tests whether the two
+  gains add up. The combined run (`experiments/species_specialist/`, naming-only plus ECO-train) reaches
   70.4% on fold-1 val, +5.2 points over naming-only alone. That run also has more steps per pass, a combined
   prior and BatchNorm statistics from the combined mix, and one seed each.

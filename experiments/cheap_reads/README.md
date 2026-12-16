@@ -17,7 +17,7 @@ Use neither the locked test set nor ECO-test.
 
 ## Gate
 
-Both checks first reproduce these (tolerance half a rounding step):
+Both checks first reproduce these (tolerance half a rounding step; MAE is the mean absolute error):
 
 | network | measure | reference | got |
 |---|---|---|---|

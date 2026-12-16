@@ -2,20 +2,20 @@
 
 Where do the species networks go wrong on new recordists? The species network names nearly every recording in its
 train subsample but far fewer in val, so its val errors come from new recordists, not from species it cannot fit.
-Val accuracy rises with the number of train recordings behind a species (a finding for naming_s0), and confidence
-is moderately well calibrated. No training; nothing here selects a model, pass, threshold or sampling setting.
+Val top-1 rises with the number of train recordings behind a species (a finding for naming_s0), and confidence
+is moderately well calibrated. No training; nothing here selects a network, pass, threshold or sampling setting.
 
 - Questions: **A**, per species, how well does each network name fold-1 val, and does the species network fit
   that species' own train recordings? **B**, does val naming rise with the train recordings and recordists behind
   a species? **C**, which species does each network confuse with which, and do errors stay inside the genus? **F**, does
-  confidence track accuracy?
+  confidence track top-1?
 - Code: `model/per_species_naming.py` (tests: `tests/test_per_species_naming.py`). Numbers: `results.json`. Full
   tables: `logs/tables.md`. Run logs: `logs/`.
 
 ## Populations and networks
 
 - **Fold-1 val:** 794 recordings, 59 recordists, 91 species; also read without Poveda (val's largest recordist).
-  Without Poveda is 351 recordings: Poveda holds 443 of the 794 scored, and 460 of the 856 rows before the
+  Val without Poveda is 351 recordings: Poveda holds 443 of the 794 scored, and 460 of the 856 rows before the
   song-window filter.
 - **ECO-train** (second population, naming_s0 and v3_s0 only): the 2,887 recordings (89 species, 34 recordists)
   whose species the networks name and that have 2 or more ECO-train recordists, as the feature probes use, with
@@ -124,7 +124,7 @@ Weakest species_s0 species (train top-1 100% for every one):
 
 - Paired ECE differences: species_s0 minus naming_s0 +0.3 [-2.4, +3.3]; species_s0 minus v3_s0 +1.2 [-2.8, +5.7].
 - species_s0 is underconfident below 0.7 confidence (top-1 8 to 14 points above mean confidence in every bin
-  there) and close above it; naming_s0 is 6 to 18 points above below 0.6. v3_s0's bins scatter on both sides of
+  there) and close above it; below 0.6, naming_s0 is 6 to 18 points above mean confidence. v3_s0's bins scatter on both sides of
   the diagonal (-10 to +11).
 - ECE ranges lean high: resampled recordists thin the bins, which adds error, so a point value can sit at the low
   end of its range. Compare paired differences rather than levels.

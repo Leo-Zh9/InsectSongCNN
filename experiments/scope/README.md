@@ -86,8 +86,8 @@ Readings (description, E3 not met anywhere: one seed, ranges from one population
 - Crickets are the only large group strong on both counts. Species-balanced naming on val is 78 (against 64 overall)
   and 81 on dev. Their labels track air temperature best: slope 0.84 against the station, against 0.34 for
   grasshoppers. The network's slope is about twice the overall one, 0.39 against 0.23.
-- Tree crickets are the strongest temperature subset (MAE 2.12 against B1 2.84, slope 0.67; with the project's paired recordist bootstrap the difference is -0.72, range
-  -1.39 to +0.01, which includes zero: see the masking section),
+- Tree crickets are the strongest temperature subset (MAE 2.12 against B1 2.84, slope 0.67; with the project's paired recordist bootstrap the difference is −0.72, range
+  −1.39 to +0.01, which includes zero: see the masking section),
   but val holds 2 species and 11 recordists, too thin for a scope of their own.
 - Grasshoppers: their labels barely follow air temperature, the network has no within-species slope and does no
   better than the species mean. Neither changes without new labels.

@@ -39,9 +39,9 @@ The 16 species with 20 or more val recordings, lowest first:
 | *Eumodicogryllus bordigalensis* | 100% | 23 | 7 | 381 | |
 | *Gryllus campestris* | 100% | 21 | 8 | 591 | |
 
-*Eugryllodes escalerae* alone holds 28 of the 168 errors: with it right, top-1 reads 82.4%.
+*Eugryllodes escalerae* alone accounts for 28 of the 168 errors: with it right, top-1 reads 82.4%.
 
-Accuracy follows the training recordings behind the true species:
+Top-1 follows the training recordings behind the true species:
 
 | Train recordings of the species | Val species | Val recordings | Top-1 | Species-balanced top-1 |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ Accuracy follows the training recordings behind the true species:
 | 100 to 199 | 20 | 158 | 84% | 80% |
 | 200 or more | 25 | 309 | 88% | 86% |
 
-Confidence tracks accuracy, so a caller can trade coverage for accuracy:
+Confidence tracks top-1, so a caller can trade coverage for top-1:
 
 | Top probability at least | Share of recordings | Top-1 on them |
 |---|---|---|
@@ -65,7 +65,7 @@ Per recordist with 5 or more recordings (13 recordists): worst 63%, median 80%, 
 
 ## Temperature (TW23, with v3_s0 beside it)
 
-TW23's mean error is 3.27 °C pooled and 2.80 °C with each recordist weighted equally; v3_s0's is 3.38 and
+TW23's mean error is 3.27 °C pooled and 2.80 °C recordist-balanced; v3_s0's is 3.38 and
 3.06 °C. Always guessing the train mean gives 4.13 °C pooled.
 
 | Error | TW23 | v3_s0 |
@@ -92,7 +92,7 @@ shows a pull toward it:
 
 The same error by the temperature TW23 predicts, the one a reader of a prediction can look up. Predictions run
 from 14.1 to 31.5 °C. Bands start 2 °C wide and join a neighbour until each holds 30 recordings and 5 recordists.
-The last column is the truth minus the prediction: below 26 °C the truth mostly sits above the prediction.
+The last column is the truth minus the prediction: below 26 °C TW23 mostly predicts under the truth.
 
 | Predicted temperature | Recordings | Recordists | TW23 mean error | Truth minus prediction |
 |---|---|---|---|---|
@@ -107,7 +107,7 @@ The last column is the truth minus the prediction: below 26 °C the truth mostly
 Per recordist with 5 or more recordings (13 recordists), TW23: best 1.7 °C, median 3.0 °C, worst 5.8 °C; v3_s0:
 best 1.9, median 3.3, worst 4.5. Per species with 5 or more recordings (43 species), TW23: best 0.9 °C, median
 2.9 °C, worst 7.2 °C; v3_s0: best 0.8, median 3.4, worst 7.7. TW23 improves the median recordist and species and
-the worst species; its worst recordist reads higher than v3_s0's.
+the worst species; the error on its worst recordist is higher than v3_s0's.
 
 ## Limits
 

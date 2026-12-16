@@ -1,17 +1,17 @@
 # Noise mixing at seed 0 (xd_NZ0)
 
 xd_NZ0 is xd_N1c's launch line at seed 0 with stationary noise mixed into training windows (D9: `--noise-mix`, P_MIX
-0.35, target song level 14.7 to 23.0 dB). Read it against xd_N1 under R14's seed-0 gate. **Verdict: STOP.** The dev
-difference is +0.9 points, under the +1.0 the gate needs.
+0.35, target song level 14.7 to 23.0 dB). Read it against xd_N1 under R14's seed-0 gate. **Verdict: STOP.** The
+difference on the iNaturalist development set (dev) is +0.9 points, under the +1.0 the gate needs.
 
 ## Result
 
 **Verdict: ADOPT** under R19, and the four-seed noise-mix average replaces xd_N1 under R14's third bullet. The deciding
-pair (xd_NZ3 against xd_N1d, seed 3) has val species-balanced d +1.2 points (range -3.3 to +4.4), +0.1 without
-Poveda: above zero, same sign. The E5 mean of seeds 1 to 3 is +3.4 (range +0.2 to +5.4), past +2.0 with a range
-excluding zero. The four-seed average scores 72.6 species-balanced on val against xd_N1's 63.6, and 89.3
-unit-balanced on dev against 86.1. Seed 3 shows the smallest val gain of the four seeds and the largest dev gain.
-Details: "Seed 3 and the R19 verdict" below.
+pair (xd_NZ3 against xd_N1d, seed 3) has val (fold-1 validation) species-balanced d +1.2 points (range -3.3
+to +4.4), +0.1 without Poveda: above zero, same sign. The E5 mean of seeds 1 to 3 is +3.4 (range +0.2 to +5.4),
+past +2.0 with a range excluding zero. The four-seed average scores 72.6 species-balanced on val against
+xd_N1's 63.6, and 89.3 unit-balanced on dev against 86.1. Seed 3 shows the smallest val gain of the four seeds and
+the largest dev gain. Details: "Seed 3 and the R19 verdict" below.
 
 ## Rule (notes/DECISIONS.md R14)
 
@@ -37,8 +37,9 @@ experiments/expand_data/dev_exclude_ids.txt`. xd_N1 reproduces its 86.1 (R12).
 
 ## Val (794 recordings, 59 recordists)
 
-Final pass of each run (`passes/p17_val.npz`), read with `experiments/ensembles/ensemble_pair.py`'s loading, checks and gate (one
-member a side; both reproduce their history.jsonl top-1) and `score_flagship.boot_table`. xd_N1 reproduces 63.6 (R12).
+Final pass of each run (`passes/p17_val.npz`), read with `experiments/ensembles/ensemble_pair.py`'s loading, checks
+and gate (one member a side; both reproduce their history.jsonl top-1) and `score_flagship.boot_table`. xd_N1
+reproduces 63.6 (R12).
 
 | Top-1 | xd_N1 | xd_NZ0 | d | range | without Poveda (351, 58) |
 |---|---|---|---|---|---|
@@ -50,8 +51,8 @@ member a side; both reproduce their history.jsonl top-1) and `score_flagship.boo
 
 - Dev d +0.9 (range -2.9 to +4.8): under +1.0. Not met.
 - Val d +8.3 (range +2.2 to +10.3), +8.6 without Poveda: not wholly below zero. Met.
-- R14 stops the variant at seed 0. Seeds 1 and 2 stay untrained. The val gain is one seed pair on the main measure
-  and stays description (E3): R14 judges a recipe variant on the dev set.
+- R14 stops the variant at seed 0. Seeds 1 and 2 do not run. The val gain is one seed pair on the main measure
+  and is description only (E3): R14 judges a recipe variant on the dev set.
 
 ## Seed 1 under R18 (xd_NZ1)
 
@@ -90,7 +91,7 @@ fingerprints as the xd_NZ1 read). The join check passes and the two runs' log pr
   zero. Met.
 - Dev d +0.9 (-1.7 to +3.5): the range does not lie wholly below zero. Met.
 - All three hold, so xd_NZ2 runs next. Adoption rests on the E5 mean of seeds 1 and 2 (R18): mean d +2.0 or more,
-  range excluding zero, both pairs positive. Seed 0 stays out of the pool.
+  range excluding zero, both pairs positive. R18 leaves seed 0 out of the pool.
 
 ## Seed 2 and the R18 adoption read (xd_NZ2)
 
@@ -123,9 +124,9 @@ ranges do not lie wholly below zero (met); the dev range does not lie wholly bel
 
 ### E5 mean of seeds 1 and 2
 
-`experiments/ensembles/ensemble_pair.py` with `--a xd_N1b,xd_N1c --b xd_NZ1,xd_NZ2`, as `pair_results3.json` reads
-its three pairs: one set of 2,000 recordist draws scores every column, and d is mean_B minus mean_A, the mean of the
-two pair differences. The dev read uses the same columns with score_dev's observer-unit draws, species_s0's prior
+`experiments/ensembles/ensemble_pair.py` with `--a xd_N1b,xd_N1c --b xd_NZ1,xd_NZ2`, as for the three pairs of
+`pair_results3.json`: one set of 2,000 recordist draws scores every column, and d is mean_B minus mean_A, the mean of
+the two pair differences. The dev read uses the same columns with score_dev's observer-unit draws, species_s0's prior
 and D37's exclude list.
 
 | Measure | Seed 1 | Seed 2 | Mean d | range | without Poveda |
@@ -155,9 +156,10 @@ xd_NZ0,xd_NZ1,xd_NZ2`):
 | Val species-balanced, without Poveda | 62.0 | 63.9 | 70.0 |
 | Dev unit-balanced top-1 | 86.1 | 86.9 | **89.5** |
 
-The noise-mix average is not lower on val or on dev. It replaces xd_N1 only if R19's deciding seed counts. Against the expanded
-three-seed average it gains +4.2 species-balanced on val (range +0.9 to +7.4) and +2.6 unit-balanced on dev (range -0.3 to +5.5). The
-average of xd_NZ1 and xd_NZ2 alone scores 71.4 on val and 88.2 on dev, also above xd_N1.
+The noise-mix average is not lower on val or on dev. It replaces xd_N1 only if R19's deciding seed counts. Against
+the expanded three-seed average it gains +4.2 species-balanced on val (range +0.9 to +7.4) and +2.6 unit-balanced on
+dev (range -0.3 to +5.5). The average of xd_NZ1 and xd_NZ2 alone scores 71.4 on val and 88.2 on dev, also above
+xd_N1.
 
 ## Seed 3 and the R19 verdict (xd_NZ3)
 
@@ -233,12 +235,12 @@ script's list, the average minus xd_N1, from the same draws.
 
 ### Donors and noise
 
-- Donors: cached train rows of fold-1, iNaturalist and the added xeno-canto rows whose background prominence stays
+- Donors: cached train rows of fold-1, iNaturalist and the added xeno-canto rows whose background prominence is
   under 6 dB (`data/noise_pool.py`).
 - Noise: fresh white Gaussian noise for every window, shaped to the donor's background and read through the
-  project's spectrogram and envelope code, so the spectrogram matches the probe's stationary noise
+  study's spectrogram and envelope code, so the spectrogram matches the probe's stationary noise
   (`experiments/naming_checks/noise_probe.py`) and the envelope channels fluctuate as a background's do. No noise
-  window repeats. The probe gave the envelope channels a constant at the donor's median band levels, flat at or near
+  window repeats. The probe gives the envelope channels a constant at the donor's median band levels, flat at or near
   0 after the background subtraction.
 - Ultrasound: a mixed group's env channels 6 and 7 (32 to 128 kHz) go to 0 before normalisation, with no flag, as
   the trainer's 32 kHz cut-off sets them. The donors' backgrounds stop at 22 kHz, so without the blanking a mixed
@@ -259,7 +261,7 @@ Both come from measured backgrounds only, fixed before any training run, with no
   0.03 dB; the lower end keeps a mixed window above the song rule's 13 dB, where the training set has few groups.
   The probe's target, 19.44 dB, lies inside.
 - P_MIX = 0.35: with tau uniform on LEVEL_DB, noise acts on a drawn group with probability q = 0.815 (its own level
-  above tau); f = 0.333 of groups sit in the faint third with their own background, and r = 0.148 sit in it and
+  above tau); f = 0.333 of groups are in the faint third with their own background, and r = 0.148 are in it and
   above a drawn tau. P_MIX = f / (q + r) = 0.346 gives a pass's faint range as many groups with a donor's
   background as with their own. Mixed groups then make up 0.285 of a pass, about 7,500 of xd_N1c's 26,376; the
   most likely donor recording (a recordist with one eligible recording, probability 1 / 1,190.5) comes up about 6.3
@@ -275,7 +277,7 @@ same absolute gain):
 
 - cached values differ by 0.53 dB (median absolute, channel 0) and 1.0 dB (envelope, mostly a constant: the
   envelope's std agrees to 0.01 dB);
-- at a common gain the song level here sits 0.03 dB above the probe's at the median (10th to 90th percentile -1.3
+- at a common gain the song level here is 0.03 dB above the probe's at the median (10th to 90th percentile -1.3
   to +1.3 dB);
 - the gain solved for tau differs by 0.1 dB (10th to 90th percentile -4.2 to +2.8).
 

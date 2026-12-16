@@ -211,15 +211,15 @@ def interp_matrix(src, dst):
 
 
 def mel_from_linear(melW):
-    """The checkpoint's 513 x 64 mel filterbank -> 64 x 129: the same filterbank applied to our power spectrum
-    after linear interpolation from our bin centres onto PANNs' bin centres."""
+    """The checkpoint's 513 x 64 mel filterbank -> 64 x 129: the same filterbank applied to the study's power
+    spectrum after linear interpolation from its bin centres onto PANNs' bin centres."""
     ours = np.arange(N_BINS) * SR / NFFT
     theirs = np.arange(P_NFFT // 2 + 1) * P_SR / P_NFFT
     return (interp_matrix(ours, theirs).T @ np.asarray(melW, np.float64)).T.astype(np.float32)
 
 
 def time_matrix(n_clips):
-    """(500 n + 1) x (3442 n): row k averages our frames with the squared PANNs Hann window centred at 10 k ms."""
+    """(500 n + 1) x (3442 n): row k averages the study's frames with the squared PANNs Hann window centred at 10 k ms."""
     t_in = np.concatenate([c * CLIP_S + (HOP * np.arange(CLIP_T) + NFFT / 2) / SR for c in range(n_clips)])
     tau = np.arange(n_clips * CLIP_S * P_SR // P_HOP + 1) * P_HOP / P_SR
     u = (t_in[None] - tau[:, None]) / (P_NFFT / P_SR)
@@ -331,7 +331,7 @@ def eco_population(eco=ECO):
 
 
 def decode_32k(path):
-    """The first 60 s of a local file as mono float32 at 32 kHz (the window our pipeline keeps)."""
+    """The first 60 s of a local file as mono float32 at 32 kHz (the window the study's pipeline keeps)."""
     ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     cmd = [ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-t", str(MAX_S), "-i", str(path),
            "-ac", "1", "-ar", str(P_SR), "-f", "f32le", "-"]
@@ -578,8 +578,9 @@ def mel_centres(melW):
 
 
 def theory_offset_db():
-    """The offset expected for band energy: PANNs bin power over ours (dB re a full-scale sine) for white noise.
-    By Parseval the same holds for any sound summed over a mel filter wider than our frequency resolution."""
+    """The offset expected for band energy: PANNs bin power over the study's (dB re a full-scale sine) for
+    white noise. By Parseval the same holds for any sound summed over a mel filter wider than the study's frequency
+    resolution."""
     w_p = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(P_NFFT) / P_NFFT)
     w_o = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(NFFT) / NFFT)
     ref = (w_o.sum() / 2) ** 2

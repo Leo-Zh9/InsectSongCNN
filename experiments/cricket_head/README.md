@@ -1,11 +1,11 @@
 # A cricket readings head for temperature (xd_CK1, xd_CK0)
 
-**Question.** Does a second set of 16 readings for the cricket classes lower temperature error on cricket val
-without costing the other classes?
+**Question.** Does a second set of 16 readings for the cricket classes lower temperature error on cricket val (the
+cricket recordings of fold-1 validation) without costing the other classes?
 
-**Answer.** No. On cricket val seed 1 gains -0.031 °C recordist-balanced and seed 0 loses +0.443 (+0.013 to
-+0.908). The two-pair cricket mean d is +0.206 (-0.117 to +0.518), and all val moves +0.285. **Verdict: REJECT.**
-v3_s0 stays the temperature model.
+**Answer.** No. On cricket val the recordist-balanced error changes by -0.031 °C at seed 1 and by +0.443 at seed 0
+(+0.013 to +0.908). The two-pair cricket mean d is +0.206 (-0.117 to +0.518), and all val moves +0.285.
+**Verdict: REJECT.** v3_s0 stays the temperature model.
 
 ## Seed 1 arm (notes/DECISIONS.md R17)
 
@@ -22,8 +22,8 @@ The method copies the xd_TI1 read (`experiments/temp_init/README.md`) and R15's 
 - final passes (p17) on full fold-1 val (794 recordings, 59 recordists), scored on CPU with `model.score_split`'s
   loaders, which rebuild the cricket head from run.json; both runs match the trainer's val files within 3e-5 °C. The
   tm_T0 predictions come from the xd_TI1 read, the same scorer and population;
-- recordist-balanced MAE, d = xd_CK1 minus tm_T0 in °C (negative favours xd_CK1), paired recordist bootstrap, 2,000
-  draws;
+- recordist-balanced MAE (mean absolute error), d = xd_CK1 minus tm_T0 in °C (negative favours xd_CK1), paired
+  recordist bootstrap, 2,000 draws;
 - cricket val: Gryllidae, Trigonidiidae and Gryllotalpidae.
 
 ## Seed 1 result (`scores_CK1.json`)
@@ -91,7 +91,7 @@ R17's adoption conditions, one by one:
 | non-cricket mean range not wholly above zero | -0.106 to +0.694 | yes |
 | all val mean d 0 or lower in point value | +0.285 | no |
 
-**Reading (R17).** Five of the seven conditions fail, the four on cricket error among them. Seed 0 scores worse than
+**Reading (R17).** Five of the seven conditions fail, the four on cricket error among them. xd_CK0 scores worse than
 v3_s0 on cricket val with a range wholly above zero, and on all val by +0.484, also wholly above zero. The seed-1
 rise in the cricket slope does not repeat at seed 0. R17 rejects the arm; v3_s0 stays the temperature model.
 
@@ -112,7 +112,7 @@ from the per-group values, each reader's own read matches its scored T within 2e
 
 NZ4's posterior changes CK0's all-val error by -0.280 (-0.558 to -0.018), almost all of it on non-cricket val
 (-0.392), and v3_s0's by -0.023. Through NZ4 the CK0 gap to v3_s0 shrinks to +0.227 on all val, but on cricket val
-it stays +0.380: the cricket loss sits in CK0's cricket readings, not in its species posterior.
+it is still +0.380: the cricket loss comes from CK0's cricket readings, not from its species posterior.
 
 ## Files
 
